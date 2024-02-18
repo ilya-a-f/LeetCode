@@ -8,9 +8,9 @@ public class Solution
         var second = nodes.Skip(count / 2).Reverse();
         ref var prev = ref head;
 
-        foreach (var current in Alternate(first, second))
+        foreach (var node in Alternate(first, second))
         {
-            prev = current;
+            prev = node;
             prev = ref prev.next;
         }
 
