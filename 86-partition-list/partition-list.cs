@@ -13,17 +13,17 @@ public class Solution
             {
                 tailLT = node;
                 tailLT = ref node.next;
+                tailLT = null;
             }
             else
             {
                 tailGE = node;
                 tailGE = ref node.next;
+                tailGE = null;
             }
         }
 
         tailLT = headGE;
-        tailGE = null;
-
         return headLT;
     }
 
@@ -31,8 +31,9 @@ public class Solution
     {
         while (node is not null)
         {
+            var next = node.next;
             yield return node;
-            node = node.next;
+            node = next;
         }
     }
 }
