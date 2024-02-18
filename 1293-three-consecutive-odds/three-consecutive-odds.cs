@@ -2,15 +2,14 @@ public class Solution
 {
     public bool ThreeConsecutiveOdds(int[] arr)
     {
-        var isOdd1 = false;
-        var isOdd2 = false;
-        var isOdd3 = false;
+        var counter = 0;
 
         foreach (var n in arr)
         {
             var isOdd = (n & 1) == 1;
-            (isOdd1, isOdd2, isOdd3) = (isOdd2, isOdd3, isOdd);
-            if (isOdd1 && isOdd2 && isOdd3)
+            counter = isOdd ? counter + 1 : 0;
+
+            if (counter == 3)
             {
                 return true;
             }
