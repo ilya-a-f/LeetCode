@@ -17,7 +17,7 @@ public class Solution
         prev = null;
     }
 
-    public IEnumerable<ListNode> Enumerate(ListNode node)
+    IEnumerable<ListNode> Enumerate(ListNode node)
     {
         while (node is not null)
         {
@@ -27,7 +27,7 @@ public class Solution
         }
     }
 
-    public IEnumerable<ListNode> Alternate(IEnumerable<ListNode> first, IEnumerable<ListNode> second)
+    IEnumerable<ListNode> Alternate(IEnumerable<ListNode> first, IEnumerable<ListNode> second)
     {
         var enum1 = first.GetEnumerator();
         var enum2 = second.GetEnumerator();
