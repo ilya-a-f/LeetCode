@@ -6,15 +6,15 @@ public class Solution
         var count = nodes.Count();
         var first = nodes.Take(count / 2);
         var second = nodes.Skip(count / 2).Reverse();
-        ref var prev = ref head;
+        ref var tail = ref head;
 
         foreach (var node in Alternate(first, second))
         {
-            prev = node;
-            prev = ref prev.next;
+            tail = node;
+            tail = ref node.next;
         }
 
-        prev = null;
+        tail = null;
     }
 
     public IEnumerable<ListNode> Enumerate(ListNode node)
