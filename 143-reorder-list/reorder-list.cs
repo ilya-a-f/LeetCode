@@ -5,13 +5,13 @@ public class Solution
         var nodes = Enumerate(head);
         var count = nodes.Count();
         var first = nodes.Take(count / 2);
-        var second = nodes.Skip(count / 2).Reverse();        
+        var second = nodes.Skip(count / 2).Reverse();
         ref var prev = ref head;
 
-        foreach (var curr in ZipHalfs(first, second))
-        {            
-            prev = curr;
-            prev = ref curr.next;
+        foreach (var current in Alternate(first, second))
+        {
+            prev = current;
+            prev = ref prev.next;
         }
 
         prev = null;
@@ -27,7 +27,7 @@ public class Solution
         }
     }
 
-    public IEnumerable<ListNode> ZipHalfs(IEnumerable<ListNode> first, IEnumerable<ListNode> second)
+    public IEnumerable<ListNode> Alternate(IEnumerable<ListNode> first, IEnumerable<ListNode> second)
     {
         var enum1 = first.GetEnumerator();
         var enum2 = second.GetEnumerator();
