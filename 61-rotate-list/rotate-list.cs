@@ -12,21 +12,18 @@ public class Solution
         var split = count - k % count;
         var headNodes = nodes.Take(split);
         var tailNodes = nodes.Skip(split);
+        
+        var previous = null as ListNode;
         var result = tailNodes.Concat(headNodes).ToList();
 
-        var previous = null as ListNode;
         foreach (var current in result)
         {
-            if (current != result.First())
+            if (previous is not null)
             {
                 previous.next = current;
             }
 
-            if (current == result.Last())
-            {
-                current.next = null;
-            }
-
+            current.next = null;
             previous = current;
         }
 
