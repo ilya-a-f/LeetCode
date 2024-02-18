@@ -2,7 +2,7 @@ public class Solution
 {
     public ListNode RemoveElements(ListNode head, int val)
     {
-        ref ListNode current = ref head;
+        ref var current = ref head;
 
         while (current != null)
         {
