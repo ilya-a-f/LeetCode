@@ -4,15 +4,7 @@ public class Solution
     {
         var length = GetLength(head);
         var middle = length / 2;
-        ref var node = ref head;
-        var index = 0;
-
-        while (index != middle)
-        {
-            index += 1;
-            node = ref node.next;
-        }
-
+        ref var node = ref GetNthNode(ref head, middle);
         node = node.next;
         return head;
     }
@@ -28,5 +20,19 @@ public class Solution
         }
 
         return length;
+    }
+
+    public ref ListNode GetNthNode(ref ListNode head, int n)
+    {
+        var index = 0;
+        ref var node = ref head;
+
+        while (index != n)
+        {
+            index += 1;
+            node = ref node.next;
+        }
+
+        return ref node;
     }
 }
