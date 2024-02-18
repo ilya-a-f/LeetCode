@@ -2,7 +2,7 @@ public class Solution
 {
     public ListNode RotateRight(ListNode head, int k)
     {
-        if (head is null || k == 0)
+        if (head is null || head.next is null || k == 0)
         {
             return head;
         }
