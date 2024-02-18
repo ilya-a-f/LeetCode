@@ -4,29 +4,13 @@ public class Solution
     {
         var nodes = Enumerate(head);
         var count = nodes.Count();
-        var half = (count + 1) / 2;
-        var result = new ListNode[count];
-
-        var enum1 = nodes.Take(half).GetEnumerator();
-        var enum2 = nodes.Skip(half).Reverse().GetEnumerator();
+        var first = nodes.Take(count / 2);
+        var second = nodes.Skip(count / 2).Reverse();        
         ref var prev = ref head;
 
-        for (var i = 0; i < count; i++)
-        {
-            var curr = null as ListNode;
-            if (i % 2 == 0)
-            {
-                enum1.MoveNext();
-                curr = enum1.Current;
-
-            }
-            else
-            {
-                enum2.MoveNext();
-                curr = enum2.Current;
-            }
-            
-            prev = result[i] = curr;
+        foreach (var curr in ZipHalfs(first, second))
+        {            
+            prev = curr;
             prev = ref curr.next;
         }
 
@@ -41,5 +25,29 @@ public class Solution
             yield return node;
             node = next;
         }
-    }  
+    }
+
+    public IEnumerable<ListNode> ZipHalfs(IEnumerable<ListNode> first, IEnumerable<ListNode> second)
+    {
+        var enum1 = first.GetEnumerator();
+        var enum2 = second.GetEnumerator();
+
+        var hasNext1 = enum1.MoveNext();
+        var hasNext2 = enum2.MoveNext();
+        
+        while (hasNext1 || hasNext2)
+        {
+            if (hasNext1)
+            {
+                yield return enum1.Current;
+                hasNext1 = enum1.MoveNext();
+            }
+
+            if (hasNext2)
+            {
+                yield return enum2.Current;
+                hasNext2 = enum2.MoveNext();
+            }
+        }
+    }
 }
