@@ -3,17 +3,17 @@ public class Solution
     public ListNode RemoveElements(ListNode head, int val)
     {
         ref ListNode result = ref head;
-        ref ListNode node = ref head;
+        ref ListNode current = ref head;
 
-        while (node != null)
+        while (current != null)
         {
-            if (node.val == val)
+            if (current.val == val)
             {
-                node = node.next;
+                current = current.next;
             }
             else
             {
-                node = ref node.next;
+                current = ref current.next;
             }
         }
 
