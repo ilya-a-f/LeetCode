@@ -7,7 +7,7 @@ public class Solution
         ref var tailLT = ref headLT;
         ref var tailGE = ref headGE;
 
-        for (var node = head; node != null; node = node.next)
+        foreach (var node in Enumerate(head))
         {
             if (node.val < x)
             {
@@ -25,5 +25,14 @@ public class Solution
         tailGE = null;
 
         return headLT;
+    }
+
+    public IEnumerable<ListNode> Enumerate(ListNode node)
+    {
+        while (node is not null)
+        {
+            yield return node;
+            node = node.next;
+        }
     }
 }
