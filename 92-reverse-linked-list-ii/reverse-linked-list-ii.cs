@@ -11,11 +11,10 @@ public class Solution
         }
 
         ref var nodeR = ref nodeL.next;
-
-        // reverse sublist
         var curr = nodeL;
         var prev = null as ListNode;
 
+        // reverse sublist
         for (var i = left; i <= right; i++)
         {
             var next = curr.next;
