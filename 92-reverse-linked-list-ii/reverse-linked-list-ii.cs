@@ -10,7 +10,6 @@ public class Solution
             nodeL = ref nodeL.next;
         }
 
-        ref var nodeR = ref nodeL.next;
         var curr = nodeL;
         var prev = null as ListNode;
 
@@ -24,8 +23,8 @@ public class Solution
         }
 
         // reconnect sublists
-        nodeL = prev;
-        nodeR = curr;
+        nodeL.next = curr;
+        nodeL = prev;        
         return head;
     }
 }
