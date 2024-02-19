@@ -7,6 +7,8 @@ public class Solution
         foreach (var input in Enumerate(head))
         {
             ref var node = ref FindInsertion(ref output, input);
+
+            // insert
             input.next = node;
             node = input;
         }
