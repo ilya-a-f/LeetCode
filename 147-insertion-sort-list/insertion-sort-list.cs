@@ -2,17 +2,16 @@ public class Solution
 {
     public ListNode InsertionSortList(ListNode head)
     {
-        var nodes = Enumerate(head);
-        var result = null as ListNode;
+        var output = null as ListNode;
 
-        foreach (var node in nodes)
+        foreach (var input in Enumerate(head))
         {
-            ref var insert = ref FindInsertion(ref result, node.val);
-            node.next = insert;
-            insert = node;
+            ref var node = ref FindInsertion(ref output, input);
+            input.next = node;
+            node = input;
         }
 
-        return result;
+        return output;
     }
 
     public IEnumerable<ListNode> Enumerate(ListNode node)
@@ -25,11 +24,11 @@ public class Solution
         }
     }
 
-    public ref ListNode FindInsertion(ref ListNode head, int val)
+    public ref ListNode FindInsertion(ref ListNode output, ListNode input)
     {
-        ref var node = ref head;
+        ref var node = ref output;
 
-        while (node != null && node.val < val)
+        while (node != null && node.val < input.val)
         {
             node = ref node.next;
         }
