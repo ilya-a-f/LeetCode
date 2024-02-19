@@ -24,7 +24,8 @@ public class Solution
 
         // reconnect sublists
         node.next = curr;
-        node = prev;        
+        node = prev;
+
         return head;
     }
 }
