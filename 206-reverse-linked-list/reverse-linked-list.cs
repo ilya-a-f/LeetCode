@@ -3,14 +3,13 @@ public class Solution
     public ListNode ReverseList(ListNode head)
     {
         var result = null as ListNode;
-        var current = head;
+        var next = null as ListNode;
 
-        while (current != null)
+        for (var current = head; current != null; current = next)
         {
-            var next = current.next;
+            next = current.next;
             current.next = result;
             result = current;
-            current = next;
         }
 
         return result;
