@@ -2,18 +2,18 @@ public class Solution
 {
     public ListNode ReverseBetween(ListNode head, int left, int right)
     {
-        ref var nodeL = ref head;
+        ref var node = ref head;
 
         // skip unchanged sublist
         for (var i = 1; i < left; i++)
         {
-            nodeL = ref nodeL.next;
+            node = ref node.next;
         }
 
-        var curr = nodeL;
+        // reverse sublist
+        var curr = node;
         var prev = null as ListNode;
 
-        // reverse sublist
         for (var i = left; i <= right; i++)
         {
             var next = curr.next;
@@ -23,8 +23,8 @@ public class Solution
         }
 
         // reconnect sublists
-        nodeL.next = curr;
-        nodeL = prev;        
+        node.next = curr;
+        node = prev;        
         return head;
     }
 }
