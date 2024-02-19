@@ -2,42 +2,31 @@ public class Solution
 {
     public ListNode ReverseBetween(ListNode head, int left, int right)
     {
-        var index = 1;
-        ref var tailL = ref head;
+        ref var nodeL = ref head;
 
-        while (index < left)
+        // skip unchanged sublist
+        for (var i = 1; i < left; i++)
         {
-            index += 1;
-            tailL = ref tailL.next;
+            nodeL = ref nodeL.next;
         }
 
-        var curr = tailL;
-        var prev = null as ListNode;
-        ref var tailR = ref tailL.next;
+        ref var nodeR = ref nodeL.next;
 
-        while (index <= right)
-        {          
-            index += 1;
+        // reverse sublist
+        var curr = nodeL;
+        var prev = null as ListNode;
+
+        for (var i = left; i <= right; i++)
+        {
             var next = curr.next;
             curr.next = prev;
             prev = curr;
             curr = next;
         }
 
-        Console.WriteLine("tail1="+tailL.val);
-        Console.WriteLine("tail2="+tailR?.val);
-        Console.WriteLine("prev="+prev?.val);
-        Console.WriteLine("curr="+curr?.val);
-        tailL = prev;
-        tailR = curr;
-
-        var hh = head;
-        while (hh is not null)
-        {
-            Console.Write(hh.val + " ");
-            hh = hh.next;
-        }
-
+        // reconnect sublists
+        nodeL = prev;
+        nodeR = curr;
         return head;
     }
 }
