@@ -4,13 +4,13 @@ public class Solution
     {
         ref var node = ref head;
 
-        // skip unchanged sublist
+        // skip unchanged
         for (var i = 1; i < left; i++)
         {
             node = ref node.next;
         }
 
-        // reverse sublist
+        // reverse
         var curr = node;
         var prev = null as ListNode;
 
@@ -22,7 +22,7 @@ public class Solution
             curr = next;
         }
 
-        // reconnect sublists
+        // reconnect
         node.next = curr;
         node = prev;
 
