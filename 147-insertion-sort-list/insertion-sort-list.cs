@@ -7,17 +7,9 @@ public class Solution
 
         foreach (var node in nodes)
         {
-            ref var current = ref result;
-
-            while (current != null && node.val > current.val)
-            {
-                current = ref current.next;
-            }
-
-            var tmp = current;
-            current = node;
-            current = ref node.next;
-            current = tmp;
+            ref var insert = ref FindInsertion(ref result, node.val);
+            node.next = insert;
+            insert = node;
         }
 
         return result;
@@ -31,5 +23,17 @@ public class Solution
             yield return node;
             node = next;
         }
+    }
+
+    public ref ListNode FindInsertion(ref ListNode head, int val)
+    {
+        ref var node = ref head;
+
+        while (node != null && node.val < val)
+        {
+            node = ref node.next;
+        }
+
+        return ref node;
     }
 }
