@@ -28,7 +28,7 @@ public class Solution
         return result;
     }
 
-    IEnumerable<int> GetColumnValues(int[][] matrix, int col)
+    public IEnumerable<int> GetColumnValues(int[][] matrix, int col)
     {
         for (var row = 0; row < matrix.Length; row++)
         {
