@@ -2,11 +2,16 @@ public class Solution
 {
     public int[] SingleNumber(int[] nums)
     {
-        var xor = nums.Aggregate((acc, num) => acc ^ num);
+        var set = new HashSet<int>();
 
-        return nums
-            .GroupBy(num => num & xor & -xor)
-            .Select(g => g.Aggregate((acc, num) => acc ^ num))
-            .ToArray();
+        foreach (var num in nums)
+        {
+            if (!set.Add(num))
+            {
+                set.Remove(num);
+            }
+        }
+
+        return set.ToArray();
     }
 }
