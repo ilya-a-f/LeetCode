@@ -16,10 +16,8 @@ public class Solution
             }
         }
 
-        var tmp = node2.val;
-        node2.val = node1.val;
-        node1.val = tmp;
-
+        (node1, node2) = (node2, node1);
+        (node1.next, node2.next) = (node2.next, node1.next);        
         return head;
     }
 }
