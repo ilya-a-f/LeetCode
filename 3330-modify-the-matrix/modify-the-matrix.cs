@@ -12,16 +12,9 @@ public class Solution
 
             for (var row = 0; row < rows; row++)
             {
+                var curr = matrix[row][col];
                 result[row] ??= new int[cols];
-
-                if (matrix[row][col] == -1)
-                {
-                    result[row][col] = max;
-                }
-                else
-                {
-                    result[row][col] = matrix[row][col];
-                }
+                result[row][col] = curr == -1 ? max : curr;
             }
         }
 
