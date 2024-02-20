@@ -2,23 +2,23 @@ public class Solution
 {
     public int[][] ModifiedMatrix(int[][] matrix)
     {
-        var rows = matrix.Length;
-        var cols = matrix[0].Length;
-        var result = new int[rows][];
+        var m = matrix.Length;
+        var n = matrix[0].Length;
+        var answer = new int[m][];
 
-        for (var col = 0; col < cols; col++)
+        for (var col = 0; col < n; col++)
         {
             var max = GetColumnValues(matrix, col).Max();
 
-            for (var row = 0; row < rows; row++)
+            for (var row = 0; row < m; row++)
             {
                 var curr = matrix[row][col];
-                result[row] ??= new int[cols];
-                result[row][col] = curr == -1 ? max : curr;
+                answer[row] ??= new int[n];
+                answer[row][col] = curr == -1 ? max : curr;
             }
         }
 
-        return result;
+        return answer;
     }
 
     public IEnumerable<int> GetColumnValues(int[][] matrix, int col)
