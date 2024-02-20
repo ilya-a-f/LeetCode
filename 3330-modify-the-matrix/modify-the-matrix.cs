@@ -12,9 +12,9 @@ public class Solution
 
             for (var row = 0; row < m; row++)
             {
-                var curr = matrix[row][col];
                 answer[row] ??= new int[n];
-                answer[row][col] = curr == -1 ? max : curr;
+                var val = matrix[row][col];
+                answer[row][col] = val == -1 ? max : val;
             }
         }
 
