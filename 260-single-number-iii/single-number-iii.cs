@@ -2,11 +2,10 @@ public class Solution
 {
     public int[] SingleNumber(int[] nums)
     {
-        var x = nums.Aggregate((acc, num) => acc ^ num);
-        var i = int.TrailingZeroCount(x);
+        var xor = nums.Aggregate((acc, num) => acc ^ num);
 
         return nums
-            .GroupBy(num => num & 1 << i)
+            .GroupBy(num => num & xor & -xor)
             .Select(g => g.Aggregate((acc, num) => acc ^ num))
             .ToArray();
     }
