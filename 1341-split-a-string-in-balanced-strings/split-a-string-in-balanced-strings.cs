@@ -4,8 +4,6 @@ public class Solution
     {
         var balance = 0;
 
-        return s
-            .Select(c => balance += c == 'L' ? 1 : -1)
-            .Count(b => b == 0);
+        return s.Count(c => (balance += (c == 'L' ? 1 : -1)) == 0);
     }
 }
