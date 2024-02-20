@@ -2,27 +2,37 @@ public class Solution
 {
     public int[][] ModifiedMatrix(int[][] matrix)
     {
-        for (var col = 0; col < matrix[0].Length; col++)
+        var rows = matrix.Length;
+        var cols = matrix[0].Length;
+        var result = new int[rows][];
+
+        for (var col = 0; col < cols; col++)
         {
             var max = GetColumnValues(matrix, col).Max();
 
-            for (var row = 0; row < matrix.Length; row++)
+            for (var row = 0; row < rows; row++)
             {
+                result[row] ??= new int[cols];
+
                 if (matrix[row][col] == -1)
                 {
-                    matrix[row][col] = max;
+                    result[row][col] = max;
+                }
+                else
+                {
+                    result[row][col] = matrix[row][col];
                 }
             }
         }
 
-        return matrix;        
+        return result;
     }
 
-    public IEnumerable<int> GetColumnValues(int[][] matrix, int col)
+    IEnumerable<int> GetColumnValues(int[][] matrix, int col)
     {
-        for (var i = 0; i < matrix.Length; i++)
+        for (var row = 0; row < matrix.Length; row++)
         {
-            yield return matrix[i][col];
+            yield return matrix[row][col];
         }
     }
 }
