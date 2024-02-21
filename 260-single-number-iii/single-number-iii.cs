@@ -4,10 +4,10 @@ public class Solution
     {
         var xor = nums.Aggregate((acc, num) => acc ^ num);
 
-        var num1 = nums
+        var res = nums
             .Where(num => (num & xor & -xor) == 0)
             .Aggregate((acc, num) => acc ^ num);
 
-        return [num1, num1 ^ xor];
+        return [res, res ^ xor];
     }
 }
