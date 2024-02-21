@@ -7,6 +7,6 @@ public class Solution
             from c in candies
             select c + extraCandies >= max;
 
-        return result.ToList();        
+        return result.ToList();
     }
 }
