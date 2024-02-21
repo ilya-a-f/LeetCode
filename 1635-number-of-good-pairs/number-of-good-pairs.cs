@@ -2,13 +2,14 @@ public class Solution
 {
     public int NumIdenticalPairs(int[] nums)
     {
-        var result =
-            from num in nums
-            group num by num into g
-            let count = g.Count()
-            where count >= 2
-            select count * (count - 1) / 2;
+        var freq = new Dictionary<int, int>();
 
-        return result.Sum();
+        foreach (var num in nums)
+        {
+            var count = freq.GetValueOrDefault(num);
+            freq[num] = count += 1;
+        }
+
+        return freq.Values.Select(f => f * (f - 1) / 2).Sum();
     }
 }
