@@ -1,4 +1,5 @@
-public class Solution {
+public class Solution
+{
     public int RangeBitwiseAnd(int left, int right)
     {
         var result = 0;
@@ -7,16 +8,16 @@ public class Solution {
         {
             var mask = 1 << i;
 
-            if ((left & mask) != (right & mask))
+            if ((left & mask) == (right & mask))
+            {
+                result |= left & mask;
+            }
+            else
             {
                 break;
             }
-
-            result |= left & mask;
         }
 
         return result;
- 
-        
     }
 }
