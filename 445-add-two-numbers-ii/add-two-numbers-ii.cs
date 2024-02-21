@@ -8,7 +8,7 @@ public class Solution
         var val = 0;
         var res = null as ListNode;
 
-        while (rl1 is not null || rl2 is not null)
+        while (rl1 is not null || rl2 is not null || val != 0)
         {
             val += rl1?.val ?? 0;
             val += rl2?.val ?? 0;
@@ -18,11 +18,6 @@ public class Solution
 
             rl1 = rl1?.next;
             rl2 = rl2?.next;
-        }
-
-        if (val != 0)
-        {
-            res = new ListNode(val, res);
         }
 
         return res;
