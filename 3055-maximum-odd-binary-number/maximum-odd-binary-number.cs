@@ -2,8 +2,8 @@ public class Solution
 {
     public string MaximumOddBinaryNumber(string s)
     {
-        var zeros = s.Count(c => c == '0');
         var ones = s.Count(c => c == '1');
+        var zeros = s.Count(c => c == '0');
 
         return
             new String('1', ones - 1) +
