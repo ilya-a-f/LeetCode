@@ -4,8 +4,9 @@ public class Solution
     {
         var result =
             from i in Enumerable.Range(0, sizeof(int) * 8)
-            let sum = nums.Sum(num => num >> i & 1)
-            select sum * (nums.Length - sum);
+            let ones = nums.Count(num => (num >> i & 1) == 1)
+            let zeros = nums.Count(num => (num >> i & 1) == 0)
+            select ones * zeros;
 
         return result.Sum();
     }
