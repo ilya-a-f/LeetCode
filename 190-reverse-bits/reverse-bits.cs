@@ -1,15 +1,7 @@
 public class Solution
 {
-    public uint reverseBits(uint n)
-    {
-        var result = 0U;
+    const int size = sizeof(uint) * 8;
 
-        for (var i = 0; i < sizeof(uint) * 8; i++)
-        {
-            result <<= 1;
-            result |= n >> i & 1;
-        }
-
-        return result;
-    }
+    public uint reverseBits(uint n) => Enumerable.Range(0, size)
+        .Aggregate(0U, (acc, i) => acc |= (n >> i & 1) << (size - 1 - i));
 }
