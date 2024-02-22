@@ -1,0 +1,4 @@
+public class Solution
+{
+    public int HammingWeight(uint n) => BitOperations.PopCount(n);    
+}
