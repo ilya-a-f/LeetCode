@@ -4,11 +4,9 @@ public class Solution
     {
         var result =
             from i in Enumerable.Range(0, mat.Length)
-            let j = mat.Length - i - 1
-            let elem1 = mat[i][i]
-            let isPrimDiag = i == j
-            let elem2 = isPrimDiag ? 0 : mat[i][j]
-            select elem1 + elem2;
+            from j in Enumerable.Range(0, mat.Length)
+            where i == j || j == mat.Length - i - 1
+            select mat[i][j];
 
         return result.Sum();
     }
