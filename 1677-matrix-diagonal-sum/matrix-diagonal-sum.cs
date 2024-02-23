@@ -1,15 +1,15 @@
-public class Solution {
+public class Solution
+{
     public int DiagonalSum(int[][] mat)
     {
-        var n = mat.Length;
-
         var result =
-            from i in Enumerable.Range(0, n)
-            from j in Enumerable.Range(0, n)
-            where i == j || i == n - j - 1
-            select mat[i][j];
+            from i in Enumerable.Range(0, mat.Length)
+            let j = mat.Length - i - 1
+            let elem1 = mat[i][i]
+            let isPrimDiag = i == j
+            let elem2 = isPrimDiag ? 0 : mat[i][j]
+            select elem1 + elem2;
 
         return result.Sum();
-        
     }
 }
