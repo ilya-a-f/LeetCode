@@ -5,6 +5,6 @@ public class Solution
         var min = nums.Min();
         var max = nums.Max();
      
-        return nums.Count(num => min < num && num < max);
+        return nums.Count(n => min < n && n < max);
     }
 }
