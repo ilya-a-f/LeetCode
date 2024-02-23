@@ -2,16 +2,13 @@ public class Solution
 {
     public int CountElements(int[] nums)
     {
-        var min = nums.Min();
-        var max = nums.Max();
-
-        if (min == max)
+        var counter = 0;
+        foreach(var num in nums)
         {
-            return 0;
+            if(nums.Any(n => n > num) && nums.Any(n => n < num)) counter++;
         }
         
-        return nums.Length -
-            nums.Count(num => num == min) -
-            nums.Count(num => num == max);
+        return counter;
+
     }
 }
