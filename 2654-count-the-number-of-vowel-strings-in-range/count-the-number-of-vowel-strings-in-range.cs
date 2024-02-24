@@ -1,6 +1,6 @@
 public class Solution
 {
-    HashSet<char> vowels = new() { 'a', 'e', 'i', 'o', 'u' };
+    HashSet<char> vowels = new("aeiou");
 
     public int VowelStrings(string[] words, int left, int right) =>
         words[left..(right + 1)]
