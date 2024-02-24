@@ -4,8 +4,8 @@ public class Solution
     {
         var result =
             from chunk in nums.Chunk(2)
-            let freq = chunk[0]
-            let val = chunk[1]
+            let freq = chunk.First()
+            let val = chunk.Last()
             from num in Enumerable.Repeat(val, freq)
             select num;
 
