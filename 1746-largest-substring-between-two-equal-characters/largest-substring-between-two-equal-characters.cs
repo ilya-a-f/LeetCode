@@ -3,12 +3,10 @@ public class Solution
     public int MaxLengthBetweenEqualCharacters(string s)
     {
         var result =
-            from n in Enumerable.Range(0, s.Length)
-            group n by s[n] into gr
-            let distance = gr.Max() - gr.Min() - 1
-            orderby distance descending
-            select distance;
+            from i in Enumerable.Range(0, s.Length)
+            group i by s[i] into g
+            select g.Last() - g.First() - 1;
 
-        return result.First();
+        return result.Max();
     }
 }
