@@ -3,9 +3,9 @@ public class Solution
     public int[] DecompressRLElist(int[] nums)
     {
         var result =
-            from chunk in nums.Chunk(2)
-            let freq = chunk.First()
-            let val = chunk.Last()
+            from i in Enumerable.Range(0, nums.Length / 2)
+            let val = nums[2 * i + 1]
+            let freq = nums[2 * i]
             from num in Enumerable.Repeat(val, freq)
             select num;
 
