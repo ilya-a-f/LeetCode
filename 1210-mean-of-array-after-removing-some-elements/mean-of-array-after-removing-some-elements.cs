@@ -4,5 +4,5 @@ public class Solution
         .OrderBy(a => a)
         .Skip(arr.Length / 20)
         .Take(arr.Length - (arr.Length / 10))
-        .Sum() / (arr.Length * 0.9);
+        .Average();
 }
