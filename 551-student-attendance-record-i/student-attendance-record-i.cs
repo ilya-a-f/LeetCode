@@ -4,6 +4,6 @@ public class Solution
     int late = 0;
 
     public bool CheckRecord(string s) =>
-        s.All(c => (c == 'A' ? abs += 1 : 0) < 2) &&
-        s.All(c => (c == 'L' ? late += 1 : late = 0) < 3);
+        s.All(c => (abs = c == 'A' ? abs + 1 : abs) < 2) &&
+        s.All(c => (late = c == 'L' ? late + 1 : 0) < 3);
 }
