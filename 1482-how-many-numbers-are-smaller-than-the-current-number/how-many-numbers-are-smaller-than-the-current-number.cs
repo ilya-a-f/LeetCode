@@ -3,9 +3,8 @@ public class Solution
     public int[] SmallerNumbersThanCurrent(int[] nums)
     {
         var sum = 0;
-
         var freq = nums
-            .GroupBy(n => n)
+            .GroupBy(num => num)
             .OrderBy(g => g.Key)
             .ToDictionary(g => g.Key, g =>
             {
