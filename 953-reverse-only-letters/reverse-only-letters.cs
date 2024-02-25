@@ -2,9 +2,9 @@ public class Solution
 {
     public string ReverseOnlyLetters(string s)
     {
-        var buf = s.ToCharArray();
         var l = 0;
         var r = s.Length - 1;
+        var buf = s.ToCharArray();
 
         while (l < r)
         {
