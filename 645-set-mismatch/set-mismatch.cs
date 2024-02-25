@@ -4,7 +4,7 @@ public class Solution
     {
         var sum = nums.Distinct().Sum();
         var rep = nums.Sum() - sum;
-        var lst = Enumerable.Range(1, nums.Length).Sum() - sum;
+        var lst = nums.Length * (nums.Length + 1) / 2 - sum;
         return [rep, lst];
     }
 }
