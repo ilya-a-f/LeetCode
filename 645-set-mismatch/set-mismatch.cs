@@ -2,8 +2,9 @@ public class Solution
 {
     public int[] FindErrorNums(int[] nums)
     {
-        var rep = nums.Sum() - nums.Distinct().Sum();
-        var lst = nums.Length * (nums.Length + 1) / 2 - (nums.Sum() - rep);
+        var sum = nums.Distinct().Sum();
+        var rep = nums.Sum() - sum;
+        var lst = Enumerable.Range(1, nums.Length).Sum() - sum;
         return [rep, lst];
     }
 }
