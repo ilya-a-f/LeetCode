@@ -3,26 +3,26 @@ public class Solution
     public string ReverseOnlyLetters(string s)
     {
         var chars = s.ToCharArray();
-        var start = 0;
-        var end = chars.Length - 1;
+        var left = 0;
+        var right = chars.Length - 1;
 
-        while (start < end)
+        while (left < right)
         {
-            if (!char.IsLetter(chars[start]))
+            if (!char.IsLetter(chars[left]))
             {
-                start += 1;
+                left += 1;
             }
-            else if (!char.IsLetter(chars[end]))
+            else if (!char.IsLetter(chars[right]))
             {
-                end -= 1;
+                right -= 1;
             }
             else
             {
-                var tmp = chars[start];
-                chars[start] = chars[end];
-                chars[end] = tmp;
-                start += 1;
-                end -= 1;
+                var tmp = chars[left];
+                chars[left] = chars[right];
+                chars[right] = tmp;
+                left += 1;
+                right -= 1;
             }
         }
 
