@@ -2,30 +2,28 @@ public class Solution
 {
     public string ReverseOnlyLetters(string s)
     {
-        var chars = s.ToCharArray();
-        var left = 0;
-        var right = chars.Length - 1;
+        var buf = s.ToCharArray();
+        var l = 0;
+        var r = s.Length - 1;
 
-        while (left < right)
+        while (l < r)
         {
-            if (!char.IsLetter(chars[left]))
+            if (!char.IsLetter(buf[l]))
             {
-                left += 1;
+                l += 1;
             }
-            else if (!char.IsLetter(chars[right]))
+            else if (!char.IsLetter(buf[r]))
             {
-                right -= 1;
+                r -= 1;
             }
             else
             {
-                var tmp = chars[left];
-                chars[left] = chars[right];
-                chars[right] = tmp;
-                left += 1;
-                right -= 1;
+                (buf[l], buf[r]) = (buf[r], buf[l]);
+                l += 1;
+                r -= 1;
             }
         }
 
-        return new string(chars);
+        return new string(buf);
     }
 }
