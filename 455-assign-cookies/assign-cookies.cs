@@ -1,15 +1,15 @@
 public class Solution
 {
-    public int FindContentChildren(int[] g, int[] s)
+    public int FindContentChildren(int[] children, int[] cookies)
     {
-        Array.Sort(g);
-        Array.Sort(s);
+        Array.Sort(children);
+        Array.Sort(cookies);
 
         var child = 0;
 
-        foreach (var cookie in s)
+        foreach (var cookie in cookies)
         {
-            if (child < g.Length && g[child] <= cookie)
+            if (child < children.Length && children[child] <= cookie)
             {
                 child += 1;
             }
