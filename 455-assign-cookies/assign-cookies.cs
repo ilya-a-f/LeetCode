@@ -2,23 +2,19 @@ public class Solution
 {
     public int FindContentChildren(int[] g, int[] s)
     {
-        var enum1 = g.OrderBy(g => g).GetEnumerator();
-        var enum2 = s.OrderBy(s => s).GetEnumerator();
-        var hasNext1 = enum1.MoveNext();
-        var hasNext2 = enum2.MoveNext();
-        var result = 0;
+        Array.Sort(g);
+        Array.Sort(s);
 
-        while (hasNext1 && hasNext2)
+        var child = 0;
+
+        foreach (var cookie in s)
         {
-            if (enum1.Current <= enum2.Current)
+            if (child < g.Length && g[child] <= cookie)
             {
-                result += 1;
-                hasNext1 = enum1.MoveNext();
+                child += 1;
             }
-            
-            hasNext2 = enum2.MoveNext();
         }
 
-        return result;        
+        return child;
     }
 }
