@@ -5,12 +5,10 @@ public class Solution
         var freq = new Dictionary<int, int>();
 
         var _ = nums
-            .OrderBy(num => num)
-            .Aggregate(0, (acc, num) =>
-            {
-                freq.TryAdd(num, acc);
-                return acc + 1;
-            });
+            .GroupBy(num => num)
+            .OrderBy(gr => gr.Key)
+            .Aggregate(0, (acc, gr) =>
+                (freq[gr.Key] = acc) + gr.Count());
 
         return nums.Select(num => freq[num]).ToArray();
     }
