@@ -2,16 +2,12 @@ public class Solution
 {
     public int[] SmallerNumbersThanCurrent(int[] nums)
     {
-        var sum = 0;
-        var freq = nums
+        var freq = new Dictionary<int, int>();
+
+        var _ = nums
             .GroupBy(num => num)
             .OrderBy(g => g.Key)
-            .ToDictionary(g => g.Key, g =>
-            {
-                var tmp = sum;
-                sum += g.Count();
-                return tmp;
-            });
+            .Aggregate(0, (acc, g) => (freq[g.Key] = acc) + g.Count());
 
         return nums.Select(num => freq[num]).ToArray();
     }
