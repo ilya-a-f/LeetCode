@@ -7,7 +7,8 @@ public class Solution
         var _ = nums
             .GroupBy(num => num)
             .OrderBy(g => g.Key)
-            .Aggregate(0, (acc, g) => (freq[g.Key] = acc) + g.Count());
+            .Aggregate(0, (acc, g) =>
+                (freq[g.Key] = acc) + g.Count());
 
         return nums.Select(num => freq[num]).ToArray();
     }
