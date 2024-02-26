@@ -6,7 +6,7 @@ public class Solution
 
         var _ = nums
             .OrderBy(num => num)
-            .Aggregate(0, (acc, num) => freq.TryAdd(num, acc) ? acc + 1 : acc + 1);
+            .Aggregate(0, (acc, num) => { freq.TryAdd(num, acc); return acc + 1; });
 
         return nums.Select(num => freq[num]).ToArray();
     }
