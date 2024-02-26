@@ -1,15 +1,13 @@
-public class Solution
-{
-    public int[] SmallerNumbersThanCurrent(int[] nums)
+public class Solution {
+    public int[] SmallerNumbersThanCurrent(int[] nums) 
     {
-        var freq = new Dictionary<int, int>();
+        var m=-1;
+        var dict = new Dictionary<int,int>(); 
 
-        var _ = nums
-            .GroupBy(num => num)
-            .OrderBy(g => g.Key)
-            .Aggregate(0, (acc, g) =>
-                (freq[g.Key] = acc) + g.Count());
+        var ls = nums.OrderBy(x=>x).ToList();
 
-        return nums.Select(num => freq[num]).ToArray();
+        foreach(var i in ls) dict.TryAdd(i,++m);  
+
+        return nums.Select(x=>dict[x]).ToArray();
     }
 }
