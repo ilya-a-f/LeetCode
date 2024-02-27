@@ -2,17 +2,23 @@ public class Solution
 {
     public int CountNegatives(int[][] grid)
     {
+        var m = grid.Length;
+        var n = grid[0].Length;
+        var col = 0;
+        var row = m - 1;
         var result = 0;
-        var col = grid[0].Length;
 
-        foreach (var row in grid)
+        while (col < n && row >= 0)
         {
-            while (col > 0 && row[col - 1] < 0)
+            if (grid[row][col] < 0)
             {
-                col -= 1;
+                result += n - col;
+                row -= 1;
             }
-
-            result += row.Length - col;
+            else
+            {
+                col += 1;
+            }
         }
 
         return result;
