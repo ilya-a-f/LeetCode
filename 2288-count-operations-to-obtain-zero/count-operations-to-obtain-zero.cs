@@ -1,15 +1,5 @@
 public class Solution
 {
-    public int CountOperations(int num1, int num2, int count = 0)
-    {
-        if (num1 == 0 || num2 == 0)
-        {
-            return count;
-        }
-
-        var max = Math.Max(num1, num2);
-        var min = Math.Min(num1, num2);
-
-        return CountOperations(min, max - min, count + 1);
-    }
+    public int CountOperations(int num1, int num2, int count = 0) => num1 != 0 && num2 != 0 ?
+        CountOperations(Math.Min(num1, num2), Math.Abs(num1 - num2), count + 1) : count;
 }
