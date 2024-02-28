@@ -2,13 +2,10 @@ public class Solution
 {
     public int[] FindArray(int[] pref)
     {
-        var xor = 0;
+        var x = 0;
 
         foreach (ref var p in pref.AsSpan())
-        {
-            p ^= xor;
-            xor ^= p;
-        }
+            x ^= p ^= x;
 
         return pref;
     }
