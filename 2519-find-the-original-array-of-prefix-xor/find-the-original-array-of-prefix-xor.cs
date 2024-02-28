@@ -4,7 +4,7 @@ public class Solution
     {
         var xor = 0;
 
-        foreach (ref int p in pref.AsSpan())
+        foreach (ref var p in pref.AsSpan())
         {
             p ^= xor;
             xor ^= p;
