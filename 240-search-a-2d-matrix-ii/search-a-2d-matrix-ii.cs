@@ -2,30 +2,20 @@ public class Solution
 {
     public bool SearchMatrix(int[][] matrix, int target)
     {
-        var m = matrix.Length;
-        var n = matrix[0].Length;
-
-        var row = m - 1;
+        var found = false;
+        var row = matrix.Length - 1;
         var col = 0;
 
-        while (row >= 0 && col < n)
+        while (row >= 0 && col < matrix[0].Length && !found)
         {
-            var cur = matrix[row][col];
-
-            if (cur == target)
+            (row, col, found) = matrix[row][col] switch
             {
-                return true;
-            }
-            else if (cur > target)
-            {
-                row -= 1;
-            }
-            else // cur < target
-            {
-                col += 1;
-            }
+                var cur when cur == target => (row, col, found: true),
+                var cur when cur > target => (row - 1, col, found: false),
+                var cur when cur < target => (row, col + 1, found: false),
+            };
         }
 
-        return false;
+        return found;
     }
 }
