@@ -4,7 +4,6 @@ public class Solution
     Dictionary<char, char> map2 = new();
 
     public bool IsIsomorphic(string s, string t) =>
-        s.Zip(t).Distinct().Count() == s.Distinct().Count() &&
-        s.Distinct().Count() == t.Distinct().Count();
+        s.Select(a => s.IndexOf(a)).SequenceEqual(t.Select(b => t.IndexOf(b)));
 
 }
