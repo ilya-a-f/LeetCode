@@ -3,7 +3,7 @@ public class Solution
     Dictionary<char, char> map1 = new();
     Dictionary<char, char> map2 = new();
 
-    public bool IsIsomorphic(string s, string t) =>
-        s.Select(a => s.IndexOf(a)).SequenceEqual(t.Select(b => t.IndexOf(b)));
-
+    public bool IsIsomorphic(string s, string t) => s.Zip(t).All(c =>
+        (map1.TryAdd(c.First, c.Second) || map1[c.First] == c.Second) &&
+        (map2.TryAdd(c.Second, c.First) || map2[c.Second] == c.First));
 }
