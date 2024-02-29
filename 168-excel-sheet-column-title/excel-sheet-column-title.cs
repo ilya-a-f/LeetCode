@@ -3,17 +3,16 @@ public class Solution
     public string ConvertToTitle(int columnNumber)
     {
         var size = 'Z' - 'A' + 1;
-        var buff = new List<char>();
+        var buff = new StringBuilder();
 
         while (columnNumber > 0)
         {
-            var q = (columnNumber - 1) / size;
-            var letter = 'A' - 1 + (columnNumber - q * size);
-            buff.Add((char)letter);
-            columnNumber = q;
+            var q = ((long)columnNumber + size - 1) / size - 1;
+            var d = (columnNumber - q * size) + ('A' - 1);
+            buff.Insert(0, (char)d);
+            columnNumber = (int)q;
         }
 
-        buff.Reverse();
-        return string.Concat(buff);
+        return buff.ToString();
     }
 }
