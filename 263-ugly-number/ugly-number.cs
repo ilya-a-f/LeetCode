@@ -1,11 +1,11 @@
 public class Solution
 {
-    public bool IsUgly(int n)
+    public bool IsUgly(int n) => n switch
     {
-        if (n == 0) return false;
-        while (n % 2 == 0) n /= 2;
-        while (n % 3 == 0) n /= 3;
-        while (n % 5 == 0) n /= 5;
-        return n == 1;
-    }
+        _ when n     == 0 => false,
+        _ when n % 2 == 0 => IsUgly(n / 2),
+        _ when n % 3 == 0 => IsUgly(n / 3),
+        _ when n % 5 == 0 => IsUgly(n / 5),
+        _ => n == 1,
+    };
 }
