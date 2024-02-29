@@ -7,10 +7,10 @@ public class Solution
 
         while (columnNumber > 0)
         {
-            var q = ((long)columnNumber + size - 1) / size - 1;
-            var d = (columnNumber - q * size) + ('A' - 1);
+            var q = (columnNumber - 1) / size;
+            var d = (columnNumber - q * size) + 'A' - 1;
             buff.Insert(0, (char)d);
-            columnNumber = (int)q;
+            columnNumber = q;
         }
 
         return buff.ToString();
