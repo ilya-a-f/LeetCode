@@ -2,10 +2,7 @@ public class Solution
 {
     public int CountStudents(int[] students, int[] sandwiches)
     {
-        // var queue = new int[2];
-
-        Span<int> queue = stackalloc int [2];
-
+        var queue = new int[2];
 
         foreach (var student in students)
             queue[student] += 1;
@@ -16,6 +13,6 @@ public class Solution
             else
                 queue[sandwich] -= 1;
 
-        return queue[0] + queue[1];
+        return queue.Sum();
     }
 }
