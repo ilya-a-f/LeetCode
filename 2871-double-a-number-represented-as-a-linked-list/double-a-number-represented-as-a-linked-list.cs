@@ -2,17 +2,17 @@ public class Solution
 {
     public ListNode DoubleIt(ListNode head)
     {
-        var result = new ListNode();
-        var prev = result;
+        var node = new ListNode(0, head);
+        var prev = node;
 
         while (head != null)
         {
             prev.val += head.val * 2 / 10;
-            prev.next = new(head.val * 2 % 10);
-            prev = prev.next;
+            head.val  = head.val * 2 % 10;
+            prev = head;
             head = head.next;
         }
 
-        return result.val == 0 ? result.next : result;
+        return node.val == 0 ? node.next : node;
     }
 }
