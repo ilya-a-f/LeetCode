@@ -4,6 +4,9 @@ public class Solution
     {
         var queue = new int[2];
 
+        Span<int> bar = stackalloc int [10];
+
+
         foreach (var student in students)
             queue[student] += 1;
 
