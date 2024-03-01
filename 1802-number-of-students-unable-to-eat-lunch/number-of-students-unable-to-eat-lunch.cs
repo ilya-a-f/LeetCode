@@ -13,6 +13,6 @@ public class Solution
             else
                 queue[sandwich] -= 1;
 
-        return queue[0] + queue[1];
+        return queue.Sum();
     }
 }
