@@ -21,13 +21,13 @@ public class Solution
         return result;
     }
 
-    public IEnumerable<ListNode> Enumerate(ListNode head)
+    public IEnumerable<ListNode> Enumerate(ListNode node)
     {
-        while (head is not null)
+        while (node is not null)
         {
-            var next = head.next;
-            yield return head;
-            head = next;
+            var next = node.next;
+            yield return node;
+            node = next;
         }
     }
 }
