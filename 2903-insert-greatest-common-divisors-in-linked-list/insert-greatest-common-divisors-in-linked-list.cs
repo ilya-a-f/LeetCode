@@ -16,7 +16,7 @@ public class Solution
 
     public IEnumerable<ListNode> Enumerate(ListNode node)
     {
-        while (node is not null)
+        while (node != null)
         {
             var next = node.next;
             yield return node;
