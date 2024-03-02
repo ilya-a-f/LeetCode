@@ -7,10 +7,8 @@ public class Solution
         while (node.next != null)
         {
             var val = gcd(node.val, node.next.val);
-
-            var next = node.next;
             node.next = new(val, node.next);
-            node = next;
+            node = node.next.next;
         }
 
         return head;
