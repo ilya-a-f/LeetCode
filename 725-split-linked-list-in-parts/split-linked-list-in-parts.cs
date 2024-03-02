@@ -25,9 +25,8 @@ public class Solution
     {
         while (node is not null)
         {
-            var next = node.next;
             yield return node;
-            node = next;
+            node = node.next;
         }
     }
 }
