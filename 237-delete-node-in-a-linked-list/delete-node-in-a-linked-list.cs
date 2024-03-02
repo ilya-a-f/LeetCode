@@ -2,8 +2,7 @@ public class Solution
 {
     public void DeleteNode(ListNode node)
     {
-        var next = node.next;
-        node.val = next.val;
-        node.next = next.next;
+        node.val = node.next.val;
+        node.next = node.next.next;
     }
 }
