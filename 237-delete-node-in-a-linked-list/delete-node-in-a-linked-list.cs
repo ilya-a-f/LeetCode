@@ -2,14 +2,8 @@ public class Solution
 {
     public void DeleteNode(ListNode node)
     {
-        ref var curr = ref node;
-
-        while (curr.next != null)
-        {
-            curr.val = curr.next.val;
-            curr = ref curr.next;
-        }
-
-        curr = null;
+        var next = node.next;
+        node.val = next.val;
+        node.next = next.next;
     }
 }
