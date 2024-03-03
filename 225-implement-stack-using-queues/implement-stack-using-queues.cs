@@ -6,7 +6,7 @@ public class MyStack
     {
         queue.Enqueue(x);
 
-        for (var i = queue.Count; i > 1; i--)
+        for (var i = 1; i < queue.Count; i += 1)
         {
             var item = queue.Dequeue();
             queue.Enqueue(item);
