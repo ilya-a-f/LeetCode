@@ -5,11 +5,11 @@ public class Solution
         var result =
             from c in s
             group c by c into gr
-            let ch = gr.Key
-            let count = gr.Count()
-            orderby count descending, ch
-            select new string(ch, count);
+            let chr = gr.Key
+            let cnt = gr.Count()
+            orderby cnt descending, chr
+            select new string(chr, cnt);
 
-        return string.Concat(result);        
+        return new StringBuilder().AppendJoin("", result).ToString();
     }
 }
