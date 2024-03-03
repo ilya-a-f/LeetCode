@@ -9,6 +9,6 @@ public class Solution
             orderby n descending
             from c in g select c;
 
-        return string.Concat(result);
+        return new string(result.ToArray());
     }
 }
