@@ -2,24 +2,23 @@ public class Solution
 {
     public ListNode MergeNodes(ListNode head)
     {
-        var result = null as ListNode;
-        ref var last = ref result;
-        var node = head.next;
         var sum = 0;
+        var tail = head;
+        var curr = head.next;
 
-        while (node != null)
+        while (curr != null)
         {
-            if (node.val == 0)
+            if (curr.val == 0)
             {
-                last = new(sum);
-                last = ref last.next;
+                tail.next = new(sum);
+                tail = tail.next;
                 sum = 0;
             }
 
-            sum += node.val;
-            node = node.next;
+            sum += curr.val;
+            curr = curr.next;
         }
 
-        return result;
+        return head.next;
     }
 }
