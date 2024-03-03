@@ -14,8 +14,8 @@ public class Solution
                 buf.Append('-');
             }
 
-            buf.Append(chr);
             idx += 1;
+            buf.Append(chr);
         }
 
         return buf.ToString();
