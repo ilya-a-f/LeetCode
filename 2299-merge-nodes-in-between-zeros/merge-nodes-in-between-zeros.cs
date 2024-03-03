@@ -2,11 +2,11 @@ public class Solution
 {
     public ListNode MergeNodes(ListNode head)
     {
+        var sum = 0;
         var result = null as ListNode;
         ref var last = ref result;
-        var sum = 0;
 
-        foreach (var node in Enumerate(head))
+        foreach (var node in Enumerate(head).Skip(1))
         {
             if (node.val != 0)
             {
@@ -20,7 +20,7 @@ public class Solution
             }
         }
 
-        return result.next;
+        return result;
     }
 
     public IEnumerable<ListNode> Enumerate(ListNode node)
