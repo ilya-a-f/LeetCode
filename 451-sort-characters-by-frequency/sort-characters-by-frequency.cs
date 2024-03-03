@@ -5,9 +5,8 @@ public class Solution
         var result =
             from c in s
             group c by c into g
-            let n = g.Count()
-            orderby n descending
-            select new string(g.Key, n);
+            orderby g.Count() descending
+            select new string(g.Key, g.Count());
 
         return string.Concat(result);
     }
