@@ -4,11 +4,10 @@ public class Solution
     {
         var result =
             from c in s
-            group c by c into gr
-            let count = gr.Count()
-            orderby count descending
-            from ch in gr
-            select ch;
+            group c by c into g
+            let n = g.Count()
+            orderby n descending
+            from c in g select c;
 
         return string.Concat(result);
     }
