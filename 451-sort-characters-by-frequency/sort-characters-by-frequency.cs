@@ -7,7 +7,7 @@ public class Solution
             group c by c into g
             let n = g.Count()
             orderby n descending
-            from c in g select c;
+            select new string(g.Key, n);
 
         return string.Concat(result);
     }
