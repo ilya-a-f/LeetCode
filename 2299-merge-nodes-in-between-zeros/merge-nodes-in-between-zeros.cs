@@ -6,7 +6,7 @@ public class Solution
         ref var last = ref result;
         var sum = 0;
 
-        foreach (var node in Enumerate(head.next))
+        foreach (var node in Enumerate(head))
         {
             if (node.val != 0)
             {
@@ -20,7 +20,7 @@ public class Solution
             }
         }
 
-        return result;
+        return result.next;
     }
 
     public IEnumerable<ListNode> Enumerate(ListNode node)
