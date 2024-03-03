@@ -2,11 +2,12 @@ public class Solution
 {
     public ListNode MergeNodes(ListNode head)
     {
-        var sum = 0;
         var result = null as ListNode;
         ref var last = ref result;
+        var node = head.next;
+        var sum = 0;
 
-        for (var node = head.next; node != null; node = node.next)
+        while (node != null)
         {
             if (node.val == 0)
             {
@@ -14,10 +15,9 @@ public class Solution
                 last = ref last.next;
                 sum = 0;
             }
-            else
-            {
-                sum += node.val;
-            }
+
+            sum += node.val;
+            node = node.next;
         }
 
         return result;
