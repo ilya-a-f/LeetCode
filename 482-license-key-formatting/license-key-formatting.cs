@@ -2,23 +2,19 @@ public class Solution
 {
     public string LicenseKeyFormatting(string s, int k)
     {
-        var idx = 0;
+        var str = from c in s where c != '-' select char.ToUpper(c);
         var buf = new StringBuilder();
-        var len = s.Count(c => c != '-');
+        var len = str.Count();
+        var idx = 0;
 
-        foreach (var c in s)
+        foreach (var chr in str)
         {
-            if (c == '-')
-            {
-                continue;
-            }
-
             if (idx != 0 && (len - idx) % k == 0)
             {
                 buf.Append('-');
             }
 
-            buf.Append(char.ToUpper(c));
+            buf.Append(chr);
             idx += 1;
         }
 
