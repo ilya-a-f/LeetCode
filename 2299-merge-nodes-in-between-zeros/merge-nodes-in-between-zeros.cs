@@ -6,29 +6,20 @@ public class Solution
         var result = null as ListNode;
         ref var last = ref result;
 
-        foreach (var node in Enumerate(head).Skip(1))
+        for (var node = head.next; node != null; node = node.next)
         {
-            if (node.val != 0)
-            {
-                sum += node.val;
-            }
-            else
+            if (node.val == 0)
             {
                 last = new(sum);
                 last = ref last.next;
                 sum = 0;
             }
+            else
+            {
+                sum += node.val;
+            }
         }
 
         return result;
-    }
-
-    public IEnumerable<ListNode> Enumerate(ListNode node)
-    {
-        while (node is not null)
-        {
-            yield return node;
-            node = node.next;
-        }
     }
 }
