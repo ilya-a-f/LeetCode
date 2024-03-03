@@ -2,25 +2,21 @@ public class Solution
 {
     public ListNode RemoveNthFromEnd(ListNode head, int n)
     {
-        var nodes = Enumerate(head);
-        var count = nodes.Count();
-        ref var node = ref head;
+        ref var node1 = ref head;
+        ref var node2 = ref head;
 
-        for (var i = 0; i < count - n; i++)
+        while (node1 is not null)
         {
-            node = ref node.next;
+            node1 = ref node1.next;
+            node2 = ref node2.next;
+
+            if ((n -= 1) == 0)
+            {
+                node2 = ref head;
+            }
         }
 
-        node = node.next;
+        node2 = node2.next;
         return head;
-    }
-
-    public IEnumerable<ListNode> Enumerate(ListNode node)
-    {
-        while (node is not null)
-        {
-            yield return node;
-            node = node.next;
-        }
     }
 }
