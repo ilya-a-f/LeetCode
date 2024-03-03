@@ -3,12 +3,12 @@ public class Solution
     public int SimilarPairs(string[] words)
     {
         var result =
-            from word1 in words
-            let letters1 = word1.ToHashSet()
-            from word2 in words
-            where !letters1.SetEquals(word2)
+            from i in Enumerable.Range(0, words.Length)
+            let word1 = words[i].ToHashSet()
+            from word2 in words[(i+1)..]
+            where word1.SetEquals(word2)
             select (word1, word2);
 
-        return (words.Length * (words.Length - 1) - result.Count()) / 2;
+        return result.Count();
     }
 }
