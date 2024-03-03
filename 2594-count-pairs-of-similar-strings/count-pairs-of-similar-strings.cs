@@ -1,6 +1,14 @@
 public class Solution
 {
-    public int SimilarPairs(string[] words) => words
-        .GroupBy(w => w.Aggregate(0, (acc, c) => acc |= 1 << c))
-        .Sum(g => g.Count() * (g.Count() - 1) / 2);
+    public int SimilarPairs(string[] words)
+    {
+        var result =
+            from word in words
+            let mask = word.Aggregate(0, (mask, ch) => mask |= 1 << ch)
+            group word by mask into gr
+            let count = gr.Count()
+            select count * (count - 1) / 2;
+
+        return result.Sum();
+    }
 }
