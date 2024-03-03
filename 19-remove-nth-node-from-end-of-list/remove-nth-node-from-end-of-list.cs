@@ -2,20 +2,21 @@ public class Solution
 {
     public ListNode RemoveNthFromEnd(ListNode head, int n)
     {
-        ref var node1 = ref head;
-        ref var node2 = ref head;
+        ref var fast = ref head;
+        ref var slow = ref head;
 
-        while (node1 is not null)
+        while (fast != null)
         {
-            node1 = ref node1.next;
+            fast = ref fast.next;
+            slow = ref slow.next;
 
-            if ((n -= 1) < 0)
+            if ((n -= 1) == 0)
             {
-                node2 = ref node2.next;
+                slow = ref head;
             }
         }
 
-        node2 = node2.next;
+        slow = slow.next;
         return head;
     }
 }
