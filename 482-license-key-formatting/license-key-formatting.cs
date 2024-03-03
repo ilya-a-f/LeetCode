@@ -5,17 +5,17 @@ public class Solution
         var str = from c in s where c != '-' select char.ToUpper(c);
         var buf = new StringBuilder();
         var len = str.Count();
-        var idx = 0;
+        var cnt = 0;
 
         foreach (var chr in str)
         {
-            if (idx != 0 && (len - idx) % k == 0)
+            if (cnt != 0 && (len - cnt) % k == 0)
             {
                 buf.Append('-');
             }
 
-            idx += 1;
             buf.Append(chr);
+            cnt += 1;
         }
 
         return buf.ToString();
