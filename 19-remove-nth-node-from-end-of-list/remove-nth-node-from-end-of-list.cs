@@ -8,11 +8,10 @@ public class Solution
         while (node1 is not null)
         {
             node1 = ref node1.next;
-            node2 = ref node2.next;
 
-            if ((n -= 1) == 0)
+            if ((n -= 1) < 0)
             {
-                node2 = ref head;
+                node2 = ref node2.next;
             }
         }
 
