@@ -3,22 +3,16 @@ public class Solution
     public string MergeAlternately(string word1, string word2)
     {
         var result = new StringBuilder(word1.Length + word2.Length);
-        var i = 0;
+        var length = Math.Min(word1.Length, word2.Length);
 
-        while (i < word1.Length || i < word2.Length)
+        for (var i = 0; i < length; i++)
         {
-            if (i < word1.Length)
-            {
-                result.Append(word1[i]);
-            }
-
-            if (i < word2.Length)
-            {
-                result.Append(word2[i]);
-            }
-
-            i += 1;
+            result.Append(word1[i]);
+            result.Append(word2[i]);
         }
+
+        result.Append(word1[length..]);
+        result.Append(word2[length..]);
 
         return result.ToString();
     }
