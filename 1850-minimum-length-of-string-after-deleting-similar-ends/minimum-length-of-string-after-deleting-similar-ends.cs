@@ -14,7 +14,7 @@ public class Solution
 
             var ch = s[left];
 
-            while (left < right && s[left] == ch)
+            while (left <= right && s[left] == ch)
             {
                 left += 1;
             }
