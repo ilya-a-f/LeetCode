@@ -1,25 +1,10 @@
 public class Solution
 {
-    public int MinimumLength(string s)
+    public int MinimumLength(ReadOnlySpan<char> s) => s switch
     {
-        var left = 0;
-        var right = s.Length - 1;
-
-        while (left < right && s[left] == s[right])
-        {
-            var ch = s[left];
-
-            while (left <= right && s[left] == ch)
-            {
-                left += 1;
-            }
-
-            while (left <= right && s[right] == ch)
-            {
-                right -= 1;
-            }                        
-        }
-
-        return right - left + 1;
-    }
+        _ when s.Length == 0 => 0,
+        _ when s.Length == 1 => 1,
+        [var _1, .., var _2] when _1 == _2 => MinimumLength(s.Trim(_1)),
+        _ => s.Length,
+    };
 }
