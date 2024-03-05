@@ -5,13 +5,8 @@ public class Solution
         var left = 0;
         var right = s.Length - 1;
 
-        while (left < right)
+        while (left < right && s[left] == s[right])
         {
-            if (s[left] != s[right])
-            {
-                break;                
-            }
-
             var ch = s[left];
 
             while (left <= right && s[left] == ch)
