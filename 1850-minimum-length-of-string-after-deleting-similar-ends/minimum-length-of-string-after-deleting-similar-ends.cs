@@ -1,8 +1,5 @@
 public class Solution
 {
-    public int MinimumLength(ReadOnlySpan<char> s) => s switch
-    {
-        [var a, .., var z] when a == z => MinimumLength(s.Trim(a)),
-        _ => s.Length,
-    };
+    public int MinimumLength(ReadOnlySpan<char> s) =>
+        s is [var a, .., var z] && a == z ? MinimumLength(s.Trim(a)) : s.Length;
 }
