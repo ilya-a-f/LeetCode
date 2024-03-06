@@ -2,7 +2,7 @@ public class Solution
 {
     public string BestHand(int[] ranks, char[] suits) =>
     (
-        suits.GroupBy(r => r).Max(g => g.Count()),
+        suits.GroupBy(s => s).Max(g => g.Count()),
         ranks.GroupBy(r => r).Max(g => g.Count())
     )
     switch
