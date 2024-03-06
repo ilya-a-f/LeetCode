@@ -2,14 +2,14 @@ public class Solution
 {
     public string BestHand(int[] ranks, char[] suits) =>
     (
-        suits.GroupBy(s => s).Max(g => g.Count()),
-        ranks.GroupBy(r => r).Max(g => g.Count())
+        ranks.GroupBy(r => r).Max(g => g.Count()),
+        suits.GroupBy(s => s).Max(g => g.Count())
     )
     switch
     {
-        (5, _) => "Flush",
-        (_, >= 3) => "Three of a Kind",
-        (_, 2) => "Pair",
-        (_, 1) => "High Card",
+        (_, 5) => "Flush",
+        (>= 3, _) => "Three of a Kind",
+        (2, _) => "Pair",
+        (1, _) => "High Card",
     };
 }
