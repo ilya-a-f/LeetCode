@@ -1,16 +1,16 @@
 public class Solution
 {
-    public string BestHand(int[] ranks, char[] suits)
+    public string BestHand(int[] ranks, char[] suits) =>
+    (
+        suits.Distinct().Count(),
+        ranks.GroupBy(r => r).Max(g => g.Count())
+    )
+    switch
     {
-        var suitsNum = suits.Distinct().Count();
-        var sameRank = ranks.GroupBy(r => r).Max(g => g.Count());
-
-        return (suitsNum, sameRank) switch
-        {
-            (1, _) => "Flush",
-            (_, 3) or (_, 4) => "Three of a Kind",
-            (_, 2) => "Pair",
-            (_, _) => "High Card",
-        };
-    }
+        (1, _) => "Flush",
+        (_, 4) => "Three of a Kind",
+        (_, 3) => "Three of a Kind",
+        (_, 2) => "Pair",
+        (_, _) => "High Card",
+    };
 }
