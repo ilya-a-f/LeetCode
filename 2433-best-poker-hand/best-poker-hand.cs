@@ -8,8 +8,7 @@ public class Solution
     switch
     {
         (1, _) => "Flush",
-        (_, 4) => "Three of a Kind",
-        (_, 3) => "Three of a Kind",
+        (_, 4 or 3) => "Three of a Kind",
         (_, 2) => "Pair",
         (_, 1) => "High Card",
     };
