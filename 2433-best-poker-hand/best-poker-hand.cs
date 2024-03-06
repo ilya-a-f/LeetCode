@@ -11,6 +11,6 @@ public class Solution
         (_, 4) => "Three of a Kind",
         (_, 3) => "Three of a Kind",
         (_, 2) => "Pair",
-        (_, _) => "High Card",
+        (_, 1) => "High Card",
     };
 }
