@@ -1,14 +1,11 @@
 public class Solution
 {
-    public string SortSentence(string s)
-    {
-        var result =
-            from w in s.Split()
-            let word = w[..^1]
-            let pos = w[^1..]
-            orderby pos
-            select word;
+    public string SortSentence(string s) =>
+        string.Join(" ", from w in s.Split() orderby w[^1..] select w[..^1]);
 
-        return string.Join(" ", result);
-    }
+        /*
+
+        string.Join(" ", s.Split().OrderBy(w => w[^1]).Select(w => w[..^1]));
+        string.Join(" ", from w in s.Split() orderby w[^1..] select w[..^1]);
+        */
 }
