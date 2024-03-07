@@ -2,16 +2,14 @@ public class Solution
 {
     public int[][] Transpose(int[][] matrix)
     {
-        var result =
-            from col in Enumerable.Range(0, matrix[0].Length)
-            select GetColumn(matrix, col).ToArray();
+        return Enumerable.Range(0, matrix[0].Length)
+            .Select(col => GetColumn(col).ToArray())
+            .ToArray();
 
-        return result.ToArray();
-    }
-
-    public IEnumerable<int> GetColumn(int[][] matrix, int col)
-    {
-        foreach (var row in matrix)
-            yield return row[col];
+        IEnumerable<int> GetColumn(int col)
+        {
+            foreach (var row in matrix)
+                yield return row[col];
+        }
     }
 }
