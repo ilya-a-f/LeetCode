@@ -4,11 +4,12 @@ public class Solution
     {
         var span = s.AsSpan();
         var count = span.Count(' ');
-        var result = new StringBuilder(s.Length);
-        var ranges = (Span<Range>)stackalloc Range[count + 1];
+        Span<Range> ranges = stackalloc Range[count + 1];
 
         span.Split(ranges, ' ');
         ranges.Sort((r1, r2) => s[r1.End.Value - 1] - s[r2.End.Value - 1]);
+
+        var result = new StringBuilder(span.Length);
 
         foreach (var range in ranges)
         {
