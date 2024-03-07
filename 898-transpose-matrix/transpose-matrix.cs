@@ -1,10 +1,13 @@
 public class Solution
 {
-    public int[][] Transpose(int[][] matrix) =>
-        Enumerable.Range(0, matrix.First().Length)
-            .Select(col => GetColumn(matrix, col).ToArray())
-            .ToArray();
+    public int[][] Transpose(int[][] matrix)
+    {
+        var result =
+            from col in Enumerable.Range(0, matrix[0].Length)
+            select GetColumn(matrix, col).ToArray();
 
+        return result.ToArray();
+    }
 
     public IEnumerable<int> GetColumn(int[][] matrix, int col)
     {
