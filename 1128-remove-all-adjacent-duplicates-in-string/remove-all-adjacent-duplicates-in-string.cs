@@ -1,5 +1,7 @@
 public class Solution
 {
     public string RemoveDuplicates(string s) => s
-        .Aggregate("", (acc, c) => acc.Length > 0 && acc[^1] == c ? acc[..^1] : acc + c);
+        .Aggregate(new StringBuilder(), (sb, c) =>
+            sb.Length > 0 && sb[^1] == c ? sb.Remove(sb.Length - 1, 1) : sb.Append(c))
+        .ToString();
 }
