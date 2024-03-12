@@ -1,5 +1,5 @@
 public class Solution
 {
-    public int[][] MatrixReshape(int[][] mat, int r, int c) =>
-        mat.Length*mat[0].Length == r*c ? mat.SelectMany(w => w).Chunk(c).ToArray() : mat;
+    public int[][] MatrixReshape(int[][] m, int r, int c) =>
+        m.Length * m[0].Length == r * c ? m.SelectMany(w => w).Chunk(c).ToArray() : m;
 }
