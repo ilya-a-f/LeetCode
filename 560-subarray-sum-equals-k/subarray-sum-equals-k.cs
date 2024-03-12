@@ -2,21 +2,19 @@ public class Solution
 {
     public int SubarraySum(int[] nums, int k)
     {
-        var result = 0;
+        var sums = new int[nums.Length + 1];
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var sum = 0;
+            sums[i + 1] = nums[i] + sums[i];
+        }
 
-            for (var j = i; j < nums.Length; j++)
-            {
-                sum += nums[j];
+        var result = 0;
 
-                if (sum == k)
-                {
-                    result += 1;
-                }
-            }
+        for (var i = 0; i < nums.Length; i++)
+        for (var j = i + 1; j <= nums.Length; j++)
+        {
+            result += (sums[j] - sums[i] == k) ? 1 : 0;
         }
 
         return result;
