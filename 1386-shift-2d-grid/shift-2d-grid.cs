@@ -6,11 +6,9 @@ public class Solution
         var n = grid[0].Length;
         k %= m * n;
 
-        var elements = Elements().ToList();
-
-        return elements
+        return Elements()
             .TakeLast(k)
-            .Concat(elements.SkipLast(k))
+            .Concat(Elements().SkipLast(k))
             .Chunk(n)
             .ToList<IList<int>>();
 
