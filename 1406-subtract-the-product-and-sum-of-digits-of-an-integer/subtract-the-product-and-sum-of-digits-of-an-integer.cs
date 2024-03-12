@@ -2,17 +2,17 @@ public class Solution
 {
     public int SubtractProductAndSum(int n)
     {
-        var product = 1;
-        var sum = 0;
+        var prod = Digits(n).Aggregate(1, (agg, n) => agg * n);
+        var sum  = Digits(n).Aggregate(0, (agg, n) => agg + n);
+        return prod - sum;
+    }
 
+    public IEnumerable<int> Digits(int n)
+    {
         while (n > 0)
         {
-            var digit = n % 10;
-            product *= digit;
-            sum += digit;
+            yield return n % 10;
             n /= 10;
         }
-
-        return product - sum;
     }
 }
