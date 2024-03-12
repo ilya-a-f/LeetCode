@@ -7,13 +7,17 @@ public class Solution
 
     public IEnumerable<int> PrimeFactors(int num)
     {
-        for (var i = 2; num != 1; i += 1)
+        var div = 2;
+
+        while (num != 1)
         {
-            while (num % i == 0)
+            while (num % div == 0)
             {
-                yield return i;
-                num /= i;
+                yield return div;
+                num /= div;
             }
+
+            div += 1;
         }
     }
 }
