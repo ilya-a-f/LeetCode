@@ -7,7 +7,7 @@ public class Solution
 
     public IEnumerable<int> PrimeFactors(int num)
     {
-        for (var i = 2; i * i <= num; i++)
+        for (var i = 2; i * i <= num; i += 1)
         {
             while (num % i == 0)
             {
@@ -17,6 +17,8 @@ public class Solution
         }
 
         if (num > 1)
+        {
             yield return num;
+        }
     }
 }
