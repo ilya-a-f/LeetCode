@@ -1,26 +1,13 @@
 public class Solution
 {
     public IList<IList<int>> ShiftGrid(int[][] grid, int k)
-    {        
-        var m = grid.Length;
-        var n = grid[0].Length;
-        k %= m * n;
-
-        var elements = Elements().ToList();
+    {
+        var elements = grid.SelectMany(row => row).ToList();
 
         return elements
-            .TakeLast(k)
-            .Concat(elements.SkipLast(k))
-            .Chunk(n)
+            .TakeLast(k % elements.Count)
+            .Concat(elements.SkipLast(k % elements.Count))
+            .Chunk(grid[0].Length)
             .ToList<IList<int>>();
-
-        IEnumerable<int> Elements()
-        {
-            for (var i = 0; i < m; i++)
-            for (var j = 0; j < n; j++)
-            {
-                yield return grid[i][j];
-            }
-        }
     }
 }
