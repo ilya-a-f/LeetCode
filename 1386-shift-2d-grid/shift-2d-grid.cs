@@ -6,20 +6,21 @@ public class Solution
         var n = grid[0].Length;
         k %= m * n;
 
-        IEnumerable<int> EnumerateElements()
-        {
-            for (var i = 0; i < m; i++)
-            for (var j = 0; j < n; j++)
-                yield return grid[i][j];
-        }
-
-        var elements = EnumerateElements().ToList();
+        var elements = Elements().ToList();
 
         return elements
             .TakeLast(k)
             .Concat(elements.SkipLast(k))
             .Chunk(n)
-            .Cast<IList<int>>()
-            .ToList();
+            .ToList<IList<int>>();
+
+        IEnumerable<int> Elements()
+        {
+            for (var i = 0; i < m; i++)
+            for (var j = 0; j < n; j++)
+            {
+                yield return grid[i][j];
+            }
+        }
     }
 }
