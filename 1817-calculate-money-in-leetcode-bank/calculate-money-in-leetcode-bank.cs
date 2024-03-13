@@ -2,17 +2,13 @@ public class Solution
 {
     public int TotalMoney(int n)
     {
-        var result = new int[n];
-        result[0] = 1;
+        var result = 0;
 
-        for (var i = 1; i < n; i++)
+        for (var i = 0; i < n; i++)
         {
-            if (i % 7 == 0)
-                result[i] = result[i - 7] + 1;
-            else
-                result[i] = result[i - 1] + 1;
+            result += 1 + (i / 7) + i % 7;
         }
 
-        return result.Sum();
+        return result;
     }
 }
