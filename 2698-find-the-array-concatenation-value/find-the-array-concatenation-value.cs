@@ -5,6 +5,7 @@ public class Solution
         [] => 0,
         [var a] => a,
         [var a, .., var b] =>
-            a * (long)Math.Pow(10, (int)(Math.Log10(b) + 1)) + b + FindTheArrayConcVal(nums[1..^1]),
+            a * (long)Math.Pow(10, (int)Math.Log10(b) + 1) + b +
+            FindTheArrayConcVal(nums[1..^1]),
     };
 }
