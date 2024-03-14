@@ -2,6 +2,6 @@ public class Solution
 {
     public bool MakeEqual(string[] words) => words
         .SelectMany(w => w)
-        .GroupBy(c => c)
-        .All(gr => gr.Count() % words.Length == 0);
+        .GroupBy(c => c, (_, g) => g.Count())
+        .All(n => n % words.Length == 0);
 }
