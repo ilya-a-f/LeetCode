@@ -1,4 +1,4 @@
 public class Solution
 {
-    public int MaximizeSum(int[] nums, int k) => (2 * nums.Max() + k - 1) * k / 2;
+    public int MaximizeSum(int[] nums, int k) => nums.Max() * k + (k - 1) * k / 2;
 }
