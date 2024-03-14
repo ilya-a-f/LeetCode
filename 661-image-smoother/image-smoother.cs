@@ -8,8 +8,8 @@ public class Solution
             let points =
                 from di in Enumerable.Range(i - 1, 3)
                 from dj in Enumerable.Range(j - 1, 3)
-                where di >= 0 && di < img.Length
-                where dj >= 0 && dj < img[0].Length
+                where di >= 0 && di < img.Length &&
+                      dj >= 0 && dj < img[0].Length
                 select img[di][dj]
             select (int)points.Average()
         select rows.ToArray()
