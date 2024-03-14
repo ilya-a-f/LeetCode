@@ -2,7 +2,7 @@ public class Solution
 {
     public int[][] LargestLocal(int[][] grid)
     {
-        int[] delta = [-1, 0, 1 ];
+        var delta = new int[] { -1, 0, 1 };
 
         var result =
             from i in Enumerable.Range(1, grid.Length - 2)
@@ -15,6 +15,6 @@ public class Solution
                 select values.Max()
             select rows.ToArray();
 
-        return result.ToArray();       
+        return result.ToArray();
     }
 }
