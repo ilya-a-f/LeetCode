@@ -1,8 +1,6 @@
 public class Solution
 {
     public int MaximumNumberOfStringPairs(string[] words) => words
-        .Where(word => word != string.Concat(word.Reverse()))
-        .Select(word => string.Concat(word.Reverse()))
-        .Intersect(words)
-        .Count() / 2;
+        .GroupBy(word => string.Concat(word.Order()))
+        .Count(gr => gr.Count() == 2);
 }
