@@ -10,7 +10,8 @@ public class Solution
 
 public static class Extenstions
 {
-    public static IDictionary<int, int> MergeArray(this IDictionary<int, int> dict, int[][] nums)
+    public static IDictionary<int, int> MergeArray(
+        this IDictionary<int, int> dict, int[][] nums)
     {
         foreach (var num in nums)
         {
