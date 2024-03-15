@@ -4,9 +4,7 @@ public class Solution
     (
         from num in nums1.Concat(nums2)
         group num by num[0] into gr
-        let id = gr.Key
-        let val = gr.Sum(num => num[1])
-        orderby id
-        select new[] {id, val}
+        orderby gr.Key
+        select new[] {gr.Key, gr.Sum(num => num[1])}
     ).ToArray();
 }
