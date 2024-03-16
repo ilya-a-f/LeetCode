@@ -4,5 +4,5 @@ public class Solution
         Enumerable.Range(0, num.Length - 2)
             .Select(i => num.Substring(i, 3))
             .Where(s => s[0] == s[1] && s[1] == s[2])
-            .Max() ?? string.Empty;
+            .MaxBy(s => int.Parse(s)) ?? string.Empty;
 }
