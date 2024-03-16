@@ -1,18 +1,22 @@
 public class Solution
 {
-    public string CategorizeBox(int length, int width, int height, int mass)
+    public class Box(int length, int width, int height, int mass)
     {
-        var bulky = length >= 1e4 || width >= 1e4 || height >= 1e4 ||
+        public bool IsBulky =>
+            length >= 1e4 || width >= 1e4 || height >= 1e4 ||
             1L * length * width * height >= 1e9;
 
-        var heavy = mass >= 100;
+        public bool IsHeavy => mass >= 100;
 
-        return (bulky, heavy) switch
+        public string Category => this switch
         {
-            (true, true) => "Both",
-            (false, false) => "Neither",
-            (true, false) => "Bulky",
-            (false, true) => "Heavy",
+            _ when IsBulky && IsHeavy => "Both",
+            _ when IsBulky => "Bulky",
+            _ when IsHeavy => "Heavy",
+            _ => "Neither",
         };
     }
+
+    public string CategorizeBox(int length, int width, int height, int mass) =>
+        new Box(length, width, height, mass).Category;
 }
