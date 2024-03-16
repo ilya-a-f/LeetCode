@@ -2,7 +2,8 @@ public class Solution
 {
     public string LargestGoodInteger(string num) =>
         Enumerable.Range(0, num.Length - 2)
+            .Where(i => num[i] == num[i + 1] && num[i] == num[i + 2])
             .Select(i => num.Substring(i, 3))
-            .Where(s => s[0] == s[1] && s[1] == s[2])
-            .MaxBy(s => int.Parse(s)) ?? string.Empty;
+            .Append(string.Empty)
+            .Max();
 }
