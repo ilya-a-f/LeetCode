@@ -1,10 +1,10 @@
 public class Solution
-{
-    int counter = 1;
-   
+{  
     public int FindLengthOfLCIS(int[] nums) => nums
         .Skip(1)
-        .Zip(nums)
-        .Aggregate(1, (max, p) =>
-            Math.Max(max, p.First > p.Second ? counter += 1 : counter = 1));
+        .Zip(nums, (a, b) => a > b)
+        .Aggregate((max: 1, counter: 1), (agg, inc) => inc ?
+            (Math.Max(agg.max, agg.counter + 1), agg.counter + 1) :
+            (agg.max, 1)
+        ).max;
 }
