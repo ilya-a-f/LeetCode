@@ -13,6 +13,6 @@ public class Solution
             'W' => (x = x - 1, y),
         })
         .Prepend((0, 0))
-        .TakeWhile(p => set.Add(p))
+        .Distinct()
         .Count() != path.Length + 1;
 }
