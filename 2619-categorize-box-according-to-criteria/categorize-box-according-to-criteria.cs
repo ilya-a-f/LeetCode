@@ -1,5 +1,8 @@
 public class Solution
 {
+    public string CategorizeBox(int length, int width, int height, int mass) =>
+        new Box(length, width, height, mass).Category;
+
     public class Box(int length, int width, int height, int mass)
     {
         public bool IsBulky =>
@@ -16,7 +19,4 @@ public class Solution
             _ => "Neither",
         };
     }
-
-    public string CategorizeBox(int length, int width, int height, int mass) =>
-        new Box(length, width, height, mass).Category;
 }
