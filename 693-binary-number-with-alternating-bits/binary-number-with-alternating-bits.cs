@@ -1,9 +1,8 @@
 public class Solution
 {
     public bool HasAlternatingBits(int n) =>
-        Convert.ToString(n, 2)
-            .Skip(1)
-            .Zip(Convert.ToString(n, 2))
-            .All(p => p.First != p.Second);
-
+        new StringBuilder()
+            .Insert(0, "10", (int)(Math.Log2(n) + 1) / 2)
+            .Append('1', (int)(Math.Log2(n) + 1) % 2)
+            .ToString() == Convert.ToString(n, 2);
 }
