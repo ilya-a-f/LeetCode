@@ -3,8 +3,8 @@ public class Solution
     int x = 0;
     int y = 0;
 
-    public bool IsPathCrossing(string path) =>
-        path.Select(c => c switch
+    public bool IsPathCrossing(string path) => path
+        .Select(c => c switch
         {
             'N' => (x, y = y + 1),
             'S' => (x, y = y - 1),
