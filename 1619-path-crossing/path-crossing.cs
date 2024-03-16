@@ -1,8 +1,8 @@
 public class Solution
 {
-    HashSet<(int, int)> set = new();
     int x = 0;
     int y = 0;
+    HashSet<(int, int)> set = new();
 
     public bool IsPathCrossing(string path) => path
         .Select(c => c switch
@@ -13,6 +13,6 @@ public class Solution
             'W' => (x = x - 1, y),
         })
         .Prepend((0, 0))
-        .Distinct()
+        .TakeWhile(p => set.Add(p))
         .Count() != path.Length + 1;
 }
