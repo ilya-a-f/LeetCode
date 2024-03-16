@@ -5,4 +5,5 @@ public class Solution
             .Skip(1)
             .Zip(Convert.ToString(n, 2))
             .All(p => p.First != p.Second);
+
 }
