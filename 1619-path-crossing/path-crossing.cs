@@ -1,28 +1,17 @@
 public class Solution
 {
-    record Location(int x, int y);
+    int x = 0;
+    int y = 0;
 
-    public bool IsPathCrossing(string path)
-    {
-        var p = new Location(0, 0);
-        var set = new HashSet<Location>() { p };
-
-        foreach (var m in path)
+    public bool IsPathCrossing(string path) =>
+        path.Select(c => c switch
         {
-            var n = m switch 
-            {
-                'N' => p with { y = p.y + 1 },
-                'S' => p with { y = p.y - 1 },
-                'E' => p with { x = p.x + 1 },
-                'W' => p with { x = p.x - 1 },
-            };
-
-            if (!set.Add(p = n))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
+            'N' => (x, y = y + 1),
+            'S' => (x, y = y - 1),
+            'E' => (x = x + 1, y),
+            'W' => (x = x - 1, y),
+        })
+        .Prepend((0, 0))
+        .GroupBy(l => l)
+        .Any(g => g.Count() >= 2);
 }
