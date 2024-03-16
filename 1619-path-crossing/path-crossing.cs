@@ -1,5 +1,6 @@
 public class Solution
 {
+    HashSet<(int, int)> set = new();
     int x = 0;
     int y = 0;
 
@@ -12,6 +13,6 @@ public class Solution
             'W' => (x = x - 1, y),
         })
         .Prepend((0, 0))
-        .GroupBy(l => l)
-        .Any(g => g.Count() >= 2);
+        .TakeWhile(p => set.Add(p))
+        .Count() != path.Length + 1;
 }
