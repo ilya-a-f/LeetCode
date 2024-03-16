@@ -6,7 +6,7 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            if (s.ElementAtOrDefault(i + 2) == '#')
+            if (i + 2 < s.Length && s[i + 2] == '#')
             {
                 var num = s.AsSpan(i..(i+2));
                 var chr = (char)(int.Parse(num) - 10 + 'j');
