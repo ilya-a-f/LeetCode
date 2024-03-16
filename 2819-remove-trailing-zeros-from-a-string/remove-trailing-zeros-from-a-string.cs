@@ -1,5 +1,9 @@
 public class Solution
 {
-    public string RemoveTrailingZeros(ReadOnlySpan<char> num) =>
-        num[^1] == '0' ? RemoveTrailingZeros(num[0..^1]) : new string(num);
+    public string RemoveTrailingZeros(string num) =>
+        num.LastIndexOfAny("123456789".ToCharArray()) switch
+        {
+            -1 => num,
+            var n => num.Substring(0, n + 1),
+        };
 }
