@@ -1,14 +1,14 @@
 public class Solution
 {
-    int max = -1;
-
     public int[] ReplaceElements(int[] arr)
     {
         var max = -1;
 
-        for (var i = arr.Length - 1; i >= 0; i--)
+        for (var i = 1; i <= arr.Length; i++)
         {
-            (max, arr[i]) = (Math.Max(arr[i], max), max);
+            var tmp = arr[^i];
+            arr[^i] = max;
+            max = Math.Max(tmp, max);
         }
 
         return arr;
