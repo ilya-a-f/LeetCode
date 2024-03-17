@@ -6,9 +6,7 @@ public class Solution
 
         for (var i = 1; i <= arr.Length; i++)
         {
-            var tmp = arr[^i];
-            arr[^i] = max;
-            max = Math.Max(tmp, max);
+            max = Math.Max(arr[^i], arr[^i] = max);
         }
 
         return arr;
