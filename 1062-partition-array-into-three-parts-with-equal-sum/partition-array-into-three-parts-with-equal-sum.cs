@@ -5,8 +5,6 @@ public class Solution
         for (var i = 1; i < arr.Length; i++)
             arr[i] += arr[i - 1];
 
-        Console.WriteLine(string.Join(", ", arr));
-
         if (arr[^1] % 3 != 0)
             return false;
 
