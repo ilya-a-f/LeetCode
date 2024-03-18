@@ -2,12 +2,12 @@ public class Solution
 {
     public int CountKDifference(int[] nums, int k)
     {
-        var dic = nums
+        var dict = nums
             .GroupBy(num => num)
             .ToDictionary(g => g.Key, g => g.Count());
 
         return nums.Sum(num =>
-            dic.GetValueOrDefault(num - k) +
-            dic.GetValueOrDefault(num + k)) / 2;
+            dict.GetValueOrDefault(num - k) +
+            dict.GetValueOrDefault(num + k)) / 2;
     }
 }
