@@ -2,11 +2,10 @@ public class Solution
 {
     public int CountKDifference(int[] nums, int k)
     {
-        var dict = nums.ToLookup<int, int?>(num => num);
+        var lu = nums.ToLookup(num => num);
 
-        return dict.Aggregate(0, (agg, p) => agg +
-            dict[p.Key - k].Count() * p.Count() +
-            dict[p.Key + k].Count() * p.Count(),
-            agg => agg / 2);
+        return lu.Aggregate(0, (agg, p) => agg +
+            lu[p.Key - k].Count() * p.Count() +
+            lu[p.Key + k].Count() * p.Count()) / 2;
     }
 }
