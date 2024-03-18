@@ -7,7 +7,6 @@ public class Solution
             .ToDictionary(g => g.Key, g => g.Count());
 
         return nums.Sum(n =>
-            d.GetValueOrDefault(n - k) +
-            d.GetValueOrDefault(n + k)) / 2;
+            d.GetValueOrDefault(n + k));
     }
 }
