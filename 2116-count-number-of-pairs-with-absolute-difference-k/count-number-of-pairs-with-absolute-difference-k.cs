@@ -1,11 +1,5 @@
 public class Solution
 {
-    public int CountKDifference(int[] nums, int k)
-    {
-        var u = nums.ToLookup(n => n);
-
-        return u.Sum(g =>
-            u[g.Key - k].Count() * g.Count() +
-            u[g.Key + k].Count() * g.Count()) / 2;
-    }
+    public int CountKDifference(int[] nums, int k) =>
+        nums.Sum(num => nums.Count(n => n == num - k || n == num + k)) / 2;
 }
