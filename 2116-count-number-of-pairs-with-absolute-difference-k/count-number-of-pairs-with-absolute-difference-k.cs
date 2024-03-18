@@ -2,7 +2,8 @@ public class Solution
 {
     public int CountKDifference(int[] nums, int k)
     {
-        var d = nums.GroupBy(n => n)
+        var d = nums
+            .GroupBy(n => n)
             .ToDictionary(g => g.Key, g => g.Count());
 
         return nums.Sum(n =>
