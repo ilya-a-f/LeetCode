@@ -2,15 +2,14 @@ public class Solution
 {
     public int[] RelativeSortArray(int[] arr1, int[] arr2)
     {
-        var dic = Enumerable
-            .Range(0, arr2.Length)
-            .ToDictionary(i => arr2[i]);
-
         var comparer = Comparer<int>.Create((a, b) =>
         {
-            var i1 = dic.GetValueOrDefault(a, int.MaxValue);
-            var i2 = dic.GetValueOrDefault(b, int.MaxValue);
-            return i1 != i2 ? i1 - i2 : a - b;
+            var index1 = Array.IndexOf(arr2, a);
+            var index2 = Array.IndexOf(arr2, b);
+            index1 = index1 != -1 ? index1 : int.MaxValue;
+            index2 = index2 != -1 ? index2 : int.MaxValue;
+
+            return index1 != index2 ? index1 - index2 : a - b;
         });
 
         Array.Sort(arr1, comparer);
