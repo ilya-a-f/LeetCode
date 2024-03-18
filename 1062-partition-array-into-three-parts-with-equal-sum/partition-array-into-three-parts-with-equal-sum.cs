@@ -9,10 +9,10 @@ public class Solution
             return false;
 
         var i1 = Array.IndexOf(arr, arr[^1] / 3);
-        if (i1 == -1 || i1 == arr.Length - 1)
+        if (i1 == -1)
             return false;
 
-        var i2 = Array.IndexOf(arr, arr[^1] * 2 / 3, i1 + 1);        
+        var i2 = Array.IndexOf(arr, arr[^1] * 2 / 3, i1 + 1);
         if (i2 == -1 || i2 == arr.Length - 1)
             return false;
 
