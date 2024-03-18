@@ -6,7 +6,6 @@ public class Solution
 
         return dict.Aggregate(0, (agg, p) => agg +
             dict[p.Key - k].Count() * p.Count() +
-            dict[p.Key + k].Count() * p.Count(),
-            agg => agg / 2);
+            dict[p.Key + k].Count() * p.Count()) / 2;
     }
 }
