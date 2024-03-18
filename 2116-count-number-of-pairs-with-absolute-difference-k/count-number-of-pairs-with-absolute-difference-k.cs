@@ -6,13 +6,8 @@ public class Solution
         nums.Aggregate(0, (agg, num) =>
         {
             dict[num] = dict.GetValueOrDefault(num) + 1;
-
-            if (dict.ContainsKey(num - k))
-                agg += dict[num - k];
-
-            if (dict.ContainsKey(num + k))
-                agg += dict[num + k];
-
-            return agg;
+            return agg +
+                dict.GetValueOrDefault(num - k) +
+                dict.GetValueOrDefault(num + k);
         });
 }
