@@ -7,8 +7,8 @@ public class Solution
             .ToDictionary(i => arr2[i]);
 
         var comparer = Comparer<int>.Create((a, b) =>
-            dic.GetValueOrDefault(a, 1000 + a) -
-            dic.GetValueOrDefault(b, 1000 + b));
+            dic.GetValueOrDefault(a, 10_000 + a) -
+            dic.GetValueOrDefault(b, 10_000 + b));
 
         Array.Sort(arr1, comparer);
         return arr1;
