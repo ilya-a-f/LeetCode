@@ -1,16 +1,9 @@
 public class Solution
 {
-    public int ClosetTarget(string[] words, string target, int startIndex)    
-    {
-        var n = words.Length;
-
-        for (var i = 0; i < words.Length; i++)
-        {
-            if (words[(startIndex + i) % n] == target ||
-                words[(startIndex - i + n) % n] == target)
-                return i;
-        }
-        
-        return -1;
-    }
+    public int ClosetTarget(string[] words, string target, int startIndex) =>
+        Enumerable.Range(0, words.Length)
+            .SkipWhile(i =>
+                words[(startIndex + i) % words.Length] != target &&
+                words[(startIndex - i + words.Length) % words.Length] != target)
+            .FirstOrDefault(-1);
 }
