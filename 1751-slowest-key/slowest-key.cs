@@ -1,13 +1,8 @@
 public class Solution
 {
-    public char SlowestKey(int[] releaseTimes, string keysPressed) =>
-    (
-        from i in Enumerable.Range(0, keysPressed.Length)
-        let key = keysPressed[i]
-        let released = releaseTimes[i]
-        let pressed = i != 0 ? releaseTimes[i - 1] : 0
-        let duration = released - pressed
-        orderby duration descending, key descending
-        select key
-    ).First();
+    public char SlowestKey(int[] releaseTimes, string keysPressed) => keysPressed
+        .Zip(releaseTimes, releaseTimes.Prepend(0))
+        .OrderByDescending(p => p.Second - p.Third)
+        .ThenByDescending(p => p.First)
+        .First().First;
 }
