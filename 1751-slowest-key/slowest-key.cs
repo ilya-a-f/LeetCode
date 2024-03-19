@@ -4,5 +4,5 @@ public class Solution
         .Zip(releaseTimes, releaseTimes.Prepend(0))
         .OrderByDescending(p => p.Second - p.Third)
         .ThenByDescending(p => p.First)
-        .First().First;
+        .First().Item1;
 }
