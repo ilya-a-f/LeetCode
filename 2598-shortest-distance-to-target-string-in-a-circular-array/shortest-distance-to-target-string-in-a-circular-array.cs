@@ -4,6 +4,6 @@ public class Solution
         Enumerable.Range(0, words.Length)
             .SkipWhile(i =>
                 target != words[(startIndex + i + words.Length) % words.Length] &&
-                target != words[(startIndex - i + words.Length) % words.Length] )
+                target != words[(startIndex - i + words.Length) % words.Length])
             .FirstOrDefault(-1);
 }
