@@ -5,7 +5,7 @@ public class Solution
         var sum = apple.Sum();
         return capacity
             .OrderDescending()
-            .TakeWhile(c => (sum > 0, sum -= c).Item1)
+            .TakeWhile(c => (Res: sum > 0, sum -= c).Res)
             .Count();
     }
 }
