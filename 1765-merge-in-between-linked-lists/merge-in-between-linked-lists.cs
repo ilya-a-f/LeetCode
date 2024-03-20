@@ -2,12 +2,12 @@ public class Solution
 {
     public ListNode MergeInBetween(ListNode list1, int a, int b, ListNode list2)
     {
-        var prev = Enumerate(list1).ElementAt(a - 1);
-        var next = Enumerate(list1).ElementAt(b + 1);
-        var tail = Enumerate(list2).First(n => n.next == null);
+        var prevA = Enumerate(list1).ElementAt(a - 1);
+        var nextB = Enumerate(list1).ElementAt(b + 1);
+        var tail2 = Enumerate(list2).First(n => n.next == null);
 
-        prev.next = list2;
-        tail.next = next;
+        prevA.next = list2;
+        tail2.next = nextB;
         return list1;
     }
 
