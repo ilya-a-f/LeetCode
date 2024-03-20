@@ -16,7 +16,6 @@ public class Solution
 
         start.next = list2;
         node = end;
-
-        return list1;    
+        return list1;
     }
 }
