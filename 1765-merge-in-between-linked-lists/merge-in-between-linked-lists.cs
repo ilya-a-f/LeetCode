@@ -13,7 +13,7 @@ public class Solution
 
     public IEnumerable<ListNode> Enumerate(ListNode node)
     {
-        while (node is not null)
+        while (node != null)
         {
             yield return node;
             node = node.next;
