@@ -6,7 +6,6 @@ public class Solution
         ref var tail1 = ref GetNode(ref list1, b + 1);
         ref var tail2 = ref GetTail(ref list2);
 
-
         head1 = list2;
         tail2 = tail1;
         return list1;
@@ -16,7 +15,7 @@ public class Solution
     {
         ref var node = ref head;
 
-        while ((n -= 1) >= 0)
+        for (var i = 0; i < n; i++)
             node = ref node.next;
 
         return ref node;
