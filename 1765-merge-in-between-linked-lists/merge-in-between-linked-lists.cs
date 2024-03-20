@@ -4,7 +4,7 @@ public class Solution
     {
         var prevA = Enumerate(list1).ElementAt(a - 1);
         var nextB = Enumerate(list1).ElementAt(b + 1);
-        var tail2 = Enumerate(list2).First(n => n.next == null);
+        var tail2 = Enumerate(list2).Last();
 
         prevA.next = list2;
         tail2.next = nextB;
