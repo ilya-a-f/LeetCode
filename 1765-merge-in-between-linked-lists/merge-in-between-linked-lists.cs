@@ -2,9 +2,11 @@ public class Solution
 {
     public ListNode MergeInBetween(ListNode list1, int a, int b, ListNode list2)
     {
-        ref var head1 = ref list1;
+        ref var head1 = ref GetNode(ref list1, a);
+        /*
         while (--a >= 0)
             head1 = ref head1.next;
+        */
 
         ref var tail1 = ref list1;
         while (b-- >= 0)
@@ -17,5 +19,15 @@ public class Solution
         head1 = list2;
         tail2 = tail1;
         return list1;
+    }
+
+    public ref ListNode GetNode(ref ListNode head, int n)
+    {
+        ref var node = ref head;
+
+        while (--n >= 0)
+            node = ref node.next;
+
+        return ref node;
     }
 }
