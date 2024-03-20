@@ -1,5 +1,5 @@
 public class Solution
 {
     public int CountTestedDevices(int[] batteryPercentages) =>
-        batteryPercentages.Aggregate(0, (res, bp) => res += bp > res ? 1 : 0);
+        batteryPercentages.Aggregate(0, (r, b) => r += b > r ? 1 : 0);
 }
