@@ -1,5 +1,6 @@
 public class Solution
 {
-    public bool IsPrefixString(string s, string[] words) =>
-        Enumerable.Range(1, words.Length).Any(k => s == string.Concat(words.Take(k)));
+    public bool IsPrefixString(ReadOnlySpan<char> s, ReadOnlySpan<string> words) =>
+        s.IsEmpty ||
+        !words.IsEmpty && s.StartsWith(words[0]) && IsPrefixString(s[words[0].Length..], words[1..]);
 }
