@@ -2,15 +2,11 @@ public class Solution
 {
     public ListNode ReverseList(ListNode head)
     {
-        var prev = null as ListNode;
-
-        foreach (var node in Enumerate(head))
+        return Enumerate(head).Aggregate(null as ListNode, (last, node) =>
         {
-            node.next = prev;
-            prev = node;
-        }     
-
-        return prev;
+            node.next = last;
+            return last = node;
+        });
     }
 
     public IEnumerable<ListNode> Enumerate(ListNode node)
