@@ -2,23 +2,24 @@ public class Solution
 {
     public IList<int> MostVisited(int n, int[] rounds)
     {
-        var max = 0;
-        var visit = new int[n + 1];
+        var maxVisits = 0;
         var result = new List<int>();
+        var visits = new Dictionary<int, int>();
 
         foreach (var sector in GenerateSectors(n, rounds))
         {
-            var count = visit[sector] += 1;
+            visits[sector] = visits.GetValueOrDefault(sector) + 1;
+            var curVisits = visits[sector];
 
-            if (count == max)
+            if (curVisits == maxVisits)
             {
                 result.Add(sector);
             }
-            else if (count > max)
+            else if (curVisits > maxVisits)
             {
-                max = count;
                 result.Clear();
                 result.Add(sector);
+                maxVisits = curVisits;
             }
         }
 
@@ -29,9 +30,9 @@ public class Solution
     {
         var sector = rounds[0];
 
-        for (var i = 1; i < rounds.Length; i++)
+        for (var r = 1; r < rounds.Length; r++)
         {
-            while (sector != rounds[i])
+            while (sector != rounds[r])
             {
                 yield return sector;
                 sector = sector % n + 1;
