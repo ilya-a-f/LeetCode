@@ -5,7 +5,7 @@ public class Solution
         return Enumerate(head).Aggregate(null as ListNode, (last, node) =>
         {
             node.next = last;
-            return last = node;
+            return node;
         });
     }
 
