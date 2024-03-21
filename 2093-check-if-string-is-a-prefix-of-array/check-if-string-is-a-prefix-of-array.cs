@@ -1,8 +1,8 @@
 public class Solution
 {
-    public bool IsPrefixString(ReadOnlySpan<char> s, string[] words, int w = 0) =>
+    public bool IsPrefixString(ReadOnlySpan<char> s, ReadOnlySpan<string> words) =>
         s.Length == 0 ||
-        w < words.Length &&
-        s.StartsWith(words[w]) &&
-        IsPrefixString(s[words[w].Length..], words, w + 1);
+        words.Length > 0 &&
+        s.StartsWith(words[0]) &&
+        IsPrefixString(s[words[0].Length..], words[1..]);
 }
