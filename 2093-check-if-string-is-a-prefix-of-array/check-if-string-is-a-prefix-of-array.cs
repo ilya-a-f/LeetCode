@@ -1,8 +1,10 @@
 public class Solution
 {
-    public bool IsPrefixString(ReadOnlySpan<char> s, ReadOnlySpan<string> words) =>
-        s.Length == 0 ||
-        words.Length > 0 &&
-        s.StartsWith(words[0]) &&
-        IsPrefixString(s[words[0].Length..], words[1..]);
+    public bool IsPrefixString(string s, string[] words)
+    {
+        var k = Enumerable.Range(1, words.Length)
+            .FirstOrDefault(k => s.Length == words.Take(k).Sum(w => w.Length));
+
+        return k != 0 && string.Concat(words.Take(k)) == s;        
+    }
 }
