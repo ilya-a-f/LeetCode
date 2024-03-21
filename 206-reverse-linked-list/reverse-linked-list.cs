@@ -2,10 +2,10 @@ public class Solution
 {
     public ListNode ReverseList(ListNode head)
     {
-        return Enumerate(head).Aggregate(null as ListNode, (last, node) =>
+        return Enumerate(head).Aggregate(null as ListNode, (prev, curr) =>
         {
-            node.next = last;
-            return node;
+            curr.next = prev;
+            return curr;
         });
     }
 
