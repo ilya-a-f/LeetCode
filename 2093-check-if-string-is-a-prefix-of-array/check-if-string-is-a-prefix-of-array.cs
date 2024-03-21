@@ -2,8 +2,8 @@ public class Solution
 {
     public bool IsPrefixString(string s, string[] words)
     {
-        var len = s.Length;
-        var k = words.TakeWhile(word => (len -= word.Length) >= 0).Count();
+        var l = s.Length;
+        var k = words.Count(w => (l -= w.Length) >= 0);
         return string.Concat(words.Take(k)) == s;
     }
 }
