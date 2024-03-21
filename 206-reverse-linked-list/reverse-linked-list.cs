@@ -2,16 +2,24 @@ public class Solution
 {
     public ListNode ReverseList(ListNode head)
     {
-        var result = null as ListNode;
-        var next = null as ListNode;
+        var prev = null as ListNode;
 
-        for (var current = head; current != null; current = next)
+        foreach (var node in Enumerate(head))
         {
-            next = current.next;
-            current.next = result;
-            result = current;
-        }
+            node.next = prev;
+            prev = node;
+        }     
 
-        return result;
+        return prev;
+    }
+
+    public IEnumerable<ListNode> Enumerate(ListNode node)
+    {
+        while (node != null)
+        {
+            var next = node.next;
+            yield return node;
+            node = next;
+        }
     }
 }
