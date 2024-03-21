@@ -30,16 +30,15 @@ public class Solution
     public IEnumerable<int> GenerateSectors(int n, int[] rounds)
     {
         var sector = rounds[0];
+        yield return rounds[0];
 
-        for (var r = 1; r < rounds.Length; r++)
+        foreach (var lastSectorOfRound in rounds[1..])
         {
-            while (sector != rounds[r])
+            while (sector != lastSectorOfRound)
             {
-                yield return sector;
                 sector = sector % n + 1;
+                yield return sector;
             }
         }
-
-        yield return rounds[^1];
     }
 }
