@@ -3,19 +3,20 @@ public class Solution
     public IList<int> MostVisited(int n, int[] rounds)
     {
         var maxVisits = 0;
-        var result = new List<int>();
-        var visits = new Dictionary<int, int>();
+        var result = new List<int>(n);
+        var visits = new Dictionary<int, int>(n);
 
         foreach (var sector in GenerateSectors(n, rounds))
         {
-            visits[sector] = visits.GetValueOrDefault(sector) + 1;
-            var curVisits = visits[sector];
+            var curVisits = visits[sector] =
+                visits.GetValueOrDefault(sector) + 1;
 
             if (curVisits == maxVisits)
             {
                 result.Add(sector);
             }
-            else if (curVisits > maxVisits)
+
+            if (curVisits > maxVisits)
             {
                 result.Clear();
                 result.Add(sector);
