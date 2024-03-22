@@ -20,7 +20,7 @@ public class Solution
         return nums;
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     ref int EvenOrOdd(Span<int> evn, Span<int> odd, int i)
     {
         return ref ((i % 2 == 0) ? evn : odd)[i / 2];
