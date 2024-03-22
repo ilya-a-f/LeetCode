@@ -11,9 +11,8 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
             EvenOrOdd(i) = nums[i];
 
-        Array.Sort(evens);
-        Array.Sort(odds);
-        Array.Reverse(odds);
+        Array.Sort(evens, (a,b) => a - b);
+        Array.Sort(odds, (a,b) => b - a);
 
         for (var i = 0; i < nums.Length; i++)
             nums[i] = EvenOrOdd(i);
