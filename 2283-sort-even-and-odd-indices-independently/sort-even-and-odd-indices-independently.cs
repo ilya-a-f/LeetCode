@@ -5,9 +5,6 @@ public class Solution
         var evens = new int[(nums.Length + 1) / 2];
         var odds = new int[nums.Length / 2];
 
-        ref int EvenOrOdd(int i) =>
-            ref ((i % 2 == 0) ? evens : odds)[i / 2];
-
         for (var i = 0; i < nums.Length; i++)
             EvenOrOdd(i) = nums[i];
 
@@ -18,5 +15,8 @@ public class Solution
             nums[i] = EvenOrOdd(i);
 
         return nums;
+
+        ref int EvenOrOdd(int i) =>
+            ref ((i % 2 == 0) ? evens : odds)[i / 2];
     }
 }
