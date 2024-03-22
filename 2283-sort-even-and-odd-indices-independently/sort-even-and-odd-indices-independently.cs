@@ -10,8 +10,9 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
             EvenOrOdd(evn, odd, i) = nums[i];
 
-        evn.Sort((a, b) => a - b);
-        odd.Sort((a, b) => b - a);
+        evn.Sort();
+        odd.Sort();
+        odd.Reverse();
 
         for (var i = 0; i < nums.Length; i++)
             nums[i] = EvenOrOdd(evn, odd, i);
