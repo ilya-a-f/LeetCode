@@ -8,14 +8,14 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
             EvenOrOdd(evn, odd, i) = nums[i];
 
-        evn.Sort();
-        odd.Sort();
-        odd.Reverse();
+        evn.Sort((a, b) => a - b);
+        odd.Sort((a, b) => b - a);
 
-        for (var i = 0; i < nums.Length; i++)
-            nums[i] = EvenOrOdd(evn, odd, i);
+        var result = new int[nums.Length];
+        for (var i = 0; i < result.Length; i++)
+            result[i] = EvenOrOdd(evn, odd, i);
 
-        return nums;
+        return result;
     }
 
     ref int EvenOrOdd(Span<int> evn, Span<int> odd, int i)
