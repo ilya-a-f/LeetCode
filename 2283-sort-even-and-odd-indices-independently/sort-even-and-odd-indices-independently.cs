@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 public class Solution
 {
     public int[] SortEvenOdd(int[] nums)
@@ -17,6 +19,7 @@ public class Solution
         return nums;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     ref int EvenOrOdd(Span<int> evn, Span<int> odd, int i)
     {
         return ref ((i % 2 == 0) ? evn : odd)[i / 2];
