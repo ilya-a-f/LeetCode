@@ -1,8 +1,6 @@
 public class Solution
 {
-    public bool ValidPalindrome(string s) => ValidPalindrome(s, false);
-
-    public bool ValidPalindrome(ReadOnlySpan<char> s, bool stop) => s switch
+    public bool ValidPalindrome(ReadOnlySpan<char> s, bool stop = false) => s switch
     {
         [] or [_] => true,
         [var a, .., var b] when a != b && stop => false,
