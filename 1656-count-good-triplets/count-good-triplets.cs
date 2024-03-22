@@ -9,6 +9,6 @@ public class Solution
             Math.Abs(arr[i] - arr[j]) <= a &&
             Math.Abs(arr[j] - arr[k]) <= b &&
             Math.Abs(arr[i] - arr[k]) <= c
-        select (i, j, k)
+        select 1
     ).Count();
 }
