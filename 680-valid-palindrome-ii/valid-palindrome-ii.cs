@@ -7,8 +7,8 @@ public class Solution
                 return true;
             else if (s[0] == s[^1])
                 s = s[1..^1];
-            else return !deleted &&
-                (ValidPalindrome(s[1 ..], true) || ValidPalindrome(s[..^1], true));
+            else return deleted ? false :
+                ValidPalindrome(s[1 ..], true) || ValidPalindrome(s[..^1], true);
 
         return true;
     }
