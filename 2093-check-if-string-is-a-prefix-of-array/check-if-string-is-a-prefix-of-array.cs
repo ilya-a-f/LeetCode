@@ -1,9 +1,8 @@
 public class Solution
 {
-    public bool IsPrefixString(string s, string[] words)
-    {
-        var l = 0;
-        var k = words.Count(w => (l += w.Length) <= s.Length);
-        return string.Concat(words.Take(k)) == s;
-    }
+    public bool IsPrefixString(ReadOnlySpan<char> s, ReadOnlySpan<string> words) =>
+        s.Length == 0 ||
+        words.Length > 0 &&
+        s.StartsWith(words[0]) &&
+        IsPrefixString(s[words[0].Length..], words[1..]);
 }
