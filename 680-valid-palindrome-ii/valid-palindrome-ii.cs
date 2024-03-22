@@ -6,7 +6,7 @@ public class Solution
     {
         [] or [_] => true,
         [var a, .., var b] when a == b => ValidPalindrome(s[1..^1], @continue),
-        [var a, .., var b] when a != b => @continue &&
-            (ValidPalindrome(s[1..], false) || ValidPalindrome(s[..^1], false)),
+        [var a, .., var b] when a != b && !@continue => false,
+        _ => (ValidPalindrome(s[1..], false) || ValidPalindrome(s[..^1], false)),
     };
 }
