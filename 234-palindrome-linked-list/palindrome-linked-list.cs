@@ -1,7 +1,7 @@
 public class Solution
 {
     public bool IsPalindrome(ListNode head) =>
-        Nodes(head).SequenceEqual(Nodes(head).Reverse(), Comparer);
+        Nodes(head).Reverse().SequenceEqual(Nodes(head), Comparer);
 
     public IEqualityComparer<ListNode> Comparer =>
         EqualityComparer<ListNode>.Create((a, b) => a.val == b.val);
