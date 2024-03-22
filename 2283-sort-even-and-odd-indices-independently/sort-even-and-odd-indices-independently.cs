@@ -1,23 +1,16 @@
 public class Solution
 {
+    PriorityQueue<int, int> evn = new(Comparer<int>.Create((a, b) => a - b));
+    PriorityQueue<int, int> odd = new(Comparer<int>.Create((a, b) => b - a));
+    PriorityQueue<int, int> EvenOrOdd(int i) => ((i % 2 == 0) ? evn : odd);
+
     public int[] SortEvenOdd(int[] nums)
     {
-        var evn = new int[(nums.Length + 1) / 2];
-        var odd = new int[(nums.Length + 0) / 2];
+        foreach (var i in Enumerable.Range(0, nums.Length))
+            EvenOrOdd(i).Enqueue(nums[i], nums[i]);
 
-        for (var i = 0; i < nums.Length; i++)
-            EvenOrOdd(i) = nums[i];
-
-        Array.Sort(evn, (a, b) => a - b);
-        Array.Sort(odd, (a, b) => b - a);
-
-        var result = new int[nums.Length];
-        for (var i = 0; i < nums.Length; i++)
-            result[i] = EvenOrOdd(i);
-
-        return result;
-
-        ref int EvenOrOdd(int i) =>
-            ref ((i % 2 == 0) ? evn : odd)[i / 2];
+        return Enumerable.Range(0, nums.Length)
+            .Select(i => EvenOrOdd(i).Dequeue())
+            .ToArray();
     }
 }
