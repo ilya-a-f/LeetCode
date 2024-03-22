@@ -1,6 +1,6 @@
 public class Solution
 {
-    IEqualityComparer<ListNode> comparer =
+    static IEqualityComparer<ListNode> comparer =
         EqualityComparer<ListNode>.Create((a, b) => a.val == b.val);
 
     public bool IsPalindrome(ListNode head) =>
