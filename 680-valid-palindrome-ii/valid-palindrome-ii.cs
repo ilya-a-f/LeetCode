@@ -1,10 +1,13 @@
 public class Solution
 {
-    public bool ValidPalindrome(ReadOnlySpan<char> s, bool stop = false) => s switch
+    public bool ValidPalindrome(ReadOnlySpan<char> s, bool deleted = false) => s switch
     {
         [] or [_] => true,
-        [var a, .., var b] when a == b => ValidPalindrome(s[1..^1], stop),
-        [var a, .., var b] when a != b => !stop &&
-            (ValidPalindrome(s[1..], true) || ValidPalindrome(s[..^1], true)),
+        [var a, .., var b] when a == b => ValidPalindrome(s[1..^1], deleted),
+        [var a, .., var b] when a != b => !deleted &&
+        (
+            ValidPalindrome(s[1 ..], deleted: true) ||
+            ValidPalindrome(s[..^1], deleted: true)
+        ),
     };
 }
