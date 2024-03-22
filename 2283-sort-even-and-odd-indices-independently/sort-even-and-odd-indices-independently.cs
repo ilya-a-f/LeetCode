@@ -11,9 +11,8 @@ public class Solution
             else
                 odds[i / 2] = nums[i];
 
-        odds.Sort();
-        odds.Reverse();
-        evens.Sort();
+        evens.Sort((a, b) => a - b);
+        odds.Sort((a, b) => b - a);
 
         for (var i = 0; i < nums.Length; i++)
             if (i % 2 == 0)
