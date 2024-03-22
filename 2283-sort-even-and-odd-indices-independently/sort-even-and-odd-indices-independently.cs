@@ -8,8 +8,9 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
             ((i % 2 == 0) ? evens : odds)[i / 2] = nums[i];
 
-        evens.Sort((a, b) => a - b);
-        odds.Sort((a, b) => b - a);
+        evens.Sort();
+        odds.Sort();
+        odds.Reverse();
 
         for (var i = 0; i < nums.Length; i++)
             nums[i] = ((i % 2 == 0) ? evens : odds)[i / 2];
