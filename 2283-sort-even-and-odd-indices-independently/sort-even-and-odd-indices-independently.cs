@@ -5,9 +5,6 @@ public class Solution
         var evn = new int[(nums.Length + 1) / 2];
         var odd = new int[(nums.Length + 0) / 2];
 
-        ref int EvenOrOdd(int i) =>
-            ref ((i % 2 == 0) ? evn : odd)[i / 2];
-
         for (var i = 0; i < nums.Length; i++)
             EvenOrOdd(i) = nums[i];
 
@@ -19,5 +16,8 @@ public class Solution
             result[i] = EvenOrOdd(i);
 
         return result;
+
+        ref int EvenOrOdd(int i) =>
+            ref ((i % 2 == 0) ? evn : odd)[i / 2];
     }
 }
