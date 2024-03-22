@@ -12,7 +12,7 @@ public class Solution
         Array.Sort(odd, (a, b) => b - a);
 
         var result = new int[nums.Length];
-        for (var i = 0; i < result.Length; i++)
+        for (var i = 0; i < nums.Length; i++)
             result[i] = EvenOrOdd(i);
 
         return result;
