@@ -1,12 +1,12 @@
 public class Solution
 {
-    public bool ValidPalindrome(string s) => ValidPalindrome(s, true);
+    public bool ValidPalindrome(string s) => ValidPalindrome(s, false);
 
-    bool ValidPalindrome(ReadOnlySpan<char> s, bool @continue) => s switch
+    bool ValidPalindrome(ReadOnlySpan<char> s, bool stop) => s switch
     {
         [] or [_] => true,
-        [var a, .., var b] when a == b => ValidPalindrome(s[1..^1], @continue),
-        [var a, .., var b] when a != b && !@continue => false,
-        _ => (ValidPalindrome(s[1..], false) || ValidPalindrome(s[..^1], false)),
+        [var a, .., var b] when a != b && stop => false,
+        [var a, .., var b] when a == b => ValidPalindrome(s[1..^1], stop),
+        _ => (ValidPalindrome(s[1..], true) || ValidPalindrome(s[..^1], true)),
     };
 }
