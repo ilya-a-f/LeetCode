@@ -17,6 +17,8 @@ public class Solution
         return nums;
     }
 
-    ref int EvenOrOdd(Span<int> evn, Span<int> odd, int i) =>
-        ref ((i % 2 == 0) ? evn : odd)[i / 2];
+    ref int EvenOrOdd(Span<int> evn, Span<int> odd, int i)
+    {
+        return ref ((i % 2 == 0) ? evn : odd)[i / 2];
+    }
 }
