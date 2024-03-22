@@ -1,9 +1,9 @@
 public class Solution
 {
     public bool IsPalindrome(ListNode head) =>
-        Nodes(head).SequenceEqual(Nodes(head).Reverse(), comparer);
+        Nodes(head).SequenceEqual(Nodes(head).Reverse(), Comparer);
 
-    static IEqualityComparer<ListNode> comparer =
+    public IEqualityComparer<ListNode> Comparer =>
         EqualityComparer<ListNode>.Create((a, b) => a.val == b.val);        
 
     public IEnumerable<ListNode> Nodes(ListNode node)
