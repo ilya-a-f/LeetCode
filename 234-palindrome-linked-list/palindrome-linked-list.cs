@@ -1,12 +1,12 @@
 public class Solution
 {
-    readonly IEqualityComparer<ListNode> comparer =
+    IEqualityComparer<ListNode> comparer =
         EqualityComparer<ListNode>.Create((a, b) => a.val == b.val);
 
     public bool IsPalindrome(ListNode head) =>
-        Enumerate(head).SequenceEqual(Enumerate(head).Reverse(), comparer);
+        Nodes(head).SequenceEqual(Nodes(head).Reverse(), comparer);
 
-    public IEnumerable<ListNode> Enumerate(ListNode node)
+    public IEnumerable<ListNode> Nodes(ListNode node)
     {
         while (node != null)
         {
