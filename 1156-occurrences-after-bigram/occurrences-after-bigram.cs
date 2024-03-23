@@ -4,8 +4,8 @@ public class Solution
     {
         var words = text.Split();
         return words.Zip(words.Skip(1), words.Skip(2))
-            .Where(p => p.First == first && p.Second == second)
-            .Select(p => p.Third)
+            .Where(w => w.First == first && w.Second == second)
+            .Select(w => w.Third)
             .ToArray();
     }
 }
