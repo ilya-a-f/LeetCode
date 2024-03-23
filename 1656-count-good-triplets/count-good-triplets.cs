@@ -1,13 +1,16 @@
 public class Solution
 {
-    public int CountGoodTriplets(int[] arr, int a, int b, int c) =>
-    (
-        from i in Enumerable.Range(0, arr.Length - 2)
-        from j in Enumerable.Range(i + 1, arr.Length - i - 1)
-        where Math.Abs(arr[i] - arr[j]) <= a
-        from k in Enumerable.Range(j + 1, arr.Length - j - 1)
-        where Math.Abs(arr[j] - arr[k]) <= b &&
-            Math.Abs(arr[i] - arr[k]) <= c
-        select 1
-    ).Count();
+    public int CountGoodTriplets(int[] arr, int a, int b, int c)
+    {
+        var result = 0;
+        for (var i = 0; i < arr.Length; i++)
+        for (var j = i + 1; j < arr.Length; j++)
+        for (var k = j + 1; k < arr.Length; k++)
+            if (Math.Abs(arr[i] - arr[j]) <= a &&
+                Math.Abs(arr[j] - arr[k]) <= b &&
+                Math.Abs(arr[i] - arr[k]) <= c)
+                result += 1;
+
+        return result;
+    }
 }
