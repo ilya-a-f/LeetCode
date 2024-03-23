@@ -4,11 +4,14 @@ public class Solution
     {
         var list = new LinkedList<ListNode>();
 
-        foreach (var node in Enumerate(head))
-            list.AddLast(node);
+        while (head != null)
+        {
+            list.AddLast(head);
+            head = head.next;
+        }
 
-        ref var tail = ref head;
         var fromHead = true;
+        ref var tail = ref head;
 
         while (list.Any())
         {
@@ -29,15 +32,5 @@ public class Solution
         }
 
         tail = null;
-    }
-
-    public IEnumerable<ListNode> Enumerate(ListNode node)
-    {
-        while (node is not null)
-        {
-            var next = node.next;
-            yield return node;
-            node = next;
-        }
     }
 }
