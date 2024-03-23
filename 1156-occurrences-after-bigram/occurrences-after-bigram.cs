@@ -5,7 +5,7 @@ public class Solution
         var words = text.Split();
 
         return words
-            .Where((w, i) => i > 1 &&
+            .Where((w, i) => i >= 2 &&
                 words[i - 2] == first &&
                 words[i - 1] == second)
             .ToArray();
