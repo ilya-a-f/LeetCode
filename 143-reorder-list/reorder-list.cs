@@ -2,16 +2,30 @@ public class Solution
 {
     public void ReorderList(ListNode head)
     {
-        var nodes = Enumerate(head);
-        var count = nodes.Count();
-        var first = nodes.Take(count / 2);
-        var second = nodes.Skip(count / 2).Reverse();
-        ref var tail = ref head;
+        var list = new LinkedList<ListNode>();
 
-        foreach (var node in Alternate(first, second))
+        foreach (var node in Enumerate(head))
+            list.AddLast(node);
+
+        ref var tail = ref head;
+        var fromHead = true;
+
+        while (list.Any())
         {
-            tail = node;
-            tail = ref node.next;
+            if (fromHead)
+            {
+                tail = list.First.Value;
+                tail = ref list.First.Value.next;
+                list.RemoveFirst();
+                fromHead = false;
+            }
+            else
+            {
+                tail = list.Last.Value;
+                tail = ref list.Last.Value.next;
+                list.RemoveLast();
+                fromHead = true;
+            }
         }
 
         tail = null;
@@ -24,32 +38,6 @@ public class Solution
             var next = node.next;
             yield return node;
             node = next;
-        }
-    }
-
-    public IEnumerable<ListNode> Alternate(
-        IEnumerable<ListNode> first,
-        IEnumerable<ListNode> second)
-    {
-        var enum1 = first.GetEnumerator();
-        var enum2 = second.GetEnumerator();
-
-        var hasNext1 = enum1.MoveNext();
-        var hasNext2 = enum2.MoveNext();
-
-        while (hasNext1 || hasNext2)
-        {
-            if (hasNext1)
-            {
-                yield return enum1.Current;
-                hasNext1 = enum1.MoveNext();
-            }
-
-            if (hasNext2)
-            {
-                yield return enum2.Current;
-                hasNext2 = enum2.MoveNext();
-            }
         }
     }
 }
