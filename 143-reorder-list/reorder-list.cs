@@ -11,15 +11,13 @@ public class Solution
         }
 
         ref var tail = ref head;
-        var first = true;
 
-        while (list.Any())
+        for (int i = 0, n = list.Count; i < n; i++)
         {
-            var node = first ? list.First : list.Last;
+            var node = i % 2 == 0 ? list.First : list.Last;
             tail = node.Value;
             tail = ref tail.next;
             list.Remove(node);
-            first ^= true;
         }
 
         tail = null;
