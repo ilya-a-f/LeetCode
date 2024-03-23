@@ -36,7 +36,7 @@ public class Solution
 
         var hasNext1 = enum1.MoveNext();
         var hasNext2 = enum2.MoveNext();
-        
+
         while (hasNext1 || hasNext2)
         {
             if (hasNext1)
