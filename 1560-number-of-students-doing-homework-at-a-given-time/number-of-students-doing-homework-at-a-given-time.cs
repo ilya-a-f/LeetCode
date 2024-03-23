@@ -1,6 +1,6 @@
 public class Solution
 {
-    public int BusyStudent(int[] startTime, int[] endTime, int queryTime) =>
-        Enumerable.Range(0, startTime.Length)
-            .Count(i => startTime[i] <= queryTime && queryTime <= endTime[i]);
+    public int BusyStudent(int[] startTime, int[] endTime, int queryTime) => startTime
+        .Zip(endTime, (a, b) => (Start: a, End: b))
+        .Count(p => p.Start <= queryTime && queryTime <= p.End);
 }
