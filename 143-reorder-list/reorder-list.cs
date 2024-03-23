@@ -10,25 +10,16 @@ public class Solution
             head = head.next;
         }
 
-        var fromHead = true;
         ref var tail = ref head;
+        var first = true;
 
         while (list.Any())
         {
-            if (fromHead)
-            {
-                tail = list.First.Value;
-                tail = ref list.First.Value.next;
-                list.RemoveFirst();
-                fromHead = false;
-            }
-            else
-            {
-                tail = list.Last.Value;
-                tail = ref list.Last.Value.next;
-                list.RemoveLast();
-                fromHead = true;
-            }
+            var node = first ? list.First : list.Last;
+            tail = node.Value;
+            tail = ref tail.next;
+            list.Remove(node);
+            first = !first;
         }
 
         tail = null;
