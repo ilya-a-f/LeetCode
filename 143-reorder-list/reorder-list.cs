@@ -4,10 +4,9 @@ public class Solution
     {
         var list = new LinkedList<ListNode>();
 
-        while (head != null)
+        for (var node = head; node != null; node = node.next)
         {
-            list.AddLast(head);
-            head = head.next;
+            list.AddLast(node);
         }
 
         ref var tail = ref head;
