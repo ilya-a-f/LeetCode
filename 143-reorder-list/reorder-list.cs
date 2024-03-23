@@ -19,7 +19,7 @@ public class Solution
             tail = node.Value;
             tail = ref tail.next;
             list.Remove(node);
-            first = !first;
+            first ^= true;
         }
 
         tail = null;
