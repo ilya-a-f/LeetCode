@@ -4,8 +4,8 @@ public class Solution
 
     public string[] FindWords(string[] words) =>
     (
-        from word in words
         from row in rows
+        from word in words
         where !word.ToLower().Except(row).Any()
         select word
     ).ToArray();
