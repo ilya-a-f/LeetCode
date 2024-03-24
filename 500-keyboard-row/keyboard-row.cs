@@ -9,8 +9,7 @@ public class Solution
     (
         from row in rows
         from word in words
-        let letters = word.ToLower().ToHashSet()
-        where letters.IsSubsetOf(row)
+        where word.ToLower().ToHashSet().IsSubsetOf(row)
         select word
     ).ToArray();
 }
