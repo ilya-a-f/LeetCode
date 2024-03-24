@@ -4,7 +4,7 @@ public class Solution
         s1.Zip(s2).Where(p => p.First != p.Second).ToList() switch
         {
             [] => true,
-            [var a, var b] => a.First == b.Second && a.Second == b.First,
+            [var a, var b] => (a.First, a.Second) == (b.Second, b.First),
             _ => false,
         };
 }
