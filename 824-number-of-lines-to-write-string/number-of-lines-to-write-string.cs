@@ -5,21 +5,23 @@ public class Solution
         var lines = 1;
         var lastw = 0;
 
-        foreach (var c in s)
-        {
-            var width = widths[c - 'a'];
-
-            if (lastw + width > 100)
+        var result = s
+            .Select(c => widths[c - 'a'])
+            .Aggregate(new int[] {1, 0}, (res, width) =>
             {
-                lines += 1;
-                lastw = width;
-            }
-            else
-            {
-                lastw += width;
-            }
-        }
+                if (res[1] + width > 100)
+                {
+                    res[0] += 1;
+                    res[1] = width;
+                }
+                else
+                {
+                    res[1] += width;
+                }
 
-        return [lines, lastw];
+                return res;
+            });
+
+        return result;
     }
 }
