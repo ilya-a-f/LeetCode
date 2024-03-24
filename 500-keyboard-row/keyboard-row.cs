@@ -2,8 +2,8 @@ public class Solution
 {
     public string[] FindWords(string[] words)
     {
-        var result = new string[words.Length];
         var i = 0;
+        var result = new string[words.Length];
 
         foreach (var word in words)
         {
