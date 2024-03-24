@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] NumberOfLines(int[] widths, string s)
     {
-        var lines = 0;
+        var lines = 1;
         var lastw = 0;
 
         foreach (var c in s)
@@ -20,6 +20,6 @@ public class Solution
             }
         }
 
-        return [lines + (lastw > 0 ? 1 : 0), lastw];
+        return [lines, lastw];
     }
 }
