@@ -3,13 +3,15 @@ public class Solution
     public string[] FindWords(string[] words) =>
     (
         from word in words
-        let letters = word.ToLower().ToHashSet()
-        where rows.Any(row => letters.IsSubsetOf(row))
+        let hash = Hash(word)
+        where rows.Any(row => (hash & ~row) == 0)
         select word
     ).ToArray();
 
-    public static HashSet<char>[] rows =
+    public static int[] rows =
     [
-        new("qwertyuiop"), new("asdfghjkl"), new("zxcvbnm")
+        Hash("qwertyuiop"), Hash("asdfghjkl"), Hash("zxcvbnm")
     ];
+
+    public static int Hash(string s) => s.ToLower().Aggregate(0, (a, c) => a | 1 << c);
 }
