@@ -1,12 +1,17 @@
 public class Solution
 {
-    string[] rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+    HashSet<char>[] rows =
+    [
+        new("qwertyuiop"),
+        new("asdfghjkl"),
+        new("zxcvbnm")
+    ];
 
     public string[] FindWords(string[] words) =>
     (
-        from row in rows
         from word in words
-        where !word.ToLower().Except(row).Any()
+        let letters = word.ToLower().ToHashSet()
+        where rows.Any(row => letters.IsSubsetOf(row))
         select word
     ).ToArray();
 }
