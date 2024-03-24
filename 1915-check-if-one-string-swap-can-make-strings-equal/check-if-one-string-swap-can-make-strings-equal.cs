@@ -1,10 +1,10 @@
 public class Solution
 {
     public bool AreAlmostEqual(string s1, string s2) =>
-        s1.Zip(s2).Where(p => p.First != p.Second).ToList() switch
+        s1.Zip(s2).Where(p => p.Item1 != p.Item2).ToList() switch
         {
             [] => true,
-            [var a, var b] => a == (b.Second, b.First),
+            [var a, var b] => (a.Item1, a.Item2) == (b.Item2, b.Item1),
             _ => false,
         };
 }
