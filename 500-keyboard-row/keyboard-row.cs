@@ -15,6 +15,11 @@ public class Solution
     static int row2 = Hash("asdfghjkl");
     static int row3 = Hash("zxcvbnm");
 
-    public static int Hash(string s) =>
-        s.Aggregate(0, (a, c) => a | 1 << c);
+    public static int Hash(string s)
+    {
+        var hash = 0;
+        foreach (var c in s)
+            hash |= 1 << c;
+        return hash;
+    }
 }
