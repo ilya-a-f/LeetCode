@@ -7,20 +7,4 @@ public class Solution
             [var a, var b] => a.First == b.Second && a.Second == b.First,
             _ => false,
         };
-
-
-        /*
-        var letters = new int['z' - 'a' + 1];
-        var diff = 0;
-        
-        foreach(var (a, b) in )
-        {
-            letters[a - 'a']++;
-            letters[b - 'a']--;
-            if (a != b)
-                diff++;
-        }
-
-        return diff == 0 || diff == 2 && letters.All(l => l == 0);
-        */
 }
