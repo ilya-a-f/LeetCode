@@ -2,7 +2,11 @@ public class Solution
 {
     string[] rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
-    public string[] FindWords(string[] words) => words
-        .Where(word => rows.Any(row => !word.ToLower().Except(row).Any()))
-        .ToArray();
+    public string[] FindWords(string[] words) =>
+    (
+        from row in rows
+        from word in words
+        where !word.ToLower().Except(row).Any()
+        select word
+    ).ToArray();
 }
