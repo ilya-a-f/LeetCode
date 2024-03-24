@@ -1,11 +1,8 @@
 public class Solution
 {
     public int[] NumberOfLines(int[] widths, string s) => s
-        .Select(ch => widths[ch - 'a'])
-        .Aggregate(
-            new { lines = 1, width = 0 },
-            (r, width) => (r.width + width > 100) ?
-                new { lines = r.lines + 1, width = width } :
-                new { lines = r.lines,     width = width + r.width },
-            (r) => new[] { r.lines, r.width });
+        .Select(c => widths[c - 'a'])
+        .Aggregate((l: 1, w: 0),
+            (r, w) => (r.w + w > 100) ? (r.l + 1, w) : (r.l, r.w + w),
+            (r) => new[] { r.l, r.w });
 }
