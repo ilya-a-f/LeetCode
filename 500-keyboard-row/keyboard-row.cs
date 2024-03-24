@@ -11,8 +11,7 @@ public class Solution
     (
         from word in words
         let letters = word.ToLower().ToHashSet()
-        from row in rows
-        where letters.IsSubsetOf(row)
+        where rows.Any(row => letters.IsSubsetOf(row))
         select word
     ).ToArray();
 }
