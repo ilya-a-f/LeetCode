@@ -2,7 +2,8 @@ public class Solution
 {
     public string[] FindWords(string[] words)
     {
-        var result = new List<string>(words.Length);
+        var result = new List<string>();
+
         foreach (var word in words)
         {
             var hash = Hash(word);
