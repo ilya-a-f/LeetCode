@@ -1,33 +1,15 @@
 public class Solution
 {
-    public string[] FindWords(string[] words)
-    {
-        var i = 0;
-        var result = new string[20];
+    public string[] FindWords(string[] words) =>
+    (
+        from word in words
+        let letters = word.ToLower().ToHashSet()
+        where rows.Any(row => letters.IsSubsetOf(row))
+        select word
+    ).ToArray();
 
-        foreach (var word in words)
-        {
-            var hash = Hash(word);
-            if ((hash & ~rows[0]) == 0 ||
-                (hash & ~rows[1]) == 0 ||
-                (hash & ~rows[2]) == 0)
-                result[i++] = word;
-        }
-
-        Array.Resize(ref result, i);
-        return result;
-    }
-
-    static int[] rows =
+    public static HashSet<char>[] rows =
     [
-        Hash("qwertyuiop"), Hash("asdfghjkl"), Hash("zxcvbnm")
+        new("qwertyuiop"), new("asdfghjkl"), new("zxcvbnm")
     ];
-
-    public static int Hash(string s)
-    {
-        var hash = 0;
-        foreach (var c in s)
-            hash |= 1 << c;
-        return hash;
-    }
 }
