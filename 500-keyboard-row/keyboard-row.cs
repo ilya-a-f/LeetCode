@@ -2,7 +2,8 @@ public class Solution
 {
     public string[] FindWords(string[] words)
     {
-        var result = new List<string>(words.Length);
+        var result = new string[words.Length];
+        var i = 0;
 
         foreach (var word in words)
         {
@@ -10,10 +11,11 @@ public class Solution
             if ((hash & ~row1) == 0 ||
                 (hash & ~row2) == 0 ||
                 (hash & ~row3) == 0)
-                result.Add(word);
+                result[i++] = word;
         }
 
-        return result.ToArray();
+        Array.Resize(ref result, i);
+        return result;
     }
 
     static int row1 = Hash("qwertyuiop");
