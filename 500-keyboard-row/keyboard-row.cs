@@ -1,7 +1,5 @@
 public class Solution
 {
-    static string[] rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
-
     public string[] FindWords(string[] words) =>
     (
         from word in words
@@ -9,4 +7,9 @@ public class Solution
         where rows.Any(row => letters.IsSubsetOf(row))
         select word
     ).ToArray();
+
+    private static HashSet<char>[] rows =
+    [
+        new("qwertyuiop"), new("asdfghjkl"), new("zxcvbnm")
+    ];
 }
