@@ -8,7 +8,7 @@ public class Solution
         select word
     ).ToArray();
 
-    private static HashSet<char>[] rows =
+    public static HashSet<char>[] rows =
     [
         new("qwertyuiop"), new("asdfghjkl"), new("zxcvbnm")
     ];
