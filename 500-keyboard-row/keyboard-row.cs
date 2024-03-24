@@ -1,9 +1,6 @@
 public class Solution
 {
-    static HashSet<char>[] rows =
-    [
-        new("qwertyuiop"), new("asdfghjkl"), new("zxcvbnm")
-    ];
+    static string[] rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
     public string[] FindWords(string[] words) =>
     (
