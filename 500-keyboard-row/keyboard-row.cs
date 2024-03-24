@@ -8,9 +8,9 @@ public class Solution
         foreach (var word in words)
         {
             var hash = Hash(word);
-            if ((hash & ~row1) == 0 ||
-                (hash & ~row2) == 0 ||
-                (hash & ~row3) == 0)
+            if ((hash & ~rows[0]) == 0 ||
+                (hash & ~rows[1]) == 0 ||
+                (hash & ~rows[2]) == 0)
                 result[i++] = word;
         }
 
@@ -18,9 +18,10 @@ public class Solution
         return result;
     }
 
-    static int row1 = Hash("qwertyuiop");
-    static int row2 = Hash("asdfghjkl");
-    static int row3 = Hash("zxcvbnm");
+    static int[] rows =
+    [
+        Hash("qwertyuiop"), Hash("asdfghjkl"), Hash("zxcvbnm")
+    ];
 
     public static int Hash(string s)
     {
