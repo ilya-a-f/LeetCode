@@ -1,15 +1,19 @@
 public class Solution
 {
-    public string[] FindWords(string[] words) =>
-    (
-        from word in words
-        let hash = Hash(word)
-        where 
-            (hash & ~row1) == 0 ||
-            (hash & ~row2) == 0 ||
-            (hash & ~row3) == 0
-        select word
-    ).ToArray();
+    public string[] FindWords(string[] words)
+    {
+        var result = new List<string>(words.Length);
+        foreach (var word in words)
+        {
+            var hash = Hash(word);
+            if ((hash & ~row1) == 0 ||
+                (hash & ~row2) == 0 ||
+                (hash & ~row3) == 0)
+                result.Add(word);
+        }
+
+        return result.ToArray();
+    }
 
     static int row1 = Hash("qwertyuiop");
     static int row2 = Hash("asdfghjkl");
