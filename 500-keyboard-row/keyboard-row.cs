@@ -2,7 +2,7 @@ public class Solution
 {
     public string[] FindWords(string[] words)
     {
-        var result = new List<string>();
+        var result = new List<string>(words.Length);
 
         foreach (var word in words)
         {
