@@ -1,6 +1,6 @@
 public class Solution
 {
-    HashSet<char>[] rows =
+    static HashSet<char>[] rows =
     [
         new("qwertyuiop"),
         new("asdfghjkl"),
