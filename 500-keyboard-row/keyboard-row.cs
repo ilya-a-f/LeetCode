@@ -16,5 +16,5 @@ public class Solution
     static int row3 = Hash("zxcvbnm");
 
     public static int Hash(string s) =>
-        s.ToLower().Aggregate(0, (a, c) => a | 1 << c);
+        s.Aggregate(0, (a, c) => a | 1 << c);
 }
