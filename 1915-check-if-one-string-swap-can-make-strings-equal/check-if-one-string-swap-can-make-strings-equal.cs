@@ -1,7 +1,7 @@
 public class Solution
 {
     public bool AreAlmostEqual(string s1, string s2) =>
-        s1.Zip(s2).Where(p => p.First != p.Second).ToArray() switch
+        s1.Zip(s2).Where(p => p.First != p.Second).ToList() switch
         {
             [] => true,
             [var a, var b] => a.First == b.Second && a.Second == b.First,
