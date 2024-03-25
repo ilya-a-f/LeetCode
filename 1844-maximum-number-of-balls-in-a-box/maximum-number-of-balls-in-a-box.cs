@@ -1,11 +1,9 @@
 public class Solution
 {
-    public int CountBalls(int lowLimit, int highLimit)
-    {
-        return Enumerable.Range(lowLimit, highLimit - lowLimit + 1)
+    public int CountBalls(int lowLimit, int highLimit) =>
+        Enumerable.Range(lowLimit, highLimit - lowLimit + 1)
             .GroupBy(ball => BoxNumber(ball), (_, g) => g.Count())
             .Max();
-    }
 
     public int BoxNumber(int num)
     {
