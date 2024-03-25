@@ -4,7 +4,8 @@ public class Solution
     {
         var a = Math.Min(start, destination);
         var b = Math.Max(start, destination);
-        var sum = distance[a..b].Sum();
+        var ars = new ArraySegment<int>(distance, a, b - a);
+        var sum = ars.Sum();
         return Math.Min(sum, distance.Sum() - sum);
     }
 }
