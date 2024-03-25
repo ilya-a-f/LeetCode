@@ -2,14 +2,9 @@ public class Solution
 {
     public int CountBalls(int lowLimit, int highLimit)
     {
-        var boxes = new int[BoxNumber(99999)+1];
-        foreach (var ball in Enumerable.Range(lowLimit, highLimit - lowLimit + 1))
-        {
-            var number = BoxNumber(ball);
-            boxes[number] += 1;
-        }
-
-        return boxes.Max();
+        return Enumerable.Range(lowLimit, highLimit - lowLimit + 1)
+            .GroupBy(ball => BoxNumber(ball), (_, g) => g.Count())
+            .Max();
     }
 
     public int BoxNumber(int num)
