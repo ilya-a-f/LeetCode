@@ -5,16 +5,6 @@ public class Solution
             .GroupBy(ball => BoxNumber(ball))
             .Max(g => g.Count());
 
-    public int BoxNumber(int num)
-    {
-        var res = 0;
-
-        while (num > 0)
-        {
-            res += num % 10;
-            num /= 10;
-        }
-
-        return res;
-    }
+    public int BoxNumber(int num, int sum = 0) =>
+        num == 0 ? sum : BoxNumber(num / 10, sum + num % 10);
 }
