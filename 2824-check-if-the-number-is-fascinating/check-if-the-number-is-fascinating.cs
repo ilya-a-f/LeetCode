@@ -1,5 +1,5 @@
 public class Solution
 {
     public bool IsFascinating(int n) =>
-        string.Concat(n, 2 * n, 3 * n).Order().SequenceEqual("123456789");
+        string.Concat(n, n * 2, n * 3).Order().SequenceEqual("123456789");
 }
