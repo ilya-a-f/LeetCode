@@ -4,10 +4,9 @@ public class Solution
     {
         var a = Math.Min(start, destination);
         var b = Math.Max(start, destination);
-        var sum = 0;
-        foreach (var d in distance.AsSpan(a..b))
-            sum += d;
 
-        return Math.Min(sum, distance.Sum() - sum);
+        return Enumerable.Range(0, distance.Length)
+            .GroupBy(i => a <= i && i < b, i => distance[i])
+            .Min(g => g.Sum());
     }
 }
