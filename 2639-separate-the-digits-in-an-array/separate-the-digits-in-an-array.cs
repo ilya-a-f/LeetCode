@@ -1,9 +1,5 @@
 public class Solution
 {
     public int[] SeparateDigits(int[] nums) =>
-    (
-        from num in nums
-        from c in num.ToString()
-        select c - '0'
-    ).ToArray();
+        nums.SelectMany(num => num.ToString()).Select(n => n - '0').ToArray();
 }
