@@ -1,9 +1,10 @@
 public class Solution
 {
-    public int DistanceBetweenBusStops(int[] distance, int start, int destination) =>
-        Enumerable.Range(0, distance.Length)
-            .GroupBy(i =>
-                Math.Min(start, destination) <= i &&
-                Math.Max(start, destination) > i)
-            .Min(g => g.Sum(i => distance[i]));
+    public int DistanceBetweenBusStops(int[] distance, int start, int destination)
+    {
+        var a = Math.Min(start, destination);
+        var b = Math.Max(start, destination);
+        var s = distance[a..b].Sum();
+        return Math.Min(s, distance.Sum() - s);
+    }
 }
