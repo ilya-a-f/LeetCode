@@ -2,10 +2,10 @@ public class Solution
 {
     public int[][] FlipAndInvertImage(int[][] image)
     {
-        foreach (var row in image)
+        foreach (Span<int> row in image)
         {
-            row.AsSpan().Reverse();
-            foreach (ref var p in row.AsSpan())
+            row.Reverse();
+            foreach (ref var p in row)
                 p ^= 1;
         }
 
