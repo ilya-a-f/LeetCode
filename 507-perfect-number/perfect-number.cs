@@ -1,21 +1,12 @@
-public class Solution {
-    public bool CheckPerfectNumber(int num) {
-        int sum = 0;
-for (int i = 1; i <= num/2; i++)
+public class Solution
 {
-    if (num % i == 0)
-    {
-        sum += i;
-    }
-}
+    public bool CheckPerfectNumber(int num) => num != 1 && num ==
+        1 + Enumerable.Range(2, num)
+            .TakeWhile(i => i * i <= num)
+            .Sum(i =>
+            {
+                // Console.WriteLine($"i-{i}, {num % i == 0}", i + num / i);
 
-if (num == sum)
-{
-    return true;
-}
-else
-{
-    return false;
-}
-    }
+                return  (num % i == 0) ? (i + num / i) : 0;
+            });
 }
