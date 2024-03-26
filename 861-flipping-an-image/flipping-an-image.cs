@@ -4,9 +4,8 @@ public class Solution
     {
         foreach (var row in image)
         {
-            var span = row.AsSpan();
-            span.Reverse();
-            foreach (ref var p in span)
+            Array.Reverse(row);
+            foreach (ref var p in row.AsSpan())
                 p ^= 1;
         }
 
