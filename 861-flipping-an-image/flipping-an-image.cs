@@ -1,13 +1,15 @@
 public class Solution
 {
-    public int[][] FlipAndInvertImage(int[][] image) => image
-        .Select(row => 
+    public int[][] FlipAndInvertImage(int[][] image)
+    {
+        Array.ForEach(image, row =>
         {
-            Array.Reverse(row);
-            foreach (ref var p in row.AsSpan())
-                p = 1 - p;
+            var span = row.AsSpan();
+            span.Reverse();
+            foreach (ref var p in span)
+                p ^= 1;
+        });
 
-            return row;
-        })
-        .ToArray();
+        return image;
+    }
 }
