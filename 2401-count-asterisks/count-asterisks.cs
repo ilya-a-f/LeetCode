@@ -1,11 +1,11 @@
 public class Solution
 {
     public int CountAsterisks(string s) => s
-        .Aggregate((between: false, total: 0),
-            (a, c) => (a.between, c) switch
+        .Aggregate((bars: 0, asterisks: 0),
+            (a, c) => c switch
             {
-                (var between, '|') => (!between, a.total),
-                (between: false, '*') => (false, a.total + 1),
+                '|' => (a.bars + 1, a.asterisks),
+                '*' when int.IsEvenInteger(a.bars) => (a.bars, a.asterisks + 1),
                 _ => a,
-            }).total;
+            }).asterisks;
 }
