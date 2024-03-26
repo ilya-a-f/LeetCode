@@ -2,8 +2,8 @@ public class Solution
 {
     public int MaxProduct(int[] nums)
     {
-        var max1 = int.MinValue;
-        var max2 = int.MinValue;
+        var max1 = 0;
+        var max2 = 0;
 
         foreach (var num in nums)
         {
@@ -11,6 +11,6 @@ public class Solution
 	        max1 = Math.Max(max1, num);
         }
 
-        return (max1 - 1) * (max2 - 1);        
+        return (max1 - 1) * (max2 - 1);
     }
 }
