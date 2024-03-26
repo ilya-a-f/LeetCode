@@ -6,7 +6,6 @@ public class Solution
             {
                 ('|', var between) => (!between, a.total),
                 ('*', false) => (false, a.total + 1),
-                ('*', true) => (true, a.total),
                 _ => a,
             }).total;
 }
