@@ -1,24 +1,21 @@
-public class Solution
+public class Solution {
+    public bool CheckPerfectNumber(int num) {
+        int sum = 0;
+for (int i = 1; i <= num/2; i++)
 {
-    public bool CheckPerfectNumber(int n) 
+    if (num % i == 0)
     {
-        if (n == 1)
-        {
-            return false;
-        }
-        
-        int sum = 1; 
-        for (int i = 2; i * i <= n; i++)
-        {
-            if (n % i == 0)
-            {
-                sum += i;
-                if (i * i != n) 
-                {
-                    sum += n / i; 
-                }
-            }
-        }
-        return sum == n;
+        sum += i;
+    }
+}
+
+if (num == sum)
+{
+    return true;
+}
+else
+{
+    return false;
+}
     }
 }
