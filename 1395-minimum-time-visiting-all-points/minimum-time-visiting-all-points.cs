@@ -1,8 +1,12 @@
 public class Solution
 {
     public int MinTimeToVisitAllPoints(int[][] points) =>
-        Enumerable.Range(0, points.Length - 1)
-            .Sum(i => Math.Max(
-                Math.Abs(points[i][0] - points[i + 1][0]),
-                Math.Abs(points[i][1] - points[i + 1][1])));
+    (
+        from i in Enumerable.Range(0, points.Length - 1)
+        let start = points[i]
+        let end = points[i + 1]
+        let distanceX = Math.Abs(start[0] - end[0])
+        let distanceY = Math.Abs(start[1] - end[1])
+        select Math.Max(distanceX, distanceY)
+    ).Sum();
 }
