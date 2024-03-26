@@ -1,12 +1,12 @@
 public class Solution
 {
     public int CountAsterisks(string s) => s
-        .Aggregate((count: true, total: 0), (a, c) => (c, a.count) switch
-        {
-            ('|', true) => (false, a.total),
-            ('|', false) => (true, a.total),
-            ('*', true) => (true, a.total + 1),
-            ('*', false) => (false, a.total),
-            _ => a,
-        }).total;
+        .Aggregate((between: false, total: 0),
+            (a, c) => (c, a.between) switch
+            {
+                ('|', var between) => (!between, a.total),
+                ('*', false) => (false, a.total + 1),
+                ('*', true) => (true, a.total),
+                _ => a,
+            }).total;
 }
