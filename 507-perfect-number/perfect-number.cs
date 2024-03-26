@@ -1,5 +1,23 @@
 public class Solution
 {
-    public bool CheckPerfectNumber(int num) => num ==
-        Enumerable.Range(1, num - 1).Sum(i => (num % i == 0) ? i : 0);
+    public bool CheckPerfectNumber(int n) 
+    {
+        if (n <= 1)
+        {
+            return false;
+        }
+        int sum = 1; 
+        for (int i = 2; i * i <= n; i++)
+        {
+            if (n % i == 0)
+            {
+                sum += i;
+                if (i * i != n) 
+                {
+                    sum += n / i; 
+                }
+            }
+        }
+        return sum == n;
+    }
 }
