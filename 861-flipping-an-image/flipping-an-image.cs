@@ -4,7 +4,7 @@ public class Solution
     {
         foreach (var row in image)
         {
-            Array.Reverse(row);
+            row.AsSpan().Reverse();
             foreach (ref var p in row.AsSpan())
                 p ^= 1;
         }
