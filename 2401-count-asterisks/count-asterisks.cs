@@ -5,7 +5,7 @@ public class Solution
             (a, c) => (a.between, c) switch
             {
                 (var between, '|') => (!between, a.total),
-                (false, '*') => (false, a.total + 1),
+                (between: false, '*') => (false, a.total + 1),
                 _ => a,
             }).total;
 }
