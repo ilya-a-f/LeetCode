@@ -5,11 +5,13 @@ public class Solution
         var leftSum = 0;
         var rightSum = nums.Sum();
 
-        return Array.ConvertAll(nums, num =>
+        foreach (ref var num in nums.AsSpan())
         {
             leftSum += num;
             rightSum -= num;
-            return Math.Abs(leftSum - rightSum - num);
-        });
+            num = Math.Abs(leftSum - rightSum - num);
+        }
+
+        return nums;
     }
 }
