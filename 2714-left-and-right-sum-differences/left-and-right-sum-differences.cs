@@ -4,15 +4,12 @@ public class Solution
     {
         var leftSum = 0;
         var rightSum = nums.Sum();
-        var answer = new List<int>();
 
-        foreach (var num in nums)
+        return Array.ConvertAll(nums, num =>
         {
-            rightSum -= num;
-            answer.Add(Math.Abs(leftSum - rightSum));
             leftSum += num;
-        }
-
-        return answer.ToArray();               
+            rightSum -= num;
+            return Math.Abs(leftSum - rightSum - num);
+        });
     }
 }
