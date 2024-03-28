@@ -12,11 +12,7 @@ public class Solution
             var num = nums[right];
             var f = freq[num] = freq.GetValueOrDefault(num) + 1;
 
-            if (f <= k)
-            {
-                maxLength = Math.Max(maxLength, right - left + 1);
-            }
-            else
+            if (f > k)
             {
                 while (left <= right)
                 {
@@ -30,7 +26,8 @@ public class Solution
                     }
                 }
             }
-
+            
+            maxLength = Math.Max(maxLength, right - left + 1);
             right += 1;
         }
 
