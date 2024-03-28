@@ -2,25 +2,17 @@ public class Solution
 {
     public int MaxSubarrayLength(int[] nums, int k)
     {
-        var left = 0;
         var maxLength = 0;
         var freq = new Dictionary<int, int>();
 
-        for (var right = 0; right < nums.Length; right++)
+        for (int left = 0, right = 0; right < nums.Length; right++)
         {
             var num = nums[right];
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
-            while (freq[num] > k && left <= right)
+            while (freq[num] > k)
             {
-                var prev = nums[left];
-                freq[prev] -= 1;
-                left += 1;
-
-                if (prev == num)
-                {
-                    break;
-                }
+                freq[nums[left++]]--;
             }
 
             maxLength = Math.Max(maxLength, right - left + 1);
