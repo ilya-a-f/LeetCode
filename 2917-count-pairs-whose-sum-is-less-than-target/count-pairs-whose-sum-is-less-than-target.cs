@@ -2,7 +2,7 @@ public class Solution
 {
     public int CountPairs(IList<int> nums, int target)
     {
-        return CountPairs(nums.Order().ToArray(), result: 0);
+        return CountPairs(nums.Order().ToArray(), 0);
 
         int CountPairs(Span<int> arr, int result) =>
         (
