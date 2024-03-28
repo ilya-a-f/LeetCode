@@ -11,7 +11,10 @@ public class Solution
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
             while (freq[num] > k)
-                freq[nums[start++]] -= 1;
+            {
+                freq[nums[start]] -= 1;
+                start += 1;
+            }
 
             maxLength = Math.Max(maxLength, end - start + 1);
         }
