@@ -2,28 +2,14 @@ public class Solution
 {
     public int CountPairs(IList<int> nums, int target)
     {
-        var arr = nums.Order().ToArray();
-        var left = 0;
-        var right = arr.Length - 1;
-        var result = 0;
-        //Console.WriteLine(string.Join(", ", arr));
-
-        while (left < right)
-        {
-            //Console.WriteLine($"{left}:{right} = {arr[left] + arr[right] < target} ({right - left})");
-            var sum = arr[left] + arr[right];
-
-            if (sum < target)
+        return CountPairs(nums.Order().ToArray(), result: 0);
+            
+        int CountPairs(Span<int> arr, int result) =>
+            (arr.Length, arr[0] + arr[^1]) switch
             {
-                result += right - left;
-                left += 1;
-            }
-            else
-            {
-                right -= 1;
-            }
-        }
-
-        return result;
+                (1, _) => result,
+                (_, var sum) when sum >= target => CountPairs(arr[..^1], result),
+                (_, var sum) => CountPairs(arr[1..], result + arr.Length - 1),
+            };                
     }
 }
