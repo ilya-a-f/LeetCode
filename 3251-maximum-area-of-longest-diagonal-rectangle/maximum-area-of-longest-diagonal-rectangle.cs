@@ -1,13 +1,11 @@
 public class Solution
 {
-    public int AreaOfMaxDiagonal(int[][] dimensions) =>
-    (
-        from dim in dimensions
-        let l = dim[0]
-        let w = dim[1]
-        let diag = Math.Sqrt(Math.Pow(l, 2) + Math.Pow(w, 2))
-        let area = l * w
-        orderby diag descending, area descending
-        select area
-    ).First();
+    public int AreaOfMaxDiagonal(int[][] dimensions) => dimensions
+        .Select(dim =>
+        (
+            Diag: Math.Sqrt(Math.Pow(dim[0], 2) + Math.Pow(dim[1], 2)),
+            Area: dim[0] * dim[1]
+        ))
+        .MaxBy(d => d)
+        .Area;
 }
