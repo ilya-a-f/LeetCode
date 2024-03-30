@@ -8,15 +8,8 @@ public class Solution
 
         foreach (var ch in freq.Keys)
         {
-            freq[ch] -= 1;
-
-            var first = freq.First(kv => kv.Value != 0).Value;
-            if (freq.All(kv => kv.Value == first || kv.Value == 0))
-            {
+            if (freq.Select(kv => kv.Key == ch ? kv.Value - 1 : kv.Value).Where(v => v != 0).ToHashSet().Count() == 1)
                 return true;
-            }
-
-            freq[ch] += 1;
         }
 
         return false;
