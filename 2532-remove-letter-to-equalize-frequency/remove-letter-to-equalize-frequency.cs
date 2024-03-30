@@ -6,7 +6,7 @@ public class Solution
             .GroupBy(c => c)
             .ToDictionary(g => g.Key, g => g.Count());
 
-        return freq.Keys.Any(ch => freq
+        return word.ToHashSet().Any(ch => freq
             .Select(kv => kv.Key == ch ? kv.Value - 1 : kv.Value)
             .Where(v => v != 0)
             .ToHashSet().Count() == 1);
