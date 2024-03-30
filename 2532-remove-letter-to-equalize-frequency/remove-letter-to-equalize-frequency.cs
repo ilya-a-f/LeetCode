@@ -2,25 +2,25 @@ public class Solution
 {
     public bool EqualFrequency(string word)
     {
-        var freq = new int['z' + 1];
-        foreach(var letter in word)
-            freq[letter] += 1;
+        var freq = new int['z' - 'a' + 1];
+        foreach (var letter in word)
+            freq[letter - 'a'] += 1;
 
         for (var letter = 'a'; letter <= 'z'; letter++)
-            if (freq[letter] != 0 && Check(letter))
+            if (freq[letter - 'a'] != 0 && Check(freq, letter - 'a'))
                 return true;
 
         return false;
+    }
 
-        bool Check(char letter)
-        {
-            freq[letter] -= 1;
-            var max = freq.Max();
-            if (freq.All(f => f == max || f == 0))
-                return true;
+    bool Check(int[] freq, int ch)
+    {        
+        freq[ch] -= 1;
+        var max = freq.First(f => f != 0);
+        if (freq.All(f => f == max || f == 0))
+            return true;
 
-            freq[letter] += 1;
-            return false;
-        }
+        freq[ch] += 1;
+        return false;
     }
 }
