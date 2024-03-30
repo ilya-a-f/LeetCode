@@ -7,24 +7,23 @@ public class Solution
 
         while (i < asteroids.Length)
         {
-            var peek = stack.Count > 0 ? stack.Peek() : int.MinValue;
-            if (peek < 0 || asteroids[i] > 0)
+            if (!stack.TryPeek(out var peek) || peek < 0 || asteroids[i] > 0)
             {
+                // no collision
                 stack.Push(asteroids[i]);
-                i++;
-            }            
-            else if (peek < -asteroids[i])
-            {
-                stack.Pop();
+                i += 1;
             }
-            else if (peek == -asteroids[i])
+            else // collision
             {
-                stack.Pop();
-                i++;
-            }
-            else if (peek > -asteroids[i])
-            {
-                i++;
+                if (peek <= -asteroids[i])
+                {
+                    stack.Pop();
+                }
+            
+                if (peek >= -asteroids[i])
+                {
+                    i += 1;
+                }
             }
         }
 
