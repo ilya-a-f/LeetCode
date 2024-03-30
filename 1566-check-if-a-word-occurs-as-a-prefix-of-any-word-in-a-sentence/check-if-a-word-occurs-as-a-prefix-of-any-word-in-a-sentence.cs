@@ -1,21 +1,14 @@
 public class Solution
 {
-    public int IsPrefixOfWord(string sentence, string searchWord)
+    public int IsPrefixOfWord(ReadOnlySpan<char> sentence, ReadOnlySpan<char> searchWord)
     {
-        var index = 0;
+        var count = sentence.Count(' ');
+        Span<Range> ranges = stackalloc Range[count + 1];
+        sentence.Split(ranges, ' ');
 
-        for (var i = 0; i < sentence.Length; i++)
-        {
-            if (i == 0 || sentence[i - 1] == ' ')
-            {
-                index += 1;
-
-                if (sentence.AsSpan(i).StartsWith(searchWord))
-                {
-                    return index;
-                }
-            }
-        }
+        for (var index = 0; index <= count; index++)
+            if (sentence[ranges[index]].StartsWith(searchWord))
+                return index + 1;
 
         return -1;
     }
