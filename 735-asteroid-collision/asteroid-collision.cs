@@ -7,22 +7,23 @@ public class Solution
 
         while (i < asteroids.Length)
         {
-            if (list.Count == 0 || list[^1] < 0 || asteroids[i] > 0)
+            var last = list.Count > 0 ? list[^1] : int.MinValue;
+            var asteroid = asteroids[i];
+
+            if  (last < 0 || asteroid > 0)
             {
                 // no collision
-                list.Add(asteroids[i]);
+                list.Add(asteroid);
                 i += 1;
             }
             else // collision
             {
-                var last = list[^1];
-
-                if (last <= -asteroids[i])
+                if (last <= -asteroid)
                 {
                     list.RemoveAt(list.Count - 1);
                 }
             
-                if (last >= -asteroids[i])
+                if (last >= -asteroid)
                 {
                     i += 1;
                 }
