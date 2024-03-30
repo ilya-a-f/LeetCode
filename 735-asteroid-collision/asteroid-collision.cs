@@ -2,9 +2,7 @@ public class Solution
 {
     public int[] AsteroidCollision(int[] asteroids)
     {
-        var list = new LinkedList<int>();
-        list.AddLast(int.MinValue);
-
+        var list = new Stack<int>();
         var en = asteroids.GetEnumerator();
         var hasNext = en.MoveNext();
 
@@ -12,33 +10,26 @@ public class Solution
         {
             var current = (int)en.Current;
 
-            if (list.Last.Value < 0 || current > 0)
+            if (list.Count == 0 || list.Peek() < 0 || current > 0)
             {
-                list.AddLast(current);
+                list.Push(current);
                 hasNext = en.MoveNext();
-                continue;
-            }
-            
-            if (Math.Abs(list.Last.Value) < Math.Abs(current))
+            }            
+            else if (Math.Abs(list.Peek()) < Math.Abs(current))
             {
-                list.RemoveLast();
-                continue;
+                list.Pop();
             }
-
-            if (Math.Abs(list.Last.Value) == Math.Abs(current))
+            else if (Math.Abs(list.Peek()) == Math.Abs(current))
             {
-                list.RemoveLast();
+                list.Pop();
                 hasNext = en.MoveNext();
-                continue;
             }
-
-            if (Math.Abs(list.Last.Value) > Math.Abs(current))
+            else if (Math.Abs(list.Peek()) > Math.Abs(current))
             {
                 hasNext = en.MoveNext();
-                continue;
             }
         }
 
-        return list.Skip(1).ToArray();
+        return list.Reverse().ToArray();
     }
 }
