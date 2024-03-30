@@ -17,13 +17,10 @@ public class Solution
             else
             {
                 compare &= ch == searchWord.ElementAtOrDefault(letter++);
-            }
-
-            Console.WriteLine($"{ch} {index} {letter} {compare}");
-
-            if (compare && letter == searchWord.Length)
-            {
-                return index;
+                if (compare && letter == searchWord.Length)
+                {
+                    return index;
+                }
             }
         }
 
