@@ -3,17 +3,16 @@ public class Solution
     public int[] AsteroidCollision(int[] asteroids)
     {
         var list = new Stack<int>();
-        var en = asteroids.GetEnumerator();
-        var hasNext = en.MoveNext();
+        var i = 0;
 
-        while (hasNext)
+        while (i < asteroids.Length)
         {
-            var current = (int)en.Current;
+            var current = asteroids[i];
 
             if (list.Count == 0 || list.Peek() < 0 || current > 0)
             {
                 list.Push(current);
-                hasNext = en.MoveNext();
+                i ++;
             }            
             else if (Math.Abs(list.Peek()) < Math.Abs(current))
             {
@@ -22,11 +21,11 @@ public class Solution
             else if (Math.Abs(list.Peek()) == Math.Abs(current))
             {
                 list.Pop();
-                hasNext = en.MoveNext();
+                i++;
             }
             else if (Math.Abs(list.Peek()) > Math.Abs(current))
             {
-                hasNext = en.MoveNext();
+                i++;
             }
         }
 
