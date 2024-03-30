@@ -16,8 +16,8 @@ public class Solution
                 continue;
             }
 
-            compare &= letter < searchWord.Length && ch == searchWord[letter++];
-            if (compare && letter == searchWord.Length)
+            compare &= letter < searchWord.Length && ch == searchWord[letter];
+            if (compare && (letter += 1) == searchWord.Length)
             {
                 return index;
             }
