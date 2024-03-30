@@ -3,30 +3,32 @@ public class Solution
     public int[] AsteroidCollision(int[] asteroids)
     {
         var i = 0;
-        var stack = new Stack<int>();
+        var list = new List<int>();
 
         while (i < asteroids.Length)
         {
-            if (!stack.TryPeek(out var peek) || peek < 0 || asteroids[i] > 0)
+            if (list.Count == 0 || list[^1] < 0 || asteroids[i] > 0)
             {
                 // no collision
-                stack.Push(asteroids[i]);
+                list.Add(asteroids[i]);
                 i += 1;
             }
             else // collision
             {
-                if (peek <= -asteroids[i])
+                var last = list[^1];
+
+                if (last <= -asteroids[i])
                 {
-                    stack.Pop();
+                    list.RemoveAt(list.Count - 1);
                 }
             
-                if (peek >= -asteroids[i])
+                if (last >= -asteroids[i])
                 {
                     i += 1;
                 }
             }
         }
 
-        return stack.Reverse().ToArray();
+        return list.ToArray();
     }
 }
