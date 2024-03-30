@@ -5,10 +5,11 @@ public class Solution
         var spaces = text.Count(c => c == ' ');
         var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var separator = words.Length == 1 ? 0 : spaces / (words.Length - 1);
-        var tail = words.Length == 1 ? spaces : spaces % (words.Length - 1);
+        var rest = words.Length == 1 ? spaces : spaces % (words.Length - 1);
+
         return new StringBuilder()
             .AppendJoin(new string(' ', separator), words)
-            .Append(new string(' ', tail))
+            .Append(new string(' ', rest))
             .ToString();
     }
 }
