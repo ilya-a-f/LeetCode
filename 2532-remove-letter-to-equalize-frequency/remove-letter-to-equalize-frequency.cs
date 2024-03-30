@@ -16,8 +16,8 @@ public class Solution
     bool Check(int[] freq, int ch)
     {        
         freq[ch] -= 1;
-        var max = freq.First(f => f != 0);
-        if (freq.All(f => f == max || f == 0))
+        var val = freq.First(f => f != 0);
+        if (freq.All(f => f == val || f == 0))
             return true;
 
         freq[ch] += 1;
