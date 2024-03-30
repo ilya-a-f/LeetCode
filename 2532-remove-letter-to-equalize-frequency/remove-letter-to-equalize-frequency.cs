@@ -2,23 +2,21 @@ public class Solution
 {
     public bool EqualFrequency(string word)
     {
-        var freq = new int['z' - 'a' + 1];
-        foreach(var letter in word)
-        {
-            freq[letter - 'a'] += 1;
-        }
+        var freq = word
+            .GroupBy(c => c)
+            .ToDictionary(g => g.Key, g => g.Count());
 
-        for (var ch = 'a'; ch <= 'z'; ch++)
+        foreach (var ch in freq.Keys)
         {
-            freq[ch - 'a'] -= 1;
+            freq[ch] -= 1;
 
-            var first = freq.First(f => f != 0);
-            if (freq.Where(f => f != 0).All(f => f == first))
+            var first = freq.First(kv => kv.Value != 0).Value;
+            if (freq.All(kv => kv.Value == first || kv.Value == 0))
             {
                 return true;
             }
 
-            freq[ch - 'a'] += 1;
+            freq[ch] += 1;
         }
 
         return false;
