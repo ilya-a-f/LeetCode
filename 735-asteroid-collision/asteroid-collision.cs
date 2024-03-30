@@ -7,8 +7,8 @@ public class Solution
 
         while (i < asteroids.Length)
         {
-            var peek = stack.DefaultIfEmpty(int.MinValue).First();
-            if (stack.Count == 0 || peek < 0 || asteroids[i] > 0)
+            var peek = stack.Count > 0 ? stack.Peek() : int.MinValue;
+            if (peek < 0 || asteroids[i] > 0)
             {
                 stack.Push(asteroids[i]);
                 i++;
