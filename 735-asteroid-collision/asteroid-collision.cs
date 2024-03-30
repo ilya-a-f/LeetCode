@@ -3,19 +3,16 @@ public class Solution
     public int[] AsteroidCollision(int[] asteroids)
     {
         var list = new LinkedList<int>();
+        list.AddLast(int.MinValue);
+
         var en = asteroids.GetEnumerator();
         var hasNext = en.MoveNext();
 
         while (hasNext)
         {
             var current = (int)en.Current;
-            //var lst = string.Join(", ", list);
-            //Console.WriteLine($"list={lst}, cur={current}");
 
-            if (list.Count == 0 ||
-                list.Last.Value < 0 && current < 0 ||
-                list.Last.Value < 0 && current > 0 ||
-                list.Last.Value > 0 && current > 0)
+            if (!(list.Last.Value > 0 && current < 0))
             {
                 list.AddLast(current);
                 hasNext = en.MoveNext();
@@ -42,6 +39,6 @@ public class Solution
             }
         }
 
-        return list.ToArray();
+        return list.Skip(1).ToArray();
     }
 }
