@@ -2,18 +2,13 @@ public class Solution
 {
     public string ReorderSpaces(string text)
     {
-        var spaces = text.Count(char.IsWhiteSpace);
+        var spaces = text.Count(c => c == ' ');
         var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (words.Length == 1)
-        {
-            return words[0] + new string(' ', spaces);
-        }
-        else
-        {
-            var (div, rem) = int.DivRem(spaces, words.Length - 1);
-            var separator = new string(' ', div);
-            var tail = new string(' ', rem);
-            return string.Join(separator, words) + tail;
-        }
+        var separator = words.Length == 1 ? 0 : spaces / (words.Length - 1);
+        var tail = words.Length == 1 ? spaces : spaces % (words.Length - 1);
+        return new StringBuilder()
+            .AppendJoin(new string(' ', separator), words)
+            .Append(new string(' ', tail))
+            .ToString();
     }
 }
