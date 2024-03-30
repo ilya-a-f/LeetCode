@@ -13,14 +13,13 @@ public class Solution
                 index += 1;
                 letter = 0;
                 compare = true;
+                continue;
             }
-            else
+
+            compare &= letter < searchWord.Length && ch == searchWord[letter++];
+            if (compare && letter == searchWord.Length)
             {
-                compare &= ch == searchWord.ElementAtOrDefault(letter++);
-                if (compare && letter == searchWord.Length)
-                {
-                    return index;
-                }
+                return index;
             }
         }
 
