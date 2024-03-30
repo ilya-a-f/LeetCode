@@ -12,7 +12,7 @@ public class Solution
         {
             var current = (int)en.Current;
 
-            if (!(list.Last.Value > 0 && current < 0))
+            if (list.Last.Value < 0 || current > 0)
             {
                 list.AddLast(current);
                 hasNext = en.MoveNext();
