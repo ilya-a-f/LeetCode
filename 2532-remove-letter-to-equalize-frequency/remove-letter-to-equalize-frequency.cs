@@ -1,13 +1,27 @@
 public class Solution
 {
-    public bool EqualFrequency(string word) =>
-        Enumerable.Range(0, word.Length).Any(i => CountFreq(word, i) == 1);
+    public bool EqualFrequency(string word)
+    {
+        var freq = new int['z' + 1];
+        foreach(var letter in word)
+            freq[letter] += 1;
 
-        int CountFreq(string word, int exclude) =>
-            Enumerable.Range(0, word.Length)
-                .Where(i => i != exclude)
-                .GroupBy(i => word[i])
-                .Select(g => g.Count())
-                .Distinct()
-                .Count();
+        for (var letter = 'a'; letter <= 'z'; letter++)
+        {
+            if (freq[letter] == 0)
+                continue;
+
+            freq[letter] -= 1;
+
+            var value = freq.First(f => f > 0);
+            if (freq.All(f => f == value || f == 0))
+            {
+                return true;
+            }
+
+            freq[letter] += 1;
+        }
+
+        return false;
+    }
 }
