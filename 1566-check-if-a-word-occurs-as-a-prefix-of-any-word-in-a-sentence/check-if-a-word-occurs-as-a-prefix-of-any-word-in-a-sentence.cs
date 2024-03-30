@@ -2,8 +2,23 @@ public class Solution
 {
     public int IsPrefixOfWord(string sentence, string searchWord)
     {
-        var words = sentence.Split();
-        var index = Array.FindIndex(words, word => word.StartsWith(searchWord));
-        return index != -1 ? index + 1 : -1;
+        var index = 1;
+        var words = sentence.AsSpan();
+        var word = searchWord.AsSpan();
+
+        while (!words.IsEmpty)
+        {
+            if (words.StartsWith(word))
+                return index;
+
+            var i = words.IndexOf(' ');
+            if (i == -1)
+                return -1;
+
+            words = words[(i+1)..];
+            index += 1;
+        }
+
+        return -1;
     }
 }
