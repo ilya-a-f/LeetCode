@@ -1,7 +1,10 @@
 public class Solution
 {
-    public string MakeFancyString(string s) =>
-        string.Concat(Enumerable.Range(0, s.Length)
-                .Where(i => i < 2 || s[i] != s[i-1] || s[i] != s[i-2])
-                .Select(i => s[i]));
+    public string MakeFancyString(string s, int count = 0, char prev = '\0') =>
+        s.Aggregate(new StringBuilder(), (sb, c) => c switch
+        {
+            _ when c == prev && count >= 2 => sb,
+            _ when c == prev && count < 2 => (sb.Append(c), count += 1).Item1,
+            _ when c != prev => (sb.Append(c), count = 1, prev = c).Item1,
+        }).ToString();
 }
