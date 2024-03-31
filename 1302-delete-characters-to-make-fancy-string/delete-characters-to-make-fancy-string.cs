@@ -1,9 +1,6 @@
 public class Solution
 {
-    int count;
-    char last;
-
-    public string MakeFancyString(string s) => s
+    public string MakeFancyString(string s, int count = 0, char last = '\0') => s
         .Aggregate(new StringBuilder(), (sb, ch) => ch switch
         {
             _ when ch == last && count >= 2 => sb,
