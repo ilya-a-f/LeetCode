@@ -20,8 +20,6 @@ public class Solution
                 var tmp = nums[left];
                 nums[left] = nums[right];
                 nums[right] = tmp;
-                left += 1;
-                right -= 1;
             }
         }
 
