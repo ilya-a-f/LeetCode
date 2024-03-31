@@ -5,7 +5,7 @@ public class Solution
         s.IndexOf('b'),
         s.LastIndexOf('a')
     )
-    switch    
+    switch
     {
         (-1, _) or (-1, _) => true,
         (var a, var b) => a > b,
