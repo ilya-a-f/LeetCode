@@ -7,8 +7,7 @@ public class Solution
 
         Enumerable.Range(1, k).Aggregate(queue, (queue, i) =>
         {
-            var gift = queue.Dequeue();
-            var left = (int)Math.Sqrt(gift);
+            var left = (int)Math.Sqrt(queue.Dequeue());
             queue.Enqueue(left, -left);
             return queue;
         });
