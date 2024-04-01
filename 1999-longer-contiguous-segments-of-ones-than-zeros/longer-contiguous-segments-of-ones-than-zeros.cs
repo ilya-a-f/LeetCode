@@ -2,11 +2,10 @@ public class Solution
 {
     public bool CheckZeroOnes(string s)
     {
-        var last = '\0';
-        var longestOnes = 0;
         var currentOnes = 0;
-        var longestZeroes = 0;
+        var longestOnes = 0;
         var currentZeroes = 0;
+        var longestZeroes = 0;
 
         foreach (var c in s)
         {
