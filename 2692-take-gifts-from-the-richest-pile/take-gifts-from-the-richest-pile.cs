@@ -3,22 +3,17 @@ public class Solution
     public long PickGifts(int[] gifts, int k)
     {
         var queue = new PriorityQueue<int, int>();
+        queue.EnqueueRange(gifts.Select(gift => (gift, -gift)));
 
-        foreach (var gift in gifts)
-        {
-            queue.Enqueue(gift, -gift);
-        }
-
-        for (var i = 1; i <= k; i++)
+        Enumerable.Range(1, k).Aggregate(queue, (queue, i) =>
         {
             var gift = queue.Dequeue();
             var left = (int)Math.Sqrt(gift);
             queue.Enqueue(left, -left);
-        }
+            return queue;
+        });
 
-        var result = queue.UnorderedItems
+        return queue.UnorderedItems
             .Aggregate(0L, (sum, kv) => sum + kv.Element);
-
-        return result;
     }
 }
