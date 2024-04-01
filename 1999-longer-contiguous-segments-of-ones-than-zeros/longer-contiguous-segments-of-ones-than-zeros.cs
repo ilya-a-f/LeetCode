@@ -2,20 +2,18 @@ public class Solution
 {
     public bool CheckZeroOnes(string s)
     {
-        var currentOnes = 0;
-        var longestOnes = 0;
-        var currentZeroes = 0;
-        var longestZeroes = 0;
+        var (cur0, max0) = (0, 0);
+        var (cur1, max1) = (0, 0);
 
         foreach (var c in s)
         {
-            currentOnes = c == '1' ? currentOnes + 1 : 0;
-            currentZeroes = c == '0' ? currentZeroes + 1 : 0;
+            cur0 = c == '0' ? cur0 + 1 : 0;
+            cur1 = c == '1' ? cur1 + 1 : 0;
 
-            longestOnes = Math.Max(longestOnes, currentOnes);
-            longestZeroes = Math.Max(longestZeroes, currentZeroes);
+            max0 = Math.Max(max0, cur0);
+            max1 = Math.Max(max1, cur1);
         }
 
-        return longestOnes > longestZeroes;
+        return max1 > max0;
     }
 }
