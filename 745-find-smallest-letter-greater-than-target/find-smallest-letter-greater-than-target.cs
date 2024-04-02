@@ -19,6 +19,6 @@ public class Solution
             }
         }
 
-        return (left < letters.Length) ? letters[left] : letters[0];
+        return left < letters.Length ? letters[left] : letters[0];
     }
 }
