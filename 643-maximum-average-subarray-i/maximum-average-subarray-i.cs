@@ -7,8 +7,8 @@ public class Solution
 
         for (var i = k; i < nums.Length; i++)
         {
-            sum -= nums[i - k];
             sum += nums[i];
+            sum -= nums[i - k];
             max = Math.Max(max, sum);
         }
 
