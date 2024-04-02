@@ -9,13 +9,13 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (letters[mid] <= target)
+            if (letters[mid] > target)
             {
-                left = mid + 1;
+                right = mid;
             }
             else
             {
-                right = mid;
+                left = mid + 1;
             }
         }
 
