@@ -1,24 +1,20 @@
 public class Solution
 {
+    public record struct Range(long Left, long Right)
+    {
+        public long Mid => Left + (Right - Left) / 2;
+        public bool Valid => Left < Right;
+    }
+
     public bool IsPerfectSquare(int num)
     {
-        long left = 0;
-        long right = num;
+        var r = new Range(0, num);
 
-        while (left < right)
-        {
-            var mid = left + (right - left) / 2;
+        while (r.Valid)
+            r = r.Mid * r.Mid < num ?
+                r with { Left = r.Mid + 1 } :
+                r with { Right = r.Mid };
 
-            if (mid * mid < num)
-            {
-                left = mid + 1;
-            }
-            else
-            {
-                right = mid;
-            }
-        }
-
-        return left * left == num;
+        return r.Left * r.Left == num;
     }
 }
