@@ -2,8 +2,8 @@ public class Solution
 {
     public bool IsPerfectSquare(int num)
     {
-        var left = (long)0;
-        var right = (long)num;
+        long left = 0;
+        long right = num;
 
         while (left < right)
         {
