@@ -11,9 +11,9 @@ public class Solution
         var r = new Range(0, num);
 
         while (r.Valid)
-            r = r.Mid * r.Mid < num ?
-                r with { Left = r.Mid + 1 } :
-                r with { Right = r.Mid };
+            r = r.Mid * r.Mid >= num ?
+                r with { Right = r.Mid } :
+                r with { Left = r.Mid + 1 };
 
         return r.Left * r.Left == num;
     }
