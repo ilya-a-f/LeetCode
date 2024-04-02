@@ -2,8 +2,8 @@ public class Solution
 {
     public double FindMaxAverage(int[] nums, int k)
     {
-        var sum = nums.Take(k).Sum();
-        var max = (double)sum;
+        var sum = nums.Take(k).Sum(Convert.ToDouble);
+        var max = sum;
 
         for (var i = k; i < nums.Length; i++)
         {
