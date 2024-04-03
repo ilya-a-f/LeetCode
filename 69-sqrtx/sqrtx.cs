@@ -2,23 +2,23 @@ public class Solution
 {
     public int MySqrt(int x)
     {
-        var left = 0;
-        var right = x;
+        long left = 0;
+        long right = x;
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
-            if (1L * mid * mid <= x)
+            if (mid * mid <= x)
             {
                 left = mid + 1;
             }
             else
             {
-                right = mid;
+                right = mid - 1;
             }
         }
 
-        return left * left == x ? left : left - 1;
+        return (int)left - 1;
     }
 }
