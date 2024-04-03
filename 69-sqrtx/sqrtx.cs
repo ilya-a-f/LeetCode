@@ -2,8 +2,8 @@ public class Solution
 {
     public int MySqrt(int x)
     {
-        var left = 0L;
-        var right = x + 1L;
+        long left = 0;
+        long right = int.MaxValue;
 
         while (left < right)
         {
