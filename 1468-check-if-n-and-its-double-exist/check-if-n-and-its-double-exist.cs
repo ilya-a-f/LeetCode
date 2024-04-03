@@ -9,7 +9,7 @@ public class Solution
             return
                 i < arr.Length && arr[i] == a * 2 &&
                 (
-                    a != 0 || (a == 0) && (i + 1) < arr.Length && arr[i + 1] == 0
+                    a != 0 || (a == 0) && arr[i + 1] == 0
                 );
         });
     }
