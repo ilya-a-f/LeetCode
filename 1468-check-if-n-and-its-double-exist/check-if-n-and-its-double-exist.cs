@@ -5,16 +5,14 @@ public class Solution
         Array.Sort(arr);
         return arr.Any(a =>
         {
-            var i = Find(a * 2, arr);
-            return
-                i < arr.Length && arr[i] == a * 2 &&
-                (
-                    a != 0 || (a == 0) && arr[i + 1] == 0
-                );
+            var target = a * 2;
+            var index = FindIndex(arr, target);
+            return CheckIndex(arr, target, index) &&
+                (a != 0 || CheckIndex(arr, target, index + 1));
         });
     }
 
-    public int Find(int target, int[] arr)
+    public int FindIndex(int[] arr, int target)
     {
         var left = 0;
         var right = arr.Length;
@@ -33,5 +31,10 @@ public class Solution
         }
 
         return left;
+    }
+
+    public bool CheckIndex(int[] arr, int target, int index)
+    {
+        return index < arr.Length && arr[index] == target;
     }
 }
