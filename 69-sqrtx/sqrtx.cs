@@ -2,7 +2,7 @@ public class Solution
 {
     public int MySqrt(int x)
     {
-        var left = 1;
+        var left = 0;
         var right = x;
 
         while (left < right)
