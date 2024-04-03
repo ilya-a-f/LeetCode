@@ -3,16 +3,11 @@ public class Solution
     public bool CheckIfExist(int[] arr)
     {
         Array.Sort(arr);
-        return arr.Any(a =>
-        {
-            var target = a * 2;
-            var index = FindIndex(arr, target);
-            return CheckIndex(arr, target, index) &&
-                (a != 0 || CheckIndex(arr, target, index + 1));
-        });
+        return arr.Count(a => a == 0) > 1 ||
+            arr.Any(a => a != 0 && CheckTarget(arr, a * 2));
     }
 
-    public int FindIndex(int[] arr, int target)
+    public bool CheckTarget(int[] arr, int target)
     {
         var left = 0;
         var right = arr.Length;
@@ -30,11 +25,6 @@ public class Solution
             }
         }
 
-        return left;
-    }
-
-    public bool CheckIndex(int[] arr, int target, int index)
-    {
-        return index < arr.Length && arr[index] == target;
+        return left < arr.Length && arr[left] == target;
     }
 }
