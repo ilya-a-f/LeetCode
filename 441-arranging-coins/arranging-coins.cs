@@ -10,9 +10,8 @@ public class Solution
             var rows = min + (max - min) / 2;
             var full = 1L * rows * (rows + 1) / 2;
             var rest = n - full;
-            var next = rows + 1;
 
-            if (rest >= next)
+            if (rest > rows)
             {
                 min = rows + 1;
             }
