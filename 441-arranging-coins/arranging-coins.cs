@@ -2,26 +2,26 @@ public class Solution
 {
     public int ArrangeCoins(int n)
     {
-        var left = 0;
-        var right = n;
+        var min = 0;
+        var max = n;
 
-        while (left < right)
+        while (min < max)
         {
-            var mid = left + (right - left) / 2;
-            var full = 1L * mid * (mid + 1) / 2;
+            var rows = min + (max - min) / 2;
+            var full = 1L * rows * (rows + 1) / 2;
             var rest = n - full;
-            var next = mid + 1;
+            var next = rows + 1;
 
             if (rest >= next)
             {
-                left = mid + 1;
+                min = rows + 1;
             }
             else
             {
-                right = mid;
+                max = rows;
             }
         }
 
-        return left;
+        return min;
     }
 }
