@@ -3,7 +3,7 @@ public class Solution
     public int ArrangeCoins(int n)
     {
         var left = 0;
-        var right = int.MaxValue;
+        var right = n;
 
         while (left < right)
         {
