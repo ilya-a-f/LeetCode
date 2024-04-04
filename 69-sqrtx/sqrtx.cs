@@ -9,13 +9,13 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (1L * mid * mid <= x)
+            if (1L * mid * mid > x)
             {
-                left = mid + 1;
+                right = mid - 1;
             }
             else
             {
-                right = mid - 1;
+                left = mid + 1;
             }
         }
 
