@@ -7,7 +7,7 @@ public class Solution
         return Math.Max(indexPZ, nums.Length - indexP);
     }
 
-    public int BinarySearch(int[] nums, Func<int, bool> predicate)
+    public int BinarySearch(int[] nums, Predicate<int> predicate)
     {
         var left = 0;
         var right = nums.Length;
