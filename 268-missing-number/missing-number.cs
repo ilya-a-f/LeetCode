@@ -4,23 +4,23 @@ public class Solution
     {
         Array.Sort(nums);
 
-        var min = 0;
-        var max = nums.Length - 1;
+        var left = 0;
+        var right = nums.Length;
 
-        while (min <= max)
+        while (left < right)
         {
-            var mid = min + (max - min) / 2;
+            var mid = left + (right - left) / 2;
 
             if (nums[mid] > mid)
             {
-                max = mid - 1;
+                right = mid;
             }
             else
             {
-                min = mid + 1;
+                left = mid + 1;
             }
         }
 
-        return min;
+        return left;
     }
 }
