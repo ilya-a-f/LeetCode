@@ -8,10 +8,10 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var sum = 1L * mid * (mid + 1) / 2;
-            var rest = n - sum;
+            var full = 1L * mid * (mid + 1) / 2;
+            var last = n - full;
 
-            if (rest < mid + 1)
+            if (last < mid + 1)
             {
                 right = mid;
             }
