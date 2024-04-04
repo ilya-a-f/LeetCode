@@ -8,15 +8,15 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var sum = 1L * mid * (1 + mid) / 2;
+            var sum = 1L * mid * (mid + 1) / 2;
 
-            if (sum <= n)
+            if (sum > n)
             {
-                left = mid + 1;
+                right = mid;
             }
             else
             {
-                right = mid;
+                left = mid + 1;
             }
         }
 
