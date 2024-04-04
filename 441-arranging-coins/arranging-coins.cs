@@ -8,9 +8,9 @@ public class Solution
         while (min < max)
         {
             var mid = min + (max - min) / 2;
-            var full = 1L * mid * (mid + 1) / 2;
+            var sum = 1L * mid * (mid + 1) / 2;
 
-            if (n - full > mid)
+            if (n - sum > mid)
             {
                 min = mid + 1;
             }
