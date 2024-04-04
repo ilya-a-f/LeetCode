@@ -19,6 +19,6 @@ public class Solution
             }
         }
 
-        return left == letters.Length ? letters.First() : letters[left];
+        return left != letters.Length ? letters[left] : letters.First();
     }
 }
