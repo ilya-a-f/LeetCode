@@ -2,12 +2,12 @@ public class Solution
 {
     public int MaximumCount(int[] nums)
     {
-        var index1 = Search(nums, num => num >= 0);
-        var index2 = Search(nums, num => num > 0);
-        return Math.Max(index1, nums.Length - index2);
+        var indexP = BinarySearch(nums, num => num > 0);
+        var indexPZ = BinarySearch(nums, num => num >= 0);
+        return Math.Max(indexPZ, nums.Length - indexP);
     }
 
-    public int Search(int[] nums, Func<int, bool> predicate)
+    public int BinarySearch(int[] nums, Func<int, bool> predicate)
     {
         var left = 0;
         var right = nums.Length;
