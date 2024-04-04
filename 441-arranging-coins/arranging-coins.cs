@@ -3,14 +3,15 @@ public class Solution
     public int ArrangeCoins(int n)
     {
         var left = 0;
-        var right = Math.Max(n, 2);
+        var right = int.MaxValue;
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
             var sum = 1L * mid * (mid + 1) / 2;
+            var rest = n - sum;
 
-            if (sum > n)
+            if (rest < mid + 1)
             {
                 right = mid;
             }
@@ -20,6 +21,6 @@ public class Solution
             }
         }
 
-        return right - 1;
+        return left;
     }
 }
