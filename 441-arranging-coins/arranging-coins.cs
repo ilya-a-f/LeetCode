@@ -7,16 +7,16 @@ public class Solution
 
         while (min < max)
         {
-            var rows = min + (max - min) / 2;
-            var full = 1L * rows * (rows + 1) / 2;
+            var mid = min + (max - min) / 2;
+            var full = 1L * mid * (mid + 1) / 2;
 
-            if (n - full > rows)
+            if (n - full > mid)
             {
-                min = rows + 1;
+                min = mid + 1;
             }
             else
             {
-                max = rows;
+                max = mid;
             }
         }
 
