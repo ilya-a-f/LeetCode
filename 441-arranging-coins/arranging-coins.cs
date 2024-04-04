@@ -9,9 +9,8 @@ public class Solution
         {
             var rows = min + (max - min) / 2;
             var full = 1L * rows * (rows + 1) / 2;
-            var rest = n - full;
 
-            if (rest > rows)
+            if (n - full > rows)
             {
                 min = rows + 1;
             }
