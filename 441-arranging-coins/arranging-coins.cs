@@ -20,6 +20,6 @@ public class Solution
             }
         }
 
-        return left - 1;
+        return right - 1;
     }
 }
