@@ -1,10 +1,10 @@
 public class Solution
 {
-    public int MaxDepth(string s, int count = 0) =>
-        s.Max(c => count += c switch
+    public int MaxDepth(string s, int n = 0) =>
+        s.Max(c => c switch
         {
-            '(' => +1,
-            ')' => -1,
-             _  =>  0,
+            '(' => n += 1,
+            ')' => n -= 1,
+             _  => n,
         });
 }
