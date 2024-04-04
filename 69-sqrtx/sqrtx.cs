@@ -1,11 +1,24 @@
 public class Solution
 {
-    public int MySqrt(int x, long left = 0, long right = int.MaxValue) =>
-        left == right ?
-            (int)right - 1 :
-            (left + (right - left) / 2) switch
+    public int MySqrt(int x)
+    {
+        long left = 0;
+        long right = x;
+
+        while (left <= right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (mid * mid <= x)
             {
-                var mid when mid * mid <= x => MySqrt(x, mid + 1, right),
-                var mid when mid * mid > x => MySqrt(x, left, mid),
-            };
+                left = mid + 1;
+            }
+            else
+            {
+                right = mid - 1;
+            }
+        }
+
+        return (int)left - 1;
+    }
 }
