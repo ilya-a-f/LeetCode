@@ -2,14 +2,14 @@ public class Solution
 {
     public int MySqrt(int x)
     {
-        long left = 0;
-        long right = x;
+        var left = 0;
+        var right = x;
 
         while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
-            if (mid * mid <= x)
+            if (1L * mid * mid <= x)
             {
                 left = mid + 1;
             }
@@ -19,6 +19,6 @@ public class Solution
             }
         }
 
-        return (int)right;
+        return right;
     }
 }
