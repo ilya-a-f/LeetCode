@@ -5,17 +5,17 @@ public class Solution : VersionControl
         var min = 1;
         var max = n;
 
-        while (min <= max)
+        while (min < max)
         {
-            var cur = min + (max - min) / 2;
+            var mid = min + (max - min) / 2;
 
-            if (IsBadVersion(cur))
+            if (IsBadVersion(mid))
             {
-                max = cur - 1;
+                max = mid;
             }
             else
             {
-                min = cur + 1;
+                min = mid + 1;
             }
         }
 
