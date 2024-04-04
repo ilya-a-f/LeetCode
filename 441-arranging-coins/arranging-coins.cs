@@ -9,15 +9,16 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
             var full = 1L * mid * (mid + 1) / 2;
-            var last = n - full;
+            var rest = n - full;
+            var next = mid + 1;
 
-            if (last < mid + 1)
+            if (rest >= next)
             {
-                right = mid;
+                left = mid + 1;
             }
             else
             {
-                left = mid + 1;
+                right = mid;
             }
         }
 
