@@ -4,7 +4,7 @@ public class Solution
         left > right ? right :
             (left + (right - left) / 2) switch
             {
-                var mid when 1L * mid * mid <= x => MySqrt(x, mid + 1, right),
                 var mid when 1L * mid * mid > x => MySqrt(x, left, mid - 1),
+                var mid => MySqrt(x, mid + 1, right),
             };
 }
