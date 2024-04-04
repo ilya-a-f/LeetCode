@@ -19,6 +19,6 @@ public class Solution
             }
         }
 
-        return (int)left - 1;
+        return (int)right;
     }
 }
