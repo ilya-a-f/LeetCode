@@ -2,22 +2,22 @@ public class Solution
 {
     public string MakeGood(string s)
     {
-        var result = new List<char>();
+        var result = new StringBuilder();
 
         foreach (var c in s)
         {
-            if (result.Count > 0 &&
+            if (result.Length > 0 &&
                 result[^1] != c &&
                 char.ToLower(result[^1]) == char.ToLower(c))
             {
-                result.RemoveAt(result.Count - 1);
+                result.Remove(result.Length - 1, 1);
             }
             else
             {
-                result.Add(c);
+                result.Append(c);
             }
         }
 
-        return string.Concat(result);
+        return result.ToString();
     }
 }
