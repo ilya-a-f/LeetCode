@@ -1,23 +1,12 @@
 public class Solution
 {
-    public string MakeGood(string s)
-    {
-        var result = new StringBuilder();
-
-        foreach (var c in s)
-        {
-            if (result.Length > 0 &&
-                result[^1] != c &&
-                char.ToLower(result[^1]) == char.ToLower(c))
-            {
-                result.Remove(result.Length - 1, 1);
-            }
-            else
-            {
-                result.Append(c);
-            }
-        }
-
-        return result.ToString();
-    }
+    public string MakeGood(string s) =>
+        s.Aggregate(
+            new StringBuilder(),
+            (sb, c) =>
+                sb.Length > 0 &&
+                char.ToUpper(sb[^1]) == char.ToUpper(c) &&
+                char.IsUpper(sb[^1]) != char.IsUpper(c) ?
+                sb.Remove(sb.Length - 1, 1) : sb.Append(c),
+            sb => sb.ToString());
 }
