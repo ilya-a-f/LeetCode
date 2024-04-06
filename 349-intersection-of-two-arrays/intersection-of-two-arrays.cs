@@ -9,8 +9,8 @@ public class Solution
         var result = new List<int>();
 
         foreach (var num in nums1)
-            if (prev != (prev = num) && Array.BinarySearch(nums2, num) >= 0)
-                result.Add(num);
+            if (prev != num && Array.BinarySearch(nums2, num) >= 0)
+                result.Add(prev = num);
 
         return result.ToArray();
     }
