@@ -7,16 +7,12 @@ public class Solution
     {
         var distance = 0;
 
-        while (mainTank >= LiterTreshold)
+        while (mainTank >= LiterTreshold && additionalTank > 0)
         {
-            mainTank -= LiterTreshold;
             distance += LiterTreshold * KmPerLiter;
-
-            if (additionalTank > 0)
-            {
-                --additionalTank;
-                ++mainTank;
-            }
+            mainTank -= LiterTreshold;
+            additionalTank -= 1;
+            mainTank += 1;
         }
 
         distance += mainTank * KmPerLiter;
