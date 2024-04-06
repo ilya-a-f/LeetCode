@@ -5,21 +5,20 @@ public class Solution
         Array.Sort(nums1);
         Array.Sort(nums2);
 
-        var i = 0;
         var result = new List<int>();
 
-        while (i < nums1.Length)
+        for (var i = 0; i < nums1.Length;)
         {
-            var current = nums1[i];
+            var curr = nums1[i];
 
-            var start1 = BinarySearch(nums1, num => num >= current);
-            var start2 = BinarySearch(nums2, num => num >= current);
+            var beg1 = FindIndex(nums1, num => num >= curr);
+            var beg2 = FindIndex(nums2, num => num >= curr);
+            var end1 = FindIndex(nums1, num => num >  curr);
+            var end2 = FindIndex(nums2, num => num >  curr);
 
-            var end1 = BinarySearch(nums1, num => num > current);
-            var end2 = BinarySearch(nums2, num => num > current);
-
-            var count = Math.Min(end1 - start1, end2 - start2);
-            result.AddRange(Enumerable.Repeat(current, count));
+            var count = Math.Min(end1 - beg1, end2 - beg2);
+            var elems = Enumerable.Repeat(curr, count);
+            result.AddRange(elems);
 
             i = end1;
         }
@@ -27,7 +26,7 @@ public class Solution
         return result.ToArray();
     }
 
-    public int BinarySearch(int[] nums, Predicate<int> predicate)
+    public int FindIndex(int[] nums, Predicate<int> predicate)
     {
         var left = 0;
         var right = nums.Length;
