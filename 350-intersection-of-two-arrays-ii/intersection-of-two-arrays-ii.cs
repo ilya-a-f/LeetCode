@@ -12,8 +12,8 @@ public class Solution
             var curr = nums1[i];
 
             var beg1 = FindIndex(nums1, num => num >= curr);
-            var beg2 = FindIndex(nums2, num => num >= curr);
             var end1 = FindIndex(nums1, num => num >  curr);
+            var beg2 = FindIndex(nums2, num => num >= curr);            
             var end2 = FindIndex(nums2, num => num >  curr);
 
             var count = Math.Min(end1 - beg1, end2 - beg2);
