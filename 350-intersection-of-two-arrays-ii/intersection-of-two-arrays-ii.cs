@@ -7,11 +7,11 @@ public class Solution
 
         var result = new List<int>();
 
-        for (var i = 0; i < nums1.Length;)
+        for (var beg1 = 0; beg1 < nums1.Length;)
         {
-            var curr = nums1[i];
+            var curr = nums1[beg1];
 
-            var beg1 = FindIndex(nums1, num => num >= curr);
+            // var beg1 = FindIndex(nums1, num => num >= curr);
             var end1 = FindIndex(nums1, num => num >  curr);
             var beg2 = FindIndex(nums2, num => num >= curr);            
             var end2 = FindIndex(nums2, num => num >  curr);
@@ -20,7 +20,7 @@ public class Solution
             var elems = Enumerable.Repeat(curr, count);
             result.AddRange(elems);
 
-            i = end1;
+            beg1 = end1;
         }
 
         return result.ToArray();
