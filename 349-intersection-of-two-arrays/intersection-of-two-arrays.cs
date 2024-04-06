@@ -9,35 +9,9 @@ public class Solution
         var result = new List<int>();
 
         foreach (var num in nums1)
-        {
-            if (prev != (prev = num) && BinarySearch(nums2, num))
-            {
+            if (prev != (prev = num) && Array.BinarySearch(nums2, num) >= 0)
                 result.Add(num);
-            }
-        }
 
         return result.ToArray();
-    }
-
-    public bool BinarySearch(int[] nums, int num)
-    {
-        var left = 0;
-        var right = nums.Length;
-
-        while (left < right)
-        {
-            var mid = left + (right - left) / 2;
-
-            if (nums[mid] < num)
-            {
-                left = mid + 1;
-            }
-            else
-            {
-                right = mid;
-            }
-        }
-
-        return left < nums.Length && nums[left] == num;
     }
 }
