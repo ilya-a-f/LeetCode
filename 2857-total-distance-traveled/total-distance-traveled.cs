@@ -1,22 +1,25 @@
 public class Solution
 {
+    const int KmPerLiter = 10;
+    const int LiterTreshold = 5;
+
     public int DistanceTraveled(int mainTank, int additionalTank)
     {
-        var result = 0;
+        var distance = 0;
 
-        while (mainTank >= 5)
+        while (mainTank >= LiterTreshold)
         {
-            mainTank -= 5;
-            result += 50;
+            mainTank -= LiterTreshold;
+            distance += LiterTreshold * KmPerLiter;
 
             if (additionalTank > 0)
             {
-                mainTank += 1;
-                additionalTank -= 1;
+                --additionalTank;
+                ++mainTank;
             }
         }
 
-        result += mainTank * 10;
-        return result;
+        distance += mainTank * KmPerLiter;
+        return distance;
     }
 }
