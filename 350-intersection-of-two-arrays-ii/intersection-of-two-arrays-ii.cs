@@ -7,20 +7,20 @@ public class Solution
 
         var result = new List<int>();
 
-        for (var beg1 = 0; beg1 < nums1.Length;)
+        for (var i = 0; i < nums1.Length;)
         {
-            var curr = nums1[beg1];
+            var curr = nums1[i];
 
-            // var beg1 = FindIndex(nums1, num => num >= curr);
+            var beg1 = FindIndex(nums1, num => num >= curr);
             var end1 = FindIndex(nums1, num => num >  curr);
-            var beg2 = FindIndex(nums2, num => num >= curr);            
+            var beg2 = FindIndex(nums2, num => num >= curr);
             var end2 = FindIndex(nums2, num => num >  curr);
 
             var count = Math.Min(end1 - beg1, end2 - beg2);
             var elems = Enumerable.Repeat(curr, count);
             result.AddRange(elems);
 
-            beg1 = end1;
+            i = end1;
         }
 
         return result.ToArray();
