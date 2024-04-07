@@ -3,7 +3,7 @@ public class Solution
     public int[] SearchRange(int[] nums, int target)
     {
         var beg = FindIndex(nums, num => num >= target);
-        var end = FindIndex(nums, num => num >  target);
+        var end = FindIndex(nums, num => num > target);
         return beg != end ? [beg, end - 1] : [-1, -1];
     }
 
