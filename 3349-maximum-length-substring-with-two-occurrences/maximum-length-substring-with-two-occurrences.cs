@@ -2,24 +2,25 @@ public class Solution
 {
     public int MaximumLengthSubstring(string s)
     {
-        var result = 0;
+        var maxLength = 0;
         var freq = new Dictionary<char, int>();
 
-        for (var i = 0; i < s.Length; i++)
+        for (var start = 0; start < s.Length; start++)
         {
             freq.Clear();
 
-            for (var j = i; j < s.Length; j++)
+            for (var i = start; i < s.Length; i++)
             {
-                var c = s[j];
-                freq[c] = freq.GetValueOrDefault(c) + 1;
-                if (freq[c] <= 2)
-                    result = Math.Max(result, j-i+1);
+                var ch = s[i];
+                freq[ch] = freq.GetValueOrDefault(ch) + 1;
+
+                if (freq[ch] <= 2)
+                    maxLength = Math.Max(i - start + 1, maxLength);
                 else
-                    break;                    
+                    break;
             }
         }
 
-        return result;
+        return maxLength;
     }
 }
