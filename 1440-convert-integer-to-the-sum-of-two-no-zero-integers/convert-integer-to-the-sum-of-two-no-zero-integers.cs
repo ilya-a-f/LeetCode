@@ -1,10 +1,7 @@
 public class Solution
 {
-    public int[] GetNoZeroIntegers(int n) =>
-    (
-        from a in Enumerable.Range(1, n)
-        let b = n - a
-        where !$"{a}{b}".Contains('0')
-        select new[] { a, b }
-    ).FirstOrDefault();
+    public int[] GetNoZeroIntegers(int n) => Enumerable.Range(1, n)
+        .Where(a => !$"{a}{n - a}".Contains('0'))
+        .Select(a => new[] { a, n - a })
+        .FirstOrDefault();
 }
