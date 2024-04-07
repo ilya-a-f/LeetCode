@@ -1,11 +1,11 @@
 public class Solution
- {
+{
     public int Search(int[] nums, int target)
     {
         var left = 0;
-        var right = nums.Length;
+        var right = nums.Length - 1;
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
@@ -15,12 +15,10 @@ public class Solution
             }
             else
             {
-                right = mid;
+                right = mid - 1;
             }
         }
 
         return left < nums.Length && nums[left] == target ? left : -1;
     }
-
-    
 }
