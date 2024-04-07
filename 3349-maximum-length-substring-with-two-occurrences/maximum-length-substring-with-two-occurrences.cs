@@ -11,13 +11,11 @@ public class Solution
 
             for (var i = start; i < s.Length; i++)
             {
-                var ch = s[i];
-                freq[ch] = freq.GetValueOrDefault(ch) + 1;
-
-                if (freq[ch] <= 2)
-                    maxLength = Math.Max(i - start + 1, maxLength);
-                else
+                if (freq.TryGetValue(s[i], out var f) && f >= 2)
                     break;
+
+                freq[s[i]] = f + 1;
+                maxLength = Math.Max(i - start + 1, maxLength);
             }
         }
 
