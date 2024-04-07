@@ -1,5 +1,11 @@
 public class Solution
 {
-    public int GetCommon(int[] nums1, int[] nums2) =>
-        nums1.Intersect(nums2).FirstOrDefault(-1);
+    public int GetCommon(int[] nums1, int[] nums2)
+    {
+        foreach (var num in nums1)
+            if (Array.BinarySearch(nums2, num) >= 0)
+                return num;
+
+        return -1;
+    }
 }
