@@ -5,7 +5,7 @@ public class Solution : GuessGame
         var left = 1;
         var right = n;
 
-        while (left < right)
+        while (left <= right)
         {
             var num = left + (right - left) / 2;
 
@@ -15,7 +15,7 @@ public class Solution : GuessGame
             }
             else
             {
-                right = num;
+                right = num - 1;
             }
         }
 
