@@ -1,28 +1,24 @@
 public class Solution
 {
-    int[] w = [];
+    public int[] sums = [];
 
     public Solution(int[] w)
     {
-        this.w = w;
-
-        for (var i = 1; i < w.Length; i++)
-        {
-            w[i] += w[i - 1];
-        }
+        var sum = 0;
+        sums = Array.ConvertAll(w, n => sum += n);
     }
     
     public int PickIndex()
     {
-        var next = Random.Shared.Next(w[^1]);
+        var next = Random.Shared.Next(sums[^1]);
         var left = 0;
-        var right = w.Length;
+        var right = sums.Length;
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
 
-            if (w[mid] > next)
+            if (sums[mid] > next)
             {
                 right = mid;
             }
