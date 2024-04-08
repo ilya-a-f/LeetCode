@@ -1,9 +1,10 @@
 public class Solution
 {
     public int DistributeCandies(int n, int limit) =>
-    (
-        from n1 in Enumerable.Range(0, limit + 1)
-        from n2 in Enumerable.Range(0, limit + 1)
-        select 0 <= (n - n1 - n2) && (n - n1 - n2) <= limit
-    ).Count(t => t);
+        Enumerable.Range(0, limit + 1)
+            .Sum(n1 => Enumerable.Range(0, limit + 1).Sum(n2 =>
+            {
+                var n3 = n - n1 - n2;
+                return 0 <= n3 && n3 <= limit ? 1 : 0;
+            }));
 }
