@@ -4,20 +4,26 @@ public class Solution
     {
         Array.Sort(heaters);
 
-        var maxRadius = int.MinValue;
-
-        foreach (var house in houses)
+        return houses.Max(house =>
         {
-            var (left, right) = FindNearestHeaters(heaters, house);
-            Console.WriteLine($"h={house} l={left} r={right}");
-            var radius = Math.Min(Math.Abs(right - house), Math.Abs(house - left));
-            maxRadius = Math.Max(radius, maxRadius);
-        }
-
-        return maxRadius;
+            var i = FindNearestHeater(house, heaters);
+            var left = GetRadius(house, heaters, i);
+            var right = GetRadius(house, heaters, i - 1);
+            return Math.Min(left, right);
+        });
     }
 
-    public (int left, int right) FindNearestHeaters(int[] heaters, int house)
+    public int GetRadius(int house, int[] heaters, int i)
+    {
+        return i switch
+        {
+            _ when i < 0 => int.MaxValue,
+            _ when i >= heaters.Length => int.MaxValue,
+            _ => Math.Abs(heaters[i] - house),
+        };
+    }
+
+    public int FindNearestHeater(int house, int[] heaters)
     {
         var l = 0;
         var r = heaters.Length;
@@ -36,9 +42,6 @@ public class Solution
             }
         }
 
-        var left = l - 1 >= 0 ? heaters[l - 1] : int.MinValue;
-        var right = l < heaters.Length ? heaters[l] : int.MaxValue;
-
-        return (left, right);
+        return l;
     }
 }
