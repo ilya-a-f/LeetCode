@@ -4,7 +4,6 @@ public class Solution
     (
         from n1 in Enumerable.Range(0, limit + 1)
         from n2 in Enumerable.Range(0, limit + 1)
-        let n3 = n - n1 - n2
-        select 0 <= n3 && n3 <= limit
+        select 0 <= (n - n1 - n2) && (n - n1 - n2) <= limit
     ).Count(t => t);
 }
