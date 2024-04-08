@@ -7,39 +7,18 @@ public class Solution
 
         return houses.Max(house =>
         {
-            var i = FindNearestHeater(house, heaters);
-            var left = GetRadius(house, heaters, i);
-            var right = GetRadius(house, heaters, i - 1);
+            var index = Array.BinarySearch(heaters, house);
+            var heater = index >= 0 ? index : ~index;
+            var left = GetRadius(house, heater - 1);
+            var right = GetRadius(house, heater);
             return Math.Min(left, right);
         });
-    }
 
-    public int GetRadius(int house, int[] heaters, int i) => i switch
-    {
-        _ when i < 0 => int.MaxValue,
-        _ when i >= heaters.Length => int.MaxValue,
-        _ => Math.Abs(heaters[i] - house),
-    };
-
-    public int FindNearestHeater(int house, int[] heaters)
-    {
-        var left = 0;
-        var right = heaters.Length;
-
-        while (left < right)
+        int GetRadius(int house, int heater) => heater switch
         {
-            var mid = left + (right - left) / 2;
-
-            if (heaters[mid] >= house)
-            {
-                right = mid;
-            }
-            else
-            {
-                left = mid + 1;
-            }
-        }
-
-        return left;
+            _ when heater < 0 => int.MaxValue,
+            _ when heater >= heaters.Length => int.MaxValue,
+            _ => Math.Abs(heaters[heater] - house),
+        };
     }
 }
