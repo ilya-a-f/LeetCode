@@ -6,8 +6,7 @@ public class Solution
         var max = arr.Max();
         var dif = (max - min) / (arr.Length - 1);
         var set = arr.ToHashSet();
-        Console.WriteLine(string.Join(", ", set));
         return (set.Count() == 1 || set.Count() == arr.Length) &&
-            set.Except(Enumerable.Range(0, arr.Length).Select(i => min + i * dif)).Count() == 0;
+            Enumerable.Range(0, arr.Length).Select(i => min + i * dif).All(set.Contains);
     }
 }
