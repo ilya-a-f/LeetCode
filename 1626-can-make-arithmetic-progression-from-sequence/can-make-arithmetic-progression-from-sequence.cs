@@ -2,7 +2,12 @@ public class Solution
 {
     public bool CanMakeArithmeticProgression(int[] arr)
     {
-        Array.Sort(arr);
-        return arr.Zip(arr.Skip(1)).All(p => p.Second - p.First == arr[1] - arr[0]);
+        var min = arr.Min();
+        var max = arr.Max();
+        var dif = (max - min) / (arr.Length - 1);
+        var set = arr.ToHashSet();
+        Console.WriteLine(string.Join(", ", set));
+        return (set.Count() == 1 || set.Count() == arr.Length) &&
+            set.Except(Enumerable.Range(0, arr.Length).Select(i => min + i * dif)).Count() == 0;
     }
 }
