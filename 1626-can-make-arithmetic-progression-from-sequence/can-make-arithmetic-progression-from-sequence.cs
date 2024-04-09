@@ -6,7 +6,7 @@ public class Solution
         var max = arr.Max();
         var (div, rem) = int.DivRem(max - min, arr.Length - 1);
         var set1 = arr.ToHashSet();
-        return rem == 0 && Enumerable.Range(0, arr.Length).Select(i => min + i * div).All(set1.Contains);
-        
+        return rem == 0 &&
+            !Enumerable.Range(0, arr.Length).Select(i => min + i * div).Except(arr).Any();
     }
 }
