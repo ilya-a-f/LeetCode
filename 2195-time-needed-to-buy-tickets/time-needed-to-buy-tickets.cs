@@ -1,7 +1,10 @@
 public class Solution
 {
     public int TimeRequiredToBuy(int[] tickets, int k) =>
-        tickets.ElementAt(k) +
-        tickets.Take(k).Sum(t => Math.Min(t, tickets[k])) +
-        tickets.Skip(k + 1).Sum(t => Math.Min(t, tickets[k] - 1));
+        Enumerable.Range(0, tickets.Length).Sum(i => i switch
+        {
+            _ when i == k => tickets[k],
+            _ when i <  k => Math.Min(tickets[i], tickets[k]),
+            _ when i >  k => Math.Min(tickets[i], tickets[k] - 1),
+        });
 }
