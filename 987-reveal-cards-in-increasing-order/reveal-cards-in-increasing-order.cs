@@ -1,8 +1,10 @@
 public class Solution
 {
-    public int[] DeckRevealedIncreasing(int[] deck) => deck
-        .OrderDescending()
-        .Aggregate(new LinkedList<int>(), (list, card) =>
+    public int[] DeckRevealedIncreasing(int[] deck)
+    {
+        var list = new LinkedList<int>();
+        
+        foreach (var card in deck.OrderDescending())
         {
             if (list.Any())
             {
@@ -11,7 +13,8 @@ public class Solution
             }
 
             list.AddFirst(card);
-            return list;
-        })
-        .ToArray();
+        }
+
+        return list.ToArray();
+    }
 }
