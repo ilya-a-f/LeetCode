@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] DeckRevealedIncreasing(int[] deck)
     {
-        Array.Sort(deck, (a, b) => b - a);
+        Array.Sort(deck, (a, b) => b.CompareTo(a));
         var list = new LinkedList<int>();
         list.AddFirst(deck.First());
         
