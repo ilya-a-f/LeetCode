@@ -2,20 +2,18 @@ public class Solution
 {
     public int[] DeckRevealedIncreasing(int[] deck)
     {
-        var list = new LinkedList<int>();
+        var list = new Queue<int>();
         
         foreach (var card in deck.OrderDescending())
         {
-            if (list.Any())
+            if (list.TryDequeue(out var last))
             {
-                var last = list.Last;
-                list.RemoveLast();
-                list.AddFirst(last);
+                list.Enqueue(last);
             }
 
-            list.AddFirst(card);
+            list.Enqueue(card);
         }
 
-        return list.ToArray();
+        return list.Reverse().ToArray();
     }
 }
