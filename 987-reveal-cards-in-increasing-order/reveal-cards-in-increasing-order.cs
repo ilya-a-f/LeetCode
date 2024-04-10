@@ -2,17 +2,15 @@ public class Solution
 {
     public int[] DeckRevealedIncreasing(int[] deck)
     {
+        Array.Sort(deck, (a, b) => b - a);
         var list = new LinkedList<int>();
+        list.AddFirst(deck.First());
         
-        foreach (var card in deck.OrderDescending())
+        foreach (var card in deck.Skip(1))
         {
-            if (list.Any())
-            {
-                list.AddFirst(list.Last.Value);
-                list.RemoveLast();
-            }
-
+            list.AddFirst(list.Last.Value);
             list.AddFirst(card);
+            list.RemoveLast();
         }
 
         return list.ToArray();
