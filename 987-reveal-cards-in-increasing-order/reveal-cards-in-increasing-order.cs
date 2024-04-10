@@ -9,9 +9,10 @@ public class Solution
 
         foreach (var card in deck.Skip(1))
         {
-            list.AddFirst(list.Last.Value);
-            list.AddFirst(card);
+            var last = list.Last;
             list.RemoveLast();
+            list.AddFirst(last);
+            list.AddFirst(card);
         }
 
         return list.ToArray();
