@@ -2,15 +2,15 @@ public class Solution
 {
     public int MinimumCost(int[] nums)
     {
-        var min2nd = int.MaxValue;
-        var min1st = int.MaxValue;
+        var min1 = int.MaxValue;
+        var min2 = int.MaxValue;
 
         foreach (var num in nums.Skip(1))
         {
-            min2nd = Math.Min(min2nd, Math.Max(min1st, num));
-            min1st = Math.Min(min1st, num);
+            min2 = Math.Min(min2, Math.Max(min1, num));
+            min1 = Math.Min(min1, num);
         }
 
-        return min1st + min2nd + nums.First();
+        return nums[0] + min1 + min2;
     }
 }
