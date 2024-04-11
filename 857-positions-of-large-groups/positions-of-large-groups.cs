@@ -2,26 +2,25 @@ public class Solution
 {
     public IList<IList<int>> LargeGroupPositions(string s)
     {
-        return SplitGroups(s).Where(a => a[1] - a[0] + 1 >= 3).ToList<IList<int>>();
-    }
-
-    public IEnumerable<int[]> SplitGroups(string s)
-    {
-        var start = 0;
         var end = 0;
+        var start = 0;
+        var result = new List<IList<int>>();
 
         while (end < s.Length)
         {
-            if (s[start] != s[end])
+            if (end + 1 == s.Length || s[start] != s[end + 1])
             {
-                yield return [start, end - 1];
-                start = end;
+                if (end - start + 1 >= 3)
+                {
+                    result.Add([start, end]);
+                }
+
+                start = end + 1;
             }
 
             end += 1;
         }
 
-        if (start != end)
-            yield return [start, end - 1];
+        return result;
     }
 }
