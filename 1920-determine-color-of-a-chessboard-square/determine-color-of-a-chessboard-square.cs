@@ -1,5 +1,5 @@
 public class Solution
 {
     public bool SquareIsWhite(string coordinates) =>
-        (coordinates.Sum(c => c) & 1) == 1;
+        int.IsOddInteger(coordinates[0] + coordinates[1]);
 }
