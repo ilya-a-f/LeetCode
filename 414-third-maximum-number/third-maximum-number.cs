@@ -8,7 +8,7 @@ public class Solution
 
         foreach (var num in nums)
         {
-            if (num != max1 && num != max2)
+            if (num != max1 && num != max2 && num != max3)
             {
                 max3 = Max(max3 ?? int.MinValue, Min(max2, num));
                 max2 = Max(max2 ?? int.MinValue, Min(max1, num));
