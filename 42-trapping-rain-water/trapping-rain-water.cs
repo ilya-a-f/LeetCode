@@ -2,21 +2,19 @@ public class Solution
 {
     public int Trap(int[] height)
     {
-        var maxLeft = 0;
-        var maxRight = 0;
+        var result = 0;
+        var maxLeft = new int[height.Length];
+        var maxRight = new int[height.Length];
 
-        var maxLefts = Enumerable.Range(0, height.Length)
-            .Select(i => maxLeft = Math.Max(height[i], maxLeft))
-            .ToArray();
+        for (var i = 0; i < height.Length; i++)
+            maxLeft[i] = Math.Max(maxLeft.ElementAtOrDefault(i - 1), height[i]);
 
-        var maxRights = Enumerable.Range(0, height.Length)
-            .Reverse()
-            .Select(i => maxRight = Math.Max(height[i], maxRight))
-            .Reverse()
-            .ToArray();
+        for (var i = height.Length - 1; i >= 0; i--)
+            maxRight[i] = Math.Max(maxRight.ElementAtOrDefault(i + 1), height[i]);
 
-        return height
-            .Zip(maxLefts, maxRights)
-            .Sum(p => Math.Min(p.Second, p.Third) - p.First);
+        for (var i = 0; i < height.Length; i++)
+            result += Math.Min(maxLeft[i], maxRight[i]) - height[i];
+
+        return result;
     }
 }
