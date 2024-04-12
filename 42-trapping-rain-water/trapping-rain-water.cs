@@ -2,32 +2,18 @@ public class Solution
 {
     public int Trap(int[] height)
     {
-        var maxLeft = 0;
         var maxLefts = new int[height.Length];
+        var maxRights = new int[height.Length];
+        int maxLeft = 0, maxRight = 0, result = 0;
 
         for (var i = 0; i < height.Length; i++)
-        {
-            maxLefts[i] = maxLeft;
-            maxLeft = Math.Max(maxLeft, height[i]);
-        }
-
-        var maxRight = 0;
-        var maxRights = new int[height.Length];
+            maxLeft = Math.Max(maxLefts[i] = maxLeft, height[i]);
 
         for (var i = height.Length - 1; i >= 0; i--)
-        {
-            maxRights[i] = maxRight;
-            maxRight = Math.Max(maxRight, height[i]);
-        }
-
-        var result = 0;
+            maxRight = Math.Max(maxRights[i] = maxRight, height[i]);
 
         for (var i = 0; i < height.Length; i++)
-        {
-            maxLeft = maxLefts[i];
-            maxRight = maxRights[i];
-            result += Math.Max(0, Math.Min(maxLeft, maxRight) - height[i]);
-        }
+            result += Math.Max(0, Math.Min(maxLefts[i], maxRights[i]) - height[i]);
 
         return result;
     }
