@@ -2,9 +2,9 @@ public class Solution
 {
     public int ThirdMax(int[] nums)
     {
-        var max1 = null as int?;
-        var max2 = null as int?;
-        var max3 = null as int?;
+        int? max1 = null;
+        int? max2 = null;
+        int? max3 = null;
 
         foreach(var num in nums)
         {
@@ -19,7 +19,7 @@ public class Solution
         return (max3 ?? max1).Value;
     }
 
-    int? Max(int? a, int? b) => (a == null || b == null) ? null : Math.Max(a.Value, b.Value);
+    int? Max(int? a, int? b) => a.HasValue && b.HasValue ? Math.Max(a.Value, b.Value) : null;
 
-    int? Min(int? a, int? b) => (a == null || b == null) ? null : Math.Min(a.Value, b.Value);
+    int? Min(int? a, int? b) => a.HasValue && b.HasValue ? Math.Min(a.Value, b.Value) : null;
 }
