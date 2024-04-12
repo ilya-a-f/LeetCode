@@ -6,9 +6,9 @@ public class Solution
         int? max2 = null;
         int? max3 = null;
 
-        foreach(var num in nums)
+        foreach (var num in nums)
         {
-            if (num != max1 && num != max2 && num != max3)
+            if (num != max1 && num != max2)
             {
                 max3 = Max(max3 ?? int.MinValue, Min(max2, num));
                 max2 = Max(max2 ?? int.MinValue, Min(max1, num));
