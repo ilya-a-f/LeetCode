@@ -1,16 +1,14 @@
 public class Solution
 {
-    public int CountMatches(IList<IList<string>> items, string ruleKey, string ruleValue) =>
-        items.Count(item =>
+    public int CountMatches(IList<IList<string>> items, string ruleKey, string ruleValue)
+    {
+        var idx = ruleKey switch
         {
-            if (item is [var type, var color, var name])
-                return ruleKey switch
-                {
-                    "type"  => ruleValue == type,
-                    "color" => ruleValue == color,
-                    "name"  => ruleValue == name,
-                };
-            else
-                throw new InvalidOperationException();
-        });
+            "type"  => 0,
+            "color" => 1,
+            "name"  => 2,
+        };
+
+        return items.Count(item => item[idx] == ruleValue);
+    }
 }
