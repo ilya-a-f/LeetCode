@@ -11,5 +11,5 @@ public class Solution
     {
         var index = key2index[ruleKey];
         return items.Count(item => item[index] == ruleValue);
-    }        
+    }
 }
