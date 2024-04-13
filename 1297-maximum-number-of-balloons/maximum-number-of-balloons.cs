@@ -2,24 +2,18 @@ public class Solution
 {
     public int MaxNumberOfBalloons(string text)
     {
-        int b = 0, a = 0, l = 0, o = 0, n = 0;
+        var freq = new int['z' + 1];
 
         foreach (var c in text)
+            freq[c] += 1;
+
+        return new[]
         {
-            _ = c switch
-            {
-                'b' => b++,
-                'a' => a++,
-                'l' => l++,
-                'o' => o++,
-                'n' => n++,
-                _   => 0,
-            };
-        }
-
-        l /= 2;
-        o /= 2;
-
-        return new[] { b, a, l, o, n }.Min();
+            freq['b'],
+            freq['a'],
+            freq['l'] / 2,
+            freq['o'] / 2,
+            freq['n'],
+        }.Min();
     }
 }
