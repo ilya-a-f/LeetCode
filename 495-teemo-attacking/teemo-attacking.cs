@@ -2,13 +2,11 @@ public class Solution
 {
     public int FindPoisonedDuration(int[] timeSeries, int duration)
     {
-        var result = 0;
+        var result = duration;
 
-        for (var i = 0; i < timeSeries.Length - 1; i++)
-        {
-            result += Math.Min(duration, timeSeries[i + 1] - timeSeries[i]);
-        }
+        for (var i = 1; i < timeSeries.Length; i++)
+            result += Math.Min(duration, timeSeries[i] - timeSeries[i - 1]);
 
-        return result + duration;
+        return result;
     }
 }
