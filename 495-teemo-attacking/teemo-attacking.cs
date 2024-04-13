@@ -4,8 +4,8 @@ public class Solution
     {
         var result = duration;
 
-        for (var i = 1; i < timeSeries.Length; i++)
-            result += Math.Min(duration, timeSeries[i] - timeSeries[i - 1]);
+        result += timeSeries.Skip(1).Zip(timeSeries).Sum(p =>
+            Math.Min(duration, p.First - p.Second));
 
         return result;
     }
