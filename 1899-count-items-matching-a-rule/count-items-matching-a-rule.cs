@@ -7,6 +7,9 @@ public class Solution
         ["name"]  = 2,
     };
 
-    public int CountMatches(IList<IList<string>> items, string ruleKey, string ruleValue) =>
-        items.Count(item => item[key2index[ruleKey]] == ruleValue);
+    public int CountMatches(IList<IList<string>> items, string ruleKey, string ruleValue)
+    {
+        var index = key2index[ruleKey];
+        return items.Count(item => item[index] == ruleValue);
+    }        
 }
