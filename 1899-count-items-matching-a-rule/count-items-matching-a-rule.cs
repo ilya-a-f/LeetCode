@@ -4,17 +4,13 @@ public class Solution
         items.Count(item =>
         {
             if (item is [var type, var color, var name])
-            {
                 return ruleKey switch
                 {
                     "type"  => ruleValue == type,
                     "color" => ruleValue == color,
                     "name"  => ruleValue == name,
                 };
-            }
             else
-            {
                 throw new InvalidOperationException();
-            }
         });
 }
