@@ -12,7 +12,9 @@ public class Solution
                     "name"  => ruleValue == name,
                 };
             }
-
-            throw new InvalidOperationException();
+            else
+            {
+                throw new InvalidOperationException();
+            }
         });
 }
