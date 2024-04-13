@@ -1,14 +1,12 @@
 public class Solution
 {
-    public int CountMatches(IList<IList<string>> items, string ruleKey, string ruleValue)
+    static Dictionary<string, int> key2index = new()
     {
-        var idx = ruleKey switch
-        {
-            "type"  => 0,
-            "color" => 1,
-            "name"  => 2,
-        };
+        ["type"]  = 0,
+        ["color"] = 1,
+        ["name"]  = 2,
+    };
 
-        return items.Count(item => item[idx] == ruleValue);
-    }
+    public int CountMatches(IList<IList<string>> items, string ruleKey, string ruleValue) =>
+        items.Count(item => item[key2index[ruleKey]] == ruleValue);
 }
