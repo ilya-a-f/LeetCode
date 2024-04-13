@@ -1,10 +1,5 @@
 public class Solution
 {
     public bool DigitCount(string num) =>
-    (
-        from i in Enumerable.Range(0, num.Length)
-        let digit = i + '0'
-        let count = num[i] - '0'
-        select num.Count(n => n == digit) == count
-    ).All(p => p);
+        num.Where((c, i) => num.Count(n => n == i + '0') == c - '0').Count() == num.Length;
 }
