@@ -9,14 +9,18 @@ public class Solution
         while (stack.Any())
         {
             var (node, isLeft) = stack.Pop();
-            if (node != null)
+            if (isLeft && node.left == null && node.right == null)
             {
-                if (isLeft && node.left == null && node.right == null)
-                {
-                    sum += node.val;
-                }
+                sum += node.val;
+            }
 
+            if (node.left != null)
+            {
                 stack.Push((node.left, true));
+            }
+
+            if (node.right != null)
+            {
                 stack.Push((node.right, false));
             }
         }
