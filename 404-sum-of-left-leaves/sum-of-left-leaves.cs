@@ -3,24 +3,21 @@ public class Solution
     public int SumOfLeftLeaves(TreeNode root)
     {
         var sum = 0;
-        var nodeStack = new Stack<TreeNode>();
-        var isLeftStack = new Stack<bool>();
-        nodeStack.Push(root);
-        isLeftStack.Push(false);
+        var stack = new Stack<(TreeNode node, bool isLeft)>();
+        stack.Push((root, false));
 
-        while (nodeStack.Any())
+        while (stack.Any())
         {
-            var node = nodeStack.Pop();
-            var isLeft = isLeftStack.Pop();
-
+            var (node, isLeft) = stack.Pop();
             if (node != null)
             {
-                var isLeaf = (node.left == null && node.right == null);
-                sum += (isLeaf && isLeft) ? node.val : 0;
-                nodeStack.Push(node.left);
-                nodeStack.Push(node.right);
-                isLeftStack.Push(true);
-                isLeftStack.Push(false);
+                if (isLeft && node.left == null && node.right == null)
+                {
+                    sum += node.val;
+                }
+
+                stack.Push((node.left, true));
+                stack.Push((node.right, false));
             }
         }
 
