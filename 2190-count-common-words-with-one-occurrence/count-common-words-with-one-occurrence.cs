@@ -10,8 +10,10 @@ public class Solution
     ).Count();
 
     public IEnumerable<string> ExactlyOnce(string[] words) =>
+    (
         from word in words
         group word by word into gr
         where gr.Count() == 1
-        select gr.Key;
+        select gr.Key
+    );
 }
