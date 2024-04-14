@@ -2,7 +2,7 @@ public class Solution
 {
     public int SumOfLeftLeaves(TreeNode root)
     {
-        var sum = 0;
+        var result = 0;
         var stack = new Stack<(TreeNode node, bool isLeft)>();
         stack.Push((root, false));
 
@@ -11,15 +11,15 @@ public class Solution
             var (node, isLeft) = stack.Pop();
 
             if (isLeft && node.left is null && node.right is null)
-                sum += node.val;
+                result += node.val;
 
-            if (node.left != null)
+            if (node.left is not null)
                 stack.Push((node.left, true));
 
-            if (node.right != null)
+            if (node.right is not null)
                 stack.Push((node.right, false));
         }
 
-        return sum;        
+        return result;
     }
 }
