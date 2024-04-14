@@ -8,5 +8,5 @@ public class Solution
         join word2 in words2 on gr1.Key equals word2 into gr2
         where gr2.Count() == 1
         select 1
-    ).Sum();
+    ).Count();
 }
