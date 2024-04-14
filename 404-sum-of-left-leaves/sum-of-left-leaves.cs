@@ -10,7 +10,7 @@ public class Solution
         {
             var (node, isLeft) = stack.Pop();
 
-            if (isLeft && node.left == node.right)
+            if (isLeft && node.left is null && node.right is null)
                 sum += node.val;
 
             if (node.left != null)
