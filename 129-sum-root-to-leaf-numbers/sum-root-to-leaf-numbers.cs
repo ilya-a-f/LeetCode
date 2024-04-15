@@ -12,13 +12,19 @@ public class Solution
             num = num * 10 + node.val;
 
             if (node.left is null && node.right is null)
+            {
                 sum += num;
-            
+            }
+
             if (node.left is not null)
+            {
                 stack.Push((node.left, num));
+            }
 
             if (node.right is not null)
+            {
                 stack.Push((node.right, num));
+            }
         }
 
         return sum;
