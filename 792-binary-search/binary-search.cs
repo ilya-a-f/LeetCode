@@ -3,9 +3,9 @@ public class Solution
     public int Search(int[] nums, int target)
     {
         var left = 0;
-        var right = nums.Length - 1;
+        var right = nums.Length;
 
-        while (left <= right)
+        while (left < right)
         {
             var mid = left + (right - left) / 2;
 
@@ -15,7 +15,7 @@ public class Solution
             }
             else
             {
-                right = mid - 1;
+                right = mid;
             }
         }
 
