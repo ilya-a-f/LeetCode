@@ -3,9 +3,9 @@ public class Solution
     public int FindDuplicate(int[] nums)
     {
         var left = 1;
-        var right = nums.Length;
+        var right = nums.Length - 1;
 
-        while (left <= right)
+        while (left < right)
         {
             var mid = left + (right - left) / 2;
             var count = nums.Count(num => num <= mid);
@@ -16,7 +16,7 @@ public class Solution
             }
             else
             {
-                right = mid - 1;
+                right = mid;
             }
         }
 
