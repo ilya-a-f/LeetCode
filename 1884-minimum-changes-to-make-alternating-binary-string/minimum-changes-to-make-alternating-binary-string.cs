@@ -2,7 +2,7 @@ public class Solution
 {
     public int MinOperations(string s)
     {
-        var count = Enumerable.Repeat("01", s.Length / 2 + 1)
+        var count = Enumerable.Repeat("01", s.Length)
             .SelectMany(c => c)
             .Zip(s)
             .Count(p => p.First == p.Second);
