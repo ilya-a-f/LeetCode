@@ -16,8 +16,8 @@ public class Solution
             else
             {
                 minTime = time + 1;
-            }            
-        }    
+            }
+        }
 
         return minTime;
     }
