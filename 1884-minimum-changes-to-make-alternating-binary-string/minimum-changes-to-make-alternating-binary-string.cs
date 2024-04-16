@@ -2,13 +2,11 @@ public class Solution
 {
     public int MinOperations(string s)
     {
-        var count = Pattern(s).Zip(s).Count(p => p.First == p.Second);
-        return Math.Min(count, s.Length - count);
-    }
+        var count = Enumerable.Repeat("01", s.Length)
+            .SelectMany(c => c)
+            .Zip(s)
+            .Count(p => p.First == p.Second);
 
-    public IEnumerable<char> Pattern(string s)
-    {
-        for (var i = 0; i < s.Length; i++)
-            yield return (char)(i % 2 + '0');
+        return Math.Min(count, s.Length - count);
     }
 }
