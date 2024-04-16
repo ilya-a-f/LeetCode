@@ -8,7 +8,8 @@ public class Solution
         for (var b = 1; b <= n; b++)
         {
             var c = Math.Sqrt(a * a + b * b);
-            count += (1 <= c && c <= n && (int)c == c) ? 1 : 0;
+            if (1 <= c && c <= n && c == (int)c)
+                count += 1;
         }
 
         return count;
