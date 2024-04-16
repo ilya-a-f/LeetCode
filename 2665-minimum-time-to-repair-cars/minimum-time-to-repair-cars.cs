@@ -9,14 +9,11 @@ public class Solution
         {
             var time = minTime + (maxTime - minTime) / 2;
             var repairedCars = ranks.Sum(rank => (long)Math.Sqrt(time / rank));
+
             if (repairedCars >= cars)
-            {
                 maxTime = time - 1;
-            }
             else
-            {
                 minTime = time + 1;
-            }
         }
 
         return minTime;
