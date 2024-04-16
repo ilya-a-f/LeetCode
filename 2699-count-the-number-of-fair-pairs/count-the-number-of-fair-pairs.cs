@@ -7,8 +7,8 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var j_beg = FindIndex(nums, i, num => num >= lower - nums[i]);
-            var j_end = FindIndex(nums, i, num => num > upper - nums[i]);
+            var j_beg = FindIndex(nums, i, num => num + nums[i] >= lower);
+            var j_end = FindIndex(nums, i, num => num + nums[i] > upper);
             result += j_end - j_beg;
         }
 
