@@ -9,7 +9,9 @@ public class Solution
         {
             var c = Math.Sqrt(a * a + b * b);
             if (1 <= c && c <= n && c == (int)c)
+            {
                 count += 1;
+            }
         }
 
         return count;
