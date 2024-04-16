@@ -8,7 +8,7 @@ public class Solution
 
     public IEnumerable<char> Pattern()
     {
-        for (var ch = '0'; true; ch = ch == '0' ? '1' : '0')
+        for (var ch = '0'; true; ch = (ch is '0' ? '1': '0'))
             yield return ch;
     }
 }
