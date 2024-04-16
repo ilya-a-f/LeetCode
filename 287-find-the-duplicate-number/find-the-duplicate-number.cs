@@ -10,10 +10,14 @@ public class Solution
             var mid = left + (right - left) / 2;
             var count = nums.Count(num => num <= mid);
 
-            if (count > mid)
-                right = mid - 1;
-            else
+            if (count <= mid)
+            {
                 left = mid + 1;
+            }
+            else
+            {
+                right = mid - 1;
+            }
         }
 
         return left;
