@@ -3,7 +3,7 @@ public class Solution
     public int FindDuplicate(int[] nums)
     {
         var left = 1;
-        var right = nums.Length - 1;
+        var right = nums.Length;
 
         while (left < right)
         {
