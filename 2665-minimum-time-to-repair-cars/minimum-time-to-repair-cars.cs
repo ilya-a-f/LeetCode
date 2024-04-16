@@ -8,9 +8,10 @@ public class Solution
         while (minTime < maxTime)
         {
             var time = minTime + (maxTime - minTime) / 2;
+
             var repairedCars = 0L;
             foreach (var rank in ranks)
-                repairedCars += (long)Math.Sqrt(time / rank);
+                repairedCars += (int)Math.Sqrt(time / rank);
 
             if (repairedCars >= cars)
                 maxTime = time;
