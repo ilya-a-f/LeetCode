@@ -4,10 +4,9 @@ public class Solution
     {
         if (depth == 1)
         {
-            return new TreeNode(val, isLeft ? node : null, isLeft ? null : node);
+            node = new(val, isLeft ? node : null, isLeft ? null : node);
         }
-
-        if (node != null)
+        else if (node != null)
         {
             node.left = AddOneRow(node.left, val, depth - 1, isLeft: true);
             node.right = AddOneRow(node.right, val, depth - 1, isLeft: false);
