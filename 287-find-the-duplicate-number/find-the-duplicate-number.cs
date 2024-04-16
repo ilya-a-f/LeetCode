@@ -5,13 +5,13 @@ public class Solution
         var left = 1;
         var right = nums.Max();
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
             var count = nums.Count(num => num <= mid);
 
             if (count > mid)
-                right = mid;
+                right = mid - 1;
             else
                 left = mid + 1;
         }
