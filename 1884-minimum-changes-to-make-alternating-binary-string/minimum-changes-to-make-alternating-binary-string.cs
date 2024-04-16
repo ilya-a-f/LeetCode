@@ -1,18 +1,24 @@
 public class Solution
 {
     public int MinOperations(string s)
-    {
-        var min1 = s.Zip(Pattern()).Count(p => p.First != p.Second);
-        var min2 = s.Zip(Pattern().Skip(1)).Count(p => p.First != p.Second);
-        return Math.Min(min1, min2);
-    }
-
-    public IEnumerable<char> Pattern()
-    {
-        while (true)
+    {        
+        var min1 = 0;
+        var min2 = 0;
+        
+        for (var i = 0; i < s.Length; i++)
         {
-            yield return '0';
-            yield return '1';
+            if (int.IsOddInteger(i))
+            {
+                min1 += s[i] == '0' ? 1 : 0;
+                min2 += s[i] == '1' ? 1 : 0;
+            }
+            else
+            {
+                min1 += s[i] == '1' ? 1 : 0;
+                min2 += s[i] == '0' ? 1 : 0;
+            }
         }
+
+        return Math.Min(min1, min2);
     }
 }
