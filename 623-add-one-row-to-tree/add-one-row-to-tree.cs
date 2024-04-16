@@ -4,11 +4,7 @@ public class Solution
     {
         if (depth == level)
         {
-            return new TreeNode(val)
-            {
-                left = isLeft ? node : null,
-                right = isLeft ? null : node,
-            };
+            return new TreeNode(val, isLeft ? node : null, isLeft ? null : node);
         }
 
         if (node != null)
