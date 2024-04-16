@@ -1,10 +1,11 @@
 public class Solution
 {
-    public int MinOperations(string s)
-    {
-        var count = StartWith('0').Zip(s).Count(p => p.First != p.Second);
-        return Math.Min(count, s.Length - count);
-    }
+    public int MinOperations(string s) =>
+        Math.Min
+        (
+            StartWith('0').Zip(s).Count(p => p.First != p.Second),
+            StartWith('1').Zip(s).Count(p => p.First != p.Second)
+        );
 
     public IEnumerable<char> StartWith(char ch)
     {
