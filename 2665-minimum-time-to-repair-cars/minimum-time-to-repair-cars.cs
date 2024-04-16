@@ -3,7 +3,7 @@ public class Solution
     public long RepairCars(int[] ranks, int cars)
     {
         var minTime = 0L;
-        var maxTime = 1L * ranks.Min() * cars * cars;
+        var maxTime = long.MaxValue;
 
         while (minTime < maxTime)
         {
@@ -11,7 +11,7 @@ public class Solution
 
             var repairedCars = 0L;
             foreach (var rank in ranks)
-                repairedCars += (int)Math.Sqrt(time / rank);
+                repairedCars += (long)Math.Sqrt(time / rank);
 
             if (repairedCars >= cars)
                 maxTime = time;
