@@ -5,13 +5,13 @@ public class Solution
         var minTime = 0L;
         var maxTime = long.MaxValue;
 
-        while (minTime < maxTime)
+        while (minTime <= maxTime)
         {
             var time = minTime + (maxTime - minTime) / 2;
             var repairedCars = ranks.Sum(rank => (long)Math.Sqrt(time / rank));
             if (repairedCars >= cars)
             {
-                maxTime = time;
+                maxTime = time - 1;
             }
             else
             {
