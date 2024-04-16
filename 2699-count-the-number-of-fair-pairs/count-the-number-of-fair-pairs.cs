@@ -8,10 +8,8 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var numLo = lower - nums[i];
-            var numHi = upper - nums[i];
-            var i1 = FindIndex(nums, i + 1, num => num >= numLo);
-            var i2 = FindIndex(nums, i + 1, num => num > numHi);
+            var i1 = FindIndex(nums, i + 1, num => num >= lower - nums[i]);
+            var i2 = FindIndex(nums, i + 1, num => num >  upper - nums[i]);
             result += i2 - i1;
         }
 
