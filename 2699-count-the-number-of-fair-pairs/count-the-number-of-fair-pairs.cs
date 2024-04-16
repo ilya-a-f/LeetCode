@@ -7,17 +7,17 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var i1 = FindIndex(nums, i, num => num >= lower - nums[i]);
-            var i2 = FindIndex(nums, i, num => num >  upper - nums[i]);
-            result += i2 - i1;
+            var j_beg = FindIndex(nums, i, num => num >= lower - nums[i]);
+            var j_end = FindIndex(nums, i, num => num > upper - nums[i]);
+            result += j_end - j_beg;
         }
 
         return result;
     }
 
-    public int FindIndex(int[] nums, int start, Predicate<int> predicate)
+    public int FindIndex(int[] nums, int i, Predicate<int> predicate)
     {
-        var left = start + 1;
+        var left = i + 1;
         var right = nums.Length;
 
         while (left < right)
