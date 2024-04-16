@@ -1,7 +1,11 @@
 public class Solution
 {
-    public int MostFrequentEven(int[] nums) => nums
-        .Where(int.IsEvenInteger)
-        .GroupBy(num => num)
-        .MinBy(gr => (-gr.Count(), gr.Key))?.Key ?? -1;
+    public int MostFrequentEven(int[] nums) =>
+    (
+        from num in nums
+        where int.IsEvenInteger(num)
+        group num by num into gr
+        orderby gr.Count() descending, gr.Key
+        select gr.Key
+    ).FirstOrDefault(-1);
 }
