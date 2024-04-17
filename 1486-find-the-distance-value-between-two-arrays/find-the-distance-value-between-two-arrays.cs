@@ -31,6 +31,6 @@ public class Solution
         var num1 = left > 0 ? nums[left - 1] : -10000;
         var num2 = left < nums.Length ? nums[left] : 10000;
         //Console.WriteLine($"num1={num1} num2={num2}");
-        return Math.Abs(num - num1) < Math.Abs(num - num2) ? num1 : num2;
+        return num - num1 < num2 - num ? num1 : num2;
     }
 }
