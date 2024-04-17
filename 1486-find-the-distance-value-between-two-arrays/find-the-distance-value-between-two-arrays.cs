@@ -28,8 +28,8 @@ public class Solution
                 left = mid + 1;
         }
 
-        var num1 = left > 0 ? arr[left - 1] : -10000;
-        var num2 = left < arr.Length ? arr[left] : 10000;
+        var num1 = left > 0 ? arr[left - 1] : arr[left];
+        var num2 = left == arr.Length ? arr[left - 1] : arr[left];
         return num - num1 < num2 - num ? num1 : num2;
     }
 }
