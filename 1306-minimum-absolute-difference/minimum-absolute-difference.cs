@@ -3,6 +3,7 @@ public class Solution
     public IList<IList<int>> MinimumAbsDifference(int[] arr)
     {
         Array.Sort(arr);
+
         var minDiff = int.MaxValue;
         var result = new List<IList<int>>();
 
