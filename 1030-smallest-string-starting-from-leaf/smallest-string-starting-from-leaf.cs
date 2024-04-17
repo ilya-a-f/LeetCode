@@ -2,7 +2,7 @@ public class Solution
 {
     public string SmallestFromLeaf(TreeNode root)
     {
-        var smallest = "|";
+        var result = "|";
         var nodes = new Stack<(TreeNode, string)>();
         nodes.Push((root, string.Empty));
 
@@ -12,9 +12,9 @@ public class Solution
             path = (char)(node.val + 'a') + path;
 
             if (node.left is null && node.right is null &&
-                string.CompareOrdinal(path, smallest) < 0)
+                string.CompareOrdinal(path, result) < 0)
             {
-                smallest = path;
+                result = path;
             }
 
             if (node.left is not null)
@@ -28,6 +28,6 @@ public class Solution
             }
         }
 
-        return smallest;
+        return result;
     }
 }
