@@ -7,13 +7,13 @@ public class Solution
 
         var result = 0;
         foreach (var n in arr1)
-            if (IsDistant(arr2, n, d))
+            if (IsDistant(arr2, d, n))
                 result += 1;
 
         return result;
     }
 
-    public bool IsDistant(int[] arr, int n, int d)
+    public bool IsDistant(int[] arr, int d, int n)
     {
         var left = 0;
         var right = arr.Length;
