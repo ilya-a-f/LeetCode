@@ -5,9 +5,6 @@ public class Solution
         Array.Sort(arr1);
         Array.Sort(arr2);
 
-        Console.WriteLine(string.Join(", ", arr1));
-        Console.WriteLine(string.Join(", ", arr2));
-
         var result = 0;
         foreach (var n in arr1)
             if (IsDistant(arr2, n, d))
@@ -31,8 +28,8 @@ public class Solution
                 left = mid + 1;
         }
 
-        var isCloseL = left > 0 && Math.Abs(n - arr[left - 1]) <= d;
-        var isCloseR = left < arr.Length && Math.Abs(n - arr[left]) <= d;
+        var isCloseL = left != 0 && Math.Abs(n - arr[left - 1]) <= d;
+        var isCloseR = left != arr.Length && Math.Abs(n - arr[left]) <= d;
         return !isCloseL && !isCloseR;
     }
 }
