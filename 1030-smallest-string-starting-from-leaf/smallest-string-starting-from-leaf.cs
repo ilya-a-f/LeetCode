@@ -9,16 +9,21 @@ public class Solution
         while (nodes.Any())
         {
             var (node, path) = nodes.Pop();
-            if (node is not null)
-            {
-                path = (char)(node.val + 'a') + path;
-                if (node.left is null && node.right is null &&
-                    string.CompareOrdinal(path, smallest) < 0)
-                {
-                    smallest = path;
-                }
+            path = (char)(node.val + 'a') + path;
 
+            if (node.left is null && node.right is null &&
+                string.CompareOrdinal(path, smallest) < 0)
+            {
+                smallest = path;
+            }
+
+            if (node.left is not null)
+            {
                 nodes.Push((node.left, path));
+            }
+
+            if (node.right is not null)
+            {
                 nodes.Push((node.right, path));
             }
         }
