@@ -4,10 +4,9 @@ public class Solution
     {
         Array.Sort(arr);
         var min = arr.Skip(1).Zip(arr).Min(p => p.First - p.Second);
-
         return arr.Skip(1).Zip(arr)
             .Where(p => p.First - p.Second == min)
-            .Select(p => new List<int>() { p.Second, p.First })
+            .Select(p => new[] { p.Second, p.First })
             .ToList<IList<int>>();
     }
 }
