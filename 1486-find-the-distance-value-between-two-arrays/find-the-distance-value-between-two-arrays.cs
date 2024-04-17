@@ -4,33 +4,32 @@ public class Solution
     {
         Array.Sort(arr1);
         Array.Sort(arr2);
-        return arr1.Count(n => 
-        {
-            var closest = FindClosest(arr2, n);
-            var res = Math.Abs(n - closest) > d;
-            //Console.WriteLine($"n={n} closest={closest} res={res}");
-            return res;            
-        });
+
+        var result = 0;
+        foreach (var num in arr1)
+            if (Math.Abs(num - FindClosest(arr2, num)) > d)
+                result += 1;
+
+        return result;
     }
 
-    public int FindClosest(int[] nums, int num)
+    public int FindClosest(int[] arr, int num)
     {
         var left = 0;
-        var right = nums.Length;
+        var right = arr.Length;
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
 
-            if (nums[mid] >= num)
+            if (arr[mid] >= num)
                 right = mid;
             else
                 left = mid + 1;
         }
 
-        var num1 = left > 0 ? nums[left - 1] : -10000;
-        var num2 = left < nums.Length ? nums[left] : 10000;
-        //Console.WriteLine($"num1={num1} num2={num2}");
+        var num1 = left > 0 ? arr[left - 1] : -10000;
+        var num2 = left < arr.Length ? arr[left] : 10000;
         return num - num1 < num2 - num ? num1 : num2;
     }
 }
