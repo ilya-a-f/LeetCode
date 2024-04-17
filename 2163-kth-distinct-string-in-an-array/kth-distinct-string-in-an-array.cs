@@ -2,15 +2,15 @@ public class Solution
 {
     public string KthDistinct(string[] arr, int k)
     {
-        var dict = new Dictionary<string, bool>();
+        var unique = new Dictionary<string, bool>();
 
         foreach (var str in arr)
-            dict[str] = !dict.ContainsKey(str);
+            unique[str] = !unique.ContainsKey(str);
 
         foreach (var str in arr)
-            if (dict[str] && --k == 0)
+            if (unique[str] && --k == 0)
                 return str;
-        
+
         return string.Empty;
     }
 }
