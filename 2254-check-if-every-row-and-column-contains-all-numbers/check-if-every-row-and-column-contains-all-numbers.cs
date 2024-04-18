@@ -3,10 +3,8 @@ public class Solution
     public bool CheckValid(int[][] matrix)
     {
         var rows = matrix;
-        var cols =
-            from i in Enumerable.Range(0, matrix.Length)
-            let col = from row in matrix select row[i]
-            select col;
+        var cols = Enumerable.Range(0, matrix.Length)
+            .Select(i => matrix.Select(row => row[i]));
 
         return
             rows.All(row => row.Distinct().Count() == matrix.Length) &&
