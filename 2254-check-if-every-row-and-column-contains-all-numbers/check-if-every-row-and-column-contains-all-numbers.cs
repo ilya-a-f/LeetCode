@@ -2,10 +2,18 @@ public class Solution
 {
     public bool CheckValid(int[][] matrix)
     {
-        var n = matrix.Length;
-        return matrix.All(row => row.Distinct().Count() == n) &&
-            matrix.First().Select((_, i) => matrix.Select(row => row[i])).All(col => col.Distinct().Count() == n);
+        var rows =
+            from i in Enumerable.Range(0, matrix.Length)
+            let row = matrix[i]
+            select row;
 
-            // grid.First().Select((_, c) => grid.Max(r => r[c])).Sum();
+        var cols =
+            from i in Enumerable.Range(0, matrix.Length)
+            let col = from row in matrix select row[i]
+            select col;
+
+        return
+            rows.All(row => row.Distinct().Count() == matrix.Length) &&
+            cols.All(col => col.Distinct().Count() == matrix.Length);
     }
 }
