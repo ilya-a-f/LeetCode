@@ -7,6 +7,7 @@ public class Solution
         var cols = Enumerable.Range(0, matrix.Length)
             .Select(i => matrix.Select(row => row[i]));
 
-        return rows.Concat(cols).All(nums => nums.Distinct().Count() == matrix.Length);
+        return rows.Concat(cols).All(ints =>
+            ints.Distinct().Count() == matrix.Length);
     }
 }
