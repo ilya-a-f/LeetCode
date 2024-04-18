@@ -3,18 +3,17 @@ public class Solution
     public int CountCharacters(string[] words, string chars)
     {
         var result = 0;
-        var char_count = Count(chars);
+        var charsCount = Count(chars);
 
         foreach (var word in words)
         {
-            var word_count = Count(word);
-            var is_good = true;
+            var wordCount = Count(word);
+            var isGood = true;
 
             for (var i = 0; i <= 'z' - 'a'; i++)
-                is_good &= word_count[i] <= char_count[i];
+                isGood &= wordCount[i] <= charsCount[i];
             
-            if (is_good)
-                result += word.Length;
+            result += isGood ? word.Length : 0;
         }
 
         return result;
