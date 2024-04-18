@@ -7,10 +7,10 @@ public class Solution
 
         foreach (var word in words)
         {
-            var wordCount = Count(word);
             var isGood = true;
+            var wordCount = Count(word);
 
-            for (var i = 0; i <= 'z' - 'a'; i++)
+            for (var i = 0; isGood && i <= 'z' - 'a'; i++)
                 isGood &= wordCount[i] <= charsCount[i];
             
             result += isGood ? word.Length : 0;
