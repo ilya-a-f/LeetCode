@@ -1,10 +1,10 @@
 public class Solution
 {
     public int[] MaxSubsequence(int[] nums, int k) => nums
-        .Select((num, i) => new { num, i })
+        .Select((num, index) => (num, index))
         .OrderByDescending(el => el.num)
         .Take(k)
-        .OrderBy(el => el.i)
+        .OrderBy(el => el.index)
         .Select(el => el.num)
         .ToArray();
 }
