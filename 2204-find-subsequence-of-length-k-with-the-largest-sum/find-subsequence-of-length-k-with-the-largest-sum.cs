@@ -5,8 +5,8 @@ public class Solution
         var list = nums.ToList();
         Array.Sort(nums);
 
-        for (var i = 0; i < nums.Length - k; i++)
-            list.Remove(nums[i]);
+        foreach (var num in nums.Take(nums.Length - k))
+            list.Remove(num);
 
         return list.ToArray();
     }
