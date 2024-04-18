@@ -5,15 +5,21 @@ public class Solution
         Array.Sort(arr1);
         Array.Sort(arr2);
 
+        Console.WriteLine(string.Join(", ", arr2));
+
         var result = 0;
         foreach (var n in arr1)
-            if (IsDistant(arr2, d, n))
-                result += 1;
+        {
+            var i1 = FindIndex(arr2, a => a >= n - d);
+            var i2 = FindIndex(arr2, a => a > n + d);
+            //Console.WriteLine($"n={n} n-d={n-d} n+d={n+d} i1={i1} i2={i2} res={i1==i2}");
+            result += i1 == i2 ? 1 : 0;
+        }
 
         return result;
     }
 
-    public bool IsDistant(int[] arr, int d, int n)
+    public int FindIndex(int[] arr, Predicate<int> predicate)
     {
         var left = 0;
         var right = arr.Length;
@@ -22,14 +28,12 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (arr[mid] >= n)
+            if (predicate(arr[mid]))
                 right = mid;
             else
                 left = mid + 1;
         }
 
-        var isCloseL = left != 0 && Math.Abs(n - arr[left - 1]) <= d;
-        var isCloseR = left != arr.Length && Math.Abs(n - arr[left]) <= d;
-        return !isCloseL && !isCloseR;
+        return left;
     }
 }
