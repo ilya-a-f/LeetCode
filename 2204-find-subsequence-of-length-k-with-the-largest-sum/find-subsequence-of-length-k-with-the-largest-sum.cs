@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] MaxSubsequence(int[] nums, int k)
     {
-        var queue = new PriorityQueue<int , int>();
+        var queue = new PriorityQueue<int, int>();
 
         for (var i = 0; i < nums.Length; i++)
         {
@@ -11,14 +11,8 @@ public class Solution
                 queue.Dequeue();
         }
 
-        return queue.UnorderedItems.OrderBy(p => p.Element).Select(p => p.Priority).ToArray();
+        var items = queue.UnorderedItems.ToArray();
+        Array.Sort(items, (a, b) => a.Element.CompareTo(b.Element));
+        return Array.ConvertAll(items, p => p.Priority);
     }
-    /*
-        .Select((num, index) => (num, index))
-        .OrderByDescending(t => t.num)
-        .Take(k)
-        .OrderBy(t => t.index)
-        .Select(t => t.num)
-        .ToArray();
-        */
 }
