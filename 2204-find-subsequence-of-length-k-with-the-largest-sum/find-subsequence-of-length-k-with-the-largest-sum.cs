@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] MaxSubsequence(int[] nums, int k)
     {
-        var list = nums.ToList();
+        var list = new LinkedList<int>(nums);
         while (list.Count > k)
             list.Remove(list.Min());
         return list.ToArray();
