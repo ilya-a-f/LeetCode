@@ -2,23 +2,14 @@ public class Solution
 {
     public int[] MaxSubsequence(int[] nums, int k)
     {
-        var list = new LinkedList<int>(nums);
-        while (list.Count > k)
-            list.Remove(list.Min());
-        return list.ToArray();
-        /*
         var queue = new PriorityQueue<int, int>();
+        foreach (var num in nums)
+            queue.Enqueue(num, num);
 
-        for (var i = 0; i < nums.Length; i++)
-        {
-            queue.Enqueue(i, nums[i]);
-            if (queue.Count > k)
-                queue.Dequeue();
-        }
+        var list = nums.ToList();
+        while (queue.Count > k)
+            list.Remove(queue.Dequeue());
 
-        var items = queue.UnorderedItems.ToArray();
-        Array.Sort(items, (a, b) => a.Element - b.Element);
-        return Array.ConvertAll(items, p => p.Priority);
-        */
+        return list.ToArray();
     }
 }
