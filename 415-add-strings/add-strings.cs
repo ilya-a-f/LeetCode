@@ -3,7 +3,7 @@ public class Solution
     public string AddStrings(string num1, string num2)
     {
         var length = Math.Max(num1.Length, num2.Length);
-        var result = new List<char>();
+        var result = new List<char>(length + 1);
         var digit = 0;
 
         for (var i = 1; i <= length || digit != 0; i += 1)
