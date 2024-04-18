@@ -8,7 +8,12 @@ public class Solution
         foreach (var word in words)
         {
             var word_count = CountCharacters(word);
-            if (word_count.Zip(char_count).All(p => p.First <= p.Second))
+            var good = true;
+
+            for (var i = 0; i <= 'z' - 'a'; i++)
+                good &= word_count[i] <= char_count[i];
+            
+            if (good)
                 result += word.Length;
         }
 
