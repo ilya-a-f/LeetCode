@@ -2,20 +2,19 @@ public class Solution
 {
     public string AddStrings(string num1, string num2)
     {
-        var length = Math.Max(num1.Length, num2.Length);
-        var result = new List<char>(length);
-        num1 = num1.PadLeft(length, '0');
-        num2 = num2.PadLeft(length, '0');
-        var i = length - 1;
+        var result = new List<char>();
+        var i1 = num1.Length - 1;
+        var i2 = num2.Length - 1;
         var digit = 0;
 
-        while (i >= 0 || digit != 0)
+        while (i1 >= 0 || i2 >= 0 || digit != 0)
         {
-            digit += i >= 0 ? num1[i] - '0' : 0;
-            digit += i >= 0 ? num2[i] - '0' : 0;
+            digit += i1 >= 0 ? num1[i1] - '0' : 0;
+            digit += i2 >= 0 ? num2[i2] - '0' : 0;
             result.Add((char)(digit % 10 + '0'));
             digit /= 10;
-            i -= 1;
+            i1 -= 1;
+            i2 -= 1;
         }
 
         result.Reverse();
