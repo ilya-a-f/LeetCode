@@ -7,9 +7,9 @@ public class Solution
 
         foreach (var n1 in arr1)
         {
-            var i1 = FindIndex(arr2, n2 => n2 >= n1 - d);
-            var i2 = FindIndex(arr2, n2 => n2 > n1 + d);
-            result += i1 == i2 ? 1 : 0;
+            var start = FindIndex(arr2, n2 => n2 >= n1 - d);
+            var finish = FindIndex(arr2, n2 => n2 > n1 + d);
+            result += start == finish ? 1 : 0;
         }
 
         return result;
@@ -25,9 +25,13 @@ public class Solution
             var mid = left + (right - left) / 2;
 
             if (predicate(arr[mid]))
+            {
                 right = mid;
+            }
             else
+            {
                 left = mid + 1;
+            }
         }
 
         return left;
