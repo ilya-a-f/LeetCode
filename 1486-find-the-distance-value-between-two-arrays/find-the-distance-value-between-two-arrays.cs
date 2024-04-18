@@ -5,13 +5,13 @@ public class Solution
         var result = 0;
         Array.Sort(arr2);
 
-        foreach (var n1 in arr1)
+        foreach (var n in arr1)
         {
-            var start = Array.BinarySearch(arr2, n1 - d);
-            var finish = Array.BinarySearch(arr2, n1 + d + 1);
-            start = start < 0 ? ~start : start;
-            finish = finish < 0 ? ~finish : finish;
-            result += start == finish ? 1 : 0;
+            var beg = Array.BinarySearch(arr2, n - d);
+            var end = Array.BinarySearch(arr2, n + d + 1);
+            beg = beg < 0 ? ~beg : beg;
+            end = end < 0 ? ~end : end;
+            result += beg == end ? 1 : 0;
         }
 
         return result;
