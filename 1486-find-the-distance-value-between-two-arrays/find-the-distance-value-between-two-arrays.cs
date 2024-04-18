@@ -7,8 +7,10 @@ public class Solution
 
         foreach (var n1 in arr1)
         {
-            var start = FindIndex(arr2, n2 => n2 >= n1 - d);
-            var finish = FindIndex(arr2, n2 => n2 > n1 + d);
+            var start = Array.BinarySearch(arr2, n1 - d);
+            var finish = Array.BinarySearch(arr2, n1 + d + 1);
+            start = start < 0 ? ~start : start;
+            finish = finish < 0 ? ~finish : finish;
             result += start == finish ? 1 : 0;
         }
 
