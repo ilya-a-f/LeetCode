@@ -5,10 +5,10 @@ public class Solution
         var result = 0;
         Array.Sort(arr2);
 
-        foreach (var a1 in arr1)
+        foreach (var n1 in arr1)
         {
-            var i1 = FindIndex(arr2, a2 => a2 >= a1 - d);
-            var i2 = FindIndex(arr2, a2 => a2 > a1 + d);
+            var i1 = FindIndex(arr2, n2 => n2 >= n1 - d);
+            var i2 = FindIndex(arr2, n2 => n2 > n1 + d);
             result += i1 == i2 ? 1 : 0;
         }
 
