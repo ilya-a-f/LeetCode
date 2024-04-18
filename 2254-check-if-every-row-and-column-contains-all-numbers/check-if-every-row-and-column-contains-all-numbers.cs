@@ -4,13 +4,11 @@ public class Solution
     {
         var rows =
             from i in Enumerable.Range(0, matrix.Length)
-            let row = matrix[i]
-            select row;
+            select matrix[i];
 
         var cols =
             from i in Enumerable.Range(0, matrix.Length)
-            let col = from row in matrix select row[i]
-            select col;
+            select from row in matrix select row[i];
 
         return
             rows.All(row => row.Distinct().Count() == matrix.Length) &&
