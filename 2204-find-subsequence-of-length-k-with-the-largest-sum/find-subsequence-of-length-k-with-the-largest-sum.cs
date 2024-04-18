@@ -12,7 +12,7 @@ public class Solution
         }
 
         var items = queue.UnorderedItems.ToArray();
-        Array.Sort(items, (a, b) => a.Element.CompareTo(b.Element));
+        Array.Sort(items, (a, b) => a.Element - b.Element);
         return Array.ConvertAll(items, p => p.Priority);
     }
 }
