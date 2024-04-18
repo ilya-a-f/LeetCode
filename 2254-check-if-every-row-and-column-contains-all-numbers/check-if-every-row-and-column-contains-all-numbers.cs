@@ -2,9 +2,7 @@ public class Solution
 {
     public bool CheckValid(int[][] matrix)
     {
-        var rows =
-            from i in Enumerable.Range(0, matrix.Length)
-            select matrix[i];
+        var rows = matrix;
 
         var cols =
             from i in Enumerable.Range(0, matrix.Length)
