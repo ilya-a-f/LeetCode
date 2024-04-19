@@ -3,13 +3,14 @@ public class Solution
     public int MinimumDifference(int[] nums, int k)
     {
         Array.Sort(nums);
-        var result = int.MaxValue;
+        var minimum = int.MaxValue;
 
-        for (var i = k - 1; i < nums.Length; i++)
+        for (var i = 0; i <= nums.Length - k; i++)
         {
-            result = Math.Min(result, nums[i] - nums[i - k + 1]);
+            var dif = Math.Abs(nums[i] - nums[i + k - 1]);
+            minimum = Math.Min(minimum, dif);
         }
 
-        return result;
+        return minimum;
     }
 }
