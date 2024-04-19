@@ -12,8 +12,7 @@ public class Solution
                 continue;
 
             var target = nums[i];
-            freq.TryAdd(target, 0);
-            freq[target] += 1;
+            freq[target] = freq.GetValueOrDefault(target) + 1;
 
             if (freq[target] > freq[result])
                 result = target;
