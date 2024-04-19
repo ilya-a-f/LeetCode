@@ -2,9 +2,9 @@ public class Solution
 {
     public int FindFinalValue(int[] nums, int original)
     {
-        Array.Sort(nums);
+        var set = nums.ToHashSet();
 
-        while (Array.BinarySearch(nums, original) >= 0)
+        while (set.Contains(original))
             original *= 2;
 
         return original;
