@@ -2,8 +2,8 @@ public class Solution
 {
     public int MaxProductDifference(int[] nums)
     {
-        int min1 = int.MaxValue, min2 = int.MaxValue;
         int max1 = int.MinValue, max2 = int.MinValue;
+        int min1 = int.MaxValue, min2 = int.MaxValue;
         
         foreach (var num in nums)
         {
