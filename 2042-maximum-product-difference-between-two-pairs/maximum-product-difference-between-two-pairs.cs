@@ -8,8 +8,9 @@ public class Solution
         foreach (var num in nums)
         {
             max2 = Math.Max(max2, Math.Min(max1, num));
+            max1 = Math.Max(max1, num);
+
             min2 = Math.Min(min2, Math.Max(min1, num));
-	        max1 = Math.Max(max1, num);
             min1 = Math.Min(min1, num);
         }
 
