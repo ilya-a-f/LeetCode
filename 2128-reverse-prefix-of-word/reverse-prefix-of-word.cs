@@ -2,12 +2,12 @@ public class Solution
 {
     public string ReversePrefix(string word, char ch)
     {
-        var arr = word.ToCharArray();
-        var idx = word.IndexOf(ch);
+        var a = word.ToCharArray();
+        var i = word.IndexOf(ch);
 
-        if (idx >= 0)
-            Array.Reverse(arr, 0, idx + 1);
+        if (i >= 0)
+            Array.Reverse(a, 0, i + 1);
 
-        return new string(arr);
+        return new string(a);
     }
 }
