@@ -2,9 +2,9 @@ public class Solution
 {
     public string ReversePrefix(string word, char ch)
     {
-        var a = word.ToCharArray();
-        var i = word.IndexOf(ch);
-        Array.Reverse(a, 0, i + 1);
-        return new string(a);
+        var arr = word.ToCharArray();
+        var idx = word.IndexOf(ch);
+        Array.Reverse(arr, 0, idx + 1);
+        return new string(arr);
     }
 }
