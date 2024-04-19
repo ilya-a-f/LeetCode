@@ -6,7 +6,7 @@ public class Solution
         .OrderBy(gr => gr.Key)
         .Select((gr, i) => (rank: i + 1, indexes: gr))
         .SelectMany(p => p.indexes, (p, index) => (p.rank, index))
-        .OrderBy(p => p.index)
-        .Select(p => p.rank)
+        .OrderBy(r => r.index)
+        .Select(r => r.rank)
         .ToArray();
 }
