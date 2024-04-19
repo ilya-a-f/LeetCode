@@ -2,11 +2,11 @@ public class Solution
 {
     public int[] ArrayRankTransform(int[] arr)
     {
-        var ranks = new Dictionary<int, int>();
+        var rank = new Dictionary<int, int>();
 
-        foreach (var num in arr.Distinct().Order())
-            ranks[num] = ranks.Count + 1;
+        foreach (var a in arr.Distinct().Order())
+            rank[a] = rank.Count + 1;
 
-        return arr.Select(a => ranks[a]).ToArray();
+        return arr.Select(a => rank[a]).ToArray();
     }
 }
