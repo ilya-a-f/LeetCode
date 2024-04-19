@@ -8,17 +8,17 @@ public class Solution
 
         for (var i = 1; i < nums.Length; i++)
         {
-            var target = nums[i];
-
-            if (nums[i - 1] != key)
-                continue;
-            
-            freq.TryAdd(target, 0);
-
-            if (freq[target]++ == max)
+            if (nums[i - 1] == key)
             {
-                max = freq[target];
-                result = target;
+                var target = nums[i];
+                freq.TryAdd(target, 0);
+                freq[target] += 1;
+
+                if (freq[target] >= max)
+                {
+                    max = freq[target];
+                    result = target;
+                }
             }
         }
 
