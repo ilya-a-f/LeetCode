@@ -14,7 +14,7 @@ public class Solution
                 freq.TryAdd(target, 0);
                 freq[target] += 1;
 
-                if (freq[target] >= max)
+                if (freq[target] > max)
                 {
                     max = freq[target];
                     result = target;
