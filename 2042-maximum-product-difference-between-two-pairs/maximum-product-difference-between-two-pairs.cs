@@ -4,7 +4,7 @@ public class Solution
     {
         int max1 = int.MinValue, max2 = int.MinValue;
         int min1 = int.MaxValue, min2 = int.MaxValue;
-        
+
         foreach (var num in nums)
         {
             max2 = Math.Max(max2, Math.Min(max1, num));
