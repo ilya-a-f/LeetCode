@@ -2,7 +2,7 @@ public class Solution
 {
     public int MostFrequent(int[] nums, int key)
     {
-        var count = 0;
+        var max = 0;
         var result = 0;
         var freq = new Dictionary<int, int>();
 
@@ -10,16 +10,15 @@ public class Solution
         {
             var target = nums[i];
 
-            if (nums[i - 1] == key)
-            {
-                freq.TryAdd(target, 0);
-                freq[target] += 1;
+            if (nums[i - 1] != key)
+                continue;
+            
+            freq.TryAdd(target, 0);
 
-                if (freq[target] >= count)
-                {
-                    count = freq[target];
-                    result = target;
-                }
+            if (freq[target]++ == max)
+            {
+                max = freq[target];
+                result = target;
             }
         }
 
