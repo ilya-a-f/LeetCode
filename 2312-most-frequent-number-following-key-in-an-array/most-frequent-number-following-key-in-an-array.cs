@@ -14,7 +14,7 @@ public class Solution
             var target = nums[i];
             freq[target] = freq.GetValueOrDefault(target) + 1;
 
-            if (freq[target] > freq[result])
+            if (freq[result] < freq[target])
                 result = target;
         }
 
