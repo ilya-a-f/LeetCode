@@ -7,8 +7,8 @@ public class Solution
 
         for (var i = 0; i <= nums.Length - k; i++)
         {
-            var dif = Math.Abs(nums[i] - nums[i + k - 1]);
-            minimum = Math.Min(minimum, dif);
+            var diff = nums[i + k - 1] - nums[i];
+            minimum = Math.Min(minimum, diff);
         }
 
         return minimum;
