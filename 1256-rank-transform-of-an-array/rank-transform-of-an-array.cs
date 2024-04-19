@@ -7,6 +7,6 @@ public class Solution
         foreach (var a in arr.Order())
             rank.TryAdd(a, rank.Count + 1);
 
-        return arr.Select(a => rank[a]).ToArray();
+        return Array.ConvertAll(arr, a => rank[a]);
     }
 }
