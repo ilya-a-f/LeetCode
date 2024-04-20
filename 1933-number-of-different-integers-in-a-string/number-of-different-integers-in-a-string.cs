@@ -4,7 +4,7 @@ public class Solution
 
     public int NumDifferentIntegers(string word) => word
         .Split(letters, StringSplitOptions.RemoveEmptyEntries)
-        .Select(digit => digit.TrimStart('0'))
+        .Select(number => number.TrimStart('0'))
         .Distinct()
         .Count();
 }
