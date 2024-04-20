@@ -1,23 +1,10 @@
 public class Solution
 {
-    public int NumDifferentIntegers(string word)
-    {
-        var set = new HashSet<string>();
-        var num = null as string;
+    char[] letters = Enumerable.Range('a', 'z' - 'a' + 1).Select(c => (char)c).ToArray();
 
-        foreach (var ch in word.Append('.'))
-        {
-            if (char.IsDigit(ch))
-            {
-                num += ch;
-            }
-            else
-            {
-                set.Add(num?.TrimStart('0'));
-                num = null;
-            }
-        }
-
-        return set.Count(s => s is not null);
-    }
+    public int NumDifferentIntegers(string word) => word
+        .Split(letters, StringSplitOptions.RemoveEmptyEntries)
+        .Select(digit => digit.TrimStart('0'))
+        .Distinct()
+        .Count();
 }
