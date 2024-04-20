@@ -4,16 +4,6 @@ public class Solution
 
     public int MinOperations(IList<int> nums, int k) => nums
         .Reverse()
-        .TakeWhile(
-            num => set.Count < k && (num > k || set.Add(num) || true)
-            /*
-            var res = set.Count < k;
-            if (num <= k) set.Add(num);
-            return res;
-            */
-        )
+        .TakeWhile(num => set.Count < k && (num > k || set.Add(num) || true))
         .Count();
-
-        //            .TakeWhile(
-
 }
