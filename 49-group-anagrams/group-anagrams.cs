@@ -1,9 +1,7 @@
 public class Solution
 {
-    public IList<IList<string>> GroupAnagrams(string[] strs) =>
-    (
-        from str in strs
-        group str by string.Concat(str.OrderBy(c => c)) into gr
-        select gr.ToList()
-    ).ToList<IList<string>>();
+    public IList<IList<string>> GroupAnagrams(string[] strs) => strs
+        .GroupBy(str => string.Concat(str.Order()))
+        .Select(gr => gr.ToList())
+        .ToList<IList<string>>();
 }
