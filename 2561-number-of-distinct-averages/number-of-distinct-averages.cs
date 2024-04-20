@@ -6,16 +6,13 @@ public class Solution
 
         var left = 0;
         var right = nums.Length - 1;
-        var result = new HashSet<double>();
+        var result = new HashSet<int>();
 
         while (left < right)
         {
-            var min = nums[left];
-            var max = nums[right];
-            var avg = 0.5 * (max + min);
-            left += 1;
-            right -= 1;
-            result.Add(avg);
+            var min = nums[left++];
+            var max = nums[right--];
+            result.Add(max + min);
         }
 
         return result.Count;
