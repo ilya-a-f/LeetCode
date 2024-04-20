@@ -4,7 +4,7 @@ public class Solution
 
     public int MinOperations(IList<int> nums, int k) => nums
         .Reverse()
-        .Select(num => num <= k && set.Add(num))
         .TakeWhile(_ => set.Count < k)
-        .Count() + 1;
+        .Select(num => num <= k && set.Add(num))
+        .Count();
 }
