@@ -1,15 +1,19 @@
 public class Solution
 {
-    public int MinOperations(IList<int> nums, int k)
-    {
-        var set = new HashSet<int>();
-        return nums.Reverse()
-            .TakeWhile(num =>
-            {
-                var res = set.Count < k;
-                if (num <= k) set.Add(num);
-                return res;
-            })
-            .Count();
-    }
+    HashSet<int> set = new();
+
+    public int MinOperations(IList<int> nums, int k) => nums
+        .Reverse()
+        .TakeWhile(
+            num => set.Count < k && (num > k || set.Add(num) || true)
+            /*
+            var res = set.Count < k;
+            if (num <= k) set.Add(num);
+            return res;
+            */
+        )
+        .Count();
+
+        //            .TakeWhile(
+
 }
