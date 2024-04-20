@@ -9,10 +9,7 @@ public class Solution
         var result = new HashSet<double>();
 
         while (left < right)
-        {
-            var avg = (nums[left++] + nums[right--]) / 2d;
-            result.Add(avg);
-        }
+            result.Add(0.5d * (nums[left++] + nums[right--]));
 
         return result.Count;
     }
