@@ -3,18 +3,9 @@ public class Solution
     public int DistinctAverages(int[] nums)
     {
         Array.Sort(nums);
-
-        var left = 0;
-        var right = nums.Length - 1;
-        var result = new HashSet<int>();
-
-        while (left < right)
-        {
-            var min = nums[left++];
-            var max = nums[right--];
-            result.Add(max + min);
-        }
-
-        return result.Count;
+        return Enumerable.Range(0, nums.Length / 2)
+            .Select(i => nums[i] + nums[^(i + 1)])
+            .Distinct()
+            .Count();
     }
 }
