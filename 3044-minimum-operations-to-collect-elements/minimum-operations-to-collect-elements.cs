@@ -1,10 +1,10 @@
 public class Solution
 {
-    HashSet<int> s = new();
+    HashSet<int> set = new();
 
-    public int MinOperations(IList<int> nums, int k) => nums
-        .Reverse()
-        .Select(n => n <= k && s.Add(n))
-        .TakeWhile(_ => s.Count < k)
-        .Count() + 1;
+    public int MinOperations(IList<int> nums, int k) =>
+        Enumerable.Range(1, nums.Count)
+            .Select(i => nums[^i] <= k && set.Add(nums[^i]))
+            .TakeWhile(_ => set.Count < k)
+            .Count() + 1;
 }
