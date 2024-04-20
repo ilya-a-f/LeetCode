@@ -2,7 +2,14 @@ public class Solution
 {
     public int MinOperations(IList<int> nums, int k)
     {
-        var set = Enumerable.Range(1, k).ToHashSet();
-        return nums.Reverse().TakeWhile(num => set.Remove(num) || set.Count != 0).Count();
+        var set = new HashSet<int>();
+        return nums.Reverse()
+            .TakeWhile(num =>
+            {
+                var res = set.Count < k;
+                if (num <= k) set.Add(num);
+                return res;
+            })
+            .Count();
     }
 }
