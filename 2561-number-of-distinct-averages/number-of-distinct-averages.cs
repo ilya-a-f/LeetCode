@@ -1,12 +1,8 @@
 public class Solution
 {
-    public int DistinctAverages(int[] nums)
-    {
-        Array.Sort(nums);
-        return nums
-            .Take(nums.Length / 2)
-            .Select((num, i) => num + nums[^(i + 1)])
-            .Distinct()
-            .Count();
-    }
+    public int DistinctAverages(int[] nums) => nums
+        .OrderDescending()
+        .Zip(nums.Order(), (a, b) => a + b)
+        .Distinct()
+        .Count();
 }
