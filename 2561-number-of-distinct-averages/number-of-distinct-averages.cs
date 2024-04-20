@@ -5,7 +5,7 @@ public class Solution
         Array.Sort(nums);
         return nums
             .Take(nums.Length / 2)
-            .Select((_, i) => nums[i] + nums[^(i + 1)])
+            .Select((num, i) => num + nums[^(i + 1)])
             .Distinct()
             .Count();
     }
