@@ -4,12 +4,11 @@ public class Solution
     {
         var a = s.ToCharArray();
 
-        for (var i = 0; i < a.Length; i++)
-            if (int.IsOddInteger(i))
-                a[i] = Shift(a[i - 1], a[i] - '0');
+        for (var i = 1; i < a.Length; i += 2)
+            a[i] = shift(a[i - 1], a[i] - '0');
 
         return new string(a);
-    }
 
-    public char Shift(char c, int x) => (char)(c + x);
+        char shift(char c, int x) => (char)(c + x);
+    }
 }
