@@ -6,7 +6,6 @@ public class Solution
         return nums
             .Take(nums.Length / 2)
             .Select((num, i) => num + nums[^(i + 1)])
-            .Distinct()
-            .Count();
+            .ToHashSet().Count;
     }
 }
