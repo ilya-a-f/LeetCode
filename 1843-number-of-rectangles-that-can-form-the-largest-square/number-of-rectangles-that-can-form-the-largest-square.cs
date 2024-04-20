@@ -2,8 +2,7 @@ public class Solution
 {
     public int CountGoodRectangles(int[][] rectangles)
     {
-        var squares = Array.ConvertAll(rectangles, r => r.Min());
-        var maxLen = squares.Max();
-        return squares.Count(r => r == maxLen);
+        var maxLen = rectangles.Max(r => Math.Min(r[0], r[1]));
+        return rectangles.Count(r => r[0] >= maxLen && r[1] >= maxLen);
     }
 }
