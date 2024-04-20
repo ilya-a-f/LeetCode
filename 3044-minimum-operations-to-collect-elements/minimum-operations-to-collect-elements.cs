@@ -1,9 +1,9 @@
 public class Solution
 {
-    HashSet<int> set = new();
+    HashSet<int> s = new();
 
     public int MinOperations(IList<int> nums, int k) => nums
         .Reverse()
-        .TakeWhile(num => set.Count < k && (num > k || set.Add(num) || true))
+        .TakeWhile(n => s.Count < k && (n > k || s.Add(n) || true))
         .Count();
 }
