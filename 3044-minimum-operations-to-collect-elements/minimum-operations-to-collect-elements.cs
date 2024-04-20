@@ -10,7 +10,7 @@ public class Solution
                 collection.Add(nums[^i]);
 
             if (collection.Count == k)
-                return i;            
+                return i;
         }
 
         throw new Exception("Unreachable code");
