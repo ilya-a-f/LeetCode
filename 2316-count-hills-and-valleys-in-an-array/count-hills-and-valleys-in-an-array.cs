@@ -3,7 +3,14 @@ public class Solution
     public int CountHillValley(int[] nums) => nums
         .Deduplicate()
         .Triplewise()
-        .Count(t => (t.b - t.a) * (t.b - t.c) > 0);
+        .Where(t => IsHill(t) || IsValley(t))
+        .Count();
+
+    public bool IsHill(ValueTuple<int, int, int> t) =>
+        t.Item2 > t.Item1 && t.Item2 > t.Item3;
+
+    public bool IsValley(ValueTuple<int, int, int> t) =>
+        t.Item2 < t.Item1 && t.Item2 < t.Item3;
 }
 
 public static class Extensions
@@ -17,7 +24,7 @@ public static class Extensions
                 yield return (prev = num).Value;
     }
 
-    public static IEnumerable<(int a, int b, int c)> Triplewise(this IEnumerable<int> nums)
+    public static IEnumerable<ValueTuple<int, int, int>> Triplewise(this IEnumerable<int> nums)
     {
         int? prev = null;
         int? prevprev = null;
