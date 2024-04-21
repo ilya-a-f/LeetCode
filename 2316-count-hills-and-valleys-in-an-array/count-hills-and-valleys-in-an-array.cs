@@ -2,8 +2,8 @@ public class Solution
 {
     public int CountHillValley(int[] nums) => nums
         .Deduplicate()
-        .Triplets()
-        .Count(t => t.b < t.a && t.b < t.c || t.b > t.a && t.b > t.c);
+        .Triplewise()
+        .Count(t => (t.b - t.a) * (t.b - t.c) > 0);
 }
 
 public static class Extensions
@@ -17,7 +17,7 @@ public static class Extensions
                 yield return (prev = num).Value;
     }
 
-    public static IEnumerable<(int a, int b, int c)> Triplets(this IEnumerable<int> nums)
+    public static IEnumerable<(int a, int b, int c)> Triplewise(this IEnumerable<int> nums)
     {
         int? prev = null;
         int? prevprev = null;
