@@ -1,18 +1,8 @@
 public class Solution
 {
-    public string RemoveDigit(string number, char digit)
-    {
-        var index = -1;
-        var result = string.Empty;
-
-        while ((index = number.IndexOf(digit, index + 1)) != -1)
-        {
-            var candidate = number.Substring(0, index) + number.Substring(index + 1);
-
-            if (string.CompareOrdinal(result, candidate) < 0)
-                result = candidate;
-        }
-
-        return result;
-    }
+    public string RemoveDigit(string number, char digit) =>
+        Enumerable.Range(0, number.Length)
+            .Where(i => number[i] == digit)
+            .Select(i => number.Remove(i, 1))
+            .Max();
 }
