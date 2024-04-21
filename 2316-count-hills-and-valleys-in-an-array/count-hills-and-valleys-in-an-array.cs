@@ -30,7 +30,7 @@ public static class Extensions
 
         foreach (var num in nums)
         {
-            if (prevprev is not null)
+            if (prevprev is not null && prev is not null)
                 yield return (prevprev.Value, prev.Value, num);
 
             prevprev = prev;
