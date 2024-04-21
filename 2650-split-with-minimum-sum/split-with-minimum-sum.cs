@@ -2,8 +2,6 @@ public class Solution
 {
     public int SplitNum(int num)
     {
-        var num1 = 0;
-        var num2 = 0;
         var nums = new List<int>();
         
         while (num > 0)
@@ -13,6 +11,9 @@ public class Solution
         }
 
         nums.Sort();
+
+        var num1 = 0;
+        var num2 = 0;
 
         for (var i = 0; i < nums.Count; i++)
         {
