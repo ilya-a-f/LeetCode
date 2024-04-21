@@ -1,19 +1,11 @@
 public class Solution
 {
-    public int ArithmeticTriplets(int[] nums, int diff)
-    {
-        var result = 0;
-        var set = new HashSet<int>();
+    private HashSet<int> set = new();
 
-        foreach (var num in nums)
+    public int ArithmeticTriplets(int[] nums, int diff) =>
+        nums.Count(num =>
         {
-            if (set.Contains(num - diff) &&
-                set.Contains(num - 2 * diff))
-                result += 1;
-
             set.Add(num);
-        }
-
-        return result;
-    }
+            return set.Contains(num - diff) && set.Contains(num - 2 * diff);
+        });
 }
