@@ -2,7 +2,7 @@ public class Solution
 {
     public bool CheckIfPangram(string sentence) =>
         sentence.Aggregate(
-            0,
-            (a, c) => a | 1 << c - 'a',
-            a => a == (1 << 'z' - 'a' + 1) - 1);
+            seed: 0,
+            func: (a, c) => a | 1 << c - 'a',
+            resultSelector: a => a == (1 << 'z' - 'a' + 1) - 1);
 }
