@@ -1,7 +1,9 @@
 public class Solution
 {
-    public int CountHillValley(int[] nums) =>
-        nums.Deduplicate().Triplets().Count(t => t.b < t.a && t.b < t.c || t.b > t.a && t.b > t.c);
+    public int CountHillValley(int[] nums) => nums
+        .Deduplicate()
+        .Triplets()
+        .Count(t => t.b < t.a && t.b < t.c || t.b > t.a && t.b > t.c);
 }
 
 public static class Extensions
@@ -23,9 +25,7 @@ public static class Extensions
         foreach (var num in nums)
         {
             if (prevprev is not null)
-            {
                 yield return (prevprev.Value, prev.Value, num);
-            }
 
             prevprev = prev;
             prev = num;
