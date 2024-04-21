@@ -2,9 +2,10 @@ public class Solution
 {
     public int SplitNum(int num)
     {
-        var num1 = "0";
-        var num2 = "0";
-        var arr = num.ToString().Order().ToArray();
+        var num1 = string.Empty;
+        var num2 = string.Empty;
+        var arr = num.ToString().ToCharArray();
+        Array.Sort(arr);
 
         for (var i = 0; i < arr.Length; i++)
             if (int.IsEvenInteger(i))
