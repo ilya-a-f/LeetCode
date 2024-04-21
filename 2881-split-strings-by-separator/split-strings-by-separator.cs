@@ -5,15 +5,8 @@ public class Solution
         var result = new List<string>();
 
         foreach (var word in words)
-        {
-            foreach (var str in Split(word, separator))
-            {
-                if (!string.IsNullOrEmpty(str))
-                {
-                    result.Add(str);
-                }
-            }
-        }
+        foreach (var str in Split(word, separator))
+            result.Add(str);
 
         return result;
     }
@@ -30,7 +23,9 @@ public class Solution
             }
             else
             {
-                yield return buffer.ToString();
+                if (buffer.Length != 0)
+                    yield return buffer.ToString();
+
                 buffer.Clear();
             }
         }
