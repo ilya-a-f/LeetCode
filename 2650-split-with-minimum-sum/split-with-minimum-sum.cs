@@ -4,8 +4,7 @@ public class Solution
     {
         var num1 = string.Empty;
         var num2 = string.Empty;
-        var arr = num.ToString().ToCharArray();
-        Array.Sort(arr);
+        var arr = num.ToString().Order().ToArray();
 
         for (var i = 0; i < arr.Length; i++)
             if (int.IsEvenInteger(i))
