@@ -1,33 +1,6 @@
 public class Solution
 {
-    public IList<string> SplitWordsBySeparator(IList<string> words, char separator)
-    {
-        var result = new List<string>();
-
-        foreach (var word in words)
-        foreach (var str in Split(word, separator))
-            result.Add(str);
-
-        return result;
-    }
-
-    public IEnumerable<string> Split(string word, char separator)
-    {
-        var buffer = new StringBuilder();
-
-        foreach (var ch in word.Append(separator))
-        {
-            if (ch != separator)
-            {
-                buffer.Append(ch);
-            }
-            else
-            {
-                if (buffer.Length != 0)
-                    yield return buffer.ToString();
-
-                buffer.Clear();
-            }
-        }
-    }
+    public IList<string> SplitWordsBySeparator(IList<string> words, char separator) =>
+        words.SelectMany(word => word.Split(separator, StringSplitOptions.RemoveEmptyEntries)).ToList();
 }
+
