@@ -1,5 +1,8 @@
 public class Solution
 {
-    public double Average(int[] salary) =>
-        (double)(salary.Sum() - salary.Min() - salary.Max()) / (salary.Length - 2);
+    public double Average(int[] salary) => salary
+        .Order()
+        .Skip(1)
+        .SkipLast(1)
+        .Average();
 }
