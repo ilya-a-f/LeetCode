@@ -1,6 +1,6 @@
 public class Solution
 {
-    public string TriangleType(int[] nums) => nums.Order().ToArray() switch
+    public string TriangleType(int[] nums) => nums.Order().ToList() switch
     {
         [var a, var b, var c] when (a +  b      <= c) => "none",
         [var a, var b, var c] when (a == b && b == c) => "equilateral",
