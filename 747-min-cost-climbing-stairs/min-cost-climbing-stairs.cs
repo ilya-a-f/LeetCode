@@ -2,13 +2,11 @@ public class Solution
 {
     public int MinCostClimbingStairs(int[] cost)
     {
-        var result = cost.Append(0).ToList();
-
-        for (var i = 2; i < result.Count; i++)
+        for (var i = 2; i < cost.Length; i++)
         {
-            result[i] += Math.Min(result[i - 1], result[i - 2]);
+            cost[i] += Math.Min(cost[i - 1], cost[i - 2]);
         }
 
-        return result[^1];
+        return Math.Min(cost[^2], cost[^1]);
     }
 }
