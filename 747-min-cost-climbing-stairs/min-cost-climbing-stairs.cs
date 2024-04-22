@@ -1,12 +1,8 @@
 public class Solution
 {
-    public int MinCostClimbingStairs(int[] cost)
-    {
-        for (var i = 2; i < cost.Length; i++)
-        {
-            cost[i] += Math.Min(cost[i - 1], cost[i - 2]);
-        }
-
-        return Math.Min(cost[^2], cost[^1]);
-    }
+    public int MinCostClimbingStairs(int[] cost) =>
+        cost.Skip(2).Aggregate(
+            seed: (minus2: cost[0], minus1: cost[1]),
+            func: (a, c) => (a.minus1, c + Math.Min(a.minus2, a.minus1)),
+            resultSelector: a => Math.Min(a.minus2, a.minus1));
 }
