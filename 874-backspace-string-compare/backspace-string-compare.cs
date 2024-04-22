@@ -2,21 +2,21 @@ public class Solution
 {
     public bool BackspaceCompare(string s, string t)
     {
-        var seq1 = ReverseTyped(s);
-        var seq2 = ReverseTyped(t);
-        return seq1.SequenceEqual(seq2);
+        var es = CharsBackwarded(s);
+        var et = CharsBackwarded(t);
+        return es.SequenceEqual(et);
     }
 
-    public IEnumerable<char> ReverseTyped(string str)
+    public IEnumerable<char> CharsBackwarded(string str)
     {
-        var backspace = 0;
+        var backspaces = 0;
 
         for (var i = str.Length - 1; i >= 0; i--)
         {
             if (str[i] == '#')
-                backspace += 1;
-            else if (backspace > 0)
-                backspace -= 1;
+                backspaces += 1;
+            else if (backspaces > 0)
+                backspaces -= 1;
             else
                 yield return str[i];
         }
