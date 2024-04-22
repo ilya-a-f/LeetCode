@@ -1,17 +1,23 @@
 public class Solution
 {
-    public double LargestTriangleArea(int[][] points) =>
-    (
-        from i1 in Enumerable.Range(0, points.Length)
-        from i2 in Enumerable.Range(0, points.Length)
-        from i3 in Enumerable.Range(0, points.Length)
-        let x1 = points[i1][0]
-        let y1 = points[i1][1]
-        let x2 = points[i2][0]
-        let y2 = points[i2][1]
-        let x3 = points[i3][0]
-        let y3 = points[i3][1]
-        let area = 0.5d * Math.Abs(x1*(y2 - y3) + x2*(y3 - y1) + x3*(y1 - y2))
-        select area
-    ).Max();
+    public double LargestTriangleArea(int[][] points)
+    {
+        var max = 0d;
+
+        for (var i = 0; i < points.Length; i++)
+        for (var j = i + 1; j < points.Length; j++)
+        for (var k = j + 1; k < points.Length; k++)
+        {
+            var x1 = points[i][0];
+            var y1 = points[i][1];
+            var x2 = points[j][0];
+            var y2 = points[j][1];
+            var x3 = points[k][0];
+            var y3 = points[k][1];
+            var area = 0.5d * Math.Abs(x1*(y2 - y3) + x2*(y3 - y1) + x3*(y1 - y2));
+            max = Math.Max(area, max);
+        }
+
+        return max;
+    }
 }
