@@ -27,27 +27,14 @@ public class Solution
 
     public IEnumerable<int> NextStates(int state)
     {
-        var ranks = new int[] { 1000, 100, 10, 1};
+        var rank = 1000;
 
-        foreach (var rank in ranks)
+        while (rank > 0)
         {
-            switch (state / rank % 10)
-            {
-                case 0:
-                    yield return state + 1 * rank;
-                    yield return state + 9 * rank;
-                    break;
-
-                case 9:
-                    yield return state - 9 * rank;                    
-                    yield return state - 1 * rank;
-                    break;
-
-                default:
-                    yield return state + 1 * rank;
-                    yield return state - 1 * rank;
-                    break;
-            }
+            var d = state / rank % 10;
+            yield return state - rank * d + rank * ((d + 1) % 10);
+            yield return state - rank * d + rank * ((d + 9) % 10);
+            rank /= 10;
         }
     }
 }
