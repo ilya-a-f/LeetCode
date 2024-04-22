@@ -6,8 +6,8 @@ public class Solution
 
         foreach (var c in s)
         {
-            if (c == 'B' && stack.Any() && stack.Peek() == 'A' ||
-                c == 'D' && stack.Any() && stack.Peek() == 'C')
+            if (stack.Any() && c == 'B' && stack.Peek() == 'A' ||
+                stack.Any() && c == 'D' && stack.Peek() == 'C')
                 stack.Pop();
             else
                 stack.Push(c);
