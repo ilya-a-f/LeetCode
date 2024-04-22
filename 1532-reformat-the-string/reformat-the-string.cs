@@ -2,18 +2,21 @@ public class Solution
 {
     public string Reformat(string s)
     {
-        var digits = s.Where(char.IsDigit).ToList();
-        var letters = s.Where(char.IsLetter).ToList();
+        var list1 = s.Where(char.IsDigit).ToList();
+        var list2 = s.Where(char.IsLetter).ToList();
 
-        if (Math.Abs(digits.Count - letters.Count) > 1)
+        if (list1.Count < list2.Count)
+            (list1, list2) = (list2, list1);
+
+        if (list1.Count - list2.Count > 1)
             return string.Empty;
 
         var result = new StringBuilder(s.Length);
 
         for (var i = 0; i < s.Length; i++)
         {
-            var b = int.IsEvenInteger(i) ^ digits.Count < letters.Count;
-            result.Append(b ? digits[i / 2] : letters[i / 2]);
+            var b = int.IsEvenInteger(i);
+            result.Append(b ? list1[i / 2] : list2[i / 2]);
         }
 
         return result.ToString();
