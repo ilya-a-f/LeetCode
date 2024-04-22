@@ -8,7 +8,7 @@ public class Solution
         if (Math.Abs(l1.Count - l2.Count) > 1)
             return string.Empty;
 
-        var result = new StringBuilder();
+        var result = new StringBuilder(s.Length);
 
         for (var i = 0; i < s.Length; i++)
         {
