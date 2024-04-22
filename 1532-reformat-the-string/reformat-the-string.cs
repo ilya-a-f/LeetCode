@@ -12,8 +12,8 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            var list = (i & 1) == 0 ^ l1.Count < l2.Count;
-            result.Append(list ? l1[i / 2] : l2[i / 2]);
+            var b = int.IsEvenInteger(i) ^ l1.Count < l2.Count;
+            result.Append(b ? l1[i / 2] : l2[i / 2]);
         }
 
         return result.ToString();
