@@ -19,7 +19,7 @@ public class Solution
             var b = x2 * (y3 - y1);
             var c = x3 * (y1 - y2);
 
-            var area = 0.5d * Math.Abs(a + b + c);
+            var area = 1d * Math.Abs(a + b + c) / 2;
             maxArea = Math.Max(area, maxArea);
         }
 
