@@ -25,22 +25,22 @@ public class Solution
         return -1;
     }
 
-    public IEnumerable<int> NextStates(int state)
+    public IEnumerable<int> NextStates(int s)
     {
-        var (d1, d2, d3, d4) = (state / 1000 % 10, state / 100 % 10, state / 10 % 10, state % 10);
-
-        yield return ToState((d1 + 1) % 10, d2, d3, d4);
-        yield return ToState((d1 + 9) % 10, d2, d3, d4);
-
-        yield return ToState(d1, (d2 + 1) % 10, d3, d4);
-        yield return ToState(d1, (d2 + 9) % 10, d3, d4);
-              
-        yield return ToState(d1, d2, (d3 + 1) % 10, d4);
-        yield return ToState(d1, d2, (d3 + 9) % 10, d4);
-
-        yield return ToState(d1, d2, d3, (d4 + 1) % 10);
-        yield return ToState(d1, d2, d3, (d4 + 9) % 10);
-
-        int ToState(int d1, int d2, int d3, int d4) => d1 * 1000 + d2 * 100 + d3 * 10 + d4;
+        var ranks = new int[] { 1000, 100, 10, 1};
+        
+        foreach (var rank in ranks)
+        {
+            var d = s / rank % 10;
+            if (d == 9)
+                yield return s - 9 * rank;
+            else
+                yield return s + 1 * rank;
+            
+            if (d == 0)
+                yield return s + 9 * rank;
+            else
+                yield return s - 1 * rank;
+        }
     }
 }
