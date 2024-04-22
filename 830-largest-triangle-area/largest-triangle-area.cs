@@ -14,7 +14,12 @@ public class Solution
             var y2 = points[i2][1];
             var x3 = points[i3][0];
             var y3 = points[i3][1];
-            var area = 0.5d * Math.Abs(x1*(y2 - y3) + x2*(y3 - y1) + x3*(y1 - y2));
+
+            var a = x1 * (y2 - y3);
+            var b = x2 * (y3 - y1);
+            var c = x3 * (y1 - y2);
+
+            var area = 0.5d * Math.Abs(a + b + c);
             maxArea = Math.Max(area, maxArea);
         }
 
