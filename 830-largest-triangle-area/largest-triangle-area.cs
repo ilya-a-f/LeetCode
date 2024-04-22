@@ -5,8 +5,8 @@ public class Solution
         var max = 0d;
 
         for (var i = 0; i < points.Length; i++)
-        for (var j = i + 1; j < points.Length; j++)
-        for (var k = j + 1; k < points.Length; k++)
+        for (var j = i; j < points.Length; j++)
+        for (var k = j; k < points.Length; k++)
         {
             var x1 = points[i][0];
             var y1 = points[i][1];
