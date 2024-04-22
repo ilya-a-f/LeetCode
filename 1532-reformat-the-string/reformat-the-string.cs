@@ -4,33 +4,18 @@ public class Solution
 {
     public string Reformat(string s)
     {
-        var diff = s.Count(IsDigit) - s.Count(IsLetter);
+        var list1 = s.Where(IsDigit).ToList();
+        var list2 = s.Where(IsLetter).ToList();
+        var diff = list1.Count - list2.Count;
 
         if (Math.Abs(diff) > 1)
             return string.Empty;
 
-        var result = new StringBuilder();
-        var e1 = s.Where(IsDigit).GetEnumerator();
-        var e2 = s.Where(IsLetter).GetEnumerator();
-        (e1, e2) = diff > 0 ? (e1, e2) : (e2, e1);
-        var hasNext1 = e1.MoveNext();
-        var hasNext2 = e2.MoveNext();
+        (list1, list2) = diff > 0 ? (list1, list2) : (list2, list1);
 
-        while (hasNext1 || hasNext2)
-        {
-            if (hasNext1)
-            {
-                result.Append(e1.Current);
-                hasNext1 = e1.MoveNext();
-            }
+        var result = Enumerable.Range(0, s.Length)
+            .Select(i => int.IsEvenInteger(i)? list1[i / 2] : list2[i / 2]);
 
-            if (hasNext2)
-            {
-                result.Append(e2.Current);
-                hasNext2 = e2.MoveNext();
-            }
-        }
-
-        return result.ToString();
+        return string.Concat(result);
     }
 }
