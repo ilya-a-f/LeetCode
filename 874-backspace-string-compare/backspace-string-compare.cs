@@ -2,12 +2,12 @@ public class Solution
 {
     public bool BackspaceCompare(string s, string t)
     {
-        var es = CharsBackwarded(s);
-        var et = CharsBackwarded(t);
+        var es = BackwardedChars(s);
+        var et = BackwardedChars(t);
         return es.SequenceEqual(et);
     }
 
-    public IEnumerable<char> CharsBackwarded(string str)
+    public IEnumerable<char> BackwardedChars(string str)
     {
         var backspaces = 0;
 
