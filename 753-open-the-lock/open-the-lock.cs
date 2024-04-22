@@ -25,22 +25,29 @@ public class Solution
         return -1;
     }
 
-    public IEnumerable<int> NextStates(int s)
+    public IEnumerable<int> NextStates(int state)
     {
         var ranks = new int[] { 1000, 100, 10, 1};
-        
+
         foreach (var rank in ranks)
         {
-            var d = s / rank % 10;
-            if (d == 9)
-                yield return s - 9 * rank;
-            else
-                yield return s + 1 * rank;
-            
-            if (d == 0)
-                yield return s + 9 * rank;
-            else
-                yield return s - 1 * rank;
+            switch (state / rank % 10)
+            {
+                case 0:
+                    yield return state + 1 * rank;
+                    yield return state + 9 * rank;
+                    break;
+
+                case 9:
+                    yield return state - 9 * rank;                    
+                    yield return state - 1 * rank;
+                    break;
+
+                default:
+                    yield return state + 1 * rank;
+                    yield return state - 1 * rank;
+                    break;
+            }
         }
     }
 }
