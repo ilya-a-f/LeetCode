@@ -1,20 +1,19 @@
+using State = System.ValueTuple<int, int, int, int>;
+
 public class Solution
 {
     public int OpenLock(string[] deadends, string target)
     {
-        var visited = new HashSet<int>();
-        foreach (var deadend in deadends)
-            visited.Add(int.Parse(deadend));
-
-        var queue = new Queue<(int state, int turn)>();
-        queue.Enqueue((state: 0000, turn: 0));
-        var targetInt = int.Parse(target);
+        var visited = deadends.Select(ParseState).ToHashSet();
+        var queue = new Queue<(State state, int turn)>();
+        queue.Enqueue((state: ParseState("0000"), turn: 0));
+        var targetState = ParseState(target);
 
         while (queue.Any())
         {
             var (state, turn) = queue.Dequeue();
 
-            if (state == targetInt)
+            if (state == targetState)
                 return turn;
 
             if (!visited.Add(state))
@@ -28,20 +27,27 @@ public class Solution
         return -1;
     }
 
-    public IEnumerable<int> NextStates(int state)
+    public State ParseState(string state)
     {
-        var arr = state.ToString("D4").ToCharArray();
-        for (var i = 0; i < 4; i++)
-        {
-            var digit = arr[i];
+        var num = int.Parse(state);
+        return (num / 1000 % 10, num / 100 % 10, num / 10 % 10, num % 10);
+    }
 
-            arr[i] = (char)((digit - '0' + 1 + 10) % 10 + '0');
-            yield return int.Parse(new string(arr));
 
-            arr[i] = (char)((digit - '0' - 1 + 10) % 10 + '0');
-            yield return int.Parse(new string(arr));
+    public IEnumerable<State> NextStates(State state)
+    {
+        var (d1, d2, d3, d4) = state;
 
-            arr[i] = digit;
-        }
+        yield return ((d1 + 1) % 10, d2, d3, d4);
+        yield return ((d1 + 9) % 10, d2, d3, d4);
+
+        yield return (d1, (d2 + 1) % 10, d3, d4);
+        yield return (d1, (d2 + 9) % 10, d3, d4);
+              
+        yield return (d1, d2, (d3 + 1) % 10, d4);
+        yield return (d1, d2, (d3 + 9) % 10, d4);
+
+        yield return (d1, d2, d3, (d4 + 1) % 10);
+        yield return (d1, d2, d3, (d4 + 9) % 10);
     }
 }
