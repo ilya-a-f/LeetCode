@@ -2,56 +2,44 @@ public class Solution
 {
     public int OpenLock(string[] deadends, string target)
     {
-        var visited = new HashSet<string>();
-        visited.UnionWith(deadends);
+        var visited = new HashSet<int>();
+        foreach (var deadend in deadends)
+            visited.Add(int.Parse(deadend));
 
-        var queue = new Queue<string>();
-        queue.Enqueue("0000");
-
-        var turn = -1;
+        var queue = new Queue<(int state, int turn)>();
+        queue.Enqueue((state: 0000, turn: 0));
+        var targetInt = int.Parse(target);
 
         while (queue.Any())
         {
-            turn += 1;
-            var count = queue.Count;
+            var (state, turn) = queue.Dequeue();
 
-            for (var i = 0; i < count; i++)
-            {
-                var state = queue.Dequeue();
-                Console.WriteLine($"turn={turn} state={state}");
+            if (state == targetInt)
+                return turn;
 
-                if (state == target)
-                    return turn;
-
-                if (!visited.Add(state))
-                    continue;
+            if (!visited.Add(state))
+                continue;
                 
-                foreach (var next in NextTurns(state))
-                {
-                    if (!visited.Contains(next))
-                    {
-                        queue.Enqueue(next);
-                    }
-                }
-            }
+            foreach (var next in NextStates(state))
+                if (!visited.Contains(next))
+                    queue.Enqueue((next, turn + 1));
         }
 
         return -1;
     }
 
-    public IEnumerable<string> NextTurns(string state)
+    public IEnumerable<int> NextStates(int state)
     {
-        var arr = state.ToCharArray();
-
-        for (var i = 0; i < arr.Length; i++)
+        var arr = state.ToString("D4").ToCharArray();
+        for (var i = 0; i < 4; i++)
         {
             var digit = arr[i];
 
             arr[i] = (char)((digit - '0' + 1 + 10) % 10 + '0');
-            yield return new string(arr);
+            yield return int.Parse(new string(arr));
 
             arr[i] = (char)((digit - '0' - 1 + 10) % 10 + '0');
-            yield return new string(arr);
+            yield return int.Parse(new string(arr));
 
             arr[i] = digit;
         }
