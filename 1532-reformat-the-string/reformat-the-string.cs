@@ -9,6 +9,7 @@ public class Solution
             return string.Empty;
 
         var result = new StringBuilder();
+
         for (var i = 0; i < s.Length; i++)
         {
             var list = (i & 1) == 0 ^ l1.Count < l2.Count;
