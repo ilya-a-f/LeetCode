@@ -2,22 +2,22 @@ public class Solution
 {
     public double LargestTriangleArea(int[][] points)
     {
-        var max = 0d;
+        var maxArea = 0d;
 
-        for (var i = 0; i < points.Length; i++)
-        for (var j = i; j < points.Length; j++)
-        for (var k = j; k < points.Length; k++)
+        for (var i1 =      0; i1 < points.Length; i1++)
+        for (var i2 = i1 + 1; i2 < points.Length; i2++)
+        for (var i3 = i2 + 1; i3 < points.Length; i3++)
         {
-            var x1 = points[i][0];
-            var y1 = points[i][1];
-            var x2 = points[j][0];
-            var y2 = points[j][1];
-            var x3 = points[k][0];
-            var y3 = points[k][1];
+            var x1 = points[i1][0];
+            var y1 = points[i1][1];
+            var x2 = points[i2][0];
+            var y2 = points[i2][1];
+            var x3 = points[i3][0];
+            var y3 = points[i3][1];
             var area = 0.5d * Math.Abs(x1*(y2 - y3) + x2*(y3 - y1) + x3*(y1 - y2));
-            max = Math.Max(area, max);
+            maxArea = Math.Max(area, maxArea);
         }
 
-        return max;
+        return maxArea;
     }
 }
