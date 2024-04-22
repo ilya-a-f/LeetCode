@@ -4,7 +4,7 @@ public class Solution
     {
         var visited = deadends.Select(int.Parse).ToHashSet();
         var queue = new Queue<(int state, int turn)>();
-        queue.Enqueue((state: 0, turn: 0));
+        queue.Enqueue((state: 0000, turn: 0));
         var targetState = int.Parse(target);
         var wheels = target.Length;
 
@@ -17,7 +17,7 @@ public class Solution
 
             if (!visited.Add(state))
                 continue;
-                
+
             foreach (var next in NextStates(state, wheels))
                 if (!visited.Contains(next))
                     queue.Enqueue((next, turn + 1));
@@ -28,14 +28,13 @@ public class Solution
 
     public IEnumerable<int> NextStates(int state, int wheels)
     {
-        var rank = (int)Math.Pow(10, wheels - 1);
+        var rank = (int)Math.Pow(10, wheels);
 
-        while (rank > 0)
+        while ((rank /= 10) > 0)
         {
             var d = state / rank % 10;
             yield return state - rank * d + rank * ((d + 1) % 10);
             yield return state - rank * d + rank * ((d + 9) % 10);
-            rank /= 10;
         }
     }
 }
