@@ -8,10 +8,12 @@ public class Solution
         foreach (ref var num in nums.AsSpan())
             num = sum += num;
 
-        return Array.ConvertAll(queries, query =>
+        foreach (ref var query in queries.AsSpan())
         {
             var n = Array.BinarySearch(nums, query + 1);
-            return n >= 0 ? n : ~n;
-        });
+            query = n >= 0 ? n : ~n;
+        }
+
+        return queries;
     }
 }
