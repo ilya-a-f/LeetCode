@@ -2,12 +2,12 @@ public class Solution
 {
     public int FurthestDistanceFromOrigin(string moves) =>
         moves.Aggregate(
-            seed: (u: 0, l: 0, r: 0),
+            seed: (_: 0, L: 0, R: 0),
             func: (a, c) =>
             (
-                a.u + (c == '_' ? 1 : 0),
-                a.l + (c == 'L' ? 1 : 0),
-                a.r + (c == 'R' ? 1 : 0)
+                a._ + (c == '_' ? 1 : 0),
+                a.L + (c == 'L' ? 1 : 0),
+                a.R + (c == 'R' ? 1 : 0)
             ),
-            resultSelector: a => a.u + Math.Abs(a.l - a.r));
+            resultSelector: a => a._ + Math.Abs(a.L - a.R));
 }
