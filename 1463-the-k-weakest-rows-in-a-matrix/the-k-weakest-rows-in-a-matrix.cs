@@ -9,7 +9,7 @@ public class Solution
 
         for (var i = 0; i < mat.Length; i++)
         {
-            var soldiers = BinarySearch(mat[i]);
+            var soldiers = GetNumberOfSoldiers(mat[i]);
             var row = (soldiers, i);
             queue.Enqueue(i, row);
 
@@ -24,8 +24,7 @@ public class Solution
         return result;
     }
 
-
-    public int BinarySearch(int[] row)
+    public int GetNumberOfSoldiers(int[] row)
     {
         var left = 0;
         var right = row.Length;
