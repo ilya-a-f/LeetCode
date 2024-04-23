@@ -5,6 +5,6 @@ public class Solution
         password.Any(char.IsLower) &&
         password.Any(char.IsUpper) &&
         password.Any(char.IsDigit) &&
-        password.Any(c => !char.IsLetterOrDigit(c)) &&
+       !password.All(char.IsLetterOrDigit) &&
         password.Skip(1).Zip(password).All(p => p.First != p.Second);
 }
