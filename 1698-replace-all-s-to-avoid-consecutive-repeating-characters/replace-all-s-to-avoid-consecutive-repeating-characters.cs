@@ -2,16 +2,19 @@ public class Solution
 {
     public string ModifyString(string s)
     {
+        var prev = 'a';
         var buffer = s.ToCharArray();
 
         for (var i = 0; i < buffer.Length; i++)
         {            
             if (buffer[i] == '?')
-            {
-                buffer[i] = i > 0 ? NextChar(buffer[i - 1]) : 'a';
-                if (i < buffer.Length - 1 && buffer[i + 1] == buffer[i])
+            {                
+                buffer[i] = NextChar(prev);
+                if (buffer[i] == buffer.ElementAtOrDefault(i + 1))
                     buffer[i] = NextChar(buffer[i]);
             }
+
+            prev = buffer[i];
         }
 
         return new string(buffer);
