@@ -1,20 +1,23 @@
+using Row = (int soldiers, int index);
+
 public class Solution
 {
     public int[] KWeakestRows(int[][] mat, int k)
     {
-        var comparer = Comparer<(int, int)>.Create((a, b) => b.CompareTo(a));
-        var queue = new PriorityQueue<int, (int, int)>(k, comparer);
+        var comparer = Comparer<Row>.Create((a, b) => b.CompareTo(a));
+        var queue = new PriorityQueue<int, Row>(k, comparer);
 
         for (var i = 0; i < mat.Length; i++)
         {
             var soldiers = BinarySearch(mat[i]);
-            queue.Enqueue(i, (soldiers, i));
+            var row = (soldiers, i);
+            queue.Enqueue(i, row);
 
             if (queue.Count > k)
                 queue.Dequeue();
         }
 
-        var result = new int[k];        
+        var result = new int[k];
         for (var i = k - 1; i >= 0; i--)
             result[i] = queue.Dequeue();
 
