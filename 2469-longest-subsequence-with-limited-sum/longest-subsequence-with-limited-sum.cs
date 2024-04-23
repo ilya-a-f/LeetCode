@@ -2,10 +2,8 @@ public class Solution
 {
     public int[] AnswerQueries(int[] nums, int[] queries)
     {
-        Array.Sort(nums);
-
         var sum = 0;
-        var sums = Array.ConvertAll(nums, num => sum += num);
+        var sums = nums.Order().Select(num => sum += num).ToArray();
         return Array.ConvertAll(queries, q => FindAnswer(sums, q));
     }
 
