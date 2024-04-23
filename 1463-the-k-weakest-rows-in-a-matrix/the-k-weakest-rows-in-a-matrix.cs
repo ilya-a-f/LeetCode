@@ -32,6 +32,7 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
+
             if (row[mid] == 0)
                 right = mid;
             else
