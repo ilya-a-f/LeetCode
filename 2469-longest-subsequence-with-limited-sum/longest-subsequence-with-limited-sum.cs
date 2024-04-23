@@ -2,14 +2,16 @@ public class Solution
 {
     public int[] AnswerQueries(int[] nums, int[] queries)
     {
-        var sum = 0;
-        var sums = nums.Order().Select(num => sum += num).ToArray();
-        return Array.ConvertAll(queries, q => FindAnswer(sums, q));
-    }
+        Array.Sort(nums);
 
-    public int FindAnswer(int[] sums, int query)
-    {
-        var i = Array.BinarySearch(sums, query + 1);
-        return i < 0 ? ~i : i;
+        var sum = 0;
+        foreach (ref var num in nums.AsSpan())
+            num = sum += num;
+
+        return Array.ConvertAll(queries, query =>
+        {
+            var n = Array.BinarySearch(nums, query + 1);
+            return n >= 0 ? n : ~n;
+        });
     }
 }
