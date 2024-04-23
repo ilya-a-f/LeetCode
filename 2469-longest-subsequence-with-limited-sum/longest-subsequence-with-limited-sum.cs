@@ -2,14 +2,14 @@ public class Solution
 {
     public int[] AnswerQueries(int[] nums, int[] queries)
     {
-        var sum = 0;
         Array.Sort(nums);
+
+        var sum = 0;
         var sums = Array.ConvertAll(nums, num => sum += num);
-        var result = Array.ConvertAll(queries, q => BinarySearch(sums, q));
-        return result;
+        return Array.ConvertAll(queries, q => FindAnswer(sums, q));
     }
 
-    public int BinarySearch(int[] sums, int query)
+    public int FindAnswer(int[] sums, int query)
     {
         var left = 0;
         var right = sums.Length;
@@ -18,7 +18,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (query < sums[mid])
+            if (sums[mid] > query)
                 right = mid;
             else
                 left = mid + 1;
