@@ -9,19 +9,7 @@ public class Solution
 
     public int FindAnswer(int[] sums, int query)
     {
-        var left = 0;
-        var right = sums.Length;
-
-        while (left < right)
-        {
-            var mid = left + (right - left) / 2;
-
-            if (sums[mid] > query)
-                right = mid;
-            else
-                left = mid + 1;
-        }
-
-        return left;
+        var i = Array.BinarySearch(sums, query + 1);
+        return i < 0 ? ~i : i;
     }
 }
