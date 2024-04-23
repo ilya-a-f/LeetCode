@@ -1,17 +1,17 @@
-using Row = (int soldiers, int index);
+using Priority = (int soldiers, int index);
 
 public class Solution
 {
     public int[] KWeakestRows(int[][] mat, int k)
     {
-        var comparer = Comparer<Row>.Create((a, b) => b.CompareTo(a));
-        var queue = new PriorityQueue<int, Row>(k, comparer);
+        var comparer = Comparer<Priority>.Create((a, b) => b.CompareTo(a));
+        var queue = new PriorityQueue<int, Priority>(k, comparer);
 
         for (var i = 0; i < mat.Length; i++)
         {
             var soldiers = GetNumberOfSoldiers(mat[i]);
-            var row = (soldiers, i);
-            queue.Enqueue(i, row);
+            var priority = (soldiers, i);
+            queue.Enqueue(i, priority);
 
             if (queue.Count > k)
                 queue.Dequeue();
