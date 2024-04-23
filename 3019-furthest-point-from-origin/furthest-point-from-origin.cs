@@ -1,31 +1,13 @@
 public class Solution
 {
-    public int FurthestDistanceFromOrigin(string moves)
-    {
-        var left = 0;
-        var right = 0;
-
-        foreach (var move in moves)
-        {
-            switch (move)
-            {
-                case 'L':
-                    left += 1;
-                    right -= 1;
-                    break;
-
-                case 'R':
-                    left -= 1;
-                    right += 1;
-                    break;
-
-                case '_':
-                    left += 1;
-                    right += 1;
-                    break;
-            }
-        }
-
-        return Math.Max(left, right);
-    }
+    public int FurthestDistanceFromOrigin(string moves) =>
+        moves.Aggregate(
+            seed: (u: 0, l: 0, r: 0),
+            func: (a, c) =>
+            (
+                a.u + (c == '_' ? 1 : 0),
+                a.l + (c == 'L' ? 1 : 0),
+                a.r + (c == 'R' ? 1 : 0)
+            ),
+            resultSelector: a => a.u + Math.Abs(a.l - a.r));
 }
