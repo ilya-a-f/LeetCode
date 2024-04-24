@@ -2,8 +2,8 @@ public class Solution
 {
     public int[] AnswerQueries(int[] nums, int[] queries)
     {
-        var s = 0;
-        var ps = nums.Order().Select(n => s += n).ToList();
-        return queries.Select(q => Math.Abs(ps.BinarySearch(q) + 1)).ToArray();
+        var sum = 0;
+        var psum = nums.Order().Select(num => sum += num).ToList();
+        return queries.Select(q => Math.Abs(psum.BinarySearch(q) + 1)).ToArray();
     }
 }
