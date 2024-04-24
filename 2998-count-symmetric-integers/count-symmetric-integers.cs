@@ -6,11 +6,10 @@ public class Solution
 
         for (var x = low; x <= high; x++)
         {
-            var s = x.ToString();
-
-            if (int.IsEvenInteger(s.Length))
+            if (((int)Math.Log10(x) + 1) % 2 == 0)
             {
                 var sum = 0;
+                var s = x.ToString();
 
                 for (var i = 0; i < s.Length; i++)
                     sum += (i < s.Length / 2) ? s[i] : -s[i];
