@@ -1,10 +1,16 @@
 public class Solution
 {
-    public static SortedSet<int> cache =
-        new(Enumerable.Range(1, 1000).Where(IsEvenDigitSum));
+    public static List<int> cache;
 
-    public int CountEven(int num) =>
-        cache.GetViewBetween(1, num).Count;
+    static Solution()
+    {
+        var sum = 0;
+        cache = Enumerable.Range(1, 1000)
+            .Select(num => sum += IsEvenDigitSum(num) ? 1 : 0)
+            .ToList();
+    }
+
+    public int CountEven(int num) => cache[num - 1];
 
     public static bool IsEvenDigitSum(int num)
     {
