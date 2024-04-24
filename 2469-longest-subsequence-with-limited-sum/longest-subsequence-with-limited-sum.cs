@@ -5,15 +5,12 @@ public class Solution
         Array.Sort(nums);
 
         var sum = 0;
-        foreach (ref var num in nums.AsSpan())
-            num = sum += num;
+        var sums = Array.ConvertAll(nums, num => sum += num);
 
-        foreach (ref var query in queries.AsSpan())
+        return Array.ConvertAll(queries, query =>
         {
-            var n = Array.BinarySearch(nums, query + 1);
-            query = n >= 0 ? n : ~n;
-        }
-
-        return queries;
+            var i = Array.BinarySearch(sums, query + 1);
+            return i >= 0 ? i : ~i;
+        });
     }
 }
