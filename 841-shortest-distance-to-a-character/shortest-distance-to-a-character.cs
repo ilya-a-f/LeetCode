@@ -2,10 +2,19 @@ public class Solution
 {
     public int[] ShortestToChar(string s, char c)
     {
+        var result = new int[s.Length];
+        Array.Fill(result, s.Length);
+
         var dl = s.Length;
         var dr = s.Length;
-        var sl = s.Select(ch => ch == c ? dl = 0 : dl += 1);
-        var sr = s.Reverse().Select(ch => ch == c ? dr = 0 : dr += 1);
-        return [..sr.Reverse().Zip(sl).Select(d => Math.Min(d.First, d.Second))];
+
+        for (var i = 0; i < s.Length; i++)
+        {
+            var j = s.Length - i - 1;
+            result[i] = Math.Min(result[i], s[i] == c ? dl = 0 : dl += 1);
+            result[j] = Math.Min(result[j], s[j] == c ? dr = 0 : dr += 1);
+        }
+
+        return result;
     }
 }
