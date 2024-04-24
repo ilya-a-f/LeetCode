@@ -8,10 +8,10 @@ public class Solution
 
         for (var x = low; x <= high; x++)
         {
-            if (!cache.TryGetValue(x, out var isSymmetric))
-                isSymmetric = cache[x] = IsSymmetric(x);
+            if (!cache.ContainsKey(x))
+                cache[x] = IsSymmetric(x);
 
-            result += isSymmetric ? 1 : 0;
+            result += cache[x] ? 1 : 0;
         }
 
         return result;
