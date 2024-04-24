@@ -4,6 +4,6 @@ public class Solution
     {
         var sum = 0;
         var sums = nums.Order().Select(num => sum += num).ToList();
-        return queries.Select(q => Math.Abs(sums.BinarySearch(q) + 1)).ToArray();
+        return [..queries.Select(q => Math.Abs(sums.BinarySearch(q) + 1))];
     }
 }
