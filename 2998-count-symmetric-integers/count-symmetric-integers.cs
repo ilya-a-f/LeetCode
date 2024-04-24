@@ -1,14 +1,27 @@
 public class Solution
 {
-    public int CountSymmetricIntegers(int low, int high) =>
-        Enumerable.Range(low, high - low + 1)
-            .Count(x => IsSymmetric(x, (int)Math.Log10(x) + 1));
+    public int CountSymmetricIntegers(int low, int high)
+    {
+        var result = 0;
 
-    public bool IsSymmetric(int x, int n) =>
-        int.IsEvenInteger(n) && 0 ==
-            Enumerable.Range(0, n).Sum(i =>
+        for (var x = low; x <= high; x++)
+        {
+            var n = (int)Math.Log10(x) + 1;
+
+            if (int.IsOddInteger(n))
+                continue;
+
+            var sum = 0;
+
+            for (var i = 1; i <= n; i++)
             {
-                (x, var d) = int.DivRem(x, 10);
-                return (i < n / 2) ? d : -d;
-            });
+                var d = x / (int)Math.Pow(10, n - i) % 10;
+                sum += (i <= n / 2) ? d : -d;
+            }
+
+            result += sum == 0 ? 1 : 0;
+        }
+
+        return result;
+    }
 }
