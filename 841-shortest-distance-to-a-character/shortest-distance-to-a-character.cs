@@ -1,22 +1,12 @@
 public class Solution
 {
-    const int MaxDistance = 1_000_000;
+    int distL = 1_000_000;
+    int distR = 1_000_000;
 
     public int[] ShortestToChar(string s, char c)
     {
-        var result = new int[s.Length];
-        Array.Fill(result, MaxDistance);
-
-        var distL = MaxDistance;
-        var distR = MaxDistance;
-
-        for (var i = 0; i < s.Length; i++)
-        {
-            var j = s.Length - i - 1;
-            result[i] = Math.Min(result[i], s[i] == c ? distL = 0 : distL += 1);
-            result[j] = Math.Min(result[j], s[j] == c ? distR = 0 : distR += 1);
-        }
-
-        return result;
+        var l = s.Select(ch => ch == c ? distL = 0 : distL += 1);
+        var r = s.Reverse().Select(ch => ch == c ? distR = 0 : distR += 1);
+        return [..l.Zip(r.Reverse()).Select(d => Math.Min(d.First, d.Second))];
     }
 }
