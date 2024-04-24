@@ -1,6 +1,6 @@
 public class Solution
 {
-    public static Dictionary<int, bool> cache = new();
+    public Dictionary<int, bool> cache = new();
 
     public int CountSymmetricIntegers(int low, int high)
     {
