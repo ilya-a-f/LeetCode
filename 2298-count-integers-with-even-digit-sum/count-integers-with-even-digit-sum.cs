@@ -1,13 +1,11 @@
 public class Solution
 {
-    public static int[] cache;
+    static int[] cache = new int[1001];
 
     static Solution()
     {
-        var sum = 0;
-        cache = new int[1001];
         for (var i = 1; i <= 1000; i++)
-            cache[i] = sum += IsEvenDigitSum(i) ? 1 : 0;
+            cache[i] = cache[i - 1] + (IsEvenDigitSum(i) ? 1 : 0);
     }
 
     public int CountEven(int num) => cache[num];
