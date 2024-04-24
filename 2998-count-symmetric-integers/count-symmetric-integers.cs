@@ -11,6 +11,7 @@ public class Solution
             if (int.IsEvenInteger(s.Length))
             {
                 var sum = 0;
+
                 for (var i = 0; i < s.Length; i++)
                     sum += (i < s.Length / 2) ? s[i] : -s[i];
 
