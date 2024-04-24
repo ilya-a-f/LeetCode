@@ -1,12 +1,21 @@
 public class Solution
 {
-    public bool IsOneBitCharacter(int[] bits)
+    public bool IsOneBitCharacter(int[] bits) => Parse(bits).Last() == 0;
+
+    public IEnumerable<int> Parse(int[] bits)
     {
-        var i = 0;
-
-        while (i < bits.Length - 1)
-            i += bits[i] == 0 ? 1 : 2;
-
-        return i == bits.Length - 1;
+        for (var i = 0; i < bits.Length;)
+        {
+            if (bits[i] == 0)
+            {
+                yield return bits[i];
+                i += 1;
+            }
+            else
+            {
+                yield return bits[i] * 10 + bits[i + 1];
+                i += 2;
+            }
+        }
     }
 }
