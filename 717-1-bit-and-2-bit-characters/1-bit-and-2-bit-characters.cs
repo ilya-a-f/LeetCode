@@ -7,15 +7,9 @@ public class Solution
         for (var i = 0; i < bits.Length;)
         {
             if (bits[i] == 0)
-            {
-                yield return bits[i];
-                i += 1;
-            }
+                yield return bits[i++];
             else
-            {
-                yield return bits[i] * 10 + bits[i + 1];
-                i += 2;
-            }
+                yield return bits[i++] * 10 + bits[i++];
         }
     }
 }
