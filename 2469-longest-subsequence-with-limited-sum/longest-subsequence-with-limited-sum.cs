@@ -4,12 +4,8 @@ public class Solution
     {
         var s = 0;
         var sums = nums.Order().Select(n => s += n).ToList();
-        return queries.Select(FindAnswer).ToArray();
 
-        int FindAnswer(int query)
-        {
-            var i = sums.BinarySearch(query + 1);
-            return i >= 0 ? i : ~i;
-        }
+        return queries.Select(q =>
+            Math.Abs(sums.BinarySearch(q) + 1)).ToArray();
     }
 }
