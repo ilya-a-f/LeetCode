@@ -6,20 +6,16 @@ public class Solution
 
         for (var x = low; x <= high; x++)
         {
-            var n = (int)Math.Log10(x) + 1;
+            var s = x.ToString();
 
-            if (int.IsOddInteger(n))
-                continue;
-
-            var sum = 0;
-
-            for (var i = 1; i <= n; i++)
+            if (int.IsEvenInteger(s.Length))
             {
-                var d = x / (int)Math.Pow(10, n - i) % 10;
-                sum += (i <= n / 2) ? d : -d;
-            }
+                var sum = 0;
+                for (var i = 0; i < s.Length; i++)
+                    sum += (i < s.Length / 2) ? s[i] : -s[i];
 
-            result += sum == 0 ? 1 : 0;
+                result += sum == 0 ? 1 : 0;
+            }
         }
 
         return result;
