@@ -1,16 +1,16 @@
 public class Solution
 {
-    public static List<int> cache;
+    public static int[] cache;
 
     static Solution()
     {
         var sum = 0;
-        cache = Enumerable.Range(1, 1000)
-            .Select(num => sum += IsEvenDigitSum(num) ? 1 : 0)
-            .ToList();
+        cache = new int[1001];
+        for (var i = 1; i <= 1000; i++)
+            cache[i] = sum += IsEvenDigitSum(i) ? 1 : 0;
     }
 
-    public int CountEven(int num) => cache[num - 1];
+    public int CountEven(int num) => cache[num];
 
     public static bool IsEvenDigitSum(int num)
     {
