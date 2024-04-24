@@ -8,9 +8,6 @@ public class Solution
         var sums = Array.ConvertAll(nums, num => sum += num);
 
         return Array.ConvertAll(queries, query =>
-        {
-            var i = Array.BinarySearch(sums, query + 1);
-            return i >= 0 ? i : ~i;
-        });
+            Math.Abs(Array.BinarySearch(sums, query) + 1));
     }
 }
