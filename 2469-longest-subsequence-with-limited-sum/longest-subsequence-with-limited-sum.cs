@@ -4,12 +4,12 @@ public class Solution
     {
         Array.Sort(nums);
 
-        var s = 0;
-        var prefixsums = Array.ConvertAll(nums, n => s += n);
+        var sum = 0;
+        var sums = Array.ConvertAll(nums, num => sum += num);
 
-        return Array.ConvertAll(queries, q =>
+        return Array.ConvertAll(queries, query =>
         {
-            var i = Array.BinarySearch(prefixsums, q + 1);
+            var i = Array.BinarySearch(sums, query + 1);
             return i >= 0 ? i : ~i;
         });
     }
