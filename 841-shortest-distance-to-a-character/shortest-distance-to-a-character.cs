@@ -8,9 +8,8 @@ public class Solution
         var dl = s.Length;
         var dr = s.Length;
 
-        for (var i = 0; i < s.Length; i++)
+        for (int i = 0, j = s.Length - 1; i < s.Length; i++, j--)
         {
-            var j = s.Length - i - 1;
             result[i] = Math.Min(result[i], s[i] == c ? dl = 0 : dl += 1);
             result[j] = Math.Min(result[j], s[j] == c ? dr = 0 : dr += 1);
         }
