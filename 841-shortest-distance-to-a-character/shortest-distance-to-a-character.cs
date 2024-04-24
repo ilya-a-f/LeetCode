@@ -1,7 +1,7 @@
 public class Solution
 {
-    private int distL = 1_000_000;
-    private int distR = 1_000_000;
+    int distL = 1_000_000;
+    int distR = 1_000_000;
 
     public int[] ShortestToChar(string s, char c)
     {
