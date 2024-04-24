@@ -4,10 +4,13 @@ public class Solution
     {
         Array.Sort(nums);
 
-        var sum = 0;
-        var sums = Array.ConvertAll(nums, num => sum += num);
+        var s = 0;
+        var prefixsums = Array.ConvertAll(nums, n => s += n);
 
-        return Array.ConvertAll(queries, query =>
-            Math.Abs(Array.BinarySearch(sums, query) + 1));
+        return Array.ConvertAll(queries, q =>
+        {
+            var i = Array.BinarySearch(prefixsums, q + 1);
+            return i >= 0 ? i : ~i;
+        });
     }
 }
