@@ -1,18 +1,12 @@
 public class Solution
 {
-    public IList<int> FindKDistantIndices(int[] nums, int key, int k)
-    {
-        var distL = FindDistance(nums, nums.Length);
-
-        Array.Reverse(nums);
-        var distR = FindDistance(nums, nums.Length);
-        Array.Reverse(distR);
-
-        return Enumerable.Range(0, nums.Length)
-            .Where(i => Math.Min(distL[i], distR[i]) <= k)
-            .ToList();
-        
-        int[] FindDistance(int[] nums, int dist) =>
-            Array.ConvertAll(nums, n => n == key ? dist = 0 : dist += 1);
-    }
+    public IList<int> FindKDistantIndices(int[] nums, int key, int k) =>
+    (
+        from i in Enumerable.Range(0, nums.Length)
+        let found = nums[i] == key
+        let indexes = found ? Enumerable.Range(i - k, 2 * k + 1) : Enumerable.Empty<int>()
+        from index in indexes
+        where index >= 0 && index < nums.Length
+        select index
+    ).Distinct().Order().ToList();
 }
