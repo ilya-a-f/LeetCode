@@ -5,7 +5,7 @@ public class Solution
         var distL = 100_000;
         var distR = 100_000;
 
-        var result = new HashSet<int>();
+        var result = new List<int>();
 
         for (int i = 0, j = nums.Length - 1; i < nums.Length; i++, j--)
         {
@@ -19,6 +19,6 @@ public class Solution
                 result.Add(j);
         }
 
-        return result.Order().ToList();
+        return result.Distinct().Order().ToList();
     }
 }
