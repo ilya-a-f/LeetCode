@@ -8,10 +8,12 @@ public class Solution
         while (k-- > 0)
         {
             for (var i = 0; i < nums.Length; i++)
+            {
                 next[i] =
                     curr.ElementAtOrDefault(i - 1) ||
                     curr.ElementAtOrDefault(i + 1) ||
                     curr.ElementAtOrDefault(i);
+            }
 
             (curr, next) = (next, curr);
         }
