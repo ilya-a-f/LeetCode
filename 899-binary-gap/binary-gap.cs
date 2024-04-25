@@ -2,21 +2,17 @@ public class Solution
 {
     public int BinaryGap(int n)
     {
-        var max = 0;
-        int? curr = null;
+        int? gap = null;
+        int max = 0;
 
         while (n > 0)
         {
-            if (n % 2 == 1)
-            {
-                max = Math.Max(max, curr ?? int.MinValue);
-                curr = 0;
-            }
-
+            max = (n & 1) != 0 && gap > max ? gap.Value : max;
+            gap = (n & 1) != 0 ? 0 : gap;
+            gap += 1;
             n >>= 1;
-            curr ++;
         }
 
-        return max;        
+        return max;
     }
 }
