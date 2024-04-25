@@ -2,16 +2,17 @@ public class Solution
 {
     public IList<int> FindKDistantIndices(int[] nums, int key, int k)
     {
-        var dl = nums.Length;
-        var sl = Array.ConvertAll(nums, n => n == key ? dl = 0 : dl += 1);
+        var distL = FindDistance(nums, nums.Length);
 
-        var dr = nums.Length;
         Array.Reverse(nums);
-        var sr = Array.ConvertAll(nums, n => n == key ? dr = 0 : dr += 1);
-        Array.Reverse(sr);
+        var distR = FindDistance(nums, nums.Length);
+        Array.Reverse(distR);
 
         return Enumerable.Range(0, nums.Length)
-            .Where(i => Math.Min(sl[i], sr[i]) <= k)
+            .Where(i => Math.Min(distL[i], distR[i]) <= k)
             .ToList();
+        
+        int[] FindDistance(int[] nums, int dist) =>
+            Array.ConvertAll(nums, n => n == key ? dist = 0 : dist += 1);
     }
 }
