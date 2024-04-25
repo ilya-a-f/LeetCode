@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] EvenOddBit(int n) =>
     [
-        BitOperations.PopCount((uint)n & 0b0101010101),
-        BitOperations.PopCount((uint)n & 0b1010101010)
+        BitOperations.PopCount((uint)n & 0x55555555),
+        BitOperations.PopCount((uint)n & 0xAAAAAAAA)
     ];
 }
