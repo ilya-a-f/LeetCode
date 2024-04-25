@@ -3,6 +3,7 @@ public class Solution
     public bool IsCircularSentence(string sentence)
     {
         var words = sentence.Split();
-        return words.Zip(words.Prepend(words[^1])).All(p => p.Second[^1] == p.First[0]);
+        return Enumerable.Range(0, words.Length)
+            .All(i => words[i][^1] == words[(i + 1) % words.Length][0]);
     }
 }
