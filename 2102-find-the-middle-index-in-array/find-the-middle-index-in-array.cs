@@ -5,6 +5,6 @@ public class Solution
         var leftSum = 0;
         var sum = nums.Sum();
         return Enumerable.Range(0, nums.Length)
-            .FirstOrDefault(i => (sum - nums[i] - leftSum + nums[i]) == (leftSum += nums[i]), -1);
+            .FirstOrDefault(i => sum - leftSum == (leftSum += nums[i]), -1);
     }
 }
