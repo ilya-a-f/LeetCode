@@ -2,19 +2,19 @@ public class Solution
 {
     public bool IsAlienSorted(string[] words, string order)
     {
-        var dict = Enumerable.Range(0, order.Length).ToDictionary(i => order[i]);
-        var comparator = Comparer<string>.Create((a, b) =>
-        {
-            for (var i = 0; i < Math.Min(a.Length, b.Length); i++)
-            {
-                var comp = dict[a[i]] - dict[b[i]];
-                if (comp != 0)
-                    return comp;
-            }
+        var dict = Enumerable
+            .Range(0, order.Length)
+            .ToDictionary(i => order[i]);
 
-            return a.Length.CompareTo(b.Length);
+        var comp = Comparer<string>.Create((a, b) =>
+        {
+            var result = a.Zip(b)
+                .Select(p => dict[p.First] - dict[p.Second])
+                .FirstOrDefault(r => r != 0);
+
+            return result != 0 ? result : a.Length - b.Length;
         });
 
-        return words.Skip(1).Zip(words).All(p => comparator.Compare(p.First, p.Second) >= 0);
+        return words.OrderBy(word => word, comp).SequenceEqual(words);
     }
 }
