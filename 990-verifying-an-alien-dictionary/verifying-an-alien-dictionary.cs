@@ -6,15 +6,19 @@ public class Solution
             .Range(0, order.Length)
             .ToDictionary(i => order[i]);
 
-        var comp = Comparer<string>.Create((a, b) =>
-        {
-            var result = a.Zip(b)
-                .Select(p => dict[p.First] - dict[p.Second])
-                .FirstOrDefault(r => r != 0);
+        var compChr = Comparer<char>.Create((a, b) => dict[a] - dict[b]);
 
-            return result != 0 ? result : a.Length - b.Length;
+        var compStr = Comparer<string>.Create((a, b) =>
+        {
+            var result = 0;
+
+            for (var i = 0; i < Math.Min(a.Length, b.Length); i++)
+                if ((result = compChr.Compare(a[i], b[i])) != 0)
+                    return result;
+
+            return a.Length - b.Length;
         });
 
-        return words.OrderBy(word => word, comp).SequenceEqual(words);
+        return words.OrderBy(word => word, compStr).SequenceEqual(words);
     }
 }
