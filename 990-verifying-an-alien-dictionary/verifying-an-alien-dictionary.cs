@@ -2,9 +2,9 @@ public class Solution
 {
     public bool IsAlienSorted(string[] words, string order)
     {
-        var dict = Enumerable
-            .Range(0, order.Length)
-            .ToDictionary(i => order[i]);
+        var dict = new Dictionary<char, int>();
+        for (var i = 0; i < order.Length; i++)
+            dict.Add(order[i], i);
 
         var comparer = Comparer<string>.Create((a, b) =>
         {
@@ -17,6 +17,10 @@ public class Solution
             return a.Length - b.Length;
         });
 
-        return words.OrderBy(word => word, comparer).SequenceEqual(words);
+        for (var i = 0; i < words.Length - 1; i++)
+            if (comparer.Compare(words[i], words[i + 1]) > 0)
+                return false;
+
+        return true;
     }
 }
