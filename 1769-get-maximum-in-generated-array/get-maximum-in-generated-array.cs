@@ -5,13 +5,10 @@ public class Solution
     public IEnumerable<int> Generate()
     {
         yield return 0;
+        var queue = new Queue<int>([1]);
 
-        var queue = new Queue<int>();
-        queue.Enqueue(1);
-
-        while (true)
+        while (queue.TryDequeue(out var num))
         {
-            var num = queue.Dequeue();
             yield return num;
             queue.Enqueue(num);
             queue.Enqueue(num + queue.Peek());
