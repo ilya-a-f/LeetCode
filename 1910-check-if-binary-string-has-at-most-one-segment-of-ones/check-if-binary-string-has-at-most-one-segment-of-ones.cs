@@ -2,13 +2,13 @@ public class Solution
 {
     public bool CheckOnesSegment(string s)
     {
-        var prev = '1';
+        char? prev = null;
 
         foreach (var c in s)
         {
             if (prev == '0' && c == '1')
                 return false;
-            
+
             prev = c;
         }
 
