@@ -2,17 +2,15 @@ public class Solution
 {
     public int MaximumDifference(int[] nums)
     {
-        var min = int.MaxValue;
-        var result = -1;
+        var maxDif = 0;
+        var minNum = int.MaxValue;
 
         foreach (var num in nums)
         {
-            var diff = num - min;
-            if (diff > 0)
-                result = Math.Max(result, diff);
-            min = Math.Min(min, num);
+            maxDif = Math.Max(maxDif, num - minNum);
+            minNum = Math.Min(minNum, num);
         }
 
-        return result;
+        return maxDif == 0 ? -1 : maxDif;
     }
 }
