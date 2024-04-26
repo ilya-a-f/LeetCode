@@ -3,19 +3,21 @@ public class Solution
     public double CalculateTax(int[][] brackets, int income)
     {
         var result = 0d;
-        var prevUpper = 0;
+        var lower = 0;
 
         foreach (var bracket in brackets)
         {
             if (income <= 0)
                 break;
 
-            var min = Math.Min(income, bracket[0] - prevUpper);
-            result += min * bracket[1] / 100d;
-            income -= min;
-            prevUpper = bracket[0];
+            var upper = bracket[0];
+            var percent = bracket[1] / 100d;
+            var amount = Math.Min(income, upper - lower);
+            result += amount * percent;
+            income -= amount;
+            lower = upper;
         }
 
-        return result;        
+        return result;
     }
 }
