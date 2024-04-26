@@ -2,16 +2,15 @@ public class Solution
 {
     public bool CheckOnesSegment(string s)
     {
-        char? prev = null;
+        var found0 = false;
+        var found01 = false;
 
         foreach (var c in s)
         {
-            if (prev == '0' && c == '1')
-                return false;
-
-            prev = c;
+            found0 |= c == '0';
+            found01 |= c == '1' && found0;
         }
 
-        return true;
+        return !found01;
     }
 }
