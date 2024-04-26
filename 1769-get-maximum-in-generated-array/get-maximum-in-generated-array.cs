@@ -7,15 +7,14 @@ public class Solution
         yield return 0;
 
         var queue = new Queue<int>();
-        var num = 1;
+        queue.Enqueue(1);
 
         while (true)
         {
+            var num = queue.Dequeue();
             yield return num;
-
             queue.Enqueue(num);
             queue.Enqueue(num + queue.Peek());
-            num = queue.Dequeue();
         }
     }
 }
