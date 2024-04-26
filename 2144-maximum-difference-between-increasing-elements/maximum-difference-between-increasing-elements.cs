@@ -7,8 +7,8 @@ public class Solution
 
         foreach (var num in nums)
         {
-            maxDif = Math.Max(maxDif, num - minNum);
             minNum = Math.Min(minNum, num);
+            maxDif = Math.Max(maxDif, num - minNum);
         }
 
         return maxDif == 0 ? -1 : maxDif;
