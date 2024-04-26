@@ -1,12 +1,14 @@
 public class Solution
 {
+    const int size = 'z' - 'a' + 1;
+
     public int MinimizedStringLength(string s)
     {
-        Span<int> freq = stackalloc int['z' - 'a' + 1];
+        Span<int> freq = stackalloc int[size];
 
         foreach (var c in s)
             freq[c - 'a'] += 1;
 
-        return 'z' - 'a' + 1 - freq.Count(0);
+        return size - freq.Count(0);
     }
 }
