@@ -5,6 +5,7 @@ public class Solution
     public IEnumerable<int> Generate()
     {
         yield return 0;
+
         var queue = new Queue<int>([1]);
 
         while (queue.TryDequeue(out var num))
