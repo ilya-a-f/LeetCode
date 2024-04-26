@@ -2,17 +2,10 @@ public class Solution
 {
     public int MinMaxDifference(int num)
     {
-        var max = int.MinValue;
-        var min = int.MaxValue;
         var str = num.ToString();
-
-        for (var i = 0; i <= 9; i++)
-        {
-            var c = (char)(i + '0');
-            max = Math.Max(max, int.Parse(str.Replace(c, '9')));
-            min = Math.Min(min, int.Parse(str.Replace(c, '0')));
-        }
-
+        var chr = str.FirstOrDefault(c => c != '9', '9');
+        var min = int.Parse(str.Replace(str[0], '0'));
+        var max = int.Parse(str.Replace(chr, '9'));
         return max - min;
     }
 }
