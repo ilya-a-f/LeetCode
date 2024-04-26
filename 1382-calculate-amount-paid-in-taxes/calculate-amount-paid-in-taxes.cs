@@ -1,17 +1,9 @@
 public class Solution
 {
-    public double CalculateTax(int[][] brackets, int income)
-    {
-        var prev = 0;
-        var result = 0d;
-
-        foreach (var bracket in brackets)
+    public double CalculateTax(int[][] brackets, int income) =>
+        brackets.Prepend([0, 0]).Zip(brackets).Sum(p =>
         {
-            var amount = Math.Min(income, bracket[0]) - prev;
-            result += Math.Max(amount, 0) * bracket[1] / 100d;
-            prev = bracket[0];
-        }
-
-        return result;
-    }
+            var amount = Math.Min(income, p.Second[0]) - p.First[0];
+            return Math.Max(amount, 0) * p.Second[1] / 100d;
+        });
 }
