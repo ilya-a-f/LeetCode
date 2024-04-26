@@ -3,8 +3,15 @@ public class Solution
     public int[] FindColumnWidth(int[][] grid) =>
     (
         from i in Enumerable.Range(0, grid[0].Length)
-        let column = from row in grid select row[i]
-        let widths = from num in column select num.ToString().Length
-        select widths.Max()
+        select
+        (
+            from row in grid
+            select row[i] switch
+            {
+                  0 => 1,
+                > 0 => (int)Math.Log10(+row[i]) + 1,
+                < 0 => (int)Math.Log10(-row[i]) + 2,
+            }
+        ).Max()
     ).ToArray();
 }
