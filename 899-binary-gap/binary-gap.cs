@@ -2,8 +2,8 @@ public class Solution
 {
     public int BinaryGap(int n)
     {
-        var curGap = int.MinValue;
         var maxGap = 0;
+        var curGap = int.MinValue;
 
         while (n > 0)
         {
