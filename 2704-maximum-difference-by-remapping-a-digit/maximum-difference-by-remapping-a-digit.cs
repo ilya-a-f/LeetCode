@@ -6,10 +6,11 @@ public class Solution
         var min = int.MaxValue;
         var str = num.ToString();
 
-        foreach (var chr in str)
+        for (var i = 0; i <= 9; i++)
         {
-            max = Math.Max(max, int.Parse(str.Replace(chr, '9')));
-            min = Math.Min(min, int.Parse(str.Replace(chr, '0')));
+            var c = (char)(i + '0');
+            max = Math.Max(max, int.Parse(str.Replace(c, '9')));
+            min = Math.Min(min, int.Parse(str.Replace(c, '0')));
         }
 
         return max - min;
