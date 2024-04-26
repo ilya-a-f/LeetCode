@@ -1,16 +1,21 @@
 public class Solution
 {
-    public int GetMaximumGenerated(int n)
+    public int GetMaximumGenerated(int n) => Generate().Take(n + 1).Max();
+
+    public IEnumerable<int> Generate()
     {
-        var nums = new int[n + 1];
+        yield return 0;
 
-        if (n > 0)
+        var queue = new Queue<int>();
+        var num = 1;
+
+        while (true)
         {
-            nums[1] = 1;
-            for (var i = 2; i <= n; i++)
-                nums[i] = nums[i / 2] + i % 2 * nums[i / 2 + 1];
-        }
+            yield return num;
 
-        return nums.Max();
+            queue.Enqueue(num);
+            queue.Enqueue(num + queue.Peek());
+            num = queue.Dequeue();
+        }
     }
 }
