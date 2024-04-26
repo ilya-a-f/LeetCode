@@ -5,20 +5,13 @@ public class Solution
     public IEnumerable<int> Generate()
     {
         yield return 0;
-        yield return 1;
+        var queue = new Queue<int>([1]);
 
-        var list = new LinkedList<int>([1]);
-
-        while (true)
+        while (queue.TryDequeue(out var num))
         {
-            var num = list.First.Value;
-            list.RemoveFirst();
-
             yield return num;
-            list.AddLast(num);
-
-            yield return num + list.First.Value;
-            list.AddLast(num + list.First.Value);
+            queue.Enqueue(num);
+            queue.Enqueue(num + queue.Peek());
         }
     }
 }
