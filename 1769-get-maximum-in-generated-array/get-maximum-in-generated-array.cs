@@ -4,14 +4,11 @@ public class Solution
     {
         if (n == 0) return 0;
         var nums = new int[n + 1];
-        var max = nums[1] = 1;
+        nums[1] = 1;
 
         for (var i = 2; i <= n; i++)
-        {
             nums[i] = nums[i / 2] + i % 2 * nums[i / 2 + 1];
-            max = Math.Max(max, nums[i]);
-        }
 
-        return max;
+        return nums.Max();
     }
 }
