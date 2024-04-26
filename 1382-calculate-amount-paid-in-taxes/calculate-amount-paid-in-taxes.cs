@@ -2,5 +2,5 @@ public class Solution
 {
     public double CalculateTax(int[][] brackets, int income) =>
         brackets.Prepend([0, 0]).Zip(brackets).Sum(p =>
-            Math.Max(0, Math.Min(income, p.Second[0]) - p.First[0]) * p.Second[1] / 100d);
+            Math.Max(0, Math.Min(income, p.Item2[0]) - p.Item1[0]) * p.Item2[1] / 100d);
 }
