@@ -6,13 +6,16 @@ public class Solution
     {
         yield return 0;
 
-        var queue = new Queue<int>([1]);
+        var list = new LinkedList<int>([1]);
 
-        while (queue.TryDequeue(out var num))
+        while (true)
         {
+            var num = list.First.Value;
+            list.RemoveFirst();
             yield return num;
-            queue.Enqueue(num);
-            queue.Enqueue(num + queue.Peek());
+
+            list.AddLast(num);
+            list.AddLast(num + list.First.Value);
         }
     }
 }
