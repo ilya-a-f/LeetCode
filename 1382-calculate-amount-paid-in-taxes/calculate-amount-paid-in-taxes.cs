@@ -7,11 +7,9 @@ public class Solution
 
         foreach (var bracket in brackets)
         {
-            var upper = bracket[0];
-            var percent = bracket[1] / 100d;
-            var amount = Math.Min(income, upper) - prev;
-            result += Math.Max(amount, 0) * percent;
-            prev = upper;
+            var amount = Math.Min(income, bracket[0]) - prev;
+            result += Math.Max(amount, 0) * bracket[1] / 100d;
+            prev = bracket[0];
         }
 
         return result;
