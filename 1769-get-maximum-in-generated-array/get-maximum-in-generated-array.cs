@@ -8,11 +8,7 @@ public class Solution
 
         for (var i = 2; i <= n; i++)
         {
-            nums[i] = nums[i / 2];
-
-            if (int.IsOddInteger(i))
-                nums[i] += nums[i / 2 + 1];
-
+            nums[i] = nums[i / 2] + i % 2 * nums[i / 2 + 1];
             max = Math.Max(max, nums[i]);
         }
 
