@@ -2,9 +2,7 @@ public class Solution
 {
     public int GetMaximumGenerated(int n)
     {
-        if (n == 0)
-            return 0;
-
+        if (n == 0) return 0;
         var nums = new int[n + 1];
         var max = nums[1] = 1;
 
