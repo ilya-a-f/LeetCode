@@ -1,14 +1,12 @@
 public class Solution
 {
-    public IList<string> RemoveAnagrams(string[] words)
-    {
-        var prev = string.Empty;
-        var result = new List<string>();
-
-        foreach (var word in words)
-            if (prev != (prev = string.Concat(word.Order())))
-                result.Add(word);
-
-        return result;
-    }
+    public IList<string> RemoveAnagrams(string[] words) =>
+    [
+        words.First(),
+        ..words
+            .Skip(1)
+            .Zip(words)
+            .Where(p => string.Concat(p.First.Order()) != string.Concat(p.Second.Order()))
+            .Select(p => p.First),
+    ];
 }
