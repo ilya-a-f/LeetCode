@@ -4,25 +4,19 @@ public class Solution
     {
         var result = 0;
 
-        for (var i = 0; i < nums.Length; i++)
-        for (var j = i; j < nums.Length; j++)
+        for (var beg = 0; beg < nums.Length; beg++)
+        for (var end = beg; end < nums.Length; end++)
         {
-            var arr = CheckArray(nums, i, j);
-            var flag = arr.Skip(1).Zip(arr).All(p => p.First > p.Second);            
+            var flag = true;
+            var prev = int.MinValue;
+
+            for (var i = 0; flag && i < nums.Length; i++)
+                if (i < beg || i > end)
+                    flag &= prev < (prev = nums[i]);
+
             result += flag ? 1 : 0;
         }
 
         return result;
-    }
-
-    public IEnumerable<int> CheckArray(int[] nums, int start, int end)
-    {
-        for (var i = 0; i < nums.Length; i++)
-        {
-            if (i >= start && i <= end)
-                continue;
-            else
-                yield return nums[i];
-        }
     }
 }
