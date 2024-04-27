@@ -1,12 +1,10 @@
 public class Solution
 {
-    public IList<int> Intersection(int[][] nums) =>
-    [..
-        from arr in nums
-        from num in arr
-        group num by num into gr
-        where gr.Count() == nums.Length
-        orderby gr.Key
-        select gr.Key
-    ];
+    public IList<int> Intersection(int[][] nums) => nums
+        .SelectMany(num => num)
+        .GroupBy(num => num)
+        .Where(gr => gr.Count() == nums.Length)
+        .Select(gr => gr.Key)
+        .Order()
+        .ToList();
 }
