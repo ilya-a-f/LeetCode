@@ -2,15 +2,20 @@ public class Solution
 {
     public IList<string> RemoveAnagrams(string[] words)
     {
+        var prev = string.Empty;
         var result = new List<string>();
-        var lastKey = string.Empty;
 
         foreach (var word in words)
-        {
-            if (lastKey != (lastKey = string.Concat(word.Order())))
+            if (prev != (prev = Key(word)))
                 result.Add(word);
-        }
 
         return result;
+
+        string Key(string word)
+        {
+            var buf = word.ToCharArray();
+            Array.Sort(buf);
+            return new string(buf);
+        }
     }
 }
