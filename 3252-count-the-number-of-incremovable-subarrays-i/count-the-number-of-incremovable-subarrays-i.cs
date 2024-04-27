@@ -7,8 +7,8 @@ public class Solution
         for (var beg = 0; beg < nums.Length; beg++)
         for (var end = beg; end < nums.Length; end++)
         {
+            var prev = 0;
             var isInc = true;
-            var prev = int.MinValue;
 
             for (var i = 0; isInc && i < nums.Length; i++)
                 isInc &= i >= beg && i <= end || prev < (prev = nums[i]);
