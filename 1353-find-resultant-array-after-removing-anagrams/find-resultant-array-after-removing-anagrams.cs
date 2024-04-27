@@ -11,11 +11,14 @@ public class Solution
 
         return result;
 
+        string Key(string word) => string.Concat(word.Order());
+/*
         string Key(string word)
         {
             var buf = word.ToCharArray();
             Array.Sort(buf);
             return new string(buf);
         }
+*/
     }
 }
