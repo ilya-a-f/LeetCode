@@ -7,14 +7,13 @@ public class Solution
         for (var beg = 0; beg < nums.Length; beg++)
         for (var end = beg; end < nums.Length; end++)
         {
-            var flag = true;
+            var isInc = true;
             var prev = int.MinValue;
 
-            for (var i = 0; flag && i < nums.Length; i++)
-                if (i < beg || i > end)
-                    flag &= prev < (prev = nums[i]);
+            for (var i = 0; isInc && i < nums.Length; i++)
+                isInc &= i >= beg && i <= end || prev < (prev = nums[i]);
 
-            result += flag ? 1 : 0;
+            result += isInc ? 1 : 0;
         }
 
         return result;
