@@ -1,5 +1,8 @@
 public class Solution
 {
-    public int ReturnToBoundaryCount(int[] nums, int position = 0) =>
-        nums.Count(num => (position += num) == 0);
+    public int ReturnToBoundaryCount(int[] nums)
+    {
+        var position = 0;
+        return nums.Count(num => (position += num) is 0);
+    }
 }
