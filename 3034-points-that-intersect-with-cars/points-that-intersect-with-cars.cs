@@ -2,33 +2,27 @@ public class Solution
 {
     public int NumberOfPoints(IList<IList<int>> nums)
     {
-        var list = nums.OrderBy(num => num[0]).ToList();
-        //Console.WriteLine(string.Join(",", list.Select(it => $"[{it[0]},{it[1]}]")));
-        
         var result = 0;
-        var point = int.MinValue;
+        var position = int.MinValue;
 
-        for (var i = 0; i < list.Count; i++)
+        foreach (var car in nums.OrderBy(num => num[0]))
         {
-            var it = list[i];
-            //Console.WriteLine($"[{it[0]},{it[1]}] result={result}");
-            var start = list[i][0];
-            var end = list[i][1];
-
-            if (start > point)
+            if (car is [var start, var end])
             {
-                point = start;
-                result += 1;
+                if (position < start)
+                {
+                    position = start;
+                    result += 1;
+                }
+
+                if (position <= end)
+                {
+                    result += end - position;
+                    position = end;
+                }
             }
-            
-            //Console.WriteLine($"start point = {point}");
-
-            if (end >= point)
-                result += end - point;
-
-            point = Math.Max(point, end);
-
-            //Console.WriteLine($"end point = {point} result={result}");
+            else
+                throw new InvalidOperationException();
         }
 
         return result;
