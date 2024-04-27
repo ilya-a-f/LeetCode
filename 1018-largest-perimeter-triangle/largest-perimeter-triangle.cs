@@ -6,7 +6,6 @@ public class Solution
         return nums.Zip(nums.Skip(1), nums.Skip(2))
             .Where(t => t.First < t.Second + t.Third)
             .Select(t => t.First + t.Second + t.Third)
-            .DefaultIfEmpty(0)
-            .Max();
+            .FirstOrDefault(0);
     }
 }
