@@ -7,22 +7,19 @@ public class Solution
 
         foreach (var car in nums.OrderBy(num => num[0]))
         {
-            if (car is [var start, var end])
+            var start = car[0];
+            if (position < start)
             {
-                if (position < start)
-                {
-                    result += 1;
-                    position = start;
-                }
-
-                if (position < end)
-                {
-                    result += end - position;
-                    position = end;
-                }
+                result += 1;
+                position = start;
             }
-            else
-                throw new InvalidOperationException();
+
+            var end = car[1];
+            if (position < end)
+            {
+                result += end - position;
+                position = end;
+            }
         }
 
         return result;
