@@ -2,27 +2,27 @@ public class Solution
 {
     public int NumberOfPoints(IList<IList<int>> nums)
     {
-        var count = 0;
-        var point = int.MinValue;
+        var result = 0;
+        var current = int.MinValue;
 
         foreach (var num in nums.OrderBy(num => num[0]))
         {
             var start = num[0];
             var end = num[1];
 
-            if (point < start)
+            if (current < start)
             {
-                count += 1;
-                point = start;
+                result += 1;
+                current = start;
             }
 
-            if (point < end)
+            if (current < end)
             {
-                count += end - point;
-                point = end;
+                result += end - current;
+                current = end;
             }
         }
 
-        return count;
+        return result;
     }
 }
