@@ -5,25 +5,19 @@ public class Solution
         var dict1 = Enumerable.Range(0, list1.Length)
             .ToDictionary(i => list1[i]);
 
-        var minIndexSum = int.MaxValue;
+        var dict2 = Enumerable.Range(0, list2.Length)
+            .ToDictionary(i => list2[i]);
+
+        var min = int.MaxValue;
         var result = new List<string>();
 
-        for (var index2 = 0; index2 < list2.Length; index2++)
+        foreach (var (str1, i) in dict1)
         {
-            if (dict1.TryGetValue(list2[index2], out var index1))
+            if (dict2.TryGetValue(str1, out var j))
             {
-                var indexSum = index1 + index2;
-
-                if (indexSum < minIndexSum)
-                {
-                    result.Clear();
-                    minIndexSum = indexSum;
-                }
-
-                if (indexSum == minIndexSum)
-                {
-                    result.Add(list2[index2]);
-                }
+                if (i + j < min) result.Clear();
+                min = Math.Min(i + j, min);
+                if (i + j == min) result.Add(str1);
             }
         }
 
