@@ -8,10 +8,7 @@ public class Solution
         {
             if (nums[i - 1] > nums[(i % nums.Count)])
             {
-                if (shifts != 0)
-                    return -1;
-                else
-                    shifts = nums.Count - i;
+                shifts = shifts != 0 ? -1 : nums.Count - i;
             }
         }
 
