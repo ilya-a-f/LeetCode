@@ -15,7 +15,7 @@ public class Solution
                     result += 1;
                 }
 
-                if (position <= end)
+                if (position < end)
                 {
                     result += end - position;
                     position = end;
