@@ -4,13 +4,13 @@ public class Solution
     {
         Array.Sort(nums);
 
-        var result = BinarySearch(0, nums.Length, x =>
+        var x = BinarySearch(0, nums.Length, x =>
         {
             var index = BinarySearch(0, nums.Length, i => nums[i] >= x);
-            return nums.Length - index <= x;
+            return nums.Length - index <= x; // count <= x
         });
 
-        return nums[^result] >= result ? result : -1;
+        return nums[^x] >= x ? x : -1;
     }
 
     public int BinarySearch(int left, int right, Predicate<int> predicate)
