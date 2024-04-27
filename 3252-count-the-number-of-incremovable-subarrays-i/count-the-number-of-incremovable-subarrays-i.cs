@@ -7,16 +7,9 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         for (var j = i; j < nums.Length; j++)
         {
-            var flag = true;
-            var prev = int.MinValue;
-            foreach (var num in CheckArray(nums, i, j))
-            {
-                flag &= prev < (prev = num);
-                if (!flag) break;
-            }
-            
-            if (flag)
-                result += 1;
+            var arr = CheckArray(nums, i, j);
+            var flag = arr.Skip(1).Zip(arr).All(p => p.First > p.Second);            
+            result += flag ? 1 : 0;
         }
 
         return result;
