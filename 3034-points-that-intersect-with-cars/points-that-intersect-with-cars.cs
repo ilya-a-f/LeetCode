@@ -3,22 +3,23 @@ public class Solution
     public int NumberOfPoints(IList<IList<int>> nums)
     {
         var result = 0;
-        var position = int.MinValue;
+        var number = int.MinValue;
 
         foreach (var car in nums.OrderBy(num => num[0]))
         {
-            var start = car[0];
-            if (position < start)
+            var beg = car[0];
+            var end = car[1];
+
+            if (number < beg)
             {
                 result += 1;
-                position = start;
+                number = beg;
             }
 
-            var end = car[1];
-            if (position < end)
+            if (number < end)
             {
-                result += end - position;
-                position = end;
+                result += end - number;
+                number = end;
             }
         }
 
