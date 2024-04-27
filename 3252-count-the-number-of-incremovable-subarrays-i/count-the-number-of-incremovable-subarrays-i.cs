@@ -10,7 +10,10 @@ public class Solution
             var flag = true;
             var prev = int.MinValue;
             foreach (var num in CheckArray(nums, i, j))
+            {
                 flag &= prev < (prev = num);
+                if (!flag) break;
+            }
             
             if (flag)
                 result += 1;
