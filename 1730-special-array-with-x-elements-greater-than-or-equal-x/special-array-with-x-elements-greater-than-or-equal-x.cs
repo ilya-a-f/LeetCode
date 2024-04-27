@@ -4,10 +4,8 @@ public class Solution
     {
         Array.Sort(nums);
 
-        var x =
-            BinarySearch(0, nums.Length, x =>
-                BinarySearch(0, nums.Length, i =>
-                    nums[i] >= x) >= nums.Length - x);
+        var x = BinarySearch(0, nums.Length, x =>
+            nums.Count(num => num >= x) <= x);
 
         return nums[^x] >= x ? x : -1;
     }
