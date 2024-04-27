@@ -11,8 +11,8 @@ public class Solution
             {
                 if (position < start)
                 {
-                    position = start;
                     result += 1;
+                    position = start;
                 }
 
                 if (position < end)
