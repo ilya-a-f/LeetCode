@@ -4,9 +4,10 @@ public class Solution
     {
         var buf = s.ToCharArray();
 
-        for (int i = 0, j = buf.Length - 1; i < buf.Length; i++, j--)
+        for (int i = 0; i < buf.Length; i++)
         {
-            buf[i] = (char)Math.Min(buf[i], buf[j]);
+            var j = buf.Length - i - 1;
+            buf[i] = buf[i] < buf[j] ? buf[i] : buf[j];
         }
 
         return new string(buf);
