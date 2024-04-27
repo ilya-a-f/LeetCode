@@ -5,7 +5,7 @@ public class Solution
         Array.Sort(nums);
         Console.WriteLine(string.Join(", ", nums));
 
-        var result = BinarySearch(1, nums.Length , x =>
+        var result = BinarySearch(0, nums.Length , x =>
         {
             var count = nums.Count(num => num >= x);
             // Console.WriteLine($"x={x} count={count} res={count <= x}");
