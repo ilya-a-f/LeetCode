@@ -2,11 +2,14 @@ public class Solution
 {
     public IList<int> Intersection(int[][] nums)
     {
-        var set = nums[0].ToHashSet();
+        var result = new Dictionary<int, int>();
+        foreach (var arr in nums)
+        foreach (var num in arr)
+        {
+            result.TryAdd(num, 0);
+            result[num] += 1;
+        }
 
-        foreach (var num in nums.Skip(1))
-            set.IntersectWith(num);
-
-        return set.Order().ToList();
+        return result.Where(kv => kv.Value == nums.Length).Select(kv => kv.Key).Order().ToList();
     }
 }
