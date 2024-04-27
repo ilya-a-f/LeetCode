@@ -7,9 +7,7 @@ public class Solution
 
         foreach (var word in words)
         {
-            var key = string.Concat(word.Order());
-
-            if (lastKey != (lastKey = key))
+            if (lastKey != (lastKey = string.Concat(word.Order())))
                 result.Add(word);
         }
 
