@@ -4,9 +4,9 @@ public class Solution
     {
         var buf = s.ToCharArray();
 
-        for (var i = 0; i < buf.Length; i++)
+        for (int i = 0, j = buf.Length - 1; i < buf.Length; i++, j--)
         {
-            buf[i] = (char)Math.Min(buf[i], buf[^(i+1)]);
+            buf[i] = (char)Math.Min(buf[i], buf[j]);
         }
 
         return new string(buf);
