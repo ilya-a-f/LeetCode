@@ -2,28 +2,31 @@ public class Solution
 {
     public string[] FindRestaurant(string[] list1, string[] list2)
     {
-        var dict1 = Enumerable.Range(0, list1.Length).ToDictionary(i => list1[i]);
-        var result = new List<string>();
-        var minIndexSum = int.MaxValue;
+        var dict1 = Enumerable.Range(0, list1.Length)
+            .ToDictionary(i => list1[i]);
 
-        for (var i = 0; i < list2.Length; i++)
+        var minIndexSum = int.MaxValue;
+        var result = new List<string>();
+
+        for (var index2 = 0; index2 < list2.Length; index2++)
         {
-            if (dict1.TryGetValue(list2[i], out var index1))
+            if (dict1.TryGetValue(list2[index2], out var index1))
             {
-                var indexSum = index1 + i;
+                var indexSum = index1 + index2;
+
                 if (indexSum < minIndexSum)
                 {
-                    minIndexSum = indexSum;
                     result.Clear();
+                    minIndexSum = indexSum;
                 }
 
                 if (indexSum == minIndexSum)
                 {
-                    result.Add(list2[i]);
+                    result.Add(list2[index2]);
                 }
             }
         }
 
-        return result.ToArray();                
+        return result.ToArray();
     }
 }
