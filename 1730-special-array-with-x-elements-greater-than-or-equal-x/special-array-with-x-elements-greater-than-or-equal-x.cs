@@ -6,8 +6,7 @@ public class Solution
 
         var x = BinarySearch(0, nums.Length, x =>
         {
-            var index = BinarySearch(0, nums.Length, i => nums[i] >= x);
-            return nums.Length - index <= x; // count <= x
+            return nums.Length - BinarySearch(0, nums.Length, i => nums[i] >= x) <= x; // count <= x
         });
 
         return nums[^x] >= x ? x : -1;
