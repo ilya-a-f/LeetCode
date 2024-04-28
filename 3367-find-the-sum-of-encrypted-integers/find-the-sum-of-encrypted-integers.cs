@@ -9,8 +9,8 @@ public class Solution
 
         while (x > 0)
         {
-            result = result * 10 + 1;
             max = Math.Max(max, x % 10);
+            result = result * 10 + 1;
             x /= 10;
         }
 
