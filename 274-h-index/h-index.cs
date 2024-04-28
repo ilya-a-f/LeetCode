@@ -4,10 +4,7 @@ public class Solution
     {
         Array.Sort(citations, (a, b) => b - a);
 
-        for (var i = 0; i < citations.Length; i++)
-            if (i >= citations[i])
-                return i;
-
-        return citations.Length;
+        return Enumerable.Range(0, citations.Length)
+            .FirstOrDefault(i => i >= citations[i], citations.Length);
     }
 }
