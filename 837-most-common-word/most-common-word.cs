@@ -1,6 +1,6 @@
 public class Solution
 {
-    const string separators = " !?',;.";
+    public const string separators = " !?',;.";
 
     public string MostCommonWord(string paragraph, string[] banned) => paragraph
         .Split(separators.ToCharArray())
