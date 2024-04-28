@@ -12,8 +12,8 @@ public class Solution
             if (prevDigit != c)
             {
                 prevCount = currCount;
-                currCount = 0;
                 prevDigit = c;
+                currCount = 0;
             }
 
             currCount += 1;
