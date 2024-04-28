@@ -1,8 +1,8 @@
 public class Solution
 {
-    public int SumOfEncryptedInt(int[] nums) => nums.Sum(num => encrypt(num));
+    public int SumOfEncryptedInt(int[] nums) => nums.Sum(Encrypt);
 
-    int encrypt(int x)
+    int Encrypt(int x)
     {
         var max = 0;
         var result = 0;
