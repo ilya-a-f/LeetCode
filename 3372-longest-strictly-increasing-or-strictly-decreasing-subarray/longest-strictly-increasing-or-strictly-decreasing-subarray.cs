@@ -2,21 +2,21 @@ public class Solution
 {
     public int LongestMonotonicSubarray(int[] nums)
     {
-        var curIncreasing = 0;
-        var curDecreasing = 0;
-        var maxIncreasing = 0;
-        var maxDecreasing = 0;
+        var curInc = 0;
+        var curDec = 0;
+        var maxInc = 0;
+        var maxDec = 0;
         int? prev = null;
 
         foreach (var curr in nums)
         {
-            curIncreasing = curr > prev ? curIncreasing + 1 : 1;
-            curDecreasing = curr < prev ? curDecreasing + 1 : 1;
-            maxIncreasing = Math.Max(curIncreasing, maxIncreasing);
-            maxDecreasing = Math.Max(curDecreasing, maxDecreasing);
+            curInc = curr > prev ? curInc + 1 : 1;
+            curDec = curr < prev ? curDec + 1 : 1;
+            maxInc = Math.Max(curInc, maxInc);
+            maxDec = Math.Max(curDec, maxDec);
             prev = curr;
         }
 
-        return Math.Max(maxIncreasing, maxDecreasing);
+        return Math.Max(maxInc, maxDec);
     }
 }
