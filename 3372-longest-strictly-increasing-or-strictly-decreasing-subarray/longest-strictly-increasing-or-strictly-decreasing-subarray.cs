@@ -6,15 +6,15 @@ public class Solution
         var curDec = 0;
         var maxInc = 0;
         var maxDec = 0;
-        int? prev = null;
+        int? pre = null;
 
-        foreach (var curr in nums)
+        foreach (var num in nums)
         {
-            curInc = curr > prev ? curInc + 1 : 1;
-            curDec = curr < prev ? curDec + 1 : 1;
+            curInc = num > pre ? curInc + 1 : 1;
+            curDec = num < pre ? curDec + 1 : 1;
             maxInc = Math.Max(curInc, maxInc);
             maxDec = Math.Max(curDec, maxDec);
-            prev = curr;
+            pre = num;
         }
 
         return Math.Max(maxInc, maxDec);
