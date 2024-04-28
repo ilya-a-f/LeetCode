@@ -20,8 +20,8 @@ public class Solution
 
             if (d == '1')
             {
-                var curLength = Math.Min(prevCount, currCount);
-                maxLength = Math.Max(2 * curLength, maxLength);
+                var minLength = Math.Min(prevCount, currCount);
+                maxLength = Math.Max(maxLength, minLength * 2);
             }
         }
 
