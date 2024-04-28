@@ -2,13 +2,7 @@ public class Solution
 {
     public int HIndex(int[] citations)
     {
-        Array.Sort(citations);
-        Array.Reverse(citations);
-
-        for (var i = 0; i < citations.Length; i++)
-            if (citations[i] <= i)
-                return i;
-
-        return citations.Length;
+        var cits = citations.OrderDescending().ToList();
+        return Enumerable.Range(0, cits.Count).FirstOrDefault(i => cits[i] <= i, cits.Count);
     }
 }
