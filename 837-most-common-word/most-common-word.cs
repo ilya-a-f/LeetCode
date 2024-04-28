@@ -5,6 +5,5 @@ public class Solution
         .Select(word => word.ToLower())
         .GroupBy(word => word)
         .ExceptBy(banned, gr => gr.Key)
-        .MaxBy(gr => gr.Count())
-        .First();
+        .MaxBy(gr => gr.Count()).Key;
 }
