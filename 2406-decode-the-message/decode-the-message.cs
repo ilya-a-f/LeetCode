@@ -6,9 +6,9 @@ public class Solution
 
         foreach (var c in key.Where(char.IsLetter))
             table.TryAdd(c, (char)(table.Count + 'a'));
-        
+
         table.Add(' ', ' ');
 
-        return string.Concat(message.Select(c => table[c]));        
+        return string.Concat(message.Select(c => table[c]));
     }
 }
