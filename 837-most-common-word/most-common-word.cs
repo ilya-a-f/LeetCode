@@ -1,7 +1,9 @@
 public class Solution
 {
+    const string separators = " !?',;.";
+
     public string MostCommonWord(string paragraph, string[] banned) => paragraph
-        .Split("!?',;. ".ToCharArray())
+        .Split(separators.ToCharArray())
         .Where(word => word != string.Empty)
         .Select(word => word.ToLower())
         .GroupBy(word => word)
