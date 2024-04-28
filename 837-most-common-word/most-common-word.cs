@@ -1,7 +1,8 @@
 public class Solution
 {
     public string MostCommonWord(string paragraph, string[] banned) => paragraph
-        .Split("!?',;. ".ToCharArray(), StringSplitOptions.RemoveEmptyEntries)
+        .Split("!?',;. ".ToCharArray())
+        .Where(word => word != string.Empty)
         .Select(word => word.ToLower())
         .GroupBy(word => word)
         .ExceptBy(banned, gr => gr.Key)
