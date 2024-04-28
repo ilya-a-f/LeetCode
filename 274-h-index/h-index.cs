@@ -6,12 +6,8 @@ public class Solution
         Array.Reverse(citations);
 
         for (var i = 0; i < citations.Length; i++)
-        {
-            if (citations[i] > i)
-                continue;
-            else
+            if (citations[i] <= i)
                 return i;
-        }
 
         return citations.Length;
     }
