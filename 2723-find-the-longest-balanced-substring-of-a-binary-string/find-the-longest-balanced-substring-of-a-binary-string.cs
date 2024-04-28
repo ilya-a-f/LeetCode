@@ -2,17 +2,18 @@ public class Solution
 {
     public int FindTheLongestBalancedSubstring(string s)
     {
+        var prevDigit = 0;
         var prevCount = 0;
         var currCount = 0;
-        var prevDigit = 0;
         var maxLength = 0;
 
         foreach (var c in s)
         {
-            if (prevDigit != (prevDigit = c))
+            if (prevDigit != c)
             {
                 prevCount = currCount;
                 currCount = 0;
+                prevDigit = c;
             }
 
             currCount += 1;
