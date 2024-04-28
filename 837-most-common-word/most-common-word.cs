@@ -4,8 +4,7 @@ public class Solution
         .Split("!?',;. ".ToCharArray(), StringSplitOptions.RemoveEmptyEntries)
         .Select(word => word.ToLower())
         .GroupBy(word => word)
-        .OrderByDescending(gr => gr.Count())
         .ExceptBy(banned, gr => gr.Key)
-        .Select(gr => gr.Key)
+        .MaxBy(gr => gr.Count())
         .First();
 }
