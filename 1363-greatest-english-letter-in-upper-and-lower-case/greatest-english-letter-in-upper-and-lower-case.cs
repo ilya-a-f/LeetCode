@@ -12,6 +12,6 @@ public class Solution
         }
 
         var r = int.Log2(upper & lower);
-        return new string((char)('A' + r - 1), Math.Sign(r));
+        return new string((char)('A' + r - 1), int.Sign(r));
     }
 }
