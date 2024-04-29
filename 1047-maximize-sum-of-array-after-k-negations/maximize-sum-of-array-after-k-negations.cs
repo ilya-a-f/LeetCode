@@ -4,15 +4,13 @@ public class Solution
     {
         var items = nums.Select(num => (num, num));
         var queue = new PriorityQueue<int, int>(items);
-        var result = nums.Sum();
 
         while (k-- > 0)
         {
             var num = queue.Dequeue();
             queue.Enqueue(-num, -num);
-            result -= num * 2;
         }
 
-        return result;
+        return queue.UnorderedItems.Sum(item => item.Element);
     }
 }
