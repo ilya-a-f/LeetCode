@@ -5,7 +5,7 @@ public class Solution
         var begin = Max(Parse(arriveAlice), Parse(arriveBob));
         var end = Min(Parse(leaveAlice), Parse(leaveBob));
         var days = (end - begin).Days + 1;
-        return int.Clamp(days, 0, int.MaxValue);
+        return Math.Max(days, 0);
     }
 
     public DateTime Parse(string date) =>
