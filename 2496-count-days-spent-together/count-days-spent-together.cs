@@ -8,6 +8,5 @@ public class Solution
     }
 
     public int Parse(string date) =>
-        DateTime.ParseExact($"2001-{date}", "yyyy-MM-dd",
-            System.Globalization.CultureInfo.InvariantCulture).DayOfYear;
+        DateTime.ParseExact($"2001-{date}", "yyyy-MM-dd", null).DayOfYear;
 }
