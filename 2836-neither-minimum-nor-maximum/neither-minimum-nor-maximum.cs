@@ -1,9 +1,18 @@
 public class Solution
 {
-    public int FindNonMinOrMax(int[] nums)
+    public int FindNonMinOrMax(int[] nums) 
     {
-        var min = nums.Min();
-        var max = nums.Max();
-        return nums.FirstOrDefault(num => num != min && num != max, -1);
+        var max1 = int.MinValue;
+        var max2 = int.MinValue;
+        var min1 = int.MaxValue;
+
+        foreach (var num in nums)
+        {
+            max2 = Math.Max(max2, Math.Min(max1, num));
+            max1 = Math.Max(max1, num);
+            min1 = Math.Min(min1, num);
+        }
+
+        return max2 != min1 && max1 != min1 ? max2 : -1;
     }
 }
