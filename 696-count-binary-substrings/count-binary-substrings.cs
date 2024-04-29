@@ -4,20 +4,20 @@ public class Solution
     {
         var result = 0;
         var prevDigit = 0;
-        var prevCount = 0;
-        var currCount = 0;
+        var prevGroup = 0;
+        var currGroup = 0;
 
         foreach (var currDigit in s)
         {
             if (prevDigit != currDigit)
             {
-                prevCount = currCount;
+                prevGroup = currGroup;
                 prevDigit = currDigit;
-                currCount = 0;
+                currGroup = 0;
             }
 
-            currCount += 1;
-            result += currCount <= prevCount ? 1 : 0;
+            currGroup += 1;
+            result += currGroup <= prevGroup ? 1 : 0;
         }
 
         return result;
