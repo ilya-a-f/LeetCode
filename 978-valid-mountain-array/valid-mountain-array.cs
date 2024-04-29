@@ -5,7 +5,7 @@ public class Solution
         var i1 = Scan(arr);
         Array.Reverse(arr);
         var i2 = Scan(arr);
-        return arr.Length >= 3 && i1 == arr.Length - i2 - 1;
+        return i1 == arr.Length - i2 - 1;
     }
 
     public int Scan(int[] arr)
