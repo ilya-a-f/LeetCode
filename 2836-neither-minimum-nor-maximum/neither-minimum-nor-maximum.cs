@@ -3,7 +3,7 @@ public class Solution
     public int FindNonMinOrMax(int[] nums) 
     {
         var max = int.MinValue;
-        var mid = 0;
+        var mid = int.MinValue;
         var min = int.MaxValue;
 
         foreach (var num in nums)
