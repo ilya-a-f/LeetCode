@@ -5,10 +5,10 @@ public class Solution
         var lower = 0;
         var upper = 0;
 
-        foreach (var c in word)
+        foreach (var ch in word)
         {
-            lower |= char.IsLower(c) ? 1 << c : 0;
-            upper |= char.IsUpper(c) ? 1 << c : 0;
+            lower |= char.IsLower(ch) ? 1 << ch : 0;
+            upper |= char.IsUpper(ch) ? 1 << ch : 0;
         }
 
         return int.PopCount(lower & upper);
