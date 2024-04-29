@@ -7,19 +7,16 @@ public class Solution
         var prevCount = 0;
         var currCount = 0;
 
-        foreach (var d in s)
+        foreach (var currDigit in s)
         {
-            if (prevDigit != d)
+            if (prevDigit != currDigit)
             {
                 prevCount = currCount;
-                prevDigit = d;
-                currCount = 1;
+                prevDigit = currDigit;
+                currCount = 0;
             }
-            else
-            {
-                currCount += 1;
-            }
-            
+
+            currCount += 1;
             result += currCount <= prevCount ? 1 : 0;
         }
 
