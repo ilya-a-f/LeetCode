@@ -7,13 +7,11 @@ public class Solution
 
         foreach (var c in s)
         {
-            if (char.IsUpper(c))
-                upper |= 1 << c;
-            else
-                lower |= 1 << c;
+            upper |= char.IsUpper(c) ? 1 << c : 0;
+            lower |= char.IsLower(c) ? 1 << c : 0;
         }
 
-        var g = int.Log2(upper & lower);
-        return new string((char)(g + 'A' - 1), 1 * Math.Sign(g));
+        var r = int.Log2(upper & lower);
+        return new string((char)(r - 1 + 'A'), Math.Sign(r));
     }
 }
