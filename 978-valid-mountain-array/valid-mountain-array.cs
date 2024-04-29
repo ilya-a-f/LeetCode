@@ -1,19 +1,11 @@
 public class Solution
 {
-    public bool ValidMountainArray(int[] arr)
-    {
-        var i1 = Scan(arr);
-        Array.Reverse(arr);
-        var i2 = Scan(arr);
-        return i1 == arr.Length - i2 - 1;
-    }
-
-    public int Scan(int[] arr)
-    {       
-        for (var i = 0; i < arr.Length - 1; i++)
-            if (arr[i] >= arr[i + 1])
-                return i;
-
-        return arr.Length;
-    }
+    public bool ValidMountainArray(int[] arr) =>
+        arr.Length >= 3 &&
+        arr[1] > arr[0] &&
+        arr[^2] > arr[^1] &&
+        !arr.Zip(arr.Skip(1))
+            .SkipWhile(p => p.First < p.Second)
+            .SkipWhile(p => p.First > p.Second)
+            .Any();
 }
