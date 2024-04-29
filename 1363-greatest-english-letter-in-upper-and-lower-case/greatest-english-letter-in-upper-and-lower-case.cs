@@ -7,14 +7,13 @@ public class Solution
 
         foreach (var c in s)
         {
-            var letter = 1 << c;
-            var _ = char.IsUpper(c) ? upper |= letter : lower |= letter;
+            if (char.IsUpper(c))
+                upper |= 1 << c;
+            else
+                lower |= 1 << c;
         }
 
-        if ((upper & lower) == 0)
-            return string.Empty;
-
-        var gr = 30 - int.LeadingZeroCount(upper & lower);
-        return ((char)('A' + gr)).ToString();
+        var g = int.Log2(upper & lower);
+        return g != 0 ? $"{(char)(g + 'A' - 1)}" : "";
     }
 }
