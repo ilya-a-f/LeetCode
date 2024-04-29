@@ -1,8 +1,11 @@
 public class Solution
 {
-    public int FindNonMinOrMax(int[] nums) => nums switch
+    public int FindNonMinOrMax(int[] nums)
     {
-        [var a, var b, var c, ..] => nums.Take(3).Order().ElementAt(1),
-        _ => -1,
-    };
+        if (nums.Length < 3)
+            return -1;
+
+        Array.Sort(nums, 0, 3);
+        return nums[1];
+    }
 }
