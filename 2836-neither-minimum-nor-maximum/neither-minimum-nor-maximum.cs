@@ -5,9 +5,8 @@ public class Solution
         if (nums.Length < 3)
             return -1;
 
-        Span<int> buf = stackalloc int[3];
-        nums.AsSpan(0, 3).CopyTo(buf);
-        buf.Sort();
+        var buf = nums[..3];
+        Array.Sort(buf);
         return buf[1];
     }
 }
