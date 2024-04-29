@@ -13,7 +13,7 @@ public class Solution
                 lower |= 1 << c;
         }
 
-        var r = int.Log2(upper & lower);
-        return r != 0 ? $"{(char)(r + 'A' - 1)}" : "";
+        var g = int.Log2(upper & lower);
+        return new string((char)(g + 'A' - 1), 1 * Math.Sign(g));
     }
 }
