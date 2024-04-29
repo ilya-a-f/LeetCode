@@ -2,16 +2,21 @@ public class Solution
 {
     public int MinimumSum(int[] nums)
     {
+        var left = nums.ToArray();
+        var right = nums.ToArray();
         var result = int.MaxValue;
 
-        for (var i =     0; i < nums.Length - 2; i++)
-        for (var j = i + 1; j < nums.Length - 1; j++)
-        for (var k = j + 1; k < nums.Length - 0; k++)
+        for (var i = 1; i < nums.Length; i++)
         {
-            if (nums[i] < nums[j] && nums[j] > nums[k])
-            {
-                result = Math.Min(result, nums[i] + nums[j] + nums[k]);
-            }
+            var j = nums.Length - i - 1;
+            left[i] = Math.Min(left[i], left[i - 1]);
+            right[j] = Math.Min(right[j], right[j + 1]);
+        }
+
+        for (var i = 1; i < nums.Length - 1; i++)
+        {
+            if (left[i - 1] < nums[i] && nums[i] > right[i + 1])
+                result = Math.Min(result, left[i - 1] + nums[i] + right[i + 1]);
         }
 
         return result == int.MaxValue ? -1 : result;
