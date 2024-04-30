@@ -3,19 +3,19 @@ public class Solution
     public int MinDays(int[] bloomDay, int m, int k)
     {
         var left = bloomDay.Min();
-        var right = bloomDay.Max() + 1;
+        var right = bloomDay.Max();
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
 
-            if (CanMakeBouquetsAtDay(day: mid))
+            if (CanMakeBouquetsAtDay(mid))
                 right = mid;
             else
                 left = mid + 1;
         }
 
-        return left == bloomDay.Max() + 1 ? -1 : left;
+        return CanMakeBouquetsAtDay(left) ? left : -1;
 
         bool CanMakeBouquetsAtDay(int day)
         {
