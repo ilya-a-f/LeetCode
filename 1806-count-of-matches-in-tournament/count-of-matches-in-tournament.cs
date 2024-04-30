@@ -4,7 +4,7 @@ public class Solution
     {
         var result = 0;
 
-        while (n != 1)
+        while (n > 1)
         {
             result += int.IsEvenInteger(n) ? n / 2 : (n - 1) / 2;
             n = int.IsEvenInteger(n) ? n / 2 : (n - 1) / 2 + 1;
