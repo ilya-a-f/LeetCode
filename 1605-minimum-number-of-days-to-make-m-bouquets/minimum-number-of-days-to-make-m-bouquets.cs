@@ -14,7 +14,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CanMake(mid))
+            if (CanMakeBouquets(mid))
             {
                 right = mid;
             }
@@ -26,24 +26,19 @@ public class Solution
 
         return left;
 
-        bool CanMake(int day)
+        bool CanMakeBouquets(int day)
         {
-            var i = 0;
-            var count = 0;
+            var bouquets = 0;
             var adjacent = 0;
 
-            while (i < bloomDay.Length)
+            for (var i = 0; i < bloomDay.Length && bouquets < m; i++)
             {
                 adjacent = bloomDay[i] <= day ? adjacent + 1 : 0;
-                count += adjacent == k ? 1 : 0;
+                bouquets = adjacent == k ? bouquets + 1 : bouquets;
                 adjacent = adjacent % k;
-                i += 1;
-
-                if (count >= m)
-                    break;
             }
 
-            return count >= m;
+            return bouquets >= m;
         }
     }
 }
