@@ -8,7 +8,7 @@ public class Solution
 
         var diff = Array.ConvertAll(nums, num =>
         {
-            prefix[num] = prefix.GetValueOrDefault(num) + 1;
+            prefix.TryAdd(num, 0);
 
             if ((suffix[num] -= 1) == 0)
                 suffix.Remove(num);
