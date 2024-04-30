@@ -14,7 +14,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CanMakeBouquets(mid))
+            if (CanMakeBouquetsAtDay(day: mid))
             {
                 right = mid;
             }
@@ -26,7 +26,7 @@ public class Solution
 
         return left;
 
-        bool CanMakeBouquets(int day)
+        bool CanMakeBouquetsAtDay(int day)
         {
             var bouquets = 0;
             var adjacent = 0;
