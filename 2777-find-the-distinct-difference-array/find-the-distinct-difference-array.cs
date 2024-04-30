@@ -8,13 +8,12 @@ public class Solution
 
         var diff = Array.ConvertAll(nums, num =>
         {
-            prefix.TryAdd(num, 0);
-            prefix[num] += 1;
+            prefix[num] = prefix.GetValueOrDefault(num) + 1;
 
             if ((suffix[num] -= 1) == 0)
                 suffix.Remove(num);
 
-            return prefix.Keys.Count - suffix.Keys.Count;
+            return prefix.Count - suffix.Count;
         });
         
         return diff;
