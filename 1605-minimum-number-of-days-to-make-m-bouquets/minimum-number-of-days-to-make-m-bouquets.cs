@@ -2,11 +2,6 @@ public class Solution
 {
     public int MinDays(int[] bloomDay, int m, int k)
     {
-        if (1L * m * k > bloomDay.Length)
-        {
-            return -1;
-        }
-
         var left = bloomDay.Min();
         var right = bloomDay.Max() + 1;
 
@@ -24,7 +19,7 @@ public class Solution
             }
         }
 
-        return left;
+        return left == bloomDay.Max() + 1 ? -1 : left;
 
         bool CanMakeBouquetsAtDay(int day)
         {
