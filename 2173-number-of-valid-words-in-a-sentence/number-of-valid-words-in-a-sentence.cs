@@ -1,18 +1,13 @@
+using static System.Text.RegularExpressions.Regex;
+
 public class Solution
 {
-    public int CountValidWords(string sentence)
-    {
-        foreach (var word in words(sentence))
-            Console.WriteLine(word);
-
-        return words(sentence).Count();
-    }
-
-    IEnumerable<string> words(string sentence) => sentence
+    public int CountValidWords(string sentence) => sentence
         .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-        .Where(word => Rule1(word) && Rule2(word) && Rule3(word));
+        .Where(word => Rule1(word) && Rule2(word) && Rule3(word))
+        .Count();
 
-    bool Rule1(string word) => word.Count(char.IsDigit) == 0;
+    bool Rule1(string word) => IsMatch(word, @"^\D+$");
 
     bool Rule2(string word) => word.Count(c => c == '-') switch
             {
@@ -22,5 +17,5 @@ public class Solution
                 _ => false,
             };
 
-    bool Rule3(string word) => word[..^1].Count("!.,".Contains) == 0;        
+    bool Rule3(string word) => IsMatch(word, @"^[^!.,]*.$");
 }
