@@ -9,13 +9,7 @@ public class Solution
 
     bool Rule1(string word) => IsMatch(word, @"^\D+$");
 
-    bool Rule2(string word) => word.Count(c => c == '-') switch
-            {
-                0 => true,
-                1 => word[0] != '-' && char.IsLetter(word[word.IndexOf('-') - 1]) &&
-                    word[^1] != '-' && char.IsLetter(word[word.IndexOf('-') + 1]),
-                _ => false,
-            };
+    bool Rule2(string word) => IsMatch(word, @"^[^-]*$|^[^-]*\w-\w[^-]*$");
 
     bool Rule3(string word) => IsMatch(word, @"^[^!.,]*.$");
 }
