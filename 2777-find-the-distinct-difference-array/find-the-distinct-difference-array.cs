@@ -9,9 +9,9 @@ public class Solution
         var diff = Array.ConvertAll(nums, num =>
         {
             prefix.TryAdd(num, 0);
-            prefix[num] += 1;
+            prefix[num]++;
 
-            if ((suffix[num] -= 1) == 0)
+            if (--suffix[num] == 0)
                 suffix.Remove(num);
 
             return prefix.Count - suffix.Count;
