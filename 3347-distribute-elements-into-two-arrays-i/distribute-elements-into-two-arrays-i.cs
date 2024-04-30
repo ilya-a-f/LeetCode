@@ -13,6 +13,6 @@ public class Solution
                 arr2.Add(num);
         }
 
-        return [..arr1, ..arr2];
+        return arr1.Concat(arr2).ToArray();
     }
 }
