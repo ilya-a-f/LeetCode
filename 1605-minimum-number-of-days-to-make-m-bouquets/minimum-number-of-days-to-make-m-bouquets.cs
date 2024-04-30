@@ -24,21 +24,12 @@ public class Solution
 
             foreach (var bloom in bloomDay)
             {
-                if (bloom <= day)
-                    adjacent += 1;
-                else
-                    adjacent = 0;
-
-                if (adjacent == k)
-                {
-                    bouquets += 1;
-                    adjacent = 0;
-                }
+                adjacent = bloom <= day ? adjacent + 1 : 0;
+                bouquets = adjacent == k ? bouquets + 1 : bouquets;
+                adjacent = adjacent == k ? 0 : adjacent;
 
                 if (bouquets == m)
-                {
                     return true;
-                }
             }
 
             return false;
