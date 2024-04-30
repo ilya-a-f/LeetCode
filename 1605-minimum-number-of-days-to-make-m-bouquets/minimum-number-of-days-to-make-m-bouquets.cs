@@ -26,16 +26,16 @@ public class Solution
             var i = 0;
             var count = 0;
             var adjacent = 0;
-            //Console.WriteLine($"day={day}");
 
             while (i < bloomDay.Length)
             {
-                //Console.WriteLine($"i={i}");
                 adjacent = bloomDay[i] <= day ? adjacent + 1 : 0;
                 count += adjacent == k ? 1 : 0;
                 adjacent = adjacent % k;
                 i += 1;
-                //Console.WriteLine($"i={i} adjacent={adjacent} count={count} {count >= m}");
+
+                if (count >= m)
+                    break;
             }
 
             return count >= m;
