@@ -31,11 +31,12 @@ public class Solution
             var bouquets = 0;
             var adjacent = 0;
 
-            for (var i = 0; i < bloomDay.Length && bouquets < m; i++)
+            foreach (var bloom in bloomDay)
             {
-                adjacent = bloomDay[i] <= day ? adjacent + 1 : 0;
+                adjacent = bloom <= day ? adjacent + 1 : 0;
                 bouquets = adjacent == k ? bouquets + 1 : bouquets;
-                adjacent = adjacent % k;
+                adjacent = adjacent == k ? 0 : adjacent;
+
             }
 
             return bouquets >= m;
