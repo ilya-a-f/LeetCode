@@ -5,8 +5,8 @@ public class Solution
     public int NumPrimeArrangements(int n)
     {
         var count = Enumerable.Range(1, n).Count(IsPrime);
-        var result = 1L * Factorial(count) * Factorial(n - count) % modulo;
-        return (int)result;
+        var result = Factorial(count) * Factorial(n - count);
+        return (int)(result % modulo);
     }
 
     public bool IsPrime(int n)
@@ -14,14 +14,14 @@ public class Solution
         if (n == 1)
             return false;
 
-        for (var i = 2; i < n; i++)
+        for (var i = 2; i <= n / 2; i++)
             if (n % i == 0)
                 return false;
 
         return true;
     }
 
-    public int Factorial(int n)
+    public long Factorial(int n)
     {
         var result = 1L;
 
@@ -31,6 +31,6 @@ public class Solution
             result %= modulo;
         }
 
-        return (int)result;
+        return result;
     }
 }
