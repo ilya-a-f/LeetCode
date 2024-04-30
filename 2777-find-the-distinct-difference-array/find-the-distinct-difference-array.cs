@@ -3,8 +3,13 @@ public class Solution
     public int[] DistinctDifferenceArray(int[] nums)
     {
         var prefix = new Dictionary<int, int>();
-        var suffix = nums.GroupBy(num => num)
-            .ToDictionary(gr => gr.Key, gr => gr.Count());
+        var suffix = new Dictionary<int, int>();
+
+        foreach (var num in nums)
+        {
+            suffix.TryAdd(num, 0);
+            suffix[num]++;
+        }
 
         var diff = Array.ConvertAll(nums, num =>
         {
