@@ -6,11 +6,11 @@ public class Solution
 {
     public int CountValidWords(string sentence) => sentence
         .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-        .Count(word => Rule1.IsMatch(word) && Rule2(word) && Rule3(word));
+        .Count(word => Rule1.IsMatch(word) && Rule2.IsMatch(word) && Rule3.IsMatch(word));
 
     static Regex Rule1 { get; } = new Regex(@"^\D*$", Compiled);
 
-    bool Rule2(string word) => IsMatch(word, @"^[^-]*$|^[^-]*\w-\w[^-]*$", Compiled);
+    static Regex Rule2 { get; } = new Regex(@"^[^-]*$|^[^-]*\w-\w[^-]*$", Compiled);
 
-    bool Rule3(string word) => IsMatch(word, @"^[^!.,]*.$", Compiled);
+    static Regex Rule3 { get; } = new Regex(@"^[^!.,]*.$", Compiled);
 }
