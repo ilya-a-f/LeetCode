@@ -7,7 +7,7 @@ public class Solution
         .Where(word => Rule1(word) && Rule2(word) && Rule3(word))
         .Count();
 
-    bool Rule1(string word) => IsMatch(word, @"^\D+$");
+    bool Rule1(string word) => IsMatch(word, @"^\D*$");
 
     bool Rule2(string word) => IsMatch(word, @"^[^-]*$|^[^-]*\w-\w[^-]*$");
 
