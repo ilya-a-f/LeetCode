@@ -20,7 +20,7 @@ public class Solution
 
         while (left < right)
         {
-            var mid = left + (right - left) / 2;            
+            var mid = left + (right - left) / 2;
 
             if (starts[mid].Start >= end)
             {
