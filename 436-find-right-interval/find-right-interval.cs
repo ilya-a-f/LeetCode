@@ -3,7 +3,7 @@ public class Solution
     public int[] FindRightInterval(int[][] intervals)
     {
         var ivals = Enumerable.Range(0, intervals.Length)
-            .Select(i => new Interval(intervals[i][0], intervals[i][1], i))
+            .Select(i => new Interval(intervals[i][0], i))
             .OrderBy(s => s.Start)
             .ToArray();
 
@@ -11,7 +11,7 @@ public class Solution
             FindRightInterval(ivals, ival[1])?.Index ?? -1);
     }
 
-    private record struct Interval(int Start, int End, int Index);
+    private record struct Interval(int Start, int Index) { };
 
     private Interval? FindRightInterval(Interval[] ivals, int end)
     {
