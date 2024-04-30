@@ -22,9 +22,9 @@ public class Solution
             var bouquets = 0;
             var adjacent = 0;
 
-            foreach (var bloom in bloomDay)
+            foreach (var flower in bloomDay)
             {
-                adjacent = bloom <= day ? adjacent + 1 : 0;
+                adjacent = flower <= day ? adjacent + 1 : 0;
                 bouquets = adjacent == k ? bouquets + 1 : bouquets;
                 adjacent = adjacent == k ? 0 : adjacent;
             }
