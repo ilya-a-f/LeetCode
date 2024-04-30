@@ -10,13 +10,9 @@ public class Solution
             var mid = left + (right - left) / 2;
 
             if (CanMakeBouquetsAtDay(day: mid))
-            {
                 right = mid;
-            }
             else
-            {
                 left = mid + 1;
-            }
         }
 
         return left == bloomDay.Max() + 1 ? -1 : left;
@@ -29,14 +25,15 @@ public class Solution
             foreach (var bloom in bloomDay)
             {
                 adjacent = bloom <= day ? adjacent + 1 : 0;
-                bouquets = adjacent == k ? bouquets + 1 : bouquets;
-                adjacent = adjacent == k ? 0 : adjacent;
 
-                if (bouquets == m)
-                    return true;
+                if (adjacent == k)
+                {
+                    bouquets += 1;
+                    adjacent = 0;
+                }
             }
 
-            return false;
+            return bouquets >= m;
         }
     }
 }
