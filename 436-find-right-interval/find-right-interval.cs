@@ -1,30 +1,27 @@
 public class Solution
 {
-    public record struct IvalIndex(int start, int index) { };
-
     public int[] FindRightInterval(int[][] intervals)
     {
-        var start2index = Enumerable.Range(0, intervals.Length)
+        var starts = Enumerable.Range(0, intervals.Length)
             .Select(i => new IvalIndex(intervals[i][0], i))
             .OrderBy(s => s.start)
             .ToArray();
 
-        return intervals.Select(ival => ival[1]).Select(end =>
-        {
-            var ival = BinarySearch(start2index, j => start2index[j].start >= end);
-            return ival?.index ?? -1;
-        }).ToArray();
+        return Array.ConvertAll(intervals, ival =>
+            FindRightInterval(starts, ival[1])?.index ?? -1);
     }
 
-    public IvalIndex? BinarySearch(IvalIndex[] arr, Predicate<int> predicate)
+    private record struct IvalIndex(int start, int index) { };
+
+    private IvalIndex? FindRightInterval(IvalIndex[] starts, int end)
     {
         var left = 0;
-        var right = arr.Length;
+        var right = starts.Length;
 
         while (left < right)
         {
-            var mid = left + (right - left) / 2;
-            if (predicate(mid))
+            var mid = left + (right - left) / 2;            
+            if (starts[mid].start >= end)
             {
                 right = mid;
             }
@@ -34,6 +31,6 @@ public class Solution
             }
         }
 
-        return left < arr.Length ? arr[left] : null;
+        return left < starts.Length ? starts[left] : null;
     }
 }
