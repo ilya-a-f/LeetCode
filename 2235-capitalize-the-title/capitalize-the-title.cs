@@ -1,9 +1,10 @@
 public class Solution
 {
-    public string CapitalizeTitle(string title) =>
-        string.Join(" ", title.Split().Select(word => word.Length switch
+    public string CapitalizeTitle(string title) => string.Join(" ",
+        title.Split().Select(word => word.Length switch
         {
+            0 => string.Empty,
             1 or 2 => word.ToLower(),
-            _ => char.ToUpper(word[0]) + word[1..].ToLower(),
+            >= 3 => word[..1].ToUpper() + word[1..].ToLower(),
         }));
 }
