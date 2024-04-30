@@ -6,6 +6,6 @@ public class Solution
             row.OrderDescending().ToList());
 
         return Enumerable.Range(0, sorted[0].Count)
-            .Sum(i => sorted.Select(row => row[i]).Max());
+            .Sum(i => sorted.Max(row => row[i]));
     }
 }
