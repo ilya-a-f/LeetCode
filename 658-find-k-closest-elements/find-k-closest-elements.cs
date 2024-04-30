@@ -5,7 +5,6 @@ public class Solution
         var comparer = Comparer<int>.Create((a, b) =>
             (Math.Abs(a - x), a).CompareTo((Math.Abs(b - x), b)));
 
-        Array.Sort(arr, comparer);
-        return arr.Take(k).Order().ToList();
+        return arr.Order(comparer).Take(k).Order().ToList();
     }
 }
