@@ -9,7 +9,8 @@ public class Solution
         {
             if (c == '(')
                 result.Append(c, int.Sign(balance++));
-            else
+            
+            if (c == ')')
                 result.Append(c, int.Sign(--balance));
         }
 
