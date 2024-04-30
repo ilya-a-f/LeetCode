@@ -8,6 +8,8 @@ public class Solution
         var left = min;
         var right = max + 1;
 
+        if (1L * m * k > bloomDay.Length) return -1;
+
         while (left < right)
         {
             var mid = left + (right - left) / 2;
