@@ -37,9 +37,11 @@ public class Solution
                 bouquets = adjacent == k ? bouquets + 1 : bouquets;
                 adjacent = adjacent == k ? 0 : adjacent;
 
+                if (bouquets == m)
+                    return true;
             }
 
-            return bouquets >= m;
+            return false;
         }
     }
 }
