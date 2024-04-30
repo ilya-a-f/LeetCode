@@ -21,7 +21,7 @@ public class Solution
 
             return prefix.Count - suffix.Count;
         });
-        
+
         return diff;
     }
 }
