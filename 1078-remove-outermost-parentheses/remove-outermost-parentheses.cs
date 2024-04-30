@@ -6,13 +6,9 @@ public class Solution
         var result = new StringBuilder(s.Length);
 
         foreach (var c in s)
-        {
-            if (c == '(')
-                result.Append(c, int.Sign(balance++));
-            
-            if (c == ')')
-                result.Append(c, int.Sign(--balance));
-        }
+            if (c is '(' && balance++ != 0 ||
+                c is ')' && --balance != 0)
+                result.Append(c);
 
         return result.ToString();
     }
