@@ -2,13 +2,16 @@ public class Solution
 {
     public int MinDays(int[] bloomDay, int m, int k)
     {
-        var left = bloomDay.Min();
-        var right = bloomDay.Max() + 1;
+        var min = bloomDay.Min();
+        var max = bloomDay.Max() + 1;
+
+        var left = min;
+        var right = max + 1;
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            //Console.WriteLine(mid);
+
             if (CanMake(mid))
             {
                 right = mid;
@@ -19,7 +22,7 @@ public class Solution
             }
         }
 
-        return left == bloomDay.Max() + 1 ? -1 : left;
+        return left == max + 1 ? -1 : left;
 
         bool CanMake(int day)
         {
