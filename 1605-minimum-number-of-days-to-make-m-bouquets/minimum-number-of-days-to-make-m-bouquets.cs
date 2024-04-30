@@ -2,7 +2,7 @@ public class Solution
 {
     public int MinDays(int[] bloomDay, int m, int k)
     {
-        var left = 0; // bloomDay.Min();
+        var left = bloomDay.Min();
         var right = bloomDay.Max() + 1;
 
         while (left < right)
