@@ -11,7 +11,7 @@ public class Solution
             FindRightIntervalIndex(starts, interval[1]));
     }
 
-    private record struct StartIndex(int Start, int Index) { };
+    private record struct StartIndex(int Start, int Index);
 
     private int FindRightIntervalIndex(StartIndex[] starts, int end)
     {
