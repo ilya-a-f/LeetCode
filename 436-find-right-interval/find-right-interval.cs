@@ -11,9 +11,9 @@ public class Solution
             FindRightInterval(ivals, ival[1])?.Index ?? -1);
     }
 
-    private record struct Interval(int Start, int End, int Index) { };
+    private record Interval(int Start, int End, int Index);
 
-    private Interval? FindRightInterval(Interval[] ivals, int end)
+    private Interval FindRightInterval(Interval[] ivals, int end)
     {
         var left = 0;
         var right = ivals.Length;
