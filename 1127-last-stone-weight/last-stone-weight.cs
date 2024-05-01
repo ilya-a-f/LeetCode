@@ -16,7 +16,7 @@ public class Solution
 
             if (x != y)
                 queue.Enqueue(y - x, x - y);
-        }   
+        }
 
         queue.TryDequeue(out var result, out _);
         return result;
