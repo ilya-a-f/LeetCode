@@ -2,31 +2,22 @@ public class Solution
 {
     public int MinimumSubarrayLength(int[] nums, int k)
     {
-        var left = 1;
-        var right = nums.Length;
+        var length = int.MaxValue;
 
-        while (left < right)
+        for (var i = 0; i < nums.Length; i++)
         {
-            var mid = left + (right - left) / 2;
-            if (CheckLength(mid))
-                right = mid;
-            else
-                left = mid + 1;
-        }
+            var or = 0;
 
-        return CheckLength(left) ? left : -1;
-
-        bool CheckLength(int len)
-        {
-            for (int i = 0; i <= nums.Length - len; i++)
+            for (var j = i; j < nums.Length; j++)
             {
-                var or = 0;
-                for (var j = i; j < i + len; j++)
-                    if ((or |= nums[j]) >= k)
-                        return true;
+                if ((or |= nums[j]) >= k)
+                {
+                    length = Math.Min(length, j - i + 1);
+                    break;
+                }
             }
-
-            return false;
         }
+
+        return length == int.MaxValue ? -1 : length;
     }
 }
