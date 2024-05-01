@@ -8,8 +8,9 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         for (var j = 1 + i; j < nums.Length; j++)
         {
-            Predicate<int> predicate = k => nums[k] >= nums[i] + nums[j];
-            var index = BinarySearch(nums, predicate);
+            var index = BinarySearch(nums,
+                k => nums[k] >= nums[i] + nums[j]);
+
             result += Math.Max(index, j + 1) - j - 1;
         }
 
