@@ -17,14 +17,6 @@ public class Solution
 
         return left;
 
-        bool CanDistribute(int x)
-        {
-            var result = 0;
-
-            foreach (var quantity in quantities)
-                result += (quantity + x - 1) / x;
-
-            return result <= n;
-        }
+        bool CanDistribute(double x) => quantities.Sum(q => Math.Ceiling(q / x)) <= n;
     }
 }
