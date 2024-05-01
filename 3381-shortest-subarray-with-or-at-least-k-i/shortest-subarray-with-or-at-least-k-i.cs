@@ -10,7 +10,12 @@ public class Solution
 
             for (var j = i; j < nums.Length; j++)
             {
-                if ((or |= nums[j]) >= k)
+                if (j - i + 1 >= length)
+                    break;
+
+                or |= nums[j];
+
+                if (or >= k)
                 {
                     length = Math.Min(length, j - i + 1);
                     break;
