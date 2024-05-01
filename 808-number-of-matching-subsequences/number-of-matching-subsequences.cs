@@ -10,11 +10,11 @@ public class Solution
         {
             var position = -1;
             return word.All(c => indexes.ContainsKey(c) &&
-                (position = BinarySearch(indexes[c], index => index > position)) != -1);
+                TryBinarySearch(indexes[c], ref position, index => index > position));
         });
     }
 
-    public int BinarySearch(int[] nums, Predicate<int> predicate)
+    public bool TryBinarySearch(int[] nums, ref int num, Predicate<int> predicate)
     {
         var left = 0;
         var right = nums.Length;
@@ -28,6 +28,7 @@ public class Solution
                 left = mid + 1;
         }
 
-        return left != nums.Length ? nums[left] : -1;
+        num = nums.ElementAtOrDefault(left);
+        return left != nums.Length;
     }
 }
