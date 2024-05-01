@@ -9,17 +9,15 @@ public class Solution
         return words.Count(word =>
         {
             var position = -1;
-            return word.All(ch => TryFindCharNextPosition(ch, ref position));
+            return word.All(ch =>
+                charPositions.ContainsKey(ch) &&
+                TryFindCharNextPosition(ch, ref position));
         });
 
         bool TryFindCharNextPosition(char ch, ref int position)
         {
-            if (!charPositions.TryGetValue(ch, out var positions))
-                return false;
-
-            var i = positions.BinarySearch(position + 1);
-            i = i < 0 ? ~i : i;
-
+            var positions = charPositions[ch];
+            var i = Math.Abs(positions.BinarySearch(position) + 1);
             position = positions.ElementAtOrDefault(i);
             return i != positions.Count;
         }
