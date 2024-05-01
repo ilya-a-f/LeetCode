@@ -13,13 +13,8 @@ public class Solution
                 if (j - i + 1 >= length)
                     break;
 
-                or |= nums[j];
-
-                if (or >= k)
-                {
+                if ((or |= nums[j]) >= k)
                     length = Math.Min(length, j - i + 1);
-                    break;
-                }
             }
         }
 
