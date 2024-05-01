@@ -15,14 +15,15 @@ public class Solution
         return result;
     }
 
-    int BinarySearch(int[] nums, int start, Predicate<int> predicate)
+    public int BinarySearch(int[] nums, int start, Predicate<int> predicate)
     {
         var left = start;
         var right = nums.Length;
-        
+
         while (left < right)
         {
             var mid = left + (right - left) / 2;
+
             if (predicate(mid))
                 right = mid;
             else
