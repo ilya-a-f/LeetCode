@@ -4,7 +4,7 @@ public class Solution
     {
         var charPositions = Enumerable.Range(0, s.Length)
             .GroupBy(position => s[position])
-            .ToDictionary(g => g.Key, g => g.ToArray());
+            .ToDictionary(g => g.Key, g => g.ToList());
 
         return words.Count(word =>
         {
@@ -17,23 +17,12 @@ public class Solution
             if (!charPositions.TryGetValue(ch, out var positions))
                 return false;
 
-            var left = 0;
-            var right = positions.Length;
-
-            while (left < right)
-            {
-                var mid = left + (right - left) / 2;
-
-                if (positions[mid] > position)
-                    right = mid;
-                else
-                    left = mid + 1;
-            }
-
-            if (left == positions.Length)
+            var i = positions.BinarySearch(position + 1);
+            i = i < 0 ? ~i : i;
+            if (i == positions.Count)
                 return false;
 
-            position = positions[left];
+            position = positions[i];
             return true;
         }
     }
