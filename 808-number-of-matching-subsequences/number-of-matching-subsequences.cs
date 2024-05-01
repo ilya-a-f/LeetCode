@@ -19,11 +19,9 @@ public class Solution
 
             var i = positions.BinarySearch(position + 1);
             i = i < 0 ? ~i : i;
-            if (i == positions.Count)
-                return false;
 
-            position = positions[i];
-            return true;
+            position = positions.ElementAtOrDefault(i);
+            return i != positions.Count;
         }
     }
 }
