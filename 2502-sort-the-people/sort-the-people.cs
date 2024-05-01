@@ -4,6 +4,6 @@ public class Solution
     {
         var arr = Enumerable.Range(0, heights.Length).ToArray();
         Array.Sort(arr, (a, b) => heights[b] - heights[a]);
-        return [..arr.Select(i => names[i])];
+        return arr.Select(i => names[i]).ToArray();
     }
 }
