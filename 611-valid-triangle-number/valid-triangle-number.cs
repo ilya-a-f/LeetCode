@@ -5,6 +5,7 @@ public class Solution
         Array.Sort(nums);
 
         var result = 0;
+
         for (var i = 0; i < nums.Length; i++)
         for (var j = 1 + i; j < nums.Length; j++)
         {
