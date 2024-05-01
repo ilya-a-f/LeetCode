@@ -18,10 +18,13 @@ public class Solution
 
         bool CheckLength(int len)
         {
-            for (int i = 0, or = 0; i <= nums.Length - len; i++, or = 0)
+            for (int i = 0; i <= nums.Length - len; i++)
+            {
+                var or = 0;
                 for (var j = i; j < i + len; j++)
                     if ((or |= nums[j]) >= k)
                         return true;
+            }
 
             return false;
         }
