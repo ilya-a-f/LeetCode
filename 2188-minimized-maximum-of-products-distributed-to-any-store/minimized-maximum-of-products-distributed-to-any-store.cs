@@ -17,6 +17,6 @@ public class Solution
 
         return left;
 
-        bool CanDistribute(double x) => quantities.Sum(q => Math.Ceiling(q / x)) <= n;
+        bool CanDistribute(int x) => quantities.Sum(q => (q + x - 1) / x) <= n;
     }
 }
