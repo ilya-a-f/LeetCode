@@ -10,7 +10,7 @@ public class Solution
             var y = queue.Dequeue();
             var x = queue.Dequeue();
 
-            if (x != y)
+            if (y > x)
                 queue.Enqueue(y - x, x - y);
         }   
 
