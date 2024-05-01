@@ -1,5 +1,8 @@
 public class Solution
 {
-    public string[] SortPeople(string[] names, int[] heights) =>
-        [..names.Zip(heights).OrderByDescending(p => p.Second).Select(p => p.First)];
+    public string[] SortPeople(string[] names, int[] heights) => names
+        .Zip(heights, (name, height) => (name, height))
+        .OrderByDescending(p => p.height)
+        .Select(p => p.name)
+        .ToArray();
 }
