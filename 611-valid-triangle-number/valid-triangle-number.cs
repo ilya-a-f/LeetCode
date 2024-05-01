@@ -2,17 +2,14 @@ public class Solution
 {
     public int TriangleNumber(int[] nums)
     {
-        var result = 0;
         Array.Sort(nums);
 
-        for (var i = 0; i < nums.Length - 2; i++)
-        for (var j = i + 1; j < nums.Length - 1; j++)
+        var result = 0;
+        for (var i = 0; i < nums.Length; i++)
+        for (var j = 1 + i; j < nums.Length; j++)
         {
-            //Console.WriteLine($"Checking nums[{i}]={nums[i]} and nums[{j}]={nums[j]}");
-            var index = BinarySearch(nums, j + 1, k => nums[k] >= nums[i] + nums[j]);
-            var add = index - j - 1;
-            //Console.WriteLine($"index={index} +result={add}");
-            result += add;
+            Predicate<int> predicate = k => nums[k] >= nums[i] + nums[j];
+            result += BinarySearch(nums, j + 1, predicate) - j - 1;
         }
 
         return result;
@@ -21,15 +18,13 @@ public class Solution
     int BinarySearch(int[] nums, int start, Predicate<int> predicate)
     {
         var left = start;
-        var right = nums.Length - 1;
+        var right = nums.Length;
         
-        //Console.WriteLine($"Search in {left}..{right}");
-
-        while (left <= right)
+        while (left < right)
         {
             var mid = left + (right - left) / 2;
             if (predicate(mid))
-                right = mid - 1;
+                right = mid;
             else
                 left = mid + 1;
         }
