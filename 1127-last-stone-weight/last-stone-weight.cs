@@ -2,8 +2,12 @@ public class Solution
 {
     public int LastStoneWeight(int[] stones)
     {
-        var items = stones.Select(stone => (stone, -stone));
-        var queue = new PriorityQueue<int, int>(items);
+        var queue = new PriorityQueue<int, int>();
+
+        foreach (var stone in stones)
+        {
+            queue.Enqueue(stone, -stone);
+        }
 
         while (queue.Count > 1)
         {
