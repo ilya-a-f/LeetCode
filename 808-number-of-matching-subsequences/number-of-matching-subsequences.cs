@@ -3,16 +3,16 @@ public class Solution
     public int NumMatchingSubseq(string s, string[] words)
     {
         var charPositions = Enumerable.Range(0, s.Length)
-            .GroupBy(i => s[i])
+            .GroupBy(position => s[position])
             .ToDictionary(g => g.Key, g => g.ToArray());
 
         return words.Count(word =>
         {
             var position = -1;
-            return word.All(ch => TryFindNextPosition(ch, ref position));
+            return word.All(ch => TryFindCharNextPosition(ch, ref position));
         });
 
-        bool TryFindNextPosition(char ch, ref int position)
+        bool TryFindCharNextPosition(char ch, ref int position)
         {
             if (!charPositions.TryGetValue(ch, out var positions))
                 return false;
