@@ -5,12 +5,12 @@ public class Solution
         var items = stones.Select(stone => (stone, -stone));
         var queue = new PriorityQueue<int, int>(items);
 
-        while (queue.Count >= 2)
+        while (queue.Count > 1)
         {
             var y = queue.Dequeue();
             var x = queue.Dequeue();
 
-            if (y > x)
+            if (x != y)
                 queue.Enqueue(y - x, x - y);
         }   
 
