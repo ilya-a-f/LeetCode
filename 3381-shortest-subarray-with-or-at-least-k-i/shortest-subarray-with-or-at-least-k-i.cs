@@ -2,7 +2,7 @@ public class Solution
 {
     public int MinimumSubarrayLength(int[] nums, int k)
     {
-        var length = int.MaxValue;
+        var minLength = int.MaxValue;
 
         for (var i = 0; i < nums.Length; i++)
         {
@@ -10,14 +10,19 @@ public class Solution
 
             for (var j = i; j < nums.Length; j++)
             {
-                if (j - i + 1 >= length)
+                var length = j - i + 1;
+
+                if (length >= minLength)
                     break;
 
                 if ((or |= nums[j]) >= k)
-                    length = Math.Min(length, j - i + 1);
+                {
+                    minLength = Math.Min(length, minLength);
+                    break;
+                }
             }
         }
 
-        return length == int.MaxValue ? -1 : length;
+        return minLength == int.MaxValue ? -1 : minLength;
     }
 }
