@@ -2,33 +2,39 @@ public class Solution
 {
     public int NumMatchingSubseq(string s, string[] words)
     {
-        var indexes = Enumerable.Range(0, s.Length)
+        var charPositions = Enumerable.Range(0, s.Length)
             .GroupBy(i => s[i])
             .ToDictionary(g => g.Key, g => g.ToArray());
 
         return words.Count(word =>
         {
             var position = -1;
-            return word.All(c => indexes.ContainsKey(c) &&
-                TryBinarySearch(indexes[c], ref position, index => index > position));
+            return word.All(ch => TryFindNextPosition(ch, ref position));
         });
-    }
 
-    public bool TryBinarySearch(int[] nums, ref int num, Predicate<int> predicate)
-    {
-        var left = 0;
-        var right = nums.Length;
-
-        while (left < right)
+        bool TryFindNextPosition(char ch, ref int position)
         {
-            var mid = left + (right - left) / 2;
-            if (predicate(nums[mid]))
-                right = mid;
-            else
-                left = mid + 1;
-        }
+            if (!charPositions.TryGetValue(ch, out var positions))
+                return false;
 
-        num = nums.ElementAtOrDefault(left);
-        return left != nums.Length;
+            var left = 0;
+            var right = positions.Length;
+
+            while (left < right)
+            {
+                var mid = left + (right - left) / 2;
+
+                if (positions[mid] > position)
+                    right = mid;
+                else
+                    left = mid + 1;
+            }
+
+            if (left == positions.Length)
+                return false;
+
+            position = positions[left];
+            return true;
+        }
     }
 }
