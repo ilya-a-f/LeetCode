@@ -24,7 +24,7 @@ public class Solution
             for (var i = 0; i < nums.Length; i++)
             {
                 sum += nums[i];
-                
+
                 if (i >= len)
                     sum -= nums[i - len];
 
