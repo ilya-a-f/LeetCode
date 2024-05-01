@@ -9,15 +9,16 @@ public class Solution
         for (var j = 1 + i; j < nums.Length; j++)
         {
             Predicate<int> predicate = k => nums[k] >= nums[i] + nums[j];
-            result += BinarySearch(nums, j + 1, predicate) - j - 1;
+            var index = BinarySearch(nums, predicate);
+            result += Math.Max(index, j + 1) - j - 1;
         }
 
         return result;
     }
 
-    public int BinarySearch(int[] nums, int start, Predicate<int> predicate)
+    public int BinarySearch(int[] nums, Predicate<int> predicate)
     {
-        var left = start;
+        var left = 0;
         var right = nums.Length;
 
         while (left < right)
