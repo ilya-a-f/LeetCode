@@ -18,24 +18,16 @@ public class Solution
 
         bool CheckLength(int len)
         {
-            //Console.WriteLine($"CheckLenght={len}");
-            var result = false;
             for (var i = 0; i <= nums.Length - len; i++)
             {
-                //Console.WriteLine($"Start i={i} len={len}");
                 var or = 0;
 
                 for (var j = i; j < i + len; j++)
-                    or |= nums[j];
-
-                if (or >= k)
-                    result |= true;
-
-                //Console.WriteLine($"End i={i} result={result}");
+                    if ((or |= nums[j]) >= k)
+                        return true;
             }
 
-            //Console.WriteLine($"Check {len} = {result}");
-            return result;
+            return false;
         }
     }
 }
