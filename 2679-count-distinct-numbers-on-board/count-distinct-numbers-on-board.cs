@@ -1,4 +1,4 @@
 public class Solution
 {
-    public int DistinctIntegers(int n) => n == 1 ? 1 : n - 1;
+    public int DistinctIntegers(int n) => Math.Max(1, n - 1);
 }
