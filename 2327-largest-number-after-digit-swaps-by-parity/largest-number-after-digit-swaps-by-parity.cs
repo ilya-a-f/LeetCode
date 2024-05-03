@@ -2,7 +2,7 @@ public class Solution
 {
     public int LargestInteger(int num)
     {
-        var number = num.ToString().Select(c => c - '0');
+        var number = num.ToString().Select(c => c - '0').ToList();
         var digits = new Stack<int>[]
         {
             new(number.Where(int.IsEvenInteger).Order()),
