@@ -2,11 +2,11 @@ public class Solution
 {
     public string[] FindRelativeRanks(int[] score)
     {
-        var places = Enumerable.Range(1, score.Length).ToArray();
-        var ranks = Array.ConvertAll(places, GetRank);
-        Array.Sort(score, places);
-        Array.Reverse(places);
-        Array.Sort(places, ranks);
+        var place = Enumerable.Range(1, score.Length).ToArray();
+        var ranks = Array.ConvertAll(place, GetRank);
+        Array.Sort(score, place);
+        Array.Reverse(place);
+        Array.Sort(place, ranks);
         return ranks;
     }
 
