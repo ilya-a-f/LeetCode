@@ -6,13 +6,17 @@ public class Solution
 
         foreach (var operation in operations)
         {
-            switch (operation)
-            {
-                case "D": stack.Add(stack[^1] * 2);         break;
-                case "+": stack.Add(stack[^1] + stack[^2]); break;
-                case "C": stack.RemoveAt(stack.Count - 1);  break;
-                default : stack.Add(int.Parse(operation));  break;
-            }
+            if (operation is "D")
+                stack.Add(stack[^1] * 2);
+
+            if (operation is "+")
+                stack.Add(stack[^1] + stack[^2]);
+            
+            if (operation is "C")
+                stack.RemoveAt(stack.Count - 1);
+
+            if (int.TryParse(operation, out var x))
+                stack.Add(x);
         }
 
         return stack.Sum();
