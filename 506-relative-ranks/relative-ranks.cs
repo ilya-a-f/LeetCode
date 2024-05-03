@@ -1,12 +1,14 @@
 public class Solution
 {
-    public string[] FindRelativeRanks(int[] score) => score
-        .Select((score, i) => (score, i))
-        .OrderByDescending(s => s.score)
-        .Select((s, place) => (s.i, rank: GetRank(place + 1)))
-        .OrderBy(s => s.i)
-        .Select(s => s.rank)
-        .ToArray();
+    public string[] FindRelativeRanks(int[] score)
+    {
+        var places = Enumerable.Range(1, score.Length).ToArray();
+        var ranks = Array.ConvertAll(places, GetRank);
+        Array.Sort(score, places);
+        Array.Reverse(places);
+        Array.Sort(places, ranks);
+        return ranks;
+    }
 
     public string GetRank(int i) => i switch
     {
