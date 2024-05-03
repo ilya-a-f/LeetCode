@@ -3,6 +3,7 @@ public class Solution
     public int LargestInteger(int num)
     {
         var digits = num.ToString().Select(c => c - '0').ToList();
+
         var evenodd = new Stack<int>[]
         {
             new(digits.Where(int.IsEvenInteger).Order()),
