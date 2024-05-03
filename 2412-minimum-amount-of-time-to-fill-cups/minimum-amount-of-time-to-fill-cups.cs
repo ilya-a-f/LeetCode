@@ -7,8 +7,6 @@ public class Solution
         var queue = new PriorityQueue<int, int>(comparer);
         queue.EnqueueRange(amount.Where(a => a > 0).Select(a => (a, a)));
 
-        Console.WriteLine(queue.Count);
-
         while (queue.Count >= 2)
         {
             result = result + 1;
