@@ -15,6 +15,6 @@ public class Solution
         1 => "Gold Medal",
         2 => "Silver Medal",
         3 => "Bronze Medal",
-        var x => $"{x}",
+        var x => x.ToString(),
     };
 }
