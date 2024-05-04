@@ -2,20 +2,15 @@ public class Solution
 {
     public int NumRescueBoats(int[] people, int limit)
     {
+        Array.Sort(people);
         var boats = 0;
-        var ordered = people.OrderBy(p => p);
-        var list = new LinkedList<int>(ordered);
+        var left = 0;
+        var right = people.Length - 1;
 
-        while (list.Any())
+        while (left <= right)
         {
-            var fatty = list.Last.Value;
-            list.RemoveLast();
-
-            if (list.Any() && list.First.Value <= (limit - fatty))
-            {
-                list.RemoveFirst();
-            }
-
+            left += (people[left] + people[right] <= limit) ? 1 : 0;
+            right -= 1;
             boats += 1;
         }
 
