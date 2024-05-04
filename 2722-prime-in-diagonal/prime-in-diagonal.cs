@@ -18,16 +18,24 @@ public class Solution
 
     public int CheckAsPrime(int num, int result)
     {
-        if (num == 1 || num <= result)
+        if (num <= result)
             return result;
 
-        if (primes.TryGetValue(num, out var isPrime))
-            return isPrime ? Math.Max(result, num) : result;
+        if (!primes.TryGetValue(num, out var isPrime))
+            isPrime = primes[num] = IsPrime(num);
+
+        return isPrime ? Math.Max(result, num) : result;
+    }
+
+    public bool IsPrime(int num)
+    {
+        if (num == 1)
+            return false;
 
         for (var i = 2; i <= (int)Math.Sqrt(num); i++)
             if (num % i == 0)
-                return result;
+                return false;
 
-        return Math.Max(result, num);
+        return true;
     }
 }
