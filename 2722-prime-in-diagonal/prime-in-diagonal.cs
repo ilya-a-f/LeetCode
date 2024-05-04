@@ -7,22 +7,22 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             var j = nums.Length - i - 1;
-            result = CheckAsPrime(nums[i][i], result);
-            result = CheckAsPrime(nums[j][i], result);
+            CheckAsPrime(nums[i][i]);
+            CheckAsPrime(nums[j][i]);
         }
 
         return result;
-    }
 
-    public int CheckAsPrime(int num, int result)
-    {
-        if (num == 1 || num <= result)
-            return result;
+        void CheckAsPrime(int num)
+        {
+            if (num != 1 && num > result)
+            {
+                for (var i = 2; i * i <= num; i++)
+                    if (num % i == 0)
+                        return;
 
-        for (var i = 2; i * i <= num; i++)
-            if (num % i == 0)
-                return result;
-
-        return Math.Max(result, num);
+                result = num;
+            }
+        }
     }
 }
