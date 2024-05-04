@@ -6,13 +6,13 @@ public class Solution
         var span = people.AsSpan();
         span.Sort();
 
-        while (!span.IsEmpty)
+        while (span.Length > 1)
         {
-            var i = span.Length > 1 && span[0] + span[^1] <= limit ? 1 : 0;
+            var i = span[0] <= limit - span[^1] ? 1 : 0;
             span = span[i..^1];
             result += 1;
         }
 
-        return result;
+        return result + span.Length;
     }
 }
