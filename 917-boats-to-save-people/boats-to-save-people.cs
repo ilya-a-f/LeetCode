@@ -1,14 +1,15 @@
 public class Solution
 {
-    public int NumRescueBoats(Span<int> people, int limit)
+    public int NumRescueBoats(int[] people, int limit)
     {
-        people.Sort();
         var result = 0;
+        var span = people.AsSpan();
+        span.Sort();
 
-        while (!people.IsEmpty)
+        while (!span.IsEmpty)
         {
-            var i = people[0] + people[^1] <= limit && people.Length > 1 ? 1 : 0;
-            people = people[i..^1];
+            var i = span.Length > 1 && span[0] + span[^1] <= limit ? 1 : 0;
+            span = span[i..^1];
             result += 1;
         }
 
