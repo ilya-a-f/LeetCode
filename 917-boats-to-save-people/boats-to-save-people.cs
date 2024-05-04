@@ -10,7 +10,7 @@ public class Solution
 
         while (left <= right)
         {
-            left += (people[left] + people[right] <= limit) ? 1 : 0;
+            left += people[left] + people[right] <= limit ? 1 : 0;
             right -= 1;
             result += 1;
         }
