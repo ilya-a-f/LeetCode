@@ -1,5 +1,7 @@
 public class Solution
 {
+    static Dictionary<int, bool> primes = new();
+
     public int DiagonalPrime(int[][] nums)
     {
         var result = 0;
@@ -18,6 +20,9 @@ public class Solution
     {
         if (num == 1 || num <= result)
             return result;
+
+        if (primes.TryGetValue(num, out var isPrime))
+            return isPrime ? Math.Max(result, num) : result;
 
         for (var i = 2; i <= (int)Math.Sqrt(num); i++)
             if (num % i == 0)
