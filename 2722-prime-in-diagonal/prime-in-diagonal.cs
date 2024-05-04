@@ -27,7 +27,7 @@ public class Solution
         return isPrime ? Math.Max(result, num) : result;
     }
 
-    public bool IsPrime(int num)
+    public static bool IsPrime(int num)
     {
         if (num == 1)
             return false;
