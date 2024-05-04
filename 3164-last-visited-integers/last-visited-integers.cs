@@ -10,13 +10,13 @@ public class Solution
         {
             if (int.IsPositive(num))
             {
-                seen.Insert(0, num);
+                seen.Add(num);
                 k = 0;
             }
             else if (num == -1)
             {
                 k += 1;
-                var a = k <= seen.Count ? seen[k - 1] : -1;
+                var a = k <= seen.Count ? seen[^k] : -1;
                 ans.Add(a);
             }
         }
