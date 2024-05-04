@@ -3,8 +3,7 @@ public class Solution
     public int MaxSum(int[] nums)
     {
         var result = -1;
-        var maxinums = new int[10];
-        Array.Fill(maxinums, int.MinValue);
+        int[] maxinums = [..Enumerable.Repeat(int.MinValue, 10)];
 
         foreach (var num in nums)
         {
