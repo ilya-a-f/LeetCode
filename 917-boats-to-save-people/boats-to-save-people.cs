@@ -8,11 +8,8 @@ public class Solution
         while (!people.IsEmpty)
         {
             result += 1;
-            //Console.WriteLine($"len={people.Length} 0={people[0]} 1={people[^1]}");
-            if (people[0] + people[^1] <= limit && people.Length > 1)
-                people = people[1..^1];
-            else
-                people = people[..^1];
+            var i = people[0] + people[^1] <= limit && people.Length > 1 ? 1 : 0;
+            people = people[i..^1];
         }
 
         return result;
