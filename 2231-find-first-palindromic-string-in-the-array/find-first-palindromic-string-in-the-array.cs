@@ -1,5 +1,5 @@
 public class Solution
 {
     public string FirstPalindrome(string[] words) =>
-        words.FirstOrDefault(word => word.Reverse().SequenceEqual(word), string.Empty);
+        words.FirstOrDefault(w => w.Reverse().SequenceEqual(w)) ?? string.Empty;
 }
