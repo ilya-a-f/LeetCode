@@ -8,16 +8,22 @@ public class Solution
 
         foreach (var num in nums)
         {
-            if (int.IsPositive(num))
+            switch (num)
             {
-                seen.Add(num);
-                k = 0;
-            }
-            else if (num == -1)
-            {
-                k += 1;
-                var a = k <= seen.Count ? seen[^k] : -1;
-                ans.Add(a);
+                case -1 when k < seen.Count:
+                    k += 1;
+                    ans.Add(seen[^k]);
+                    break;
+
+                case -1 when k >= seen.Count:
+                    k += 1;
+                    ans.Add(-1);
+                    break;
+
+                default:
+                    k = 0;
+                    seen.Add(num);
+                    break;
             }
         }
 
