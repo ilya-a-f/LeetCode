@@ -2,7 +2,9 @@ public class Solution
 {
     public int MinimumSum(int num)
     {
-        var digits = num.ToString().Select(c => c - '0').Order().ToArray();
-        return (digits[0] * 10 + digits[2]) + (digits[1] * 10 + digits[3]);
+        var nums = num.ToString().Order().ToArray();
+        var num1 = int.Parse($"{nums[0]}{nums[2]}");
+        var num2 = int.Parse($"{nums[1]}{nums[3]}");
+        return num1 + num2;
     }
 }
