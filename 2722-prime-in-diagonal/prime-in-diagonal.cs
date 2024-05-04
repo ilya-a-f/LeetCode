@@ -19,7 +19,7 @@ public class Solution
         if (num == 1 || num <= result)
             return result;
 
-        for (var i = 2; i <= (int)Math.Sqrt(num); i++)
+        for (var i = 2; i * i <= num; i++)
             if (num % i == 0)
                 return result;
 
