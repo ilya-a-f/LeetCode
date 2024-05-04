@@ -1,7 +1,7 @@
 public class Solution
 {
     public string OddString(string[] words) => words
-        .GroupBy(w => string.Concat(w.Skip(1).Zip(w, (a, b) => 'a' + b - a)))
+        .GroupBy(w => string.Concat(w.Skip(1).Zip(w, (a, b) => 'z' + b - a)))
         .First(gr => gr.Count() == 1)
         .First();
 }
