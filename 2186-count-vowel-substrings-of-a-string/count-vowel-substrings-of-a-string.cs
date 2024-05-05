@@ -15,7 +15,7 @@ public class Solution
 
                 seen.Add(word[j]);
 
-                if (vowels.All(seen.Contains))
+                if (vowels.Length == seen.Count)
                     result += 1;
             }
 
