@@ -3,10 +3,9 @@ public class Solution
     public static HashSet<char> vowels = "aeiouAEIOU".ToHashSet();
 
     public string ToGoatLatin(string sentence) =>
-        string.Join(" ", sentence.Split().Select((word, i) => word switch
+        string.Join(" ", sentence.Split().Select((w, i) => w switch
         {
-            [var ch, ..] when vowels.Contains(ch) => word + "ma" + new string('a', i + 1),
-            [var ch, ..] => word[1..] + ch + "ma" + new string('a', i + 1),
-            _ => throw new Exception("Something went wrong"),
+            [var c, ..] when vowels.Contains(c) => w + "ma" + new string('a', i + 1),
+            [var c, ..] => w[1..] + c + "ma" + new string('a', i + 1),
         }));
 }
