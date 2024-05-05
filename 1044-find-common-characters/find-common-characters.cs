@@ -1,19 +1,22 @@
 public class Solution
 {
+    public const int alphabetSize = 'z' - 'a' + 1;
+
     public IList<string> CommonChars(string[] words)
     {
-        var commonChars = CountCharacters(words.First());
+        var commonChars = new int[alphabetSize];
+        Array.Fill(commonChars, int.MaxValue);
 
-        foreach (var word in words.Skip(1))
+        foreach (var word in words)
         {
             var chars = CountCharacters(word);
 
-            for (var i = 0; i < 'z' - 'a' + 1; i++)
+            for (var i = 0; i < alphabetSize; i++)
                 commonChars[i] = Math.Min(commonChars[i], chars[i]);
         }
 
         var result = new List<string>();
-        for (var i = 0; i < 'z' - 'a' + 1; i++)
+        for (var i = 0; i < alphabetSize; i++)
             while (--commonChars[i] >= 0)
                 result.Add(((char)('a' + i)).ToString());
 
@@ -22,11 +25,10 @@ public class Solution
 
     public int[] CountCharacters(string characters)
     {
-        var counter = new int['z' - 'a' + 1];
+        var counter = new int[alphabetSize];
 
         foreach (var c in characters)
-            if (char.IsLetter(c))
-                counter[char.ToLower(c) - 'a'] += 1;
+            counter[c - 'a'] += 1;
 
         return counter;
     }
