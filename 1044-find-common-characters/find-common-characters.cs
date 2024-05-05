@@ -4,12 +4,12 @@ public class Solution
     {
         var result = new List<string>();
 
-        for (var i = 'a'; i <= 'z'; i++)
+        foreach (var ch in words.MinBy(w => w.Length).Distinct())
         {
-            var count = words.Min(w => w.Count(c => c == i));
+            var count = words.Min(w => w.Count(c => c == ch));
 
             while (--count >= 0)
-                result.Add(i.ToString());
+                result.Add(ch.ToString());
         }
 
         return result;
