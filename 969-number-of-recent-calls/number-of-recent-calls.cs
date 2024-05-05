@@ -1,10 +1,9 @@
 public class RecentCounter
 {
-    static SortedSet<int> times = new();
+    SortedSet<int> times = new();
 
     public RecentCounter()
     {
-        times.Clear();        
     }
     
     public int Ping(int t)
