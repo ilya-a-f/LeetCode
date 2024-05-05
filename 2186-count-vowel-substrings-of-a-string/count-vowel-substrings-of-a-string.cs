@@ -8,8 +8,6 @@ public class Solution
 
         for (var i = 0; i < word.Length; i++)
         {
-            seen.Clear();
-
             for (var j = i; j < word.Length; j++)
             {
                 if (!vowels.Contains(word[j]))
@@ -20,6 +18,8 @@ public class Solution
                 if (vowels.All(seen.Contains))
                     result += 1;
             }
+
+            seen.Clear();
         }
 
         return result;
