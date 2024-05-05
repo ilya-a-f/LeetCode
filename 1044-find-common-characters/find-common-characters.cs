@@ -6,7 +6,7 @@ public class Solution
 
         for (var i = 'a'; i <= 'z'; i++)
         {
-            var count = words.Min(word => word.Count(c => c == i));
+            var count = words.Min(w => w.Count(c => c == i));
 
             while (--count >= 0)
                 result.Add(i.ToString());
