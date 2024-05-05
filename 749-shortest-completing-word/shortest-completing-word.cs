@@ -13,7 +13,7 @@ public class Solution
             for (var i = 0; i < 'z' - 'a' + 1 && isCompleting; i++)
                 isCompleting &= wordChars[i] >= licenseChars[i];
 
-            if (isCompleting && (word.Length < (result?.Length ?? int.MaxValue)))
+            if (isCompleting && (result == null || word.Length < result.Length))
                 result = word;
         }
 
@@ -24,14 +24,9 @@ public class Solution
     {
         var counter = new int['z' - 'a' + 1];
 
-        foreach (var ch in characters)
-        {
-            if (char.IsLetter(ch))
-            {
-                var i = char.ToLower(ch) - 'a';
-                counter[i] += 1;
-            }
-        }
+        foreach (var c in characters)
+            if (char.IsLetter(c))
+                counter[char.ToLower(c) - 'a'] += 1;
 
         return counter;
     }
