@@ -8,6 +8,6 @@ public class Solution
             new(nums.Where(int.IsOddInteger)),
         };
 
-        return nums.Select((num, i) => evenodd[i % 2].Pop()).ToArray();
+        return nums.Select((_, i) => evenodd[i % 2].Pop()).ToArray();
     }
 }
