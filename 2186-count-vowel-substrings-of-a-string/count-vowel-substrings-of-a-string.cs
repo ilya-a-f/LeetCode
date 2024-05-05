@@ -1,25 +1,23 @@
 public class Solution
 {
+    static int vowels = "aeiou".Aggregate(0, (a, c) => a | (1 << c));
+
     public int CountVowelSubstrings(string word)
     {
+        var seen = 0;
         var result = 0;
-        var vowels = "aeiou";
-        var vowelsSeen = new HashSet<char>();
 
-        for (var i = 0; i < word.Length; i++)
+        for (var i = 0; i < word.Length; i++, seen = 0)
+        for (var j = i; j < word.Length; j++)
         {
-            for (var j = i; j < word.Length; j++)
-            {
-                if (!vowels.Contains(word[j]))
-                    break;
+            var letter = 1 << word[j];
 
-                vowelsSeen.Add(word[j]);
+            if ((vowels & letter) == 0)
+                break;
 
-                if (vowels.Length == vowelsSeen.Count)
-                    result += 1;
-            }
-
-            vowelsSeen.Clear();
+            seen |= letter;
+            if ((seen & vowels) == vowels)
+                result += 1;
         }
 
         return result;
