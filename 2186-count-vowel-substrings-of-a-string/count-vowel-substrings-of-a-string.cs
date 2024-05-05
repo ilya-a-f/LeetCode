@@ -10,12 +10,13 @@ public class Solution
         for (var i = 0; i < word.Length; i++, seen = 0)
         for (var j = i; j < word.Length; j++)
         {
-            var letter = 1 << word[j];
+            var ch = 1 << word[j];
 
-            if ((vowels & letter) == 0)
+            if ((vowels & ch) == 0)
                 break;
 
-            seen |= letter;
+            seen |= ch;
+
             if ((seen & vowels) == vowels)
                 result += 1;
         }
