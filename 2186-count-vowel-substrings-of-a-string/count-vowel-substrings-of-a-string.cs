@@ -6,17 +6,14 @@ public class Solution
     {
         var seen = 0;
         var result = 0;
-
         for (var i = 0; i < word.Length; i++, seen = 0)
         for (var j = i; j < word.Length; j++)
         {
             var ch = 1 << word[j];
-
             if ((vowels & ch) == 0)
                 break;
 
             seen |= ch;
-
             if ((seen & vowels) == vowels)
                 result += 1;
         }
