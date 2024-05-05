@@ -4,8 +4,8 @@ public class Solution
     {
         var evenodd = new Stack<int>[]
         {
-            new(nums.Where(int.IsEvenInteger).OrderDescending()),
-            new(nums.Where(int.IsOddInteger).OrderDescending()),
+            new(nums.Where(int.IsEvenInteger)),
+            new(nums.Where(int.IsOddInteger)),
         };
 
         return nums.Select((num, i) => evenodd[i % 2].Pop()).ToArray();
