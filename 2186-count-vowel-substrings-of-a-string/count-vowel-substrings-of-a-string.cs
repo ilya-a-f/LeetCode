@@ -1,6 +1,6 @@
 public class Solution
 {
-    int vowels = 1 << 'a' | 1 << 'e' | 1 << 'i' | 1 << 'o' | 1 << 'u';
+    static int vowels = "aeiou".Aggregate(0, (a, c) => a | (1 << c));
 
     public int CountVowelSubstrings(string word)
     {
@@ -11,10 +11,11 @@ public class Solution
         for (var j = i; j < word.Length; j++)
         {
             var letter = 1 << word[j];
+
             if ((vowels & letter) != 0)
                 seen |= letter;
             else
-                break;                
+                break;
 
             if ((seen & vowels) == vowels)
                 result += 1;
