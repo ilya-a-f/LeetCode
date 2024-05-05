@@ -2,13 +2,9 @@ public class Solution
 {
     public int MissingInteger(int[] nums)
     {
-        var prev = nums[0] - 1;
+        var prev = nums.First() - 1;
+        var hset = nums.ToHashSet();
         var psum = nums.TakeWhile(num => prev + 1 == (prev = num)).Sum();
-
-        Array.Sort(nums);
-        while (Array.BinarySearch(nums, psum) >= 0)
-            psum += 1;
-
-        return psum;
+        return Enumerable.Range(psum, nums.Length + 1).First(i => !hset.Contains(i));
     }
 }
