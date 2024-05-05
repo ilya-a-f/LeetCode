@@ -1,6 +1,6 @@
 public class RecentCounter
 {
-    SortedSet<int> times = new();
+    LinkedList<int> times = new();
 
     public RecentCounter()
     {
@@ -8,7 +8,9 @@ public class RecentCounter
     
     public int Ping(int t)
     {
-        times.Add(t);
-        return times.GetViewBetween(t - 3000, t).Count;
+        times.AddLast(t);
+        while (times.First.Value < t - 3000)
+            times.RemoveFirst();
+        return times.Count;
     }
 }
