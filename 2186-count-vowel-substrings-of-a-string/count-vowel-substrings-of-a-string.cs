@@ -4,7 +4,7 @@ public class Solution
     {
         var result = 0;
         var vowels = "aeiou";
-        var seen = new HashSet<char>();
+        var vowelsSeen = new HashSet<char>();
 
         for (var i = 0; i < word.Length; i++)
         {
@@ -13,13 +13,13 @@ public class Solution
                 if (!vowels.Contains(word[j]))
                     break;
 
-                seen.Add(word[j]);
+                vowelsSeen.Add(word[j]);
 
-                if (vowels.Length == seen.Count)
+                if (vowels.Length == vowelsSeen.Count)
                     result += 1;
             }
 
-            seen.Clear();
+            vowelsSeen.Clear();
         }
 
         return result;
