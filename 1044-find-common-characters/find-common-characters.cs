@@ -1,31 +1,26 @@
 public class Solution
 {
-    public const int alphabetSize = 'z' - 'a' + 1;
+    public const int alphabet = 'z' - 'a' + 1;
 
     public IList<string> CommonChars(string[] words)
     {
-        var commonChars = new int[alphabetSize];
-        Array.Fill(commonChars, int.MaxValue);
+        var common = new int[alphabet];
+        Array.Fill(common, int.MaxValue);
 
         foreach (var word in words)
         {
             var chars = CountCharacters(word);
 
-            for (var i = 0; i < alphabetSize; i++)
-                commonChars[i] = Math.Min(commonChars[i], chars[i]);
+            for (var i = 0; i < alphabet; i++)
+                common[i] = Math.Min(common[i], chars[i]);
         }
 
-        var result = new List<string>();
-        for (var i = 0; i < alphabetSize; i++)
-            while (--commonChars[i] >= 0)
-                result.Add(((char)('a' + i)).ToString());
-
-        return result;
+        return common.SelectMany((c, i) => new string((char)('a' + i), c)).Select(c => c.ToString()).ToList();
     }
 
     public int[] CountCharacters(string characters)
     {
-        var counter = new int[alphabetSize];
+        var counter = new int[alphabet];
 
         foreach (var c in characters)
             counter[c - 'a'] += 1;
