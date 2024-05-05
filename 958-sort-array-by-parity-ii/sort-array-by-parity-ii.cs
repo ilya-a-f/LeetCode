@@ -2,14 +2,14 @@ public class Solution
 {
     public int[] SortArrayByParityII(int[] nums)
     {
-        var even = 0;
+        var evn = 0;
         var odd = 1;
 
-        while (even < nums.Length && odd < nums.Length)
+        while (evn < nums.Length && odd < nums.Length)
         {
-            if (nums[even] % 2 == 0)
+            if (nums[evn] % 2 == 0)
             {
-                even += 2;
+                evn += 2;
                 continue;
             }
 
@@ -19,7 +19,9 @@ public class Solution
                 continue;
             }
 
-            (nums[even], nums[odd]) = (nums[odd], nums[even]);
+            var t_num = nums[evn];
+            nums[evn] = nums[odd];
+            nums[odd] = t_num;
         }
 
         return nums;
