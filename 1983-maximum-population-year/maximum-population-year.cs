@@ -12,7 +12,7 @@ public class Solution
             years[death] = years.GetValueOrDefault(death) - 1;
         }
 
-        var result = 0;
+        var maxyear = 0;
         var current = 0;
         var maximum = 0;
 
@@ -23,10 +23,10 @@ public class Solution
             if (current > maximum)
             {
                 maximum = current;
-                result = year;
+                maxyear = year;
             }
         }
 
-        return result;
+        return maxyear;
     }
 }
