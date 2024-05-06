@@ -8,11 +8,11 @@ public class Solution
         {
             if (s.Length % len == 0)
             {
-                buffer.Length = 0;
+                buffer.Clear();
                 var n = s.Length / len;
                 var span = s.AsSpan(0, len);
 
-                while (--n >= 0)
+                while (n-- > 0)
                     buffer.Append(span);
 
                 if (buffer.Equals(s))
