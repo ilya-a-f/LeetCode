@@ -4,16 +4,11 @@ public class Solution
     {
         var result = new List<string>();
 
-        for (var i = 0; i < 1 << 10; i++)
+        for (var h = 0; h < 12; h++)
+        for (var m = 0; m < 60; m++)
         {
-            if (int.PopCount(i) == turnedOn)
-            {
-                var hours = i >> 6;
-                var minutes = i & 0x3F;
-
-                if (hours < 12 && minutes < 60)
-                    result.Add($"{hours}:{minutes:d2}");
-            }
+            if (int.PopCount(h) + int.PopCount(m) == turnedOn)
+                result.Add($"{h}:{m:d2}");
         }
 
         return result;
