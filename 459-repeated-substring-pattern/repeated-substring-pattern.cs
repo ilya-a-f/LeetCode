@@ -2,20 +2,18 @@ public class Solution
 {
     public bool RepeatedSubstringPattern(string s)
     {
-        var buffer = new StringBuilder(s.Length);
-
         for (var len = 1; len <= s.Length / 2; len++)
         {
             if (s.Length % len == 0)
             {
-                buffer.Clear();
+                var equal = true;
                 var n = s.Length / len;
                 var span = s.AsSpan(0, len);
 
-                while (--n >= 0)
-                    buffer.Append(span);
+                for (var i = 0; i < n && equal; i++)
+                    equal &= s.AsSpan(i * len, len).SequenceEqual(span);
 
-                if (buffer.Equals(s))
+                if (equal)
                     return true;
             }
         }
