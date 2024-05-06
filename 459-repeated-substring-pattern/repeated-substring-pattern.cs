@@ -10,7 +10,7 @@ public class Solution
                 var n = s.Length / len;
                 var span = s.AsSpan(0, len);
 
-                for (var i = 0; i < n && equal; i++)
+                for (var i = 1; i < n && equal; i++)
                     equal &= s.AsSpan(i * len, len).SequenceEqual(span);
 
                 if (equal)
