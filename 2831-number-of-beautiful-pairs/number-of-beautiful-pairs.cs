@@ -7,8 +7,9 @@ public class Solution
         for (var i = 0; i < nums.Length - 1; i++)
         for (var j = i + 1; j < nums.Length; j++)
         {
-            var a = nums[i].ToString().First() - '0';
-            var b = nums[j].ToString().Last() - '0';
+            var n = (int)Math.Log10(nums[i]);
+            var a = nums[i] / (int)Math.Pow(10, n) % 10;
+            var b = nums[j] % 10;
             result += GCD(a, b) == 1 ? 1 : 0;
         }
 
