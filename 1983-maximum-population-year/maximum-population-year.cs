@@ -8,10 +8,8 @@ public class Solution
         {
             var birth = log[0];
             var death = log[1];
-            years.TryAdd(birth, 0);
-            years.TryAdd(death, 0);
-            years[birth] += 1;
-            years[death] -= 1;
+            years[birth] = years.GetValueOrDefault(birth) + 1;
+            years[death] = years.GetValueOrDefault(death) - 1;
         }
 
         var maxyear = 0;
