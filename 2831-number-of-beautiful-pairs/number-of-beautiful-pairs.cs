@@ -13,10 +13,7 @@ public class Solution
             var a = nums[i] / m % 10;
 
             for (var j = i + 1; j < nums.Length; j++)
-            {
-                var b = nums[j] % 10;
-                pair += GCD(a, b) == 1 ? 1 : 0;
-            }
+                pair += GCD(a, nums[j] % 10) == 1 ? 1 : 0;
         }
 
         return pair;
