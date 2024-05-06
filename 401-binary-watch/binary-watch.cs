@@ -10,7 +10,7 @@ public class Solution
             {
                 var hours = i >> 6;
                 var minutes = i & 0b111111;
-                if (hours < 12 && minutes <= 59)
+                if (hours < 12 && minutes < 60)
                 {
                     var time = $"{hours}:{minutes:d2}";
                     result.Add(time);
