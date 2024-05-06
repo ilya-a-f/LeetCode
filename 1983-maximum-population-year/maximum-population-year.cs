@@ -20,9 +20,8 @@ public class Solution
 
         foreach (var (year, delta) in years)
         {
-            //Console.WriteLine($"year={year} pop={curPop}, delta={delta}");
-
             curPop += delta;
+
             if (curPop > maxPop)
             {
                 maxPop = curPop;
