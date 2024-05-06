@@ -9,12 +9,10 @@ public class Solution
             if (int.PopCount(i) == turnedOn)
             {
                 var hours = i >> 6;
-                var minutes = i & 0b111111;
+                var minutes = i & 0x3F;
+
                 if (hours < 12 && minutes < 60)
-                {
-                    var time = $"{hours}:{minutes:d2}";
-                    result.Add(time);
-                }
+                    result.Add($"{hours}:{minutes:d2}");
             }
         }
 
