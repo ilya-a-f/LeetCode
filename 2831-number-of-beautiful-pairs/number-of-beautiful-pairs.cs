@@ -4,8 +4,6 @@ public class Solution
     {
         var pair = 0;
 
-        int GCD(int a, int b) => b == 0 ? a : GCD(b, a % b);
-
         for (var i = 0; i < nums.Length - 1; i++)
         {
             var n = (int)Math.Log10(nums[i]);
@@ -17,5 +15,7 @@ public class Solution
         }
 
         return pair;
+
+        int GCD(int a, int b) => b == 0 ? a : GCD(b, a % b);
     }
 }
