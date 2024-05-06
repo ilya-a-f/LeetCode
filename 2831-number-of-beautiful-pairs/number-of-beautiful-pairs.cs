@@ -13,6 +13,7 @@ public class Solution
             var m = (int)Math.Pow(10, n);
             var a = nums[i] / m % 10;
             var b = nums[j] % 10;
+
             pair += GCD(a, b) == 1 ? 1 : 0;
         }
 
