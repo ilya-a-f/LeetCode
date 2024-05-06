@@ -2,7 +2,6 @@ public class Solution
 {
     public IList<string> ReadBinaryWatch(int turnedOn)
     {
-        int Bits(int n) => int.PopCount(n);
         var result = new List<string>();
 
         for (var h = 0; h < 12; h++)
@@ -11,5 +10,7 @@ public class Solution
                 result.Add($"{h}:{m:d2}");
 
         return result;
+
+        int Bits(int n) => int.PopCount(n);
     }
 }
