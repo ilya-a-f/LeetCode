@@ -1,5 +1,5 @@
 public class Solution
 {
     public int FindChampion(int[][] grid) =>
-        Enumerable.Range(0, grid.Length).First(i => grid[i].Sum() == grid.Length - 1);
+        Enumerable.Range(0, grid.Length).First(i => grid[i].Count(c => c == 0) == 1);
 }
