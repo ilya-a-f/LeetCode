@@ -9,7 +9,7 @@ public class Solution
         for (var i = 0; i < rains.Length; i++)
         {
             switch (rains[i])
-            {   
+            {
                 // dry day
                 case 0:
                     dryDays.Add(i);
@@ -26,9 +26,11 @@ public class Solution
                 case var lake when lake > 0 && fullLakes.ContainsKey(lake):
                     var fullDay = fullLakes[lake];
                     var dryDay = dryDays.GetViewBetween(fullDay, i).Min;
-                    if (dryDay is null) return [];
-                    result[dryDay.Value] = lake;
+                    if (dryDay is null)
+                        return [];
+
                     dryDays.Remove(dryDay);
+                    result[dryDay.Value] = lake;
                     fullLakes[lake] = i;
                     result[i] = -1;
                     break;
