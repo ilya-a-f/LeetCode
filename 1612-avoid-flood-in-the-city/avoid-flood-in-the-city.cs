@@ -3,7 +3,7 @@ public class Solution
     public int[] AvoidFlood(int[] rains)
     {
         var result = new int[rains.Length];
-        var dryDays = new SortedSet<int?>();
+        var dryDays = new List<int>();
         var fullLakes = new Dictionary<int, int>();
 
         for (var i = 0; i < rains.Length; i++)
@@ -25,12 +25,13 @@ public class Solution
                 // rainy day, lake is full
                 case var lake when lake > 0 && fullLakes.ContainsKey(lake):
                     var fullDay = fullLakes[lake];
-                    var dryDay = dryDays.GetViewBetween(fullDay, i).Min;
-                    if (dryDay is null)
+                    var index = Math.Abs(dryDays.BinarySearch(fullDay) + 1);
+                    if (index == dryDays.Count)
                         return [];
-
+                    
+                    var dryDay = dryDays[index];
                     dryDays.Remove(dryDay);
-                    result[dryDay.Value] = lake;
+                    result[dryDay] = lake;
                     fullLakes[lake] = i;
                     result[i] = -1;
                     break;
