@@ -26,15 +26,17 @@ public class Solution
                 case var lake when lake > 0 && fullLakes.ContainsKey(lake):
                     var fullDay = fullLakes[lake];
                     var index = Math.Abs(dryDays.BinarySearch(fullDay) + 1);
-                    if (index == dryDays.Count)
+                    if (index != dryDays.Count)
+                    {
+                        var dryDay = dryDays[index];
+                        dryDays.Remove(dryDay);
+                        result[dryDay] = lake;
+                        fullLakes[lake] = i;
+                        result[i] = -1;
+                        break;
+                    }
+                    else
                         return [];
-                    
-                    var dryDay = dryDays[index];
-                    dryDays.Remove(dryDay);
-                    result[dryDay] = lake;
-                    fullLakes[lake] = i;
-                    result[i] = -1;
-                    break;
             }
         }
 
