@@ -2,8 +2,8 @@ public class Solution
 {
     public int FindLHS(int[] nums)
     {
-        var freq = new Dictionary<int, int>();
         var result = 0;
+        var freq = new Dictionary<int, int>();
 
         foreach (var num in nums)
         {
