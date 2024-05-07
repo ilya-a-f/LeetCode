@@ -12,8 +12,8 @@ public class Solution
             {
                 // dry day
                 case 0:
-                    dryDays.Add(i);
                     result[i] = 1_000_000_000;
+                    dryDays.Add(i);
                     break;
 
                 // rainy day, lake is empty
@@ -22,7 +22,7 @@ public class Solution
                     result[i] = -1;
                     break;
 
-                // rainy day, lake is full
+                // rainy day, lake is full already
                 case var lake when lake > 0 && fullLakes.ContainsKey(lake):
                     var fullDay = fullLakes[lake];
                     var index = ~dryDays.BinarySearch(fullDay);
