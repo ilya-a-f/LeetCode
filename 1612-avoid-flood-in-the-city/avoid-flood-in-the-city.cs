@@ -30,7 +30,7 @@ public class Solution
                         return [];
 
                     var dryDay = dryDays[index];
-                    dryDays.Remove(dryDay);
+                    dryDays.RemoveAt(index);
                     result[dryDay] = lake;
                     fullLakes[lake] = i;
                     result[i] = -1;
