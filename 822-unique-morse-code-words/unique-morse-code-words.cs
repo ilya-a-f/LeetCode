@@ -1,8 +1,12 @@
 public class Solution
 {
-    string[] morse = [".-","-...","-.-.","-..",".","..-.","--.","....","..",".---","-.-",".-..","--",
-        "-.","---",".--.","--.-",".-.","...","-","..-","...-",".--","-..-","-.--","--.."];
+    public string[] morse =
+    [
+        ".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..",
+        ".---", "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.",
+        "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--..",
+    ];
 
     public int UniqueMorseRepresentations(string[] words) =>
-        words.DistinctBy(word => string.Concat(word.SelectMany(c => morse[c - 'a']))).Count();
+        words.DistinctBy(w => string.Concat(w.SelectMany(c => morse[c - 'a']))).Count();
 }
