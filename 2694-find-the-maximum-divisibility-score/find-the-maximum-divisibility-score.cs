@@ -2,20 +2,23 @@ public class Solution
 {
     public int MaxDivScore(int[] nums, int[] divisors)
     {
-        var result = int.MaxValue;
-        var maxScore = int.MinValue;
+        var resultDiv = int.MaxValue;
+        var resultScore = int.MinValue;
 
-        foreach (var div in divisors.Distinct())
+        foreach (var div in divisors)
         {
-            var score = nums.Count(num => num % div == 0);
+            var score = 0;
 
-            if (score > maxScore || score == maxScore && div < result)
+            foreach (var num in nums)
+                score += num % div == 0 ? 1 : 0;
+
+            if (score > resultScore || score == resultScore && div < resultDiv)
             {
-                result = div;
-                maxScore = score;
+                resultDiv = div;
+                resultScore = score;
             }
         }
 
-        return result;
+        return resultDiv;
     }
 }
