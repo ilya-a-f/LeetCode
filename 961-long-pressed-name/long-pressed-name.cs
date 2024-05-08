@@ -1,40 +1,24 @@
 public class Solution
 {
-    public bool IsLongPressedName(string name, string typed)
+    public bool IsLongPressedName(ReadOnlySpan<char> name, ReadOnlySpan<char> typed)
     {
-        var left = 0;
-        var right = 0;
-
-        while (left < name.Length && right < typed.Length)
+        while (!name.IsEmpty && !typed.IsEmpty)
         {
-            //Console.WriteLine($"left={left} ({name[left]}) right={right} ({typed[right]})");
+            // Console.WriteLine($"{name} {typed}");
+            var i = 0;
+            while (i < typed.Length && typed[i] == typed[0])
+                i += 1;
 
-            if (name[left] != typed[right])
-                return false;
+            var j = 0;
+            while (j < name.Length && name[j] == typed[0])
+                j += 1;
 
-            var count = 0;
-            var chr = name[left];
+            if (j > i || j == 0) return false;
 
-            while (right < typed.Length && typed[right] == chr)
-            {
-                count += 1;
-                right += 1;
-                //Console.WriteLine($"count={count} right={right}");
-            }
-
-            while (left < name.Length && name[left] == chr)
-            {
-                count -= 1;
-                left += 1;
-                //Console.WriteLine($"count={count} left={left}");
-            }
-
-            if (count < 0)
-                return false;
+            name = name[j..];
+            typed = typed[i..];
         }
 
-
-        //Console.WriteLine($"END left={left} ({name.Length}) right={right} ({typed.Length})");
-        return left == name.Length && right == typed.Length;
+        return name.IsEmpty && typed.IsEmpty;
     }
 }
