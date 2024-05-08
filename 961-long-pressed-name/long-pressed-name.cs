@@ -2,23 +2,19 @@ public class Solution
 {
     public bool IsLongPressedName(ReadOnlySpan<char> name, ReadOnlySpan<char> typed)
     {
-        while (!name.IsEmpty && !typed.IsEmpty)
-        {
-            // Console.WriteLine($"{name} {typed}");
-            var i = 0;
-            while (i < typed.Length && typed[i] == typed[0])
-                i += 1;
+        //Console.WriteLine($"{name} {typed}");
+        if (name.IsEmpty || typed.IsEmpty)
+            return name.IsEmpty && typed.IsEmpty;
 
-            var j = 0;
-            while (j < name.Length && name[j] == typed[0])
-                j += 1;
+        var i = 0;
+        while (i < typed.Length && typed[i] == typed[0])
+            i += 1;
 
-            if (j > i || j == 0) return false;
+        var j = 0;
+        while (j < name.Length && name[j] == typed[0])
+            j += 1;
 
-            name = name[j..];
-            typed = typed[i..];
-        }
-
-        return name.IsEmpty && typed.IsEmpty;
+        //Console.WriteLine($"i={i} j={j}");
+        return i >= j && j != 0 && IsLongPressedName(name[j..], typed[i..]);
     }
 }
