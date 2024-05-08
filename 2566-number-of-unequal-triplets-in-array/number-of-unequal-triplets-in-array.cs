@@ -2,16 +2,16 @@ public class Solution
 {
     public int UnequalTriplets(int[] nums)
     {
-        var result = 0;
-        var freq = nums
+        var counter = nums
             .GroupBy(num => num)
-            .Select(g => g.Count())
+            .Select(gr => gr.Count())
             .ToArray();
 
         var left = 0;
         var right = nums.Length;
+        var result = 0;
 
-        foreach (var count in freq)
+        foreach (var count in counter)
         {
             right -= count;
             result += left * count * right;
