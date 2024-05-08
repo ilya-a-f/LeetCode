@@ -7,10 +7,7 @@ public class Solution
 
         for (var i = 0; i < size; i++)
         {
-            var sum = 0;
-            foreach (var num in nums)
-                sum += num >> i & 1;
-
+            var sum = nums.Sum(num => num >> i & 1);
             result += sum >= k ? 1 << i : 0;
         }
 
