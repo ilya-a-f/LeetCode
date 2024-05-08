@@ -1,5 +1,5 @@
 public class Solution
 {
     public int MaxDivScore(int[] nums, int[] divisors) =>
-        divisors.MaxBy(divisor => (nums.Count(num => num % divisor == 0), -divisor));
+        divisors.Distinct().MaxBy(div => (nums.Count(num => num % div == 0), -div));
 }
