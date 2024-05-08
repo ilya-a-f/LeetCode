@@ -10,7 +10,7 @@ public class Solution
             foreach (var num in nums)
                 sum += num >> i & 1;
 
-            result |= sum >= k ? 1 << i : 0;
+            result += sum >= k ? 1 << i : 0;
         }
 
         return result;
