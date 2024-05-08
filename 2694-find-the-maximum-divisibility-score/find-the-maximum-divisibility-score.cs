@@ -5,7 +5,7 @@ public class Solution
         var result = int.MaxValue;
         var maxScore = int.MinValue;
 
-        foreach (var div in divisors.Distinct())
+        foreach (var div in divisors)
         {
             var score = 0;
 
