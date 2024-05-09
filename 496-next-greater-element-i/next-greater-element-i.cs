@@ -3,19 +3,19 @@ public class Solution
     public int[] NextGreaterElement(int[] nums1, int[] nums2)
     {
         var stack = new Stack<int>();
-        var dict = new Dictionary<int, int>();
+        var nextg = new Dictionary<int, int>();
 
-        for (var i = nums2.Length - 1; i >= 0; i--)
+        foreach (var num in nums2.Reverse())
         {
-            var num = nums2[i];
-
             while (stack.Any() && num > stack.Peek())
                 stack.Pop();
 
-            dict[num] = stack.Any() ? stack.Peek() : -1;
+            if (stack.Any())
+                nextg[num] = stack.Peek();
+
             stack.Push(num);
         }
 
-        return Array.ConvertAll(nums1, n => dict[n]);
+        return Array.ConvertAll(nums1, n => nextg.GetValueOrDefault(n, -1));
     }
 }
