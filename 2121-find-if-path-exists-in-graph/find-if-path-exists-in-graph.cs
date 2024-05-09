@@ -6,6 +6,9 @@ public class Solution
         var visited = new HashSet<int>([source]);
         var stack = new Stack<int>([source]);
 
+        if (source == destination)
+            return true;
+
         foreach (var edge in edges)
         {
             var u = edge[0];
@@ -19,12 +22,16 @@ public class Solution
         while (stack.Any())
         {
             var current = stack.Pop();
-            if (current == destination)
-                return true;
 
-            foreach (var next in edgesDict[current])
+            var nextEdges = edgesDict.GetValueOrDefault(current) ?? new();
+            foreach (var next in nextEdges)
+            {
+                if (next == destination)
+                    return true;
+
                 if (visited.Add(next))
                     stack.Push(next);
+            }
         }
 
         return false;
