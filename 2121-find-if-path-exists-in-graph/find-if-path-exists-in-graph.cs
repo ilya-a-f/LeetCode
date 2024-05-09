@@ -16,7 +16,6 @@ public class Solution
         }
 
         var queue = new Stack<int>([source]);
-        visited[source] = true;
 
         while (queue.Any())
         {
@@ -24,17 +23,13 @@ public class Solution
             if (current == destination)
                 return true;
             
+            visited[current] = true;
             if (edgeDict[current] == null)
                 continue;
 
             foreach (var next in edgeDict[current])
-            {
-                if (!visited[next])
-                {
-                    visited[next] = true;
+                if (!visited[next] && (visited[next] = true))
                     queue.Push(next);
-                }
-            }
         }
 
         return false;
