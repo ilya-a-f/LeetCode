@@ -2,34 +2,32 @@ public class Solution
 {
     public bool ValidPath(int n, int[][] edges, int source, int destination)
     {
-        var hash = new Dictionary<int, List<int>>();
+        var edgesDict = new Dictionary<int, List<int>>();
+        var visited = new HashSet<int>([source]);
+        var stack = new Stack<int>([source]);
 
         foreach (var edge in edges)
         {
-            if (!hash.ContainsKey(edge[0])) hash[edge[0]] = new List<int>();
-            if (!hash.ContainsKey(edge[1])) hash[edge[1]] = new List<int>();
-            hash[edge[0]].Add(edge[1]);
-            hash[edge[1]].Add(edge[0]);
+            var u = edge[0];
+            var v = edge[1];
+            edgesDict[u] = edgesDict.GetValueOrDefault(u) ?? [];
+            edgesDict[v] = edgesDict.GetValueOrDefault(v) ?? [];
+            edgesDict[u].Add(v);
+            edgesDict[v].Add(u);
         }
-        
-        var q = new Queue<int>();
-        q.Enqueue(source);
-        var visit = new HashSet<int>();
-        
-        while (q.Count > 0)
-        {
-            var cur = q.Dequeue();
-            if (cur == destination) return true;
 
-            foreach (var node in hash[cur])
-            {
-                if (!visit.Contains(node))
-                {
-                    q.Enqueue(node);
-                    visit.Add(node);
-                }
-            }
+        while (stack.Any())
+        {
+            var current = stack.Pop();
+            if (current == destination)
+                return true;
+
+            var nextEdges = edgesDict.GetValueOrDefault(current);
+            foreach (var next in nextEdges ?? [])
+                if (visited.Add(next))
+                    stack.Push(next);
         }
+
         return false;
     }
 }
