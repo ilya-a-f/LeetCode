@@ -1,34 +1,54 @@
-public class Solution {
-    public bool ValidPath(int n, int[][] edges, int source, int destination) {
-        var dict = new Dictionary<int, List<int>>();
-        foreach (var edge in edges) {
-            var u = edge[0];
-            var v = edge[1];
-            if (!dict.ContainsKey(u)) {
-                dict[u] = new List<int>();
-            }
-            if (!dict.ContainsKey(v)) {
-                dict[v] = new List<int>();
-            }
-            dict[u].Add(v);
-            dict[v].Add(u);
+public class Solution
+{
+    public bool ValidPath(int n, int[][] edges, int source, int destination)
+    {
+        var edgeRoots = new int[n];
+        var ranks = new int[n];
+        for (var i = 0; i < n; i++)
+        {
+            edgeRoots[i] = i;
         }
-        var visited = new HashSet<int>();
-        var queue = new Queue<int>();
-        queue.Enqueue(source);
-        while (queue.Count > 0) {
-            var current = queue.Dequeue();
-            visited.Add(current);
-            if (current == destination) {
-                return true;
+
+        foreach (var edge in edges)
+        {
+            Union(edge[0], edge[1]);
+        }
+
+        return Find(source) == Find(destination);
+
+        int Find(int edge)
+        {
+            while (edge != edgeRoots[edge])
+            {
+                edgeRoots[edge] = edgeRoots[edgeRoots[edge]];
+                edge = edgeRoots[edge];
             }
-            foreach (var i in dict[current]) {
-                if (!visited.Contains(i)){
-                    queue.Enqueue(i);
-                    visited.Add(i);
+
+            return edge;
+        }
+
+        void Union(int firstEdge, int secondEdge)
+        {
+            var firstRoot = Find(firstEdge);
+            var secondRoot = Find(secondEdge);
+            if (firstRoot != secondRoot)
+            {
+                var firstRank = ranks[firstRoot];
+                var secondRank = ranks[secondRoot];
+                if (firstRank > secondRank)
+                {
+                    edgeRoots[secondRoot] = firstRoot;
+                }
+                else if (secondRank > firstRank)
+                {
+                    edgeRoots[firstRoot] = secondRoot;
+                }
+                else
+                {
+                    edgeRoots[secondRoot] = firstRoot;
+                    ranks[firstRoot]++;
                 }
             }
         }
-        return false;
     }
 }
