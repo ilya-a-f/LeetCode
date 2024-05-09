@@ -10,16 +10,10 @@ public class Solution
         {
             var u = edge[0];
             var v = edge[1];
-            edgesDict[u] = edgesDict.GetValueOrDefault(u) ?? new();
-            edgesDict[v] = edgesDict.GetValueOrDefault(v) ?? new();
+            edgesDict[u] = edgesDict.GetValueOrDefault(u) ?? [];
+            edgesDict[v] = edgesDict.GetValueOrDefault(v) ?? [];
             edgesDict[u].Add(v);
             edgesDict[v].Add(u);
-        }
-
-        foreach (var edge in edges)
-        {
-            if (edge.Count() != edge.Distinct().Count())
-                throw new Exception("!!!");
         }
 
         while (stack.Any())
@@ -28,10 +22,10 @@ public class Solution
             if (current == destination)
                 return true;
 
-            if (edgesDict.ContainsKey(current))
-                foreach (var next in edgesDict[current])
-                    if (visited.Add(next))
-                        stack.Push(next);
+            var nextEdges = edgesDict.GetValueOrDefault(current);
+            foreach (var next in nextEdges ?? [])
+                if (visited.Add(next))
+                    stack.Push(next);
         }
 
         return false;
