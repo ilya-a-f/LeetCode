@@ -2,34 +2,32 @@ public class Solution
 {
     public bool ValidPath(int n, int[][] edges, int source, int destination)
     {
-        var edgeDict = new List<int>[n];
-        var visited = new bool[n];
+        var edgesDict = new Dictionary<int, List<int>>();
+        var visited = new HashSet<int>([source]);
+        var stack = new Stack<int>([source]);
 
         foreach (var edge in edges)
         {
             var u = edge[0];
             var v = edge[1];
-            edgeDict[u] ??= new();
-            edgeDict[v] ??= new();
-            edgeDict[u].Add(v);
-            edgeDict[v].Add(u);
+            var a = edgesDict[u] = edgesDict.GetValueOrDefault(u) ?? new();
+            var b = edgesDict[v] = edgesDict.GetValueOrDefault(v) ?? new();
+            a.Add(v);
+            b.Add(u);
         }
 
-        var queue = new Stack<int>([source]);
-
-        while (queue.Any())
+        while (stack.Any())
         {
-            var current = queue.Pop();
+            var current = stack.Pop();
             if (current == destination)
                 return true;
             
-            visited[current] = true;
-            if (edgeDict[current] == null)
+            if (edgesDict[current] == null)
                 continue;
 
-            foreach (var next in edgeDict[current])
-                if (!visited[next] && (visited[next] = true))
-                    queue.Push(next);
+            foreach (var next in edgesDict[current])
+                if (visited.Add(next))
+                    stack.Push(next);
         }
 
         return false;
