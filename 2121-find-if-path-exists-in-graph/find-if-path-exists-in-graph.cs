@@ -3,6 +3,7 @@ public class Solution
     public bool ValidPath(int n, int[][] edges, int source, int destination)
     {
         var edgeDict = new List<int>[n];
+        var visited = new bool[n];
 
         foreach (var edge in edges)
         {
@@ -14,10 +15,8 @@ public class Solution
             edgeDict[v].Add(u);
         }
 
-        var queue = new Stack<int>();
-        var visited = new bool[n];
+        var queue = new Stack<int>([source]);
         visited[source] = true;
-        queue.Push(source);
 
         while (queue.Any())
         {
