@@ -8,14 +8,15 @@ public class Solution
 
         foreach (var fort in forts)
         {
+            if (fort + last == 0)
+                result = Math.Max(result, length);
+
             if (fort == 0)
             {
                 length += 1;
             }
             else
             {
-                if (fort + last == 0)
-                    result = Math.Max(result, length);
                 length = 0;
                 last = fort;
             }
