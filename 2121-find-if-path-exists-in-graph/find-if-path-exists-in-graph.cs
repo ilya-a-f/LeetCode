@@ -10,10 +10,10 @@ public class Solution
         {
             var u = edge[0];
             var v = edge[1];
-            var a = edgesDict[u] = edgesDict.GetValueOrDefault(u) ?? new();
-            var b = edgesDict[v] = edgesDict.GetValueOrDefault(v) ?? new();
-            a.Add(v);
-            b.Add(u);
+            edgesDict[u] = edgesDict.GetValueOrDefault(u) ?? new();
+            edgesDict[v] = edgesDict.GetValueOrDefault(v) ?? new();
+            edgesDict[u].Add(v);
+            edgesDict[v].Add(u);
         }
 
         while (stack.Any())
@@ -21,9 +21,6 @@ public class Solution
             var current = stack.Pop();
             if (current == destination)
                 return true;
-            
-            if (edgesDict[current] == null)
-                continue;
 
             foreach (var next in edgesDict[current])
                 if (visited.Add(next))
