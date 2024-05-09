@@ -1,59 +1,33 @@
-public class Solution {
-
-    public bool ValidPath(int n, int[][] edges, int source, int destination) {
-        if(source == destination)
-            return true;
-        else
-            return bfs(source, n, destination, edges);
-        
-    }
-    bool bfs(int source, int V, int destination, int[][] edges)
+public class Solution
+{
+    public bool ValidPath(int n, int[][] edges, int source, int destination)
     {
-        bool[] visited= new bool[V];
-        // formulating adjacency list rep. of graph
-        List<int>[] adj = new List<int>[V];
-        for(int i=0; i<V; i++)
-        {
-            adj[i] = new List<int>();
-        }
-        foreach(var edge in edges)
-        {
-            int x=edge[0], y= edge[1];
-            adj[x].Add(y);
-            adj[y].Add(x);
-        }
+        var edgesDict = new Dictionary<int, List<int>>();
+        var visited = new HashSet<int>([source]);
+        var stack = new Stack<int>([source]);
 
-        Queue<int> q =new Queue<int>();
-        for(int i=0; i<V; i++)
+        foreach (var edge in edges)
         {
-            visited[i]= false;
-        }
-        visited[source]=true;
-        q.Enqueue(source);
-        while(q.Count>0)
-        {
-            int u=q.Dequeue();                        
-            foreach(int v in adj[u])
-            {
-                if(!visited[v])
-                {
-                    visited[v]=true;
-                    if(v==destination)
-                    {
-                        return true;
-                    }
-                    else
-                    {
-                        q.Enqueue(v);
-                    }
-                }
-
-            }
-
+            var u = edge[0];
+            var v = edge[1];
+            edgesDict[u] = edgesDict.GetValueOrDefault(u) ?? [];
+            edgesDict[v] = edgesDict.GetValueOrDefault(v) ?? [];
+            edgesDict[u].Add(v);
+            edgesDict[v].Add(u);
         }
 
-        // at this position, the destination couldn't be reached
+        while (stack.Any())
+        {
+            var current = stack.Pop();
+            if (current == destination)
+                return true;
+
+            var nextEdges = edgesDict.GetValueOrDefault(current);
+            foreach (var next in nextEdges ?? [])
+                if (visited.Add(next))
+                    stack.Push(next);
+        }
+
         return false;
-            
     }
 }
