@@ -16,6 +16,12 @@ public class Solution
             edgesDict[v].Add(u);
         }
 
+        foreach (var edge in edges)
+        {
+            if (edge.Count() != edge.Distinct().Count())
+                throw new Exception("!!!");
+        }
+
         while (stack.Any())
         {
             var current = stack.Pop();
