@@ -4,26 +4,17 @@ public class Solution
     {
         var result = 0;
         var length = 0;
-        var last = null as int?;
+        int? prevFort = null;
 
         foreach (var fort in forts)
         {
-            if (fort + last == 0)
+            if (fort + prevFort == 0)
                 result = Math.Max(result, length);
 
-            if (fort == 0)
-            {
-                length += 1;
-            }
-            else
-            {
-                length = 0;
-                last = fort;
-            }
-
-            //Console.WriteLine($"res={result} len={length} last={last}");
+            length = fort == 0 ? length + 1 : 0;
+            prevFort = fort == 0 ? prevFort : fort;
         }
 
-        return result;        
+        return result;
     }
 }
