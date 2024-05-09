@@ -2,18 +2,18 @@ public class Solution
 {
     public IList<string> GetLongestSubsequence(string[] words, int[] groups)
     {
-        var last = null as int?;
-        var result = new List<string>();
+        var prev = null as int?;
+        var result = new List<string>(words.Length);
 
         for (var i = 0; i < words.Length; i++)
         {
-            if (groups[i] != last)
+            if (groups[i] != prev)
             {
                 result.Add(words[i]);
-                last = groups[i];
-            }            
+                prev = groups[i];
+            }
         }
 
-        return result;        
+        return result;
     }
 }
