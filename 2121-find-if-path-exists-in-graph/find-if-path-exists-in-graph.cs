@@ -21,6 +21,7 @@ public class Solution
             var current = queue.Dequeue();
             if (current == destination)
                 return true;
+            visited.Add(current);
 
             var nextVertices = edgeDict.GetValueOrDefault(current) ?? new List<int>();
             foreach (var next in nextVertices)
