@@ -3,15 +3,15 @@ public class Solution
     public int CaptureForts(int[] forts)
     {
         var result = 0;
-        var length = 0;
+        var current = 0;
         int? prevFort = null;
 
         foreach (var fort in forts)
         {
             if (fort + prevFort == 0)
-                result = Math.Max(result, length);
+                result = Math.Max(result, current);
 
-            length = fort == 0 ? length + 1 : 0;
+            current = fort == 0 ? current + 1 : 0;
             prevFort = fort == 0 ? prevFort : fort;
         }
 
