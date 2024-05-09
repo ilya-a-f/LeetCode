@@ -2,7 +2,7 @@ public class Solution
 {
     public bool ValidPath(int n, int[][] edges, int source, int destination)
     {
-        var edgesDict = new Dictionary<int, List<int>>();
+        var edgesDict = new Dictionary<int, List<int>>(n);
         var visited = new HashSet<int>([source]);
         var stack = new Stack<int>([source]);
 
