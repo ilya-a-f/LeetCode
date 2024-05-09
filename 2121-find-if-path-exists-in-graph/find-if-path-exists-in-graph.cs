@@ -7,8 +7,8 @@ public class Solution
         {
             var u = edge[0];
             var v = edge[1];
-            edgeDict[u] = edgeDict.GetValueOrDefault(u) ?? new List<int>();
-            edgeDict[v] = edgeDict.GetValueOrDefault(v) ?? new List<int>();
+            edgeDict.TryAdd(u, new List<int>());
+            edgeDict.TryAdd(v, new List<int>());
             edgeDict[u].Add(v);
             edgeDict[v].Add(u);
         }
@@ -19,12 +19,14 @@ public class Solution
         while (queue.Any())
         {
             var current = queue.Dequeue();
+            Console.WriteLine(current);
             if (current == destination)
                 return true;
-            visited.Add(current);
+            
+            if (!edgeDict.ContainsKey(current))
+                continue;
 
-            var nextVertices = edgeDict.GetValueOrDefault(current) ?? new List<int>();
-            foreach (var next in nextVertices)
+            foreach (var next in edgeDict[current])
                 if (visited.Add(next))
                     queue.Enqueue(next);
         }
