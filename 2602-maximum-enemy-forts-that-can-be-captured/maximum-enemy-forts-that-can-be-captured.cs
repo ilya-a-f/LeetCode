@@ -8,28 +8,19 @@ public class Solution
 
         foreach (var fort in forts)
         {
-            switch (fort)
+            if (fort == 0)
             {
-                case 0:
-                    length += last.HasValue ? 1 : 0;
-                    break;
-
-                case 1:
-                    if (last == -1)
-                        result = Math.Max(result, length);
-
-                    last = 1;
-                    length = 0;
-                    break;
-
-                case -1:
-                    if (last == 1)
-                        result = Math.Max(result, length);
-
-                    last = -1;
-                    length = 0;
-                    break;
+                length += 1;
             }
+            else
+            {
+                if (fort + last == 0)
+                    result = Math.Max(result, length);
+                length = 0;
+                last = fort;
+            }
+
+            //Console.WriteLine($"res={result} len={length} last={last}");
         }
 
         return result;        
