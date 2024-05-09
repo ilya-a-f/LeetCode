@@ -14,14 +14,14 @@ public class Solution
             edgeDict[v].Add(u);
         }
 
-        var queue = new Queue<int>();
+        var queue = new Stack<int>();
         var visited = new bool[n];
         visited[source] = true;
-        queue.Enqueue(source);
+        queue.Push(source);
 
         while (queue.Any())
         {
-            var current = queue.Dequeue();
+            var current = queue.Pop();
             if (current == destination)
                 return true;
             
@@ -33,7 +33,7 @@ public class Solution
                 if (!visited[next])
                 {
                     visited[next] = true;
-                    queue.Enqueue(next);
+                    queue.Push(next);
                 }
             }
         }
