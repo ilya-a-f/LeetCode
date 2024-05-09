@@ -1,54 +1,59 @@
-public class Solution
-{
-    public bool ValidPath(int n, int[][] edges, int source, int destination)
+public class Solution {
+
+    public bool ValidPath(int n, int[][] edges, int source, int destination) {
+        if(source == destination)
+            return true;
+        else
+            return bfs(source, n, destination, edges);
+        
+    }
+    bool bfs(int source, int V, int destination, int[][] edges)
     {
-        var edgeRoots = new int[n];
-        var ranks = new int[n];
-        for (var i = 0; i < n; i++)
+        bool[] visited= new bool[V];
+        // formulating adjacency list rep. of graph
+        List<int>[] adj = new List<int>[V];
+        for(int i=0; i<V; i++)
         {
-            edgeRoots[i] = i;
+            adj[i] = new List<int>();
+        }
+        foreach(var edge in edges)
+        {
+            int x=edge[0], y= edge[1];
+            adj[x].Add(y);
+            adj[y].Add(x);
         }
 
-        foreach (var edge in edges)
+        Queue<int> q =new Queue<int>();
+        for(int i=0; i<V; i++)
         {
-            Union(edge[0], edge[1]);
+            visited[i]= false;
         }
-
-        return Find(source) == Find(destination);
-
-        int Find(int edge)
+        visited[source]=true;
+        q.Enqueue(source);
+        while(q.Count>0)
         {
-            while (edge != edgeRoots[edge])
+            int u=q.Dequeue();                        
+            foreach(int v in adj[u])
             {
-                edgeRoots[edge] = edgeRoots[edgeRoots[edge]];
-                edge = edgeRoots[edge];
+                if(!visited[v])
+                {
+                    visited[v]=true;
+                    if(v==destination)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        q.Enqueue(v);
+                    }
+                }
+
             }
 
-            return edge;
         }
 
-        void Union(int firstEdge, int secondEdge)
-        {
-            var firstRoot = Find(firstEdge);
-            var secondRoot = Find(secondEdge);
-            if (firstRoot != secondRoot)
-            {
-                var firstRank = ranks[firstRoot];
-                var secondRank = ranks[secondRoot];
-                if (firstRank > secondRank)
-                {
-                    edgeRoots[secondRoot] = firstRoot;
-                }
-                else if (secondRank > firstRank)
-                {
-                    edgeRoots[firstRoot] = secondRoot;
-                }
-                else
-                {
-                    edgeRoots[secondRoot] = firstRoot;
-                    ranks[firstRoot]++;
-                }
-            }
-        }
+        // at this position, the destination couldn't be reached
+        return false;
+            
     }
 }
