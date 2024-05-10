@@ -11,7 +11,7 @@ public class Solution
     }
 
     IEnumerable<char> Convert(IEnumerable<char> s) =>
-        string.Concat(s.Select(c => c - 'a' + 1));
+        s.SelectMany(c => (c - 'a' + 1).ToString());
 
     IEnumerable<char> Transform(IEnumerable<char> s) =>
         s.Sum(c => c - '0').ToString();
