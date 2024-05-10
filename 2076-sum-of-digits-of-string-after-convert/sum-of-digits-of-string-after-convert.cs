@@ -7,7 +7,7 @@ public class Solution
         while (k --> 0)
             digits = Transform(digits);
 
-        return int.Parse(string.Concat(digits));
+        return int.Parse(digits);
     }
 
     string Convert(string s) =>
