@@ -12,6 +12,5 @@ public class ParkingSystem
     }
     
     public bool AddCar(int carType) =>
-        Enum.IsDefined(typeof(Size), carType) &&
-            (Spaces[(Size)carType] -= 1) >= 0;
+        (Spaces[(Size)carType] -= 1) >= 0;
 }
