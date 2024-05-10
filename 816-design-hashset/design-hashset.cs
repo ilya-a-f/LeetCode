@@ -1,25 +1,25 @@
 public class MyHashSet
 {
-    private List<int> keys;
+    List<int> keys = new();
 
-    public MyHashSet()
-    {
-        keys = new();
-    }
+    public MyHashSet() { }
 
     public void Add(int key)
     {
-        if (!keys.Contains(key))
-            keys.Add(key);
+        var index = ~keys.BinarySearch(key);
+        if (index >= 0)
+            keys.Insert(index, key);
     }
 
     public void Remove(int key)
     {
-        keys.Remove(key);
+        var index = keys.BinarySearch(key);
+        if (index >= 0)
+            keys.RemoveAt(index);
     }
 
     public bool Contains(int key)
     {
-        return keys.Contains(key);
+        return keys.BinarySearch(key) >= 0;
     }
 }
