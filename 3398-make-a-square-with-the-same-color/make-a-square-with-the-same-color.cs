@@ -9,5 +9,5 @@ public class Solution
             from j in Enumerable.Range(0, 2)
             select grid[row + i][col + j]
         select square
-    ).Any(sqr => 2 != sqr.Count(c => c == 'B'));
+    ).Any(sq => 2 != sq.Count(c => c == 'B'));
 }
