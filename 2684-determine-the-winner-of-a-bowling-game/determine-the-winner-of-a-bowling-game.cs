@@ -2,8 +2,8 @@ public class Solution
 {
     public int IsWinner(int[] player1, int[] player2)
     {
-        var score1 = Score(player1);
-        var score2 = Score(player2);
+        var score1 = GetScore(player1);
+        var score2 = GetScore(player2);
 
         if (score2 > score1)
             return 2;
@@ -14,7 +14,7 @@ public class Solution
         return 0;
     }
 
-    public int Score(int[] player)
+    public int GetScore(int[] player)
     {
         var score = 0;
 
