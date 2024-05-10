@@ -1,16 +1,15 @@
 public class ParkingSystem
 {
-    private enum Size { Big = 1, Medium = 2, Small = 3 };
+    private enum CarType { Big = 1, Medium = 2, Small = 3 };
 
-    private readonly Dictionary<Size, int> Spaces = new();
+    private readonly Dictionary<CarType, int> Spaces = new();
 
     public ParkingSystem(int big, int medium, int small)
     {
-        Spaces[Size.Big] = big;
-        Spaces[Size.Medium] = medium;
-        Spaces[Size.Small] = small;
+        Spaces[CarType.Big] = big;
+        Spaces[CarType.Medium] = medium;
+        Spaces[CarType.Small] = small;
     }
     
-    public bool AddCar(int carType) =>
-        (Spaces[(Size)carType] -= 1) >= 0;
+    public bool AddCar(int carType) => Spaces[(CarType)carType]-- > 0;
 }
