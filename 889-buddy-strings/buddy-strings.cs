@@ -7,14 +7,14 @@ public class Solution
 
         var foundTwo = false;
         var diffList = new List<int>();
-        var sCounter = new int['z' - 'a' + 1];
+        var sCounter = new int[byte.MaxValue];
 
         for (var i = 0; i < s.Length; i++)
         {
             if (s[i] != goal[i])
                 diffList.Add(i);
 
-            if (++sCounter[s[i] - 'a'] >= 2)
+            if (++sCounter[s[i]] >= 2)
                 foundTwo = true;
         }
 
