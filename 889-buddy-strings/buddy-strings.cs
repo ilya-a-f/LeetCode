@@ -5,20 +5,17 @@ public class Solution
         if (s.Length != goal.Length)
             return false;
 
+        var foundTwo = false;
         var diffList = new List<int>();
         var sCounter = new int['z' - 'a' + 1];
-        var foundTwo = false;
 
         for (var i = 0; i < s.Length; i++)
         {
             if (s[i] != goal[i])
                 diffList.Add(i);
 
-            if (diffList.Count > 2)
-                return false;
-
-            sCounter[s[i] - 'a'] += 1;
-            foundTwo |= sCounter[s[i] - 'a'] == 2;
+            if (++sCounter[s[i] - 'a'] >= 2)
+                foundTwo = true;
         }
 
         return diffList switch
