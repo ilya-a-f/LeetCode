@@ -15,15 +15,15 @@ public class Solution
         while (result.Length < s.Length)
         {
             for (var i = 0; i < chars.Count; i++)
-                AppendCharAt(i);
+                TryAppendCharAt(i);
             
             for (var i = chars.Count - 1; i >= 0; i--)
-                AppendCharAt(i);
+                TryAppendCharAt(i);
         }
 
         return result.ToString();
 
-        void AppendCharAt(int i)
+        void TryAppendCharAt(int i)
         {
             var chr = chars.GetKeyAtIndex(i);
             var cnt = chars.GetValueAtIndex(i);
