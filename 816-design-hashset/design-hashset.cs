@@ -1,6 +1,6 @@
 public class MyHashSet
 {
-    List<int> keys;
+    private List<int> keys;
 
     public MyHashSet()
     {
@@ -9,18 +9,17 @@ public class MyHashSet
 
     public void Add(int key)
     {
-        var index = ~keys.BinarySearch(key);
-        if (index >= 0)
-            keys.Insert(index, key);
+        if (!keys.Contains(key))
+            keys.Add(key);
     }
 
     public void Remove(int key)
     {
-        var index = keys.BinarySearch(key);
-        if (index >= 0)
-            keys.RemoveAt(index);
+        keys.Remove(key);
     }
 
-    public bool Contains(int key) =>
-        keys.BinarySearch(key) >= 0;
+    public bool Contains(int key)
+    {
+        return keys.Contains(key);
+    }
 }
