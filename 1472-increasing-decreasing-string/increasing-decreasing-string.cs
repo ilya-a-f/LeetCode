@@ -2,7 +2,7 @@ public class Solution
 {
     public string SortString(string s)
     {
-        var chars = new SortedDictionary<char, int>();
+        var chars = new SortedList<char, int>();
 
         foreach (var c in s)
         {
@@ -10,33 +10,28 @@ public class Solution
             chars[c] += 1;
         }
 
-        var result = new StringBuilder();
+        var result = new StringBuilder(s.Length);
 
-        while (chars.Count > 0)
+        while (result.Length < s.Length)
         {
-            AddIncreasing();
-            AddDecreasing();
+            for (var i = 0; i < chars.Count; i++)
+                AppendCharAt(i);
+            
+            for (var i = chars.Count - 1; i >= 0; i--)
+                AppendCharAt(i);
         }
 
         return result.ToString();
 
-        void AddIncreasing()
+        void AppendCharAt(int i)
         {
-            foreach (var c in chars.Keys.ToList())
-            {
-                result.Append(c);
-                if (--chars[c] == 0)
-                    chars.Remove(c);
-            }
-        }
+            var chr = chars.GetKeyAtIndex(i);
+            var cnt = chars.GetValueAtIndex(i);
 
-        void AddDecreasing()
-        {
-            foreach (var c in chars.Keys.Reverse())
+            if (cnt > 0)
             {
-                result.Append(c);
-                if (--chars[c] == 0)
-                    chars.Remove(c);
+                result.Append(chr);
+                chars.SetValueAtIndex(i, cnt - 1);
             }
         }
     }
