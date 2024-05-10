@@ -1,35 +1,27 @@
 public class Solution
 {
+    const int N = 3;
+
     public string Tictactoe(int[][] moves)
     {
-        var grid = new char[][] { new char[3], new char[3], new char[3]};
-        var player = 'A';
+        var play = 'A';
+        var nums = Enumerable.Range(0, N).ToArray();
+        var grid = Array.ConvertAll(nums, _ => new char[N]);
 
         foreach (var move in moves)
         {
-            var row = move[0];
-            var col = move[1];
-
-            grid[row][col] = player;
-            player = (char)('B' - player + 'A');
+            grid[move[0]][move[1]] = play;
+            play = (char)('B' - play + 'A');
         }
 
-        foreach (var row in grid)
-            Console.WriteLine(string.Join(", ", row));
+        if (CheckWin('A')) return "A";
+        if (CheckWin('B')) return "B";
+        return moves.Length == N * N ? "Draw" : "Pending";
 
-        if (CheckWin('A'))
-            return "A";
-        if (CheckWin('B'))
-            return "B";
-        return moves.Length == 9 ? "Draw" : "Pending";
-
-        bool CheckWin(char player)
-        {
-            var win1 = new int[] { 0, 1, 2 }.Any(i => grid[i].All(c => c == player));
-            var win2 = new int[] { 0, 1, 2 }.Any(i => grid.All(r => r[i] == player));
-            var win3 = new int[] { 0, 1, 2 }.All(i => grid[i][i    ] == player);
-            var win4 = new int[] { 0, 1, 2 }.All(i => grid[i][2 - i] == player);
-            return win1 || win2 || win3 || win4;
-        }
+        bool CheckWin(char play) =>
+            nums.Any(i => grid[i].All(c => c == play)) ||
+            nums.Any(i => grid.All(r => r[i] == play)) ||
+            nums.All(i => grid[i][        i] == play)  ||
+            nums.All(i => grid[i][N - 1 - i] == play);
     }
 }
