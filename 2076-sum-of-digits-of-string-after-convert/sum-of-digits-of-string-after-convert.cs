@@ -10,9 +10,7 @@ public class Solution
         return int.Parse(digits);
     }
 
-    string Convert(string s) =>
-        string.Concat(s.Select(c => c - 'a' + 1));
+    string Convert(string s) => string.Concat(s.Select(c => c - 'a' + 1));
 
-    string Transform(string s) =>
-        s.Sum(c => c - '0').ToString();
+    string Transform(string s) => s.Sum(c => c - '0').ToString();
 }
