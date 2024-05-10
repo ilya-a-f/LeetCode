@@ -3,14 +3,13 @@ public class Solution
     public string SortString(string s)
     {
         var chars = new SortedList<char, int>();
+        var result = new StringBuilder(s.Length);
 
         foreach (var c in s)
         {
             chars.TryAdd(c, 0);
             chars[c] += 1;
         }
-
-        var result = new StringBuilder(s.Length);
 
         while (result.Length < s.Length)
         {
@@ -23,7 +22,7 @@ public class Solution
 
         return result.ToString();
 
-        void TryAppendCharAt(int i)
+        bool TryAppendCharAt(int i)
         {
             var chr = chars.GetKeyAtIndex(i);
             var cnt = chars.GetValueAtIndex(i);
@@ -32,7 +31,10 @@ public class Solution
             {
                 result.Append(chr);
                 chars.SetValueAtIndex(i, cnt - 1);
+                return true;
             }
+            else
+                return false;
         }
     }
 }
