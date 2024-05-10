@@ -4,9 +4,10 @@ public class Solution
     (
         from row in Enumerable.Range(0, 2)
         from col in Enumerable.Range(0, 2)
-        select
+        let square =
             from i in Enumerable.Range(0, 2)
             from j in Enumerable.Range(0, 2)
             select grid[row + i][col + j]
-    ).Any(square => 2 != square.Count(cell => cell == 'B'));
+        select square
+    ).Any(sqr => 2 != sqr.Count(c => c == 'B'));
 }
