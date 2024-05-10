@@ -1,10 +1,29 @@
 public class Solution
 {
-    public bool BuddyStrings(string s, string goal) =>
-        s.Length == goal.Length && s.Zip(goal).Where(p => p.Item1 != p.Item2).ToList() switch
+    public bool BuddyStrings(string s, string goal)
+    {
+        if (s.Length != goal.Length)
+            return false;
+
+        var diffList = new List<int>();
+        var sCounter = new int['z' - 'a' + 1];
+
+        for (var i = 0; i < s.Length; i++)
         {
-            [] => s.GroupBy(c => c).Any(gr => gr.Count() > 1),
-            [var a, var b] => (a.Item1, a.Item2) == (b.Item2, b.Item1),
+            if (s[i] != goal[i])
+                diffList.Add(i);
+
+            if (diffList.Count > 2)
+                return false;
+
+            sCounter[s[i] - 'a'] += 1;
+        }
+
+        return diffList switch
+        {
+            [] => sCounter.Any(n => n >= 2),
+            [var i, var j] => s[i] == goal[j] && s[j] == goal[i],
             _ => false,
         };
+    }
 }
