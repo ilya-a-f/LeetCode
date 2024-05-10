@@ -13,15 +13,18 @@ public class Solution
         {
             if (s[i] != goal[i])
                 diffList.Add(i);
+            
+            if (diffList.Count > 2)
+                return false;
 
-            if (++sCounter[s[i]] >= 2)
+            if (++sCounter[s[i]] == 2)
                 foundTwo = true;
         }
 
         return diffList switch
         {
-            [] => foundTwo,
             [var i, var j] => s[i] == goal[j] && s[j] == goal[i],
+            [] => foundTwo,
             _ => false,
         };
     }
