@@ -13,9 +13,11 @@ public class Solution
 
         while (result.Length < s.Length)
         {
+            // increasing
             for (var i = 0; i < chars.Count; i++)
                 TryAppendCharAt(i);
             
+            // decreasing
             for (var i = chars.Count - 1; i >= 0; i--)
                 TryAppendCharAt(i);
         }
