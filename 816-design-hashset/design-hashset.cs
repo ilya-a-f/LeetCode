@@ -1,8 +1,11 @@
 public class MyHashSet
 {
-    private List<int> keys = new();
+    List<int> keys;
 
-    public MyHashSet() { }
+    public MyHashSet()
+    {
+        keys = new();
+    }
 
     public void Add(int key)
     {
