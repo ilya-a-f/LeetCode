@@ -26,13 +26,13 @@ public class Solution
 
         bool TryAppendCharAt(int i)
         {
-            var chr = chars.GetKeyAtIndex(i);
-            var cnt = chars.GetValueAtIndex(i);
+            var key = chars.GetKeyAtIndex(i);
+            var val = chars.GetValueAtIndex(i);
 
-            if (cnt > 0)
+            if (val > 0)
             {
-                result.Append(chr);
-                chars.SetValueAtIndex(i, cnt - 1);
+                result.Append(key);
+                chars.SetValueAtIndex(i, val - 1);
                 return true;
             }
             else
