@@ -2,15 +2,13 @@ public class Solution
 {
     public int GetLucky(string s, int k)
     {
-        var digits = Convert(s);
+        // convert
+        var digits = string.Concat(s.Select(c => c - 'a' + 1));
 
+        // transform
         while (k --> 0)
-            digits = Transform(digits);
+            digits = digits.Sum(c => c - '0').ToString();
 
         return int.Parse(digits);
     }
-
-    string Convert(string s) => string.Concat(s.Select(c => c - 'a' + 1));
-
-    string Transform(string s) => s.Sum(c => c - '0').ToString();
 }
