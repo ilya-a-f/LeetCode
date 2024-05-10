@@ -1,10 +1,11 @@
 public class MyHashMap
 {
     List<int> keys = new();
+
     List<int> values = new();
 
     public MyHashMap() { }
-    
+
     public void Put(int key, int value)
     {
         var index = keys.BinarySearch(key);
@@ -18,7 +19,7 @@ public class MyHashMap
             values.Insert(~index, value);
         }
     }
-    
+
     public int Get(int key)
     {
         var index = keys.BinarySearch(key);
@@ -27,7 +28,7 @@ public class MyHashMap
         else
             return -1;
     }
-    
+
     public void Remove(int key)
     {
         var index = keys.BinarySearch(key);
@@ -35,6 +36,6 @@ public class MyHashMap
         {
             keys.RemoveAt(index);
             values.RemoveAt(index);
-        }        
+        }
     }
 }
