@@ -19,7 +19,7 @@ public class Solution
 
                 if (j - 1 >= start && nums[j - 1] % 2 == nums[j] % 2)
                 {
-                    start = j - 1;
+                    start = nums[j] % 2 == 0 ? j - 1 : j;
                     break;
                 }
 
