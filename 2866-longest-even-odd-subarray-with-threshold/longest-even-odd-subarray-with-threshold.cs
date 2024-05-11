@@ -3,6 +3,7 @@ public class Solution
     public int LongestAlternatingSubarray(int[] nums, int threshold)
     {
         var result = 0;
+
         for (var i = 0; i < nums.Length; i++)
         {
             if (nums[i] % 2 != 0)
@@ -14,7 +15,7 @@ public class Solution
                 {
                     i = j;
                     break;
-                }                
+                }
 
                 if (j - 1 >= i && nums[j - 1] % 2 == nums[j] % 2)
                 {
