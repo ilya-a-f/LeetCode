@@ -4,7 +4,7 @@ public class Solution
     {
         var friends = Enumerable.Range(1, n).ToList();
 
-        Enumerable.Range(0, int.MaxValue)
+        Enumerable.Range(0, n)
             .Select(turn => k * (turn + 1) * turn / 2)
             .TakeWhile(i => friends.Remove(i % n + 1))
             .Count();
