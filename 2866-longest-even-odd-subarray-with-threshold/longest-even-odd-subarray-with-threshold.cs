@@ -6,7 +6,7 @@ public class Solution
 
         for (var start = 0; start < nums.Length; start++)
         {
-            if (nums[start] % 2 != 0)
+            if (int.IsOddInteger(nums[start]))
                 continue;
 
             for (var end = start; end < nums.Length; end++)
@@ -17,7 +17,7 @@ public class Solution
                     break;
                 }
 
-                if (end - 1 >= start && nums[end - 1] % 2 == nums[end] % 2)
+                if (end - 1 >= start && int.IsEvenInteger(nums[end - 1] + nums[end]))
                 {
                     start = end - 1;
                     break;
