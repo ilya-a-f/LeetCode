@@ -9,21 +9,21 @@ public class Solution
             if (nums[start] % 2 != 0)
                 continue;
 
-            for (var j = start; j < nums.Length; j++)
+            for (var end = start; end < nums.Length; end++)
             {
-                if (nums[j] > threshold)
+                if (nums[end] > threshold)
                 {
-                    start = j;
+                    start = end;
                     break;
                 }
 
-                if (j - 1 >= start && nums[j - 1] % 2 == nums[j] % 2)
+                if (end - 1 >= start && nums[end - 1] % 2 == nums[end] % 2)
                 {
-                    start = nums[j] % 2 == 0 ? j - 1 : j;
+                    start = nums[end] % 2 == 0 ? end - 1 : end;
                     break;
                 }
 
-                result = Math.Max(result, j - start + 1);
+                result = Math.Max(result, end - start + 1);
             }
         }
 
