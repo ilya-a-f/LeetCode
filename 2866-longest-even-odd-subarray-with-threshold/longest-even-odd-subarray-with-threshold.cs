@@ -13,13 +13,13 @@ public class Solution
                 length = 0;
                 prev = null;
             }
-            else if (prev == null || prev != null && int.IsEvenInteger(num + prev.Value))
+            else if (prev == null || prev != null && num % 2 == prev % 2)
             {
-                length = int.IsEvenInteger(num) ? 1 : 0;
-                prev = int.IsEvenInteger(num) ? num : null;
+                length = num % 2 == 0 ? 1 : 0;
+                prev = num % 2 == 0 ? num : null;
             }
             else
-            {            
+            {
                 length += 1;
                 prev = num;
             }
