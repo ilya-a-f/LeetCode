@@ -9,13 +9,11 @@ public class Solution
         for (var i = 0; i < s.Length; i++, upper = 0, lower = 0)
         for (var j = i; j < s.Length; j++)
         {
-            var chr = s[j];
-            upper |= char.IsUpper(chr) ? 1 << chr : 0;
-            lower |= char.IsLower(chr) ? 1 << chr : 0;
+            upper |= char.IsUpper(s[j]) ? 1 << s[j] : 0;
+            lower |= char.IsLower(s[j]) ? 1 << s[j] : 0;
 
-            var len = j - i + 1;
-            if ((upper ^ lower) == 0 && len > result.Length)
-                result = s.Substring(i, len);
+            if ((upper ^ lower) == 0 && j - i + 1 > result.Length)
+                result = s.Substring(i, j - i + 1);
         }
 
         return result;
