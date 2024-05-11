@@ -13,6 +13,6 @@ public class Solution
             result &= j == n - 1 || grid[i][j] != grid[i][j + 1];
         }
 
-        return result;        
+        return result;
     }
 }
