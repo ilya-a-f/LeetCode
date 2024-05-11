@@ -1,39 +1,43 @@
 public class MyQueue
 {
-    Stack<int> stackPop = new();
-    Stack<int> stackPush = new();
+    Stack<int> stackIn = new();
+
+    Stack<int> stackOut = new();
 
     public MyQueue() { }
-    
+
     public void Push(int x)
     {
-        stackPush.Push(x);
+        stackIn.Push(x);
     }
-    
+
     public int Pop()
     {
-        if (stackPop.Count == 0)
-            CopyValues();
-
-        return stackPop.Pop();
+        this.CheckStackOut();
+        return stackOut.Pop();
     }
-    
+
     public int Peek()
     {
-        if (stackPop.Count == 0)
-            CopyValues();
-
-        return stackPop.Peek();        
+        this.CheckStackOut();
+        return stackOut.Peek();
     }
-    
+
     public bool Empty()
     {
-        return stackPop.Count == 0 && stackPush.Count == 0;
+        return stackIn.Count == 0 &&
+            stackOut.Count == 0;
     }
 
-    private void CopyValues()
+    private void CheckStackOut()
     {
-        while (stackPush.Any())
-            stackPop.Push(stackPush.Pop());
+        if (stackOut.Count == 0)
+        {
+            while (stackIn.Any())
+            {
+                var value = stackIn.Pop();
+                stackOut.Push(value);
+            }
+        }
     }
 }
