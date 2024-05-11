@@ -4,26 +4,26 @@ public class Solution
     {
         var result = 0;
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var start = 0; start < nums.Length; start++)
         {
-            if (nums[i] % 2 != 0)
+            if (nums[start] % 2 != 0)
                 continue;
 
-            for (var j = i; j < nums.Length; j++)
+            for (var j = start; j < nums.Length; j++)
             {
                 if (nums[j] > threshold)
                 {
-                    i = j;
+                    start = j;
                     break;
                 }
 
-                if (j - 1 >= i && nums[j - 1] % 2 == nums[j] % 2)
+                if (j - 1 >= start && nums[j - 1] % 2 == nums[j] % 2)
                 {
-                    i = j - 1;
+                    start = j - 1;
                     break;
                 }
 
-                result = Math.Max(result, j - i + 1);
+                result = Math.Max(result, j - start + 1);
             }
         }
 
