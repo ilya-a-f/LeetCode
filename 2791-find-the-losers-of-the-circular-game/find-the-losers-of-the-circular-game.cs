@@ -9,6 +9,6 @@ public class Solution
             .TakeWhile(i => friends.Remove(i % n + 1))
             .Count();
 
-        return [..friends];
+        return friends.Order().ToArray();
     }
 }
