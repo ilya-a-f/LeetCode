@@ -2,21 +2,19 @@ public class Solution
 {
     public int AlternatingSubarray(int[] nums)
     {
-        var result = 1;
-        var length = 1;
+        var result = 0;
+        var length = 0;
         int? prev = null;
 
         foreach (var num in nums)
         {
-            var diff = num - prev;
-            if (int.IsEvenInteger(length) && diff == -1)
-                length += 1;
-            else if (int.IsOddInteger(length) && diff == +1)
-                length += 1;
-            else if (diff == 1)
-                length = 2;
-            else
-                length = 1;
+            length = (num - prev) switch
+            {
+                -1 when int.IsEvenInteger(length) => length + 1,
+                +1 when int.IsOddInteger(length) => length + 1,
+                +1 => 2,
+                 _ => 1,
+            };
 
             result = Math.Max(result, length);
             prev = num;
