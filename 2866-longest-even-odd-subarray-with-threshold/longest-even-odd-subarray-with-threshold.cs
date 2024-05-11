@@ -24,6 +24,8 @@ public class Solution
                 }
 
                 result = Math.Max(result, end - start + 1);
+                if (end == nums.Length - 1)
+                    return result;
             }
         }
 
