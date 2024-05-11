@@ -3,7 +3,12 @@ public class Solution
     public int[] CircularGameLosers(int n, int k)
     {
         var winners = new HashSet<int>();
-        for (int turn = 1, i = 0; winners.Add(i % n + 1); i += k * turn++);
+
+        Enumerable.Range(0, int.MaxValue)
+            .Select(turn => k * (turn + 1) * turn / 2)
+            .TakeWhile(i => winners.Add(i % n + 1))
+            .Count();
+
         return Enumerable.Range(1, n).Except(winners).ToArray();
     }
 }
