@@ -9,9 +9,7 @@ public class Solution
             if (int.IsOddInteger(nums[start]))
                 continue;
 
-            var end = start;
-
-            while (end < nums.Length)
+            for (var end = start; end < nums.Length; end++)
             {
                 if (nums[end] > threshold)
                 {
@@ -26,7 +24,11 @@ public class Solution
                 }
 
                 result = Math.Max(result, end - start + 1);
-                end += 1;
+
+                if (end == nums.Length - 1)
+                {
+                    return result;
+                }
             }
         }
 
