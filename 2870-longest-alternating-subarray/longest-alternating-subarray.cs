@@ -4,12 +4,14 @@ public class Solution
     {
         var result = 1;
         var length = 1;
+        int? prev = null;
 
-        foreach (var diff in nums.Skip(1).Zip(nums, (a, b) => a - b))
+        foreach (var num in nums)
         {
-            if (int.IsOddInteger(length) && diff == +1)
+            var diff = num - prev;
+            if (int.IsEvenInteger(length) && diff == -1)
                 length += 1;
-            else if (int.IsEvenInteger(length) && diff == -1)
+            else if (int.IsOddInteger(length) && diff == +1)
                 length += 1;
             else if (diff == 1)
                 length = 2;
@@ -17,6 +19,7 @@ public class Solution
                 length = 1;
 
             result = Math.Max(result, length);
+            prev = num;
         }
 
         return result > 1 ? result : -1;
