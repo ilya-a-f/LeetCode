@@ -5,7 +5,7 @@ public class Solution
         var needExp = 0;
         var needNrg = 0;
 
-        for (var i = 0; i < energy.Length; i++)
+        for (var i = 0; i < experience.Length; i++)
         {
             needExp = Math.Max(needExp, experience[i] - initialExperience + 1);
             needNrg = Math.Max(needNrg, energy[i] - initialEnergy + 1);
