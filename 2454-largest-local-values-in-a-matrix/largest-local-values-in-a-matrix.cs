@@ -3,7 +3,8 @@ public class Solution
     public int[][] LargestLocal(int[][] grid)
     {
         var n = grid.Length - 2;
-        var res = Enumerable.Range(0, n).Select(_ => new int[n]).ToArray();
+        var res = Enumerable.Range(0, n)
+            .Select(_ => new int[n]).ToArray();
 
         for (var i = 0; i < n; i++)
         for (var j = 0; j < n; j++)
