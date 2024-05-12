@@ -2,9 +2,9 @@ public class Solution
 {
     public int[] FindEvenNumbers(int[] digits)
     {
-        var result = new List<int>();
-        Span<int> freq = stackalloc int[10];
+        var result = new List<int>(1000);
 
+        Span<int> freq = stackalloc int[10];
         foreach (var digit in digits)
             ++freq[digit];
 
