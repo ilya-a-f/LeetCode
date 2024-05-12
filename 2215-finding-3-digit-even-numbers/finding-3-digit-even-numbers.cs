@@ -12,8 +12,7 @@ public class Solution
         {
             var good = true;
             Span<int> nums = stackalloc int[10];
-
-            for (int div = n; div > 0; div /= 10)
+            for (int div = n; div > 0 && good; div /= 10)
                 good &= ++nums[div % 10] <= freq[div % 10];
 
             if (good)
