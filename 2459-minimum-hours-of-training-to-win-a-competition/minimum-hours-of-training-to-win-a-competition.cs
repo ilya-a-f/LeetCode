@@ -15,8 +15,6 @@ public class Solution
             curExp += exp;
         }
 
-        //Console.WriteLine($"{minNrg} {minExp}");
-
-        return Math.Max(0, minNrg) + Math.Max(0, minExp);
+        return minNrg + minExp;
     }
 }
