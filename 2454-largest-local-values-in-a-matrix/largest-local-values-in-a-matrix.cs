@@ -9,9 +9,8 @@ public class Solution
         for (var j = 0; j < n; j++)
         for (var x = 0; x < 3; x++)
         for (var y = 0; y < 3; y++)
-        {
-            max[i][j] = Math.Max(max[i][j], grid[i + x][j + y]);
-        }
+            if (max[i][j] < grid[i + x][j + y])
+                max[i][j] = grid[i + x][j + y];
 
         return max;
     }
