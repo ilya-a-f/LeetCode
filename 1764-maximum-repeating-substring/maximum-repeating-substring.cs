@@ -3,12 +3,12 @@ public class Solution
     public int MaxRepeating(string sequence, string word)
     {
         var k = 0;
-        var b = word;
+        var w = word;
 
-        while (sequence.Contains(b))
+        while (sequence.Contains(w))
         {
             k += 1;
-            b += word;
+            w += word;
         }
 
         return k;
