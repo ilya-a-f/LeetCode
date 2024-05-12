@@ -10,14 +10,14 @@ public class Solution
 
         for (var n = 100; n <= 999; n += 2)
         {
-            Span<int> arr = stackalloc int[10];
-            arr[n / 100 % 10]++;
-            arr[n / 10  % 10]++;
-            arr[n / 1   % 10]++;
+            Span<int> nums = stackalloc int[10];
+            nums[n / 100 % 10]++;
+            nums[n / 10  % 10]++;
+            nums[n / 1   % 10]++;
 
             var good = true;
-            for (var i = 0; i < 10; i++)
-                good &= arr[i] <= freq[i];
+            for (var i = 0; i < 10 && good; i++)
+                good &= nums[i] <= freq[i];
 
             if (good)
                 result.Add(n);
