@@ -2,11 +2,13 @@ public class Solution
 {
     public int MinMaxGame(int[] nums)
     {
-        for (var i = nums.Length; i > 1; i /= 2)
-        for (var j = 0; j < i / 2; j++)
+        for (var n = nums.Length; n > 1; n /= 2)
+        for (var i = 0; i < n / 2; i++)
         {
-            Func<int, int, int> func = j % 2 == 0 ? Math.Min : Math.Max;
-            nums[j] = func(nums[j * 2], nums[j * 2 + 1]);
+            var a = nums[i * 2];
+            var b = nums[i * 2 + 1];
+            Func<int, int, int> f = int.IsEvenInteger(i) ? Math.Min : Math.Max;
+            nums[i] = f(a, b);
         }
 
         return nums[0];
