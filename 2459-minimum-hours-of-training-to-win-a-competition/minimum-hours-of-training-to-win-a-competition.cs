@@ -1,16 +1,16 @@
 public class Solution
 {
-    public int MinNumberOfHours(int initialEnergy, int initialExperience, int[] energy, int[] experience)
+    public int MinNumberOfHours(int initNrg, int initExp, int[] nrg, int[] exp)
     {
         var needExp = 0;
         var needNrg = 0;
 
-        for (var i = 0; i < experience.Length; i++)
+        for (var i = 0; i < exp.Length; i++)
         {
-            needExp = Math.Max(needExp, experience[i] - initialExperience + 1);
-            needNrg = Math.Max(needNrg, energy[i] - initialEnergy + 1);
-            initialExperience += experience[i];
-            initialEnergy -= energy[i];
+            needExp = Math.Max(needExp, exp[i] - initExp + 1);
+            needNrg = Math.Max(needNrg, nrg[i] - initNrg + 1);
+            initExp += exp[i];
+            initNrg -= nrg[i];
         }
 
         return needExp + needNrg;
