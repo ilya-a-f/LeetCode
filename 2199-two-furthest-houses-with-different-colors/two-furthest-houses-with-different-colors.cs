@@ -1,6 +1,6 @@
 public class Solution
 {
-    public int MaxDistance(ReadOnlySpan<int> colors)
+    public int MaxDistance(Span<int> colors)
     {
         var i = colors.IndexOfAnyExcept(colors[0]);
         var j = colors.LastIndexOfAnyExcept(colors[0]);
