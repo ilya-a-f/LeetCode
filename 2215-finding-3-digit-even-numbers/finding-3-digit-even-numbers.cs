@@ -2,18 +2,18 @@ public class Solution
 {
     public int[] FindEvenNumbers(int[] digits)
     {
+        var freq = new int[10];
         var result = new List<int>();
-        var dict = digits.GroupBy(d => d)
-            .ToDictionary(gr => gr.Key, gr => gr.Count());
 
-        for (var i = 100; i <= 999; i++)
+        foreach (var digit in digits)
+            freq[digit] += 1;
+
+        for (var i = 100; i <= 999; i += 2)
         {
             var str = i.ToString();
-            
-            if (int.IsEvenInteger(i) &&
-                str.All(chr => str.Count(c => c == chr) <= dict.GetValueOrDefault(chr - '0')))
+            if (str.All(chr => str.Count(c => c == chr) <= freq[chr - '0']))
                 result.Add(i);
-        }        
+        }
 
         return result.ToArray();
     }
