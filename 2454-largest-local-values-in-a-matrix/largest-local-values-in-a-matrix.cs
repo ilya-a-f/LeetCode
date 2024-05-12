@@ -1,13 +1,18 @@
 public class Solution
 {
-    public int[][] LargestLocal(int[][] grid) =>
-        Enumerable.Range(1, grid.Length - 2).Select(row =>
-            Enumerable.Range(1, grid[0].Length - 2).Select(col =>
-                Enumerable.Range(-1, 3).SelectMany(i =>
-                    Enumerable.Range(-1, 3).Select(j =>
-                        grid[row + i][col + j]
-                    )
-                ).Max()
-            ).ToArray()
-        ).ToArray();
+    public int[][] LargestLocal(int[][] grid)
+    {
+        var n = grid.Length - 2;
+        var max = Enumerable.Range(0, n).Select(_ => new int[n]).ToArray();
+
+        for (var i = 0; i < n; i++)
+        for (var j = 0; j < n; j++)
+        for (var x = 0; x < 3; x++)
+        for (var y = 0; y < 3; y++)
+        {
+            max[i][j] = Math.Max(max[i][j], grid[i + x][j + y]);
+        }
+
+        return max;
+    }
 }
