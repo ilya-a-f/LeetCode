@@ -4,12 +4,15 @@ public class Solution
     {
         while (nums.Length > 1)
         {
-            nums = Enumerable.Range(0, nums.Length / 2)
-                .Select(i =>
-                {
-                    Func<int, int, int> f = int.IsEvenInteger(i) ? Math.Min : Math.Max;
-                    return f(nums[i * 2], nums[i * 2 + 1]);
-                }).ToArray();
+            var newNums = new int[nums.Length / 2];
+
+            for (var i = 0; i < newNums.Length; i++)
+            {
+                Func<int, int, int> func = int.IsEvenInteger(i) ? Math.Min : Math.Max;
+                newNums[i] = func(nums[i * 2], nums[i * 2 + 1]);
+            }
+
+            nums = newNums;
         }
 
         return nums[0];
