@@ -1,10 +1,16 @@
 public class Solution
 {
-    public int MaximumStrongPairXor(int[] nums) =>
-    (
-        from num1 in nums
-        from num2 in nums
-        where Math.Abs(num1 - num2) <= Math.Min(num1, num2)
-        select num1 ^ num2
-    ).Max();
+    public int MaximumStrongPairXor(int[] nums)
+    {
+        var result = 0;
+
+        for (var i = 0; i < nums.Length; i++)
+        for (var j = i; j < nums.Length; j++)
+        {
+            if (Math.Abs(nums[i] - nums[j]) <= Math.Min(nums[i], nums[j]))
+                result = Math.Max(result, nums[i] ^ nums[j]);
+        }
+
+        return result;
+    }
 }
