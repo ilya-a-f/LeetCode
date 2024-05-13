@@ -18,7 +18,8 @@ public class Solution
 
         for (var i = 1; i < nums.Length - 1; i++)
         {
-            result = Math.Max(result, 1L * (maxLeft[i - 1] - nums[i]) * maxRight[i + 1]);
+            var value = 1L * (maxLeft[i - 1] - nums[i]) * maxRight[i + 1];
+            result = Math.Max(result, value);
         }
 
         return result;
