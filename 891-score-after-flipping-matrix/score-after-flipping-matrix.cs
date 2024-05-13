@@ -5,7 +5,6 @@ public class Solution
         var result = 0;
         var m = grid.Length;
         var n = grid[0].Length;
-        Span<int> flip = stackalloc int[m];
 
         for (var col = 0; col < n; col++)
         {
@@ -13,18 +12,10 @@ public class Solution
 
             for (var row = 0; row < m; row++)
             {
-                if (col == 0)
-                {
-                    flip[row] = grid[row][col] ^ 1;
-                    sum += 1;
-                }
-                else
-                {
-                    sum += grid[row][col] ^ flip[row];
-                }
+                sum += grid[row][col] ^ grid[row][0];
             }
 
-            result += Math.Max(sum, m - sum) << n - col - 1;
+            result += Math.Max(sum, m - sum) << (n - col - 1);
         }
 
         return result;
