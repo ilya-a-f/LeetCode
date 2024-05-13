@@ -1,14 +1,19 @@
 public class Solution
 {
-    public int CountTime(string time) => time
-        .Select((chr, i) => (i, chr) switch
+    public int CountTime(string time)
+    {
+        var result = (time[0], time[1]) switch
         {
-            (0, '?') when time[1] == '?' => 24,
-            (0, '?') when time[1] != '?' => time[1] <= '3' ? 3 : 2,
-            (1, '?') when time[0] != '?' => time[0] < '2' ? 10 : 4,
-            (3, '?') => 6,
-            (4, '?') => 10,
-            _        => 1,
-        })
-        .Aggregate((a, b) => a * b);
+            ('?',    '?') => 24,
+            ('?', <= '3') => 3,
+            ('?', >= '4') => 2,
+            (<= '1', '?') => 10,
+            (>= '2', '?') => 4,
+                        _ => 1,
+        };
+
+        result *= time[3] == '?' ? 6  : 1;
+        result *= time[4] == '?' ? 10 : 1;
+        return result;
+    }
 }
