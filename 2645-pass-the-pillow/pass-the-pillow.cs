@@ -6,8 +6,8 @@ public class Solution
 
         while (time > 0)
         {
-            for (;i < n && time --> 0; i++);
-            for (;i > 1 && time --> 0; i--);
+            while (i < n && time --> 0) i++;
+            while (i > 1 && time --> 0) i--;
         }
 
         return i;
