@@ -10,31 +10,21 @@ public class Solution
                 FlipRow(row);
 
         for (var col = 0; col < n; col++)
-            if (grid.Sum(row => row[col]) <= m / 2)
+            if (grid.Sum(row => row[col]) < m / 2.0)
                 FlipCol(col);
 
         return grid.Sum(row => row.Aggregate(0, (a, i) => a << 1 | i));
 
         void FlipRow(int row)
         {
-            //Console.WriteLine($"Flip Row={row}");
             for (var i = 0; i < n; i++)
                 grid[row][i] ^= 1;
         }
 
         void FlipCol(int col)
         {
-            //Console.WriteLine($"Flip Col={col}");
-            //PrintGrid();
             for (var i = 0; i < m; i++)
                 grid[i][col] ^= 1;
-        }
-
-        void PrintGrid()
-        {
-            foreach (var row in grid)
-                Console.WriteLine(string.Join(", ", row));
-            Console.WriteLine("===========");
         }
     }
 }
