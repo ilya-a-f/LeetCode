@@ -2,6 +2,7 @@ public class Solution
 {
     public long MaximumTripletValue(int[] nums)
     {
+        var result = 0L;
         var maxLeft = new int[nums.Length]; 
         var maxRight = new int[nums.Length];
 
@@ -14,8 +15,6 @@ public class Solution
             maxLeft[i] = Math.Max(maxLeft[i - 1], nums[i]);
             maxRight[j] = Math.Max(maxRight[j + 1], nums[j]);
         }
-
-        var result = 0L;
 
         for (var i = 1; i < nums.Length - 1; i++)
         {
