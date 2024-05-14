@@ -4,32 +4,26 @@ public class Solution
     {
         var result = 0;
         var n = board.Length;
+        var pawns = new int[4];
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < n; i++, Array.Clear(pawns))
+        for (var j = 0; j < n; j++)
         {
-            var pawns = new int[4];
-
-            for (var j = 0; j < n; j++)
-            {
-                var e = n - j - 1;
-                CheckCell(i, j, ref pawns[0]);
-                CheckCell(i, e, ref pawns[1]);
-                CheckCell(j, i, ref pawns[2]);
-                CheckCell(e, i, ref pawns[3]);
-            }
+            var k = n - j - 1;
+            CheckCell(i, j, ref pawns[0]);
+            CheckCell(i, k, ref pawns[1]);
+            CheckCell(j, i, ref pawns[2]);
+            CheckCell(k, i, ref pawns[3]);
         }
 
         return result;
 
-        void CheckCell(int i, int j, ref int pawn)
+        int CheckCell(int i, int j, ref int pawn) => board[i][j] switch
         {
-            _ = board[i][j] switch
-            {
-                'p' => pawn = 1,
-                'B' => pawn = 0,
-                'R' => result += pawn,
-                '.' => pawn,
-            };
-        }
+            'p' => pawn = 1,
+            'B' => pawn = 0,
+            'R' => result += pawn,
+            '.' => pawn,
+        };
     }
 }
