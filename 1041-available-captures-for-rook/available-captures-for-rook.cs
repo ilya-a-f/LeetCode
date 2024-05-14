@@ -10,20 +10,23 @@ public class Solution
         for (var j = 0; j < n; j++)
         {
             var k = n - j - 1;
-            CheckCell(i, j, ref pawns[0]);
-            CheckCell(i, k, ref pawns[1]);
-            CheckCell(j, i, ref pawns[2]);
-            CheckCell(k, i, ref pawns[3]);
+            CheckCell(0, i, j);
+            CheckCell(1, i, k);
+            CheckCell(2, j, i);
+            CheckCell(3, k, i);
         }
 
         return result;
 
-        int CheckCell(int i, int j, ref int pawn) => board[i][j] switch
+        void CheckCell(int dir, int row, int col)
         {
-            'p' => pawn = 1,
-            'B' => pawn = 0,
-            'R' => result += pawn,
-            '.' => pawn,
-        };
+            var _ = board[row][col] switch
+            {
+                'p' => pawns[dir] = 1,
+                'B' => pawns[dir] = 0,
+                'R' => result += pawns[dir],
+                '.' => pawns[dir],
+            };
+        }
     }
 }
