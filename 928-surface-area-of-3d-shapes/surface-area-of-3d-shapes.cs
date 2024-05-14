@@ -8,21 +8,22 @@ public class Solution
         for (var j = 0; j < grid.Length; j++)
         {
             result += Math.Sign(grid[i][j]) * 2;
-            result += Math.Max(0, grid[i][j] - GetValue(i-1, j));
-            result += Math.Max(0, grid[i][j] - GetValue(i+1, j));
-            result += Math.Max(0, grid[i][j] - GetValue(i, j-1));
-            result += Math.Max(0, grid[i][j] - GetValue(i, j+1));
+            result += GetValue(i, j, -1,  0);
+            result += GetValue(i, j, +1,  0);
+            result += GetValue(i, j,  0, -1);
+            result += GetValue(i, j,  0, +1);
         }
 
         return result;
 
-        int GetValue(int row, int col)
+        int GetValue(int i, int j, int x, int y)
         {
-            if (row < 0 || row >= grid.Length ||
-                col < 0 || col >= grid.Length)
-                return 0;
-            else
-                return grid[row][col];
+            var adj = 0;
+            if (i + x >= 0 && i + x < grid.Length &&
+                j + y >= 0 && j + y < grid.Length)
+                adj = grid[i + x][j + y];
+
+            return Math.Max(0, grid[i][j] - adj);
         }
     }
 }
