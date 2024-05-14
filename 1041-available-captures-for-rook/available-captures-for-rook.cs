@@ -22,9 +22,9 @@ public class Solution
         {
             var _ = board[row][col] switch
             {
-                'p' => pawns[dir] = 1,
-                'B' => pawns[dir] = 0,
                 'R' => result += pawns[dir],
+                'B' => pawns[dir] = 0,
+                'p' => pawns[dir] = 1,
                 '.' => pawns[dir],
             };
         }
