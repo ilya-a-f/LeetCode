@@ -24,10 +24,10 @@ public class Solution
 
         void CheckCell(int i, int j, ref int pawn)
         {
-            _ = board[i][j] switch
+            pawn = board[i][j] switch
             {
-                'p' => pawn = 1,
-                'B' => pawn = 0,
+                'p' => 1,
+                'B' => 0,
                 'R' => result += pawn,
                 '.' => pawn,
             };
