@@ -7,30 +7,29 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            Span<int> pwns = stackalloc int[4];
+            Span<int> pawns = stackalloc int[4];
 
             for (var j = 0; j < n; j++)
             {
                 var e = n - j - 1;
             
-                CheckCell(i, j, ref pwns[0]);
-                CheckCell(i, e, ref pwns[1]);
-                CheckCell(j, i, ref pwns[2]);
-                CheckCell(e, i, ref pwns[3]);
+                CheckCell(i, j, ref pawns[0]);
+                CheckCell(i, e, ref pawns[1]);
+                CheckCell(j, i, ref pawns[2]);
+                CheckCell(e, i, ref pawns[3]);
             }
         }
 
         return result;
 
-        void CheckCell(int i, int j, ref int pwn)
+        void CheckCell(int i, int j, ref int pawn)
         {
-            //Console.WriteLine($"[{i}, {j}] = board[i][j]");
-            var _ = board[i][j] switch
+            _ = board[i][j] switch
             {
-                'p' => pwn = 1,
-                'B' => pwn = 0,
-                'R' => result += pwn,
-                _ => 0,
+                'p' => pawn = 1,
+                'B' => pawn = 0,
+                'R' => result += pawn,
+                '.' => pawn,
             };
         }
     }
