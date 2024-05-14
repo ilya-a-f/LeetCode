@@ -9,7 +9,11 @@ public class Solution
             var num = list[i];
             list.RemoveAt(i);
 
-            if (list.Skip(1).Zip(list).All(p => p.First > p.Second))
+            var inc = true;
+            for (var j = 1; j < list.Count && inc; j++)
+                inc &= list[j - 1] < list[j];
+
+            if (inc)
                 return true;
 
             list.Insert(i, num);
