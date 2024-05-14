@@ -7,12 +7,11 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            Span<int> pawns = stackalloc int[4];
+            var pawns = new int[4];
 
             for (var j = 0; j < n; j++)
             {
                 var e = n - j - 1;
-            
                 CheckCell(i, j, ref pawns[0]);
                 CheckCell(i, e, ref pawns[1]);
                 CheckCell(j, i, ref pawns[2]);
@@ -24,10 +23,10 @@ public class Solution
 
         void CheckCell(int i, int j, ref int pawn)
         {
-            pawn = board[i][j] switch
+            _ = board[i][j] switch
             {
-                'p' => 1,
-                'B' => 0,
+                'p' => pawn = 1,
+                'B' => pawn = 0,
                 'R' => result += pawn,
                 '.' => pawn,
             };
