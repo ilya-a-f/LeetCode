@@ -2,11 +2,11 @@ public class Solution
 {
     public int DistMoney(int money, int children)
     {
-        for (var k = children; k > 0; k--)
+        for (var k = children; k >= 0; k--)
             if (CanDistribute(k))
                 return k;
 
-        return money >= children ? 0 : -1;
+        return -1;
 
         bool CanDistribute(int k) =>
             (money / 8) >= k &&
