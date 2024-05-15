@@ -2,8 +2,15 @@ public class Solution
 {
     Dictionary<int, bool> memo = new();
 
-    public bool DivisorGame(int n) =>
-        memo.ContainsKey(n) ? memo[n] : 
-        memo[n] = Enumerable.Range(1, n - 1)
-            .Any(x => n % x == 0 && !DivisorGame(n - x));
+    public bool DivisorGame(int n)
+    {
+        if (memo.ContainsKey(n))
+            return memo[n];
+
+        for (var x = 1; x < n; x++)
+            if (n % x == 0 && !DivisorGame(n - x))
+                return memo[n] = true;
+
+        return memo[n] = false;
+    }
 }
