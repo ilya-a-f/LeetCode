@@ -7,10 +7,9 @@ public class Solution
         if (memo.ContainsKey(n))
             return memo[n];
 
-        var canWin = false;
-        for (var x = 1; x < n; x++)
-            canWin |= n % x == 0 && DivisorGame(n - x) == false;
-        
+        var canWin = Enumerable.Range(1, n - 1).Any(x =>
+            n % x == 0 && !DivisorGame(n - x));
+
         return memo[n] = canWin;
     }
 }
