@@ -11,8 +11,6 @@ public class Solution
             maxLength = Math.Max(maxLength, curLength);
         }
 
-        //Console.WriteLine(maxLength);
-
-        return maxLength / m + 1 >= k;
+        return maxLength / m >= k - 1;
     }
 }
