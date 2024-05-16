@@ -9,10 +9,10 @@ public class Solution
         {
             result[i] = prices[i];
 
-            while (stack.Any() && prices[stack.Peek()] >= prices[i])
+            while (stack.TryPeek(out var j) && prices[j] >= prices[i])
             {
-                var j = stack.Pop();
                 result[j] -= prices[i];
+                stack.Pop();
             }
 
             stack.Push(i);
