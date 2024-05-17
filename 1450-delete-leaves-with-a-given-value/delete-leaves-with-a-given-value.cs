@@ -1,20 +1,18 @@
 public class Solution
 {
     public TreeNode RemoveLeafNodes(TreeNode root, int target)
-    {
-        Dfs(ref root);
-        return root;
+    {        
+        return Dfs(ref root);
 
-        void Dfs(ref TreeNode root)
+        TreeNode Dfs(ref TreeNode root)
         {
-            if (root != null)
-            {
-                Dfs(ref root.left);
-                Dfs(ref root.right);
+            if (root != null &&
+                Dfs(ref root.left) == null &
+                Dfs(ref root.right) == null &
+                root.val == target)
+                root = null;
 
-                if (root.left == null && root.right == null && root.val == target)
-                    root = null;
-            }
+            return root;
         }
     }
 }
