@@ -1,6 +1,6 @@
 public class Solution
 {
-    int size = 'z' - 'a' + 1;
+    const int size = 'z' - 'a' + 1;
 
     public int CountCharacters(string[] words, string chars)
     {
