@@ -4,12 +4,13 @@ public class Solution
 
     public int RearrangeCharacters(string s, string target)
     {
-        var result = int.MaxValue;
         Span<int> count1 = stackalloc int[size];
         Span<int> count2 = stackalloc int[size];
 
         Count(count1, s);
         Count(count2, target);
+
+        var result = int.MaxValue;
 
         for (var i = 0; i < size; i++)
         {
