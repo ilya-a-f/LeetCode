@@ -12,8 +12,8 @@ public class Solution
         foreach (var word in words)
         {
             Count(wordCount, word);
-            var isGood = true;
 
+            var isGood = true;
             for (var i = 0; i < size && isGood; i++)
                 isGood &= wordCount[i] <= charCount[i];
 
@@ -21,7 +21,7 @@ public class Solution
         }
 
         return result;
-    } 
+    }
 
     public void Count(Span<int> count, string s)
     {
