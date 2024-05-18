@@ -2,7 +2,7 @@ public class Solution
 {
     const int size = 'z' - 'a' + 1;
 
-    public int RearrangeCharacters(string s, string target)
+    public int RearrangeCharacters(ReadOnlySpan<char> s, ReadOnlySpan<char> target)
     {
         Span<int> count1 = stackalloc int[size];
         Span<int> count2 = stackalloc int[size];
@@ -23,7 +23,7 @@ public class Solution
         return result;
     }
 
-    public void Count(Span<int> count, string characters)
+    public void Count(Span<int> count, ReadOnlySpan<char> characters)
     {
         foreach (var c in characters)
             count[c - 'a'] += 1;
