@@ -11,8 +11,8 @@ public class Solution
 
         foreach (var word in words)
         {
-            var isGood = true;
             Count(wordCount, word);
+            var isGood = true;
 
             for (var i = 0; i < size && isGood; i++)
                 isGood &= wordCount[i] <= charCount[i];
