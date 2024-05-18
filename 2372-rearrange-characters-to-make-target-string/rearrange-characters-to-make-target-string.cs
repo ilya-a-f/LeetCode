@@ -4,9 +4,12 @@ public class Solution
 
     public int RearrangeCharacters(string s, string target)
     {
-        var count1 = Count(s);
-        var count2 = Count(target);
         var result = int.MaxValue;
+        Span<int> count1 = stackalloc int[size];
+        Span<int> count2 = stackalloc int[size];
+
+        Count(count1, s);
+        Count(count2, target);
 
         for (var i = 0; i < size; i++)
             if (count2[i] != 0)
@@ -15,13 +18,9 @@ public class Solution
         return result;
     }
 
-    public int[] Count(string characters)
+    public void Count(Span<int> count, string characters)
     {
-        var counter = new int[size];
-
         foreach (var c in characters)
-            counter[c - 'a'] += 1;
-
-        return counter;
+            count[c - 'a'] += 1;
     }
 }
