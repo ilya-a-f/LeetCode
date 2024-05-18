@@ -14,11 +14,10 @@ public class Solution
 
         for (var i = 0; i < size; i++)
         {
-            if (count1[i] == 0 && count2[i] != 0)
-                return 0;
-
             if (count2[i] != 0)
+            {
                 result = Math.Min(result, count1[i] / count2[i]);
+            }
         }
 
         return result;
