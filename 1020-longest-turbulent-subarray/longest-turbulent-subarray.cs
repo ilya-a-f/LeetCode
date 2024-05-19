@@ -10,12 +10,23 @@ public class Solution
 
         for (var i = 1; i < arr.Length; i++)
         {
-            var cur = arr[i];
-            var pre = arr[i - 1];
             var prepre = i >= 2 ? arr[i - 2] : arr[i];
-            var signCur = Math.Sign(cur - pre);
-            var signPre = Math.Sign(pre - prepre);
+            var signCur = Math.Sign(arr[i] - arr[i - 1]);
+            var signPre = Math.Sign(arr[i - 1] - prepre);
 
+            length = (signCur, signPre) switch
+            {
+                (< 0, > 0) or (> 0, < 0) => length + 1,
+                (0, _) => 1,
+                _ => 2,
+            };
+
+            result = Math.Max(result, length);
+        }
+
+        return result;
+
+/*
             if (signCur * signPre == -1)
             {
                 length += 1;
@@ -25,9 +36,10 @@ public class Solution
                 length = signCur == 0 ? 1 : 2;
             }
 
-            result = Math.Max(result, length);
-        }
 
-        return result;
+        }
+    */
+
+        
     }
 }
