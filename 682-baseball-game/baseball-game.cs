@@ -2,23 +2,35 @@ public class Solution
 {
     public int CalPoints(string[] operations)
     {
-        var scores = new List<int>();
+        var result = 0;
+        var stack = new List<int>();
 
         foreach (var operation in operations)
         {
-            if (operation is "D")
-                scores.Add(scores[^1] * 2);
+            switch (operation)
+            {
+                case "D":
+                    stack.Add(stack[^1] * 2);
+                    result += stack[^1];
+                    break;
 
-            if (operation is "+")
-                scores.Add(scores[^1] + scores[^2]);
+                case "+":
+                    stack.Add(stack[^1] + stack[^2]);
+                    result += stack[^1];
+                    break;
 
-            if (operation is "C")
-                scores.RemoveAt(scores.Count - 1);
+                case "C":
+                    result -= stack[^1];
+                    stack.RemoveAt(stack.Count - 1);
+                    break;
 
-            if (int.TryParse(operation, out var x))
-                scores.Add(x);
+                default:
+                    stack.Add(int.Parse(operation));
+                    result += stack[^1];
+                    break;
+            }
         }
 
-        return scores.Sum();
+        return result;
     }
 }
