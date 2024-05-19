@@ -9,50 +9,24 @@ public class Solution
         var length = 1;
         var nums = arr.Prepend(arr[1]);
 
-        foreach (var (f, s, t) in nums.Zip(nums.Skip(1), nums.Skip(2)))
+        for (var i = 1; i < arr.Length; i++)
         {
-            //Console.WriteLine($"f={f}, s={s}, t={t} {Math.Sign(t - s)} {Math.Sign(s - f)}");
-            if (Math.Sign(t - s) * Math.Sign(s - f) == -1)
+            var cur = arr[i];
+            var pre = arr[i - 1];
+            var prepre = i >= 2 ? arr[i - 2] : arr[i];
+            
+            if (Math.Sign(cur - pre) * Math.Sign(pre - prepre) == -1)
             {
                 length += 1;
-                //Console.WriteLine($"length={length}");
             }
             else
             {
-                length = Math.Sign(t - s) == 0 ? 1 : 2;
-                //Console.WriteLine($"else length={length}");
+                length = Math.Sign(cur - pre) == 0 ? 1 : 2;
             }
 
             result = Math.Max(result, length);
         }
 
         return result;
-
-/*
-        var result = 0;
-        var length = 0;
-        int? preSign = null;
-        int? preNum = null;
-
-        foreach (var num in arr)
-        {
-            var curSign = num - preNum;
-            length = (preSign, curSign) switch
-            {
-                (null, null)  => 1,
-                (null, > 0 or < 0) => length + 1,
-                (< 0, > 0)    => length + 1,
-                (> 0, < 0)    => length + 1,
-                (_, not 0)    => 1,
-                _ => 0,
-            };
-
-            result = Math.Max(result, length);
-            preSign = curSign;
-            preNum = num;
-        }
-
-        return result;
-    */
     }
 }
