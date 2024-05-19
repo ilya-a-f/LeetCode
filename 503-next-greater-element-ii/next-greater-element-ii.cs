@@ -9,15 +9,17 @@ public class Solution
 
         for (var i = 0; i < nums.Length * 2; i++)
         {
-            while (stack.TryPeek(out var peek) && nums[peek] < nums[i % n])
+            var curr = i % n;
+
+            while (stack.TryPeek(out var peek) && nums[peek] < nums[curr])
             {
-                var j = stack.Pop();
-                result[j] = nums[i % n];
+                var prev = stack.Pop();
+                result[prev] = nums[curr];
             }
 
-            stack.Push(i % n);
+            stack.Push(curr);
         }
-        
+
         return result;
     }
 }
