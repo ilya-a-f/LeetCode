@@ -2,35 +2,23 @@ public class Solution
 {
     static Dictionary<string, Func<int, int, int>> operators = new()
     {
-        ["+"] = (op1, op2) => op1 + op2,
-        ["-"] = (op1, op2) => op1 - op2,
-        ["*"] = (op1, op2) => op1 * op2,
-        ["/"] = (op1, op2) => op1 / op2,
+        ["+"] = (op1, op2) => op2 + op1,
+        ["-"] = (op1, op2) => op2 - op1,
+        ["*"] = (op1, op2) => op2 * op1,
+        ["/"] = (op1, op2) => op2 / op1,
     };
 
-    public int EvalRPN(string[] tokens)
-    {
-        var stack = new Stack<int>();
-
-        foreach (var token in tokens)
+    public int EvalRPN(string[] tokens) => tokens.Aggregate(
+        seed: new Stack<int>(),
+        func: (stack, token) =>
         {
-            switch (token)
-            {
-                case var opr when operators.ContainsKey(opr):
-                    var fun = operators[opr];
-                    var op2 = stack.Pop();
-                    var op1 = stack.Pop();
-                    var res = fun(op1, op2);
-                    stack.Push(res);
-                    break;
+            if (operators.TryGetValue(token, out var func))
+                stack.Push(func(stack.Pop(), stack.Pop()));
 
-                default:
-                    var num = int.Parse(token);
-                    stack.Push(num);
-                    break;
-            }
-        }
+            if (int.TryParse(token, out var num))
+                stack.Push(num);
 
-        return stack.Pop();
-    }
+            return stack;
+        },
+        resultSelector: stack => stack.Pop());
 }
