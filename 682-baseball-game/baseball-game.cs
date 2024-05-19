@@ -2,8 +2,8 @@ public class Solution
 {
     public int CalPoints(string[] operations)
     {
-        var result = 0;
         var stack = new List<int>();
+        var result = 0;
 
         foreach (var operation in operations)
         {
