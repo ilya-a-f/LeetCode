@@ -2,9 +2,6 @@ public class Solution
 {
     public int MaxTurbulenceSize(int[] arr)
     {
-        if (arr.Length == 1)
-            return 1;
-
         var length = 0;
         var result = 0;
         int? prev = null;
