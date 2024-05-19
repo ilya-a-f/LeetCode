@@ -2,8 +2,8 @@ public class Solution
 {
     public int MaxTurbulenceSize(int[] arr)
     {
-        var length = 0;
-        var result = 0;
+        var length = 1;
+        var result = 1;
         int? prev = null;
 
         for (var i = 1; i < arr.Length; i++)
@@ -13,12 +13,12 @@ public class Solution
             if (curr * prev == -1)
                 length += 1;
             else
-                length = Math.Abs(curr);
+                length = Math.Abs(curr) + 1;
 
             result = Math.Max(result, length);
             prev = curr;
         }
 
-        return result + 1;
+        return result;
     }
 }
