@@ -5,13 +5,13 @@ public class Solution
         if (arr.Length == 1)
             return 1;
 
-        var length = Math.Abs(Math.Sign(arr[0] - arr[1]));
-        var result = length;
+        var length = 0;
+        var result = 0;
+        int? prev = null;
 
-        for (var i = 2; i < arr.Length; i++)
+        for (var i = 1; i < arr.Length; i++)
         {
-            var curr = Math.Sign(arr[i - 0] - arr[i - 1]);
-            var prev = Math.Sign(arr[i - 1] - arr[i - 2]);
+            var curr = Math.Sign(arr[i] - arr[i - 1]);
 
             if (curr * prev == -1)
                 length += 1;
@@ -19,6 +19,7 @@ public class Solution
                 length = Math.Abs(curr);
 
             result = Math.Max(result, length);
+            prev = curr;
         }
 
         return result + 1;
