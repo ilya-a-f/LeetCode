@@ -1,5 +1,13 @@
 public class Solution
 {
+    static Dictionary<string, Func<int, int, int>> operators = new()
+    {
+        ["+"] = (op1, op2) => op1 + op2,
+        ["-"] = (op1, op2) => op1 - op2,
+        ["*"] = (op1, op2) => op1 * op2,
+        ["/"] = (op1, op2) => op1 / op2,
+    };
+
     public int EvalRPN(string[] tokens)
     {
         var stack = new Stack<int>();
@@ -8,44 +16,18 @@ public class Solution
         {
             switch (token)
             {
-                case "+":
-                {
-                    var op1 = stack.Pop();
+                case "+" or "-" or "*" or "/":
+                    var opr = operators[token];
                     var op2 = stack.Pop();
-                    stack.Push(op1 + op2);
-                    break;
-                }
-
-                case "-":
-                {
                     var op1 = stack.Pop();
-                    var op2 = stack.Pop();
-                    stack.Push(op2 - op1);
+                    var res = opr(op1, op2);
+                    stack.Push(res);
                     break;
-                }
-
-                case "*":
-                {
-                    var op1 = stack.Pop();
-                    var op2 = stack.Pop();
-                    stack.Push(op1 * op2);
-                    break;
-                }
-
-                case "/":
-                {
-                    var op1 = stack.Pop();
-                    var op2 = stack.Pop();
-                    stack.Push(op2 / op1);
-                    break;
-                }
 
                 default:
-                {
-                    var value = int.Parse(token);
-                    stack.Push(value);
+                    var num = int.Parse(token);
+                    stack.Push(num);
                     break;
-                }
             }
         }
 
