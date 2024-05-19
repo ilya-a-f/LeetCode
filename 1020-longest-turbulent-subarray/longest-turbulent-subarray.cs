@@ -5,7 +5,7 @@ public class Solution
         if (arr.Length == 1)
             return 1;
 
-        var length = arr[0] == arr[1] ? 0 : 1;
+        var length = Math.Abs(Math.Sign(arr[0] - arr[1]));
         var result = length;
 
         for (var i = 2; i < arr.Length; i++)
@@ -16,7 +16,7 @@ public class Solution
             if (curr * prev == -1)
                 length += 1;
             else
-                length = curr == 0 ? 0 : 1;
+                length = Math.Abs(curr);
 
             result = Math.Max(result, length);
         }
