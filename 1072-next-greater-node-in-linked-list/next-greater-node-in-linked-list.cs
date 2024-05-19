@@ -13,7 +13,7 @@ public class Solution
                 answer[prev] = val;
             }
 
-            answer.Insert(index, 0);
+            answer.Add(0);
             stack.Push((val, index));
         }
 
