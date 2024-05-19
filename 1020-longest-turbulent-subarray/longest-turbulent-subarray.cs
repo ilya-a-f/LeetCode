@@ -7,26 +7,21 @@ public class Solution
 
         var result = 1;
         var length = 1;
+        var nums = arr.Prepend(arr[1]);
 
-        for (var i = 1; i < arr.Length; i++)
+        foreach (var (curr, pre1, pre2) in nums.Skip(2).Zip(nums.Skip(1), nums))
         {
-            var prepre = i >= 2 ? arr[i - 2] : arr[i];
-            var signCur = Math.Sign(arr[i] - arr[i - 1]);
-            var signPre = Math.Sign(arr[i - 1] - prepre);
+            var curSign = Math.Sign(curr - pre1);
+            var preSign = Math.Sign(pre1 - pre2);
 
-            if (signCur * signPre == -1)
-            {
+            if (curSign * preSign == -1)
                 length += 1;
-            }
             else
-            {
-                length = signCur == 0 ? 1 : 2;
-            }
+                length = curSign == 0 ? 1 : 2;
 
             result = Math.Max(result, length);
         }
 
         return result;
-        
     }
 }
