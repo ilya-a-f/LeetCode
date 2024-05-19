@@ -1,6 +1,6 @@
 public class Solution
 {
-    Dictionary<int, bool> memo = new();
+    static Dictionary<int, bool> memo = new();
 
     public bool DivisorGame(int n)
     {
