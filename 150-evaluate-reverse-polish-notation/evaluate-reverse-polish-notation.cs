@@ -16,11 +16,11 @@ public class Solution
         {
             switch (token)
             {
-                case "+" or "-" or "*" or "/":
-                    var opr = operators[token];
+                case var opr when operators.ContainsKey(opr):
+                    var fun = operators[opr];
                     var op2 = stack.Pop();
                     var op1 = stack.Pop();
-                    var res = opr(op1, op2);
+                    var res = fun(op1, op2);
                     stack.Push(res);
                     break;
 
