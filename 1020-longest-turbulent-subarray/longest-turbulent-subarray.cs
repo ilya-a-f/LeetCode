@@ -10,7 +10,7 @@ public class Solution
         {
             var curr = Math.Sign(arr[i] - arr[i - 1]);
 
-            if (curr * prev == -1)
+            if (curr > 0 && prev < 0 || curr < 0 && prev > 0)
                 length += 1;
             else
                 length = Math.Abs(curr) + 1;
