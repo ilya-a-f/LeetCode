@@ -7,7 +7,7 @@ public class Solution
         if (memo.ContainsKey(n))
             return memo[n];
 
-        for (var x = 1; x * x < n; x++)
+        for (var x = 1; x < n; x++)
             if (n % x == 0 && !DivisorGame(n - x))
                 return memo[n] = true;
 
