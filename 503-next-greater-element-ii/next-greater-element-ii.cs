@@ -7,7 +7,7 @@ public class Solution
         var result = new int[nums.Length];
         Array.Fill(result, -1);
 
-        for (var i = 0; i < nums.Length * 2; i++)
+        for (var i = 0; i < n * 2; i++)
         {
             var curr = i % n;
 
