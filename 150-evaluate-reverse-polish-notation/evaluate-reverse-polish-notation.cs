@@ -14,9 +14,8 @@ public class Solution
         {
             if (operators.TryGetValue(token, out var func))
                 stack.Push(func(stack.Pop(), stack.Pop()));
-
-            if (int.TryParse(token, out var num))
-                stack.Push(num);
+            else
+                stack.Push(int.Parse(token));
 
             return stack;
         },
