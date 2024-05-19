@@ -1,26 +1,28 @@
+using ValueIndex = (int value, int index);
+
 public class Solution
 {
     public int[] NextLargerNodes(ListNode head)
     {
-        var stack = new Stack<(int val, int index)>();
+        var stack = new Stack<ValueIndex>();
         var answer = new List<int>();
 
-        foreach (var (val, index) in Enumerate(head))
+        foreach (var curr in Enumerate(head))
         {
-            while (stack.TryPeek(out var peek) && peek.val < val)
+            while (stack.TryPeek(out var peek) && peek.value < curr.value)
             {
-                (_, var prev) = stack.Pop();
-                answer[prev] = val;
+                var prev = stack.Pop();
+                answer[prev.index] = curr.value;
             }
 
             answer.Add(0);
-            stack.Push((val, index));
+            stack.Push(curr);
         }
 
         return answer.ToArray();
     }
 
-    public IEnumerable<(int val, int index)> Enumerate(ListNode head)
+    public IEnumerable<ValueIndex> Enumerate(ListNode head)
     {
         var index = 0;
         for (var node = head; node != null; node = node.next)
