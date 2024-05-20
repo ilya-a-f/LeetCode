@@ -2,6 +2,7 @@ public class Solution
 {
     public int PassThePillow(int n, int time)
     {
+        time %= 2 * (n - 1);
         var i = 1;
 
         while (time > 0)
