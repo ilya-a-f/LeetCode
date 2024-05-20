@@ -4,10 +4,11 @@ public class Solution
     {
         var result = 0;
         var values = new List<(int index, int value)>();
+        values.Add((0, nums[0]));
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 1; i < nums.Length; i++)
         {
-            if (values.Count == 0 || nums[i] < values[^1].value)
+            if (values[^1].value > nums[i])
             {
                 values.Add((i, nums[i]));
             }
@@ -28,8 +29,8 @@ public class Solution
             while (left < right)
             {
                 var mid = left + (right - left) / 2;
-                var val = values[mid].value;
-                if (val <= num)
+
+                if (values[mid].value <= num)
                     right = mid;
                 else
                     left = mid + 1;
