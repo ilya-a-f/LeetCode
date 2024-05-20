@@ -1,11 +1,9 @@
-using IndexValue = (int index, int value);
-
 public class Solution
 {
     public int MaxWidthRamp(int[] nums)
     {
         var result = 0;
-        var values = new List<IndexValue>();
+        var values = new List<(int index, int value)>();
 
         for (var i = 0; i < nums.Length; i++)
         {
