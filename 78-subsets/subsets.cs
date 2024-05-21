@@ -4,7 +4,7 @@ public class Solution
     {
         var result = new List<IList<int>>();
 
-        for (var i = 0; i < 1 << nums.Length; i++)
+        for (var i = 0; i < (1 << nums.Length); i++)
         {
             result.Add(new List<int>());
 
