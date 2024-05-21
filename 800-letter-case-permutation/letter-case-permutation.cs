@@ -5,12 +5,14 @@ public class Solution
         var result = new List<string>([string.Empty]);
 
         foreach (var c in s)
+        {
             result = result
-                .SelectMany(res =>
+                .SelectMany(r =>
                     char.IsLetter(c) ?
-                        new[] { res + char.ToLower(c), res + char.ToUpper(c) } :
-                        new[] { res + c })
+                        new[] { r + char.ToLower(c), r + char.ToUpper(c) } :
+                        new[] { r + c })
                 .ToList();
+        }
 
         return result;
     }
