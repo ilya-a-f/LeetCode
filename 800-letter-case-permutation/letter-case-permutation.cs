@@ -2,25 +2,20 @@ public class Solution
 {
     public IList<string> LetterCasePermutation(string s)
     {
-        var result = new List<StringBuilder>();
-        result.Add(new StringBuilder());
+        var result = new List<string>();
+        result.Add(string.Empty);
 
         foreach (var c in s)
-        foreach (var r in result.ToList())
         {
-            if (!char.IsLetter(c))
-                r.Append(c);
-            else
+            result = result.SelectMany(res =>
             {
-                var b = new StringBuilder();
-                b.Append(r);
-                b.Append(char.ToLower(c));
-                result.Add(b);
-
-                r.Append(char.ToUpper(c));
-            }
+                if (!char.IsLetter(c))
+                    return new[] { res + c };
+                else
+                    return new[] { res + char.ToLower(c), res + char.ToUpper(c) };
+            }).ToList();
         }
 
-        return result.Select(b => b.ToString()).ToList();
+        return result;
     }
 }
