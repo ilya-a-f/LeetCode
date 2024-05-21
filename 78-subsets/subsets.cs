@@ -2,7 +2,8 @@ public class Solution
 {
     public IList<IList<int>> Subsets(int[] nums)
     {
-        var result = new List<IList<int>>(1 << nums.Length);
+        var total = 1 << nums.Length;
+        var result = new List<IList<int>>(total);
         result.Add([]);
 
         for (var i = 0; i < nums.Length; i++)
