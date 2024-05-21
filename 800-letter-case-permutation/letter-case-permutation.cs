@@ -7,13 +7,12 @@ public class Solution
 
         foreach (var c in s)
         {
-            result = result.SelectMany(res =>
-            {
-                if (!char.IsLetter(c))
-                    return new[] { res + c };
-                else
-                    return new[] { res + char.ToLower(c), res + char.ToUpper(c) };
-            }).ToList();
+            result = result
+                .SelectMany(res =>
+                    char.IsLetter(c) ?
+                        new[] { res + char.ToLower(c), res + char.ToUpper(c) } :
+                        new[] { res + c })
+                .ToList();
         }
 
         return result;
