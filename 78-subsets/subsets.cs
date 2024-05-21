@@ -6,11 +6,13 @@ public class Solution
 
         for (var i = 0; i < (1 << nums.Length); i++)
         {
-            result.Add(new List<int>());
+            var subset = new List<int>();
 
             for (var j = 0; j < nums.Length; j++)
                 if ((i & (1 << j)) != 0)
-                    result[^1].Add(nums[j]);
+                    subset.Add(nums[j]);
+
+            result.Add(subset);
         }
 
         return result;
