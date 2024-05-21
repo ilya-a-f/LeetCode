@@ -2,12 +2,12 @@ public class Solution
 {
     public IList<IList<int>> Subsets(int[] nums)
     {
-        var result = new List<IList<int>>([[]]);
-        //result.Add([]);
+        var result = new List<IList<int>>();
+        result.Add([]);
 
         foreach (var num in nums)
-        foreach (var res in result.ToList())
-            result.Add([num, ..res]);
+        for (var i = result.Count - 1; i >= 0; i--)
+            result.Add([num, ..result[i]]);
 
         return result;
     }
