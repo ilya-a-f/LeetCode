@@ -1,8 +1,5 @@
 public class Solution
 {
-    private static List<int> subtracts =
-        new(Enumerable.Range(1, 1000).Where(IsPrime).Prepend(0));
-
     public bool PrimeSubOperation(int[] nums)
     {
         var prev = 0;
@@ -20,7 +17,10 @@ public class Solution
         return true;
     }
 
-    static bool IsPrime(int num)
+    private static List<int> subtracts =
+        new(Enumerable.Range(1, 1000).Where(IsPrime).Prepend(0));
+
+    private static bool IsPrime(int num)
     {
         if (num <= 1)
             return false;
