@@ -7,7 +7,7 @@ public class Solution
 
         foreach (var num in nums)
         for (var i = result.Count - 1; i >= 0; i--)
-            result.Add([num, ..result[i]]);
+            result.Add([..result[i], num]);
 
         return result;
     }
