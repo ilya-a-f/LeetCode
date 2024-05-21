@@ -7,7 +7,7 @@ public class Solution
 
         foreach (var num in nums)
         foreach (var res in result.ToList())
-            result.Add([..res, num]);
+            result.Add([num, ..res]);
 
         return result;
     }
