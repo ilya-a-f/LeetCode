@@ -1,6 +1,7 @@
 public class Solution
 {
-    static List<int> primes = new(Enumerable.Range(0, 1000).Where(IsPrimeOrZero));
+    private static List<int> subtracts =
+        new(Enumerable.Range(1, 1000).Where(IsPrime).Prepend(0));
 
     public bool PrimeSubOperation(int[] nums)
     {
@@ -8,24 +9,26 @@ public class Solution
 
         foreach (var num in nums)
         {
-            Console.WriteLine(num);
-            if (num <= prev)
+            if (prev >= num)
                 return false;
 
-            var index = primes.BinarySearch(num - prev);
+            var index = subtracts.BinarySearch(num - prev);
             index = index < 0 ? ~index : index;
-            prev = num - primes[index - 1];
+            prev = num - subtracts[index - 1];
         }
 
         return true;
     }
 
-    static bool IsPrimeOrZero(int num)
+    static bool IsPrime(int num)
     {
+        if (num <= 1)
+            return false;
+
         for (var i = 2; i <= (int)Math.Sqrt(num); i++)
             if (num % i == 0)
                 return false;
 
-        return num != 1;
+        return true;
     }
 }
