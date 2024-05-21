@@ -6,7 +6,7 @@ public class Solution
         var result = new List<IList<int>>(total);
         result.Add([]);
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = nums.Length - 1; i >= 0; i--)
         for (var j = result.Count - 1; j >= 0; j--)
             result.Add([..result[j], nums[i]]);
 
