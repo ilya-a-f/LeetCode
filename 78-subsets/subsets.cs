@@ -5,9 +5,9 @@ public class Solution
         var result = new List<IList<int>>();
         result.Add([]);
 
-        foreach (var num in nums)
-        for (var i = result.Count - 1; i >= 0; i--)
-            result.Add([..result[i], num]);
+        for (var i = 0; i < nums.Length; i++)
+        for (var j = result.Count - 1; j >= 0; j--)
+            result.Add([..result[j], nums[i]]);
 
         return result;
     }
