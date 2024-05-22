@@ -2,22 +2,22 @@ public class Solution
 {
     public int CountNodes(TreeNode root)
     {
-        var left = 0;
-        var right = int.MaxValue;
+        var min = 0;
+        var max = int.MaxValue;
         var dummy = new TreeNode { val = int.MinValue, right = root };
 
-        while (left < right)
+        while (min < max)
         {
-            var mid = left + (right - left) / 2;
+            var mid = min + (max - min) / 2;
             var path = Convert.ToString(mid, 2).TrimStart('0');
 
             if (CheckNodeExists(dummy, path))
-                left = mid + 1;
+                min = mid + 1;
             else
-                right = mid;
+                max = mid;
         }
 
-        return left - 1;
+        return min - 1;
     }
 
     public bool CheckNodeExists(TreeNode root, ReadOnlySpan<char> path) =>
