@@ -18,13 +18,13 @@ public class Solution
         }
 
         return left - 1;
-
-        bool CheckNodeExists(string path, TreeNode root) => (path, root) switch
-        {
-            ([], _) => root != null,
-            (_, null) => false,
-            (['0', ..], _) => CheckNodeExists(path[1..], root.left),
-            (['1', ..], _) => CheckNodeExists(path[1..], root.right),
-        };
     }
+
+    public bool CheckNodeExists(string path, TreeNode root) => (path, root) switch
+    {
+        (_, null) => false,
+        ([], _) => root != null,
+        (['0', ..], _) => CheckNodeExists(path[1..], root.left),
+        (['1', ..], _) => CheckNodeExists(path[1..], root.right),
+    };
 }
