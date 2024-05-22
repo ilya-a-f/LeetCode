@@ -20,7 +20,7 @@ public class Solution
         return left - 1;
     }
 
-    public bool CheckNodeExists(TreeNode root, string path) =>
+    public bool CheckNodeExists(TreeNode root, ReadOnlySpan<char> path) =>
         root == null ? false : path switch
         {
             [       ] => true,
