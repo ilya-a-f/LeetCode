@@ -4,14 +4,14 @@ public class Solution
     {
         var left = 0;
         var right = int.MaxValue;
-        var dummy = new TreeNode { val = -1, right = root };
+        var dummy = new TreeNode { val = int.MinValue, right = root };
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
             var path = Convert.ToString(mid, 2).TrimStart('0');
 
-            if (CheckNodeExists(path, dummy))
+            if (CheckNodeExists(dummy, path))
                 left = mid + 1;
             else
                 right = mid;
@@ -20,11 +20,11 @@ public class Solution
         return left - 1;
     }
 
-    public bool CheckNodeExists(string path, TreeNode root) => (path, root) switch
-    {
-        (_, null) => false,
-        ([], _) => root != null,
-        (['0', ..], _) => CheckNodeExists(path[1..], root.left),
-        (['1', ..], _) => CheckNodeExists(path[1..], root.right),
-    };
+    public bool CheckNodeExists(TreeNode root, string path) =>
+        root == null ? false : path switch
+        {
+            [       ] => true,
+            ['0', ..] => CheckNodeExists(root.left, path[1..]),
+            ['1', ..] => CheckNodeExists(root.right, path[1..]),
+        };
 }
