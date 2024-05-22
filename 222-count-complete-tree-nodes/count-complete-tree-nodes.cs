@@ -2,16 +2,15 @@ public class Solution
 {
     public int CountNodes(TreeNode root)
     {
-        // Constraints
-        var min = 0;
-        var max = 50_000;
+        var min = 1;
+        var max = int.MaxValue;
 
         var dummy = new TreeNode(int.MinValue, null, root);
 
         while (min < max)
         {
             var mid = min + (max - min) / 2;
-            var path = Convert.ToString(mid, 2).TrimStart('0');
+            var path = Convert.ToString(mid, 2);
 
             if (CheckNodeExists(dummy, path))
                 min = mid + 1;
@@ -23,7 +22,7 @@ public class Solution
     }
 
     public bool CheckNodeExists(TreeNode root, ReadOnlySpan<char> path) =>
-        root == null ? false : path switch
+        root != null && path switch
         {
             [       ] => true,
             ['0', ..] => CheckNodeExists(root.left, path[1..]),
