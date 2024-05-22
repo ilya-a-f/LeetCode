@@ -4,7 +4,6 @@ public class Solution
     {
         var min = 1;
         var max = int.MaxValue;
-
         var dummy = new TreeNode(int.MinValue, null, root);
 
         while (min < max)
@@ -21,11 +20,13 @@ public class Solution
         return min - 1;
     }
 
-    public bool CheckNodeExists(TreeNode root, ReadOnlySpan<char> path) =>
-        root != null && path switch
+    public bool CheckNodeExists(TreeNode root, ReadOnlySpan<char> path)
+    {
+        return root != null && path switch
         {
             [       ] => true,
             ['0', ..] => CheckNodeExists(root.left, path[1..]),
             ['1', ..] => CheckNodeExists(root.right, path[1..]),
         };
+    }
 }
