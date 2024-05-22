@@ -2,9 +2,11 @@ public class Solution
 {
     public int CountNodes(TreeNode root)
     {
+        // Constraints
         var min = 0;
-        var max = int.MaxValue;
-        var dummy = new TreeNode { val = int.MinValue, right = root };
+        var max = 50_000;
+
+        var dummy = new TreeNode(int.MinValue, null, root);
 
         while (min < max)
         {
