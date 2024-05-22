@@ -20,13 +20,13 @@ public class Solution
         return min - 1;
     }
 
-    public bool CheckNodeExists(TreeNode root, ReadOnlySpan<char> path)
+    public bool CheckNodeExists(TreeNode node, ReadOnlySpan<char> path)
     {
-        return root != null && path switch
+        return node != null && path switch
         {
             [       ] => true,
-            ['0', ..] => CheckNodeExists(root.left, path[1..]),
-            ['1', ..] => CheckNodeExists(root.right, path[1..]),
+            ['0', ..] => CheckNodeExists(node.left, path[1..]),
+            ['1', ..] => CheckNodeExists(node.right, path[1..]),
         };
     }
 }
