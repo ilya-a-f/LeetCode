@@ -9,9 +9,9 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var path = Convert.ToString(mid, 2).TrimStart('0').AsSpan();
+            var path = Convert.ToString(mid, 2).TrimStart('0');
 
-            if (CheckNodeExists(dummy, path))
+            if (CheckNodeExists(path, dummy))
                 left = mid + 1;
             else
                 right = mid;
@@ -19,20 +19,12 @@ public class Solution
 
         return left - 1;
 
-        bool CheckNodeExists(TreeNode root, ReadOnlySpan<char> path)
+        bool CheckNodeExists(string path, TreeNode root) => (path, root) switch
         {
-            if (path.IsEmpty)
-            {
-                return root != null;
-            }
-            else if (root == null)
-            {
-                return false;
-            }
-            else if (path[0] == '0')
-                return CheckNodeExists(root.left, path[1..]);
-            else
-                return CheckNodeExists(root.right, path[1..]);
-        }
+            ([], _) => root != null,
+            (_, null) => false,
+            (['0', ..], _) => CheckNodeExists(path[1..], root.left),
+            (['1', ..], _) => CheckNodeExists(path[1..], root.right),
+        };
     }
 }
