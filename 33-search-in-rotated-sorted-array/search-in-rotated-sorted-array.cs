@@ -8,10 +8,10 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var midBeforePivot = nums[mid] >= nums[0];
             var tgtBeforePivot = target >= nums[0];
-            var cond1 = midBeforePivot == tgtBeforePivot && nums[mid] < target;
-            var cond2 = midBeforePivot != tgtBeforePivot && midBeforePivot;
+            var midBeforePivot = nums[mid] >= nums[0];
+            var cond1 = midBeforePivot != tgtBeforePivot && midBeforePivot;
+            var cond2 = midBeforePivot == tgtBeforePivot && target > nums[mid];
 
             if (cond1 || cond2)
                 left = mid + 1;
