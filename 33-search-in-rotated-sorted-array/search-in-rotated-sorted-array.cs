@@ -4,20 +4,16 @@ public class Solution
     {
         var left = 0;
         var right = nums.Length;
-        var first = nums[0];
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var num = nums[mid];
-            var numInLeft = num >= first;
-            var tgtInLeft = target >= first;
-            var res = numInLeft == tgtInLeft && num < target || numInLeft != tgtInLeft && numInLeft;
+            var midBeforePivot = nums[mid] >= nums[0];
+            var tgtBeforePivot = target >= nums[0];
+            var cond1 = midBeforePivot == tgtBeforePivot && nums[mid] < target;
+            var cond2 = midBeforePivot != tgtBeforePivot && midBeforePivot;
 
-            //Console.WriteLine($"left={left} right={right} mid={mid} num={num} numInLeft={numInLeft} tgtInLeft={tgtInLeft} res={res}");
-
-
-            if (res)
+            if (cond1 || cond2)
                 left = mid + 1;
             else
                 right = mid;
