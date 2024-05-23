@@ -8,8 +8,9 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
+            var num = nums[mid];
 
-            if (nums[mid] >= nums[0] && nums[mid] > nums[^1])
+            if (num >= nums[0] && num > nums[^1])
                 left = mid + 1;
             else
                 right = mid;
