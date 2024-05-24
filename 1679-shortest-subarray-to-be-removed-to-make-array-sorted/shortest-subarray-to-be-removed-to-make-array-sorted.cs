@@ -19,7 +19,8 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            if (TryRemoveLength(mid))
+
+            if (TryRemoveSubarray(mid))
                 right = mid;
             else
                 left = mid + 1;
@@ -27,18 +28,18 @@ public class Solution
 
         return left;
 
-        bool TryRemoveLength(int len)
+        bool TryRemoveSubarray(int length)
         {
-            var last = arr.Length - len - 1;
-            var first = len;
             var result = false;
+            var first = length;
+            var last = arr.Length - length - 1;
 
-            result |= prefix[last] || suffix[first];
+            result |= suffix[first] || prefix[last];
 
-            for (var i = 0; i < last && !result; i++)
+            for (var i = 0; !result && i < last; i++)
             {
                 var end = i;
-                var beg = i + len + 1;
+                var beg = i + length + 1;
                 result |= prefix[end] && suffix[beg] && arr[end] <= arr[beg];
             }
 
