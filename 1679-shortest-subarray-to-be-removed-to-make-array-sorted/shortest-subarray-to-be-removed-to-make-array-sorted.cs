@@ -2,7 +2,8 @@ public class Solution
 {
     public int FindLengthOfShortestSubarray(int[] arr)
     {
-        var (prefix, suffix) = GetAffixes();
+        var prefix = GetPrefixLength();
+        var suffix = GetSuffixLength();
 
         var left = 0;
         var right = arr.Length;
@@ -10,8 +11,11 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
+            //Console.WriteLine($"Trying length={mid} pre={prefix} suf={suffix}");
+            var res = TryRemoveSubarray(mid);
+            //Console.WriteLine($"Result length={mid} : {res}");
 
-            if (TryRemoveSubarray(mid))
+            if (res)
                 right = mid;
             else
                 left = mid + 1;
@@ -21,37 +25,36 @@ public class Solution
 
         bool TryRemoveSubarray(int length)
         {
-            var result = false;
-            var first = length;
-            var last = arr.Length - length - 1;
+            if (length + suffix >= arr.Length ||
+                length + prefix >= arr.Length)
+                return true;
 
-            result |= suffix[first] || prefix[last];
-
-            for (var i = 0; !result && i < last; i++)
+            for (int i = 0, j = length + 1; j < arr.Length; i++, j++)
             {
-                var end = i;
-                var beg = i + length + 1;
-                result |= prefix[end] && suffix[beg] && arr[end] <= arr[beg];
+                //Console.WriteLine($"i={i} j={j} ? {arr.Length - suffix}");
+                if (i < prefix && j >= arr.Length - suffix && arr[i] <= arr[j])
+                    return true;
             }
 
-            return result;
+            return false;
         }
 
-        (bool[] prefix, bool[] suffix) GetAffixes()
+        int GetPrefixLength()
         {
-            var prefix = new bool[arr.Length];
-            var suffix = new bool[arr.Length];
-
-            prefix[0] = suffix[^1] = true;
-
             for (var i = 1; i < arr.Length; i++)
-            {
-                var j = arr.Length - i - 1;
-                prefix[i] = prefix[i - 1] && arr[i] >= arr[i - 1];
-                suffix[j] = suffix[j + 1] && arr[j] <= arr[j + 1];
-            }
+                if (arr[i - 1] > arr[i])
+                    return i;
 
-            return (prefix, suffix);
+            return arr.Length;
+        }
+
+        int GetSuffixLength()
+        {    
+            for (var i = 1; i < arr.Length; i++)
+                if (arr[^(i + 1)] > arr[^i])
+                    return i;
+
+            return arr.Length;
         }
     }
 }
