@@ -2,31 +2,31 @@ public class Solution
 {
     public int FindLengthOfShortestSubarray(int[] arr)
     {
-        var left = 1;
-        while (left < arr.Length && arr[left - 1] <= arr[left])
-            left += 1;
+        var beg = 1;
+        while (beg < arr.Length && arr[beg - 1] <= arr[beg])
+            beg += 1;
 
-        var right = arr.Length - 1;
-        while (right > 0 && arr[right - 1] <= arr[right])
-            right -= 1;
+        var end = arr.Length - 1;
+        while (end > 0 && arr[end - 1] <= arr[end])
+            end -= 1;
 
-        if (left == arr.Length)
+        if (end == 0 || beg == arr.Length)
             return 0;
 
-        var result = right;
+        var result = end;
 
-        for (var i = 0; i < left; i++)
+        for (var i = 0; i < beg; i++)
         {
-            var index = FindIndex(arr, right, arr[i]);
+            var index = FindIndex(arr, arr[i], end);
             result = Math.Min(result, index - i - 1);
         }
 
         return result;
     }
 
-    public int FindIndex(int[] arr, int start, int target)
+    public int FindIndex(int[] arr, int target, int from)
     {
-        var left = start;
+        var left = from;
         var right = arr.Length;
 
         while (left < right)
