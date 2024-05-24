@@ -2,9 +2,13 @@ public class Solution
 {
     public int MaxScoreWords(string[] words, char[] letters, int[] score)
     {
-        var result = 0;
+        var count = Count(letters); 
+        return GetWordsSubsets(words).Max(s => CalcScore(s, count, score));
+    }
+
+    public IEnumerable<string> GetWordsSubsets(string[] words)
+    {
         var buffer = new StringBuilder();
-        var count = Count(letters);
 
         for (var wordset = 0; wordset < 1 << words.Length; wordset++)
         {
@@ -13,20 +17,17 @@ public class Solution
             for (var i = 0; i < words.Length; i++)
                 if ((wordset & (1 << i)) != 0)
                     buffer.Append(words[i]);
-            
-            var currentScore = CalcScore(buffer.ToString(), count, score);
-            result = Math.Max(result, currentScore);
+
+            yield return buffer.ToString();
         }
-        
-        return result;
     }
 
-    public int CalcScore(string str, int[] count, int[] score)
+    public int CalcScore(string s, int[] count, int[] score)
     {
         var currentScore = 0;
         var currentCount = count.ToArray();
 
-        foreach (var c in str)
+        foreach (var c in s)
         {
             var f = currentCount[c - 'a'] -= 1;
             if (f < 0)
