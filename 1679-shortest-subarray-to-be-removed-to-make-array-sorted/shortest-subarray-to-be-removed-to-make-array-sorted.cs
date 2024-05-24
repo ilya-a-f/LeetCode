@@ -2,16 +2,7 @@ public class Solution
 {
     public int FindLengthOfShortestSubarray(int[] arr)
     {
-        var prefix = new bool[arr.Length];
-        var suffix = new bool[arr.Length];
-        prefix[0] = suffix[^1] = true;
-
-        for (var i = 1; i < arr.Length; i++)
-        {
-            var j = arr.Length - i - 1;
-            prefix[i] = prefix[i - 1] && arr[i] >= arr[i - 1];
-            suffix[j] = suffix[j + 1] && arr[j] <= arr[j + 1];
-        }
+        var (prefix, suffix) = GetAffixes();
 
         var left = 0;
         var right = arr.Length;
@@ -44,6 +35,22 @@ public class Solution
             }
 
             return result;
+        }
+
+        (bool[] prefix, bool[] suffix) GetAffixes()
+        {
+            var prefix = new bool[arr.Length];
+            var suffix = new bool[arr.Length];
+            prefix[0] = suffix[^1] = true;
+
+            for (var i = 1; i < arr.Length; i++)
+            {
+                var j = arr.Length - i - 1;
+                prefix[i] = prefix[i - 1] && arr[i] >= arr[i - 1];
+                suffix[j] = suffix[j + 1] && arr[j] <= arr[j + 1];
+            }
+
+            return (prefix, suffix);
         }
     }
 }
