@@ -29,22 +29,20 @@ public class Solution
 
         bool TryRemoveLength(int len)
         {
-            var first = len;
             var last = arr.Length - len - 1;
+            var first = len;
+            var result = false;
 
-            if (prefix[last] || suffix[first])
-                return true;
+            result |= prefix[last] || suffix[first];
 
             for (var i = 0; i < last; i++)
             {
                 var end = i;
                 var beg = i + len + 1;
-
-                if ((prefix[end] && suffix[beg] && arr[end] <= arr[beg]))
-                    return true;
+                result |= prefix[end] && suffix[beg] && arr[end] <= arr[beg];
             }
 
-            return false;
+            return result;
         }
     }
 }
