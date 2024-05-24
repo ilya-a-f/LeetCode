@@ -35,7 +35,7 @@ public class Solution
 
             result |= prefix[last] || suffix[first];
 
-            for (var i = 0; i < last; i++)
+            for (var i = 0; i < last && !result; i++)
             {
                 var end = i;
                 var beg = i + len + 1;
