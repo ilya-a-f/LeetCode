@@ -11,11 +11,8 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            //Console.WriteLine($"Trying length={mid} pre={prefix} suf={suffix}");
-            var res = TryRemoveSubarray(mid);
-            //Console.WriteLine($"Result length={mid} : {res}");
 
-            if (res)
+            if (TryRemoveSubarray(mid))
                 right = mid;
             else
                 left = mid + 1;
@@ -29,10 +26,14 @@ public class Solution
                 length + prefix >= arr.Length)
                 return true;
 
-            for (int i = 0, j = length + 1; j < arr.Length; i++, j++)
+            for (int i = 0; i < prefix; i++)
             {
-                //Console.WriteLine($"i={i} j={j} ? {arr.Length - suffix}");
-                if (i < prefix && j >= arr.Length - suffix && arr[i] <= arr[j])
+                var j = i + length + 1;
+
+                if (j < arr.Length - suffix)
+                    continue;
+
+                if (arr[i] <= arr[j])
                     return true;
             }
 
