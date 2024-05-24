@@ -2,8 +2,8 @@ public class Solution
 {
     public int FindLengthOfShortestSubarray(int[] arr)
     {
-        var prefix = GetPrefixLength();
-        var suffix = GetSuffixLength();
+        var prefix = GetPrefixLength(arr);
+        var suffix = GetSuffixLength(arr);
 
         var left = 0;
         var right = arr.Length;
@@ -12,50 +12,50 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (TryRemoveSubarray(mid))
+            if (TryRemoveSubarray(arr, prefix, suffix, mid))
                 right = mid;
             else
                 left = mid + 1;
         }
 
         return left;
+    }
 
-        bool TryRemoveSubarray(int length)
+    public bool TryRemoveSubarray(int[] arr, int prefix, int suffix, int length)
+    {
+        if (length + suffix >= arr.Length ||
+            length + prefix >= arr.Length)
+            return true;
+
+        for (int i = 0; i < prefix; i++)
         {
-            if (length + suffix >= arr.Length ||
-                length + prefix >= arr.Length)
+            var j = i + length + 1;
+
+            if (j < arr.Length - suffix)
+                continue;
+
+            if (arr[i] <= arr[j])
                 return true;
-
-            for (int i = 0; i < prefix; i++)
-            {
-                var j = i + length + 1;
-
-                if (j < arr.Length - suffix)
-                    continue;
-
-                if (arr[i] <= arr[j])
-                    return true;
-            }
-
-            return false;
         }
 
-        int GetPrefixLength()
-        {
-            for (var i = 1; i < arr.Length; i++)
-                if (arr[i - 1] > arr[i])
-                    return i;
+        return false;
+    }
 
-            return arr.Length;
-        }
+    public int GetPrefixLength(int[] arr)
+    {
+        for (var i = 1; i < arr.Length; i++)
+            if (arr[i - 1] > arr[i])
+                return i;
 
-        int GetSuffixLength()
-        {    
-            for (var i = 1; i < arr.Length; i++)
-                if (arr[^(i + 1)] > arr[^i])
-                    return i;
+        return arr.Length;
+    }
 
-            return arr.Length;
-        }
+    public int GetSuffixLength(int[] arr)
+    {
+        for (var i = 1; i < arr.Length; i++)
+            if (arr[^(i + 1)] > arr[^i])
+                return i;
+
+        return arr.Length;
     }
 }
