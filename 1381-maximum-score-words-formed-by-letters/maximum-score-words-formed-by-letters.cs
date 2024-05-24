@@ -2,8 +2,7 @@ public class Solution
 {
     public int MaxScoreWords(string[] words, char[] letters, int[] score)
     {
-        var count = Count(letters); 
-        return GetSubsets(words).Max(s => CalcScore(s, count, score));
+        return GetSubsets(words).Max(s => CalcScore(s, letters, score));
     }
 
     public IEnumerable<string> GetSubsets(string[] words)
@@ -23,10 +22,10 @@ public class Solution
         }
     }
 
-    public int CalcScore(string s, int[] count, int[] score)
+    public int CalcScore(string s, char[] letters, int[] score)
     {
         var curScore = 0;
-        var curCount = count.ToArray();
+        var curCount = Count(letters);
 
         foreach (var c in s)
         {
