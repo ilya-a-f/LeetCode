@@ -13,20 +13,13 @@ public class Solution
             suffix[j] = suffix[j + 1] && arr[j] <= arr[j + 1];
         }
 
-        //Console.WriteLine(string.Join(", ", prefix));
-        //Console.WriteLine(string.Join(", ", suffix));
-
-
         var left = 0;
         var right = arr.Length;
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            //Console.WriteLine($"Trying mid={mid}");
-            var res = TryRemoveLength(mid);
-            //Console.WriteLine($"Result mid={mid} res={res}");
-            if (res)
+            if (TryRemoveLength(mid))
                 right = mid;
             else
                 left = mid + 1;
@@ -36,19 +29,22 @@ public class Solution
 
         bool TryRemoveLength(int len)
         {
-            if (prefix[arr.Length - len - 1] || suffix[len])
+            var first = len;
+            var last = arr.Length - len - 1;
+
+            if (prefix[last] || suffix[first])
                 return true;
 
-            for (var i = 0; i < arr.Length - len - 1; i++)
+            for (var i = 0; i < last; i++)
             {
-                var res = (prefix[i] && suffix[i + len + 1] && arr[i] <= arr[i + len + 1]);
-                //Console.WriteLine($"i={i} res={res}");
-                if (res)
+                var end = i;
+                var beg = i + len + 1;
+
+                if ((prefix[end] && suffix[beg] && arr[end] <= arr[beg]))
                     return true;
             }
 
             return false;
         }
-
     }
 }
