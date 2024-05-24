@@ -41,6 +41,7 @@ public class Solution
         {
             var prefix = new bool[arr.Length];
             var suffix = new bool[arr.Length];
+
             prefix[0] = suffix[^1] = true;
 
             for (var i = 1; i < arr.Length; i++)
