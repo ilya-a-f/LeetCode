@@ -5,7 +5,10 @@ public class Solution
         var prefix = GetPrefixLength(arr);
         var suffix = GetSuffixLength(arr);
 
-        var left = 0;
+        if (prefix == arr.Length)
+            return 0;
+
+        var left = arr.Length - prefix - suffix;
         var right = arr.Length;
 
         while (left < right)
