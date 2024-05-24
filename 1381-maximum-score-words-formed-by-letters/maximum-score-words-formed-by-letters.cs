@@ -2,7 +2,7 @@ public class Solution
 {
     public int MaxScoreWords(string[] words, char[] letters, int[] score)
     {
-        var count = Count(letters); 
+        var count = Count(letters);
         return GetSubsets(words).Max(s => CalcScore(s, count, score));
     }
 
@@ -30,8 +30,7 @@ public class Solution
 
         foreach (var c in s)
         {
-            var f = curCount[c - 'a'] -= 1;
-            if (f < 0)
+            if (--curCount[c - 'a'] < 0)
                 return 0;
 
             curScore += score[c - 'a'];
