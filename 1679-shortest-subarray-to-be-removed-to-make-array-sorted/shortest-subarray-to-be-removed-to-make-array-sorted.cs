@@ -2,13 +2,20 @@ public class Solution
 {
     public int FindLengthOfShortestSubarray(int[] arr)
     {
-        var suffix = GetIncreasingSuffix(arr);
-        var prefix = GetIncreasingPrefix(arr);
-        var result = suffix;
+        var left = 1;
+        while (left < arr.Length && arr[left - 1] <= arr[left])
+            left += 1;
 
-        for (var i = 0; i < prefix && i < suffix; i++)
+        var right = arr.Length - 1;
+        while (right > 0 && arr[right - 1] <= arr[right])
+            right -= 1;
+
+        //Console.WriteLine($"left={left} right={right}");
+
+        var result = right;
+        for (var i = 0; i < left && i < right; i++)
         {
-            var index = BinarySearch(arr, suffix, num => num >= arr[i]);
+            var index = BinarySearch(arr, right, num => num >= arr[i]);
             result = Math.Min(result, index - i - 1);
         }
 
@@ -31,23 +38,5 @@ public class Solution
         }
 
         return left;
-    }
-
-    public int GetIncreasingSuffix(int[] arr)
-    {
-        for (var i = arr.Length - 1; i > 0; i--)
-            if (arr[i - 1] > arr[i])
-                return i;
-
-        return 0;
-    }
-
-    public int GetIncreasingPrefix(int[] arr)
-    {
-        for (var i = 1; i < arr.Length; i++)
-            if (arr[i - 1] > arr[i])
-                return i;
-
-        return arr.Length;
     }
 }
