@@ -27,14 +27,12 @@ public class Solution
             length + prefix >= arr.Length)
             return true;
 
-        for (int i = arr.Length - suffix - length - 1; i < prefix; i++)
+        for (var i = 0; i < prefix; i++)
         {
             var j = i + length + 1;
 
-/*
-            if (i < arr.Length - suffix - length - 1)
+            if (j < arr.Length - suffix)
                 continue;
-            */
 
             if (arr[i] <= arr[j])
                 return true;
