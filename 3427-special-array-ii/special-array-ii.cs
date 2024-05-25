@@ -10,9 +10,9 @@ public class Solution
 
         return Array.ConvertAll(queries, query =>
         {
-            var i1 = Math.Abs(indexes.BinarySearch(query[0]) + 1);
-            var i2 = Math.Abs(indexes.BinarySearch(query[1]) + 1);
-            return i1 == i2;
+            var i0 = Math.Abs(indexes.BinarySearch(query[0]) + 1);
+            var i1 = Math.Abs(indexes.BinarySearch(query[1]) + 1);
+            return i0 == i1;
         });
     }
 }
