@@ -2,11 +2,10 @@ public class Solution
 {
     public int CountNegatives(int[][] grid)
     {
-        return grid.Sum(row =>
-            row.Length - BinarySearch(row, int.IsNegative));
+        return grid.Sum(row => row.Length - FindIndex(row, int.IsNegative));
     }
 
-    public int BinarySearch(int[] arr, Predicate<int> predicate)
+    public int FindIndex(int[] arr, Predicate<int> predicate)
     {
         var left = 0;
         var right = arr.Length;
