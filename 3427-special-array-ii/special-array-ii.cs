@@ -3,16 +3,13 @@ public class Solution
     public bool[] IsArraySpecial(int[] nums, int[][] queries)
     {
         var prefix = new List<int>([1]);
-        var prev = nums[0];
 
-        foreach (var curr in nums.Skip(1))
+        for (var i = 1; i < nums.Length; i++)
         {
-            if (curr % 2 != prev % 2)
+            if (nums[i] % 2 != nums[i - 1] % 2)
                 prefix[^1] += 1;
             else
                 prefix.Add(prefix[^1] + 1);
-
-            prev = curr;
         }
 
         return Array.ConvertAll(queries, query =>
