@@ -4,7 +4,7 @@ public class Solution
     {
         var words = wordDict.ToHashSet();
         var fails = new HashSet<int>();
-        return Backtrack(0);
+        return Backtrack(start: 0);
 
         bool Backtrack(int start)
         {
@@ -14,7 +14,7 @@ public class Solution
             if (fails.Contains(start))
                 return false;
 
-            for (int i = start; i <= s.Length; i++)
+            for (int i = start + 1; i <= s.Length; i++)
                 if (words.Contains(s[start..i]) && Backtrack(i))
                     return true;
 
