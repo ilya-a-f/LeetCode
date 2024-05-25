@@ -22,23 +22,18 @@ public class Solution
 
     public (bool isValid, int count) IsValidSquare(int[][] points, string s, int len)
     {
-        var tags = 0;
+        var tags = new HashSet<char>();
 
         for (var i = 0; i < points.Length; i++)
         {
-            var x = points[i][0];
-            var y = points[i][1];
-            var tag = s[i];
-
-            if (Math.Abs(x) > len || Math.Abs(y) > len)
+            if (Math.Abs(points[i][0]) > len ||
+                Math.Abs(points[i][1]) > len)
                 continue;
 
-            if ((tags & 1 << tag) != 0)
+            if (!tags.Add(s[i]))
                 return (false, 0);
-
-            tags |= 1 << tag;
         }
 
-        return (true, int.PopCount(tags));
+        return (true, tags.Count);
     }
 }
