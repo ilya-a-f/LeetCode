@@ -4,19 +4,19 @@ public class Solution
     {
         var prefix = new List<int>([1]);
 
-        for (int i = 1; i < nums.Length; i++)
+        foreach (var (curr, prev) in nums.Skip(1).Zip(nums))
         {
-            if (nums[i - 1] % 2 != nums[i] % 2)
+            if (curr % 2 != prev % 2)
                 prefix[^1] += 1;
             else
                 prefix.Add(prefix[^1] + 1);
-        }        
+        }
 
         return Array.ConvertAll(queries, query =>
         {
-            var i = Math.Abs(prefix.BinarySearch(query[0]) + 1);
-            var j = Math.Abs(prefix.BinarySearch(query[1]) + 1);
-            return i == j;
+            var i1 = Math.Abs(prefix.BinarySearch(query[0]) + 1);
+            var i2 = Math.Abs(prefix.BinarySearch(query[1]) + 1);
+            return i1 == i2;
         });
     }
 }
