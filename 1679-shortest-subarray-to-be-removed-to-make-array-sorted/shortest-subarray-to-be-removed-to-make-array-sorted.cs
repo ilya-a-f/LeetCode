@@ -13,11 +13,12 @@ public class Solution
         if (end == 0 || beg == arr.Length)
             return 0;
 
+        var index = end;
         var result = end;
 
         for (var i = 0; i < beg; i++)
         {
-            var index = FindIndex(arr, arr[i], end);
+            index = FindIndex(arr, arr[i], index);
             result = Math.Min(result, index - i - 1);
         }
 
