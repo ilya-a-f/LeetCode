@@ -4,7 +4,6 @@ public class Solution
     {
         var left = 0;
         var right = int.MaxValue;
-        var tags = new HashSet<char>();
 
         while (left < right)
         {
@@ -17,11 +16,11 @@ public class Solution
         }
 
         var result = CountPointsInsideSquare(left - 1);
-        return result != int.MinValue ? result : 0;
+        return result >= 0 ? result : 0;
 
         int CountPointsInsideSquare(int length)
         {
-            tags.Clear();
+            var tags = new HashSet<char>();
 
             for (var i = 0; i < points.Length; i++)
             {
