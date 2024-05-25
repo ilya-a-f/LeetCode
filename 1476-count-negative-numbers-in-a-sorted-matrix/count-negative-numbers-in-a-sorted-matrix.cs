@@ -2,13 +2,12 @@ public class Solution
 {
     public int CountNegatives(int[][] grid)
     {
-        var index = 0;
         var result = 0;
 
-        for (var i = grid.Length - 1; i >= 0; i--)
+        foreach (var row in grid)
         {
-            index = FindFirstNegative(grid[i], index);
-            result += grid[i].Length - index;
+            var index = FindFirstNegative(row, 0);
+            result += row.Length - index;
         }
 
         return result;
