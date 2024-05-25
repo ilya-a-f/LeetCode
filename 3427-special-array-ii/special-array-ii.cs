@@ -7,9 +7,6 @@ public class Solution
         for (var i = 1; i < nums.Length; i++)
             if (nums[i] % 2 == nums[i - 1] % 2)
                 indexes.Add(i);
-        //indexes.Add(nums.Length);
-
-        //Console.WriteLine(string.Join(",", indexes));
 
         return Array.ConvertAll(queries, query =>
         {
