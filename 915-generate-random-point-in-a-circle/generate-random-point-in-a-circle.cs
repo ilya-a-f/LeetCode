@@ -4,8 +4,9 @@ public class Solution(double radius, double x_center, double y_center)
     {
         var r = Random.Shared.NextDouble();
         var a = Random.Shared.NextDouble();
-        var x = x_center + radius * Math.Sqrt(r) * Math.Cos(a * Math.PI * 2);
-        var y = y_center + radius * Math.Sqrt(r) * Math.Sin(a * Math.PI * 2);
+        var (sin, cos) = Math.SinCos(a * Math.PI * 2);
+        var x = x_center + radius * Math.Sqrt(r) * cos;
+        var y = y_center + radius * Math.Sqrt(r) * sin;
         return [x, y];
     }
 }
