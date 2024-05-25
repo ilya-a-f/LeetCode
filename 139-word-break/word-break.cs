@@ -2,23 +2,23 @@ public class Solution
 {
     public bool WordBreak(string s, IList<string> wordDict)
     {
+        var memo = new HashSet<int>(s.Length);
         var words = wordDict.ToHashSet();
-        var fails = new HashSet<int>();
-        return Backtrack(start: 0);
+        return Solve(start: 0);
 
-        bool Backtrack(int start)
+        bool Solve(int start)
         {
             if (start == s.Length)
                 return true;
 
-            if (fails.Contains(start))
+            if (memo.Contains(start))
                 return false;
 
-            for (int i = start + 1; i <= s.Length; i++)
-                if (words.Contains(s[start..i]) && Backtrack(i))
+            for (var end = start + 1; end <= s.Length; end++)
+                if (words.Contains(s[start..end]) && Solve(end))
                     return true;
 
-            fails.Add(start);
+            memo.Add(start);
             return false;
         }
     }
