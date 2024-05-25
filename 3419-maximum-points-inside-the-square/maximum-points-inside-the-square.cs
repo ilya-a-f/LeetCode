@@ -9,23 +9,23 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CountPoints(mid) >= 0)
+            if (CountPointsInsideSquare(mid) >= 0)
                 left = mid + 1;
             else
                 right = mid;
         }
 
-        var result = CountPoints(left - 1);
+        var result = CountPointsInsideSquare(left - 1);
         return Math.Max(result, 0);
 
-        int CountPoints(int len)
+        int CountPointsInsideSquare(int length)
         {
             var tags = new HashSet<char>();
 
             for (var i = 0; i < points.Length; i++)
             {
-                if (Math.Abs(points[i][0]) > len ||
-                    Math.Abs(points[i][1]) > len)
+                if (Math.Abs(points[i][0]) > length ||
+                    Math.Abs(points[i][1]) > length)
                     continue;
 
                 if (!tags.Add(s[i]))
