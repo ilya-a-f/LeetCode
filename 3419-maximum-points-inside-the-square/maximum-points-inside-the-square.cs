@@ -4,6 +4,7 @@ public class Solution
     {
         var left = 0;
         var right = int.MaxValue;
+        var tags = new HashSet<char>();
 
         while (left < right)
         {
@@ -20,7 +21,7 @@ public class Solution
 
         int CountPointsInsideSquare(int length)
         {
-            var tags = new HashSet<char>();
+            tags.Clear();
 
             for (var i = 0; i < points.Length; i++)
             {
