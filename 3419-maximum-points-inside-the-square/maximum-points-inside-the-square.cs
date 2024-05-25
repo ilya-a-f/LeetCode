@@ -16,7 +16,7 @@ public class Solution
         }
 
         var result = CountPointsInsideSquare(left - 1);
-        return Math.Max(result, 0);
+        return result != int.MinValue ? result : 0;
 
         int CountPointsInsideSquare(int length)
         {
