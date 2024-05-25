@@ -2,19 +2,33 @@ public class Solution
 {
     public int CountNegatives(int[][] grid)
     {
+        var index = 0;
         var result = 0;
-        var col = grid[0].Length;
 
-        foreach (var row in grid)
+        for (var i = grid.Length - 1; i >= 0; i--)
         {
-            while (col > 0 && row[col - 1] < 0)
-            {
-                col -= 1;
-            }
-
-            result += row.Length - col;
+            index = FindFirstNegative(grid[i], index);
+            result += grid[i].Length - index;
         }
 
         return result;
+    }
+
+    public int FindFirstNegative(int[] row, int from)
+    {
+        var left = from;
+        var right = row.Length;
+
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (row[mid] >= 0)
+                left = mid + 1;
+            else
+                right = mid;
+        }
+
+        return left;
     }
 }
