@@ -2,30 +2,23 @@ public class Solution
 {
     public int CountNegatives(int[][] grid)
     {
-        var result = 0;
-
-        foreach (var row in grid)
-        {
-            var index = FindFirstNegative(row, 0);
-            result += row.Length - index;
-        }
-
-        return result;
+        return grid.Sum(row =>
+            row.Length - BinarySearch(row, int.IsNegative));
     }
 
-    public int FindFirstNegative(int[] row, int from)
+    public int BinarySearch(int[] arr, Predicate<int> predicate)
     {
-        var left = from;
-        var right = row.Length;
+        var left = 0;
+        var right = arr.Length;
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
 
-            if (row[mid] >= 0)
-                left = mid + 1;
-            else
+            if (predicate(arr[mid]))
                 right = mid;
+            else
+                left = mid + 1;
         }
 
         return left;
