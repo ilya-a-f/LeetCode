@@ -8,6 +8,6 @@ public class Solution
             if (nums[i] == x)
                 indexes.Add(i);
 
-        return Array.ConvertAll(queries, q => q <= indexes.Count ? indexes[q - 1] : -1);
+        return [..queries.Select(q => q <= indexes.Count ? indexes[q - 1] : -1)];
     }
 }
