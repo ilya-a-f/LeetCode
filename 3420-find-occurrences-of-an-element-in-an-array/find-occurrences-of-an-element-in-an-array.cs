@@ -6,8 +6,7 @@ public class Solution
             .Where(i => nums[i] == x)
             .ToList();
 
-        return queries
-            .Select(q => q <= indexes.Count ? indexes[q - 1] : -1)
-            .ToArray();
+        return Array.ConvertAll(queries, query =>
+            query <= indexes.Count ? indexes[query - 1] : -1);
     }
 }
