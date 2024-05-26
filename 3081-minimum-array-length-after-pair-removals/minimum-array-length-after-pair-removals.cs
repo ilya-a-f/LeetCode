@@ -20,11 +20,8 @@ public class Solution
         bool CanRemoveKPairs(int k)
         {
             for (var i = 0; i < k; i++)
-            {
-                var j = nums.Count - k + i;
-                if (nums[i] >= nums[j])
+                if (nums[i] >= nums[nums.Count - k + i])
                     return false;
-            }
 
             return true;
         }
