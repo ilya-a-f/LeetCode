@@ -20,11 +20,10 @@ public class Solution
         bool TryLength(int length)
         {
             var max = int.MinValue;
-            var freq = new Dictionary<int, int>();
+            var freq = new int[nums.Count + 1];
 
             for (var i = 0; i < nums.Count; i++)
             {
-                freq.TryAdd(nums[i], 0);
                 freq[nums[i]] += 1;
 
                 if (i - length - k >= 0)
