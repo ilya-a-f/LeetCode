@@ -3,7 +3,7 @@ public class Solution
     public int MinLengthAfterRemovals(IList<int> nums)
     {
         var left = 0;
-        var right = nums.Count / 2;
+        var right = nums.Count - 1;
 
         while (left <= right)
         {
@@ -19,6 +19,9 @@ public class Solution
 
         bool CanRemoveKPairs(int k)
         {
+            if (k > nums.Count / 2)
+                return false;
+
             for (var i = 0; i < k; i++)
                 if (nums[i] >= nums[nums.Count - k + i])
                     return false;
