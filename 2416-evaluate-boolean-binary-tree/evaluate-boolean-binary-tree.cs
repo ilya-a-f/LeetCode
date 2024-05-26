@@ -26,7 +26,7 @@ public class Solution
                     bools.Push(bools.Pop() & bools.Pop());
                     break;
 
-                case (var node, false) when node != null:
+                case (var node, false):
                     nodes.Push((node, true));
 
                     if (node.left != null)
