@@ -2,20 +2,20 @@ public class Solution
 {
     public int[] MaximumBeauty(int[][] items, int[] queries)
     {
-        IList<int[]> list = items
-            .OrderByDescending(item => item[0])
-            .ThenBy(item => item[1])
-            .Append([0, 0])
-            .ToList();
+        var comparer = Comparer<int[]>.Create((x, y) =>
+            x[0] != y[0] ? y[0] - x[0] : x[1] - y[1]);
 
-        var maxBeauty = int.MinValue;
-        foreach (var item in list.Reverse())
-            maxBeauty = item[1] = Math.Max(maxBeauty, item[1]);
+        Array.Sort(items, comparer);
+
+        for (var i = items.Length - 1; i > 0; i--)
+        {
+            items[i - 1][1] = Math.Max(items[i][1], items[i - 1][1]);
+        }
 
         return Array.ConvertAll(queries, query =>
         {
-            var index = list.BinarySearch(item => item[0] <= query);
-            return list[index][1];
+            var index = items.BinarySearch(item => item[0] <= query);
+            return index == items.Length ? 0 : items[index][1];
         });
     }
 }
