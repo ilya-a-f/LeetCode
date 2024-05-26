@@ -26,12 +26,10 @@ public class Solution
             for (var i = 0; i < nums.Count; i++)
             {
                 freq[nums[i]] += 1;
-
                 if (i - length - k >= 0)
                     freq[nums[i - length - k]] -= 1;
 
-                max = Math.Max(freq[nums[i]], max);
-
+                max = Math.Max(max, freq[nums[i]]);
                 if (max >= length)
                     return true;
             }
