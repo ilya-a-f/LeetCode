@@ -28,8 +28,13 @@ public class Solution
 
                 case (var node, false) when node != null:
                     nodes.Push((node, true));
-                    nodes.Push((node.left, false));
-                    nodes.Push((node.right, false));
+
+                    if (node.left != null)
+                        nodes.Push((node.left, false));
+                    
+                    if (node.right != null)
+                        nodes.Push((node.right, false));
+
                     break;
             }
         }
