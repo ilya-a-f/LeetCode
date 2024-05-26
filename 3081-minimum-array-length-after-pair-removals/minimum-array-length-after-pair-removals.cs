@@ -2,8 +2,8 @@ public class Solution
 {
     public int MinLengthAfterRemovals(IList<int> nums)
     {
+        var index = nums.Count / 2;
         var result = nums.Count;
-        var index = nums.Count - nums.Count / 2;
 
         for (var i = 0; i < nums.Count / 2; i++)
         {
