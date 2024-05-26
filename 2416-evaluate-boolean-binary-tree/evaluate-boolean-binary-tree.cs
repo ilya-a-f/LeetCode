@@ -31,7 +31,7 @@ public class Solution
 
                     if (node.left != null)
                         nodes.Push((node.left, false));
-                    
+
                     if (node.right != null)
                         nodes.Push((node.right, false));
 
