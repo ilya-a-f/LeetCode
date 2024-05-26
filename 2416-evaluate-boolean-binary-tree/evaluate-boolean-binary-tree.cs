@@ -10,11 +10,11 @@ public class Solution
         {
             switch (nodes.Pop())
             {
-                case ({ val: 0 }, true):
+                case ({ val: 0 }, _):
                     bools.Push(false);
                     break;
 
-                case ({ val: 1 }, true):
+                case ({ val: 1 }, _):
                     bools.Push(true);
                     break;
 
@@ -28,13 +28,8 @@ public class Solution
 
                 case (var node, false):
                     nodes.Push((node, true));
-
-                    if (node.left != null)
-                        nodes.Push((node.left, false));
-
-                    if (node.right != null)
-                        nodes.Push((node.right, false));
-
+                    nodes.Push((node.left, false));
+                    nodes.Push((node.right, false));
                     break;
             }
         }
