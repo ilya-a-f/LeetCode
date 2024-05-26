@@ -2,39 +2,38 @@ public class Solution
 {
     public int MinLengthAfterRemovals(IList<int> nums)
     {
-        var index = nums.Count / 2 - 1;
         var result = nums.Count;
+        var index = nums.Count / 2 - 1;
 
         for (var i = 0; i < nums.Count / 2; i++)
         {
-            //Console.WriteLine($"i={i} index={index}");
-            index = FindIndex(nums, nums[i], index + 1);
+            index = FindNextGreater(nums, nums[i], startFrom: index);
 
-            if (index == -1)
+            if (index == nums.Count)
                 break;
-            result -= 2;          
+
+            result -= 2;
+            index += 1;
         }
 
         return result;
     }
 
-    public int FindIndex(IList<int> nums, int target, int from)
+    public int FindNextGreater(IList<int> nums, int num, int startFrom)
     {
-        //Console.WriteLine($"find target={target} from={from}");
-        var left = from;
+        var left = startFrom;
         var right = nums.Count;
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            if (nums[mid] > target)
+
+            if (nums[mid] > num)
                 right = mid;
             else
                 left = mid + 1;
         }
 
-        var res = left == nums.Count ? -1 : left;
-        //Console.WriteLine($"Result = {res}");
-        return res;
+        return left;
     }
 }
