@@ -27,11 +27,8 @@ public class Solution
                 freq.TryAdd(nums[i], 0);
                 freq[nums[i]] += 1;
 
-                var j = i - length - k;
-                if (j >= 0)
-                {
-                    freq[nums[j]] -= 1;
-                }
+                if (i - length - k >= 0)
+                    freq[nums[i - length - k]] -= 1;
 
                 max = Math.Max(max, freq[nums[i]]);
 
