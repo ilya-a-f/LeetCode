@@ -2,28 +2,39 @@ public class Solution
 {
     public int MinLengthAfterRemovals(IList<int> nums)
     {
-        var left = 0;
-        var right = nums.Count / 2;
+        var index = nums.Count / 2 - 1;
+        var result = nums.Count;
 
-        while (left <= right)
+        for (var i = 0; i < nums.Count / 2; i++)
         {
-            var mid = left + (right - left) / 2;
+            //Console.WriteLine($"i={i} index={index}");
+            index = FindIndex(nums, nums[i], index + 1);
 
-            if (CanRemoveKPairs(nums, mid))
-                left = mid + 1;
-            else
-                right = mid - 1;
+            if (index == -1)
+                break;
+            result -= 2;          
         }
 
-        return nums.Count - right * 2;
+        return result;
     }
 
-    public bool CanRemoveKPairs(IList<int> nums, int k)
+    public int FindIndex(IList<int> nums, int target, int from)
     {
-        for (var i = 0; i < k; i++)
-            if (nums[i] >= nums[nums.Count - k + i])
-                return false;
+        //Console.WriteLine($"find target={target} from={from}");
+        var left = from;
+        var right = nums.Count;
 
-        return true;
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+            if (nums[mid] > target)
+                right = mid;
+            else
+                left = mid + 1;
+        }
+
+        var res = left == nums.Count ? -1 : left;
+        //Console.WriteLine($"Result = {res}");
+        return res;
     }
 }
