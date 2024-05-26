@@ -3,7 +3,7 @@ public class Solution
     public int[] MaximumBeauty(int[][] items, int[] queries)
     {
         var comparer = Comparer<int[]>.Create((x, y) =>
-            (-x.Price(), x.Beauty()).CompareTo((-y.Price(), y.Beauty())));
+            x[0] != y[0] ? y[0] - x[0] : x[1] - y[1]);
 
         Array.Sort(items, comparer);
 
