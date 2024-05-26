@@ -30,7 +30,7 @@ public class Solution
                 if (i - length - k >= 0)
                     freq[nums[i - length - k]] -= 1;
 
-                max = Math.Max(max, freq[nums[i]]);
+                max = Math.Max(freq[nums[i]], max);
 
                 if (max >= length)
                     return true;
