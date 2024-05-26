@@ -19,12 +19,12 @@ public class Solution
 
         bool TryLength(int length)
         {
-            var freq = new Dictionary<int, int>(nums.Count);
+            Span<int> freq = stackalloc int[nums.Count + 1];
             var max = int.MinValue;
 
             for (var i = 0; i < nums.Count; i++)
             {
-                freq.TryAdd(nums[i], 0);
+                //freq.TryAdd(nums[i], 0);
                 freq[nums[i]] += 1;
 
                 if (i - length - k >= 0)
