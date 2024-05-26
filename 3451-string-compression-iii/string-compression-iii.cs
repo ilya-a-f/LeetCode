@@ -3,24 +3,17 @@ public class Solution
     public string CompressedString(string word)
     {
         var result = new StringBuilder();
-        var prev = word[0];
-        var count = 1;
+        var length = 0;
 
-        foreach (var c in word.Skip(1))
+        for (var i = 0; i < word.Length; i++)
         {
-            if (c != prev || count == 9)
+            length += 1;
+
+            if (i + 1 == word.Length || word[i] != word[i + 1] || length == 9)
             {
-                result.Append($"{count}{prev}");
-                count = 0;
+                result.Append($"{length}{word[i]}");
+                length = 0;
             }
-
-            prev = c;
-            count += 1;
-        }
-
-        if (count > 0)
-        {
-            result.Append($"{count}{prev}");
         }
 
         return result.ToString();
