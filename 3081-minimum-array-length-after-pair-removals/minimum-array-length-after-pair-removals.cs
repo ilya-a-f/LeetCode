@@ -9,7 +9,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CanDeleteKPairs(mid))
+            if (CanRemoveKPairs(mid))
                 left = mid + 1;
             else
                 right = mid - 1;
@@ -17,12 +17,7 @@ public class Solution
 
         return nums.Count - right * 2;
 
-        bool CanDeleteKPairs(int k)
-        {
-            if (k * 2 > nums.Count)
-                return false;
-            
-            return nums.Take(k).Zip(nums.TakeLast(k)).All(p => p.First < p.Second);
-        }
+        bool CanRemoveKPairs(int k) =>
+            nums.Take(k).Zip(nums.TakeLast(k)).All(p => p.First < p.Second);
     }
 }
