@@ -8,9 +8,8 @@ public class Solution
         Array.Sort(items, comparer);
 
         for (var i = items.Length - 1; i > 0; i--)
-        {
-            items[i - 1][1] = Math.Max(items[i][1], items[i - 1][1]);
-        }
+            if (items[i - 1][1] < items[i][1])
+                items[i - 1][1] = items[i][1];
 
         return Array.ConvertAll(queries, query =>
         {
