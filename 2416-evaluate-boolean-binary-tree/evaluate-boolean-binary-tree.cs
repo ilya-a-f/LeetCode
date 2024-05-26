@@ -34,8 +34,6 @@ public class Solution
             }
         }
 
-
-
         return bools.Pop();
     }
 }
