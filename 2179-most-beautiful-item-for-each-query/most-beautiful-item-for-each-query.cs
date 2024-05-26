@@ -2,6 +2,7 @@ public class Solution
 {
     public int[] MaximumBeauty(int[][] items, int[] queries)
     {
+        // price -> desc, beauty -> asc
         var comparer = Comparer<int[]>.Create((x, y) =>
             x[0] != y[0] ? y[0] - x[0] : x[1] - y[1]);
 
