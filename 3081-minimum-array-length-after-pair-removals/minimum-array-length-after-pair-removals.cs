@@ -9,21 +9,21 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CanRemoveKPairs(mid))
+            if (CanRemoveKPairs(nums, mid))
                 left = mid + 1;
             else
                 right = mid - 1;
         }
 
         return nums.Count - right * 2;
+    }
 
-        bool CanRemoveKPairs(int k)
-        {
-            for (var i = 0; i < k; i++)
-                if (nums[i] >= nums[nums.Count - k + i])
-                    return false;
+    public bool CanRemoveKPairs(IList<int> nums, int k)
+    {
+        for (var i = 0; i < k; i++)
+            if (nums[i] >= nums[nums.Count - k + i])
+                return false;
 
-            return true;
-        }
+        return true;
     }
 }
