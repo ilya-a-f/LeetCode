@@ -4,6 +4,7 @@ public class Solution
     {
         var left = 0;
         var right = nums.Count;
+        var freq = new Dictionary<int, int>(nums.Count);
 
         while (left <= right)
         {
@@ -19,11 +20,12 @@ public class Solution
 
         bool TryLength(int length)
         {
+            freq.Clear();
             var max = int.MinValue;
-            var freq = new int[nums.Count + 1];
 
             for (var i = 0; i < nums.Count; i++)
             {
+                freq.TryAdd(nums[i], 0);
                 freq[nums[i]] += 1;
 
                 if (i - length - k >= 0)
