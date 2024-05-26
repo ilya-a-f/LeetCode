@@ -17,7 +17,16 @@ public class Solution
 
         return nums.Count - right * 2;
 
-        bool CanRemoveKPairs(int k) =>
-            nums.Take(k).Zip(nums.TakeLast(k)).All(p => p.First < p.Second);
+        bool CanRemoveKPairs(int k)
+        {
+            for (var i = 0; i < k; i++)
+            {
+                var j = nums.Count - k + i;
+                if (nums[i] >= nums[j])
+                    return false;
+            }
+
+            return true;
+        }
     }
 }
