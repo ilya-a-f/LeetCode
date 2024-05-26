@@ -11,21 +11,21 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CanMarkKPairs(nums, mid))
+            if (CanMarkKPairs(mid))
                 left = mid + 1;
             else
                 right = mid - 1;
         }
 
         return right * 2;
-    }
 
-    public bool CanMarkKPairs(IList<int> nums, int k)
-    {
-        for (var i = 0; i < k; i++)
-            if (nums[i] * 2 > nums[nums.Count - k + i])
-                return false;
+        bool CanMarkKPairs(int k)
+        {
+            for (var i = 0; i < k; i++)
+                if (nums[i] * 2 > nums[nums.Length - k + i])
+                    return false;
 
-        return true;
+            return true;
+        }
     }
 }
