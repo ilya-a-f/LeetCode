@@ -7,18 +7,21 @@ public class Solution
 
         for (var i = 0; i < nums.Count / 2; i++)
         {
-            if (FindNextGreater(nums, nums[i], ref index))
-            {
-                result -= 2;
-                index += 1;
-            }
+            index = FindNextGreater(nums, nums[i], startFrom: index);
+
+            if (index == nums.Count)
+                break;
+
+            result -= 2;
+            index += 1;
         }
 
         return result;
     }
 
-    public bool FindNextGreater(IList<int> nums, int num, ref int left)
+    public int FindNextGreater(IList<int> nums, int num, int startFrom)
     {
+        var left = startFrom;
         var right = nums.Count;
 
         while (left < right)
@@ -31,6 +34,6 @@ public class Solution
                 left = mid + 1;
         }
 
-        return left != nums.Count;
+        return left;
     }
 }
