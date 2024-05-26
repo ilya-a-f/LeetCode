@@ -2,12 +2,12 @@ public class Solution
 {
     public int[] OccurrencesOfElement(int[] nums, int[] queries, int x)
     {
-        var indexes = new List<int>();
+        var indexes = Enumerable.Range(0, nums.Length)
+            .Where(i => nums[i] == x)
+            .ToList();
 
-        for (var i = 0; i < nums.Length; i++)
-            if (nums[i] == x)
-                indexes.Add(i);
-
-        return [..queries.Select(q => q <= indexes.Count ? indexes[q - 1] : -1)];
+        return queries
+            .Select(q => q <= indexes.Count ? indexes[q - 1] : -1)
+            .ToArray();
     }
 }
