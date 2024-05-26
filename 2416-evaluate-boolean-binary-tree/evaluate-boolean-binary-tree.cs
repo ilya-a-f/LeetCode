@@ -10,11 +10,11 @@ public class Solution
         {
             switch (nodes.Pop())
             {
-                case ({ val: 0 }, false):
+                case ({ val: 0 }, _):
                     results.Push(false);
                     break;
 
-                case ({ val: 1 }, false):
+                case ({ val: 1 }, _):
                     results.Push(true);
                     break;
 
