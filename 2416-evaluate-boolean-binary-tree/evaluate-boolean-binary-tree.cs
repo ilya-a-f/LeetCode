@@ -3,27 +3,27 @@ public class Solution
     public bool EvaluateTree(TreeNode root)
     {
         var nodes = new Stack<(TreeNode, bool)>();
-        var bools = new Stack<bool>();
+        var results = new Stack<bool>();
         nodes.Push((root, false));
 
         while (nodes.Any())
         {
             switch (nodes.Pop())
             {
-                case ({ val: 0 }, _):
-                    bools.Push(false);
+                case ({ val: 0 }, false):
+                    results.Push(false);
                     break;
 
-                case ({ val: 1 }, _):
-                    bools.Push(true);
+                case ({ val: 1 }, false):
+                    results.Push(true);
                     break;
 
                 case ({ val: 2 }, true):
-                    bools.Push(bools.Pop() | bools.Pop());
+                    results.Push(results.Pop() | results.Pop());
                     break;
 
                 case ({ val: 3 }, true):
-                    bools.Push(bools.Pop() & bools.Pop());
+                    results.Push(results.Pop() & results.Pop());
                     break;
 
                 case (var node, false):
@@ -34,6 +34,6 @@ public class Solution
             }
         }
 
-        return bools.Pop();
+        return results.Pop();
     }
 }
