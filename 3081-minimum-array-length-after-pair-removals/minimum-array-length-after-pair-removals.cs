@@ -7,11 +7,11 @@ public class Solution
 
         for (var i = 0; i < nums.Count / 2; i++)
         {
-            if (!FindNextGreater(nums, nums[i], ref index))
-                break;
-
-            result -= 2;
-            index += 1;
+            if (FindNextGreater(nums, nums[i], ref index))
+            {
+                result -= 2;
+                index += 1;
+            }
         }
 
         return result;
