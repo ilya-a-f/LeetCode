@@ -1,10 +1,41 @@
 public class Solution
 {
-    public bool EvaluateTree(TreeNode node) => node.val switch
+    public bool EvaluateTree(TreeNode root)
     {
-        0 => false,
-        1 => true,
-        2 => EvaluateTree(node.left) || EvaluateTree(node.right),
-        3 => EvaluateTree(node.left) && EvaluateTree(node.right),
-    };
+        var nodes = new Stack<(TreeNode, bool)>();
+        var bools = new Stack<bool>();
+        nodes.Push((root, false));
+
+        while (nodes.Any())
+        {
+            switch (nodes.Pop())
+            {
+                case ({ val: 0 }, true):
+                    bools.Push(false);
+                    break;
+
+                case ({ val: 1 }, true):
+                    bools.Push(true);
+                    break;
+
+                case ({ val: 2 }, true):
+                    bools.Push(bools.Pop() | bools.Pop());
+                    break;
+
+                case ({ val: 3 }, true):
+                    bools.Push(bools.Pop() & bools.Pop());
+                    break;
+
+                case (var node, false) when node != null:
+                    nodes.Push((node, true));
+                    nodes.Push((node.left, false));
+                    nodes.Push((node.right, false));
+                    break;
+            }
+        }
+
+
+
+        return bools.Pop();
+    }
 }
