@@ -4,7 +4,7 @@ public class Solution
     {
         var left = 0;
         var right = nums.Count;
-        var freq = new int[nums.Count + 1];
+        var freq = new int[nums.Max() + 1];
 
         while (left <= right)
         {
