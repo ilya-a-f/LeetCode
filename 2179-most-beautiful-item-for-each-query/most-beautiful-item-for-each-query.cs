@@ -1,13 +1,13 @@
 public class Solution
 {
-    public int[] MaximumBeauty(int[][] items, int[] queries)
+    public int[] MaximumBeauty(int[][] itemsss, int[] queries)
     {
-        var comparer = Comparer<int[]>.Create((x, y) =>
-            x[0] != y[0] ? y[0] - x[0] : x[1] - y[1]);
+        var items = itemsss
+            .OrderByDescending(item => item[0])
+            .ThenBy(item => item[1])
+            .ToList();
 
-        Array.Sort(items, comparer);
-
-        for (var i = items.Length - 1; i > 0; i--)
+        for (var i = items.Count - 1; i > 0; i--)
         {
             items[i - 1][1] = Math.Max(items[i][1], items[i - 1][1]);
         }
@@ -15,14 +15,14 @@ public class Solution
         return Array.ConvertAll(queries, query =>
         {
             var index = BinarySearch(items, item => item[0] <= query);
-            return index == items.Length ? 0 : items[index][1];
+            return index == items.Count ? 0 : items[index][1];
         });
     }
 
-    public int BinarySearch<T>(T[] items, Predicate<T> predicate)
+    public int BinarySearch<T>(IList<T> items, Predicate<T> predicate)
     {
         var left = 0;
-        var right = items.Length;
+        var right = items.Count;
 
         while (left < right)
         {
