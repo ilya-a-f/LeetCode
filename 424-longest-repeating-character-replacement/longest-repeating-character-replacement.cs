@@ -19,7 +19,7 @@ public class Solution
 
         bool CheckLength(int length)
         {
-            Span<int> freq = stackalloc int['Z' + 1];
+            var freq = new int['Z' + 1];
 
             for (var i = 0; i < s.Length; i++)
             {
