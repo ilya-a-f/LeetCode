@@ -21,7 +21,6 @@ public class Solution
         bool TryLength(int length)
         {
             Array.Clear(freq);
-            var max = int.MinValue;
 
             for (var i = 0; i < nums.Count; i++)
             {
@@ -29,8 +28,7 @@ public class Solution
                 if (i - length - k >= 0)
                     freq[nums[i - length - k]] -= 1;
 
-                max = Math.Max(max, freq[nums[i]]);
-                if (max >= length)
+                if (freq[nums[i]] >= length)
                     return true;
             }
 
