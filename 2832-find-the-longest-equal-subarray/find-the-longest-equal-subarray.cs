@@ -2,9 +2,9 @@ public class Solution
 {
     public int LongestEqualSubarray(IList<int> nums, int k)
     {
+        var max = nums.Max();
         var left = 0;
         var right = nums.Count;
-        var freq = new int[nums.Max() + 1];
 
         while (left <= right)
         {
@@ -20,7 +20,7 @@ public class Solution
 
         bool TryLength(int length)
         {
-            Array.Clear(freq);
+            var freq = new int[max + 1];
 
             for (var i = 0; i < nums.Count; i++)
             {
