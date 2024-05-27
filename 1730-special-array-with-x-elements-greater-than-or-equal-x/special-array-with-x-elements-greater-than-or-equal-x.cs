@@ -4,7 +4,7 @@ public class Solution
     {
         Array.Sort(nums);
         Array.Reverse(nums);
-        var index = nums.TakeWhile((num, i) => num > i).Count();
-        return nums.ElementAtOrDefault(index) == index ? -1 : index;
+        var x = nums.TakeWhile((num, i) => num > i).Count();
+        return nums.ElementAtOrDefault(x) == x ? -1 : x;
     }
 }
