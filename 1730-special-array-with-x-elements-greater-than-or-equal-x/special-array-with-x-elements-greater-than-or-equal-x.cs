@@ -4,6 +4,6 @@ public class Solution
     {
         Array.Sort(nums, (a, b) => b - a);
         var index = nums.TakeWhile((c, i) => c > i).Count();
-        return index < nums.Length && nums[index] == index ? -1 : index;
+        return nums.ElementAtOrDefault(index) == index ? -1 : index;
     }
 }
