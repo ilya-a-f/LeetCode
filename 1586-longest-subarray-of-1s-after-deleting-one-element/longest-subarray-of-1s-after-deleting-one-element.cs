@@ -8,10 +8,8 @@ public class Solution
         while (left <= right)
         {
             var mid = left + (right - left) / 2;
-            var res = CheckLength(mid);
-            Console.WriteLine($"mid={mid} res={res}");
 
-            if (res)
+            if (CheckLength(mid))
                 left = mid + 1;
             else
                 right = mid - 1;
