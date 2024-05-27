@@ -19,16 +19,16 @@ public class Solution
 
         bool CheckLength(int length)
         {
-            var count = 0;
+            var sum = 0;
 
             for (var i = 0; i < nums.Length; i++)
             {
-                count += nums[i];
+                sum += nums[i];
 
                 if (i - length - 1 >= 0)
-                    count -= nums[i - length - 1];
+                    sum -= nums[i - length - 1];
 
-                if (i >= length && count >= length)
+                if (i >= length && sum >= length)
                     return true;
             }
 
