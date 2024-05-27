@@ -20,20 +20,15 @@ public class Solution
         bool CheckLength(int length)
         {
             var ones = 0;
-            var zeros = 0;
 
             for (var i = 0; i < nums.Length; i++)
             {
                 ones += nums[i];
-                zeros += 1 - nums[i];
 
                 if (i - length - 1 >= 0)
-                {
                     ones -= nums[i - length - 1];
-                    zeros -= 1 - nums[i - length - 1];
-                }
 
-                if (ones == length && zeros == 1 || ones == length + 1)
+                if (i >= length && length - ones + 1 <= 1)
                     return true;
             }
 
