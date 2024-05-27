@@ -10,7 +10,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (TryLength(mid))
+            if (CheckLength(mid))
                 left = mid + 1;
             else
                 right = mid - 1;
@@ -18,13 +18,14 @@ public class Solution
 
         return right;
 
-        bool TryLength(int length)
+        bool CheckLength(int length)
         {
             var freq = new int[max + 1];
 
             for (var i = 0; i < nums.Count; i++)
             {
                 freq[nums[i]] += 1;
+
                 if (i - length - k >= 0)
                     freq[nums[i - length - k]] -= 1;
 
