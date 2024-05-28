@@ -26,7 +26,10 @@ public class Solution
         {
             for (var i = 0; i < s.Length; i++)
             {
-                var cost = prefix[i] - prefix.ElementAtOrDefault(i - length);
+                var cost = prefix[i];
+
+                if (i - length >= 0)
+                    cost -= prefix[i - length];
 
                 if (i >= length - 1 && cost <= maxCost)
                     return true;
