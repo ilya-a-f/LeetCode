@@ -4,10 +4,8 @@ public class Solution
 
     public int MaxProfitAssignment(int[] difficulty, int[] profit, int[] worker)
     {
-        var jobs = Enumerable.Range(0, difficulty.Length)
-            .Select(i => new Job(difficulty[i], profit[i]))
-            .OrderBy(j => j.Difficulty)
-            .ThenByDescending(j => j.Profit)
+        var jobs = difficulty.Zip(profit, (d, p) => new Job(d, p))
+            .OrderBy(j => j.Difficulty).ThenByDescending(j => j.Profit)
             .ToArray();
 
         for (var i = 1; i < jobs.Length; i++)
@@ -25,10 +23,10 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch<T>(this T[] list, Predicate<T> predicate)
+    public static int BinarySearch<T>(this IList<T> list, Predicate<T> predicate)
     {
         var left = 0;
-        var right = list.Length;
+        var right = list.Count;
 
         while (left < right)
         {
