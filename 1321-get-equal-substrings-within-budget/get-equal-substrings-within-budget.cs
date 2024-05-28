@@ -3,9 +3,7 @@ public class Solution
     public int EqualSubstring(string s, string t, int maxCost)
     {
         var sum = 0;
-        var prefix = new int[s.Length];
-        for (var i = 0; i < s.Length; i++)
-            sum = prefix[i] = sum + Math.Abs(s[i] - t[i]);
+        var prefix = s.Zip(t, (a, b) => sum += Math.Abs(a - b)).ToArray();
 
         var left = 0;
         var right = s.Length;
