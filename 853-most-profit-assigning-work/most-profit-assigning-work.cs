@@ -1,6 +1,6 @@
 public class Solution
 {
-    public record Job(int Difficulty, int Profit)
+    public record struct Job(int Difficulty, int Profit)
     {
         public int MaxProfit { get; set; }
     };
@@ -11,11 +11,11 @@ public class Solution
             .Select(i => new Job(difficulty[i], profit[i]))
             .OrderBy(j => j.Difficulty)
             .ThenByDescending(j => j.Profit)
-            .ToList();
+            .ToArray();
 
         var maxProfit = int.MinValue;
 
-        foreach (var job in jobs)
+        foreach (ref var job in jobs.AsSpan())
         {
             maxProfit = Math.Max(maxProfit, job.Profit);
             job.MaxProfit = maxProfit;
