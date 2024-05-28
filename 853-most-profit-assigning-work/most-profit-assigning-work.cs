@@ -5,7 +5,8 @@ public class Solution
     public int MaxProfitAssignment(int[] difficulty, int[] profit, int[] worker)
     {
         var jobs = difficulty.Zip(profit, (d, p) => new Job(d, p))
-            .OrderBy(j => j.Difficulty).ThenByDescending(j => j.Profit)
+            .OrderBy(j => j.Difficulty)
+            .ThenByDescending(j => j.Profit)
             .ToArray();
 
         for (var i = 1; i < jobs.Length; i++)
