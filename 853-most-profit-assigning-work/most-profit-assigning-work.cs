@@ -4,13 +4,13 @@ public class Solution
 
     public int MaxProfitAssignment(int[] difficulty, int[] profit, int[] worker)
     {
-        var maxProfit = int.MinValue;
+        var max = int.MinValue;
 
         var jobs = difficulty
             .Zip(profit, (d, p) => new Job(d, p))
             .OrderBy(j => j.Difficulty)
             .ThenByDescending(j => j.Profit)
-            .Select(j => j with { Profit = maxProfit = Math.Max(j.Profit, maxProfit) })
+            .Select(j => j with { Profit = max = Math.Max(max, j.Profit) })
             .ToList();
 
         return worker.Sum(skill =>
