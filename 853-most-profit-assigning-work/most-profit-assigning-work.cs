@@ -1,33 +1,30 @@
 public class Solution
 {
-    public record Job(int difficulty, int profit)
+    public record Job(int Difficulty, int Profit)
     {
-        public int maxProfit { get; set; }
+        public int MaxProfit { get; set; }
     };
 
     public int MaxProfitAssignment(int[] difficulty, int[] profit, int[] worker)
     {
         var jobs = Enumerable.Range(0, difficulty.Length)
             .Select(i => new Job(difficulty[i], profit[i]))
-            .OrderBy(j => j.difficulty)
-            .ThenByDescending(j => j.profit)
-            .ToArray();
+            .OrderBy(j => j.Difficulty)
+            .ThenByDescending(j => j.Profit)
+            .ToList();
 
         var maxProfit = int.MinValue;
+
         foreach (var job in jobs)
         {
-            maxProfit = Math.Max(maxProfit, job.profit);
-            job.maxProfit = maxProfit;
+            maxProfit = Math.Max(maxProfit, job.Profit);
+            job.MaxProfit = maxProfit;
         }
-
-        //Console.WriteLine(string.Join("\n", jobs.Select(j => j.ToString())));
 
         return worker.Sum(w =>
         {
-            var index = jobs.BinarySearch(job => job.difficulty > w);
-            var maxProfit = index == 0 ? 0 : jobs[index - 1].maxProfit;
-            //Console.WriteLine($"w={w} index={index} mp={maxProfit}");
-            return maxProfit;
+            var index = jobs.BinarySearch(job => job.Difficulty > w);
+            return index == 0 ? 0 : jobs[index - 1].MaxProfit;
         });
     }
 }
