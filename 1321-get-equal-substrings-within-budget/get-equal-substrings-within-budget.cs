@@ -2,11 +2,6 @@ public class Solution
 {
     public int EqualSubstring(string s, string t, int maxCost)
     {
-        var sum = 0;
-        var prefix = new int[s.Length];
-        for (var i = 0; i < s.Length; i++)
-            sum = prefix[i] = sum + Math.Abs(s[i] - t[i]);
-
         var left = 0;
         var right = s.Length;
 
@@ -28,9 +23,11 @@ public class Solution
 
             for (var i = 0; i < s.Length; i++)
             {
-                cost = prefix[i];
-                if (i - length >= 0)
-                    cost -= prefix[i - length];
+                cost += Math.Abs(s[i] - t[i]);
+
+                var j = i - length;
+                if (j >= 0)
+                    cost -= Math.Abs(s[j] - t[j]);
 
                 if (i >= length - 1 && cost <= maxCost)
                     return true;
