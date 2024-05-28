@@ -21,9 +21,9 @@ public class Solution
             job.MaxProfit = maxProfit;
         }
 
-        return worker.Sum(w =>
+        return worker.Sum(skill =>
         {
-            var index = jobs.BinarySearch(job => job.Difficulty > w);
+            var index = jobs.BinarySearch(job => job.Difficulty > skill);
             return index == 0 ? 0 : jobs[index - 1].MaxProfit;
         });
     }
