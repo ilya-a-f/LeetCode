@@ -15,10 +15,10 @@ public class Solution
 
         var maxProfit = int.MinValue;
 
-        foreach (ref var job in jobs.AsSpan())
+        for (var i = 0; i < jobs.Length; i++)
         {
-            maxProfit = Math.Max(maxProfit, job.Profit);
-            job.MaxProfit = maxProfit;
+            maxProfit = Math.Max(maxProfit, jobs[i].Profit);
+            jobs[i].MaxProfit = maxProfit;
         }
 
         return worker.Sum(skill =>
