@@ -25,10 +25,11 @@ public class Solution
             {
                 cost += Math.Abs(s[i] - t[i]);
 
-                if (i - length >= 0)
-                    cost -= Math.Abs(s[i - length] - t[i - length]);
+                var j = i - length;
+                if (j >= 0)
+                    cost -= Math.Abs(s[j] - t[j]);
 
-                if (i + 1 >= length && cost <= maxCost)
+                if (i >= length - 1 && cost <= maxCost)
                     return true;
             }
 
