@@ -11,7 +11,7 @@ public class Solution
             .OrderBy(j => j.Difficulty)
             .ThenByDescending(j => j.Profit)
             .Select(j => j with { Profit = maxProfit = Math.Max(j.Profit, maxProfit) })
-            .ToArray();
+            .ToList();
 
         return worker.Sum(skill =>
         {
