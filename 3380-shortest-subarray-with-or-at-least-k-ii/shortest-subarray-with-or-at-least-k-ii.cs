@@ -20,7 +20,7 @@ public class Solution
         bool CheckLength(int length)
         {
             //Console.WriteLine("Checking length " + length);
-            var count = new int[sizeof(int) * 8];
+            Span<int> count = stackalloc int[sizeof(int) * 8];
 
             for (var i = 0; i < nums.Length; i++)
             {
