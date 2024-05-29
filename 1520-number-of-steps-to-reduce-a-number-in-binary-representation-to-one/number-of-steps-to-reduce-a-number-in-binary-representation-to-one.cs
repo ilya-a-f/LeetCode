@@ -1,7 +1,7 @@
 public class Solution
 {
     public int NumSteps(string s) =>
-        s.Reverse().SkipLast(1).Aggregate(
+        s.Skip(1).Reverse().Aggregate(
             seed: (steps: 0, carry: 0),
             func: (a, c) => (a.carry + c) switch
             {
