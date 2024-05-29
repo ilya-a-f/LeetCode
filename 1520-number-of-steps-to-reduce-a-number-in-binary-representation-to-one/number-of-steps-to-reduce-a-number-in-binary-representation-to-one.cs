@@ -3,7 +3,7 @@ public class Solution
     public int NumSteps(string s) =>
         s.Reverse().SkipLast(1).Aggregate(
             seed: (steps: 0, carry: 0),
-            func: (a, c) => (c + a.carry) switch
+            func: (a, c) => (a.carry + c) switch
             {
                 '0' => (a.steps + 1, 0),
                 '1' => (a.steps + 2, 1),
