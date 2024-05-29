@@ -2,11 +2,6 @@ public class Solution
 {
     public int MinimumSubarrayLength(int[] nums, int k)
     {
-        var bits = new int[nums.Length, sizeof(int) * 8];
-        for (var i = 0; i < nums.Length; i++)
-            for (var j = 0; j < sizeof(int) * 8; j++)
-                bits[i, j] = nums[i] >> j & 1;
-
         var left = 1;
         var right = nums.Length;
 
@@ -24,8 +19,8 @@ public class Solution
 
         bool CheckLength(int length)
         {
-            Span<int> span = stackalloc int[sizeof(int) * 8];
             var or = 0;
+            Span<int> span = stackalloc int[sizeof(int) * 8];
 
             for (var i = 0; i < nums.Length; i++)
             {
@@ -33,11 +28,12 @@ public class Solution
 
                 for (var j = 0; j < sizeof(int) * 8; j++)
                 {
-                    span[j] += bits[i, j];
+                    span[j] += nums[i] >> j & 1;
 
                     if (i - length >= 0)
                     {
-                        if ((span[j] -= bits[i - length, j]) == 0)
+                        var prev = nums[i - length];
+                        if ((span[j] -= prev >> j & 1) == 0)
                             or &= ~(1 << j);
                     }
                 }
