@@ -8,7 +8,7 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             for (var j = 0; j < sizeof(int) * 8; j++)
-                count[j] += (nums[i] >> j) & 1;
+                count[j] += nums[i] >> j & 1;
             
             counts[i] = count.ToArray();
         }
@@ -40,23 +40,15 @@ public class Solution
                     for (var j = 0; j < sizeof(int) * 8; j++)
                         span[j] -= counts[i - length][j];
 
-                //Console.WriteLine(string.Join(", ", count));
-
                 var or = 0;
                 for (var j = 0; j < sizeof(int) * 8; j++)
                     if (span[j] > 0)
                         or += 1 << j;
 
-                //Console.WriteLine($"or={or}");
                 if (or >= k)
-                {
-                    //Console.WriteLine("Result - true");
-
                     return true;
-                }
             }
 
-            //Console.WriteLine("Result - false");
             return false;
         }
     }
