@@ -32,14 +32,12 @@ public class Solution
                 or |= nums[i];
 
                 for (var j = 0; j < sizeof(int) * 8; j++)
+                {
                     span[j] += bits[i, j];
 
-                if (i - length >= 0)
-                {
-                    for (var j = 0; j < sizeof(int) * 8; j++)
+                    if (i - length >= 0)
                     {
-                        span[j] -= bits[i - length, j];
-                        if (span[j] == 0)
+                        if ((span[j] -= bits[i - length, j]) == 0)
                             or &= ~(1 << j);
                     }
                 }
