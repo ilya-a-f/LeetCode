@@ -1,20 +1,13 @@
 public class Solution
 {
-    public int NumSteps(string s)
-    {
-        var carry = 0;
-        var result = 0;
-
-        for (var i = s.Length - 1; i > 0; i--)
-        {
-            (result, carry) = (s[i] + carry) switch
+    public int NumSteps(string s) =>
+        s.Reverse().SkipLast(1).Aggregate(
+            seed: (steps: 0, carry: 0),
+            func: (a, c) => (c + a.carry) switch
             {
-                '0' => (result + 1, 0),
-                '1' => (result + 2, 1),
-                '2' => (result + 1, 1),
-            };
-        }
-
-        return result + carry;
-    }
+                '0' => (a.steps + 1, 0),
+                '1' => (a.steps + 2, 1),
+                '2' => (a.steps + 1, 1),
+            },
+            resultSelector: a => a.steps + a.carry);
 }
