@@ -20,7 +20,7 @@ public class Solution
         bool CheckLength(int length)
         {
             var or = 0;
-            Span<int> span = stackalloc int[sizeof(int) * 8];
+            Span<int> count = stackalloc int[sizeof(int) * 8];
 
             for (var i = 0; i < nums.Length; i++)
             {
@@ -28,12 +28,13 @@ public class Solution
 
                 for (var j = 0; j < sizeof(int) * 8; j++)
                 {
-                    span[j] += nums[i] >> j & 1;
+                    count[j] += nums[i] >> j & 1;
 
                     if (i - length >= 0)
                     {
-                        var prev = nums[i - length];
-                        if ((span[j] -= prev >> j & 1) == 0)
+                        count[j] -= nums[i - length] >> j & 1;
+
+                        if (count[j] == 0)
                             or &= ~(1 << j);
                     }
                 }
