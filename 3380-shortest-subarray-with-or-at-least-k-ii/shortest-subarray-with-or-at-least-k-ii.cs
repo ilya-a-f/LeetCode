@@ -2,6 +2,17 @@ public class Solution
 {
     public int MinimumSubarrayLength(int[] nums, int k)
     {
+        var count = new int[sizeof(int) * 8];
+        var counts = new int[nums.Length][];
+
+        for (var i = 0; i < nums.Length; i++)
+        {
+            for (var j = 0; j < sizeof(int) * 8; j++)
+                count[j] += (nums[i] >> j) & 1;
+            
+            counts[i] = count.ToArray();
+        }
+
         var left = 1;
         var right = nums.Length;
 
@@ -19,25 +30,21 @@ public class Solution
 
         bool CheckLength(int length)
         {
-            //Console.WriteLine("Checking length " + length);
-            Span<int> count = stackalloc int[sizeof(int) * 8];
+            Span<int> span = stackalloc int[sizeof(int) * 8];
 
             for (var i = 0; i < nums.Length; i++)
             {
-                //Console.WriteLine($"i={i} num={nums[i]}");
-
-                for (var j = 0; j < sizeof(int) * 8; j++)
-                    count[j] += (nums[i] >> j) & 1;
+                counts[i].CopyTo(span);
 
                 if (i - length >= 0)
                     for (var j = 0; j < sizeof(int) * 8; j++)
-                        count[j] -= (nums[i - length] >> j) & 1;
+                        span[j] -= counts[i - length][j];
 
                 //Console.WriteLine(string.Join(", ", count));
 
                 var or = 0;
                 for (var j = 0; j < sizeof(int) * 8; j++)
-                    if (count[j] > 0)
+                    if (span[j] > 0)
                         or += 1 << j;
 
                 //Console.WriteLine($"or={or}");
