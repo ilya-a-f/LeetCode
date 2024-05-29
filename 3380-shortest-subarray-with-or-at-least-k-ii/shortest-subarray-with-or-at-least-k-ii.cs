@@ -2,16 +2,10 @@ public class Solution
 {
     public int MinimumSubarrayLength(int[] nums, int k)
     {
-        var count = new int[sizeof(int) * 8];
-        var counts = new int[nums.Length][];
-
+        var bits = new int[nums.Length, sizeof(int) * 8];
         for (var i = 0; i < nums.Length; i++)
-        {
             for (var j = 0; j < sizeof(int) * 8; j++)
-                count[j] += nums[i] >> j & 1;
-            
-            counts[i] = count.ToArray();
-        }
+                bits[i, j] = ((nums[i] >> j) & 1);
 
         var left = 1;
         var right = nums.Length;
@@ -34,11 +28,12 @@ public class Solution
 
             for (var i = 0; i < nums.Length; i++)
             {
-                counts[i].CopyTo(span);
+                for (var j = 0; j < sizeof(int) * 8; j++)
+                    span[j] += bits[i, j];
 
                 if (i - length >= 0)
                     for (var j = 0; j < sizeof(int) * 8; j++)
-                        span[j] -= counts[i - length][j];
+                        span[j] -= bits[i - length, j];
 
                 var or = 0;
                 for (var j = 0; j < sizeof(int) * 8; j++)
