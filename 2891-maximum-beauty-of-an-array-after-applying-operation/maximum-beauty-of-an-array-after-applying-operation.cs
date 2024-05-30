@@ -2,22 +2,11 @@ public class Solution
 {
     public int MaximumBeauty(int[] nums, int k)
     {
-        Array.Sort(nums);
-        //Console.WriteLine(string.Join(", ", nums));
-
         var result = 0;
+        Array.Sort(nums);
 
-        for (var i = 0; i < nums.Length; i++)
-        {
-            var start = i;
-            var end = nums.BinarySearch(num => num > nums[i] + 2 * k);
-            //Console.WriteLine($"i={i} [{start}, {end}]");
-            //var subarr = string.Join(", ", nums[start..end]);
-            //Console.WriteLine($"[{start}, {end}] = [{subarr}]");
-            result = Math.Max(result, end - start);
-        }
-
-        return result;
+        return Enumerable.Range(0, nums.Length).Max(i =>
+            nums.BinarySearch(num => num > nums[i] + 2 * k) - i);
     }
 }
 
