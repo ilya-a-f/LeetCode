@@ -7,8 +7,8 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var index = nums.BinarySearch(num => num > nums[i] + 2 * k);
-            result = Math.Max(result, index - i);
+            var j = nums.BinarySearch(num => num > nums[i] + 2 * k);
+            result = Math.Max(result, j - i);
         }
 
         return result;
