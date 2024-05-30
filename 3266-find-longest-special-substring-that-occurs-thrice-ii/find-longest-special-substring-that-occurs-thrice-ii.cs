@@ -15,7 +15,7 @@ public class Solution
                 right = mid - 1;
         }
 
-        return right == 0 ? -1 : right;
+        return right;
 
         bool CheckLength(int length)
         {
