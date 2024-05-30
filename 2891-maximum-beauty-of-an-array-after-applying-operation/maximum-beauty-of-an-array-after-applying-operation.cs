@@ -2,13 +2,12 @@ public class Solution
 {
     public int MaximumBeauty(int[] nums, int k)
     {
-        var index = 0;
         var result = 0;
         Array.Sort(nums);
 
         for (var i = 0; i < nums.Length; i++)
         {
-            index = nums.BinarySearch(index, num => num > nums[i] + 2 * k);
+            var index = nums.BinarySearch(num => num > nums[i] + 2 * k);
             result = Math.Max(result, index - i);
         }
 
@@ -18,9 +17,9 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch<T>(this IList<T> list, int start, Predicate<T> predicate)
+    public static int BinarySearch<T>(this IList<T> list, Predicate<T> predicate)
     {
-        var left = start;
+        var left = 0;
         var right = list.Count;
 
         while (left < right)
