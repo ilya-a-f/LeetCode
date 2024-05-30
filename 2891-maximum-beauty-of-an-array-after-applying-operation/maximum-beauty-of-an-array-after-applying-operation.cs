@@ -5,8 +5,13 @@ public class Solution
         var result = 0;
         Array.Sort(nums);
 
-        return Enumerable.Range(0, nums.Length).Max(i =>
-            nums.BinarySearch(num => num > nums[i] + 2 * k) - i);
+        for (var i = 0; i < nums.Length; i++)
+        {
+            var index = nums.BinarySearch(num => num > nums[i] + 2 * k);
+            result = Math.Max(result, index - i);
+        }
+
+        return result;
     }
 }
 
