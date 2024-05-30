@@ -11,30 +11,26 @@ public class Solution
         bool CheckLength(int length)
         {
             var freq = new Dictionary<char, int>();
-            var counts = new Dictionary<char, int>();
+            var special = new Dictionary<char, int>();
 
             for (var i = 0; i < s.Length; i++)
             {
-                var chr = s[i];
-                counts.TryAdd(chr, 0);
-                //Console.WriteLine($"i={i} chr={chr}");
+                freq.TryAdd(s[i], 0);
+                special.TryAdd(s[i], 0);
 
-                freq.TryAdd(chr, 0);
-                freq[chr] += 1;
+                // expand window
+                freq[s[i]] += 1;
 
-                if (i - length >= 0)
-                {
-                    var prev = s[i - length];
-                    if (--freq[prev] == 0)
-                        freq.Remove(prev);
-                }                    
+                // shrink window
+                if (i - length >= 0 && --freq[s[i - length]] == 0)
+                    freq.Remove(s[i - length]);
 
-                //Console.WriteLine(string.Join(", ", freq.Select(kv=>$"{kv.Key}-{kv.Value}")));
+                // if found special substring with length
+                if (freq.Count == 1 && i >= length - 1)
+                    special[s[i]] += 1;
 
-                if (i >= length - 1 && freq.Count == 1)
-                    counts[chr] += 1;
-
-                if (counts[chr] >= 3)
+                // if special substring occurs 3 times
+                if (special[s[i]] >= 3)
                     return true;
             }
 
