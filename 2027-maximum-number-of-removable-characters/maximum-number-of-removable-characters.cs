@@ -4,6 +4,7 @@ public class Solution
     {
         var left = 0;
         var right = removable.Length;
+        var remove = new bool[s.Length];
 
         while (left <= right)
         {
@@ -19,17 +20,14 @@ public class Solution
 
         bool CheckK(int k)
         {
-            var remove = new bool[s.Length];
+            Array.Clear(remove);
 
             for (var i = 0; i < k; i++)
                 remove[removable[i]] = true;
 
             for (int i = 0, j = 0; i < s.Length; i++)
             {
-                if (remove[i])
-                    continue;
-
-                if (s[i] == p[j])
+                if (!remove[i] && s[i] == p[j])
                     j += 1;
 
                 if (j == p.Length)
