@@ -19,7 +19,7 @@ public class Solution
 
         bool CheckK(int k)
         {
-            var remove = new bool[s.Length];
+            Span<bool> remove = stackalloc bool[s.Length];
 
             for (var i = 0; i < k; i++)
                 remove[removable[i]] = true;
