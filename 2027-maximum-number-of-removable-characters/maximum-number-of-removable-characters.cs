@@ -8,8 +8,6 @@ public class Solution
         for (var i = 0; i < removable.Length; i++)
             remove[removable[i]] = i;
 
-        Console.WriteLine(string.Join(", ", remove));
-
         var left = 0;
         var right = removable.Length;
 
