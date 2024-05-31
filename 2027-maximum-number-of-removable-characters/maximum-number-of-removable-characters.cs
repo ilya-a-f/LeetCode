@@ -26,13 +26,8 @@ public class Solution
         bool CheckK(int k)
         {
             for (int i = 0, j = 0; i < s.Length; i++)
-            {
-                if (remove[i] >= k && s[i] == p[j])
-                    j += 1;
-
-                if (j == p.Length)
+                if (remove[i] >= k && s[i] == p[j] && ++j == p.Length)
                     return true;
-            }
 
             return false;
         }
