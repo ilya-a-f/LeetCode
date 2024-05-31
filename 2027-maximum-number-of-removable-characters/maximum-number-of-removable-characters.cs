@@ -2,14 +2,9 @@ public class Solution
 {
     public int MaximumRemovals(string s, string p, int[] removable)
     {
-        var remove = new int[s.Length];
-        Array.Fill(remove, removable.Length);
-
-        for (var i = 0; i < removable.Length; i++)
-            remove[removable[i]] = i;
-
         var left = 0;
         var right = removable.Length;
+        var prefix = BuildPrefix();
 
         while (left <= right)
         {
@@ -26,10 +21,21 @@ public class Solution
         bool CheckK(int k)
         {
             for (int i = 0, j = 0; i < s.Length; i++)
-                if (remove[i] >= k && s[i] == p[j] && ++j == p.Length)
+                if (prefix[i] >= k && s[i] == p[j] && ++j == p.Length)
                     return true;
 
             return false;
+        }
+
+        int[] BuildPrefix()
+        {
+            var prefix = new int[s.Length];
+            Array.Fill(prefix, removable.Length);
+
+            for (var i = 0; i < removable.Length; i++)
+                prefix[removable[i]] = i;
+
+            return prefix;
         }
     }
 }
