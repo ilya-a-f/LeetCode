@@ -8,9 +8,15 @@ public class Solution
         return Array.ConvertAll(queries, query =>
         {
             var fquery = FuncF(query);
-            var index = BinarySearch(fwords, a => a > fquery);
+            var index = BinarySearch(fwords, fword => fquery < fword);
             return fwords.Length - index;
         });
+    }
+
+    public int FuncF(string s)
+    {
+        var min = s.Min();
+        return s.Count(c => c == min);
     }
 
     public int BinarySearch(int[] arr, Predicate<int> predicate)
@@ -29,11 +35,5 @@ public class Solution
         }
 
         return left;
-    }
-
-    public int FuncF(string s)
-    {
-        var min = s.Min();
-        return s.Count(c => c == min);
     }
 }
