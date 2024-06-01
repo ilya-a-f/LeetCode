@@ -10,17 +10,28 @@ public class Solution
         while (suffix - 1 >= 0 && nums[suffix - 1] < nums[suffix])
             suffix -= 1;
 
-        if (suffix == 0 || prefix == nums.Length - 1)
+        //Console.WriteLine(prefix + " " + suffix);
+
+        // already strictly increasing
+        if (suffix == 0)
             return true;
 
+        // need to remove more than one element
         if (prefix + 1 != suffix)
             return false;
 
-        if (prefix == 0 || suffix == nums.Length - 1)
+        if (prefix == 0 || nums[prefix - 1] < nums[suffix])
+        {
+//Console.WriteLine("1");
             return true;
+        }
 
-        if (nums[prefix - 1] < nums[suffix] || nums[prefix] < nums[suffix + 1])
+        
+        if (suffix + 1 == nums.Length || nums[prefix] < nums[suffix + 1])
+        {
+            //Console.WriteLine("2");
             return true;
+        }
 
         return false;
     }
