@@ -4,6 +4,7 @@ public class Solution
     {
         var sum = 0L;
         var prefix = Array.ConvertAll(chalk, c => sum += c);
-        return Math.Abs(Array.BinarySearch(prefix, k % prefix[^1]) + 1);
+        var index = Array.BinarySearch(prefix, k % prefix[^1]);
+        return Math.Abs(index + 1);
     }
 }
