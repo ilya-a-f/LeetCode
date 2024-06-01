@@ -5,11 +5,10 @@ public class TopVotedCandidate
 
     public TopVotedCandidate(int[] persons, int[] times)
     {
-        this.times = times;
         var leader = int.MinValue;
         var votes = new Dictionary<int, int>();
 
-        leaders = Array.ConvertAll(persons, person =>
+        this.leaders = Array.ConvertAll(persons, person =>
         {
             votes[person] = votes.GetValueOrDefault(person) + 1;
 
@@ -18,6 +17,8 @@ public class TopVotedCandidate
 
             return leader;
         });
+
+        this.times = times;
     }
 
     public int Q(int t)
