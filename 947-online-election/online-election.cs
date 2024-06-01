@@ -1,30 +1,29 @@
 public class TopVotedCandidate
 {
-    private List<int> _times = new();
-    private Dictionary<int, int> _leaders = new();
+    private int[] times;
+    private int[] leaders;
 
     public TopVotedCandidate(int[] persons, int[] times)
     {
+        this.times = times;
         var leader = int.MinValue;
         var votes = new Dictionary<int, int>();
 
-        foreach (var (person, time) in persons.Zip(times))
+        leaders = Array.ConvertAll(persons, person =>
         {
-            votes.TryAdd(person, 0);
-            votes[person] += 1;
+            votes[person] = votes.GetValueOrDefault(person) + 1;
 
             if (leader == int.MinValue || votes[person] >= votes[leader])
                 leader = person;
 
-            _times.Add(time);
-            _leaders.Add(time, leader);
-        }
+            return leader;
+        });
     }
 
     public int Q(int t)
     {
-        var index = Math.Abs(_times.BinarySearch(t) + 1);
-        var time = _times[index - 1];
-        return _leaders[time];
+        var index = Array.BinarySearch(times, t);
+        var upperBound = Math.Abs(index + 1);
+        return leaders[upperBound - 1];
     }
 }
