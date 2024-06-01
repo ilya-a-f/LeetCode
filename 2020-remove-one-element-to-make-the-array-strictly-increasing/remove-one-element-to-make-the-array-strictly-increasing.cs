@@ -2,22 +2,27 @@ public class Solution
 {
     public bool CanBeIncreasing(int[] nums)
     {
-        var list = nums.ToList();
+        var beg = 0;
+        while (beg + 1 < nums.Length && nums[beg] < nums[beg + 1])
+            beg += 1;
 
-        for (var i = 0; i < list.Count; i++)
-        {
-            var num = list[i];
-            list.RemoveAt(i);
+        var end = nums.Length - 1;
+        while (end > 0 && nums[end - 1] < nums[end])
+            end -= 1;
 
-            var inc = true;
-            for (var j = 1; j < list.Count && inc; j++)
-                inc &= list[j - 1] < list[j];
+        // Console.WriteLine($"beg={beg} end={end}");
 
-            if (inc)
-                return true;
+        if (end == 0 || beg == nums.Length - 1)
+            return true;
 
-            list.Insert(i, num);
-        }
+        if (beg + 1 != end)
+            return false;
+
+        if (beg == 0 || end == nums.Length - 1)
+            return true;
+
+        if (nums[beg - 1] < nums[end] || nums[beg] < nums[end + 1])
+            return true;
 
         return false;
     }
