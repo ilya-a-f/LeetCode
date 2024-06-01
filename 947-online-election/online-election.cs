@@ -17,34 +17,24 @@ public class TopVotedCandidate
 
             CurrentLeader.Add(time, leader.Value);
         }
-
-/*
-        foreach (var (t, l) in CurrentLeader)
-        {
-            Console.WriteLine($"time={t} leader={l}");
-        }
-*/
     }
     
     public int Q(int t)
     {
-        //Console.WriteLine("Q=" + t);
         var left = 0;
-        var right = CurrentLeader.Count;
+        var right = CurrentLeader.Count - 1;
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
-
             var time = CurrentLeader.GetKeyAtIndex(mid);
-            //Console.WriteLine($"left={left} right={right} mid={mid} time={time} t={t} {t >= time}");
 
             if (t < time)
-                right = mid;
+                right = mid - 1;
             else
                 left = mid + 1;
         }
 
-        return CurrentLeader.GetValueAtIndex(left - 1);
+        return CurrentLeader.GetValueAtIndex(right);
     }
 }
