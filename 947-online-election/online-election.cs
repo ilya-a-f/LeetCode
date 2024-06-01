@@ -4,7 +4,7 @@ public class TopVotedCandidate
 
     public TopVotedCandidate(int[] persons, int[] times)
     {
-        int? leader = null;
+        var leader = int.MinValue;
         var votes = new Dictionary<int, int>();
 
         foreach (var (person, time) in persons.Zip(times))
@@ -12,29 +12,29 @@ public class TopVotedCandidate
             votes.TryAdd(person, 0);
             votes[person] += 1;
 
-            if (leader == null || votes[person] >= votes[leader.Value])
+            if (leader == int.MinValue || votes[person] >= votes[leader])
                 leader = person;
 
-            CurrentLeader.Add(time, leader.Value);
+            CurrentLeader.Add(time, leader);
         }
     }
     
     public int Q(int t)
     {
         var left = 0;
-        var right = CurrentLeader.Count - 1;
+        var right = CurrentLeader.Count;
 
-        while (left <= right)
+        while (left < right)
         {
             var mid = left + (right - left) / 2;
             var time = CurrentLeader.GetKeyAtIndex(mid);
 
             if (t < time)
-                right = mid - 1;
+                right = mid;
             else
                 left = mid + 1;
         }
 
-        return CurrentLeader.GetValueAtIndex(right);
+        return CurrentLeader.GetValueAtIndex(left - 1);
     }
 }
