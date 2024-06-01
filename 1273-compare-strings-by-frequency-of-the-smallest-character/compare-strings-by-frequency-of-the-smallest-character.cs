@@ -1,0 +1,39 @@
+public class Solution
+{
+    public int[] NumSmallerByFrequency(string[] queries, string[] words)
+    {
+        var fwords = Array.ConvertAll(words, FuncF);
+        Array.Sort(fwords);
+
+        return Array.ConvertAll(queries, query =>
+        {
+            var fquery = FuncF(query);
+            var index = BinarySearch(fwords, a => a > fquery);
+            return fwords.Length - index;
+        });
+    }
+
+    public int BinarySearch(int[] arr, Predicate<int> predicate)
+    {
+        var left = 0;
+        var right = arr.Length;
+
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (predicate(arr[mid]))
+                right = mid;
+            else
+                left = mid + 1;
+        }
+
+        return left;
+    }
+
+    public int FuncF(string s)
+    {
+        var min = s.Min();
+        return s.Count(c => c == min);
+    }
+}
