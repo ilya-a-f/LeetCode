@@ -28,12 +28,8 @@ public class Solution
                 if (i - len >= 0)
                     sum -= nums[i - len];
 
-                if (i >= len - 1)
-                {
-                    var ops = 1L * nums[i] * (len - 1) - sum;
-                    if (ops <= k)
-                        return true;
-                }
+                if (i >= len - 1 && 1L * nums[i] * (len - 1) - sum <= k)
+                    return true;
 
                 sum += nums[i];
             }
