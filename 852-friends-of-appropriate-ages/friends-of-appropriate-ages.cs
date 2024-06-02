@@ -4,14 +4,11 @@ public class Solution
     {
         Array.Sort(ages);
 
-        //Console.WriteLine(string.Join(", ", ages));
-
         return ages.Sum(x =>
         {
-            var end = BinarySearch(ages, y => y > x);
-            var beg = BinarySearch(ages, y => y > 0.5 * x + 7);
-            //Console.WriteLine($"x={x} beg={beg} end={end} +res={end - beg - 1}");
-            return Math.Max(end - beg - 1, 0);
+            var i = BinarySearch(ages, y => y > x * 0.5 + 7);
+            var j = BinarySearch(ages, y => y > x);
+            return Math.Max(j - i - 1, 0);
         });
     }
 
