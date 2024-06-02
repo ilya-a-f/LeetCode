@@ -30,7 +30,9 @@ public class Solution
                 if (i - len >= 0)
                     sum -= nums[i - len];
 
-                if (i >= len - 1 && nums[i] * len - sum <= k)
+                var ops = nums[i] * len - sum;
+
+                if (i >= len - 1 && ops <= k)
                     return true;
             }
 
