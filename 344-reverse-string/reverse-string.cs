@@ -1,11 +1,11 @@
 public class Solution
 {
-    public void ReverseString(char[] s)
+    public void ReverseString(Span<char> s)
     {
-        for (var i = 0; i < s.Length / 2; i++)
+        if (s.Length >= 2)
         {
-            var j = s.Length - i - 1;
-            (s[i], s[j]) = (s[j], s[i]);
+            (s[0], s[^1]) = (s[^1], s[0]);
+            ReverseString(s[1..^1]);
         }
     }
 }
