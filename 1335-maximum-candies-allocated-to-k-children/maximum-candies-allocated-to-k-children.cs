@@ -22,12 +22,8 @@ public class Solution
             var children = 0L;
 
             foreach (var candie in candies)
-            {
-                children += candie / amount;
-
-                if (children >= k)
+                if ((children += candie / amount) >= k)
                     return true;
-            }
 
             return false;
         }
