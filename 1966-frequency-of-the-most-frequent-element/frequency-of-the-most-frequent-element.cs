@@ -19,7 +19,7 @@ public class Solution
 
         return right;
 
-        bool CheckFreq(int len)
+        bool CheckFreq(long len)
         {
             var sum = 0L;
 
@@ -30,7 +30,7 @@ public class Solution
                 if (i - len >= 0)
                     sum -= nums[i - len];
 
-                if (i >= len - 1 && 1L * nums[i] * len - sum <= k)
+                if (i >= len - 1 && nums[i] * len - sum <= k)
                     return true;
             }
 
