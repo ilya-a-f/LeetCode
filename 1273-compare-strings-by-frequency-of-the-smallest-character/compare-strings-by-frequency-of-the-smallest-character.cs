@@ -15,13 +15,16 @@ public class Solution
 
     public int F(string s)
     {
-        Span<int> freq = stackalloc int['z' + 1];
+        Span<int> freq = stackalloc int['z' - 'a' + 1];
 
         foreach (var c in s)
-            freq[c] += 1;
+            freq[c - 'a'] += 1;
 
-        var index = freq.IndexOfAnyExcept(0);
-        return freq[index];
+        foreach (var f in freq)
+            if (f != 0)
+                return f;
+
+        return 0;
     }
 
     public int BinarySearch(int[] arr, Predicate<int> predicate)
