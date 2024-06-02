@@ -19,7 +19,17 @@ public class Solution
 
         bool CheckAmount(int amount)
         {
-            return candies.Sum(candie => 1L * candie / amount) >= k;
+            var children = 0L;
+
+            foreach (var candie in candies)
+            {
+                children += candie / amount;
+
+                if (children >= k)
+                    return true;
+            }
+
+            return false;
         }
     }
 }
