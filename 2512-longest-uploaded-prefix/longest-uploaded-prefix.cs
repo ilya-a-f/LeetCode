@@ -1,19 +1,18 @@
 public class LUPrefix
 {
-    List<int> uploaded = new();
+    readonly List<int> uploaded = new();
 
     public LUPrefix(int n)
     {
         uploaded.EnsureCapacity(n);
     }
-    
+
     public void Upload(int video)
     {
         var index = ~uploaded.BinarySearch(video);
         uploaded.Insert(index, video);
-        //Console.WriteLine(string.Join(", ", uploaded));
     }
-    
+
     public int Longest()
     {
         var left = 0;
