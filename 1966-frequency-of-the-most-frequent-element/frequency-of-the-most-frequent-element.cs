@@ -25,13 +25,13 @@ public class Solution
 
             for (var i = 0; i < nums.Length; i++)
             {
+                sum += nums[i];
+
                 if (i - len >= 0)
                     sum -= nums[i - len];
 
-                if (i >= len - 1 && 1L * nums[i] * (len - 1) - sum <= k)
+                if (i >= len - 1 && 1L * nums[i] * len - sum <= k)
                     return true;
-
-                sum += nums[i];
             }
 
             return false;
