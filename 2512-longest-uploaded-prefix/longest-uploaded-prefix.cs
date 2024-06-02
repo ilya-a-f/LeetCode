@@ -22,10 +22,10 @@ public class LUPrefix
         {
             var mid = left + (right - left) / 2;
 
-            if (uploaded[mid] > mid + 1)
-                right = mid;
-            else
+            if (uploaded[mid] == mid + 1)
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
