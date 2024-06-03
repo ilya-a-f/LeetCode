@@ -28,7 +28,7 @@ public class Solution
                 if (i - len >= 0)
                     count -= answerKey[i - len] == 'T' ? 1 : 0;
 
-                if (i >= len - 1 && (count + k >= len || count <= k))
+                if (i >= len - 1 && (count <= k || len - count <= k))
                     return true;
             }
 
