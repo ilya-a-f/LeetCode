@@ -9,20 +9,20 @@ public class Solution
 
         return Array.ConvertAll(queries, query =>
         {
-            long index = BinarySearch(nums, num => num > query);
+            long index = UpperBound(nums, query);
 
             var ops = prefix[^1] + query * index;
 
             if (index - 1 >= 0)
                 ops -= 2 * prefix[index - 1];
 
-            ops -= 1L * query * (nums.Length - index);
+            ops -= query * (nums.Length - index);
 
             return ops;
         });
     }
 
-    public int BinarySearch(int[] arr, Predicate<int> predicate)
+    public int UpperBound(int[] arr, int target)
     {
         var left = 0;
         var right = arr.Length;
@@ -31,7 +31,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (predicate(arr[mid]))
+            if (arr[mid] > target)
                 right = mid;
             else
                 left = mid + 1;
