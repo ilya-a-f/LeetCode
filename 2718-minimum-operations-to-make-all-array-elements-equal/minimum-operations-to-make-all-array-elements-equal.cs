@@ -7,19 +7,16 @@ public class Solution
         var sum = 0L;
         var prefix = Array.ConvertAll(nums, num => sum += num);
 
-        //Console.WriteLine(string.Join(", ", nums));
-        //Console.WriteLine(string.Join(", ", prefix));
-
         return Array.ConvertAll(queries, query =>
         {
-            var ops = 0L;
-            var index = BinarySearch(nums, num => num > query);
-            //Console.WriteLine($"q={query} index={index}");
+            long index = BinarySearch(nums, num => num > query);
+
+            var ops = prefix[^1] + query * index;
 
             if (index - 1 >= 0)
-                ops += 1L * query * index - prefix[index - 1];
+                ops -= 2 * prefix[index - 1];
 
-            ops += prefix[^1] - (index > 0 ? prefix[index - 1] : 0) - 1L * query * (nums.Length - index);
+            ops -= 1L * query * (nums.Length - index);
 
             return ops;
         });
