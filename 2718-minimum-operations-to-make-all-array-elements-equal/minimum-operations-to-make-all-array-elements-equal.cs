@@ -11,12 +11,10 @@ public class Solution
         {
             long index = UpperBound(nums, query);
 
-            var ops = prefix[^1] + query * index;
+            var ops = prefix[^1] + query * index - query * (nums.Length - index);
 
             if (index - 1 >= 0)
                 ops -= 2 * prefix[index - 1];
-
-            ops -= query * (nums.Length - index);
 
             return ops;
         });
