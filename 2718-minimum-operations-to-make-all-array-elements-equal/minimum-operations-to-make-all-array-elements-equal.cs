@@ -9,18 +9,17 @@ public class Solution
 
         return Array.ConvertAll(queries, query =>
         {
-            long index = UpperBound(nums, query);
-
-            var ops = prefix[^1] + query * index - query * (nums.Length - index);
+            var index = UpperBound(nums, query);
+            var ops = prefix[^1] + query * ( 2L * index - nums.Length);
 
             if (index - 1 >= 0)
-                ops -= 2 * prefix[index - 1];
+                ops -= 2L * prefix[index - 1];
 
             return ops;
         });
     }
 
-    public int UpperBound(int[] arr, int target)
+    public int UpperBound(int[] arr, long target)
     {
         var left = 0;
         var right = arr.Length;
@@ -29,7 +28,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (arr[mid] > target)
+            if (arr[mid] >= target)
                 right = mid;
             else
                 left = mid + 1;
