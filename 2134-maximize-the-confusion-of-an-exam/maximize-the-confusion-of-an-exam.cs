@@ -19,21 +19,18 @@ public class Solution
 
         bool CheckLength(int len)
         {
-            var countT = 0;
-            var countF = 0;
+            var count = 0;
 
             for (var i = 0; i < answerKey.Length; i++)
             {
-                countT += answerKey[i] == 'T' ? 1 : 0;
-                countF += answerKey[i] == 'F' ? 1 : 0;
+                count += answerKey[i] == 'T' ? 1 : 0;
 
                 if (i - len >= 0)
                 {
-                    countT -= answerKey[i - len] == 'T' ? 1 : 0;
-                    countF -= answerKey[i - len] == 'F' ? 1 : 0;
+                    count -= answerKey[i - len] == 'T' ? 1 : 0;
                 }
 
-                if (i >= len - 1 && (countT + k >= len || countF + k >= len))
+                if (i >= len - 1 && (count + k >= len || count <= k))
                     return true;
             }
 
