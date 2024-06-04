@@ -4,11 +4,15 @@ public class Solution
     {
         nums = nums.Order().ToList();
 
-        return Enumerable.Range(0, nums.Count).Sum(i =>
+        var result = 0;
+
+        for (var i = 0; i < nums.Count; i++)
         {
             var j = nums.BinarySearch(target - nums[i], startFrom: i + 1);
-            return j - i - 1;
-        });
+            result += j - i - 1;
+        }
+
+        return result;
     }
 }
 
