@@ -1,5 +1,7 @@
+using static System.Numerics.BitOperations;
+
 public class Solution
 {
     public int LongestPalindrome(string s) =>
-        int.Clamp(s.Length + 1 - BitOperations.PopCount(s.Aggregate(0UL, (a, c) => a ^ 1UL << c)), 0, s.Length);
+        Math.Min(s.Length, 1 + s.Length - PopCount(s.Aggregate(0ul, (a, c) => a ^ 1ul << c)));
 }
