@@ -6,7 +6,7 @@ public class Solution
 
         return Enumerable.Range(0, nums.Count).Sum(i =>
         {
-            var j = nums.BinarySearch(target - nums[i], i + 1);
+            var j = nums.BinarySearch(target - nums[i], startFrom: i + 1);
             return j - i - 1;
         });
     }
@@ -14,9 +14,9 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch(this IList<int> list, int target, int start)
+    public static int BinarySearch(this IList<int> list, int target, int startFrom)
     {
-        var left = start;
+        var left = startFrom;
         var right = list.Count;
 
         while (left < right)
