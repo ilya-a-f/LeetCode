@@ -2,18 +2,35 @@ public class Solution
 {
     public int CountPairs(IList<int> nums, int target)
     {
-        return CountPairs(nums.Order().ToArray(), 0);
-
-        int CountPairs(Span<int> arr, int result) =>
-        (
-            arr.Length,
-            arr[0] + arr[^1] >= target
-        )
-        switch
+        var result = 0;
+        nums = nums.Order().ToList();
+        //Console.WriteLine(string.Join(",", nums));
+        
+        for (var i = 0; i < nums.Count; i++)
         {
-            (1, _) => result,
-            (_, true) => CountPairs(arr[..^1], result),
-            (_, false) => CountPairs(arr[1..], result + arr.Length - 1),
-        };
+            var j = BinarySearch(nums, i + 1, num => nums[i] + num >= target);
+            //Console.WriteLine($"i={i} ({nums[i]}) j={j} res={j - i}");
+            result += j - i - 1;
+        }
+
+        return result;
+    }
+
+    public int BinarySearch(IList<int> arr, int start, Predicate<int> predicate)
+    {
+        var left = start;
+        var right = arr.Count;
+
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (predicate(arr[mid]))
+                right = mid;
+            else
+                left = mid + 1;
+        }
+
+        return left;
     }
 }
