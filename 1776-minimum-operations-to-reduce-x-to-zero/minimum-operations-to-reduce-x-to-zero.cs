@@ -5,11 +5,8 @@ public class Solution
         var sum = 0L;
         var prefix = Array.ConvertAll(nums, num => sum += num);
 
-        //Console.WriteLine("[" + string.Join(",", prefix) + "]");
-
-        var result = int.MinValue;
+        var result = int.MaxValue;
         var subsum = prefix[^1] - x;
-        //Console.WriteLine($"subsum={subsum}");
         if (subsum == 0)
             return nums.Length;
 
@@ -17,16 +14,15 @@ public class Solution
         {
             var target = subsum + prefix.ElementAtOrDefault(i - 1);
             var j = Array.BinarySearch(prefix, i, nums.Length - i, target);
-            //Console.WriteLine($"j={(j < 0 ? "not found" : "    found")}({(j < 0 ? ~j : j)})");
 
             if (j >= 0)
             {
                 var len = j - i + 1;
-                //Console.WriteLine($"i={i} target={target} j={j} len={len}");
-                result = Math.Max(result, len);
+                var ops = nums.Length - len;
+                result = Math.Min(result, ops);
             }
         }
 
-        return result == int.MinValue ? -1 : nums.Length - result;
+        return result == int.MaxValue ? -1 : result;
     }
 }
