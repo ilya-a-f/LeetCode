@@ -19,10 +19,7 @@ public class Solution
 
         bool CheckSpeed(double speed)
         {
-            var time = 0d;
-
-            foreach (var d in dist)
-                time = Math.Ceiling(time) + d / speed;
+            var time = dist.Aggregate(0d, (t, d) => Math.Ceiling(t) + d / speed);
 
             return time <= hour;
         }
