@@ -22,11 +22,10 @@ public class Solution
             var time = 0d;
 
             for (var i = 0; i < dist.Length - 1; i++)
-            {
                 time += Math.Ceiling(dist[i] / speed);
-            }
 
-            return time + dist[^1] / speed <= hour;
+            time += dist[^1] / speed;
+            return time <= hour;
         }
     }
 }
