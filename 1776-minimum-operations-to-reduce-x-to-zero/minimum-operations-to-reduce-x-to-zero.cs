@@ -5,9 +5,10 @@ public class Solution
         var sum = 0L;
         var prefix = Array.ConvertAll(nums, num => sum += num);
 
-        var result = int.MaxValue;
         if (prefix[^1] == x)
             return nums.Length;
+
+        var result = int.MaxValue;
 
         for (var i = 0; i < nums.Length; i++)
         {
