@@ -3,7 +3,7 @@ public class Solution
     public int MinSpeedOnTime(int[] dist, double hour)
     {
         var left = 1;
-        var right = int.MaxValue;
+        var right = 10_000_007;
 
         while (left < right)
         {
@@ -15,7 +15,7 @@ public class Solution
                 left = mid + 1;
         }
 
-        return left == int.MaxValue ? -1 : left;
+        return left == 10_000_007 ? -1 : left;
 
         bool CheckSpeed(double speed)
         {
