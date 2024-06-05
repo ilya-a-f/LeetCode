@@ -22,7 +22,7 @@ public class Solution
             var time = 0d;
 
             foreach (var d in dist)
-                time = d / speed + Math.Ceiling(time);
+                time = Math.Ceiling(time) + d / speed;
 
             return time <= hour;
         }
