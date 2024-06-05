@@ -23,10 +23,9 @@ public class Solution
         {
             var time = 0L;
 
-            foreach (var d in dist.SkipLast(1))
+            for (var i = 0; i + 1 < dist.Length; i++)
             {
-                var dt = (1L * d + speed - 1) / speed;
-                time += dt;
+                time += (1L * dist[i] + speed - 1) / speed;
             }
 
             return time + 1d * dist[^1] / speed <= hour;
