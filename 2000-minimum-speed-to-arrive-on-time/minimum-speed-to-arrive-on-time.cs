@@ -17,16 +17,16 @@ public class Solution
 
         return left == int.MaxValue ? -1 : left;
 
-        bool CheckSpeed(int speed)
+        bool CheckSpeed(double speed)
         {
-            var time = 0L;
+            var time = 0d;
 
             for (var i = 0; i < dist.Length - 1; i++)
             {
-                time += (1L * dist[i] + speed - 1) / speed;
+                time += Math.Ceiling((double)dist[i] / speed);
             }
 
-            return time + 1d * dist[^1] / speed <= hour;
+            return time + (double)dist[^1] / speed <= hour;
         }
     }
 }
