@@ -8,10 +8,8 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var res = CheckSpeed(mid);
-            //Console.WriteLine($"mid={mid} res={res}");
 
-            if (res)
+            if (CheckSpeed(mid))
                 right = mid;
             else
                 left = mid + 1;
@@ -23,7 +21,7 @@ public class Solution
         {
             var time = 0L;
 
-            for (var i = 0; i + 1 < dist.Length; i++)
+            for (var i = 0; i < dist.Length - 1; i++)
             {
                 time += (1L * dist[i] + speed - 1) / speed;
             }
