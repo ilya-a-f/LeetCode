@@ -23,10 +23,10 @@ public class Solution
 
             for (var i = 0; i < dist.Length - 1; i++)
             {
-                time += Math.Ceiling((double)dist[i] / speed);
+                time += Math.Ceiling(dist[i] / speed);
             }
 
-            return time + (double)dist[^1] / speed <= hour;
+            return time + dist[^1] / speed <= hour;
         }
     }
 }
