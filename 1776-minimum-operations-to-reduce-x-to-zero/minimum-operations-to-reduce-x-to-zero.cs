@@ -6,13 +6,12 @@ public class Solution
         var prefix = Array.ConvertAll(nums, num => sum += num);
 
         var result = int.MaxValue;
-        var subsum = prefix[^1] - x;
-        if (subsum == 0)
+        if (prefix[^1] == x)
             return nums.Length;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var target = subsum + prefix.ElementAtOrDefault(i - 1);
+            var target = prefix[^1] - x + prefix.ElementAtOrDefault(i - 1);
             var j = Array.BinarySearch(prefix, i, nums.Length - i, target);
 
             if (j >= 0)
