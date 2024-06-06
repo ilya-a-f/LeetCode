@@ -9,7 +9,7 @@ public class Solution
         for (var i = 1; i <= searchWord.Length; i++)
         {
             var prefix = searchWord[..i];
-            var index = products.BinarySearch(w => w.CompareTo(prefix) >= 0);
+            var index = Array.BinarySearch(products, prefix);
             var suggest = products.Skip(index).Where(w => w.StartsWith(prefix)).Take(3).ToList();
             result.Add(suggest);
         }
