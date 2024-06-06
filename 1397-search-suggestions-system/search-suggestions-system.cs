@@ -4,14 +4,26 @@ public class Solution
     {
         Array.Sort(products);
 
+        Console.WriteLine(string.Join(",", products));
+
         var result = new List<IList<string>>();
 
         for (var i = 1; i <= searchWord.Length; i++)
         {
             var prefix = searchWord[..i];
-            var index = Array.BinarySearch(products, prefix);
-            var suggest = products.Skip(index).Where(w => w.StartsWith(prefix)).Take(3).ToList();
-            result.Add(suggest);
+            var i1 = products.BinarySearch(w => w.CompareTo(prefix) >= 0);
+            var i2 = products.BinarySearch(w => w.CompareTo(prefix + 'z') >= 0);
+            //Console.WriteLine($"prefix={prefix} i1={i1} i2={i2}");
+
+            result.Add(new List<string>());
+
+            for (var j = i1; j < products.Length; j++)
+            {
+                if (result[^1].Count >= 3 || !products[j].StartsWith(prefix))
+                    break;
+
+                result[^1].Add(products[j]);
+            }
         }
 
         return result;
