@@ -2,8 +2,7 @@ public class Solution
 {
     public bool IsNStraightHand(int[] hand, int groupSize)
     {
-        var cards = hand
-            .GroupBy(h => h)
+        var cards = hand.GroupBy(h => h)
             .ToDictionary(g => g.Key, g => g.Count());
 
         while (cards.Any())
@@ -12,13 +11,13 @@ public class Solution
             while (cards.ContainsKey(card - 1))
                 card = card - 1;
 
-            for (var i = 0; i < groupSize; i++)
+            for (var i = card; i < card + groupSize; i++)
             {
-                if (!cards.ContainsKey(card + i))
+                if (!cards.ContainsKey(i))
                     return false;
 
-                if (--cards[card + i] == 0)
-                    cards.Remove(card + i);
+                if (--cards[i] == 0)
+                    cards.Remove(i);
             }
         }
 
