@@ -16,7 +16,7 @@ public class Solution
 
             beg = beg < 0 ? ~beg : beg;
             end = end < 0 ? ~end : end;
-            end = Math.Min(end, beg + 3);
+            end = Math.Min(beg + 3, end);
             result.Add(products[beg..end]);
         }
 
