@@ -5,7 +5,7 @@ public class Solution
         var cards = hand.GroupBy(h => h)
             .ToDictionary(g => g.Key, g => g.Count());
 
-        while (cards.Any())
+        while (cards.Count > 0)
         {
             var card = cards.Keys.First();
 
