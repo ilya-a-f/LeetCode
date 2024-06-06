@@ -4,7 +4,7 @@ public class Solution
     {
         Array.Sort(products);
 
-        Console.WriteLine(string.Join(",", products));
+        //Console.WriteLine(string.Join(",", products));
 
         var result = new List<IList<string>>();
 
