@@ -15,8 +15,7 @@ public class Solution
             var end = Array.BinarySearch(products, prefix + '|', comparer);
 
             beg = beg < 0 ? ~beg : beg;
-            end = end < 0 ? ~end : end;
-            end = Math.Min(beg + 3, end);
+            end = Math.Min(beg + 3, ~end);
             result.Add(products[beg..end]);
         }
 
