@@ -8,12 +8,21 @@ public class Solution
     {
         Array.Sort(nums);
 
+        int[] powers = new int[nums.Length];
+        powers[0] = 1;
+
+        for (int i = 1; i < nums.Length; i++)
+        {
+            powers[i] = (powers[i - 1] * 2) % modulo;
+        }
+
+
         var result = 0;
 
         for (var i = 0; i < nums.Length; i++)
         {
             var j = BinarySearch(nums, num => nums[i] + num > target);
-            result += Power2(j - i - 1);
+            result += powers.ElementAtOrDefault(j - i - 1);
             result %= modulo;
         }
 
