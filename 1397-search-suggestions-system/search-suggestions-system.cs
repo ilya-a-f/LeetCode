@@ -4,26 +4,21 @@ public class Solution
     {
         Array.Sort(products);
 
-        //Console.WriteLine(string.Join(",", products));
-
         var result = new List<IList<string>>();
+        var comparer = Comparer<string>.Create((a,b) => string.CompareOrdinal(a, b));
+        var prefix = string.Empty;
 
-        for (var i = 1; i <= searchWord.Length; i++)
+        foreach (var ch in searchWord)
         {
-            var prefix = searchWord[..i];
-            var i1 = products.BinarySearch(w => w.CompareTo(prefix) >= 0);
-            var i2 = products.BinarySearch(w => w.CompareTo(prefix + 'z') >= 0);
+            prefix += ch;
+            var i1 = Array.BinarySearch(products, prefix, comparer);
+            i1 = i1 < 0 ? ~i1 : i1;
+            var i2 = Array.BinarySearch(products, prefix + '|', comparer);
+            i2 = i2 < 0 ? ~i2 : i2;
             //Console.WriteLine($"prefix={prefix} i1={i1} i2={i2}");
+            i2 = Math.Min(i2, i1 + 3);
 
-            result.Add(new List<string>());
-
-            for (var j = i1; j < products.Length; j++)
-            {
-                if (result[^1].Count >= 3 || !products[j].StartsWith(prefix))
-                    break;
-
-                result[^1].Add(products[j]);
-            }
+            result.Add(products[i1..i2]);
         }
 
         return result;
