@@ -8,42 +8,27 @@ public class Solution
     {
         Array.Sort(nums);
 
-        //Console.WriteLine(string.Join(",", nums));
-
         var result = 0;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var j = nums.BinarySearch(num => nums[i] + num > target);            
-            //Console.WriteLine($"i={i} j={j} len={j - i - 1}");
-
-            if (j - i - 1 >= 0)
-            {
-                var p = power(j - i - 1);
-                //Console.WriteLine($"p={p}");;
-                result += p;
-                result %= modulo;
-            }
+            var j = BinarySearch(nums, num => nums[i] + num > target);
+            result += Power2(j - i - 1);
+            result %= modulo;
         }
 
         return result;
-
-        int power(int n)
-        {
-            if (memo.ContainsKey(n))
-                return memo[n];
-
-            if (n == 0)
-                return 1;
-
-            return memo[n] = power(n - 1) * 2 % modulo;
-        }
     }
-}
 
-public static class Extensions
-{
-    public static int BinarySearch<T>(this IList<T> list, Predicate<T> predicate)
+    int Power2(int n) => n switch
+    {
+          0 => 1,
+        < 0 => 0,
+        _ when memo.ContainsKey(n) => memo[n],
+        _ => memo[n] = Power2(n - 1) * 2 % modulo,
+    };
+
+    int BinarySearch<T>(IList<T> list, Predicate<T> predicate)
     {
         var left = 0;
         var right = list.Count;
