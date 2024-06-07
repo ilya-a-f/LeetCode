@@ -20,7 +20,7 @@ public class Solution
         bool CheckDivisor(int divisor)
         {
             //Console.WriteLine($"CheckDivisor {divisor}");
-            var sum = 0L;
+            var sum = 0;
 
             foreach (var num in nums)
             {
