@@ -19,6 +19,14 @@ public class Solution
         var diff2 = Math.Abs(SumOfChanged(right) - target);
         return diff1 < diff2 ? left : right;
 
-        int SumOfChanged(int value) => arr.Sum(a => Math.Min(a, value));
+        int SumOfChanged(int value)
+        {
+            var sum = 0;
+
+            foreach (var a in arr)
+                sum += Math.Min(a, value);
+
+            return sum;
+        }
     }
 }
