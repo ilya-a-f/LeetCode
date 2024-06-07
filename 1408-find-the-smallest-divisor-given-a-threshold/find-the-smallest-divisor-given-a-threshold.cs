@@ -7,8 +7,8 @@ public class Solution
 
         while (left <= right)
         {
-            var div = left + (right - left) / 2;
             var sum = 0;
+            var div = left + (right - left) / 2;
 
             foreach (var num in nums)
                 if ((sum += (num + div - 1) / div) > threshold)
