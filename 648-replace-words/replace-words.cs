@@ -8,12 +8,14 @@ public class Solution
 
         string Replace(string word)
         {
-            for (var i = 1; i <= word.Length; i++)
+            var prefix = string.Empty;
+            
+            foreach (var c in word)
             {
-                var root = word[..i];
+                prefix += c;
 
-                if (roots.Contains(root))
-                    return root;
+                if (roots.Contains(prefix))
+                    return prefix;
             }
 
             return word;
