@@ -9,7 +9,7 @@ public class Solution
         string Replace(string word)
         {
             var prefix = string.Empty;
-            
+
             foreach (var c in word)
             {
                 prefix += c;
