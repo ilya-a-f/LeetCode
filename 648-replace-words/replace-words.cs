@@ -4,7 +4,7 @@ public class Solution
     {
         var roots = dictionary.ToHashSet();
         var replaced = sentence.Split().Select(Replace);
-        return new StringBuilder().AppendJoin(' ', replaced).ToString();
+        return string.Join(' ', replaced);
 
         string Replace(string word)
         {
