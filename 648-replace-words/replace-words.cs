@@ -6,7 +6,7 @@ public class Solution
         
         string Replace(string word)
         {
-            for (var i = 1; i < word.Length; i++)
+            for (var i = 1; i <= word.Length; i++)
                 if (hash.Contains(word[..i]))
                     return word[..i];
 
