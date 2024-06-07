@@ -9,7 +9,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (SumOfChangedArray(mid) > target)
+            if (SumOfChangedArray(mid) >= target)
                 right = mid - 1;
             else
                 left = mid + 1;
