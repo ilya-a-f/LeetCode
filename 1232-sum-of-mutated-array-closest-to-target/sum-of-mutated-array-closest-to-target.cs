@@ -9,17 +9,17 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (SumOfChanged(mid) > target)
+            if (SumOfChangedArray(mid) >= target)
                 right = mid - 1;
             else
                 left = mid + 1;
         }
 
-        var diff1 = Math.Abs(SumOfChanged(left) - target);
-        var diff2 = Math.Abs(SumOfChanged(right) - target);
-        return diff1 < diff2 ? left : right;
+        var diffL = Math.Abs(SumOfChangedArray(left) - target);
+        var diffR = Math.Abs(SumOfChangedArray(right) - target);
+        return diffL < diffR ? left : right;
 
-        int SumOfChanged(int value)
+        int SumOfChangedArray(int value)
         {
             var sum = 0;
 
