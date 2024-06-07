@@ -3,7 +3,10 @@ public class Solution
     public int SmallestDivisor(int[] nums, int threshold)
     {
         var left = 1;
-        var right = nums.Max();
+        var right = int.MinValue;
+
+        foreach (var num in nums)
+            right = Math.Max(right, num);
 
         while (left <= right)
         {
