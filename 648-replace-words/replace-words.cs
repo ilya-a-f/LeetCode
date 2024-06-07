@@ -11,12 +11,8 @@ public class Solution
             var prefix = string.Empty;
 
             foreach (var c in word)
-            {
-                prefix += c;
-
-                if (roots.Contains(prefix))
+                if (roots.Contains(prefix += c))
                     return prefix;
-            }
 
             return word;
         }
