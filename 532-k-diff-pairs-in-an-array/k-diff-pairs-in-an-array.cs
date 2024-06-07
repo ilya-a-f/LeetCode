@@ -2,9 +2,8 @@ public class Solution
 {
     public int FindPairs(int[] nums, int k)
     {
-        Array.Sort(nums);
-
         var result = 0;
+        Array.Sort(nums);
 
         for (var i = 0; i < nums.Length; i++)
         {
