@@ -5,12 +5,12 @@ public class Solution
         var left = 1;
         var right = nums.Max();
 
-        while (left <= right)
+        while (left < right)
         {
             var mid = left + (right - left) / 2;
 
             if (CheckDivisor(mid))
-                right = mid - 1;
+                right = mid;
             else
                 left = mid + 1;
         }
@@ -19,16 +19,11 @@ public class Solution
 
         bool CheckDivisor(int divisor)
         {
-            //Console.WriteLine($"CheckDivisor {divisor}");
             var sum = 0;
 
             foreach (var num in nums)
-            {
-                //Console.WriteLine($"num={num} div={(num + divisor - 1) / divisor}");
                 sum += (num + divisor - 1) / divisor;
-            }
 
-            //Console.WriteLine($"sum={sum} res={sum > threshold}");
             return sum <= threshold;
         }
     }
