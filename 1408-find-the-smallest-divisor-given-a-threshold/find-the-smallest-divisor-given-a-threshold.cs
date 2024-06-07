@@ -21,8 +21,7 @@ public class Solution
         {
             var sum = 0;
 
-            foreach (var num in nums)
-                sum += (num + divisor - 1) / divisor;
+            sum = nums.Sum(num => (num + divisor - 1) / divisor);
 
             return sum <= threshold;
         }
