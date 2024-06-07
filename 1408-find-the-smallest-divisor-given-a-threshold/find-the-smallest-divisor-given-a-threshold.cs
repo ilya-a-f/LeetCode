@@ -8,7 +8,11 @@ public class Solution
         while (left <= right)
         {
             var div = left + (right - left) / 2;
-            var sum = nums.Sum(num => (num + div - 1) / div);
+            var sum = 0;
+
+            foreach (var num in nums)
+                if ((sum += (num + div - 1) / div) > threshold)
+                    break;
 
             if (sum <= threshold)
                 right = div - 1;
