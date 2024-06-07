@@ -5,16 +5,18 @@ public class Solution
         Array.Sort(nums);
 
         var result = 0;
-        var prev = int.MinValue;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (prev == (prev = nums[i]))
-                continue;
+            if (i == 0 || nums[i] != nums[i - 1])
+            {
+                var sindex = i + 1;
+                var length = nums.Length - i - 1;
+                var target = nums[i] + k;
 
-            var target = nums[i] + k;
-            var j = Array.BinarySearch(nums, i + 1, nums.Length - i - 1, target);
-            result += j >= 0 ? 1 : 0;
+                if (Array.BinarySearch(nums, sindex, length, target) >= 0)
+                    result += 1;
+            }
         }
 
         return result;
