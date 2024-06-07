@@ -11,6 +11,7 @@ public class Solution
             for (var i = 1; i <= word.Length; i++)
             {
                 var root = word[..i];
+
                 if (roots.Contains(root))
                     return root;
             }
