@@ -8,22 +8,14 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
+            var sum = nums.Sum(num => (num + mid - 1) / mid);
 
-            if (CheckDivisor(mid))
+            if (sum <= threshold)
                 right = mid;
             else
                 left = mid + 1;
         }
 
         return left;
-
-        bool CheckDivisor(int divisor)
-        {
-            var sum = 0;
-
-            sum = nums.Sum(num => (num + divisor - 1) / divisor);
-
-            return sum <= threshold;
-        }
     }
 }
