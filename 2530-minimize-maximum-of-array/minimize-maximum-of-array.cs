@@ -17,7 +17,7 @@ public class Solution
             var max = left + (right - left) / 2;
 
             for (var i = 1; i <= nums.Length; i++)
-                overflow = Math.Max(0, nums[^i] + overflow - max);
+                overflow = Math.Max(0, overflow + nums[^i] - max);
 
             if (overflow == 0)
                 right = max - 1;
