@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] CountRectangles(int[][] rectangles, int[][] points)
     {
-        Array.Sort(rectangles, (a, b) => b[1] - a[1]);
+        Array.Sort(rectangles, (a, b) => b[0] - a[0]);
         var rects = new Dictionary<int, List<int>>();
 
         foreach (var rect in rectangles)
@@ -12,14 +12,19 @@ public class Solution
 
             if (!rects.TryGetValue(height, out var lengths))
                 lengths = rects[height] = new();
+
             lengths.Add(length);
         }
 
-        foreach (var (_, lens) in rects)
+/*
+        foreach (var (k, r) in rects)
         {
-            lens.Sort();
-            lens.Reverse();
+            Console.WriteLine($"before {k} " + string.Join(",", r));
+            r.Sort();
+            r.Reverse();
+            Console.WriteLine($"after " + string.Join(",", r));
         }
+*/
 
         return Array.ConvertAll(points, point =>
         {
