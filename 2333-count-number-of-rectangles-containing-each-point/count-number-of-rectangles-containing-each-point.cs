@@ -2,9 +2,18 @@ public class Solution
 {
     public int[] CountRectangles(int[][] rectangles, int[][] points)
     {
-        var rects = rectangles
-            .GroupBy(r => r[1], r => r[0])
-            .ToDictionary(g => g.Key, g => g.OrderDescending().ToList());
+        var rects = new Dictionary<int, List<int>>();
+
+        foreach (var rect in rectangles)
+        {
+            rects.TryAdd(rect[1], new());
+            rects[rect[1]].Add(rect[0]);
+        }
+
+        foreach (var (_, lens) in rects)
+        {
+            lens.Sort((a, b) => b.CompareTo(a));
+        }
 
         return Array.ConvertAll(points, point =>
         {
