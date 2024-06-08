@@ -1,39 +1,33 @@
 public class Solution
 {
-    record struct Rect(int Height) : IComparable<Rect>
-    {
-        public IList<int> Lengths = new List<int>();
-        public int CompareTo(Rect other) => Height.CompareTo(other.Height);
-    }
-
     public int[] CountRectangles(int[][] rectangles, int[][] points)
     {
         Array.Sort(rectangles, (a, b) => a[0] - b[0]);
-        var dict = new Dictionary<int, Rect>();
+        var dict = new Dictionary<int, List<int>>();
 
         foreach (var rectange in rectangles)
         {
             var length = rectange[0];
             var height = rectange[1];
 
-            if (!dict.TryGetValue(height, out var rect))
-                rect = dict[height] = new Rect(height);
+            if (!dict.TryGetValue(height, out var lengths))
+                lengths = dict[height] = [];
 
-            rect.Lengths.Add(length);
+            lengths.Add(length);
         }
 
-        var rects = dict.Values.ToArray();
-        Array.Sort(rects, (a, b) => a.Height - b.Height);
+        var heights = dict.Keys.Order().ToArray();
 
         return Array.ConvertAll(points, point =>
         {
             var result = 0;
-            var index = rects.BinarySearch(new Rect(point[1]));
+            var index = heights.FindIndex(point[1]);
 
-            for (var i = index; i < rects.Length; i++)
+            for (var i = index; i < heights.Length; i++)
             {
-                var lengths = rects[i].Lengths;
-                result += lengths.Count - lengths.BinarySearch(point[0]);
+                var height = heights[i];
+                var lengths = dict[height];
+                result += lengths.Count - lengths.FindIndex(point[0]);
             }
 
             return result;
@@ -43,8 +37,7 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch<T>(this IList<T> list, T target)
-        where T : IComparable<T>
+    public static int FindIndex(this IList<int> list, int target)
     {
         var left = 0;
         var right = list.Count;
@@ -53,7 +46,7 @@ public static class Extensions
         {
             var mid = left + (right - left) / 2;
 
-            if (list[mid].CompareTo(target) >= 0)
+            if (list[mid] >= target)
                 right = mid;
             else
                 left = mid + 1;
