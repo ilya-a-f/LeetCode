@@ -32,7 +32,7 @@ public class Solution
 public static class Extensions
 {
     public static int BinarySearch<T>(this IList<T> list, T target)
-        where T : IComparisonOperators<T, T, bool>
+        where T : IComparable<T>
     {
         var left = 0;
         var right = list.Count;
@@ -41,7 +41,7 @@ public static class Extensions
         {
             var mid = left + (right - left) / 2;
 
-            if (list[mid] >= target)
+            if (list[mid].CompareTo(target) >= 0)
                 right = mid;
             else
                 left = mid + 1;
