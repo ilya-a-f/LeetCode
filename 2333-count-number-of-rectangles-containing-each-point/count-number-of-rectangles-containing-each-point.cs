@@ -4,18 +4,18 @@ public class Solution
     {
         var rects = rectangles
             .GroupBy(r => r[1], r => r[0])
-            .ToDictionary(g => g.Key, g => g.Order().ToList());
+            .ToDictionary(g => g.Key, g => g.OrderDescending().ToList());
 
-        var query =
-            from point in points
-            let containing =
-                from rect in rects
-                where rect.Key >= point[1]
-                let lens = rect.Value
-                select lens.Count - lens.BinarySearch(len => len >= point[0])
-            select containing.Sum();
+        return Array.ConvertAll(points, point =>
+        {
+            var result = 0;
 
-        return query.ToArray();
+            foreach (var (height, lens) in rects)
+                if (height >= point[1])
+                    result += lens.BinarySearch(len => len < point[0]);
+
+            return result;
+        });
     }
 }
 
