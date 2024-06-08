@@ -20,8 +20,8 @@ public class Solution
         {
             var result = 0;
 
-            foreach (var (height, lens) in rects)
-                if (height >= point[1])
+            for (var h = point[1]; h <= 100; h++)
+                if (rects.TryGetValue(h, out var lens))
                     result += lens.Count - lens.BinarySearch(point[0]);
 
             return result;
