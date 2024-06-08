@@ -12,30 +12,27 @@ public class Solution
 
             foreach (var (height, lens) in rects)
                 if (height >= point[1])
-                    result += lens.BinarySearch(len => len < point[0]);
+                    result += BinarySearch(lens, point[0]);
 
             return result;
         });
-    }
-}
 
-public static class Extensions
-{
-    public static int BinarySearch(this IList<int> list, Predicate<int> predicate)
-    {
-        var left = 0;
-        var right = list.Count;
-
-        while (left < right)
+        int BinarySearch(IList<int> list, int target)
         {
-            var mid = left + (right - left) / 2;
+            var left = 0;
+            var right = list.Count;
 
-            if (predicate(list[mid]))
-                right = mid;
-            else
-                left = mid + 1;
+            while (left < right)
+            {
+                var mid = left + (right - left) / 2;
+
+                if (list[mid] < target)
+                    right = mid;
+                else
+                    left = mid + 1;
+            }
+
+            return left;
         }
-
-        return left;
     }
 }
