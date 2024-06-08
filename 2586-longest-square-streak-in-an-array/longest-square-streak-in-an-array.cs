@@ -3,7 +3,7 @@ public class Solution
     public int LongestSquareStreak(int[] nums)
     {
         var result = -1;
-        var maxNum = (int)Math.Sqrt(int.MaxValue);
+        var maxNum = Math.Sqrt(int.MaxValue);
         Array.Sort(nums);
 
         for (var i = 0; i < nums.Length; i++)
