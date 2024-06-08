@@ -21,13 +21,13 @@ public class Solution
         return Array.ConvertAll(points, point =>
         {
             var result = 0;
-            var index = heights.FindIndex(point[1]);
+            var index = heights.LowerBound(point[1]);
 
             for (var i = index; i < heights.Length; i++)
             {
                 var height = heights[i];
                 var lengths = dict[height];
-                result += lengths.Count - lengths.FindIndex(point[0]);
+                result += lengths.Count - lengths.LowerBound(point[0]);
             }
 
             return result;
@@ -37,7 +37,7 @@ public class Solution
 
 public static class Extensions
 {
-    public static int FindIndex(this IList<int> list, int target)
+    public static int LowerBound(this IList<int> list, int target)
     {
         var left = 0;
         var right = list.Count;
