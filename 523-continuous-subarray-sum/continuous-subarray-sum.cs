@@ -3,18 +3,11 @@ public class Solution
     public bool CheckSubarraySum(int[] nums, int k)
     {
         var sum = 0;
-        var dict = new Dictionary<int, int>();
-        dict[0] = -1;
+        var dict = new Dictionary<int, int>() { [0] = -1 };
 
-        for (var i = 0; i < nums.Length; i++)
-        {
-            sum += nums[i];
-            sum %= k;
-
-            if (!dict.TryAdd(sum, i) && i - dict[sum] >= 2)
-                return true;
-        }
-
-        return false;
+        return nums
+            .Select(num => (sum += num) % k)
+            .Where((s, i) => !dict.TryAdd(s, i) && i - dict[s] >= 2)
+            .Any();
     }
 }
