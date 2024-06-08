@@ -21,13 +21,15 @@ public class Solution
         return Array.ConvertAll(points, point =>
         {
             var result = 0;
-            var index = heights.LowerBound(point[1]);
+            var x = point[0];
+            var y = point[1];
+            var index = heights.LowerBound(y);
 
             for (var i = index; i < heights.Length; i++)
             {
                 var height = heights[i];
                 var lengths = dict[height];
-                result += lengths.Count - lengths.LowerBound(point[0]);
+                result += lengths.Count - lengths.LowerBound(x);
             }
 
             return result;
