@@ -1,28 +1,40 @@
 public class Solution
 {
+    record struct Rect(int Height) : IComparable<Rect>
+    {
+        public IList<int> Lengths = new List<int>();
+        public int CompareTo(Rect other) => Height.CompareTo(other.Height);
+    }
+
     public int[] CountRectangles(int[][] rectangles, int[][] points)
     {
         Array.Sort(rectangles, (a, b) => a[0] - b[0]);
-        var rects = new Dictionary<int, IList<int>>();
+        var dict = new Dictionary<int, Rect>();
 
-        foreach (var rect in rectangles)
+        foreach (var rectange in rectangles)
         {
-            var length = rect[0];
-            var height = rect[1];
+            var length = rectange[0];
+            var height = rectange[1];
 
-            if (!rects.TryGetValue(height, out var lengths))
-                lengths = rects[height] = [];
+            if (!dict.TryGetValue(height, out var rect))
+                rect = dict[height] = new Rect(height);
 
-            lengths.Add(length);
+            rect.Lengths.Add(length);
         }
+
+        var rects = dict.Values.ToArray();
+        Array.Sort(rects, (a, b) => a.Height - b.Height);
 
         return Array.ConvertAll(points, point =>
         {
             var result = 0;
+            var index = rects.BinarySearch(new Rect(point[1]));
 
-            for (var h = point[1]; h <= 100; h++)
-                if (rects.TryGetValue(h, out var lens))
-                    result += lens.Count - lens.BinarySearch(point[0]);
+            for (var i = index; i < rects.Length; i++)
+            {
+                var lengths = rects[i].Lengths;
+                result += lengths.Count - lengths.BinarySearch(point[0]);
+            }
 
             return result;
         });
