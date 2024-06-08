@@ -12,9 +12,10 @@ public class Solution
             else if (remove > 0)
                 remove -= 1;
             else
-                result.Insert(0, s[^i]);
+                result.Add(s[^i]);
         }
 
+        result.Reverse();
         return string.Concat(result);
     }
 }
