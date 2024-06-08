@@ -11,23 +11,8 @@ public class Solution
             sum += nums[i];
             sum %= k;
 
-/*
-            if (sum == 0 && i > 0)
+            if (!dict.TryAdd(sum, i) && i - dict[sum] >= 2)
                 return true;
-*/
-
-/*
-            if (nums[i] == 0 && i > 0 && nums[i - 1] == 0)
-                return true;
-*/
-
-            if (dict.TryGetValue(sum, out var j))
-            {
-                if (i - j >= 2)
-                    return true;
-            }
-            else
-                dict[sum] = i;
         }
 
         return false;
