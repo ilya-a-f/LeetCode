@@ -12,7 +12,8 @@ public class Solution
 
         foreach (var (_, lens) in rects)
         {
-            lens.Sort((a, b) => b.CompareTo(a));
+            lens.Sort();
+            lens.Reverse();
         }
 
         return Array.ConvertAll(points, point =>
