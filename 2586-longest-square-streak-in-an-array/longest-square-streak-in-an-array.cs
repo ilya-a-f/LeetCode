@@ -5,20 +5,16 @@ public class Solution
         var result = -1;
         Array.Sort(nums);
 
-        //Console.WriteLine(string.Join(", ", nums));
-
         for (var i = 0; i < nums.Length; i++)
         {
-            //Console.WriteLine($"Starting at i={i} num={nums[i]}");
             var index = i;
             var streak = 1;
 
-            while (1L * nums[index] * nums[index] < int.MaxValue)
+            while (1L * nums[index] * nums[index] <= int.MaxValue)
             {
+                var length = nums.Length - index - 1;
                 var target = nums[index] * nums[index];
-                index = Array.BinarySearch(nums, index + 1, nums.Length - index - 1, target);
-
-                //Console.WriteLine($"Search tgt={target} found={index}");
+                index = Array.BinarySearch(nums, index + 1, length, target);
 
                 if (index >= 0)
                     result = Math.Max(result, ++streak);
