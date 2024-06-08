@@ -17,16 +17,18 @@ public class Solution
             lens.Sort();
         }
 
-        return Array.ConvertAll(points, point =>
+        var result = new int[points.Length];
+
+        for (var i = 0; i < points.Length; i++)
         {
-            var result = 0;
+            var point = points[i];
 
             for (var h = point[1]; h <= 100; h++)
                 if (rects.ContainsKey(h))
-                    result += rects[h].Count - BinarySearch(rects[h], point[0]);
+                    result[i] += rects[h].Count - BinarySearch(rects[h], point[0]);
+        }
 
-            return result;
-        });
+        return result;
 
         int BinarySearch(IList<int> list, int target)
         {
