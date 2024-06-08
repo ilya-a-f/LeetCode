@@ -2,14 +2,17 @@ public class Solution
 {
     public int[] CountRectangles(int[][] rectangles, int[][] points)
     {
+        Array.Sort(rectangles, (a, b) => b[1] - a[1]);
         var rects = new Dictionary<int, List<int>>();
 
         foreach (var rect in rectangles)
         {
-            if (!rects.ContainsKey(rect[1]))
-                rects[rect[1]] = new();
-        
-            rects[rect[1]].Add(rect[0]);
+            var length = rect[0];
+            var height = rect[1];
+
+            if (!rects.TryGetValue(height, out var lengths))
+                lengths = rects[height] = new();
+            lengths.Add(length);
         }
 
         foreach (var (_, lens) in rects)
