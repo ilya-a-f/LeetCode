@@ -13,7 +13,6 @@ public class Solution
         foreach (var (_, lens) in rects)
         {
             lens.Sort();
-            lens.Reverse();
         }
 
         return Array.ConvertAll(points, point =>
@@ -22,7 +21,7 @@ public class Solution
 
             for (var h = point[1]; h <= 100; h++)
                 if (rects.ContainsKey(h))
-                    result += BinarySearch(rects[h], point[0]);
+                    result += rects[h].Count - BinarySearch(rects[h], point[0]);
 
             return result;
         });
@@ -36,7 +35,7 @@ public class Solution
             {
                 var mid = left + (right - left) / 2;
 
-                if (list[mid] < target)
+                if (list[mid] >= target)
                     right = mid;
                 else
                     left = mid + 1;
