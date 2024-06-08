@@ -6,7 +6,9 @@ public class Solution
 
         foreach (var rect in rectangles)
         {
-            rects.TryAdd(rect[1], new());
+            if (!rects.ContainsKey(rect[1]))
+                rects[rect[1]] = new();
+        
             rects[rect[1]].Add(rect[0]);
         }
 
