@@ -2,8 +2,8 @@ public class Solution
 {
     public int[] CountRectangles(int[][] rectangles, int[][] points)
     {
-        Array.Sort(rectangles, (a, b) => b[0] - a[0]);
-        var rects = new Dictionary<int, List<int>>();
+        Array.Sort(rectangles, (a, b) => a[0] - b[0]);
+        var rects = new Dictionary<int, IList<int>>();
 
         foreach (var rect in rectangles)
         {
@@ -11,20 +11,10 @@ public class Solution
             var height = rect[1];
 
             if (!rects.TryGetValue(height, out var lengths))
-                lengths = rects[height] = new();
+                lengths = rects[height] = [];
 
             lengths.Add(length);
         }
-
-/*
-        foreach (var (k, r) in rects)
-        {
-            Console.WriteLine($"before {k} " + string.Join(",", r));
-            r.Sort();
-            r.Reverse();
-            Console.WriteLine($"after " + string.Join(",", r));
-        }
-*/
 
         return Array.ConvertAll(points, point =>
         {
@@ -32,7 +22,7 @@ public class Solution
 
             foreach (var (height, lens) in rects)
                 if (height >= point[1])
-                    result += lens.BinarySearch(len => len < point[0]);
+                    result += lens.Count - lens.BinarySearch(point[0]);
 
             return result;
         });
@@ -41,7 +31,8 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch(this IList<int> list, Predicate<int> predicate)
+    public static int BinarySearch<T>(this IList<T> list, T target)
+        where T : IComparisonOperators<T, T, bool>
     {
         var left = 0;
         var right = list.Count;
@@ -50,7 +41,7 @@ public static class Extensions
         {
             var mid = left + (right - left) / 2;
 
-            if (predicate(list[mid]))
+            if (list[mid] >= target)
                 right = mid;
             else
                 left = mid + 1;
