@@ -2,6 +2,7 @@ public class Solution
 {
     public int LongestSquareStreak(int[] nums)
     {
+        var maxNum = Math.Sqrt(int.MaxValue);
         var result = -1;
         Array.Sort(nums);
 
@@ -10,7 +11,7 @@ public class Solution
             var index = i;
             var streak = 1;
 
-            while (1L * nums[index] * nums[index] <= int.MaxValue)
+            while (nums[index] <= maxNum)
             {
                 var length = nums.Length - index - 1;
                 var target = nums[index] * nums[index];
