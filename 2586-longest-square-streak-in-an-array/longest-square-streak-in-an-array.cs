@@ -12,17 +12,17 @@ public class Solution
             var index = i;
             var streak = 1;
 
-            while (int.IsPositive(index) && nums[index] <= maxNum)
+            while (nums[index] <= maxNum)
             {
                 var length = nums.Length - index - 1;
                 var target = nums[index] * nums[index];
                 index = Array.BinarySearch(nums, index + 1, length, target);
 
-                if (int.IsPositive(index))
-                {
-                    streak += 1;
-                    result = Math.Max(result, streak);
-                }
+                if (int.IsNegative(index))
+                    break;
+
+                streak += 1;
+                result = Math.Max(result, streak);
             }
         }
 
