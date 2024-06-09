@@ -22,13 +22,7 @@ public class Solution
             var ops = 0;
 
             foreach (var num in nums)
-            {
-                if (num > size)
-                    ops += (num + size - 1) / size - 1;
-                
-                if (ops > maxOperations)
-                    break;
-            }
+                ops += (num + size - 1) / size - 1;
 
             return ops <= maxOperations;
         }
