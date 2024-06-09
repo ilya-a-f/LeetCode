@@ -1,3 +1,5 @@
+record struct Value(int SnapId, int Val);
+
 public class SnapshotArray
 {
     int currentSnapId = 0;
@@ -8,6 +10,8 @@ public class SnapshotArray
         Comparer<Value>.Create((a, b) => a.SnapId - b.SnapId);
 
     public SnapshotArray(int length) => dict.EnsureCapacity(length);
+
+    public int Snap() => currentSnapId++;
 
     public void Set(int index, int val)
     {
@@ -23,18 +27,14 @@ public class SnapshotArray
             values.Add(new Value(currentSnapId, val));
     }
 
-    public int Snap() => currentSnapId++;
-
     public int Get(int index, int snapId)
     {
         if (!dict.TryGetValue(index, out var values))
             return 0;
 
-        var target = new Value(snapId);
+        var target = new Value(snapId, int.MaxValue);
         var i = values.BinarySearch(target, comparer);
         var upperBound = Math.Abs(i + 1);
         return values[upperBound - 1].Val;
     }
 }
-
-record struct Value(int SnapId, int Val = 0);
