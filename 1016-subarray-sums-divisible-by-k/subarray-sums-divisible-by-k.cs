@@ -4,7 +4,7 @@ public class Solution
     {
         var sum = 0;
         var result = 0;
-        var dict = new Dictionary<int, int>();
+        var dict = new Dictionary<int, int>(k);
         dict[0] = 1;
 
         foreach (var num in nums)
