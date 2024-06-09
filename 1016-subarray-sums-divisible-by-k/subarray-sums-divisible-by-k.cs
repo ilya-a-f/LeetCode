@@ -9,10 +9,7 @@ public class Solution
 
         foreach (var num in nums)
         {
-            sum += num % k;
-            sum += k;
-            sum %= k;
-
+            sum = (sum + num % k + k) % k;
             var count = dict.GetValueOrDefault(sum);
             result += count;
             dict[sum] = count + 1;
