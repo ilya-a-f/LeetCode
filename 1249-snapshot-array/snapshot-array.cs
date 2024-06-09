@@ -1,31 +1,25 @@
 public class SnapshotArray
 {
-    int SnapId = 0;
+    int currentSnapId = 0;
 
-    record struct Value(int SnapId, int Val);
+    record Value(int SnapId, int Val);
 
     Dictionary<int, List<Value>> dict = new();
 
-    public SnapshotArray(int length)
-    {
-        dict.EnsureCapacity(length);
-    }
+    public SnapshotArray(int length) => dict.EnsureCapacity(length);
 
     public void Set(int index, int val)
     {
         if (!dict.TryGetValue(index, out var values))
             values = dict[index] = new();
 
-        if (values.Any() && values[^1].SnapId == SnapId)
+        if (values.Any() && values[^1].SnapId == currentSnapId)
             values[^1] = values[^1] with { Val = val };
         else
-            values.Add(new Value(SnapId, val));
+            values.Add(new Value(currentSnapId, val));
     }
 
-    public int Snap()
-    {
-        return SnapId++;
-    }
+    public int Snap() => currentSnapId++;
 
     public int Get(int index, int snapId)
     {
