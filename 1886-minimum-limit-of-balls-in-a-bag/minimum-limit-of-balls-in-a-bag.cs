@@ -14,7 +14,8 @@ public class Solution
             var size = left + (right - left) / 2;
 
             foreach (var num in nums)
-                ops += (num - 1) / size;
+                if ((ops += (num - 1) / size) > maxOperations)
+                    break;
 
             if (ops <= maxOperations)
                 right = size - 1;
