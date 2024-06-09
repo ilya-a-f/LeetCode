@@ -15,7 +15,9 @@ public class Solution
             while (nums[index] <= maxNum)
             {
                 var target = nums[index] * nums[index];
-                if ((index = Array.BinarySearch(nums, target)) < 0)
+                index = Array.BinarySearch(nums, target);
+
+                if (int.IsNegative(index))
                     break;
 
                 result = Math.Max(result, ++streak);
