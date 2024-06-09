@@ -20,8 +20,7 @@ public class Solution
                 if (int.IsNegative(index))
                     break;
 
-                streak += 1;
-                result = Math.Max(result, streak);
+                result = Math.Max(result, ++streak);
             }
         }
 
