@@ -13,9 +13,9 @@ public class Solution
             sum += k;
             sum %= k;
 
-            dict.TryAdd(sum, 0);
-            result += dict[sum];
-            dict[sum] += 1;
+            var count = dict.GetValueOrDefault(sum);
+            result += count;
+            dict[sum] = count + 1;
         }
 
         return result;
