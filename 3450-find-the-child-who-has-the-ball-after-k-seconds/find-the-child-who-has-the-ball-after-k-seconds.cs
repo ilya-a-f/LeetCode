@@ -2,9 +2,9 @@ public class Solution
 {
     public int NumberOfChild(int n, int k)
     {
-        k %= --n * 2;
-
         var i = 0;
+
+        k %= --n * 2;
 
         while (i < n && k --> 0)
             i++;
