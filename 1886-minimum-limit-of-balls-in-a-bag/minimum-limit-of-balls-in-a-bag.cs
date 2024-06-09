@@ -3,10 +3,7 @@ public class Solution
     public int MinimumSize(int[] nums, int maxOperations)
     {
         var left = 1;
-        var right = int.MinValue;
-
-        foreach (var num in nums)
-            right = Math.Max(right, num);
+        var right = nums.Max();
 
         while (left <= right)
         {
