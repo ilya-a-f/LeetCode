@@ -14,9 +14,8 @@ public class Solution
 
             while (nums[index] <= maxNum)
             {
-                var length = nums.Length - index - 1;
                 var target = nums[index] * nums[index];
-                index = Array.BinarySearch(nums, index + 1, length, target);
+                index = Array.BinarySearch(nums, target);
 
                 if (int.IsNegative(index))
                     break;
