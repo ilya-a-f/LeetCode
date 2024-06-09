@@ -3,28 +3,22 @@ public class Solution
     public int MinimumSize(int[] nums, int maxOperations)
     {
         var left = 1;
-        var right = nums.Max();
+        var right = int.MaxValue;
 
         while (left <= right)
         {
-            var mid = left + (right - left) / 2;
-
-            if (CheckSize(mid))
-                right = mid - 1;
-            else
-                left = mid + 1;
-        }
-
-        return left;
-
-        bool CheckSize(int size)
-        {
             var ops = 0;
+            var size = left + (right - left) / 2;
 
             foreach (var num in nums)
                 ops += (num + size - 1) / size - 1;
 
-            return ops <= maxOperations;
+            if (ops <= maxOperations)
+                right = size - 1;
+            else
+                left = size + 1;
         }
+
+        return left;
     }
 }
