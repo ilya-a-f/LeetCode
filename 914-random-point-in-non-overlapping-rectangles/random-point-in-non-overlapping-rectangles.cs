@@ -1,7 +1,7 @@
 public class Solution
 {
-    int[][] rects;
     int[] weights;
+    int[][] rects;
 
     public Solution(int[][] rects)
     {
