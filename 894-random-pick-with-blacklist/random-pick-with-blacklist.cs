@@ -1,23 +1,23 @@
 public class Solution
 {
-    List<int> starts  = new();
-    List<int> ends    = new();
     List<int> weights = new();
+    List<int> starts = new();
+    List<int> ends = new();
 
     public Solution(int n, int[] blacklist)
     {
         Array.Sort(blacklist);
 
-        var sum = 0;
+        var total = 0;
         var start = 0;
 
         foreach (var end in blacklist.Append(n))
         {
-            if (start < end)
+            if (end > start)
             {
+                weights.Add(total += (end - start));
                 starts.Add(start);
                 ends.Add(end);
-                weights.Add(sum += end - start);
             }
 
             start = end + 1;
@@ -27,8 +27,7 @@ public class Solution
     public int Pick()
     {
         var random = Random.Shared.Next(weights[^1]);
-        var index = weights.BinarySearch(random);
-        var upperBound = Math.Abs(index + 1);
-        return Random.Shared.Next(starts[upperBound], ends[upperBound]);        
+        var index = Math.Abs(weights.BinarySearch(random) + 1);
+        return Random.Shared.Next(starts[index], ends[index]);
     }
 }
