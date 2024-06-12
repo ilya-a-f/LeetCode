@@ -11,13 +11,6 @@ public class TimeMap
     
     public void Set(string key, string value, int timestamp)
     {
-        /*
-        if (!dict.TryGetValue(key, out var values))
-        {
-            values = dict[key] = new();
-            values.Add(new (0, string.Empty));
-        }
-        */
         dict.TryAdd(key, new());
         dict[key].Add(new (timestamp, value));
     }
@@ -30,6 +23,7 @@ public class TimeMap
         var target = new TimeValue(timestamp, Value: null);
         var index = values.BinarySearch(target, timestampComparer);
         var upperBound = Math.Abs(index + 1);
-        return upperBound > 0 ? values[upperBound - 1].Value : string.Empty;
+        var value = values.ElementAtOrDefault(upperBound - 1);
+        return value.Value ?? string.Empty;
     }
 }
