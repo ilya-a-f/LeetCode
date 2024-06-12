@@ -1,12 +1,11 @@
-record struct TimeValue(int Timestamp, string Value = null);
+record struct TimeValue(int Timestamp, string Value);
 
 public class TimeMap
 {
     Dictionary<string, List<TimeValue>> dict = new();
 
     static IComparer<TimeValue> timestampComparer =
-        Comparer<TimeValue>.Create((a, b) =>
-            a.Timestamp - b.Timestamp);
+        Comparer<TimeValue>.Create((a, b) => a.Timestamp - b.Timestamp);
 
     public TimeMap() { }
     
@@ -18,10 +17,7 @@ public class TimeMap
             values.Add(new (0, string.Empty));
         }
 
-        if (values[^1].Timestamp == timestamp)
-            values[^1] = values[^1] with { Value = value };
-        else
-            values.Add(new (timestamp, value));
+        values.Add(new (timestamp, value));
     }
     
     public string Get(string key, int timestamp)
@@ -29,7 +25,7 @@ public class TimeMap
         if (!dict.TryGetValue(key, out var values))
             return string.Empty;
 
-        var target = new TimeValue(timestamp);
+        var target = new TimeValue(timestamp, Value: null);
         var index = values.BinarySearch(target, timestampComparer);
         var upperBound = Math.Abs(index + 1);
         return values[upperBound - 1].Value;
