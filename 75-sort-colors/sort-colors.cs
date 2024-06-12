@@ -4,7 +4,7 @@ public class Solution
     {
         var red = nums.Count(0);
         var white = nums.Count(1);
-        // var blue = nums.Count(2);
+        var blue = nums.Count(2);
 
         nums.Slice(0, red).Fill(0);
         nums.Slice(red, white).Fill(1);
