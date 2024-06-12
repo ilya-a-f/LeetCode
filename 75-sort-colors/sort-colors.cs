@@ -2,19 +2,17 @@ public class Solution
 {
     public void SortColors(int[] nums)
     {
-        var colors = new int[3];
+        Span<int> colors = stackalloc int[3];
 
-        for (var i = 0; i < nums.Length; i++)
-            colors[nums[i]]++;
+        foreach (var num in nums)
+            colors[num]++;
 
-        var n = 0;
+        Span<int> red = nums.AsSpan(0, colors[0]);
+        Span<int> white = nums.AsSpan(colors[0], colors[1]);
+        Span<int> blue = nums.AsSpan(colors[0] + colors[1]);
 
-        foreach (var color in new[] { 0, 1, 2})
-        {
-            for (var i = n; i < n + colors[color]; i++)
-                nums[i] = color;
-
-            n += colors[color];
-        }
+        red.Fill(0);
+        white.Fill(1);
+        blue.Fill(2);
     }
 }
