@@ -19,18 +19,18 @@ public class Solution
 
         bool CheckCapability(int capability)
         {
-            var count = 0;
+            var robbed = 0;
 
             for (var i = 0; i < nums.Length; i++)
             {
                 if (nums[i] <= capability)
                 {
-                    count++;
+                    robbed++;
                     i++;
                 }
             }
 
-            return count >= k;
+            return robbed >= k;
         }
     }
 }
