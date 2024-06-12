@@ -1,14 +1,13 @@
 public class Solution
 {
-    public void SortColors(int[] nums)
+    public void SortColors(Span<int> nums)
     {
-        Span<int> colors = stackalloc int[3];
+        var red = nums.Count(0);
+        var white = nums.Count(1);
+        var blue = nums.Count(2);
 
-        foreach (var num in nums)
-            colors[num]++;
-
-        nums.AsSpan(0, colors[0]).Fill(0);
-        nums.AsSpan(colors[0], colors[1]).Fill(1);
-        nums.AsSpan(colors[0] + colors[1]).Fill(2);
+        nums.Slice(0, red).Fill(0);
+        nums.Slice(red, white).Fill(1);
+        nums.Slice(red + white).Fill(2);
     }
 }
