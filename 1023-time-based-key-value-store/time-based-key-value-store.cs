@@ -6,7 +6,7 @@ public class TimeMap
 
     IComparer<TimeValue> timestampComparer =
         Comparer<TimeValue>.Create((a, b) => a.Timestamp - b.Timestamp);
-    
+
     public void Set(string key, string value, int timestamp)
     {
         if (!dict.TryGetValue(key, out var values))
@@ -14,7 +14,7 @@ public class TimeMap
 
         values.Add(new TimeValue(timestamp, value));
     }
-    
+
     public string Get(string key, int timestamp)
     {
         if (!dict.TryGetValue(key, out var values))
