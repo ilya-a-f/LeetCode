@@ -6,7 +6,7 @@ public class TimeMap
 
     static IComparer<TimeValue> timestampComparer =
         Comparer<TimeValue>.Create((a, b) =>
-            a.Timestamp.CompareTo(b.Timestamp));
+            a.Timestamp - b.Timestamp);
 
     public TimeMap() { }
     
