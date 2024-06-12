@@ -20,29 +20,21 @@ public class Solution
         bool CheckCapability(int capability)
         {
             var count = 0;
-            var taken = false;
-
-            //Console.WriteLine($"checking {capability}");
+            var robbed = false;
 
             foreach (var num in nums)
             {
-                if (!taken && num <= capability)
+                if (!robbed && num <= capability)
                 {
-                    //Console.WriteLine($"take {num}");
-                    taken = true;
-                    if ((count += 1) >= k)
-                    {
-                        //Console.WriteLine("OK");
+                    robbed = true;
+
+                    if (++count == k)
                         return true;
-                    }
                 }
                 else
-                {
-                    taken = false;
-                }
+                    robbed = false;
             }
 
-            //Console.WriteLine("NOT OK");
             return false;
         }
     }
