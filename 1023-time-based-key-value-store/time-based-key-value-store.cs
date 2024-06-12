@@ -9,8 +9,10 @@ public class TimeMap
     
     public void Set(string key, string value, int timestamp)
     {
-        dict.TryAdd(key, new());
-        dict[key].Add(new (timestamp, value));
+        if (!dict.TryGetValue(key, out var values))
+            dict[key] = new();
+
+        dict[key].Add(new TimeValue(timestamp, value));
     }
     
     public string Get(string key, int timestamp)
