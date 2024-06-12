@@ -20,22 +20,17 @@ public class Solution
         bool CheckCapability(int capability)
         {
             var count = 0;
-            var robbed = false;
 
-            foreach (var num in nums)
+            for (var i = 0; i < nums.Length; i++)
             {
-                if (!robbed && num <= capability)
+                if (nums[i] <= capability)
                 {
-                    robbed = true;
-
-                    if (++count == k)
-                        return true;
+                    count++;
+                    i++;
                 }
-                else
-                    robbed = false;
             }
 
-            return false;
+            return count >= k;
         }
     }
 }
