@@ -1,19 +1,5 @@
 public class Solution
 {
-    public int MinIncrementForUnique(int[] nums)
-    {
-        Array.Sort(nums);
-
-        var result = 0;
-        var prev = nums[0];
-
-        foreach (var num in nums.Skip(1))
-        {
-            var delta = Math.Max(prev - num + 1, 0);
-            result += delta;
-            prev = num + delta;
-        }
-
-        return result;
-    }
+    public int MinIncrementForUnique(int[] nums, int prev = int.MinValue) =>
+        nums.Order().Sum(num => (prev = Math.Max(num, prev + 1)) - num);
 }
