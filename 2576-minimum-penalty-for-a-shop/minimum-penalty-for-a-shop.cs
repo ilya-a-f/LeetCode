@@ -2,29 +2,22 @@ public class Solution
 {
     public int BestClosingTime(ReadOnlySpan<char> customers)
     {
+        var result = 0;
         var totalY = customers.Count('Y');
-        var result = int.MaxValue;
-        var minPenalty = int.MaxValue;
+        var minPenalty = totalY;
 
-        var countY = 0;
-        var countN = 0;
+        var countY = customers[0] == 'Y' ? 1 : 0;
 
-        for (var i = 0; i <= customers.Length; i++)
+        for (var i = 0; i < customers.Length; i++)
         {
-            var penalty = countN + (totalY - countY);
+            countY += customers[i] == 'Y' ? 1 : 0;
 
-            //Console.WriteLine($"i={i} countY={countY} countN={countN} totalY={totalY} penalty={penalty} minPenalty={minPenalty}");
+            var penalty = (i + 1 - countY) + (totalY - countY);
 
             if (penalty < minPenalty)
             {
                 minPenalty = penalty;
-                result = i;
-            }
-
-            if (i < customers.Length)
-            {
-                countY += customers[i] == 'Y' ? 1 : 0;
-                countN += customers[i] == 'N' ? 1 : 0;
+                result = i + 1;
             }
         }
 
