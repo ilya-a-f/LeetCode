@@ -5,20 +5,19 @@ public class Solution
         Array.Sort(capital, profits);
 
         var i = 0;
-        var result = w;
         var queue = new PriorityQueue<int, int>();
 
         while (k --> 0)
         {
-            while (i < capital.Length && capital[i] <= result)
-                queue.Enqueue(profits[i], -profits[i++]);
+            for (; i < capital.Length && capital[i] <= w; i++)
+                queue.Enqueue(profits[i], -profits[i]);
 
-            if (queue.TryDequeue(out var profit, out _))
-                result += profit;
-            else
+            if (!queue.TryDequeue(out var profit, out _))
                 break;
+
+            w += profit;
         }
 
-        return result;
+        return w;
     }
 }
