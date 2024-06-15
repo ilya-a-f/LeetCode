@@ -1,13 +1,35 @@
 public class Solution
 {
-    public void SortColors(Span<int> nums)
+    public void SortColors(int[] nums)
     {
-        var red = nums.Count(0);
-        var white = nums.Count(1);
-        var blue = nums.Count(2);
+        var low = 0;
+        var high = nums.Length - 1;
+        var curr = 0;
 
-        nums.Slice(0, red).Fill(0);
-        nums.Slice(red, white).Fill(1);
-        nums.Slice(red + white).Fill(2);
+        while (curr <= high)
+        {
+            //Console.WriteLine(string.Join(",", nums));
+            //Console.WriteLine($"low={low} curr={curr} hight={high} val={nums[curr]}");
+            switch (nums[curr])
+            {
+                case 0:
+                    Swap(curr++, low++);
+                    break;
+
+                case 1:
+                    curr++;
+                    break;
+
+                case 2:
+                    Swap(curr, high--);
+                    break;
+            }
+        }
+
+        void Swap(int i, int j)
+        {
+            //Console.WriteLine($"Swap {i} and {j}");
+            (nums[i], nums[j]) = (nums[j], nums[i]);
+        }
     }
 }
