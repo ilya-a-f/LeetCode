@@ -1,22 +1,7 @@
 public class Solution
 {
-    public int BestClosingTime(string customers)
-    {
-        var result = 0;
-        var minPenalty = 0;
-        var penalty = 0;
-
-        for (var i = 1; i <= customers.Length; i++)
-        {
-            penalty += customers[i - 1] == 'Y' ? -1 : +1;
-
-            if (minPenalty > penalty)
-            {
-                minPenalty = penalty;
-                result = i;
-            }
-        }
-
-        return result;
-    }
+    public int BestClosingTime(string customers, int penalty = 0) => customers
+        .Select((c, i) => (penalty += c == 'Y' ? -1 : +1, i + 1))
+        .Prepend((0, 0))
+        .Min().Item2;
 }
