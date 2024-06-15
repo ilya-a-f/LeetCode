@@ -2,7 +2,9 @@ public class Solution
 {
     public void SortColors(int[] nums)
     {
-        int curr = 0, low = -1, high = nums.Length;
+        var low = -1;
+        var curr = 0;
+        var high = nums.Length;
 
         while (curr < high)
         {
