@@ -4,9 +4,9 @@ public class Solution
     {
         Array.Sort(capital, profits);
 
-        var queue = new PriorityQueue<int, int>();
-        var result = w;
         var i = 0;
+        var result = w;
+        var queue = new PriorityQueue<int, int>();
 
         while (k --> 0)
         {
