@@ -2,7 +2,7 @@ public class Solution
 {
     public void SortColors(int[] nums)
     {
-        var low = -1;
+        var low = 0;
         var curr = 0;
         var high = nums.Length;
 
@@ -10,7 +10,7 @@ public class Solution
         {
             _ = nums[curr] switch
             {
-                0 => Swap(curr++, ++low),
+                0 => Swap(curr++, low++),
                 1 => Swap(curr, curr++),
                 2 => Swap(curr, --high),
             };
