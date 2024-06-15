@@ -4,9 +4,6 @@ public class Solution
     {
         Array.Sort(capital, profits);
 
-        //Console.WriteLine(string.Join(",", profits));
-        //Console.WriteLine(string.Join(",", capital));
-
         var queue = new PriorityQueue<int, int>();
         var result = w;
         var i = 0;
