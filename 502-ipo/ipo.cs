@@ -5,14 +5,14 @@ public class Solution
         Array.Sort(capital, profits);
 
         var i = 0;
-        var queue = new PriorityQueue<int, int>();
+        var moreProfits = new PriorityQueue<int, int>();
 
         while (k --> 0)
         {
             for (; i < capital.Length && capital[i] <= w; i++)
-                queue.Enqueue(profits[i], -profits[i]);
+                moreProfits.Enqueue(profits[i], -profits[i]);
 
-            if (!queue.TryDequeue(out var profit, out _))
+            if (!moreProfits.TryDequeue(out var profit, out _))
                 break;
 
             w += profit;
