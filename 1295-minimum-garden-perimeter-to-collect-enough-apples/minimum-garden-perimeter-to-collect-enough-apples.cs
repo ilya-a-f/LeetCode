@@ -20,13 +20,12 @@ public class Solution
         bool CheckSide(int side)
         {
             var total = 0L;
-            var half = side / 2;
 
-            for (var i = 1; i <= half; i++)
+            for (var i = 1; i <= side / 2; i++)
             {
-        	    total += (2L * i + half) * (half + 1) / 2;
+        	    total += 12L * i * i;
 
-                if (4 * total >= neededApples)
+                if (total >= neededApples)
                     return true;
             }
 
