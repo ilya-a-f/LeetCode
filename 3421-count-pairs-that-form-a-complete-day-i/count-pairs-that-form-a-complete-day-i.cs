@@ -7,8 +7,9 @@ public class Solution
 
         foreach (var hour in hours)
         {
-            result += dict[(24 - hour % 24) % 24];
-            dict[hour % 24] += 1;
+            var h = hour % 24;
+            result += dict[(24 - h) % 24];
+            dict[h] += 1;
         }
 
         return result;
