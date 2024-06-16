@@ -2,15 +2,21 @@ public class Solution
 {
     public int MinCapability(int[] nums, int k)
     {
-        var left = nums.Min();
-        var right = nums.Max();
+        var left = int.MaxValue;
+        var right = int.MinValue;
 
-        while (left < right)
+        foreach (var num in nums)
+        {
+            left = Math.Min(num, left);
+            right = Math.Max(num, right);
+        }
+
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
             if (CheckCapability(mid))
-                right = mid;
+                right = mid - 1;
             else
                 left = mid + 1;
         }
@@ -25,12 +31,14 @@ public class Solution
             {
                 if (nums[i] <= capability)
                 {
-                    robbed++;
-                    i++;
+                    i += 1;
+
+                    if (++robbed >= k)
+                        return true;
                 }
             }
 
-            return robbed >= k;
+            return false;
         }
     }
 }
