@@ -9,7 +9,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckSide(mid))
+            if (CheckSideLength(mid))
                 right = mid;
             else
                 left = mid + 1;
@@ -17,13 +17,13 @@ public class Solution
 
         return 4L * left;
 
-        bool CheckSide(int side)
+        bool CheckSideLength(int length)
         {
             var total = 0L;
 
-            for (var i = 1; i <= side / 2; i++)
+            for (var i = 1; i <= length / 2; i++)
             {
-        	    total += 12L * i * i;
+                total += 12L * i * i;
 
                 if (total >= neededApples)
                     return true;
