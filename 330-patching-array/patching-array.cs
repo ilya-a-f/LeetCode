@@ -6,7 +6,7 @@ public class Solution
         var result = 0;
         var canForm = 0;
 
-        while (canForm >= 0 && canForm < n)
+        while (canForm < n && canForm >= 0)
         {
             var needNext = canForm + 1;
 
