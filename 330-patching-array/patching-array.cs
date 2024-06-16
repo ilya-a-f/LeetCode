@@ -4,9 +4,9 @@ public class Solution
     {
         var index = 0;
         var result = 0;
-        var canForm = 0L;
+        var canForm = 0;
 
-        while (canForm < n)
+        while (canForm >= 0 && canForm < n)
         {
             var needNext = canForm + 1;
 
