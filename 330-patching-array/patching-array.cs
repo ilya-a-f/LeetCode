@@ -2,19 +2,21 @@ public class Solution
 {
     public int MinPatches(int[] nums, int n)
     {
-        var top = 0L;
         var result = 0;
+        var canForm = 0L;
         var queue = new Queue<int>(nums);
 
-        while (top < n)
+        while (canForm < n)
         {
-            if (queue.TryPeek(out var peek) && peek <= top + 1)
+            var needNext = canForm + 1;
+
+            if (queue.TryPeek(out var peek) && peek <= needNext)
             {
-                top += queue.Dequeue();
+                canForm += queue.Dequeue();
             }
             else
             {
-                top += top + 1;
+                canForm += needNext;
                 result += 1;
             }
         }
