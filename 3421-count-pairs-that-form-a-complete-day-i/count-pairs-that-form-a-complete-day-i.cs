@@ -4,13 +4,13 @@ public class Solution
     {
         var result = 0;
 
-        Span<int> dict = stackalloc int[24];
+        Span<int> freq = stackalloc int[24];
 
         foreach (var hour in hours)
         {
             var h = hour % 24;
-            result += dict[(24 - h) % 24];
-            dict[h] += 1;
+            result += freq[(24 - h) % 24];
+            freq[h] += 1;
         }
 
         return result;
