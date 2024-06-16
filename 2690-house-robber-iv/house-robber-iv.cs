@@ -33,7 +33,7 @@ public class Solution
                 {
                     i += 1;
 
-                    if (++robbed >= k)
+                    if ((robbed += 1) >= k)
                         return true;
                 }
             }
