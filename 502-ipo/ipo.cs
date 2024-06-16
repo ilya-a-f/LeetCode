@@ -5,14 +5,14 @@ public class Solution
         Array.Sort(capital, profits);
 
         var i = 0;
-        var availableProfits = new MaxHeap<int>();
+        var availableProjects = new MaxHeap<int>();
 
         while (k --> 0)
         {
             for (; i < capital.Length && capital[i] <= w; i++)
-                availableProfits.Enqueue(profits[i]);
+                availableProjects.Enqueue(profits[i]);
 
-            if (!availableProfits.TryDequeue(out var profit))
+            if (!availableProjects.TryDequeue(out var profit))
                 break;
 
             w += profit;
