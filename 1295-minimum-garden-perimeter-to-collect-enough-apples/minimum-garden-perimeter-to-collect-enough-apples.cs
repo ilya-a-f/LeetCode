@@ -1,0 +1,31 @@
+public class Solution
+{
+    public long MinimumPerimeter(long neededApples)
+    {
+        var left = 0;
+        var right = 1000000;
+
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (CheckSide(mid))
+                right = mid;
+            else
+                left = mid + 1;
+        }
+
+        return left * 4L;
+
+        bool CheckSide(int side)
+        {
+            var half = side / 2;
+            var total = 0L;
+
+            for (var i = 1; i <= half; i++)
+        	    total += (2L * i + half) * (half + 1) / 2;
+
+            return 4 * total >= neededApples;
+        }
+    }
+}
