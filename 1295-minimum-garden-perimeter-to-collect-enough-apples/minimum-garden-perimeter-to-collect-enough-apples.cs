@@ -23,9 +23,14 @@ public class Solution
             var total = 0L;
 
             for (var i = 1; i <= half; i++)
+            {
         	    total += (2L * i + half) * (half + 1) / 2;
 
-            return 4 * total >= neededApples;
+                if (4 * total >= neededApples)
+                    return true;
+            }
+
+            return false;
         }
     }
 }
