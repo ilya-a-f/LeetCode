@@ -3,7 +3,7 @@ public class Solution
     public long MinimumPerimeter(long neededApples)
     {
         var left = 0;
-        var right = 1000000;
+        var right = int.MaxValue;
 
         while (left < right)
         {
