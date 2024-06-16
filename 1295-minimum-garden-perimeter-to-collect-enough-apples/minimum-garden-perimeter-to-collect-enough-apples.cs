@@ -15,12 +15,12 @@ public class Solution
                 left = mid + 1;
         }
 
-        return left * 4L;
+        return 4L * left;
 
         bool CheckSide(int side)
         {
-            var half = side / 2;
             var total = 0L;
+            var half = side / 2;
 
             for (var i = 1; i <= half; i++)
             {
