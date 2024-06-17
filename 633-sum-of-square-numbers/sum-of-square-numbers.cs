@@ -2,17 +2,15 @@ public class Solution
 {
     public bool JudgeSquareSum(int c)
     {
-        var sqrt = (int)Math.Sqrt(c);
-
-        for (var a = 0; a <= sqrt; a++)
-        {
-            var b = BinarySearch(0, sqrt, b => 1L * a * a + b * b >= c);
-
-            if (a * a + b * b == c)
-                return true;
-        }
-
-        return false;
+        var sqrt = (int)Math.Sqrt(c) + 1;
+        
+        return
+        (
+            from a in Enumerable.Range(0, sqrt)
+            let b = BinarySearch(0, sqrt, b => 1L * a * a + b * b >= c)
+            where a * a + b * b == c
+            select new[] { a, b }
+        ).Any();
     }
 
     public int BinarySearch(int left, int right, Predicate<int> predicate)
