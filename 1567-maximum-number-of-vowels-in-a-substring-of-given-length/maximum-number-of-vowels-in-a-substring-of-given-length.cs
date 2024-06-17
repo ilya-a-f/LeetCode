@@ -19,7 +19,9 @@ public class Solution
         return result;
     }
 
-    static int vowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
-
-    static bool IsVowel(char c) => (vowels & 1 << c) != 0;
+    bool IsVowel(char c) => c switch
+    {
+        'a' or 'e' or 'i' or 'o' or 'u' => true,
+        _ => false,
+    };
 }
