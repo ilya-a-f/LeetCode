@@ -3,17 +3,13 @@ public class Solution
     public int MaxVowels(string s, int k)
     {
         var result = 0;
-        var current = 0;
+        var vowels = 0;
 
         for (var i = 0; i < s.Length; i++)
         {
-            if (IsVowel(s[i]))
-                current += 1;
-
-            if (i - k >= 0 && IsVowel(s[i - k]))
-                current -= 1;
-
-            result = Math.Max(result, current);
+            vowels += IsVowel(s[i]) ? 1 : 0;
+            vowels -= i - k >= 0 && IsVowel(s[i - k]) ? 1 : 0;
+            result = Math.Max(result, vowels);
         }
 
         return result;
