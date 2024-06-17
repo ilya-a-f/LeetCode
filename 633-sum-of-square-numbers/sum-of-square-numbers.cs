@@ -4,9 +4,9 @@ public class Solution
     {
         var sqrt = (int)Math.Sqrt(c);
 
-        for (var a = 0L; a <= sqrt; a++)
+        for (var a = 0; a <= sqrt; a++)
         {
-            var b = BinarySearch(0, sqrt, b => a * a + b * b >= c);
+            var b = BinarySearch(0, sqrt, b => 1L * a * a + b * b >= c);
 
             if (a * a + b * b == c)
                 return true;
