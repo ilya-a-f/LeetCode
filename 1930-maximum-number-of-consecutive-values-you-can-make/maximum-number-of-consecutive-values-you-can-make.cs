@@ -2,11 +2,9 @@ public class Solution
 {
     public int GetMaximumConsecutive(int[] coins)
     {
-        Array.Sort(coins);
-
         var nextValue = 1;
 
-        foreach (var coin in coins)
+        foreach (var coin in coins.Order())
         {
             if (coin <= nextValue)
                 nextValue += coin;
