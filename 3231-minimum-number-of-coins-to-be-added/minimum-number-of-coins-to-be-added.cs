@@ -2,26 +2,27 @@ public class Solution
 {
     public int MinimumAddedCoins(int[] coins, int target)
     {
-        var result = 0;
+        var added = 0;
         var obtainable = 0;
-        var queue = new PriorityQueue<int, int>();
-
-        foreach (var coin in coins)
-            queue.Enqueue(coin, coin);
+        var items = coins.Select(c => (c, c));
+        var queue = new PriorityQueue<int, int>(items);
 
         while (obtainable < target)
         {
-            if (queue.TryPeek(out var peek, out _) && peek <= obtainable + 1)
+            var x = obtainable + 1;
+
+            if (queue.TryPeek(out var coin, out _) && coin <= x)
             {
-                obtainable += queue.Dequeue();
+                obtainable += coin;
+                queue.Dequeue();
             }
             else
             {
-                obtainable += obtainable + 1;
-                result += 1;
+                obtainable += x;
+                added += 1;
             }
         }
 
-        return result;
+        return added;
     }
 }
