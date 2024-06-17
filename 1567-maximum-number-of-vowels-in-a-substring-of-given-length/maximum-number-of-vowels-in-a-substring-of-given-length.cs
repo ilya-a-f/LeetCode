@@ -8,7 +8,7 @@ public class Solution
         for (var i = 0; i < s.Length; i++)
         {
             vowels += IsVowel(s[i]) ? 1 : 0;
-            vowels -= i - k >= 0 && IsVowel(s[i - k]) ? 1 : 0;
+            vowels -= i >= k && IsVowel(s[i - k]) ? 1 : 0;
             result = Math.Max(result, vowels);
         }
 
