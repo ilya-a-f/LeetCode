@@ -1,8 +1,12 @@
 public class Solution
 {
+    record struct Freq(int Value, int Count);
+    static IComparer<Freq> comparer =
+        Comparer<Freq>.Create((a, b) => a.Value - b.Value);
+
     public int[] MaxSlidingWindow(int[] nums, int k)
     {
-        var comparer = Comparer<int>.Create((a, b) => b.CompareTo(a));
+        var comparer = Comparer<int>.Create((a, b) => b - a);
         var dict = new SortedDictionary<int, int>(comparer);
         var result = new List<int>();
 
