@@ -4,14 +4,14 @@ public class Solution
     {
         var added = 0;
         var obtainable = 0;
-        var items = coins.Order();
-        var queue = new Queue<int>(items);
+        var items = coins.Select(c => (c, c));
+        var queue = new PriorityQueue<int, int>(items);
 
         while (obtainable < target)
         {
             var x = obtainable + 1;
 
-            if (queue.TryPeek(out var coin) && coin <= x)
+            if (queue.TryPeek(out var coin, out _) && coin <= x)
             {
                 obtainable += coin;
                 queue.Dequeue();
