@@ -1,0 +1,23 @@
+public class Solution
+{
+    public int[] MaxSlidingWindow(int[] nums, int k)
+    {
+        var comparer = Comparer<int>.Create((a, b) => b.CompareTo(a));
+        var dict = new SortedDictionary<int, int>(comparer);
+        var result = new List<int>();
+
+        for (var i = 0; i < nums.Length; i++)
+        {
+            dict.TryAdd(nums[i], 0);
+            dict[nums[i]] += 1;
+
+            if (i - k >= 0 && --dict[nums[i - k]] == 0)
+                dict.Remove(nums[i - k]);
+
+            if (i >= k - 1)
+                result.Add(dict.Keys.First());
+        }
+
+        return result.ToArray();
+    }
+}
