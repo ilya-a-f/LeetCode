@@ -2,8 +2,8 @@ public class Solution
 {
     public int GetMaximumConsecutive(int[] coins)
     {
-        Array.Sort(coins);
         var nextValue = 1;
+        Array.Sort(coins);
 
         foreach (var coin in coins)
         {
