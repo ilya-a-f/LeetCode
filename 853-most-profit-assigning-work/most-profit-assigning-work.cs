@@ -16,7 +16,7 @@ public class Solution
         return worker.Sum(skill =>
         {
             var index = jobs.BinarySearch(job => job.Difficulty > skill);
-            return index == 0 ? 0 : jobs[index - 1].Profit;
+            return jobs.ElementAtOrDefault(index - 1).Profit;
         });
     }
 }
