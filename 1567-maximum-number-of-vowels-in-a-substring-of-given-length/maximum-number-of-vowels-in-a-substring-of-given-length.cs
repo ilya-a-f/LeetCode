@@ -1,8 +1,6 @@
 public class Solution
 {
-    static int vowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
-
-    static bool IsVowel(char c) => (vowels & 1 << c) != 0;
+    static bool IsVowel(char c) => "aeiou".Contains(c);
 
     public int MaxVowels(string s, int k)
     {
