@@ -3,12 +3,19 @@ public class Solution
     public bool JudgeSquareSum(int c)
     {
         var sqrt = (int)Math.Sqrt(c);
+        var squares = new long[sqrt + 2];
 
-        for (var a = 0L; a <= sqrt; a++)
+        for (var i = 1; i <= sqrt; i++)
+            squares[i] = i * i;
+
+        //Console.WriteLine(squares.Length);
+        //Console.WriteLine(string.Join(",", squares));
+
+        for (var a = 0; a <= sqrt; a++)
         {
-            var b = BinarySearch(0, sqrt, b => a * a + b * b >= c);
+            var b = BinarySearch(0, sqrt, b => squares[a] + squares[b] >= c);
 
-            if (a * a + b * b == c)
+            if (squares[a] + squares[b] == c)
                 return true;
         }
 
