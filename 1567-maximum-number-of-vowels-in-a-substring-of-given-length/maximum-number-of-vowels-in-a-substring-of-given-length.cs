@@ -1,7 +1,5 @@
 public class Solution
 {
-    static bool IsVowel(char c) => "aeiou".Contains(c);
-
     public int MaxVowels(string s, int k)
     {
         var result = 0;
@@ -19,5 +17,7 @@ public class Solution
         }
 
         return result;
+
+        bool IsVowel(char c) => "aeiou".Contains(c);
     }
 }
