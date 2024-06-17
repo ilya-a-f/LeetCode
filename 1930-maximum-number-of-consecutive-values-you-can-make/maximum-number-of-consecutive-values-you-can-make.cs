@@ -1,8 +1,8 @@
 public class Solution
 {
-    public int GetMaximumConsecutive(int[] coins, int canMake = 1) => coins
+    public int GetMaximumConsecutive(int[] coins, int nextValue = 1) => coins
         .Order()
-        .TakeWhile(coin => coin <= canMake)
-        .Select(coin => canMake += coin)
+        .TakeWhile(coin => coin <= nextValue)
+        .Select(coin => nextValue += coin)
         .LastOrDefault(1);
 }
