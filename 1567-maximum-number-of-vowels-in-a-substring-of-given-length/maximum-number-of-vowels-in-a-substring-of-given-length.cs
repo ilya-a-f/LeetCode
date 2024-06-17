@@ -7,17 +7,17 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            vowels += IsVowel(s[i]) ? 1 : 0;
-            vowels -= i >= k && IsVowel(s[i - k]) ? 1 : 0;
+            vowels += IsVowel(s[i]);
+            vowels -= IsVowel(i >= k ? s[i - k] : '\0');
             result = Math.Max(result, vowels);
         }
 
         return result;
     }
 
-    bool IsVowel(char c) => c switch
+    int IsVowel(char c) => c switch
     {
-        'a' or 'e' or 'i' or 'o' or 'u' => true,
-        _ => false,
+        'a' or 'e' or 'i' or 'o' or 'u' => 1,
+        _ => 0,
     };
 }
