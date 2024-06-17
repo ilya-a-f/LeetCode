@@ -6,10 +6,10 @@ public class Solution
 
         foreach (var coin in coins.Order())
         {
-            if (coin <= nextValue)
-                nextValue += coin;
-            else
+            if (coin > nextValue)
                 break;
+
+            nextValue += coin;
         }
 
         return nextValue;
