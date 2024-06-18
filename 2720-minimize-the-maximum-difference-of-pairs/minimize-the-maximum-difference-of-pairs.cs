@@ -2,6 +2,9 @@ public class Solution
 {
     public int MinimizeMax(int[] nums, int p)
     {
+        if (p == 0)
+            return 0;
+
         Array.Sort(nums);
 
         var left = 0;
@@ -29,10 +32,13 @@ public class Solution
                 {
                     i += 1;
                     count += 1;
+
+                    if (count >= p)
+                        return true;
                 }
             }
 
-            return count >= p;
+            return false;
         }
     }
 }
