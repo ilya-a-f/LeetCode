@@ -6,7 +6,7 @@ public class Solution
 
         for (var i = 0; i < nums1.Length; i++)
         {
-            var index = nums2.BinarySearch(startFrom: i, num2 => nums1[i] > num2);
+            var index = nums2.BinarySearch(startFrom: i + 1, num2 => nums1[i] > num2);
             var j = index - 1;
             result = Math.Max(result, j - i);
         }
