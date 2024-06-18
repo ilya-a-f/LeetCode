@@ -4,8 +4,17 @@ public class Solution
     {
         Array.Sort(nums);
 
+        var max = int.MinValue;
+        var min = int.MaxValue;
+
+        foreach (var num in nums)
+        {
+            max = Math.Max(max, num);
+            min = Math.Min(min, num);
+        }
+
         var left = 0;
-        var right = int.MaxValue;
+        var right = max - min;
 
         while (left < right)
         {
