@@ -17,7 +17,8 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch<T>(this IList<T> list, int startFrom, Predicate<T> predicate)
+    public static int BinarySearch<T>(
+        this IList<T> list, int startFrom, Predicate<T> predicate)
     {
         var left = startFrom;
         var right = list.Count;
