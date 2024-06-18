@@ -23,7 +23,7 @@ public class Solution
         {
             var count = 0;
 
-            for (var i = 1; i < nums.Length && count < p; i++)
+            for (var i = 1; count < p && i < nums.Length; i++)
             {
                 if (nums[i] - nums[i - 1] <= diff)
                 {
@@ -32,7 +32,7 @@ public class Solution
                 }
             }
 
-            return count >= p;
+            return count == p;
         }
     }
 }
