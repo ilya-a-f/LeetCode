@@ -5,10 +5,8 @@ public class Solution
         IList<IList<int>> composition,
         IList<int> stock, IList<int> cost)
     {
-        //Console.WriteLine(CanCreateAlloysWithMachine(0, 1));
-
-        var left = 1L;
-        var right = (long)int.MaxValue;
+        var left = 1;
+        var right = int.MaxValue;
 
         while (left <= right)
         {
@@ -18,14 +16,11 @@ public class Solution
                 left = mid + 1;
             else
                 right = mid - 1;
-        }
-        
+        }        
 
-        return (int)right;
-        
-        //return 0;
+        return right;
 
-        bool CanCreateAlloys(long alloys)
+        bool CanCreateAlloys(int alloys)
         {
             var canCreate = false;
 
@@ -35,25 +30,20 @@ public class Solution
             return canCreate;
         }
 
-        bool CanCreateAlloysWithMachine(long alloys, int i)
+        bool CanCreateAlloysWithMachine(int alloys, int i)
         {
-            //Console.WriteLine($"CanCreateAlloysWithMachine alloys={alloys}, i={i}");
             var money = 0L;
             
             for (var j = 0; j < n; j++)
             {
-                var amount = 0L;
-                amount += composition[i][j] * alloys;
-                amount -= stock[j];
+                var amount = 1L * composition[i][j] * alloys - stock[j];
                 money += Math.Max(amount * cost[j], 0);
 
-                //Console.WriteLine($"j={j} amount={amount} cost={amount * cost[j]} money={money}");
-
                 if (money > budget)
-                    break;
+                    return false;
             }
 
-            return money <= budget;
+            return true;
         }
     }
 }
