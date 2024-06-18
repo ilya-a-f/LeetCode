@@ -14,6 +14,10 @@ public class Solution
 
         return result;
 
-        int IsVowel(char c) => "aeiou".Contains(c) ? 1 : 0;
+        int IsVowel(char c) => c switch
+        {
+            'a' or 'e' or 'i' or 'o' or 'u' => 1,
+            _ => 0,
+        };
     }
 }
