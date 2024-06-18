@@ -5,7 +5,7 @@ public class Solution
         Array.Sort(nums);
 
         var left = 0;
-        var right = int.MaxValue;
+        var right = nums.Max() - nums.Min();
 
         while (left < right)
         {
