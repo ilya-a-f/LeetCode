@@ -25,11 +25,11 @@ public class Solution
             for (var i = 0; i < k; i++)
             {
                 var money = 0L;
-            
+
                 for (var j = 0; j < n; j++)
                 {
-                    var amount = 1L * composition[i][j] * alloys - stock[j];
-                    money += Math.Max(amount * cost[j], 0);
+                    var amount = 1L * composition[i][j] * alloys;
+                    money += cost[j] * Math.Max(0, amount - stock[j]);
 
                     if (money > budget)
                         break;
