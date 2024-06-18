@@ -27,11 +27,8 @@ public class Solution
             {
                 if (Math.Abs(nums[i] - nums[i - 1]) <= diff)
                 {
-                    i += 1;
                     count += 1;
-
-                    if (count >= p)
-                        return true;
+                    i += 1;
                 }
             }
 
