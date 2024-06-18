@@ -3,14 +3,10 @@ public class Solution
     public int MaxDistance(int[] nums1, int[] nums2)
     {
         var result = 0;
-        //Console.WriteLine(string.Join(",", nums1));
-        //Console.WriteLine(string.Join(",", nums2));
 
         for (var i = 0; i < nums1.Length; i++)
         {
-            var num1 = nums1[i];
-            var j = nums2.BinarySearch(i, num2 => num2 < num1);
-            //Console.WriteLine($"i={i} num1={num1} j={j} num2={nums2.ElementAtOrDefault(j)}");
+            var j = nums2.BinarySearch(startFrom: i, num2 => nums1[i] > num2);
             result = Math.Max(result, j - i - 1);
         }
 
