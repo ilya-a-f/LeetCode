@@ -31,9 +31,12 @@ public class Solution
                     balls += 1;
                     prev = pos;
                 }
+
+                if (balls >= m)
+                    return true;
             }
 
-            return balls >= m;
+            return false;
         }
     }
 }
