@@ -22,21 +22,18 @@ public class Solution
         bool CheckDistancePossible(int distance)
         {
             var count = 0;
-            var prev = int.MinValue;
+            var prev = -distance;
 
             foreach (var pos in position)
             {
                 if (prev + distance <= pos)
                 {
-                    prev = pos;
                     count += 1;
+                    prev = pos;
                 }
-
-                if (count >= m)
-                    return true;
             }
 
-            return false;
+            return count >= m;
         }
     }
 }
