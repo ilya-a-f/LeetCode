@@ -4,7 +4,7 @@ public class Solution
     {
         Array.Sort(price);
 
-        var left = 0;
+        var left = 1;
         var right = price[^1] - price[0];
 
         while (left <= right)
