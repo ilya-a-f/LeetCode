@@ -11,15 +11,15 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckDistance(mid))
+            if (CheckDistancePossible(mid))
                 left = mid + 1;
             else
                 right = mid - 1;
         }
 
         return right;
-        
-        bool CheckDistance(int distance)
+
+        bool CheckDistancePossible(int distance)
         {
             var count = 0;
             var prev = int.MinValue;
@@ -31,9 +31,12 @@ public class Solution
                     prev = pos;
                     count += 1;
                 }
+
+                if (count >= m)
+                    return true;
             }
 
-            return count >= m;
+            return false;
         }
     }
 }
