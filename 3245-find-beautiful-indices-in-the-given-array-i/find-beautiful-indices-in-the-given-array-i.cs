@@ -7,9 +7,11 @@ public class Solution
 
         indices_i.RemoveAll(i =>
         {
-            var index = indices_j.BinarySearch(i - k);
-            index = index < 0 ? ~index : index;
-            return index == indices_j.Count || Math.Abs(indices_j[index] - i) > k;
+            var start = indices_j.BinarySearch(i - k);
+            var end = indices_j.BinarySearch(i + k);
+            start = start < 0 ? ~start : start;
+            end = Math.Abs(end + 1);
+            return start == end;
         });
 
         return indices_i;
