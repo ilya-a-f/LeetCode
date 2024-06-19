@@ -24,11 +24,11 @@ public class Solution
             var balls = 0;
             var prev = int.MinValue;
 
-            foreach (var pos in position)
+            foreach (var curr in position)
             {
-                if (prev + distance <= pos)
+                if (prev + distance <= curr)
                 {
-                    prev = pos;
+                    prev = curr;
 
                     if (++balls == m)
                         return true;
