@@ -28,12 +28,10 @@ public class Solution
             {
                 if (prev + distance <= pos)
                 {
-                    balls += 1;
                     prev = pos;
+                    if (++balls >= m)
+                        return true;
                 }
-
-                if (balls >= m)
-                    return true;
             }
 
             return false;
