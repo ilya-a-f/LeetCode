@@ -2,31 +2,29 @@ public class Solution
 {
     public IList<int> BeautifulIndices(string s, string a, string b, int k)
     {
-        var indexes_i = FindIndexes(a);
-        var indexes_j = FindIndexes(b);
+        var indices_i = FindIndices(s, a);
+        var indices_j = FindIndices(s, b);
 
-        indexes_i.RemoveAll(i =>
+        indices_i.RemoveAll(i =>
         {
-            var start = indexes_j.BinarySearch(i - k);
-            var end = indexes_j.BinarySearch(i + k);
-
+            var start = indices_j.BinarySearch(i - k);
+            var end = indices_j.BinarySearch(i + k);
             start = start < 0 ? ~start : start;
             end = Math.Abs(end + 1);
-
             return start == end;
         });
 
-        return indexes_i;
+        return indices_i;
+    }
 
-        List<int> FindIndexes(string str)
-        {
-            var start = -1;
-            var list = new List<int>();
+    public List<int> FindIndices(string s, string v)
+    {
+        var index = -1;
+        var indices = new List<int>();
 
-            while ((start = s.IndexOf(str, start + 1)) >= 0)
-                list.Add(start);
+        while ((index = s.IndexOf(v, index + 1)) >= 0)
+            indices.Add(index);
 
-            return list;
-        }
+        return indices;
     }
 }
