@@ -28,9 +28,10 @@ public class Solution
             {
                 if (prev + distance <= curr)
                 {
+                    balls += 1;
                     prev = curr;
 
-                    if (++balls == m)
+                    if (balls == m)
                         return true;
                 }
             }
