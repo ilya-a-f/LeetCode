@@ -4,14 +4,14 @@ public class Solution
     {
         Array.Sort(position);
 
-        var left = 0;
+        var left = 1;
         var right = position[^1] - position[0];
 
         while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckDistancePossible(mid))
+            if (CheckDistance(mid))
                 left = mid + 1;
             else
                 right = mid - 1;
@@ -19,21 +19,21 @@ public class Solution
 
         return right;
 
-        bool CheckDistancePossible(int distance)
+        bool CheckDistance(int distance)
         {
-            var count = 0;
-            var prev = -distance;
+            var balls = 0;
+            var prev = int.MinValue;
 
             foreach (var pos in position)
             {
                 if (prev + distance <= pos)
                 {
-                    count += 1;
+                    balls += 1;
                     prev = pos;
                 }
             }
 
-            return count >= m;
+            return balls >= m;
         }
     }
 }
