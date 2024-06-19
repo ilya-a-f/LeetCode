@@ -29,7 +29,8 @@ public class Solution
                 if (prev + distance <= pos)
                 {
                     prev = pos;
-                    if (++balls >= m)
+
+                    if (++balls == m)
                         return true;
                 }
             }
