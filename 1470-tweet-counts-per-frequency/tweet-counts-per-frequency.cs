@@ -18,29 +18,24 @@ public class TweetCounts
             times = new();
 
         var result = new List<int>();
-        var period = GetPeriod(freq);
-
-        //Console.WriteLine(string.Join(",", times));
-
-        //Console.WriteLine($"startTime={startTime} endTime={endTime}");
-
-        for (var time = startTime; time <= endTime; time += period)
-        {
-            var periodTime = Math.Min(time + period, endTime + 1);
-            //Console.WriteLine($"    s={time} f={periodTime}");
-            var startIndex = times.FindIndex(time);
-            var endIndex = times.FindIndex(periodTime);
-            result.Add(endIndex - startIndex);
-        }
-
-        return result;
-
-        int GetPeriod(string freq) => freq switch
+        var period = freq switch
         {
             "day" => 24 * 60 * 60,
             "hour" => 60 * 60,
             "minute" => 60,
         };
+
+        var startIndex = times.FindIndex(startTime);
+
+        for (var time = startTime; time <= endTime; time += period)
+        {
+            var periodTime = Math.Min(time + period, endTime + 1);
+            var endIndex = times.FindIndex(periodTime);
+            result.Add(endIndex - startIndex);
+            startIndex = endIndex;
+        }
+
+        return result;
     }
 }
 
