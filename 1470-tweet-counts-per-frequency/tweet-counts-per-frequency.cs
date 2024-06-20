@@ -7,7 +7,7 @@ public class TweetCounts
         if (!dict.TryGetValue(tweetName, out var times))
             dict[tweetName] = times = new();
 
-        var index = times.BinarySearch(t => t >= time);
+        var index = times.FindIndex(time);
         times.Insert(index, time);
     }
 
@@ -26,10 +26,10 @@ public class TweetCounts
 
         for (var time = startTime; time <= endTime; time += period)
         {
-            var periodTime = Math.Min(time + period - 1, endTime);
-            //Console.WriteLine($"    s={currTime} f={periodTime}");
-            var startIndex = times.BinarySearch(t => t >= time);
-            var endIndex = times.BinarySearch(t => t > periodTime);
+            var periodTime = Math.Min(time + period, endTime + 1);
+            //Console.WriteLine($"    s={time} f={periodTime}");
+            var startIndex = times.FindIndex(time);
+            var endIndex = times.FindIndex(periodTime);
             result.Add(endIndex - startIndex);
         }
 
@@ -46,7 +46,7 @@ public class TweetCounts
 
 public static class Extensions
 {
-    public static int BinarySearch<T>(this IList<T> list, Predicate<T> predicate)
+    public static int FindIndex(this IList<int> list, int target)
     {
         var left = 0;
         var right = list.Count;
@@ -55,7 +55,7 @@ public static class Extensions
         {
             var mid = left + (right - left) / 2;
 
-            if (predicate(list[mid]))
+            if (list[mid] >= target)
                 right = mid;
             else
                 left = mid + 1;
