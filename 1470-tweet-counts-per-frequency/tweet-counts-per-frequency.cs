@@ -41,7 +41,8 @@ public class TweetCounts
 
 public static class Extensions
 {
-    public static int BinarySearch(this IList<int> list, int target, int startFrom = 0)
+    public static int BinarySearch(
+        this IList<int> list, int target, int startFrom = 0)
     {
         var left = startFrom;
         var right = list.Count;
