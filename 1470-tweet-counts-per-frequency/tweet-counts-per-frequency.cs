@@ -17,6 +17,8 @@ public class TweetCounts
         if (!dict.TryGetValue(tweetName, out var times))
             times = [];
 
+        var result = new List<int>();
+        var startIndex = times.BinarySearch(startTime);
         var period = freq switch
         {
             "day" => 24 * 60 * 60,
@@ -24,13 +26,10 @@ public class TweetCounts
             "minute" => 60,
         };
 
-        var result = new List<int>();
-        var startIndex = times.BinarySearch(startTime);
-
         for (var time = startTime; time <= endTime; time += period)
         {
-            var endOfPeriod = Math.Min(time + period, endTime + 1);
-            var endIndex = times.BinarySearch(endOfPeriod, startIndex);
+            var endPeriod = Math.Min(time + period, endTime + 1);
+            var endIndex = times.BinarySearch(endPeriod, startIndex);
             result.Add(endIndex - startIndex);
             startIndex = endIndex;
         }
