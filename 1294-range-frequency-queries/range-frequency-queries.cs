@@ -7,21 +7,17 @@ public class RangeFreqQuery
         for (var i = 0; i < arr.Length; i++)
         {
             if (!dict.TryGetValue(arr[i], out var indices))
-                indices = dict[arr[i]] = new();
+                dict[arr[i]] = indices = new();
 
             indices.Add(i);
         }
-
-        /*foreach (var (k, l) in dict)
-            Console.WriteLine($"k={k} [{string.Join(",", l)}]");
-        */
     }
-    
+
     public int Query(int left, int right, int value)
     {
         if (!dict.TryGetValue(value, out var indices))
             return 0;
-        
+
         var start = indices.BinarySearch(left);
         var end = indices.BinarySearch(right);
         start = start < 0 ? ~start : start;
