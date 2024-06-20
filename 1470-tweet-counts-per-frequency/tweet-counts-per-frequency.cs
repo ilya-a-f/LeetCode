@@ -24,11 +24,11 @@ public class TweetCounts
 
         //Console.WriteLine($"startTime={startTime} endTime={endTime}");
 
-        for (var currTime = startTime; currTime <= endTime; currTime += period)
+        for (var time = startTime; time <= endTime; time += period)
         {
-            var periodTime = Math.Min(currTime + period - 1, endTime);
+            var periodTime = Math.Min(time + period - 1, endTime);
             //Console.WriteLine($"    s={currTime} f={periodTime}");
-            var startIndex = times.BinarySearch(t => t >= currTime);
+            var startIndex = times.BinarySearch(t => t >= time);
             var endIndex = times.BinarySearch(t => t > periodTime);
             result.Add(endIndex - startIndex);
         }
