@@ -1,13 +1,13 @@
 public class TweetCounts
 {
-    private Dictionary<string, List<int>> dict = new();
+    private Dictionary<string, IList<int>> dict = new();
 
     public void RecordTweet(string tweetName, int time)
     {
         if (!dict.TryGetValue(tweetName, out var times))
-            dict[tweetName] = times = new();
+            dict[tweetName] = times = [];
 
-        var index = times.FindIndex(time);
+        var index = times.BinarySearch(time);
         times.Insert(index, time);
     }
 
@@ -15,9 +15,8 @@ public class TweetCounts
         string freq, string tweetName, int startTime, int endTime)
     {
         if (!dict.TryGetValue(tweetName, out var times))
-            times = new();
+            times = [];
 
-        var result = new List<int>();
         var period = freq switch
         {
             "day" => 24 * 60 * 60,
@@ -25,12 +24,13 @@ public class TweetCounts
             "minute" => 60,
         };
 
-        var startIndex = times.FindIndex(startTime);
+        var result = new List<int>();
+        var startIndex = times.BinarySearch(startTime);
 
         for (var time = startTime; time <= endTime; time += period)
         {
             var endOfPeriod = Math.Min(time + period, endTime + 1);
-            var endIndex = times.FindIndex(endOfPeriod);
+            var endIndex = times.BinarySearch(endOfPeriod);
             result.Add(endIndex - startIndex);
             startIndex = endIndex;
         }
@@ -41,7 +41,7 @@ public class TweetCounts
 
 public static class Extensions
 {
-    public static int FindIndex(this IList<int> list, int target)
+    public static int BinarySearch(this IList<int> list, int target)
     {
         var left = 0;
         var right = list.Count;
