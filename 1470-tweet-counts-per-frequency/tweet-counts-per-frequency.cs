@@ -29,8 +29,8 @@ public class TweetCounts
 
         for (var time = startTime; time <= endTime; time += period)
         {
-            var periodTime = Math.Min(time + period, endTime + 1);
-            var endIndex = times.FindIndex(periodTime);
+            var endOfPeriod = Math.Min(time + period, endTime + 1);
+            var endIndex = times.FindIndex(endOfPeriod);
             result.Add(endIndex - startIndex);
             startIndex = endIndex;
         }
