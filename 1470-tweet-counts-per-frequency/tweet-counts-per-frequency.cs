@@ -1,6 +1,6 @@
 public class TweetCounts
 {
-    private Dictionary<string, IList<int>> dict = new();
+    readonly Dictionary<string, IList<int>> dict = new();
 
     public void RecordTweet(string tweetName, int time)
     {
