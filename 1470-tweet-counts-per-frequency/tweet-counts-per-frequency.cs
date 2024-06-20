@@ -30,7 +30,7 @@ public class TweetCounts
         for (var time = startTime; time <= endTime; time += period)
         {
             var endOfPeriod = Math.Min(time + period, endTime + 1);
-            var endIndex = times.BinarySearch(endOfPeriod);
+            var endIndex = times.BinarySearch(endOfPeriod, startIndex);
             result.Add(endIndex - startIndex);
             startIndex = endIndex;
         }
@@ -41,9 +41,9 @@ public class TweetCounts
 
 public static class Extensions
 {
-    public static int BinarySearch(this IList<int> list, int target)
+    public static int BinarySearch(this IList<int> list, int target, int startFrom = 0)
     {
-        var left = 0;
+        var left = startFrom;
         var right = list.Count;
         
         while (left < right)
