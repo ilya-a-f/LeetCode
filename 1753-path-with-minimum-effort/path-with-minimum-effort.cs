@@ -6,7 +6,7 @@ public class Solution
         var cols = heights[0].Length;
 
         var left = 0;
-        var right = 1000000;
+        var right = int.MaxValue;
 
         while (left < right)
         {
@@ -36,7 +36,7 @@ public class Solution
                 if (!visited.Add(cell))
                     continue;
                 
-                foreach (var (dr, dc) in new[] { (-1, 0), (0, -1), (1, 0), (0, 1) })
+                foreach (var (dr, dc) in delta)
                 {
                     if (row + dr >= 0 && row + dr < rows &&
                         col + dc >= 0 && col + dc < cols)
@@ -55,4 +55,6 @@ public class Solution
             return false;
         }
     }
+
+    static readonly List<(int dr, int dc)> delta = [(-1, 0), (0, -1), (1, 0), (0, 1)];
 }
