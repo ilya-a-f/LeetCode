@@ -37,9 +37,10 @@ public class Solution
                         col + c < 0 || col + c == cols)
                         continue;
 
-                    var nextCell = 1000 * (row + r) + (col + c);
                     var nextEffort = Math.Abs(
                         heights[row + r][col + c] - heights[row][col]);
+
+                    var nextCell = 1000 * (row + r) + (col + c);
 
                     if (nextEffort <= maxEffort &&
                         visited.Add(nextCell))
