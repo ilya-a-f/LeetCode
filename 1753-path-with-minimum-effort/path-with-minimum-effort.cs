@@ -6,14 +6,14 @@ public class Solution
         var cols = heights[0].Length;
 
         var left = 0;
-        var right = int.MaxValue;
+        var right = heights.Max(h => h.Max());
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
             if (CheckEffort(mid))
-                right = mid;
+                right = mid - 1;
             else
                 left = mid + 1;
         }
@@ -38,9 +38,9 @@ public class Solution
                         col + c < 0 || col + c >= cols)
                         continue;
 
-                    var nextEffort = Math.Abs(
-                        heights[row + r][col + c] - heights[row][col]);
-
+                    var currHeight = heights[row][col];
+                    var nextHeight = heights[row + r][col + c];
+                    var nextEffort = Math.Abs(nextHeight - currHeight);
                     var nextCell = 1000 * (row + r) + (col + c);
 
                     if (nextEffort <= maxEffort &&
