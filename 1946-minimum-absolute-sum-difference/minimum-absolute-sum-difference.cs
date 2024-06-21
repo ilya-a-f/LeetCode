@@ -1,38 +1,32 @@
 public class Solution
 {
-    const int modulo = 1_000_000_007;
-
     public int MinAbsoluteSumDiff(int[] nums1, int[] nums2)
     {
-        var sum = 0L;
-        for (var i = 0; i < nums1.Length; i++)
-            sum += Math.Abs(nums1[i] - nums2[i]);
-
-        var result = sum;
-
         Array.Sort(nums1, nums2);
+
+        var bestDiff = 0L;
+        var totalSum = 0L;
 
         for (var i = 0; i < nums2.Length; i++)
         {
-            sum -= Math.Abs(nums1[i] - nums2[i]);
             var index = nums1.FindIndex(nums2[i]);
+            var original = Math.Abs(nums1[i] - nums2[i]);
+            totalSum += original;
 
             if (index > 0)
             {
-                var diff = Math.Abs(nums1[index - 1] - nums2[i]);
-                result = Math.Min(result, sum + diff);
+                var replaced = Math.Abs(nums1[index - 1] - nums2[i]);
+                bestDiff = Math.Min(bestDiff, replaced - original);
             }
 
             if (index < nums1.Length)
             {
-                var diff = Math.Abs(nums1[index] - nums2[i]);
-                result = Math.Min(result, sum + diff);
+                var replaced = Math.Abs(nums1[index] - nums2[i]);
+                bestDiff = Math.Min(bestDiff, replaced - original);
             }
-
-            sum += Math.Abs(nums1[i] - nums2[i]);
         }
 
-        return (int)(result % modulo);
+        return (int)((totalSum + bestDiff) % 1_000_000_007);
     }
 }
 
