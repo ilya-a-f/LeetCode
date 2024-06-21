@@ -4,8 +4,8 @@ public class Solution
     {
         Array.Sort(nums1, nums2);
 
-        var bestDiff = 0L;
         var totalSum = 0L;
+        var bestDiff = 0L;
 
         for (var i = 0; i < nums2.Length; i++)
         {
