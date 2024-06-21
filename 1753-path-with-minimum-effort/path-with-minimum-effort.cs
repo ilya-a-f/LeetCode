@@ -22,13 +22,13 @@ public class Solution
 
         bool CheckEffort(int effort)
         {
-            var queue = new Queue<(int x, int y)>();
-            var visited = new HashSet<(int, int)>();
-            queue.Enqueue((0, 0));
+            var queue = new Queue<int>();
+            var visited = new HashSet<int>();
+            queue.Enqueue(0);
 
             while (queue.TryDequeue(out var cell))
             {
-                var (row, col) = cell;
+                var (row, col) = int.DivRem(cell, 100);
 
                 if (row == rows - 1 && col == cols - 1)
                     return true;
@@ -43,10 +43,11 @@ public class Solution
                     {
                         var height = heights[row][col];
                         var next = heights[row + dr][col + dc];
+                        var nextCell = (row + dr) * 100 + col + dc;
 
                         if (Math.Abs(height - next) <= effort &&
-                            !visited.Contains((row + dr, col + dc)))
-                            queue.Enqueue((row + dr, col + dc));
+                            !visited.Contains(nextCell))
+                            queue.Enqueue(nextCell);
                     }
                 }
             }
