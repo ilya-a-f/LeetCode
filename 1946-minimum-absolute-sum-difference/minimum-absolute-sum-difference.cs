@@ -9,19 +9,20 @@ public class Solution
 
         for (var i = 0; i < nums2.Length; i++)
         {
+            var index = Array.BinarySearch(nums1, nums2[i]);
+            var upperBound = Math.Abs(index + 1);
             var original = Math.Abs(nums1[i] - nums2[i]);
-            var index = nums1.FindIndex(nums2[i]);
             totalSum += original;
 
-            if (index < nums1.Length)
+            if (upperBound < nums1.Length)
             {
-                var replaced = Math.Abs(nums1[index] - nums2[i]);
+                var replaced = Math.Abs(nums1[upperBound] - nums2[i]);
                 bestDiff = Math.Min(bestDiff, replaced - original);
             }
 
-            if (index > 0)
+            if (upperBound > 0)
             {
-                var replaced = Math.Abs(nums1[index - 1] - nums2[i]);
+                var replaced = Math.Abs(nums1[upperBound - 1] - nums2[i]);
                 bestDiff = Math.Min(bestDiff, replaced - original);
             }
         }
@@ -29,7 +30,7 @@ public class Solution
         return (int)((totalSum + bestDiff) % 1_000_000_007);
     }
 }
-
+/*
 public static class Extensions
 {
     public static int FindIndex(this IList<int> list, int target)
@@ -50,3 +51,4 @@ public static class Extensions
         return left;
     }
 }
+*/
