@@ -8,10 +8,14 @@ public class Solution
 
         for (var i = 0; i < customers.Length; i++)
         {
-            var j = i - minutes;
-            byDefault += customers[i] * (1 - grumpy[i]);
-            additional += customers[i] * grumpy[i];
-            additional -= j >= 0 ? customers[j] * grumpy[j] : 0;
+            if (grumpy[i] == 0)
+                byDefault += customers[i];
+            else
+                additional += customers[i];
+
+            if (i - minutes >= 0 && grumpy[i - minutes] == 1)
+                additional -= customers[i - minutes];
+
             maxAdditional = Math.Max(additional, maxAdditional);
         }
 
