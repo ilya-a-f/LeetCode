@@ -6,7 +6,7 @@ public class Solution
         var cols = heights[0].Length;
 
         var left = 0;
-        var right = int.MaxValue;
+        var right = 1000000;
 
         while (left < right)
         {
