@@ -12,25 +12,22 @@ public class Solution
 
         Array.Sort(nums1, nums2);
 
-        var sorted = nums1.Order().ToList();
-
         for (var i = 0; i < nums2.Length; i++)
         {
             var diff = sum - Math.Abs(nums1[i] - nums2[i]);
 
-            var index = sorted.FindIndex(nums2[i]);
+            var index = nums1.FindIndex(nums2[i]);
 
-            //Console.WriteLine($"i={i} diff={diff} index={index}");
 
             if (index > 0)
             {
-                var sum1 = Math.Abs(sorted[index - 1] - nums2[i]);
+                var sum1 = Math.Abs(nums1[index - 1] - nums2[i]);
                 result = Math.Min(result, diff + sum1);
             }
 
-            if (index < sorted.Count)
+            if (index < nums1.Length)
             {
-                var sum1 = Math.Abs(sorted[index] - nums2[i]);
+                var sum1 = Math.Abs(nums1[index] - nums2[i]);
                 result = Math.Min(result, diff + sum1);
             }
         }
