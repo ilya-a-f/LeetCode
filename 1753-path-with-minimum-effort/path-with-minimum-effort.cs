@@ -5,9 +5,6 @@ public class Solution
         var rows = heights.Length;
         var cols = heights[0].Length;
 
-        var stack = new Stack<int>();
-        var visited = new HashSet<int>();
-
         var left = 0;
         var right = int.MaxValue;
 
@@ -15,7 +12,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckMaxEffort(mid))
+            if (CheckEffort(mid))
                 right = mid;
             else
                 left = mid + 1;
@@ -23,20 +20,18 @@ public class Solution
 
         return left;
 
-        bool CheckMaxEffort(int maxEffort)
+        bool CheckEffort(int maxEffort)
         {
-            stack.Clear();
-            visited.Clear();
-
-            stack.Push(0);
-            visited.Add(0);
+            var stack = new Stack<int>([0]);
+            var visited = new HashSet<int>([0]);
 
             while (stack.TryPop(out var cell))
             {
                 var (row, col) = int.DivRem(cell, 1000);
+
                 if (row == rows - 1 && col == cols - 1)
                     return true;
-                
+
                 foreach (var (r, c) in moves)
                 {
                     if (row + r < 0 || row + r == rows ||
