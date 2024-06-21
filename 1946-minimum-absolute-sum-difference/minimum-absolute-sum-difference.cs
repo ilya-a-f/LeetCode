@@ -7,7 +7,7 @@ public class Solution
         var totalSum = 0L;
         var bestDiff = 0L;
 
-        for (var i = 0; i < nums2.Length; i++)
+        for (var i = 0; i < nums1.Length; i++)
         {
             var original = Math.Abs(nums1[i] - nums2[i]);
             totalSum += original;
