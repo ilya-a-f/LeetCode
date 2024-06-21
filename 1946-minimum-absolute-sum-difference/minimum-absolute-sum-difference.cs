@@ -5,30 +5,31 @@ public class Solution
     public int MinAbsoluteSumDiff(int[] nums1, int[] nums2)
     {
         var sum = 0L;
+
         for (var i = 0; i < nums1.Length; i++)
             sum += Math.Abs(nums1[i] - nums2[i]);
 
         var result = sum;
-
         Array.Sort(nums1, nums2);
 
         for (var i = 0; i < nums2.Length; i++)
         {
-            var diff = sum - Math.Abs(nums1[i] - nums2[i]);
-
             var index = nums1.FindIndex(nums2[i]);
-
 
             if (index > 0)
             {
-                var sum1 = Math.Abs(nums1[index - 1] - nums2[i]);
-                result = Math.Min(result, diff + sum1);
+                var newSum = sum;
+                newSum -= Math.Abs(nums1[i] - nums2[i]);
+                newSum += Math.Abs(nums1[index - 1] - nums2[i]);
+                result = Math.Min(result, newSum);
             }
 
             if (index < nums1.Length)
             {
-                var sum1 = Math.Abs(nums1[index] - nums2[i]);
-                result = Math.Min(result, diff + sum1);
+                var newSum = sum;
+                newSum -= Math.Abs(nums1[i] - nums2[i]);
+                newSum += Math.Abs(nums1[index] - nums2[i]);
+                result = Math.Min(result, newSum);
             }
         }
 
