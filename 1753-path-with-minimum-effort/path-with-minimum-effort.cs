@@ -22,29 +22,30 @@ public class Solution
 
         bool CheckEffort(int effort)
         {
-            var queue = new Queue<int>([0]);
+            var stack = new Stack<int>([0]);
             var visited = new HashSet<int>([0]);
 
-            while (queue.TryDequeue(out var cell))
+            while (stack.TryPop(out var cell))
             {
-                var (row, col) = int.DivRem(cell, 100);
+                var (row, col) = int.DivRem(cell, 1000);
 
                 if (row == rows - 1 && col == cols - 1)
                     return true;
                 
-                foreach (var (dr, dc) in delta)
+                foreach (var (dr, dc) in moves)
                 {
-                    if (row + dr >= 0 && row + dr < rows &&
-                        col + dc >= 0 && col + dc < cols)
-                    {
-                        var height = heights[row][col];
-                        var next = heights[row + dr][col + dc];
-                        var nextCell = (row + dr) * 100 + col + dc;
+                    if (row + dr < 0 || row + dr == rows ||
+                        col + dc < 0 || col + dc == cols)
+                        continue;
 
-                        if (Math.Abs(height - next) <= effort &&
-                            visited.Add(nextCell))
-                            queue.Enqueue(nextCell);
-                    }
+                    var nextCell = 1000 * (row + dr) + (col + dc);
+                    var nextEffort = Math.Abs(
+                        heights[row][col] -
+                        heights[row + dr][col + dc]);
+                        
+                    if (nextEffort <= effort &&
+                        visited.Add(nextCell))
+                        stack.Push(nextCell);
                 }
             }
 
@@ -52,5 +53,5 @@ public class Solution
         }
     }
 
-    static readonly List<(int dr, int dc)> delta = [(-1, 0), (0, -1), (1, 0), (0, 1)];
+    List<(int dr, int dc)> moves = [(-1, 0), (0, -1), (1, 0), (0, 1)];
 }
