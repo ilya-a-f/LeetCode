@@ -12,6 +12,9 @@ public class Solution
             var original = Math.Abs(nums1[i] - nums2[i]);
             totalSum += original;
 
+            if (original + bestDiff < 0)
+                continue;
+
             var index = Array.BinarySearch(nums1, nums2[i]);
             var upperBound = Math.Abs(index + 1);
 
