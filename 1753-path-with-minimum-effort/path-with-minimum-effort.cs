@@ -6,7 +6,7 @@ public class Solution
         var cols = heights[0].Length;
 
         var left = 0;
-        var right = heights.Max(row => row.Max());
+        var right = int.MaxValue;
 
         while (left < right)
         {
