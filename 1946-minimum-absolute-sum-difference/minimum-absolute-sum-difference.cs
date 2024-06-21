@@ -9,19 +9,19 @@ public class Solution
 
         for (var i = 0; i < nums2.Length; i++)
         {
-            var index = nums1.FindIndex(nums2[i]);
             var original = Math.Abs(nums1[i] - nums2[i]);
+            var index = nums1.FindIndex(nums2[i]);
             totalSum += original;
-
-            if (index > 0)
-            {
-                var replaced = Math.Abs(nums1[index - 1] - nums2[i]);
-                bestDiff = Math.Min(bestDiff, replaced - original);
-            }
 
             if (index < nums1.Length)
             {
                 var replaced = Math.Abs(nums1[index] - nums2[i]);
+                bestDiff = Math.Min(bestDiff, replaced - original);
+            }
+
+            if (index > 0)
+            {
+                var replaced = Math.Abs(nums1[index - 1] - nums2[i]);
                 bestDiff = Math.Min(bestDiff, replaced - original);
             }
         }
