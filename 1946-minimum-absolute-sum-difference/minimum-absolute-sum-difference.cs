@@ -7,21 +7,21 @@ public class Solution
         var bestDiff = 0L;
         var totalSum = 0L;
 
-        for (var i = 0; i < nums2.Length; i++)
+        foreach (var (num1, num2) in nums1.Zip(nums2))
         {
-            var index = nums1.FindIndex(nums2[i]);
-            var original = Math.Abs(nums1[i] - nums2[i]);
+            var index = nums1.FindIndex(num2);
+            var original = Math.Abs(num1 - num2);
             totalSum += original;
 
             if (index > 0)
             {
-                var replaced = Math.Abs(nums1[index - 1] - nums2[i]);
+                var replaced = Math.Abs(nums1[index - 1] - num2);
                 bestDiff = Math.Min(bestDiff, replaced - original);
             }
 
             if (index < nums1.Length)
             {
-                var replaced = Math.Abs(nums1[index] - nums2[i]);
+                var replaced = Math.Abs(nums1[index] - num2);
                 bestDiff = Math.Min(bestDiff, replaced - original);
             }
         }
