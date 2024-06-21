@@ -8,10 +8,10 @@ public class Solution
 
         for (var i = 0; i < customers.Length; i++)
         {
-            if (grumpy[i] == 0)
-                byDefault += customers[i];
-            else
+            if (grumpy[i] == 1)
                 additional += customers[i];
+            else
+                byDefault += customers[i];
 
             if (i - minutes >= 0 && grumpy[i - minutes] == 1)
                 additional -= customers[i - minutes];
