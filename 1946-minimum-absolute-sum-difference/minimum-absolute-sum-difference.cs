@@ -14,22 +14,22 @@ public class Solution
 
         for (var i = 0; i < nums2.Length; i++)
         {
-            var diff = sum - Math.Abs(nums1[i] - nums2[i]);
-
+            sum -= Math.Abs(nums1[i] - nums2[i]);
             var index = nums1.FindIndex(nums2[i]);
-
 
             if (index > 0)
             {
-                var sum1 = Math.Abs(nums1[index - 1] - nums2[i]);
-                result = Math.Min(result, diff + sum1);
+                var diff = Math.Abs(nums1[index - 1] - nums2[i]);
+                result = Math.Min(result, sum + diff);
             }
 
             if (index < nums1.Length)
             {
-                var sum1 = Math.Abs(nums1[index] - nums2[i]);
-                result = Math.Min(result, diff + sum1);
+                var diff = Math.Abs(nums1[index] - nums2[i]);
+                result = Math.Min(result, sum + diff);
             }
+
+            sum += Math.Abs(nums1[i] - nums2[i]);
         }
 
         return (int)(result % modulo);
