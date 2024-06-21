@@ -4,12 +4,13 @@ public class Solution
 
     public int MinAbsoluteSumDiff(int[] nums1, int[] nums2)
     {
-        var sum = nums1.Zip(nums2).Sum(p =>
-            (long)Math.Abs(p.First - p.Second));
+        var sum = 0L;
+        for (var i = 0; i < nums1.Length; i++)
+            sum += Math.Abs(nums1[i] - nums2[i]);
 
         var result = sum;
 
-        //Console.WriteLine($"sum={sum}");
+        Array.Sort(nums1, nums2);
 
         var sorted = nums1.Order().ToList();
 
