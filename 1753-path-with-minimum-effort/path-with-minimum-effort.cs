@@ -28,21 +28,20 @@ public class Solution
             while (stack.TryPop(out var cell))
             {
                 var (row, col) = int.DivRem(cell, 1000);
-
                 if (row == rows - 1 && col == cols - 1)
                     return true;
                 
-                foreach (var (dr, dc) in moves)
+                foreach (var (r, c) in moves)
                 {
-                    if (row + dr < 0 || row + dr == rows ||
-                        col + dc < 0 || col + dc == cols)
+                    if (row + r < 0 || row + r == rows ||
+                        col + c < 0 || col + c == cols)
                         continue;
 
-                    var nextCell = 1000 * (row + dr) + (col + dc);
+                    var nextCell = 1000 * (row + r) + (col + c);
                     var nextEffort = Math.Abs(
                         heights[row][col] -
-                        heights[row + dr][col + dc]);
-                        
+                        heights[row + r][col + c]);
+
                     if (nextEffort <= effort &&
                         visited.Add(nextCell))
                         stack.Push(nextCell);
@@ -53,5 +52,5 @@ public class Solution
         }
     }
 
-    List<(int dr, int dc)> moves = [(-1, 0), (0, -1), (1, 0), (0, 1)];
+    static List<(int dr, int dc)> moves = [(-1, 0), (0, -1), (1, 0), (0, 1)];
 }
