@@ -34,8 +34,8 @@ public class Solution
 
                 foreach (var (r, c) in moves)
                 {
-                    if (row + r < 0 || row + r == rows ||
-                        col + c < 0 || col + c == cols)
+                    if (row + r < 0 || row + r >= rows ||
+                        col + c < 0 || col + c >= cols)
                         continue;
 
                     var nextEffort = Math.Abs(
