@@ -5,6 +5,9 @@ public class Solution
         var rows = heights.Length;
         var cols = heights[0].Length;
 
+        var stack = new Stack<int>();
+        var visited = new HashSet<int>();
+
         var left = 0;
         var right = int.MaxValue;
 
@@ -22,8 +25,11 @@ public class Solution
 
         bool CheckMaxEffort(int maxEffort)
         {
-            var stack = new Stack<int>([0]);
-            var visited = new HashSet<int>([0]);
+            stack.Clear();
+            visited.Clear();
+
+            stack.Push(0);
+            visited.Add(0);
 
             while (stack.TryPop(out var cell))
             {
