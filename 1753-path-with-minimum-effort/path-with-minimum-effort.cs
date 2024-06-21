@@ -12,7 +12,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckEffort(mid))
+            if (CheckMaxEffort(mid))
                 right = mid;
             else
                 left = mid + 1;
@@ -20,7 +20,7 @@ public class Solution
 
         return left;
 
-        bool CheckEffort(int effort)
+        bool CheckMaxEffort(int maxEffort)
         {
             var stack = new Stack<int>([0]);
             var visited = new HashSet<int>([0]);
@@ -39,10 +39,9 @@ public class Solution
 
                     var nextCell = 1000 * (row + r) + (col + c);
                     var nextEffort = Math.Abs(
-                        heights[row][col] -
-                        heights[row + r][col + c]);
+                        heights[row + r][col + c] - heights[row][col]);
 
-                    if (nextEffort <= effort &&
+                    if (nextEffort <= maxEffort &&
                         visited.Add(nextCell))
                         stack.Push(nextCell);
                 }
@@ -52,5 +51,5 @@ public class Solution
         }
     }
 
-    static List<(int dr, int dc)> moves = [(-1, 0), (0, -1), (1, 0), (0, 1)];
+    static List<(int, int)> moves = [(-1, 0), (0, -1), (1, 0), (0, 1)];
 }
