@@ -22,9 +22,8 @@ public class Solution
 
         bool CheckEffort(int effort)
         {
-            var queue = new Queue<int>();
-            var visited = new HashSet<int>();
-            queue.Enqueue(0);
+            var queue = new Queue<int>([0]);
+            var visited = new HashSet<int>([0]);
 
             while (queue.TryDequeue(out var cell))
             {
@@ -32,9 +31,6 @@ public class Solution
 
                 if (row == rows - 1 && col == cols - 1)
                     return true;
-
-                if (!visited.Add(cell))
-                    continue;
                 
                 foreach (var (dr, dc) in delta)
                 {
@@ -46,7 +42,7 @@ public class Solution
                         var nextCell = (row + dr) * 100 + col + dc;
 
                         if (Math.Abs(height - next) <= effort &&
-                            !visited.Contains(nextCell))
+                            visited.Add(nextCell))
                             queue.Enqueue(nextCell);
                     }
                 }
