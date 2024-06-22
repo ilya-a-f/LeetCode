@@ -8,32 +8,28 @@ public class Solution
 
         for (var i = 0; i < sums.Length; i++)
         {
-            var left = i + 1;
-            var right = sums.Length - 1;
-            var mid_beg = sums.BinarySearch(left, right, 2 * sums[i]);
-            var mid_end = sums.BinarySearch(mid_beg, right, (sums[^1] + sums[i]) / 2 + 1);
-            result += mid_end - mid_beg;
+            var min = i + 1;
+            var max = sums.Length - 1;
+            var beg = BinarySearch(sums, min, max, 2 * sums[i]);
+            var end = BinarySearch(sums, beg, max, (sums[^1] + sums[i]) / 2 + 1);
+            result += end - beg;
         }
 
         return (int)(result % 1_000_000_007);
     }
-}
 
-public static class Extensions
-{
-    public static int BinarySearch(
-        this IList<int> list, int left, int right, int target)
+    public int BinarySearch(int[] arr, int min, int max, int target)
     {
-        while (left < right)
+        while (min < max)
         {
-            var mid = left + (right - left) / 2;
+            var mid = min + (max - min) / 2;
 
-            if (list[mid] >= target)
-                right = mid;
+            if (arr[mid] < target)
+                min = mid + 1;
             else
-                left = mid + 1;
+                max = mid;
         }
 
-        return left;
+        return min;
     }
 }
