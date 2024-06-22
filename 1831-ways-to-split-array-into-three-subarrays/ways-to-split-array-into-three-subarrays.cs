@@ -3,7 +3,11 @@ public class Solution
     public int WaysToSplit(int[] nums)
     {
         var sum = 0;
-        var sums = Array.ConvertAll(nums, num => sum += num);
+        var sums = new int[nums.Length];
+        sums[0] = nums[0];
+        for (var i = 1; i < nums.Length; i++)
+            sums[i] = sums[i - 1] + nums[i];
+        // var sums = Array.ConvertAll(nums, num => sum += num);
         var result = 0L;
 
         for (var i = 0; i < sums.Length; i++)
