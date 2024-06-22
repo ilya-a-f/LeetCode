@@ -1,43 +1,70 @@
 public class Solution
 {
-    public int WaysToSplit(int[] nums)
-    {
-        var sum = 0;
-        var sums = new int[nums.Length];
-        sums[0] = nums[0];
-        for (var i = 1; i < nums.Length; i++)
-            sums[i] = sums[i - 1] + nums[i];
-        // var sums = Array.ConvertAll(nums, num => sum += num);
-        var result = 0L;
+	// @TrickyCat
+	public int WaysToSplit(int[] nums)
+	{
+		int n = nums.Length;
+		var prefix = new int[n];
+		prefix[0] = nums[0];
+		for (int i = 1; i < n; i++) prefix[i] = prefix[i - 1] + nums[i];
 
-        for (var i = 0; i < sums.Length; i++)
-        {
-            var left = i + 1;
-            var right = sums.Length - 1;
-            var beg = sums.BinarySearch(left, right, 2 * sums[i]);
-            var end = sums.BinarySearch(left, right, (sums[^1] + sums[i]) / 2 + 1);
-            result += Math.Max(0, end - beg);
-        }
+		long ans = 0;
 
-        return (int)(result % 1_000_000_007);
-    }
-}
+		for (int i = 0, left = 0; i < n; i++)
+		{
+			left += nums[i];
 
-public static class Extensions
-{
-    public static int BinarySearch(
-        this IList<int> list, int left, int right, int target)
-    {
-        while (left < right)
-        {
-            var mid = left + (right - left) / 2;
+			var minIdx = FstIndexOfGTE(left * 2, i + 1);
+			if (minIdx == -1) { break; }
 
-            if (list[mid] >= target)
-                right = mid;
-            else
-                left = mid + 1;
-        }
+			var maxIdx = LstIndexOfLTE(left + (prefix[^1] - left) / 2, i + 1);
+			if (maxIdx == n - 1) { maxIdx--; /* ensure `right` subarray is non-empty */ }
+			if (minIdx > maxIdx) { continue; }
+			
 
-        return left;
-    }
+			ans += maxIdx - minIdx + 1;
+		}
+
+		return (int)(ans % 1_000_000_007);
+
+
+
+		int FstIndexOfGTE(int val, int startIdx)
+		{
+			int lo = startIdx, hi = n - 1, ans = -1;
+			while (lo <= hi)
+			{
+				var mid = (lo + hi) / 2;
+				if (prefix[mid] < val)
+				{
+					lo = mid + 1;
+				}
+				else
+				{
+					ans = mid;
+					hi = mid - 1;
+				}
+			}
+			return ans;
+		}
+
+		int LstIndexOfLTE(int val, int startIdx)
+		{
+			int lo = startIdx, hi = n - 1, ans = -1;
+			while (lo <= hi)
+			{
+				var mid = (lo + hi) / 2;
+				if (prefix[mid] <= val)
+				{
+					ans = mid;
+					lo = mid + 1;
+				}
+				else
+				{
+					hi = mid - 1;
+				}
+			}
+			return ans;
+		}
+	}
 }
