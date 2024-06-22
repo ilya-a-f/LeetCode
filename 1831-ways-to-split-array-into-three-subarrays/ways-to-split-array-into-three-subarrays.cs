@@ -4,18 +4,19 @@ public class Solution
     {
         var sum = 0;
         var sums = Array.ConvertAll(nums, num => sum += num);
-        var result = 0L;
+        var result = 0;
 
         for (var i = 0; i < sums.Length; i++)
         {
             var min = i + 1;
             var max = sums.Length - 1;
-            var beg = BinarySearch(sums, min, max, 2 * sums[i]);
-            var end = BinarySearch(sums, beg, max, (sums[^1] + sums[i]) / 2 + 1);
+            var beg = BinarySearch(sums, min, max, (sums[i] * 2));
+            var end = BinarySearch(sums, beg, max, (sums[i] + sums[^1]) / 2 + 1);
             result += end - beg;
+            result %= 1_000_000_007;
         }
 
-        return (int)(result % 1_000_000_007);
+        return result;
     }
 
     public int BinarySearch(int[] arr, int min, int max, int target)
