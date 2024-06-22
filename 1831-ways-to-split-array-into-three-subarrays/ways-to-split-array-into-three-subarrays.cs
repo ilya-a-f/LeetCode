@@ -10,8 +10,8 @@ public class Solution
         {
             var left = i + 1;
             var right = sums.Length - 1;
-            var beg = sums.BinarySearch2(left, right, 2 * sums[i]);
-            var end = sums.BinarySearch2(left, right, (sums[^1] + sums[i]) / 2 + 1);
+            var beg = sums.BinarySearch(left, right, 2 * sums[i]);
+            var end = sums.BinarySearch(left, right, (sums[^1] + sums[i]) / 2 + 1);
             result += Math.Max(0, end - beg);
         }
 
@@ -21,23 +21,7 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch<T>(
-        this IList<T> list, int left, int right, Predicate<T> predicate)
-    {
-        while (left < right)
-        {
-            var mid = left + (right - left) / 2;
-
-            if (predicate(list[mid]))
-                right = mid;
-            else
-                left = mid + 1;
-        }
-
-        return left;
-    }
-
-    public static int BinarySearch2(
+    public static int BinarySearch(
         this IList<int> list, int left, int right, int target)
     {
         while (left < right)
