@@ -6,7 +6,7 @@ public class Solution
         var sums = Array.ConvertAll(nums, num => sum += num);
         var result = 0L;
 
-        for (var i = 0; i < sums.Length; i++)
+        for (var i = 0; i < sums.Length - 2; i++)
         {
             var left = i + 1;
             var right = sums.Length - 1;
