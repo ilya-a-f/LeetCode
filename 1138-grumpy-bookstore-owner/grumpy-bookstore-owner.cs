@@ -2,14 +2,14 @@ public class Solution
 {
     public int MaxSatisfied(int[] customers, int[] grumpy, int minutes)
     {
-        var byDefault = 0;
+        var initial = 0;
         var additional = 0;
         var maxAdditional = 0;
 
         for (var i = 0; i < customers.Length; i++)
         {
             if (grumpy[i] == 0)
-                byDefault += customers[i];
+                initial += customers[i];
 
             if (grumpy[i] == 1)
                 additional += customers[i];
@@ -20,6 +20,6 @@ public class Solution
             maxAdditional = Math.Max(additional, maxAdditional);
         }
 
-        return byDefault + maxAdditional;
+        return initial + maxAdditional;
     }
 }
