@@ -5,11 +5,11 @@ public class Solution
         var sum = 0;
         var sums = Array.ConvertAll(nums, num => sum += num);
         var result = 0L;
+        var right = sums.Length - 1;
 
-        for (var i = 0; i < sums.Length - 2; i++)
+        for (var i = 0; i < sums.Length; i++)
         {
             var left = i + 1;
-            var right = sums.Length - 1;
             var beg = sums.BinarySearch(left, right, 2 * sums[i]);
             var end = sums.BinarySearch(left, right, (sums[^1] + sums[i]) / 2 + 1);
             result += Math.Max(0, end - beg);
