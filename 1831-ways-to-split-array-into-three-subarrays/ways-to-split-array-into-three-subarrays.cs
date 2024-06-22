@@ -4,16 +4,15 @@ public class Solution
     {
         var sum = 0;
         var sums = Array.ConvertAll(nums, num => sum += num);
-
         var result = 0L;
 
         for (var i = 0; i < sums.Length; i++)
         {
-            var from = i + 1;
-            var to = sums.Length - 1;
-            var jBeg = sums.BinarySearch(from, to, sum => sum - sums[i] >= sums[i]);
-            var jEnd = sums.BinarySearch(from, to, sum => sum - sums[i] > sums[^1] - sum);
-            result += Math.Max(0, jEnd - jBeg);
+            var left = i + 1;
+            var right = sums.Length - 1;
+            var beg = sums.BinarySearch(left, right, s => s - sums[i] >= sums[i]);
+            var end = sums.BinarySearch(left, right, s => s - sums[i] > sums[^1] - s);
+            result += Math.Max(0, end - beg);
         }
 
         return (int)(result % 1_000_000_007);
@@ -23,11 +22,8 @@ public class Solution
 public static class Extensions
 {
     public static int BinarySearch<T>(
-        this IList<T> list, int from, int to, Predicate<T> predicate)
+        this IList<T> list, int left, int right, Predicate<T> predicate)
     {
-        var left = from;
-        var right = to;
-
         while (left < right)
         {
             var mid = left + (right - left) / 2;
