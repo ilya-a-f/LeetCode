@@ -10,10 +10,9 @@ public class Solution
         {
             sum += num % 2;
             result += freq.GetValueOrDefault(sum - k);
-            freq.TryAdd(sum, 0);
-            freq[sum] += 1;
+            freq[sum] = freq.GetValueOrDefault(sum) + 1;
         }
 
-        return result;                
+        return result;
     }
 }
