@@ -11,7 +11,7 @@ public class Solution
             var left = i + 1;
             var right = sums.Length - 1;
             var beg = sums.BinarySearch2(left, right, 2 * sums[i]);
-            var end = sums.BinarySearch(left, right, s => 2 * s > sums[^1] + sums[i]);
+            var end = sums.BinarySearch(left, right, s => s > (sums[^1] + sums[i]) / 2);
             result += Math.Max(0, end - beg);
         }
 
