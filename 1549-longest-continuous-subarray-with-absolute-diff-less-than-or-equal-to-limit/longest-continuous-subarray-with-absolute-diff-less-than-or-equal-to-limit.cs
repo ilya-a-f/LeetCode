@@ -1,10 +1,7 @@
 public class Solution
 {
     public int LongestSubarray(int[] nums, int limit)
-    {
-        //Console.WriteLine(CheckLength(3));
-        //return 0;
-        
+    {       
         var left = 1;
         var right = nums.Length;
 
@@ -28,7 +25,6 @@ public class Solution
 
             for (var i = 0; i < nums.Length; i++)
             {
-                //Console.WriteLine($"i={i} nums[i]={nums[i]}");
                 if (!dict.TryGetValue(nums[i], out var count))
                 {
                     dict[nums[i]] = 1;
@@ -37,16 +33,11 @@ public class Solution
                 else
                     dict[nums[i]] = count + 1;
 
-                //Console.WriteLine(string.Join(", ", dict.Select(kv => $"({kv.Key}={kv.Value})")));
-
                 if (i - len >= 0 && --dict[nums[i - len]] == 0)
                 {
                     set.Remove(nums[i - len]);
                     dict.Remove(nums[i - len]);
                 }
-
-                //Console.WriteLine(string.Join(", ", dict.Select(kv => $"({kv.Key}={kv.Value})")));
-                //Console.WriteLine($"max={set.Max} min={set.Min}");
 
                 if (i >= len - 1 && set.Max - set.Min <= limit)
                     return true;
