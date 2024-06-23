@@ -25,13 +25,13 @@ public class Solution
 
             for (var i = 0; i < nums.Length; i++)
             {
-                if (!dict.TryGetValue(nums[i], out var count))
+                if (!dict.ContainsKey(nums[i]))
                 {
                     dict[nums[i]] = 1;
                     set.Add(nums[i]);
                 }
                 else
-                    dict[nums[i]] = count + 1;
+                    dict[nums[i]] += 1;
 
                 if (i - len >= 0 && --dict[nums[i - len]] == 0)
                 {
