@@ -25,7 +25,7 @@ public class Solution
 
             for (var i = 0; i < nums.Length; i++)
             {
-                if (!dict.ContainsKey(nums[i]))
+                if (!dict.TryGetValue(nums[i], out var count) || count == 0)
                     set.Add(nums[i]);
 
                 dict[nums[i]] = dict.GetValueOrDefault(nums[i]) + 1;
