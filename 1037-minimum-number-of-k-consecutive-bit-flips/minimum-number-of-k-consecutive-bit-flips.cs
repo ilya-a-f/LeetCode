@@ -7,21 +7,14 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var flips = queue.Count;
-
-            //Console.WriteLine($"i={i} flips={flips} num={nums[i]} n+f={nums[i] + flips}");
-
-            if ((nums[i] + flips) % 2 == 0)
+            if (int.IsEvenInteger(nums[i] + queue.Count))
             {
                 result += 1;
                 queue.Enqueue(i + k - 1);
-                //Console.WriteLine($"result={result} queue={string.Join(",", queue)}");
             }
 
             if (queue.TryPeek(out var peek) && peek == i)
                 queue.Dequeue();
-
-            //Console.WriteLine("after " + string.Join(",", queue));
         }
 
         return queue.Any() ? -1 : result;
