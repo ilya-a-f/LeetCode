@@ -11,13 +11,13 @@ public class NumMatrix
             .Select(_ => new int[n + 1])
             .ToArray();
 
-        for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
+        for (var i = 1; i <= m; i++)
+        for (var j = 1; j <= n; j++)
         {
-            psums[i + 1][j + 1] = matrix[i    ][j    ];
-            psums[i + 1][j + 1] += psums[i + 1][j    ];
-            psums[i + 1][j + 1] += psums[i    ][j + 1];
-            psums[i + 1][j + 1] -= psums[i    ][j    ];
+            psums[i][j] = matrix[i - 1][j - 1];
+            psums[i][j] += psums[i    ][j - 1];
+            psums[i][j] += psums[i - 1][j    ];
+            psums[i][j] -= psums[i - 1][j - 1];
         }
     }
 
