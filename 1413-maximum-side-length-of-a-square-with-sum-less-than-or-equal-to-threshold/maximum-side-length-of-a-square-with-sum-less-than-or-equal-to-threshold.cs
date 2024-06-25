@@ -42,16 +42,16 @@ public class Solution
         {
             for (var i = 0; i <= m - length; i++)
             for (var j = 0; j <= n - length; j++)
-                if (SquareSum(i, j, i + length - 1, j + length - 1) <= threshold)
+                if (SumOfSquare(i, j, length) <= threshold)
                     return true;
 
             return false;
         }
 
-        int SquareSum(int y1, int x1, int y2, int x2) =>
-            + psums[y2 + 1, x2 + 1]
-            - psums[y1    , x2 + 1]
-            - psums[y2 + 1, x1    ]
-            + psums[y1    , x1    ];
+        int SumOfSquare(int i, int j, int length) =>
+            + psums[i + length, j + length]
+            - psums[i, j + length]
+            - psums[i + length, j]
+            + psums[i, j];
     }
 }
