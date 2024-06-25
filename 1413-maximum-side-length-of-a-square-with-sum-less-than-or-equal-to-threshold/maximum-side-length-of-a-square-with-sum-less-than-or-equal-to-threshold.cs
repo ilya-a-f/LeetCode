@@ -6,7 +6,7 @@ public class Solution
         var n = mat[0].Length;
         var psums = CalcPrefixSums();
 
-        var left = 0;
+        var left = 1;
         var right = Math.Min(m, n);
 
         while (left <= right)
@@ -25,14 +25,13 @@ public class Solution
         {
             var psums = new int[m + 1, n + 1];
 
-            for (var i = 1; i <= m; i++)
-            for (var j = 1; j <= n; j++)
+            for (var i = 0; i < m; i++)
+            for (var j = 0; j < n; j++)
             {
-                psums[i, j] =
-                    + mat  [i - 1][j - 1]
-                    + psums[i    , j - 1]
-                    + psums[i - 1, j    ]
-                    - psums[i - 1, j - 1];
+                psums[i + 1, j + 1] = mat[i][j]
+                    + psums[i + 1, j]
+                    + psums[i, j + 1]
+                    - psums[i, j];
             }
 
             return psums;
@@ -50,8 +49,8 @@ public class Solution
 
         int SumOfSquare(int i, int j, int length) =>
             + psums[i + length, j + length]
-            - psums[i, j + length]
             - psums[i + length, j]
+            - psums[i, j + length]
             + psums[i, j];
     }
 }
