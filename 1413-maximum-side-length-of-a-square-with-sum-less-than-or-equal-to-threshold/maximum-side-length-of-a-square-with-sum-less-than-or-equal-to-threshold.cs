@@ -6,7 +6,7 @@ public class Solution
         var n = mat[0].Length;
         var psums = CalcPrefixSums();
 
-        var left = 1;
+        var left = 0;
         var right = Math.Min(m, n);
 
         while (left <= right)
