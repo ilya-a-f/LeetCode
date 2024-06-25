@@ -3,20 +3,20 @@ public class Solution
     public int MinKBitFlips(int[] nums, int k)
     {
         var result = 0;
-        var queue = new Queue<int>();
+        var indices = new Queue<int>();
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (int.IsEvenInteger(nums[i] + queue.Count))
+            if (int.IsEvenInteger(nums[i] + indices.Count))
             {
+                indices.Enqueue(i + k - 1);
                 result += 1;
-                queue.Enqueue(i + k - 1);
             }
 
-            if (queue.TryPeek(out var peek) && peek == i)
-                queue.Dequeue();
+            if (indices.TryPeek(out var peek) && peek == i)
+                indices.Dequeue();
         }
 
-        return queue.Any() ? -1 : result;
+        return indices.Any() ? -1 : result;
     }
 }
