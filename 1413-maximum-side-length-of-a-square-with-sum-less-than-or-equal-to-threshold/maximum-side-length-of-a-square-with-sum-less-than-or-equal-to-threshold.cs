@@ -48,10 +48,10 @@ public class Solution
             return false;
         }
 
-        int SquareSum(int row1, int col1, int row2, int col2) =>
-            + psums[row2 + 1, col2 + 1]
-            - psums[row1    , col2 + 1]
-            - psums[row2 + 1, col1    ]
-            + psums[row1    , col1    ];
+        int SquareSum(int y1, int x1, int y2, int x2) =>
+            + psums[y2 + 1, x2 + 1]
+            - psums[y1    , x2 + 1]
+            - psums[y2 + 1, x1    ]
+            + psums[y1    , x1    ];
     }
 }
