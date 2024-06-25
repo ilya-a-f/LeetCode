@@ -3,17 +3,17 @@ public class Solution
     public int MinOperations(int[] nums)
     {
         var result = 0;
-        Span<int> flip = stackalloc int[3];
+        int flip0 = 0, flip1 = 0, flip2 = 0;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            flip[0] = nums[i] ^ flip[1] ^ flip[2] ^ 1;
-            result += flip[0];
+            flip0 = nums[i] ^ flip1 ^ flip2 ^ 1;
+            result += flip0;
 
-            flip[2] = flip[1];
-            flip[1] = flip[0];
+            flip2 = flip1;
+            flip1 = flip0;
         }
 
-        return (flip[1] | flip[2]) != 0 ? -1 : result;
+        return (flip1 | flip2) != 0 ? -1 : result;
     }
 }
