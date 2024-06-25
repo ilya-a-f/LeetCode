@@ -4,15 +4,14 @@ public class Solution
     {
         var pre = 0;
         var prepre = 0;
-        var result = 0;
 
-        for (var i = 0; i < nums.Length; i++)
+        var result = nums.Sum(num =>
         {
-            var flip = nums[i] ^ pre ^ prepre ^ 1;
-            result += flip;
+            var flip = num ^ pre ^ prepre ^ 1;
             prepre = pre;
             pre = flip;
-        }
+            return flip;
+        });
 
         return pre + prepre == 0 ? result : -1;
     }
