@@ -1,35 +1,33 @@
 public class NumMatrix
 {
-    int[][] sums;
+    int[][] psums = new int[0][];
 
     public NumMatrix(int[][] matrix)
     {
         var m = matrix.Length;
         var n = matrix[0].Length;
 
-        sums = Enumerable.Range(0, m)
-            .Select(_ => new int[n])
+        psums = Enumerable.Range(0, m + 1)
+            .Select(_ => new int[n + 1])
             .ToArray();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            sums[i][j] = matrix[i][j];
-            sums[i][j] += i > 0 ? sums[i - 1][j] : 0;
-            sums[i][j] += j > 0 ? sums[i][j - 1] : 0;
-            sums[i][j] -= i > 0 && j > 0 ? sums[i - 1][j - 1] : 0;
+            psums[i + 1][j + 1] = matrix[i    ][j    ];
+            psums[i + 1][j + 1] += psums[i + 1][j    ];
+            psums[i + 1][j + 1] += psums[i    ][j + 1];
+            psums[i + 1][j + 1] -= psums[i    ][j    ];
         }
-
-        //for (var i = 0; i < m; i++)
-          //  Console.WriteLine(string.Join(",", sums[i].Select(n => $"{n:D4}")));
     }
-    
+
     public int SumRegion(int row1, int col1, int row2, int col2)
     {
-        var result = sums[row2][col2];
-        result -= row1 > 0 ? sums[row1 - 1][col2] : 0;
-        result -= col1 > 0 ? sums[row2][col1 - 1] : 0;
-        result += row1 > 0 && col1 > 0 ? sums[row1 - 1][col1 - 1] : 0;
+        var result = 0;
+        result += psums[row2 + 1][col2 + 1];
+        result -= psums[row1    ][col2 + 1];
+        result -= psums[row2 + 1][col1    ];
+        result += psums[row1    ][col1    ];
         return result;
     }
 }
