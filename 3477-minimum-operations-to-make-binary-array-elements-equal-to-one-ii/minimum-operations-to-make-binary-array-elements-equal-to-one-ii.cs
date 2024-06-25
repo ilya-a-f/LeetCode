@@ -5,7 +5,7 @@ public class Solution
         var flips = 0;
 
         for (var i = 0; i < nums.Length; i++)
-            flips += nums[i] ^ flips & 1 ^ 1;
+            flips += nums[i] ^ ~flips & 1;
 
         return flips;
     }
