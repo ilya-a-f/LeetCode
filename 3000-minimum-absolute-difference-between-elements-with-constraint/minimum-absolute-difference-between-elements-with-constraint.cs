@@ -11,8 +11,8 @@ public class Solution
             if (pos < 0)
                 values.Insert(~pos, nums[i - x]);
 
-            var index = values.BinarySearch(nums[i]);
-            var j = index < 0 ? ~index : index;
+            var idx = values.BinarySearch(nums[i]);
+            var j = idx < 0 ? ~idx : idx;
 
             if (j < values.Count)
             {
