@@ -14,15 +14,15 @@ public class Solution
             var index = values.BinarySearch(nums[i]);
             var j = index < 0 ? ~index : index;
 
-            if (j > 0)
-            {
-                var diff = Math.Abs(nums[i] - values[j - 1]);
-                result = Math.Min(result, diff);
-            }
-
             if (j < values.Count)
             {
                 var diff = Math.Abs(nums[i] - values[j]);
+                result = Math.Min(result, diff);
+            }
+
+            if (j > 0)
+            {
+                var diff = Math.Abs(nums[i] - values[j - 1]);
                 result = Math.Min(result, diff);
             }
         }
