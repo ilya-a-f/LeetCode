@@ -4,34 +4,32 @@ public class Solution
 {
     public TreeNode BalanceBST(TreeNode root)
     {
-        var list = Dfs(root);        
+        var list = FlattenTree(root, new());
         var span = CollectionsMarshal.AsSpan(list);
         return BuildTree(span);
+    }
 
-        List<TreeNode> Dfs(TreeNode node, List<TreeNode> list = null)
+    List<TreeNode> FlattenTree(TreeNode node, List<TreeNode> list)
+    {
+        if (node != null)
         {
-            list ??= new();
-
-            if (node != null)
-            {
-                Dfs(node.left, list);
-                list.Add(node);
-                Dfs(node.right, list);
-            }
-
-            return list;
+            FlattenTree(node.left, list);
+            list.Add(node);
+            FlattenTree(node.right, list);
         }
 
-        TreeNode BuildTree(ReadOnlySpan<TreeNode> span)
-        {
-            if (span.IsEmpty)
-                return null;
+        return list;
+    }
 
-            var mid = span.Length / 2;
-            var node = span[mid];
-            node.left = BuildTree(span[..mid]);
-            node.right = BuildTree(span[++mid..]);
-            return node;
-        }
+    TreeNode BuildTree(ReadOnlySpan<TreeNode> span)
+    {
+        if (span.IsEmpty)
+            return null;
+
+        var mid = span.Length / 2;
+        var node = span[mid];
+        node.left = BuildTree(span[..mid]);
+        node.right = BuildTree(span[++mid..]);
+        return node;
     }
 }
