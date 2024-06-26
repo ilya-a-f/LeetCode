@@ -12,7 +12,7 @@ public class Solution
                 values.Insert(~pos, nums[i - x]);
 
             var index = values.BinarySearch(nums[i]);
-            var j = Math.Abs(index + 1);
+            var j = index < 0 ? ~index : index;
 
             if (j > 0)
             {
