@@ -9,7 +9,7 @@ public class Solution
         return BuildTree(span);
     }
 
-    List<TreeNode> FlattenTree(TreeNode node, List<TreeNode> list)
+    private List<TreeNode> FlattenTree(TreeNode node, List<TreeNode> list)
     {
         if (node != null)
         {
@@ -21,15 +21,15 @@ public class Solution
         return list;
     }
 
-    TreeNode BuildTree(ReadOnlySpan<TreeNode> span)
+    private TreeNode BuildTree(ReadOnlySpan<TreeNode> span)
     {
         if (span.IsEmpty)
             return null;
 
         var mid = span.Length / 2;
         var node = span[mid];
-        node.left = BuildTree(span[..mid]);
-        node.right = BuildTree(span[++mid..]);
+        node.left = BuildTree(span[..mid++]);
+        node.right = BuildTree(span[mid..]);
         return node;
     }
 }
