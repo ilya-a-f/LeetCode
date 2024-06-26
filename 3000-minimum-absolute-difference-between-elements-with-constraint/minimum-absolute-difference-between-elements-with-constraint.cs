@@ -11,18 +11,17 @@ public class Solution
             pos = pos < 0 ? ~pos : pos;
             values.Insert(pos, nums[i - x]);
 
-            var index = values.BinarySearch(nums[i]);
-            index = index < 0 ? ~index : index;
+            var j = Math.Abs(values.BinarySearch(nums[i]) + 1);
 
-            if (index > 0)
+            if (j > 0)
             {
-                var diff = Math.Abs(nums[i] - values[index - 1]);
+                var diff = Math.Abs(nums[i] - values[j - 1]);
                 result = Math.Min(result, diff);
             }
 
-            if (index < values.Count)
+            if (j < values.Count)
             {
-                var diff = Math.Abs(nums[i] - values[index]);
+                var diff = Math.Abs(nums[i] - values[j]);
                 result = Math.Min(result, diff);
             }
         }
