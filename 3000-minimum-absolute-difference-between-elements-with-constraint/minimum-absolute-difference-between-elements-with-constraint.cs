@@ -5,13 +5,14 @@ public class Solution
         var result = int.MaxValue;
         var values = new List<int>();
 
-        for (var i = x; i < nums.Count; i++)
+        for (var i = x; i < nums.Count && result != 0; i++)
         {
             var pos = values.BinarySearch(nums[i - x]);
-            pos = pos < 0 ? ~pos : pos;
-            values.Insert(pos, nums[i - x]);
+            if (pos < 0)
+                values.Insert(~pos, nums[i - x]);
 
-            var j = Math.Abs(values.BinarySearch(nums[i]) + 1);
+            var index = values.BinarySearch(nums[i]);
+            var j = Math.Abs(index + 1);
 
             if (j > 0)
             {
