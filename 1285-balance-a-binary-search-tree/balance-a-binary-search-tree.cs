@@ -4,13 +4,15 @@ public class Solution
 {
     public TreeNode BalanceBST(TreeNode root)
     {
-        var list = FlattenTree(root, new());
+        var list = FlattenTree(root);
         var span = CollectionsMarshal.AsSpan(list);
         return BuildTree(span);
     }
 
-    private List<TreeNode> FlattenTree(TreeNode node, List<TreeNode> list)
+    private List<TreeNode> FlattenTree(TreeNode node, List<TreeNode> list = null)
     {
+        list ??= new();
+
         if (node != null)
         {
             FlattenTree(node.left, list);
