@@ -1,20 +1,25 @@
+using System.Runtime.InteropServices;
+
 public class Solution
 {
     public TreeNode BalanceBST(TreeNode root)
     {
-        var list = new List<TreeNode>();
-        Dfs(root);
-        var arr = list.ToArray();
-        return BuildTree(arr);
+        var list = Dfs(root);        
+        var span = CollectionsMarshal.AsSpan(list);
+        return BuildTree(span);
 
-        void Dfs(TreeNode node)
+        List<TreeNode> Dfs(TreeNode node, List<TreeNode> list = null)
         {
+            list ??= new();
+
             if (node != null)
             {
-                Dfs(node.left);
+                Dfs(node.left, list);
                 list.Add(node);
-                Dfs(node.right);
+                Dfs(node.right, list);
             }
+
+            return list;
         }
 
         TreeNode BuildTree(ReadOnlySpan<TreeNode> span)
