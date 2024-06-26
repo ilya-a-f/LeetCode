@@ -30,8 +30,8 @@ public class Solution
 
         var mid = span.Length / 2;
         var node = span[mid];
-        node.left = BuildTree(span[..mid++]);
-        node.right = BuildTree(span[mid..]);
+        node.left = BuildTree(span[..mid]);
+        node.right = BuildTree(span[++mid..]);
         return node;
     }
 }
