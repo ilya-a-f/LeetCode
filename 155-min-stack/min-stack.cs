@@ -1,18 +1,19 @@
 public class MinStack
 {
-    Stack<(int Val, int Min)> stack = new();
+    List<(int Val, int Min)> stack = new();
 
     public void Push(int val)
     {
-        var min = stack.TryPeek(out var peek) &&
-            peek.Min < val ? peek.Min : val;
+        var min = stack.Count > 0 &&
+            stack[^1].Min < val ?
+            stack[^1].Min : val;
 
-        stack.Push((val, min));
+        stack.Add((val, min));
     }
 
-    public int GetMin() => stack.Peek().Min;
+    public int GetMin() => stack[^1].Min;
 
-    public int Top() => stack.Peek().Val;
+    public int Top() => stack[^1].Val;
 
-    public void Pop() => stack.Pop();
+    public void Pop() => stack.RemoveAt(stack.Count - 1);
 }
