@@ -16,13 +16,13 @@ public class Solution
 
             if (j < values.Count)
             {
-                var diff = values[j] - nums[i];
+                var diff = Math.Abs(nums[i] - values[j]);
                 result = Math.Min(result, diff);
             }
 
             if (j > 0)
             {
-                var diff = nums[i] - values[j - 1];
+                var diff = Math.Abs(nums[i] - values[j - 1]);
                 result = Math.Min(result, diff);
             }
         }
