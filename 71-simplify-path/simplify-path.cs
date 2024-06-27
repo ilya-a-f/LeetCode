@@ -4,8 +4,8 @@ public class Solution
 {
     public string SimplifyPath(string path)
     {
-        var stack = new Stack<string>();
         var dirs = path.Split('/', RemoveEmptyEntries);
+        var stack = new Stack<string>();
 
         foreach (var dir in dirs)
         {
