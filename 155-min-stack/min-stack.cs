@@ -1,6 +1,6 @@
 public class MinStack
 {
-    List<(int Val, int Min)> stack = new();
+    private List<(int Val, int Min)> stack = new();
 
     public void Push(int val)
     {
@@ -11,9 +11,9 @@ public class MinStack
         stack.Add((val, min));
     }
 
+    public void Pop() => stack.RemoveAt(stack.Count - 1);
+
     public int GetMin() => stack[^1].Min;
 
     public int Top() => stack[^1].Val;
-
-    public void Pop() => stack.RemoveAt(stack.Count - 1);
 }
