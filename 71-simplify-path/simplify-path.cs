@@ -5,24 +5,14 @@ public class Solution
         var stack = new Stack<string>();
 
         foreach (var dir in path.Split('/'))
-        {
-            switch (dir)
-            {
-                case "..":
-                    stack.TryPop(out _);
-                    break;
+            if (dir == "..")
+                stack.TryPop(out _);
+            else if (dir != "." && dir != "/" && dir != "")
+                stack.Push(dir);
 
-                case "." or "/" or "":
-                    break;
-                
-                default:
-                    stack.Push(dir);
-                    break;
-            }
-
-            //Console.WriteLine(string.Join(":", stack));
-        }
-
-        return $"/{string.Join('/', stack.Reverse())}";
+        return new StringBuilder()
+            .Append('/')
+            .AppendJoin('/', stack.Reverse())
+            .ToString();
     }
 }
