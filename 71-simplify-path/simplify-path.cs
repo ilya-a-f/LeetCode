@@ -1,14 +1,17 @@
+using static System.StringSplitOptions;
+
 public class Solution
 {
     public string SimplifyPath(string path)
     {
         var stack = new Stack<string>();
+        var dirs = path.Split('/', RemoveEmptyEntries);
 
-        foreach (var dir in path.Split('/'))
+        foreach (var dir in dirs)
         {
             if (dir == "..")
                 stack.TryPop(out _);
-            else if (dir != "." && dir != "/" && dir != "")
+            else if (dir != ".")
                 stack.Push(dir);
         }
 
