@@ -2,26 +2,23 @@ public class Solution
 {
     public int MinAbsoluteDifference(IList<int> nums, int x)
     {
-        var result = int.MaxValue;
-        var values = new SortedSet<int?>();
+        long result = int.MaxValue;
+        var set = new SortedSet<long>();
+        set.UnionWith([int.MinValue, int.MaxValue]);
 
         for (var i = x; i < nums.Count; i++)
         {
-            values.Add(nums[i - x]);
+            set.Add(nums[i - x]);
 
-            if (values.Contains(nums[i]))
+            if (set.Contains(nums[i]))
                 return 0;
 
-            var lower = values.GetViewBetween(int.MinValue, nums[i] - 1).Max;
-            var upper = values.GetViewBetween(nums[i] + 1, int.MaxValue).Min;
-
-            if (lower is not null)
-                result = Math.Min(result, nums[i] - lower.Value);
-            
-            if (upper is not null)
-                result = Math.Min(result, upper.Value - nums[i]);
+            var lower = set.GetViewBetween(int.MinValue, nums[i] - 1).Max;
+            var upper = set.GetViewBetween(nums[i] + 1, int.MaxValue).Min;
+            result = Math.Min(result, nums[i] - lower);
+            result = Math.Min(result, upper - nums[i]);
         }
 
-        return result;
+        return (int)result;
     }
 }
