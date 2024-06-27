@@ -2,9 +2,9 @@ public class Solution
 {
     public int MinAbsoluteDifference(IList<int> nums, int x)
     {
-        long result = int.MaxValue;
-        var set = new SortedSet<long>();
-        set.UnionWith([int.MinValue, int.MaxValue]);
+        var result = int.MaxValue;
+        var set = new SortedSet<int>();
+        set.UnionWith([-1_000_000_000, 2_000_000_000]);
 
         for (var i = x; i < nums.Count; i++)
         {
@@ -19,6 +19,6 @@ public class Solution
             result = Math.Min(result, upper - nums[i]);
         }
 
-        return (int)result;
+        return result;
     }
 }
