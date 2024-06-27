@@ -3,7 +3,7 @@ public class Solution
     public int MinAbsoluteDifference(IList<int> nums, int x)
     {
         var result = int.MaxValue;
-        var values = new List<int>();
+        var values = new List<int>(nums.Count);
 
         for (var i = x; i < nums.Count && result != 0; i++)
         {
