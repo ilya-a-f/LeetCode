@@ -12,17 +12,17 @@ public class Solution
                 values.Insert(~pos, nums[i - x]);
 
             var idx = values.BinarySearch(nums[i]);
-            var j = idx < 0 ? ~idx : idx;
+            var j = Math.Abs(idx + 1);
 
             if (j < values.Count)
             {
-                var diff = Math.Abs(nums[i] - values[j]);
+                var diff = values[j] - nums[i];
                 result = Math.Min(result, diff);
             }
 
             if (j > 0)
             {
-                var diff = Math.Abs(nums[i] - values[j - 1]);
+                var diff = nums[i] - values[j - 1];
                 result = Math.Min(result, diff);
             }
         }
