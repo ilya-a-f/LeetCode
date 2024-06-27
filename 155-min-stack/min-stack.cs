@@ -5,7 +5,9 @@ public class MinStack
 
     public void Push(int val)
     {
-        var min = mins.TryPeek(out var peek) && peek < val ? peek : val;
+        var min = mins.TryPeek(out var peek) &&
+            peek < val ? peek : val;
+
         mins.Push(min);
         vals.Push(val);
     }
