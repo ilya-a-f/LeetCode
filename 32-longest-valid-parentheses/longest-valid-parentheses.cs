@@ -3,15 +3,15 @@ public class Solution
     public int LongestValidParentheses(string s)
     {
         var stack = new Stack<int>();
-        var valid = new int[s.Length];
+        var valid = new bool[s.Length];
 
         for (var i = 0; i < s.Length; i++)
             if (s[i] == '(')
                 stack.Push(i);
             else if (stack.Any())
-                valid[i] = valid[stack.Pop()] = 1;
+                valid[i] = valid[stack.Pop()] = true;
 
         var n = 0;
-        return valid.DefaultIfEmpty(0).Max(v => n = (n + 1) * v);
+        return valid.DefaultIfEmpty().Max(v => n = v ? ++n : 0);
     }
 }
