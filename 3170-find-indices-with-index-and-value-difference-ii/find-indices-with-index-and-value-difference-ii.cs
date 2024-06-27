@@ -2,17 +2,27 @@ public class Solution
 {
     public int[] FindIndices(int[] nums, int indexDifference, int valueDifference)
     {
-        var set = new SortedSet<(int Val, int Idx)>();
+        var minVal = int.MaxValue;
+        var maxVal = int.MinValue;
+        var minIdx = 0;
+        var maxIdx = 0;
 
-        for (int i = indexDifference, j = 0; i < nums.Length; i++, j++)
+        for (int i = indexDifference; i < nums.Length; i++)
         {
-            set.Add((nums[j], j));
+            var j = i - indexDifference;
 
-            if (Math.Abs(set.Min.Val - nums[i]) >= valueDifference)
-                return [i, set.Min.Idx];
+            if (nums[j] < minVal)
+                (minVal, minIdx) = (nums[j], j);
+            
+            if (nums[j] > maxVal)
+                (maxVal, maxIdx) = (nums[j], j);
 
-            if (Math.Abs(set.Max.Val - nums[i]) >= valueDifference)
-                return [i, set.Max.Idx];
+
+            if (nums[i] - minVal >= valueDifference)
+                return [i, minIdx];
+
+            if (maxVal - nums[i] >= valueDifference)
+                return [i, maxIdx];
         }
 
         return [-1, -1];
