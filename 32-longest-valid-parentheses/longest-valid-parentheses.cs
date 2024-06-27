@@ -6,10 +6,12 @@ public class Solution
         var valid = new bool[s.Length];
 
         for (var i = 0; i < s.Length; i++)
+        {
             if (s[i] == '(')
                 stack.Push(i);
             else if (stack.Any())
-                valid[i] = valid[stack.Pop()] = true;
+                valid[stack.Pop()] = valid[i] = true;
+        }
 
         var n = 0;
         return valid.DefaultIfEmpty().Max(v => n = v ? ++n : 0);
