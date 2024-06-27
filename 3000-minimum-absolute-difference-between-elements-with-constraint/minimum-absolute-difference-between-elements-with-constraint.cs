@@ -3,18 +3,18 @@ public class Solution
     public int MinAbsoluteDifference(IList<int> nums, int x)
     {
         var result = int.MaxValue;
-        var set = new SortedSet<int>();
-        set.UnionWith([int.MinValue, int.MaxValue]);
+        var values = new SortedSet<int>();
+        values.UnionWith([int.MinValue, int.MaxValue]);
 
         for (var i = x; i < nums.Count; i++)
         {
-            set.Add(nums[i - x]);
+            values.Add(nums[i - x]);
 
-            if (set.Contains(nums[i]))
+            if (values.Contains(nums[i]))
                 return 0;
 
-            long lower = set.GetViewBetween(int.MinValue, nums[i] - 1).Max;
-            long upper = set.GetViewBetween(nums[i] + 1, int.MaxValue).Min;
+            long lower = values.GetViewBetween(int.MinValue, nums[i] - 1).Max;
+            long upper = values.GetViewBetween(nums[i] + 1, int.MaxValue).Min;
             result = (int)Math.Min(result, nums[i] - lower);
             result = (int)Math.Min(result, upper - nums[i]);
         }
