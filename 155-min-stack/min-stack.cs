@@ -10,9 +10,9 @@ public class MinStack
         stack.Push((val, min));
     }
 
-    public void Pop() => stack.Pop();
-
     public int Top() => stack.Peek().Val;
+
+    public void Pop() => stack.Pop();
 
     public int GetMin() => stack.Peek().Min;
 }
