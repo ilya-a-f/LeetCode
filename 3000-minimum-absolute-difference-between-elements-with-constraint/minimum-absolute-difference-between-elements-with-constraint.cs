@@ -1,10 +1,12 @@
 public class Solution
 {
+    const int max = 1_000_000_000;
+
     public int MinAbsoluteDifference(IList<int> nums, int x)
     {
         var result = int.MaxValue;
         var set = new SortedSet<int>();
-        set.UnionWith([-1_000_000_000, 2_000_000_000]);
+        set.UnionWith([nums.Min() - max, nums.Max() + max]);
 
         for (var i = x; i < nums.Count; i++)
         {
