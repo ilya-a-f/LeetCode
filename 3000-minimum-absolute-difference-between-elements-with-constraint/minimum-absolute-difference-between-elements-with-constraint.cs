@@ -1,13 +1,13 @@
 public class Solution
 {
-    const int low_constraint = -1_000_000_000;
-    const int high_constraint = 2_000_000_000;
+    const int lo_constraint = -1_000_000_000;
+    const int hi_constraint = +2_000_000_000;
 
     public int MinAbsoluteDifference(IList<int> nums, int x)
     {
         var result = int.MaxValue;
         var set = new SortedSet<int>();
-        set.UnionWith([low_constraint, high_constraint]);
+        set.UnionWith([lo_constraint, hi_constraint]);
 
         for (var i = x; i < nums.Count; i++)
         {
@@ -16,8 +16,8 @@ public class Solution
             if (set.Contains(nums[i]))
                 return 0;
 
-            var lower = set.GetViewBetween(int.MinValue, nums[i] - 1).Max;
-            var upper = set.GetViewBetween(nums[i] + 1, int.MaxValue).Min;
+            var lower = set.GetViewBetween(lo_constraint, nums[i] - 1).Max;
+            var upper = set.GetViewBetween(nums[i] + 1, hi_constraint).Min;
             result = Math.Min(result, nums[i] - lower);
             result = Math.Min(result, upper - nums[i]);
         }
