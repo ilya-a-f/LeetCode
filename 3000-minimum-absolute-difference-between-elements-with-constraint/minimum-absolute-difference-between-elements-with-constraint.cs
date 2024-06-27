@@ -14,8 +14,8 @@ public class Solution
 
             var lower = values.GetViewBetween(int.MinValue, nums[i] - 1).Max;
             var upper = values.GetViewBetween(nums[i] + 1, int.MaxValue).Min;
-            result = Math.Min(result, nums[i] - lower);
-            result = Math.Min(result, upper - nums[i]);
+            result = Math.Min(result, 1L *nums[i] - lower);
+            result = Math.Min(result, 1L * upper - nums[i]);
         }
 
         return (int)result;
