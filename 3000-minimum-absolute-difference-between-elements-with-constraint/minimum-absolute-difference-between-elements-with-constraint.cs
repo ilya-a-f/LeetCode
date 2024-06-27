@@ -3,28 +3,25 @@ public class Solution
     public int MinAbsoluteDifference(IList<int> nums, int x)
     {
         var result = int.MaxValue;
-        var values = new List<int>(nums.Count);
+        var values = new SortedSet<int?>();
 
-        for (var i = x; i < nums.Count && result != 0; i++)
+        for (var i = x; i < nums.Count; i++)
         {
-            var pos = values.BinarySearch(nums[i - x]);
-            if (pos < 0)
-                values.Insert(~pos, nums[i - x]);
+            values.Add(nums[i - x]);
 
-            var idx = values.BinarySearch(nums[i]);
-            var j = Math.Abs(idx + 1);
+            if (values.Contains(nums[i]))
+                return 0;
+            
+            //Console.WriteLine($"i={i} num={nums[i]} set=[{string.Join(",", values)}]");
 
-            if (j < values.Count)
-            {
-                var diff = Math.Abs(nums[i] - values[j]);
-                result = Math.Min(result, diff);
-            }
+            var lower = values.GetViewBetween(int.MinValue, nums[i] - 1).Max;
+            var upper = values.GetViewBetween(nums[i] + 1, int.MaxValue).Min;
 
-            if (j > 0)
-            {
-                var diff = Math.Abs(nums[i] - values[j - 1]);
-                result = Math.Min(result, diff);
-            }
+            if (lower != null)
+                result = Math.Min(result, nums[i] - lower.Value);
+            
+            if (upper != null)
+                result = Math.Min(result, upper.Value - nums[i]);
         }
 
         return result;
