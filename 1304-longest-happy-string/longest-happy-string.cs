@@ -14,15 +14,15 @@ public class Solution
 
         bool TryAppendNext()
         {
-            if (!queue.TryDequeue(out var chr, out var count) || count == 0)
+            if (!queue.TryDequeue(out var letter, out var count) || count == 0)
                 return false;
 
             if (result is [.., var x, var y] &&
-                chr == x && chr == y && !TryAppendNext())
+                letter == x && letter == y && !TryAppendNext())
                 return false;
 
-            result.Append(chr);
-            queue.Enqueue(chr, --count);
+            queue.Enqueue(letter, --count);
+            result.Append(letter);
             return true;
         }
     }
