@@ -6,7 +6,7 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            queue.Enqueue(i, nums[i]);
+            queue.Enqueue(element: i, priority: nums[i]);
         }
 
         var result = 0L;
@@ -16,7 +16,7 @@ public class Solution
             queue.TryDequeue(out var i, out var sum);
 
             if (i --> 0)
-                queue.Enqueue(i, sum + nums[i]);
+                queue.Enqueue(element: i, priority: sum + nums[i]);
 
             if (j >= left)
                 result += sum;
