@@ -17,15 +17,13 @@ public class Solution
             if (!queue.TryDequeue(out var chr, out var count) || count == 0)
                 return false;
 
-            if (result is not [.., var x, var y] ||
-                chr != x || chr != y || TryAppendNext())
-            {
-                result.Append(chr);
-                queue.Enqueue(chr, --count);
-                return true;
-            }
+            if (result is [.., var x, var y] &&
+                chr == x && chr == y && !TryAppendNext())
+                return false;
 
-            return false;
+            result.Append(chr);
+            queue.Enqueue(chr, --count);
+            return true;
         }
     }
 }
