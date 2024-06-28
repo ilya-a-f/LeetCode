@@ -4,15 +4,17 @@ public class Solution
     {
         var sum = 0;
         var sums = new List<int>();
+
         for (var i = 0; i < nums.Length; i++, sum = 0)
         for (var j = i; j < nums.Length; j++)
             sums.Add(sum += nums[j]);
 
         sums.Sort();
         var result = 0L;
-        for (var i = left - 1; i < right; i++)
-            result = (result + sums[i]) % 1_000_000_007;
 
-        return (int)result;
+        for (var i = left - 1; i < right; i++)
+            result += sums[i];
+
+        return (int)(result % 1_000_000_007);
     }
 }
