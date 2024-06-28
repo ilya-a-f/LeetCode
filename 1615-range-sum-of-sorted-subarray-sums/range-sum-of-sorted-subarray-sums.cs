@@ -6,7 +6,9 @@ public class Solution
         var queue = new PriorityQueue<int, int>();
 
         for (var i = 0; i < nums.Length; i++)
+        {
             queue.Enqueue(i, nums[i]);
+        }
 
         for (var j = 1; j <= right; j++)
         {
