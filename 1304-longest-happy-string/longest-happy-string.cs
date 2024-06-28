@@ -4,9 +4,7 @@ public class Solution
     {
         var comparer = Comparer<int>.Create((a, b) => b - a);
         var queue = new PriorityQueue<char, int>(comparer);
-        queue.Enqueue('a', a);
-        queue.Enqueue('b', b);
-        queue.Enqueue('c', c);
+        queue.EnqueueRange([('a', a), ('b', b), ('c', c)]);
 
         var result = new StringBuilder();
         while (TryAppendNext());
