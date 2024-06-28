@@ -2,13 +2,14 @@ public class Solution
 {
     public int RangeSum(int[] nums, int n, int left, int right)
     {
-        var result = 0L;
         var queue = new PriorityQueue<int, int>();
 
         for (var i = 0; i < nums.Length; i++)
         {
             queue.Enqueue(i, nums[i]);
         }
+
+        var result = 0L;
 
         for (var j = 1; j <= right; j++)
         {
