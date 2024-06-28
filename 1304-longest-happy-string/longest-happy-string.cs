@@ -18,7 +18,8 @@ public class Solution
                 return false;
 
             if (result is [.., var x, var y] &&
-                letter == x && letter == y && !TryAppendNext())
+                letter == x && letter == y &&
+                !TryAppendNext())
                 return false;
 
             queue.Enqueue(letter, --count);
