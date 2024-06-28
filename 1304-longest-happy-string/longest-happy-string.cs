@@ -9,29 +9,22 @@ public class Solution
         queue.Enqueue('c', c);
 
         var result = new StringBuilder();
-        while (TryAppend())
-        {
-            //Console.WriteLine("cycle " + result);
-        };
+        while (TryAppendNext());
         return result.ToString();
 
-        bool TryAppend()
+        bool TryAppendNext()
         {
-            //Console.WriteLine($"enter tryappend {string.Join(",", queue.UnorderedItems)}");
             if (!queue.TryDequeue(out var chr, out var count) || count == 0)
                 return false;
 
-            //Console.WriteLine($"here 1. res={result} chr={chr}");
-
-            if (result.Length < 2 || chr != result[^1] || chr != result[^2] || TryAppend())
+            if (result is not [.., var x, var y] ||
+                chr != x || chr != y || TryAppendNext())
             {
-                //Console.WriteLine($"here 2. res={result}");
                 result.Append(chr);
                 queue.Enqueue(chr, --count);
                 return true;
             }
 
-            //Console.WriteLine("here 3");
             return false;
         }
     }
