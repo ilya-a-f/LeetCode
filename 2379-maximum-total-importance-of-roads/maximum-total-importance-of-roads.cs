@@ -4,6 +4,6 @@ public class Solution
         .SelectMany(road => road)
         .GroupBy(city => city, (_, gr) => gr.Count())
         .OrderDescending()
-        .Zip(Enumerable.Range(1, n).Reverse())
-        .Sum(p => 1L * p.First * p.Second);
+        .Select((count, i) => 1L * count * (n - i))
+        .Sum();
 }
