@@ -36,13 +36,9 @@ public class Solution
             var mid = left + (right - left) / 2;
 
             if (predicate(nums[mid]))
-            {
                 right = mid;
-            }
             else
-            {
                 left = mid + 1;
-            }
         }
 
         return left;
