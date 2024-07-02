@@ -8,7 +8,6 @@ public class Solution
 
         var result = new StringBuilder();
         while (TryAppendNext());
-        Console.WriteLine(queue.Count);
         return result.Length == s.Length ? result.ToString() : string.Empty;
 
         bool TryAppendNext()
