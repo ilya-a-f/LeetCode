@@ -3,9 +3,8 @@ public class Solution
     public string ReorganizeString(string s)
     {
         var freq = s.GroupBy(c => c, (key, gr) => (key, gr.Count()));
-        var comparer = Comparer<int>.Create((a, b) => b - a);
-        var queue = new PriorityQueue<char, int>(comparer);
-        queue.EnqueueRange(freq);
+        var comp = Comparer<int>.Create((a, b) => b.CompareTo(a));
+        var queue = new PriorityQueue<char, int>(freq, comp);
 
         var result = new StringBuilder();
         while (TryAppendNext());
