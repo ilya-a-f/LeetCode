@@ -15,7 +15,7 @@ public class Solution
             if (!queue.TryDequeue(out var letter, out var count) || count == 0)
                 return false;
 
-            if (result is [.., var x] && letter == x && !TryAppendNext())
+            if (result.Length > 0 && result[^1] == letter && !TryAppendNext())
                 return false;
 
             queue.Enqueue(letter, --count);
