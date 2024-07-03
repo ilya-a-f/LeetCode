@@ -6,18 +6,15 @@ public class Solution
 
         while (a != 0 || b != 0)
         {
-            switch (buffer)
+            if (a > b && buffer is not [.., 'a', 'a'] || buffer is [.., 'b', 'b'])
             {
-                case [.., 'b', 'b']:
-                case not [.., 'a', 'a'] when a > b:
-                    buffer.Append('a');
-                    a -= 1;
-                    break;
-                
-                default:
-                    buffer.Append('b');
-                    b -= 1;
-                    break;
+                buffer.Append('a');
+                a -= 1;
+            }
+            else
+            {
+                buffer.Append('b');
+                b -= 1;
             }
         }
 
