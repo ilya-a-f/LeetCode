@@ -2,22 +2,25 @@ public class Solution
 {
     public string StrWithout3a3b(int a, int b)
     {
-        var result = string.Empty;
+        var buffer = new StringBuilder();
 
         while (a != 0 || b != 0)
         {
-            if (a > b && !result.EndsWith("aa") || result.EndsWith("bb"))
+            switch (buffer)
             {
-                a -= 1;
-                result = result + "a";
-            }
-            else
-            {
-                b -= 1;
-                result = result + "b";
+                case [.., 'b', 'b']:
+                case not [.., 'a', 'a'] when a > b:
+                    buffer.Append('a');
+                    a -= 1;
+                    break;
+                
+                default:
+                    buffer.Append('b');
+                    b -= 1;
+                    break;
             }
         }
 
-        return result;
+        return buffer.ToString();
     }
 }
