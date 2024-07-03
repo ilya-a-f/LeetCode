@@ -2,24 +2,22 @@ public class Solution
 {
     public string StrWithout3a3b(int a, int b)
     {
-        var buffer = new StringBuilder();
-        
+        var result = string.Empty;
+
         while (a != 0 || b != 0)
-        {         
-            Console.WriteLine($"a={a} b={b} buf={buffer}");
-            if (a > b && buffer is not [.., 'a', 'a'] ||
-                buffer is [.., 'b', 'b'])
+        {
+            if (a > b && !result.EndsWith("aa") || result.EndsWith("bb"))
             {
-                buffer.Append('a');
                 a -= 1;
+                result = result + "a";
             }
             else
             {
-                buffer.Append('b');
                 b -= 1;
+                result = result + "b";
             }
         }
 
-        return buffer.ToString();
+        return result;
     }
 }
