@@ -4,7 +4,7 @@ public class Solution
     {
         var buf = new StringBuilder();
 
-        while (a != 0 || b != 0)
+        while (a > 0 || b > 0)
         {
             if (a > b && buf is not [.., 'a', 'a'] || buf is [.., 'b', 'b'])
             {
