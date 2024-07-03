@@ -2,7 +2,7 @@ public class Solution
 {
     public string StrWithout3a3b(int a, int b)
     {
-        var buf = new StringBuilder();
+        var buf = new StringBuilder(a + b);
 
         while (a > 0 || b > 0)
         {
