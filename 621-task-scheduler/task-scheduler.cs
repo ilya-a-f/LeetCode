@@ -7,17 +7,20 @@ public class Solution
         var available = new PriorityQueue<Task, int>();
         var postponed = new PriorityQueue<Task, int>();
 
-        var items = tasks.GroupBy(t => t, (t, g) => new Task(t, g.Count()));
-        postponed.EnqueueRange(items, 0);
+        foreach (var group in tasks.GroupBy(name => name))
+        {
+            var task = new Task(group.Key, group.Count());
+            available.Enqueue(task, -task.Count);
+        }
 
-        var time = 0;
+        var interval = 0;
 
         while (available.Count > 0 || postponed.Count > 0)
         {
             if (available.Count == 0)
-                postponed.TryPeek(out _, out time);
+                postponed.TryPeek(out _, out interval);
 
-            while (postponed.TryPeek(out _, out var untill) && untill == time)
+            while (postponed.TryPeek(out _, out var untill) && untill == interval)
             {
                 var postTask = postponed.Dequeue();
                 available.Enqueue(postTask, -postTask.Count);
@@ -25,12 +28,12 @@ public class Solution
 
             var task = available.Dequeue();
             task.Count -= 1;
-            time += 1;
+            interval += 1;
 
             if (task.Count > 0)
-                postponed.Enqueue(task, time + n);
+                postponed.Enqueue(task, interval + n);
         }
 
-        return time;
+        return interval;
     }
 }
