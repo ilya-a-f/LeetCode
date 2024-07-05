@@ -7,9 +7,15 @@ public class Solution
         var available = new PriorityQueue<Task, int>();
         var postponed = new PriorityQueue<Task, int>();
 
-        var items = tasks.GroupBy(t => t, (t, g) => new Task(t, g.Count()));
-        foreach (var item in items)
-            available.Enqueue(item, -item.Count);
+        var dict = new Dictionary<char, int>();
+        foreach (var task in tasks)
+        {
+            dict.TryAdd(task, 0);
+            dict[task] += 1;
+        }
+
+        foreach (var (name, count) in dict)
+            available.Enqueue(new Task(name, count), -count);
 
         var time = 0;
 
