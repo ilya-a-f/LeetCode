@@ -9,10 +9,7 @@ public class Solution
 
         var dict = new Dictionary<char, int>();
         foreach (var task in tasks)
-        {
-            dict.TryAdd(task, 0);
-            dict[task] += 1;
-        }
+            dict[task] = dict.GetValueOrDefault(task) + 1;
 
         foreach (var (name, count) in dict)
             available.Enqueue(new Task(name, count), -count);
