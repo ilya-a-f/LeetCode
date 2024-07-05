@@ -7,12 +7,8 @@ public class Solution
         var available = new PriorityQueue<Task, int>();
         var postponed = new PriorityQueue<Task, int>();
 
-        var dict = new Dictionary<char, int>();
-        foreach (var task in tasks)
-            dict[task] = dict.GetValueOrDefault(task) + 1;
-
-        foreach (var (name, count) in dict)
-            available.Enqueue(new Task(name, count), -count);
+        var items = tasks.GroupBy(t => t, (t, g) => new Task(t, g.Count()));
+        postponed.EnqueueRange(items, 0);
 
         var time = 0;
 
@@ -23,8 +19,8 @@ public class Solution
 
             while (postponed.TryPeek(out _, out var untill) && untill == time)
             {
-                var availTask = postponed.Dequeue();
-                available.Enqueue(availTask, -availTask.Count);
+                var postTask = postponed.Dequeue();
+                available.Enqueue(postTask, -postTask.Count);
             }
 
             var task = available.Dequeue();
