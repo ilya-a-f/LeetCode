@@ -3,13 +3,16 @@ public class Solution
     public int NumberOfAlternatingGroups(int[] colors)
     {
         var result = 0;
+        var second = colors[^1];
+        var third = colors[^2];
 
-        for (var i = 0; i < colors.Length; i++)
+        foreach (var first in colors)
         {
-            var a = colors[i];
-            var b = colors[(i + 1) % colors.Length];
-            var c = colors[(i + 2) % colors.Length];
-            result += (a * (1 - b) * c) + ((1 - a) * b * (1 - c));;
+            if (first == third && first != second)
+                result += 1;
+
+            third = second;
+            second = first;
         }
 
         return result;
