@@ -8,7 +8,8 @@ public class Solution
 
         foreach (var first in colors)
         {
-            if (first == third && first != second)
+            if (first == third &&
+                first != second)
                 result += 1;
 
             third = second;
