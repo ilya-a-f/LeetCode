@@ -2,19 +2,16 @@ public class Solution
 {
     public string GetSmallestString(string s)
     {
-        var buf = s.ToCharArray();
-
         for (var i = 1; i < s.Length; i++)
         {
-            if (int.IsEvenInteger(s[i] + s[i - 1]) && s[i] < s[i - 1])
+            if (int.IsEvenInteger(s[i - 1] + s[i]) && s[i - 1] > s[i])
             {
-                var tmp = buf[i - 1];
-                buf[i - 1] = buf[i];
-                buf[i] = tmp;
-                break;
+                var buf = s.ToCharArray();
+                (buf[i - 1], buf[i]) = (buf[i], buf[i - 1]);
+                return new string(buf);
             }
         }
 
-        return new string(buf);
+        return s;
     }
 }
