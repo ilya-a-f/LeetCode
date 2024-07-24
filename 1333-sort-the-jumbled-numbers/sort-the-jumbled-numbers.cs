@@ -7,9 +7,8 @@ public class Solution
     {
         Span<char> buf = stackalloc char[10];
         num.TryFormat(buf, out var size);
-        buf = buf[..size];
 
-        foreach (ref var d in buf)
+        foreach (ref var d in buf[..size])
             d = (char)(mapping[d - '0'] + '0');
 
         return int.Parse(buf);
