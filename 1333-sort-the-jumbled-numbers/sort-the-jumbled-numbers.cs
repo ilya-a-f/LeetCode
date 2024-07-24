@@ -3,7 +3,7 @@ public class Solution
     public int[] SortJumbled(int[] mapping, int[] nums) =>
         nums.OrderBy(num => Map(mapping, num)).ToArray();
 
-    static int Map(int[] mapping, int num)
+    private int Map(int[] mapping, int num)
     {
         Span<char> buf = stackalloc char[10];
         num.TryFormat(buf, out var size);
