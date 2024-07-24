@@ -1,7 +1,7 @@
 public class Solution
 {
     public int[] SortJumbled(int[] mapping, int[] nums) =>
-        [..nums.OrderBy(num => Map(mapping, num))];
+        nums.OrderBy(num => Map(mapping, num)).ToArray();
 
     public int Map(int[] mapping, int num)
     {
