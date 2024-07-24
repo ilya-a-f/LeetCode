@@ -2,25 +2,16 @@ public class Solution
 {
     public int[] SortJumbled(int[] mapping, int[] nums)
     {
-        var numDict = new Dictionary<int, int>();
-        var mapDict = Enumerable.Range(0, 10).ToDictionary(
-                i => (char)(i + '0'),
-                i => (char)(mapping[i] + '0'));
-                
-        var comparer = Comparer<int>.Create((a, b) =>
-            Map(a).CompareTo(Map(b)));
+        var chrDict = Enumerable.Range(0, 10).ToDictionary(
+            i => (char)(i + '0'),
+            i => (char)(mapping[i] + '0'));
+
+        var numDict = nums.ToHashSet().ToDictionary(
+            num => num,
+            num => int.Parse(string.Concat(num.ToString().Select(d => chrDict[d]))));
+
+        var comparer = Comparer<int>.Create((a, b) => numDict[a].CompareTo(numDict[b]));
 
         return nums.Order(comparer).ToArray();
-
-        int Map(int num)
-        {
-            if (numDict.TryGetValue(num, out var mapped))
-                return mapped;
-            
-            var str = num.ToString();
-            var seq = str.Select(d => mapDict[d]);
-            mapped = int.Parse(string.Concat(seq));
-            return numDict[num] = mapped;
-        }
     }
 }
