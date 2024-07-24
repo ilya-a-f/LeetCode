@@ -5,9 +5,11 @@ public class Solution
 
     public int Map(int[] mapping, int num)
     {
-        var buf = num.ToString().ToCharArray();
+        Span<char> buf = stackalloc char[10];
+        num.TryFormat(buf, out var size);
+        buf = buf[..size];
 
-        foreach (ref var d in buf.AsSpan())
+        foreach (ref var d in buf)
             d = (char)(mapping[d - '0'] + '0');
 
         return int.Parse(buf);
