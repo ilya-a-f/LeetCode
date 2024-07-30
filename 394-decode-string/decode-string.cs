@@ -27,8 +27,11 @@ public class Solution
 
                 case ']':
                     var substr = letters.Pop();
+                    var peek = letters.Peek();
+
                     for (var k = digits.Pop(); k > 0; k--)
-                        letters.Peek().Append(substr);
+                        peek.Append(substr);
+
                     break;
             }
         }
