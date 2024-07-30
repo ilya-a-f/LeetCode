@@ -26,11 +26,10 @@ public class Solution
                     break;
 
                 case ']':
-                    var substr = letters.Pop();
+                    var str = letters.Pop();
                     var peek = letters.Peek();
-
                     for (var k = digits.Pop(); k > 0; k--)
-                        peek.Append(substr);
+                        peek.Append(str);
 
                     break;
             }
