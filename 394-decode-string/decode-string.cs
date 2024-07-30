@@ -29,6 +29,7 @@ public class Solution
                     var str = letters.Pop();
                     for (var k = digits.Pop(); k > 0; k--)
                         letters.Peek().AddRange(str);
+
                     break;
             }
         }
