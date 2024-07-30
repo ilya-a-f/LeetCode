@@ -8,6 +8,7 @@ public class Solution
 
         var i = k % s.Length;
         var j = s.Length - i;
+
         src[..i].CopyTo(tgt[j..]);
         src[i..].CopyTo(tgt[..j]);
 
