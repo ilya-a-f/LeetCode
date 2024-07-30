@@ -27,7 +27,7 @@ public class Solution
                     var (start, k) = stack.Pop();
                     var length = result.Length - start;
 
-                    for (var i = 1; i < k; i++)
+                    while (--k > 0)
                         result.Append(result, start, length);
 
                     break;
