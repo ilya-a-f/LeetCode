@@ -28,9 +28,7 @@ public class Solution
                 case ']':
                     var str = letters.Pop();
                     var peek = letters.Peek();
-                    for (var k = digits.Pop(); k > 0; k--)
-                        peek.Append(str);
-
+                    peek.Insert(peek.Length, str.ToString(), digits.Pop());
                     break;
             }
         }
