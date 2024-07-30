@@ -20,24 +20,18 @@ public class Solution
                     break;
 
                 case '[':
-                    digits.Push(digit);
                     letters.Push(new());
+                    digits.Push(digit);
                     digit = 0;
                     break;
 
                 case ']':
-                    var k = digits.Pop();
-                    var str = letters.Pop();
-
-                    while (k --> 0)
-                        letters.Peek().Append(str);
-
+                    var substr = letters.Pop();
+                    for (var k = digits.Pop(); k > 0; k--)
+                        letters.Peek().Append(substr);
                     break;
             }
         }
-
-        if (letters.Count != 1)
-            throw new Exception("!!!");
 
         return letters.Pop().ToString();
     }
