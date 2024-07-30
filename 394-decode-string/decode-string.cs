@@ -28,10 +28,9 @@ public class Solution
                 case ']':
                     var k = digits.Pop();
                     var str = letters.Pop();
-                    var buf = letters.Peek();
 
                     while (k --> 0)
-                        buf.Append(str);
+                        letters.Peek().Append(str);
 
                     break;
             }
