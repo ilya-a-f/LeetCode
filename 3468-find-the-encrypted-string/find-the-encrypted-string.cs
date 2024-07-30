@@ -1,13 +1,16 @@
 public class Solution
 {
-    public string GetEncryptedString(ReadOnlySpan<char> s, int k)
+    public string GetEncryptedString(string s, int k)
     {
-        var arr = new char[s.Length];
-        var buf = arr.AsSpan();
+        var buf = new char[s.Length];
+        var tgt = buf.AsSpan();
+        var src = s.AsSpan();
+
         var i = k % s.Length;
         var j = s.Length - i;
-        s[..i].CopyTo(buf[j..]);
-        s[i..].CopyTo(buf[..j]);
-        return new string(arr);
+        src[..i].CopyTo(tgt[j..]);
+        src[i..].CopyTo(tgt[..j]);
+
+        return new string(buf);
     }
 }
