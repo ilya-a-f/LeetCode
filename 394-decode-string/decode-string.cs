@@ -4,8 +4,8 @@ public class Solution
     {
         var digit = 0;
         var digits = new Stack<int>();
-        var letters = new Stack<string>();
-        letters.Push(string.Empty);
+        var letters = new Stack<StringBuilder>();
+        letters.Push(new());
 
         foreach (var c in s)
         {
@@ -16,27 +16,26 @@ public class Solution
                     break;
 
                 case var l when char.IsLetter(c):
-                    letters.Push(letters.Pop() + l);
+                    letters.Peek().Append(l);
                     break;
 
                 case '[':
-                    letters.Push(string.Empty);
+                    letters.Push(new());
                     digits.Push(digit);
                     digit = 0;
                     break;
 
                 case ']':
                     var str = letters.Pop();
-                    var buf = new StringBuilder(letters.Pop());
+                    var peek = letters.Peek();
 
                     for (var k = digits.Pop(); k > 0; k--)
-                        buf.Append(str);
+                        peek.Append(str);
 
-                    letters.Push(buf.ToString());
                     break;
             }
         }
 
-        return string.Concat(letters.Pop());
+        return letters.Pop().ToString();
     }
 }
