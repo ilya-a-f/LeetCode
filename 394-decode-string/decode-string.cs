@@ -26,9 +26,13 @@ public class Solution
                     break;
 
                 case ']':
+                    var k = digits.Pop();
                     var str = letters.Pop();
                     var buf = letters.Peek();
-                    buf.Insert(buf.Length, str.ToString(), digits.Pop());
+
+                    while (k --> 0)
+                        buf.Append(str);
+
                     break;
             }
         }
