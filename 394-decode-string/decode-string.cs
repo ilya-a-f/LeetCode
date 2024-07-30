@@ -9,25 +9,22 @@ public class Solution
 
         foreach (var c in s)
         {
-            //Console.WriteLine(c + " -> " + string.Join(", ", letters.Select(l => $"[{l}]")));
-            //Console.WriteLine(digit + " => " + string.Join(", ", digits));
-
             switch (c)
             {
                 case var d when char.IsDigit(c):
                     digit = digit * 10 + d - '0';
                     break;
-                
+
                 case var l when char.IsLetter(c):
                     letters.Peek().Append(l);
                     break;
-                
+
                 case '[':
                     digits.Push(digit);
                     letters.Push(new());
                     digit = 0;
                     break;
-                
+
                 case ']':
                     var str = letters.Pop();
                     var buf = letters.Peek();
