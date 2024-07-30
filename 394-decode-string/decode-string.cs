@@ -3,12 +3,13 @@ public class Solution
     public string DecodeString(string s)
     {
         var digit = 0;
-        var digits = new Stack<int>();
-        var letters = new Stack<StringBuilder>();
-        letters.Push(new());
+        var result = new StringBuilder();
+        var indexes = new Stack<(int k, int i)>();
 
         foreach (var c in s)
         {
+            //Console.WriteLine(c + " before " + result.ToString());
+
             switch (c)
             {
                 case var d when char.IsDigit(c):
@@ -16,26 +17,27 @@ public class Solution
                     break;
 
                 case var l when char.IsLetter(c):
-                    letters.Peek().Append(l);
+                    result.Append(l);
                     break;
 
                 case '[':
-                    letters.Push(new());
-                    digits.Push(digit);
+                    indexes.Push((digit, result.Length));
                     digit = 0;
                     break;
 
                 case ']':
-                    var str = letters.Pop();
-                    var peek = letters.Peek();
-
-                    for (var k = digits.Pop(); k > 0; k--)
-                        peek.Append(str);
+                    var (k, i) = indexes.Pop();
+                    var count = result.Length - i;
+                    for (var n = 1; n < k; n++)
+                        result.Append(result, i, count);
 
                     break;
             }
+
+            //Console.WriteLine(c + " after " + result.ToString());
+            //Console.WriteLine(string.Join(", ", indexes));
         }
 
-        return letters.Pop().ToString();
+        return result.ToString();
     }
 }
