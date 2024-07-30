@@ -4,7 +4,7 @@ public class Solution
     {
         var digit = 0;
         var digits = new Stack<int>();
-        var letters = new Stack<StringBuilder>();
+        var letters = new Stack<List<char>>();
         letters.Push(new());
 
         foreach (var c in s)
@@ -16,7 +16,7 @@ public class Solution
                     break;
 
                 case var l when char.IsLetter(c):
-                    letters.Peek().Append(l);
+                    letters.Peek().Add(l);
                     break;
 
                 case '[':
@@ -27,15 +27,12 @@ public class Solution
 
                 case ']':
                     var str = letters.Pop();
-                    var peek = letters.Peek();
-
                     for (var k = digits.Pop(); k > 0; k--)
-                        peek.Append(str);
-
+                        letters.Peek().AddRange(str);
                     break;
             }
         }
 
-        return letters.Pop().ToString();
+        return string.Concat(letters.Pop());
     }
 }
