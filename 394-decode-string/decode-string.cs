@@ -36,6 +36,9 @@ public class Solution
             }
         }
 
+        if (letters.Count != 1)
+            throw new Exception("!!!");
+
         return letters.Pop().ToString();
     }
 }
