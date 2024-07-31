@@ -2,9 +2,9 @@ public class Solution
 {
     public int PairSum(ListNode head)
     {
-        var count = Enumerate(head).Count();
-        var half = Enumerate(head).ElementAt(count / 2);
-        var tail = Reverse(half);
+        var n = Enumerate(head).Count();
+        var mid = Enumerate(head).ElementAt(n / 2);
+        var tail = Reverse(mid);
         var result = Enumerate(head)
             .Zip(Enumerate(tail))
             .Max(p => p.First.val + p.Second.val);
@@ -13,7 +13,7 @@ public class Solution
         return result;
     }
 
-    public IEnumerable<ListNode> Enumerate(ListNode head)
+    private IEnumerable<ListNode> Enumerate(ListNode head)
     {
         while (head != null)
         {
@@ -23,7 +23,7 @@ public class Solution
         }
     }
 
-    public ListNode Reverse(ListNode head)
+    private ListNode Reverse(ListNode head)
     {
         var prev = null as ListNode;
 
