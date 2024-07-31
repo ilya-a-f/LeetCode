@@ -2,17 +2,11 @@ public class Solution
 {
     public int PairSum(ListNode head)
     {
-        var prev = null as ListNode;
         var half = Enumerate(head).Count() / 2;
-        var mid = Enumerate(head).ElementAt(half);
-
-        foreach (var node in Enumerate(mid).Take(half))
-        {
-            node.next = prev;
-            prev = node;
-        }
-
-        var result = Enumerate(prev).Zip(Enumerate(head), (a, b) => a.val + b.val).Max();
+        var last = Reverse(Enumerate(head).ElementAt(half));
+        var result = Enumerate(last).Zip(Enumerate(head), (a, b) => a.val + b.val).Max();
+        var last2 = Reverse(last);
+        System.Diagnostics.Debug.Assert(last == last2);
         return result;
     }
 
@@ -24,5 +18,18 @@ public class Solution
             yield return head;
             head = next;
         }
+    }
+
+    public ListNode Reverse(ListNode head)
+    {
+        var prev = null as ListNode;
+
+        foreach (var node in Enumerate(head))
+        {
+            node.next = prev;
+            prev = node;
+        }
+
+        return prev;
     }
 }
