@@ -2,11 +2,13 @@ public class Solution
 {
     public int PairSum(ListNode head)
     {
-        var half = Enumerate(head).Count() / 2;
-        var last = Reverse(Enumerate(head).ElementAt(half));
-        var result = Enumerate(last).Zip(Enumerate(head), (a, b) => a.val + b.val).Max();
-        var last2 = Reverse(last);
-        System.Diagnostics.Debug.Assert(last == last2);
+        var count = Enumerate(head).Count();
+        var tail = Reverse(Enumerate(head).ElementAt(count / 2));
+        var result = Enumerate(tail)
+            .Zip(Enumerate(head))
+            .Max(p => p.First.val + p.Second.val);
+
+        Reverse(tail); // restore linked list
         return result;
     }
 
