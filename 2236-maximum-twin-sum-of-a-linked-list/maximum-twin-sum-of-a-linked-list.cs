@@ -3,9 +3,11 @@ public class Solution
     public int PairSum(ListNode head)
     {
         var count = Enumerate(head).Count();
-        var tail = Reverse(Enumerate(head).ElementAt(count / 2));
-        var result = Enumerate(tail)
-            .Zip(Enumerate(head))
+        var half = Enumerate(head).ElementAt(count / 2);
+        var tail = Reverse(half);
+        var result = Enumerate(head)
+            .Take(count / 2)
+            .Zip(Enumerate(tail))
             .Max(p => p.First.val + p.Second.val);
 
         Reverse(tail); // restore linked list
