@@ -5,8 +5,7 @@ public class Solution
         var n = Enumerate(head).Count();
         var mid = Enumerate(head).ElementAt(n / 2);
         var tail = Reverse(mid);
-        var result = Enumerate(head)
-            .Zip(Enumerate(tail))
+        var result = Enumerate(head).Zip(Enumerate(tail))
             .Max(p => p.First.val + p.Second.val);
 
         Reverse(tail); // restore linked list
@@ -25,7 +24,7 @@ public class Solution
 
     private ListNode Reverse(ListNode head)
     {
-        var prev = null as ListNode;
+        ListNode prev = null;
 
         foreach (var node in Enumerate(head))
         {
