@@ -6,7 +6,6 @@ public class Solution
         var half = Enumerate(head).ElementAt(count / 2);
         var tail = Reverse(half);
         var result = Enumerate(head)
-            .Take(count / 2)
             .Zip(Enumerate(tail))
             .Max(p => p.First.val + p.Second.val);
 
