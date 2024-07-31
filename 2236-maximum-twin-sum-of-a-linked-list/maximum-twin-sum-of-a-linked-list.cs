@@ -4,32 +4,32 @@ public class Solution
     {
         var n = Enumerate(head).Count();
         var mid = Enumerate(head).ElementAt(n / 2);
-        var tail = Reverse(mid);
+        var tail = ReverseList(mid);
         var result = Enumerate(head).Zip(Enumerate(tail))
             .Max(p => p.First.val + p.Second.val);
 
-        Reverse(tail); // restore linked list
+        ReverseList(tail); // restore linked list
         return result;
     }
 
     private IEnumerable<ListNode> Enumerate(ListNode head)
     {
-        while (head != null)
+        for (var node = head; node != null; node = node.next)
         {
-            var next = head.next;
-            yield return head;
-            head = next;
+            yield return node;
         }
     }
 
-    private ListNode Reverse(ListNode head)
+    private ListNode ReverseList(ListNode head)
     {
-        ListNode prev = null;
+        ListNode node = head, prev = null;
 
-        foreach (var node in Enumerate(head))
+        while (node != null)
         {
+            var next = node.next;
             node.next = prev;
             prev = node;
+            node = next;
         }
 
         return prev;
