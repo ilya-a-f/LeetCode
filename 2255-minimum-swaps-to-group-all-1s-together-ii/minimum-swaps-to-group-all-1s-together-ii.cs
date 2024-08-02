@@ -10,7 +10,6 @@ public class Solution
         {
             cur += nums[i % nums.Length];
             cur -= nums.ElementAtOrDefault(i - n);
-
             max = Math.Max(max, cur);
         }
 
