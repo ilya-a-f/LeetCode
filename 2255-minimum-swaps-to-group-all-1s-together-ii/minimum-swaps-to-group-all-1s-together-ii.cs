@@ -4,10 +4,7 @@ public class Solution
     {
         var max = 0;
         var cur = 0;
-        var n = 0;
-
-        foreach (var num in nums)
-            n += num;
+        var n = nums.AsSpan().Count(1);
 
         for (var i = 0; i < nums.Length * 2; i++)
         {
