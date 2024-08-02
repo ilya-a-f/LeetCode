@@ -2,9 +2,9 @@ public class Solution
 {
     public int MinSwaps(int[] nums)
     {
-        var n = nums.Sum();
         var max = 0;
         var cur = 0;
+        var n = nums.Sum();
 
         for (var i = 0; i < nums.Length * 2; i++)
         {
