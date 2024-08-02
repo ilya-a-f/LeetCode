@@ -11,7 +11,7 @@ public class Solution
             cur += nums[i % nums.Length];
 
             if (i - n >= 0)
-                cur -= nums[(i - n) % nums.Length];
+                cur -= nums[i - n];
 
             max = Math.Max(max, cur);
         }
