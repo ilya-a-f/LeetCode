@@ -8,16 +8,14 @@ public class Solution
 
         for (var i = 0; i < nums.Length + n; i++)
         {
-            cur += NumAt(i);
+            cur += nums[i % nums.Length];
 
             if (i - n >= 0)
-                cur -= NumAt(i - n);
+                cur -= nums[(i - n) % nums.Length];
 
             max = Math.Max(max, cur);
         }
 
         return n - max;
-
-        int NumAt(int i) => nums[i % nums.Length];
     }
 }
