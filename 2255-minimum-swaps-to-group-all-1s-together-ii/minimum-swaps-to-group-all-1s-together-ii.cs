@@ -9,9 +9,7 @@ public class Solution
         for (var i = 0; i < nums.Length + n; i++)
         {
             cur += nums[i % nums.Length];
-
-            if (i - n >= 0)
-                cur -= nums[i - n];
+            cur -= nums.ElementAtOrDefault(i - n);
 
             max = Math.Max(max, cur);
         }
