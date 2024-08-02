@@ -4,15 +4,15 @@ public class Solution
     {
         var max = 0;
         var cur = 0;
-        var n = nums.Sum();
+        var sum = nums.Sum();
 
-        for (var i = 0; i < nums.Length + n; i++)
+        for (var i = 0; i < nums.Length + sum; i++)
         {
+            cur -= nums.ElementAtOrDefault(i - sum);
             cur += nums[i % nums.Length];
-            cur -= nums.ElementAtOrDefault(i - n);
             max = Math.Max(max, cur);
         }
 
-        return n - max;
+        return sum - max;
     }
 }
