@@ -6,7 +6,7 @@ public class Solution
         var cur = 0;
         var n = nums.Sum();
 
-        for (var i = 0; i < nums.Length + n - 1; i++)
+        for (var i = 0; i < nums.Length + n; i++)
         {
             cur += NumAt(i);
 
@@ -18,6 +18,6 @@ public class Solution
 
         return n - max;
 
-        int NumAt(int i) => nums[(i + nums.Length) % nums.Length];
+        int NumAt(int i) => nums[i % nums.Length];
     }
 }
