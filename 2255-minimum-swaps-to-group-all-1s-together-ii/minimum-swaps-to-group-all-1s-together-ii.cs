@@ -8,8 +8,8 @@ public class Solution
 
         for (var i = 0; i < nums.Length + sum; i++)
         {
-            cur -= nums.ElementAtOrDefault(i - sum);
             cur += nums.ElementAt(i % nums.Length);
+            cur -= nums.ElementAtOrDefault(i - sum);
             max  = Math.Max(max, cur);
         }
 
