@@ -2,16 +2,15 @@ public class Solution
 {
     public int MinSwaps(int[] nums)
     {
-        var max = 0;
         var cur = 0;
         var sum = nums.Sum();
 
-        for (var i = 0; i < nums.Length + sum; i++)
+        var max = Enumerable.Range(0, nums.Length + sum).Max(i =>
         {
             cur -= nums.ElementAtOrDefault(i - sum);
             cur += nums[i % nums.Length];
-            max  = Math.Max(max, cur);
-        }
+            return cur;
+        });
 
         return sum - max;
     }
