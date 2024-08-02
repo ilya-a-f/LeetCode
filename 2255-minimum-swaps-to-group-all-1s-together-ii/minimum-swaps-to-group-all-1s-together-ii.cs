@@ -10,7 +10,7 @@ public class Solution
         {
             cur -= nums.ElementAtOrDefault(i - sum);
             cur += nums[i % nums.Length];
-            max = Math.Max(max, cur);
+            max  = Math.Max(max, cur);
         }
 
         return sum - max;
