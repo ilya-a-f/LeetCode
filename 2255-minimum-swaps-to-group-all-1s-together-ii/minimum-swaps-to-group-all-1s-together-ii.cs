@@ -9,7 +9,7 @@ public class Solution
         for (var i = 0; i < nums.Length + sum; i++)
         {
             cur -= nums.ElementAtOrDefault(i - sum);
-            cur += nums[i % nums.Length];
+            cur += nums.ElementAt(i % nums.Length);
             max  = Math.Max(max, cur);
         }
 
