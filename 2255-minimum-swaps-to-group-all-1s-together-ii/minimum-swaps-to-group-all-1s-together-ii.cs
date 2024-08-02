@@ -4,7 +4,7 @@ public class Solution
     {
         var max = 0;
         var cur = 0;
-        var n = nums.AsSpan().Count(1);
+        var n = nums.Sum();
 
         for (var i = 0; i < nums.Length * 2; i++)
         {
