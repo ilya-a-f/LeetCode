@@ -6,7 +6,7 @@ public class Solution
         var cur = 0;
         var n = nums.Sum();
 
-        for (var i = 0; i < nums.Length * 2; i++)
+        for (var i = 0; i < nums.Length + n; i++)
         {
             cur += NumAt(i);
 
