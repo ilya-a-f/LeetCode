@@ -4,7 +4,10 @@ public class Solution
     {
         var max = 0;
         var cur = 0;
-        var n = nums.Sum();
+        var n = 0;
+
+        foreach (var num in nums)
+            n += num;
 
         for (var i = 0; i < nums.Length * 2; i++)
         {
