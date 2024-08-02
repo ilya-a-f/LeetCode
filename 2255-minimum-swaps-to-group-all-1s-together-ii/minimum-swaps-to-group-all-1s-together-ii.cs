@@ -12,7 +12,7 @@ public class Solution
 
             if (i - n >= 0)
                 cur -= NumAt(i - n);
-            
+
             max = Math.Max(max, cur);
         }
 
