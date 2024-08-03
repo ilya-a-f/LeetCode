@@ -1,10 +1,10 @@
 public class Solution
 {
-    public bool CanBeEqual(int[] target, int[] arr)
+    public bool CanBeEqual(int[] tgt, int[] src)
     {
         var dic = new Dictionary<int, int>();
-        Array.ForEach(arr, a => dic[a] = dic.GetValueOrDefault(a) + 1);
-        Array.ForEach(target, t => dic[t] = dic.GetValueOrDefault(t) - 1);
+        Array.ForEach(src, s => dic[s] = dic.GetValueOrDefault(s) + 1);
+        Array.ForEach(tgt, t => dic[t] = dic.GetValueOrDefault(t) - 1);
         return dic.All(kv => kv.Value == 0);
     }
 }
