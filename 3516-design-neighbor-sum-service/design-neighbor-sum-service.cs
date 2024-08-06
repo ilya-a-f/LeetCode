@@ -11,23 +11,23 @@ public class neighborSum
             var value = grid[i][j];
 
             adjacentSumDict[value] =
-                GetValue(i - 1, j) +
-                GetValue(i + 1, j) +
-                GetValue(i, j - 1) +
-                GetValue(i, j + 1);
-            
+                GetValueOrDefault(i - 1, j) +
+                GetValueOrDefault(i + 1, j) +
+                GetValueOrDefault(i, j - 1) +
+                GetValueOrDefault(i, j + 1);
+
             diagonalSumDict[value] =
-                GetValue(i - 1, j - 1) +
-                GetValue(i + 1, j - 1) +
-                GetValue(i - 1, j + 1) +
-                GetValue(i + 1, j + 1);
+                GetValueOrDefault(i - 1, j - 1) +
+                GetValueOrDefault(i + 1, j - 1) +
+                GetValueOrDefault(i - 1, j + 1) +
+                GetValueOrDefault(i + 1, j + 1);
         }
 
-        int GetValue(int i, int j) =>
+        int GetValueOrDefault(int i, int j) =>
             grid.ElementAtOrDefault(i)?.ElementAtOrDefault(j) ?? 0;
     }
 
     public int AdjacentSum(int value) => adjacentSumDict[value];
-    
+
     public int DiagonalSum(int value) => diagonalSumDict[value];
 }
