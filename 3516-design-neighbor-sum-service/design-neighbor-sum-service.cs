@@ -1,14 +1,14 @@
 public class neighborSum
 {
-    Dictionary<int, int> adjacentSumDict = new();
-    Dictionary<int, int> diagonalSumDict = new();
+    Dictionary<int, int> adjacentSumDict;
+    Dictionary<int, int> diagonalSumDict;
 
     public neighborSum(int[][] grid)
     {
         var n = grid.Length;
 
-        adjacentSumDict.EnsureCapacity(n * n);
-        diagonalSumDict.EnsureCapacity(n * n);
+        adjacentSumDict = new(n * n);
+        diagonalSumDict = new(n * n);
 
         for (var i = 0; i < n; i++)
         for (var j = 0; j < n; j++)
