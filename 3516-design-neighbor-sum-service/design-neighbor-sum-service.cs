@@ -5,8 +5,13 @@ public class neighborSum
 
     public neighborSum(int[][] grid)
     {
-        for (var i = 0; i < grid.Length; i++)
-        for (var j = 0; j < grid.Length; j++)
+        var n = grid.Length;
+
+        adjacentSumDict.EnsureCapacity(n * n);
+        diagonalSumDict.EnsureCapacity(n * n);
+
+        for (var i = 0; i < n; i++)
+        for (var j = 0; j < n; j++)
         {
             var value = grid[i][j];
 
