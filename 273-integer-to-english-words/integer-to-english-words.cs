@@ -30,7 +30,7 @@ public class Solution
 
         var result = new List<string>();
 
-        for (var r = 3; r >= 0; r--)
+        for (var r = ranks.Count - 1; r >= 0; r--)
             RankToWords(num / (int)Math.Pow(1000, r) % 1000, ranks[r]);
 
         return string.Join(' ', result);
