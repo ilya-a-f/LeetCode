@@ -34,7 +34,7 @@ public class Solution
 
     private static readonly IReadOnlyList<string> ranks =
     [
-        null, "Thousand", "Million", "Billion",
+        "", "Thousand", "Million", "Billion",
     ];
 
     private static readonly IReadOnlyList<string> digits =
