@@ -29,7 +29,9 @@ public class neighborSum
         }
 
         int GetValueOrDefault(int i, int j) =>
-            (i >= 0 && i < n && j >= 0 && j < n) ? grid[i][j] : 0;
+            i >= 0 && i < n &&
+            j >= 0 && j < n ?
+            grid[i][j] : 0;
     }
 
     public int AdjacentSum(int value) => adjacentSums[value];
