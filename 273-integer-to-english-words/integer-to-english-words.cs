@@ -29,10 +29,10 @@ public class Solution
             return digits[0];
 
         var result = new List<string>();
-        RankToWords(num / 1_000_000_000 % 1_000, ranks[3]);
-        RankToWords(num / 1_000_000     % 1_000, ranks[2]);
-        RankToWords(num / 1_000         % 1_000, ranks[1]);
-        RankToWords(num / 1             % 1_000, ranks[0]);
+
+        for (var r = 3; r >= 0; r--)
+            RankToWords(num / (int)Math.Pow(1000, r) % 1000, ranks[r]);
+
         return string.Join(' ', result);
 
         void RankToWords(int n, string rank)
