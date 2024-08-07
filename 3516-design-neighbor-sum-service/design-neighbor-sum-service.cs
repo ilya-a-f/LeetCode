@@ -1,17 +1,14 @@
 public class neighborSum
 {
-    private List<int> adjacentSums = new();
-    private List<int> diagonalSums = new();
+    private int[] adjacentSums;
+    private int[] diagonalSums;
 
     public neighborSum(int[][] grid)
     {
         var n = grid.Length;
 
-        adjacentSums.EnsureCapacity(n * n);
-        diagonalSums.EnsureCapacity(n * n);
-
-        adjacentSums.AddRange(Enumerable.Repeat(0, n * n));
-        diagonalSums.AddRange(Enumerable.Repeat(0, n * n));
+        adjacentSums = new int[n * n];
+        diagonalSums = new int[n * n];
 
         for (var i = 0; i < n; i++)
         for (var j = 0; j < n; j++)
