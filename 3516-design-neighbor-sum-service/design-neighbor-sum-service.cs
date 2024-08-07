@@ -7,6 +7,9 @@ public class neighborSum
     {
         var n = grid.Length;
 
+        adjacentSums.EnsureCapacity(n * n);
+        diagonalSums.EnsureCapacity(n * n);
+
         adjacentSums.AddRange(Enumerable.Repeat(0, n * n));
         diagonalSums.AddRange(Enumerable.Repeat(0, n * n));
 
