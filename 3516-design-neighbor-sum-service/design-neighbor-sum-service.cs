@@ -1,27 +1,27 @@
 public class neighborSum
 {
-    Dictionary<int, int> adjacentSumDict;
-    Dictionary<int, int> diagonalSumDict;
+    private List<int> adjacentSums;
+    private List<int> diagonalSums;
 
     public neighborSum(int[][] grid)
     {
         var n = grid.Length;
 
-        adjacentSumDict = new(n * n);
-        diagonalSumDict = new(n * n);
+        adjacentSums = new(Enumerable.Repeat(0, n * n));
+        diagonalSums = new(Enumerable.Repeat(0, n * n));
 
         for (var i = 0; i < n; i++)
         for (var j = 0; j < n; j++)
         {
             var value = grid[i][j];
 
-            adjacentSumDict[value] =
+            adjacentSums[value] =
                 + GetValueOrDefault(i - 1, j    )
                 + GetValueOrDefault(i + 1, j    )
                 + GetValueOrDefault(i    , j - 1)
                 + GetValueOrDefault(i    , j + 1);
 
-            diagonalSumDict[value] =
+            diagonalSums[value] =
                 + GetValueOrDefault(i - 1, j - 1)
                 + GetValueOrDefault(i + 1, j - 1)
                 + GetValueOrDefault(i - 1, j + 1)
@@ -33,7 +33,7 @@ public class neighborSum
             .ElementAtOrDefault(j) ?? 0;
     }
 
-    public int AdjacentSum(int value) => adjacentSumDict[value];
+    public int AdjacentSum(int value) => adjacentSums[value];
 
-    public int DiagonalSum(int value) => diagonalSumDict[value];
+    public int DiagonalSum(int value) => diagonalSums[value];
 }
