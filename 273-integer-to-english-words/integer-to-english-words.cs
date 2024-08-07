@@ -33,7 +33,7 @@ public class Solution
         RankToWords(num / 1_000_000     % 1_000, ranks[2]);
         RankToWords(num / 1_000         % 1_000, ranks[1]);
         RankToWords(num / 1             % 1_000, ranks[0]);
-        return new StringBuilder().AppendJoin(' ', result).ToString();
+        return string.Join(' ', result);
 
         void RankToWords(int n, string rank)
         {
