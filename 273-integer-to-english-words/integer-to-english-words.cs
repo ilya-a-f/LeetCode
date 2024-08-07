@@ -37,9 +37,6 @@ public class Solution
 
         void RankToWords(int n, string rank)
         {
-            if (n == 0)
-                return;
-
             if (n >= 100)
                 result.AddRange([digits[n / 100], "Hundred"]);
 
@@ -52,7 +49,7 @@ public class Solution
             if (n % 10 > 0 && n % 100 / 10 != 1)
                 result.Add(digits[n % 10]);
 
-            if (!string.IsNullOrEmpty(rank))
+            if (n != 0 && !string.IsNullOrEmpty(rank))
                 result.Add(rank);
         }
     }
