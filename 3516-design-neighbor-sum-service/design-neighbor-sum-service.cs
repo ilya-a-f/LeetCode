@@ -28,9 +28,8 @@ public class neighborSum
                 + GetValueOrDefault(i + 1, j + 1);
         }
 
-        int GetValueOrDefault(int i, int j) => grid
-            .ElementAtOrDefault(i) ?
-            .ElementAtOrDefault(j) ?? 0;
+        int GetValueOrDefault(int i, int j) =>
+            (i >= 0 && i < n && j >= 0 && j < n) ? grid[i][j] : 0;
     }
 
     public int AdjacentSum(int value) => adjacentSums[value];
