@@ -15,20 +15,23 @@ public class Solution
     private void RankToWords(int num, int r, List<string> result)
     {
         var n = num / (int)Math.Pow(1000, r) % 1000;
+        var h = n / 100 % 10; // hundreds
+        var t = n / 10 % 10;  // tens
+        var o = n / 1 % 10;   // ones
 
-        if (n >= 100)
-            result.AddRange([digits[n / 100], "Hundred"]);
+        if (h >= 1)
+            result.AddRange([digits[h], "Hundred"]);
 
-        if (n % 100 >= 20)
-            result.Add(tens[n % 100 / 10]);
+        if (t >= 2)
+            result.Add(tens[t]);
 
-        if (n % 100 >= 10 && n % 100 < 20)
-            result.Add(teens[n % 100 % 10]);
+        if (t == 1)
+            result.Add(teens[o]);
 
-        if (n % 10 > 0 && n % 100 / 10 != 1)
-            result.Add(digits[n % 10]);
+        if (t != 1 && o != 0)
+            result.Add(digits[o]);
 
-        if (n != 0 && !string.IsNullOrEmpty(ranks[r]))
+        if (n != 0 && ranks[r] != null)
             result.Add(ranks[r]);
     }
 
