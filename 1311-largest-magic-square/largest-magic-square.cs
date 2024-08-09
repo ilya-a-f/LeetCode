@@ -34,15 +34,15 @@ public class Solution
             Span<int> rows = stackalloc int[k];
             Span<int> cols = stackalloc int[k];
 
-            for (var r = 0; r < k; r++)
+            for (var row = 0; row < k; row++)
             {
-                for (var c = 0; c < k; c++)
+                for (var col = 0; col < k; col++)
                 {
-                    rows[r] += grid[i + r][j + c];
-                    cols[c] += grid[i + r][j + c];
+                    rows[row] += grid[i + row][j + col];
+                    cols[col] += grid[i + row][j + col];
                 }
 
-                if (rows[r] != diag1)
+                if (rows[row] != diag1)
                     return false;
             }
 
