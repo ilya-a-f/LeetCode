@@ -2,7 +2,7 @@ public class Solution
 {
     public int RegionsBySlashes(string[] grid)
     {
-        if (!Array.TrueForAll(grid, row => row.Length == grid.Length))
+        if (!grid.All(row => row.Length == grid.Length))
             throw new InvalidOperationException();
 
         var matrix = BuildMatrix(grid);
