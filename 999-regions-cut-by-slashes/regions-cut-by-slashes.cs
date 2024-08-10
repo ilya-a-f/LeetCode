@@ -2,6 +2,9 @@ public class Solution
 {
     public int RegionsBySlashes(string[] grid)
     {
+        if (!grid.All(row => row.Length == grid.Length))
+            return -1;
+
         var result = 0;
         var matrix = BuildMatrix(grid);
 
@@ -18,26 +21,12 @@ public class Solution
         return result;
     }
 
-    private void FillRegion(int i, int j, bool[][] matrix)
-    {
-        if (i >= 0 && i < matrix.Length &&
-            j >= 0 && j < matrix.Length &&
-            matrix[i][j] == false)
-        {
-            matrix[i][j] = true;
-            FillRegion(i - 1, j, matrix);
-            FillRegion(i + 1, j, matrix);
-            FillRegion(i, j - 1, matrix);
-            FillRegion(i, j + 1, matrix);
-        }
-    }
-
     private bool[][] BuildMatrix(string[] grid)
     {
         var matrix = new bool[grid.Length * 3][];
 
-        for (var r = 0; r < matrix.Length; r++)
-            matrix[r] = new bool[grid.Length * 3];
+        for (var row = 0; row < matrix.Length; row++)
+            matrix[row] = new bool[grid.Length * 3];
 
         for (var i = 0; i < grid.Length; i++)
         for (var j = 0; j < grid.Length; j++)
@@ -58,5 +47,19 @@ public class Solution
         }
 
         return matrix;
+    }
+
+    private void FillRegion(int i, int j, bool[][] matrix)
+    {
+        if (i >= 0 && i < matrix.Length &&
+            j >= 0 && j < matrix.Length &&
+            matrix[i][j] == false)
+        {
+            matrix[i][j] = true;
+            FillRegion(i - 1, j, matrix);
+            FillRegion(i + 1, j, matrix);
+            FillRegion(i, j - 1, matrix);
+            FillRegion(i, j + 1, matrix);
+        }
     }
 }
