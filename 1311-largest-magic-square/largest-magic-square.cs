@@ -2,7 +2,7 @@ public class Solution
 {
     public int LargestMagicSquare(int[][] grid)
     {
-        var max = 1;
+        var max = 0;
         var m = grid.Length;
         var n = grid[0].Length;
 
