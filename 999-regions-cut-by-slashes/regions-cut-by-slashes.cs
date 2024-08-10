@@ -8,32 +8,35 @@ public class Solution
         for (var i = 0; i < matrix.Length; i++)
         for (var j = 0; j < matrix.Length; j++)
         {
-            result += matrix[i][j] ? 0 : 1;
-            FillRegion(matrix, i, j);
+            if (matrix[i][j] == false)
+            {
+                FillRegion(i, j, matrix);
+                result += 1;
+            }
         }
 
         return result;
     }
 
-    private void FillRegion(BitArray[] matrix, int i, int j)
+    private void FillRegion(int i, int j, BitArray[] matrix)
     {
-        if (i < 0 || i >= matrix.Length ||
-            j < 0 || j >= matrix.Length ||
-            matrix[i][j])
-            return;
-
-        matrix[i][j] = true;
-        FillRegion(matrix, i - 1, j);
-        FillRegion(matrix, i + 1, j);
-        FillRegion(matrix, i, j - 1);
-        FillRegion(matrix, i, j + 1);
+        if (i >= 0 && i < matrix.Length &&
+            j >= 0 && j < matrix.Length &&
+            matrix[i][j] == false)
+        {
+            matrix[i][j] = true;
+            FillRegion(i - 1, j, matrix);
+            FillRegion(i + 1, j, matrix);
+            FillRegion(i, j - 1, matrix);
+            FillRegion(i, j + 1, matrix);
+        }
     }
 
     private BitArray[] BuildMatrix(string[] grid)
     {
-        var matrix = new BitArray[3 * grid.Length];
+        var matrix = new BitArray[grid.Length * 3];
         foreach (ref var row in matrix.AsSpan())
-            row = new BitArray(3 * grid.Length);
+            row = new BitArray(grid.Length * 3);
 
         for (var i = 0; i < grid.Length; i++)
         for (var j = 0; j < grid.Length; j++)
