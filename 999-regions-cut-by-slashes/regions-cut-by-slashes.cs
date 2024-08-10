@@ -2,13 +2,11 @@ public class Solution
 {
     public int RegionsBySlashes(string[] grid)
     {
-        /*
         if (!Array.TrueForAll(grid, row => row.Length == grid.Length))
             throw new InvalidOperationException();
-        */
 
-        var result = 0;
         var matrix = BuildMatrix(grid);
+        var result = 0;
 
         for (var i = 0; i < matrix.Length; i++)
         for (var j = 0; j < matrix.Length; j++)
