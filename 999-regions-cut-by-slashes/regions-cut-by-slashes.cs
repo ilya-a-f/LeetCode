@@ -2,7 +2,7 @@ public class Solution
 {
     public int RegionsBySlashes(string[] grid)
     {
-        if (!grid.All(row => row.Length == grid.Length))
+        if (!Array.TrueForAll(grid, row => row.Length == grid.Length))
             return -1;
 
         var result = 0;
