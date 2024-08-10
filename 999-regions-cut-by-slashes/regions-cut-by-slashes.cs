@@ -2,8 +2,10 @@ public class Solution
 {
     public int RegionsBySlashes(string[] grid)
     {
+        /*
         if (!Array.TrueForAll(grid, row => row.Length == grid.Length))
-            return -1;
+            throw new InvalidOperationException();
+        */
 
         var result = 0;
         var matrix = BuildMatrix(grid);
