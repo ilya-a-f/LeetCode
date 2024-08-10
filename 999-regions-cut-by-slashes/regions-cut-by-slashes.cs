@@ -18,7 +18,7 @@ public class Solution
         return result;
     }
 
-    private void FillRegion(int i, int j, BitArray[] matrix)
+    private void FillRegion(int i, int j, bool[][] matrix)
     {
         if (i >= 0 && i < matrix.Length &&
             j >= 0 && j < matrix.Length &&
@@ -32,11 +32,11 @@ public class Solution
         }
     }
 
-    private BitArray[] BuildMatrix(string[] grid)
+    private bool[][] BuildMatrix(string[] grid)
     {
-        var matrix = new BitArray[grid.Length * 3];
+        var matrix = new bool[grid.Length * 3][];
         foreach (ref var row in matrix.AsSpan())
-            row = new BitArray(grid.Length * 3);
+            row = new bool[grid.Length * 3];
 
         for (var i = 0; i < grid.Length; i++)
         for (var j = 0; j < grid.Length; j++)
