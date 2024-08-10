@@ -9,8 +9,10 @@ public class Solution
         for (var i = 0; i < m - max; i++)
         for (var j = 0; j < n - max; j++)
         for (var k = Math.Min(m - i, n - j); k > max; k--)
+        {
             if (IsMagicSquare(i, j, k))
                 max = k;
+        }
 
         return max;
 
