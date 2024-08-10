@@ -35,8 +35,9 @@ public class Solution
     private bool[][] BuildMatrix(string[] grid)
     {
         var matrix = new bool[grid.Length * 3][];
-        foreach (ref var row in matrix.AsSpan())
-            row = new bool[grid.Length * 3];
+
+        for (var r = 0; r < matrix.Length; r++)
+            matrix[r] = new bool[grid.Length * 3];
 
         for (var i = 0; i < grid.Length; i++)
         for (var j = 0; j < grid.Length; j++)
