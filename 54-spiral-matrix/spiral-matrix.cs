@@ -35,14 +35,16 @@ public class Solution
 
         void ScanRow(int row, int colBeg, int colEnd)
         {
-            var step = colEnd >= colBeg ? +1 : -1;
+            var step = colEnd > colBeg ? +1 : -1;
+
             for (var col = colBeg; col != colEnd + step; col += step)
                 result.Add(matrix[row][col]);
         }
 
         void ScanCol(int col, int rowBeg, int rowEnd)
         {
-            var step = rowEnd >= rowBeg ? +1 : -1;
+            var step = rowEnd > rowBeg ? +1 : -1;
+
             for(var row = rowBeg; row != rowEnd + step; row += step)
                 result.Add(matrix[row][col]);
         }
