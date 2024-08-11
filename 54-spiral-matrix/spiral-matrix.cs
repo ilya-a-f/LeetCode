@@ -2,11 +2,9 @@ public class Solution
 {
     public IList<int> SpiralOrder(int[][] matrix)
     {
-        var rowLo = 0;
-        var colLo = 0;
-        var rowHi = matrix.Length - 1;
-        var colHi = matrix[0].Length - 1;
         var result = new List<int>();
+        int rowLo = 0, rowHi = matrix.Length - 1;
+        int colLo = 0, colHi = matrix[0].Length - 1;
 
         while (true)
         {
@@ -14,12 +12,12 @@ public class Solution
 
             if (++rowLo > rowHi)
                 break;
-            
+
             ScanCol(colHi, rowLo, rowHi);
 
             if (--colHi < colLo)
                 break;
-            
+
             ScanRow(rowHi, colHi, colLo);
 
             if (--rowHi < rowLo)
@@ -35,17 +33,17 @@ public class Solution
 
         void ScanRow(int row, int from, int to)
         {
-            var step = to > from ? +1 : -1;
+            var step = from < to ? +1 : -1;
 
             for (var col = from; col != to + step; col += step)
                 result.Add(matrix[row][col]);
         }
 
-        void ScanCol(int col, int rowBeg, int rowEnd)
+        void ScanCol(int col, int from, int to)
         {
-            var step = rowEnd > rowBeg ? +1 : -1;
+            var step = from < to ? +1 : -1;
 
-            for(var row = rowBeg; row != rowEnd + step; row += step)
+            for(var row = from; row != to + step; row += step)
                 result.Add(matrix[row][col]);
         }
     }
