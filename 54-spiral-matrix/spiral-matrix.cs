@@ -1,5 +1,7 @@
 public class Solution
 {
+    private enum Dir { Right, Down, Left, Up};
+
     public IList<int> SpiralOrder(int[][] matrix)
     {
         var m = matrix.Length;
@@ -11,12 +13,12 @@ public class Solution
 
         for (int i = 0, step = 0; i < m * n; step++)
         {
-            i = (step % 4) switch
+            i = (Dir)(step % 4) switch
             {
-                0 => ScanRow(rowLo++, colLo, colHi, i), // top row left-to-right
-                1 => ScanCol(colHi--, rowLo, rowHi, i), // right col top-to-bottom
-                2 => ScanRow(rowHi--, colHi, colLo, i), // bottom row right-to-left
-                3 => ScanCol(colLo++, rowHi, rowLo, i), // left col bottom-to-top
+                Dir.Right => ScanRow(rowLo++, colLo, colHi, i),
+                Dir.Down  => ScanCol(colHi--, rowLo, rowHi, i),
+                Dir.Left  => ScanRow(rowHi--, colHi, colLo, i),
+                Dir.Up    => ScanCol(colLo++, rowHi, rowLo, i),
             };
         }
 
