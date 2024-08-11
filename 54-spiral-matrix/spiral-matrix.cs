@@ -38,7 +38,7 @@ public class Solution
         {
             var delta = from < to ? +1 : -1;
 
-            for(var row = from; row != to + delta; row += delta)
+            for (var row = from; row != to + delta; row += delta)
                 result[i++] = matrix[row][col];
 
             return i;
