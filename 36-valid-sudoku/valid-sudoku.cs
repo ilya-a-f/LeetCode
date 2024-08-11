@@ -17,12 +17,12 @@ public class Solution
             var k = i / 3 * 3 + j / 3;
             var mask = 1 << (board[i][j] - '0');
 
-            if (((rows[i] | cols[j] | boxx[k]) & mask) != 0)
+            if ((mask & (rows[i] | cols[j] | boxx[k])) != 0)
                 return false;
 
             rows[i] |= mask;
             cols[j] |= mask;
-            boxx[k] |= mask;            
+            boxx[k] |= mask;
         }
 
         return true;
