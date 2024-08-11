@@ -13,7 +13,7 @@ public class Solution
         {
             if (char.IsDigit(board[i][j]))
             {
-                var k = i / 3 * 3 + j / 3;
+                var k = i - i % 3 + j / 3;
                 var mask = 1 << board[i][j];
 
                 if ((mask & (rows[i] | cols[j] | boxs[k])) != 0)
