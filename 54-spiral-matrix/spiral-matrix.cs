@@ -2,9 +2,9 @@ public class Solution
 {
     public IList<int> SpiralOrder(int[][] matrix)
     {
-        var result = new List<int>();
         int rowLo = 0, rowHi = matrix.Length - 1;
         int colLo = 0, colHi = matrix[0].Length - 1;
+        var result = new List<int>(matrix.Length * matrix[0].Length);
 
         while (true)
         {
@@ -24,7 +24,7 @@ public class Solution
                 break;
 
             ScanCol(colLo, rowHi, rowLo);
-            
+
             if (++colLo > colHi)
                 break;
         }
