@@ -1,11 +1,11 @@
 public class Solution
 {
     public int FinalPositionOfSnake(int n, IList<string> commands) =>
-        commands.Aggregate(0, (p, c) => c switch
+        commands.Aggregate(0, (i, command) => command switch
         {
-            "DOWN"  => (p / n + 1) * n + p % n,
-            "UP"    => (p / n - 1) * n + p % n,
-            "RIGHT" => p / n * n + p % n + 1,
-            "LEFT"  => p / n * n + p % n - 1,
+            "UP"    => i - n,
+            "DOWN"  => i + n,
+            "LEFT"  => i - 1,
+            "RIGHT" => i + 1,
         });
 }
