@@ -13,10 +13,9 @@ public class Solution
         {
             if (board[i][j] == '.')
                 continue;
-                
+
             var k = i / 3 * 3 + j / 3;
-            var digit = board[i][j] - '0';
-            var mask = 1 << digit;
+            var mask = 1 << board[i][j] - '0';
 
             if ((rows[i] & mask) != 0 ||
                 (cols[j] & mask) != 0 ||
