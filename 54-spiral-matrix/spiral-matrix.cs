@@ -2,42 +2,42 @@ public class Solution
 {
     public IList<int> SpiralOrder(int[][] matrix)
     {
-        var row_start = 0;
-        var col_start = 0;
-        var row_end = matrix.Length - 1;
-        var col_end = matrix[0].Length - 1;
+        var rowLo = 0;
+        var colLo = 0;
+        var rowHi = matrix.Length - 1;
+        var colHi = matrix[0].Length - 1;
         var result = new List<int>();
 
         while (true)
         {
-            ScanRow(row_start, col_start, col_end);
+            ScanRow(rowLo, colLo, colHi);
 
-            if (++row_start > row_end)
+            if (++rowLo > rowHi)
                 break;
             
-            ScanCol(col_end, row_start, row_end);
+            ScanCol(colHi, rowLo, rowHi);
 
-            if (--col_end < col_start)
+            if (--colHi < colLo)
                 break;
             
-            ScanRow(row_end, col_end, col_start);
+            ScanRow(rowHi, colHi, colLo);
 
-            if (--row_end < row_start)
+            if (--rowHi < rowLo)
                 break;
 
-            ScanCol(col_start, row_end, row_start);
+            ScanCol(colLo, rowHi, rowLo);
             
-            if (++col_start > col_end)
+            if (++colLo > colHi)
                 break;
         }
 
         return result;
 
-        void ScanRow(int row, int colBeg, int colEnd)
+        void ScanRow(int row, int from, int to)
         {
-            var step = colEnd > colBeg ? +1 : -1;
+            var step = to > from ? +1 : -1;
 
-            for (var col = colBeg; col != colEnd + step; col += step)
+            for (var col = from; col != to + step; col += step)
                 result.Add(matrix[row][col]);
         }
 
