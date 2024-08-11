@@ -6,50 +6,31 @@ public class Solution
         int row_start = 0, row_end = matrix.Length - 1;
         int col_start = 0, col_end = matrix[0].Length - 1;
 
-        while (row_start <= row_end && col_start <= col_end)
+        while (true)
         {
-            //Console.WriteLine($"{row_start}-{row_end} {col_start}-{col_end}");
-            //Console.WriteLine("=1");
             for(var col = col_start; col <= col_end; col++)
-            {
-                var val = matrix[row_start][col];
-                //Console.WriteLine(val);
-                result.Add(val);
-            }
+                result.Add(matrix[row_start][col]);
 
             if (++row_start > row_end)
                 break;
 
-            //Console.WriteLine("=2");
             for(var row = row_start; row <= row_end; row++)
-            {
-                var val = matrix[row][col_end];
-                //Console.WriteLine(val);
-                result.Add(val);
-            }
+                result.Add(matrix[row][col_end]);
 
             if (--col_end < col_start)
                 break;
             
-            //Console.WriteLine($"=3 {col_end} {col_start}");
             for (var col = col_end; col >= col_start; col--)
-            {
-                var val = matrix[row_end][col];
-                //Console.WriteLine($"{row_end} {col} = val");
-                result.Add(val);
-            }
+                result.Add(matrix[row_end][col]);
 
-            row_end -= 1;
+            if (--row_end < row_start)
+                break;
 
-            //Console.WriteLine("=4");
             for (var row = row_end; row >= row_start; row--)
-            {
-                var val = matrix[row][col_start];
-                //Console.WriteLine(val);
-                result.Add(val);
-            }
+                result.Add(matrix[row][col_start]);
             
-            col_start += 1;
+            if (++col_start > col_end)
+                break;
         }
 
         return result;        
