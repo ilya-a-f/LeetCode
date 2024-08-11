@@ -15,11 +15,9 @@ public class Solution
                 continue;
 
             var k = i / 3 * 3 + j / 3;
-            var mask = 1 << board[i][j] - '0';
+            var mask = 1 << (board[i][j] - '0');
 
-            if ((rows[i] & mask) != 0 ||
-                (cols[j] & mask) != 0 ||
-                (boxx[k] & mask) != 0)
+            if (((rows[i] | cols[j] | boxx[k]) & mask) != 0)
                 return false;
 
             rows[i] |= mask;
