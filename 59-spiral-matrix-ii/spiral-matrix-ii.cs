@@ -12,10 +12,9 @@ public class Solution
             var dr = dir[step % 4][0];
             var dc = dir[step % 4][1];
 
-            while (
-                row + dr >= 0 && row + dr < n &&
-                col + dc >= 0 && col + dc < n &&
-                matrix[row + dr][col + dc] == 0)
+            while (row + dr >= 0 && row + dr < n &&
+                   col + dc >= 0 && col + dc < n &&
+                   matrix[row + dr][col + dc] == 0)
             {
                 row += dr;
                 col += dc;
