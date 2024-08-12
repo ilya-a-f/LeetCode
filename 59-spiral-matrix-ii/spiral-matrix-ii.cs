@@ -4,12 +4,12 @@ public class Solution
 
     public int[][] GenerateMatrix(int n)
     {
-        var matrix = Enumerable.Range(0, n)
-            .Select(_ => new int[n])
-            .ToArray();
-
         var row = 0;
         var col = -1;
+        var matrix = new int[n][];
+
+        for (var r = 0; r < n; r++)
+            matrix[r] = new int[n];
 
         for (int i = 0, step = 0; i < n * n; step++)
         {
