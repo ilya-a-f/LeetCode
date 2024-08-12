@@ -1,16 +1,11 @@
 public class Solution
 {
-    static readonly int[][] dir = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+    static int[][] dir = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 
     public int[][] GenerateMatrix(int n)
     {
-        var matrix = new int[n][];
-
-        for (var r = 0; r < n; r++)
-            matrix[r] = new int[n];
-
-        var row = 0;
-        var col = -1;
+        var (row, col) = (0, -1);
+        var matrix = Array.ConvertAll(new int[n], _ => new int[n]);
 
         for (int i = 0, step = 0; i < n * n; step++)
         {
