@@ -4,12 +4,13 @@ public class Solution
 
     public int[][] GenerateMatrix(int n)
     {
-        var row = 0;
-        var col = -1;
         var matrix = new int[n][];
 
         for (var r = 0; r < n; r++)
             matrix[r] = new int[n];
+
+        var row = 0;
+        var col = -1;
 
         for (int i = 0, step = 0; i < n * n; step++)
         {
