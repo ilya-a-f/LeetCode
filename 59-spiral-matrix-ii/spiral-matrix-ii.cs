@@ -13,8 +13,8 @@ public class Solution
 
         for (int i = 0, step = 0; i < n * n; step++)
         {
-            var dr = dir[step % dir.Length][0];
-            var dc = dir[step % dir.Length][1];
+            var dr = dir[step % 4][0];
+            var dc = dir[step % 4][1];
 
             while (
                 row + dr >= 0 && row + dr < n &&
