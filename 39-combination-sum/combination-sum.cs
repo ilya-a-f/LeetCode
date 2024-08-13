@@ -10,10 +10,9 @@ public class Solution
         void Search(int i, int target, List<int> current)
         {
             if (target == 0)
-            {
                 result.Add([..current]);
-            }
-            else if (target > 0 && i < candidates.Length)
+
+            if (target > 0 && i < candidates.Length)
             {
                 current.Add(candidates[i]);
                 Search(i, target - candidates[i], current);
