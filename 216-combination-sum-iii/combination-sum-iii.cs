@@ -1,10 +1,13 @@
 public class Solution
 {
+    const int Start = 1;
+    const int Finish = 9;
+
     public IList<IList<int>> CombinationSum3(int k, int n)
     {
         var result = new List<IList<int>>();
         var current = new List<int>();
-        Search(0, n);
+        Search(Start, n);
         return result;
 
         void Search(int i, int n)
@@ -12,13 +15,13 @@ public class Solution
             if (current.Count == k && n == 0)
                 result.Add([..current]);
 
-            if (current.Count == k || n == 0 || i == 9)
+            if (current.Count == k || n == 0)
                 return;
 
-            for (var j = i + 1; j < 10; j++)
+            for (var j = i; j <= Finish; j++)
             {
                 current.Add(j);
-                Search(j, n - j);
+                Search(j + 1, n - j);
                 current.RemoveAt(current.Count - 1);
             }
         }
