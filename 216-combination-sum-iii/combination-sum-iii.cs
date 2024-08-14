@@ -18,7 +18,7 @@ public class Solution
             if (current.Count == k || n <= 0)
                 return;
 
-            for (var j = i; j <= Finish; j++)
+            for (var j = i; j <= Finish && j <= n; j++)
             {
                 current.Add(j);
                 Search(j + 1, n - j);
