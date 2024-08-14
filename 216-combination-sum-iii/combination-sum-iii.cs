@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int Start = 1;
+    const int Start  = 1;
     const int Finish = 9;
 
     public IList<IList<int>> CombinationSum3(int k, int n)
@@ -15,7 +15,7 @@ public class Solution
             if (current.Count == k && n == 0)
                 result.Add([..current]);
 
-            if (current.Count == k || n == 0)
+            if (current.Count == k || n <= 0)
                 return;
 
             for (var j = i; j <= Finish; j++)
