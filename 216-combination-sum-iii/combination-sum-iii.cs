@@ -12,7 +12,7 @@ public class Solution
             if (current.Count == k && n == 0)
                 result.Add([..current]);
 
-            if (current.Count == k || i == 9)
+            if (current.Count == k || n == 0 || i == 9)
                 return;
 
             for (var j = i + 1; j < 10; j++)
