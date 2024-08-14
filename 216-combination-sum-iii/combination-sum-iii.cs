@@ -4,21 +4,23 @@ public class Solution
     {
         var result = new List<IList<int>>();
         var current = new List<int>();
-        Search(1, n);
+        Search(0, n);
         return result;
 
         void Search(int i, int n)
         {
             if (current.Count == k && n == 0)
                 result.Add([..current]);
-            
-            if (i < 10 && current.Count < k && n > 0)
+
+            if (current.Count == k || i == 9)
+                return;
+
+            for (var j = i + 1; j < 10; j++)
             {
-                current.Add(i);
-                Search(i + 1, n - i);
+                current.Add(j);
+                Search(j, n - j);
                 current.RemoveAt(current.Count - 1);
-                Search(i + 1, n);
             }
-        }        
+        }
     }
 }
