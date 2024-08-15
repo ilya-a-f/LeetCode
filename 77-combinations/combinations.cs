@@ -1,6 +1,6 @@
 public class Solution
 {
-    List<int> current = new();
+    Stack<int> current = new();
     List<IList<int>> result = new();
 
     public IList<IList<int>> Combine(int n, int k)
@@ -13,9 +13,9 @@ public class Solution
         
         while (n > 0)
         {
-            current.Add(n);
+            current.Push(n);
             Combine(--n, k);
-            current.RemoveAt(current.Count - 1);
+            current.Pop();
         }
 
         return result;
