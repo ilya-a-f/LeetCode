@@ -1,26 +1,22 @@
 public class Solution
 {
-    public IList<IList<int>> Combine(int n, int k)
+    public IList<IList<int>> Combine(int n, int k,
+        List<IList<int>> result = null,
+        List<int> current = null)
     {
-        var current = new List<int>();
-        var result = new List<IList<int>>();
-        Search(1);
-        return result;
+        result ??= new();
+        current ??= new();
 
-        void Search(int i)
+        if (current.Count == k)
         {
-            if (current.Count == k)
-            {
-                result.Add([..current]);
-                return;
-            }
-
-            for (var j = i; j <= n; j++)
-            {
-                current.Add(j);
-                Search(j + 1);
-                current.RemoveAt(current.Count - 1);
-            }
+            result.Add(current);
         }
+        else if (n > 0)
+        {
+            Combine(n - 1, k, result, [..current]);
+            Combine(n - 1, k, result, [..current, n]);
+        }
+
+        return result;
     }
 }
