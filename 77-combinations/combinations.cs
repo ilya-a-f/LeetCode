@@ -1,6 +1,7 @@
 public class Solution
 {
     private Stack<int> current = new();
+
     private List<IList<int>> result = new();
 
     public IList<IList<int>> Combine(int n, int k)
