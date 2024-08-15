@@ -8,7 +8,7 @@ public class Solution
         if (current.Count == k)
             result.Add([..current]);
 
-        while (n > 0)
+        while (n > 0 && current.Count < k)
         {
             current.Add(n);
             Combine(--n, k);
