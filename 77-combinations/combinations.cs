@@ -1,14 +1,7 @@
 public class Solution
 {
-    static Stack<int> current = new();
-
-    static List<IList<int>> result = new();
-
-    public Solution()
-    {
-        current.Clear();
-        result.Clear();
-    }
+    Stack<int> current = new();
+    List<IList<int>> result = new();
 
     public IList<IList<int>> Combine(int n, int k)
     {
