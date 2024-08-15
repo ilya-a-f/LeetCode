@@ -1,10 +1,10 @@
 public class Solution
 {
-    Dictionary<int, int> cache = new();
+    Dictionary<int, int> memo = new();
 
     public int CombinationSum4(int[] nums, int target) =>
-        cache.TryGetValue(target, out var value) ?
-            value : cache[target] = target switch
+        memo.TryGetValue(target, out var value) ?
+            value : memo[target] = target switch
             {
                   0 => 1,
                 < 0 => 0,
