@@ -10,7 +10,7 @@ public class Solution
         {
             result.Add([..current]);
             return result;
-        }
+        }        
         
         while (n > 0)
         {
