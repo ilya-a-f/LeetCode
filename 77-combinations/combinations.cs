@@ -1,8 +1,7 @@
 public class Solution
 {
-    const int max = 20;
-    List<int> current = new(max);
-    List<IList<int>> result = new(max);
+    List<int> current = new();
+    List<IList<int>> result = new();
 
     public IList<IList<int>> Combine(int n, int k)
     {
@@ -10,8 +9,8 @@ public class Solution
         {
             result.Add([..current]);
             return result;
-        }        
-        
+        }
+
         while (n > 0)
         {
             current.Add(n);
