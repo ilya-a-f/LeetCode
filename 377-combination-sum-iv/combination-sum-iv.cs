@@ -8,6 +8,6 @@ public class Solution
             {
                   0 => 1,
                 < 0 => 0,
-                > 0 => nums.Sum(num => CombinationSum4(nums, target - num)),
+                > 0 => nums.Sum(n => CombinationSum4(nums, target - n)),
             };
 }
