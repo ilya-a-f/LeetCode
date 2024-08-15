@@ -1,20 +1,18 @@
 public class Solution
 {
-    Stack<int> current = new();
+    List<int> current = new();
     List<IList<int>> result = new();
 
     public IList<IList<int>> Combine(int n, int k)
     {
         if (current.Count == k)
-        {
             result.Add([..current]);
-        }
-        else if (n > 0)
+        
+        while (n > 0)
         {
-            current.Push(n);
-            Combine(n - 1, k);
-            current.Pop();
-            Combine(n - 1, k);
+            current.Add(n);
+            Combine(--n, k);
+            current.RemoveAt(current.Count - 1);
         }
 
         return result;
