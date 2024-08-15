@@ -6,9 +6,12 @@ public class Solution
     public IList<IList<int>> Combine(int n, int k)
     {
         if (current.Count == k)
+        {
             result.Add([..current]);
+            return result;
+        }
 
-        while (n > 0 && current.Count < k)
+        while (n > 0)
         {
             current.Add(n);
             Combine(--n, k);
