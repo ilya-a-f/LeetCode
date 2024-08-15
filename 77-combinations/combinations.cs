@@ -1,7 +1,8 @@
 public class Solution
 {
-    Stack<int> current = new();
-    List<IList<int>> result = new();
+    const int max = 20;
+    List<int> current = new(max);
+    List<IList<int>> result = new(max);
 
     public IList<IList<int>> Combine(int n, int k)
     {
@@ -13,9 +14,9 @@ public class Solution
         
         while (n > 0)
         {
-            current.Push(n);
+            current.Add(n);
             Combine(--n, k);
-            current.Pop();
+            current.RemoveAt(current.Count - 1);
         }
 
         return result;
