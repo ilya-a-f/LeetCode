@@ -2,9 +2,9 @@ public class Solution
 {
     public int MaxDistance(IList<IList<int>> arrays)
     {
-        var result = 0;
         var min = arrays[0][ 0];
         var max = arrays[0][^1];
+        var result = int.MinValue;
 
         foreach (var arr in arrays.Skip(1))
         {
