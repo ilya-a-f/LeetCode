@@ -16,9 +16,9 @@ public class Solution
             max1 = Math.Max(max1, arr[^1]);
         }
 
-        if (!arrays.Any(arr => arr[0] == min1 && arr[^1] == max1))
-            return max1 - min1;
+        if (arrays.Any(arr => arr[0] == min1 && arr[^1] == max1))
+            return Math.Max(max2 - min1, max1 - min2);
 
-        return Math.Max(max2 - min1, max1 - min2);
+        return max1 - min1;
     }
 }
