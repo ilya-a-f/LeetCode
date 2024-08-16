@@ -8,10 +8,10 @@ public class Solution
 
         foreach (var arr in arrays)
         {
-            res = Math.Max(res, max - arr[ 0]);
             res = Math.Max(res, arr[^1] - min);
-            min = Math.Min(min, arr[ 0]);
+            res = Math.Max(res, max - arr[ 0]);
             max = Math.Max(max, arr[^1]);
+            min = Math.Min(min, arr[ 0]);
         }
 
         return (int)res;
