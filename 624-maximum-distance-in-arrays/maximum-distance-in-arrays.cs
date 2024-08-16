@@ -9,7 +9,7 @@ public class Solution
         foreach (var arr in arrays)
         {
             result = Math.Max(result, (long)max - arr[ 0]);
-            result = Math.Max(result, (long)arr[^1] - min);
+            result = Math.Max(result, arr[^1] - (long)min);
             min = Math.Min(min, arr[ 0]);
             max = Math.Max(max, arr[^1]);
         }
