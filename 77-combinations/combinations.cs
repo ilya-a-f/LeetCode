@@ -8,7 +8,7 @@ public class Solution
     {
         if (current.Count == k)
         {
-            result.Add([..current]);
+            result.Add(current.ToArray());
             return result;
         }
 
