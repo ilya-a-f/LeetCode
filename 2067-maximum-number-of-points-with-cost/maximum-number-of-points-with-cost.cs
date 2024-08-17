@@ -7,47 +7,24 @@ public class Solution
         var dp = Array.ConvertAll(points, _ => new long[n]);
         dp[0] = [..points[0]];
 
-        //Print(points);
-        //Console.WriteLine("======");
-
         for (var i = 1; i < m; i++)
         {
-            for (long j = 0, max = dp[i - 1][0]; j < n; j++, max--)
-            {
-                max = Math.Max(dp[i - 1][j], max);
-                dp[i][j] = Math.Max(dp[i][j], points[i][j] + max);
-            }
+            long left = 0L, right = 0L;
 
-            for (long j = n - 1, max = dp[i - 1][^1]; j >= 0; j--, max--)
+            for (var j = 0; j < n; j++, left--)
             {
-                max = Math.Max(dp[i - 1][j], max);
-                dp[i][j] = Math.Max(dp[i][j], points[i][j] + max);
+                left = Math.Max(dp[i - 1][j], left);
+                dp[i][j] = Math.Max(dp[i][j], points[i][j] + left);
+            }
+        
+            
+            for (var k = n - 1; k >= 0; k--, right--)
+            {
+                right = Math.Max(dp[i - 1][k], right);
+                dp[i][k] = Math.Max(dp[i][k], points[i][k] + right);
             }
         }
 
-        //Print(dp);
         return dp[^1].Max();
-    }
-
-    void Print(long[][] points)
-    {
-        for (var i = 0; i < points.Length; i++)
-        {
-            for (var j = 0; j < points[i].Length; j++)
-                Console.Write("{0,-3:D}", points[i][j]);
-
-            Console.WriteLine();
-        }
-    }
-
-    void Print(int[][] points)
-    {
-        for (var i = 0; i < points.Length; i++)
-        {
-            for (var j = 0; j < points[i].Length; j++)
-                Console.Write("{0,-3:D}", points[i][j]);
-
-            Console.WriteLine();
-        }
     }
 }
