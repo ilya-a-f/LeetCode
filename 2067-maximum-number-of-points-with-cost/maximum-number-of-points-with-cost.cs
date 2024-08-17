@@ -4,15 +4,15 @@ public class Solution
     {
         var m = points.Length;
         var n = points[0].Length;
-        var curr = new long[n];
         var prev = new long[n];
+        var curr = new long[n];
         var lmax = 0L;
         var rmax = 0L;
 
         for (var i = 0; i < m; i++)
         {
-            (prev, curr) = (curr, prev);
             (lmax, rmax) = (0L, 0L);
+            (prev, curr) = (curr, prev);
             Array.Clear(curr);
 
             for (var l = 0; l < n; l++)
