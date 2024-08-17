@@ -2,10 +2,11 @@ public class Solution
 {
     public long MaxPoints(int[][] points)
     {
-        var result = 0L;
         var m = points.Length;
         var n = points[0].Length;
-        var (lmax, rmax) = (0L, 0L);
+
+        var lmax = 0L;
+        var rmax = 0L;
         var curr = new long[n];
         var prev = new long[n];
 
