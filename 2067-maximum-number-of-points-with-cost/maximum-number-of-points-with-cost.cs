@@ -23,10 +23,13 @@ public class Solution
                 curr[l] = Math.Max(curr[l], points[i][l] + lmax);
                 curr[r] = Math.Max(curr[r], points[i][r] + rmax);
 
-                result = Math.Max(result, curr[l]);
-                result = Math.Max(result, curr[r]);
+                //result = Math.Max(result, curr[l]);
+                //result = Math.Max(result, curr[r]);
             }
         }
+
+        foreach (var val in curr)
+            result = Math.Max(result, val);
 
         return result;
     }
