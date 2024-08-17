@@ -6,14 +6,14 @@ public class Solution
         var m = points.Length;
         var n = points[0].Length;
         var (lmax, rmax) = (0L, 0L);
-        Span<long> curr = new long[n];
-        Span<long> prev = new long[n];
+        var curr = new long[n];
+        var prev = new long[n];
 
         for (var i = 0; i < m; i++)
         {
             (lmax, rmax) = (0L, 0L);
-            curr.CopyTo(prev);
-            curr.Clear();
+            (prev, curr) = (curr, prev);
+            Array.Clear(curr);
 
             for (int l = 0, r = n - 1; l < n; l++, r--)
             {
