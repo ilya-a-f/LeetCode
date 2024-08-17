@@ -2,8 +2,8 @@ public class Solution
 {
     public int MaxScoreSightseeingPair(int[] values)
     {
-        var res = 0;
-        var max = 0;
+        var res = int.MinValue;
+        var max = int.MinValue;
 
         for (var i = 0; i < values.Length; i++, max--)
         {
