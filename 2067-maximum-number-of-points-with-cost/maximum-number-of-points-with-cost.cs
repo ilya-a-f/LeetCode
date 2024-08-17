@@ -16,8 +16,10 @@ public class Solution
             (prev, curr) = (curr, prev);
             Array.Clear(curr);
 
-            for (int l = 0, r = n - 1; l < n; l++, r--)
+            for (int l = 0; l < n; l++)
             {
+                var r = n - l - 1;
+
                 lmax = Math.Max(prev[l], --lmax);
                 rmax = Math.Max(prev[r], --rmax);
 
