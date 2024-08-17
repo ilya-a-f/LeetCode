@@ -6,8 +6,8 @@ public class Solution
         var m = points.Length;
         var n = points[0].Length;
         var (lmax, rmax) = (0L, 0L);
-        Span<long> curr = stackalloc long[n];
-        Span<long> prev = stackalloc long[n];
+        Span<long> curr = new long[n];
+        Span<long> prev = new long[n];
 
         for (var i = 0; i < m; i++)
         {
