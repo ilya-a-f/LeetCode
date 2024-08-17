@@ -2,26 +2,32 @@ public class Solution
 {
     public long MaxPoints(int[][] points)
     {
+        var result = 0L;
         var m = points.Length;
         var n = points[0].Length;
         var (lmax, rmax) = (0L, 0L);
-        var curr = new long[n];
+        Span<long> curr = stackalloc long[n];
+        Span<long> prev = stackalloc long[n];
 
         for (var i = 0; i < m; i++)
         {
             (lmax, rmax) = (0L, 0L);
-            (var prev, curr) = (curr, new long[n]);
+            curr.CopyTo(prev);
+            curr.Clear();
 
-            for (var j = 0; j < n; j++)
+            for (int l = 0, r = n - 1; l < n; l++, r--)
             {
-                var k = n - j - 1;
-                lmax = Math.Max(prev[j], --lmax);
-                rmax = Math.Max(prev[k], --rmax);
-                curr[j] = Math.Max(curr[j], points[i][j] + lmax);
-                curr[k] = Math.Max(curr[k], points[i][k] + rmax);
+                lmax = Math.Max(prev[l], --lmax);
+                rmax = Math.Max(prev[r], --rmax);
+
+                curr[l] = Math.Max(curr[l], points[i][l] + lmax);
+                curr[r] = Math.Max(curr[r], points[i][r] + rmax);
+
+                result = Math.Max(result, curr[l]);
+                result = Math.Max(result, curr[r]);
             }
         }
 
-        return curr.Max();
+        return result;
     }
 }
