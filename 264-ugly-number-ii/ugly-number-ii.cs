@@ -10,7 +10,7 @@ public class Solution
     {
         var set = new SortedSet<long>([1]);
 
-        for (var i = 1; i <= N; i++)
+        for (var i = 0; i < N; i++)
         {
             var min = set.Min;
             cache.Add((int)min);
