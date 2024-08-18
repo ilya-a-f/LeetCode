@@ -13,12 +13,11 @@ public class Solution
         for (var i = 0; i < N; i++)
         {
             var min = set.Min;
-            cache.Add(min);
-
             set.Add(min * 2);
             set.Add(min * 3);
             set.Add(min * 5);
             set.Remove(min);
+            cache.Add(min);
         }
     }
 }
