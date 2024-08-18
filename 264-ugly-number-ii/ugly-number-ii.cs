@@ -1,23 +1,20 @@
 public class Solution
 {
-    static readonly int N = 1690;
+    public int NthUglyNumber(int n) => cache[n - 1];
 
-    static List<long> cache = new(N);
-
-    public int NthUglyNumber(int n) => (int)cache[n - 1];
+    static List<int> cache = new();
 
     static Solution()
     {
         var set = new SortedSet<long>([1]);
 
-        for (var i = 0; i < N; i++)
+        for (var n = set.Min; n <= int.MaxValue; n = set.Min)
         {
-            var min = set.Min;
-            set.Add(min * 2);
-            set.Add(min * 3);
-            set.Add(min * 5);
-            set.Remove(min);
-            cache.Add(min);
+            cache.Add((int)n);
+            set.Add(n * 2);
+            set.Add(n * 3);
+            set.Add(n * 5);
+            set.Remove(n);
         }
     }
 }
