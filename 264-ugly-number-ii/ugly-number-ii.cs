@@ -1,7 +1,10 @@
 public class Solution
 {
-    const int maxN = 1690;
+    static readonly int maxN = 1690;
+
     static Dictionary<int, int> cache = new();
+
+    public int NthUglyNumber(int n) => cache[n];
 
     static Solution()
     {
@@ -15,8 +18,6 @@ public class Solution
             set.Add(min * 3);
             set.Add(min * 5);
             set.Remove(min);
-        }        
+        }
     }
-
-    public int NthUglyNumber(int n) => cache[n];
 }
