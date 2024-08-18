@@ -3,26 +3,21 @@ public class Solution
     public int MinFallingPathSum(int[][] matrix)
     {
         var n = matrix.Length;
-        var prev = new int[n];
-        var curr = new int[n];               
 
-        for (var i = 0; i < n; i++)
+        for (var i = 1; i < n; i++)
+        for (var j = 0; j < n; j++)
         {
-            (prev, curr) = (curr, prev);
-            Array.Fill(curr, int.MaxValue);
+            var min = matrix[i - 1][j];
 
-            for (var j = 0; j < n; j++)
-            {
-                curr[j] = matrix[i][j] + prev[j];
+            if (j - 1 >= 0)
+                min = Math.Min(matrix[i - 1][j - 1], min);
 
-                if (j - 1 >= 0)
-                    curr[j] = Math.Min(curr[j], matrix[i][j] + prev[j - 1]);
-                
-                if (j + 1 < n)
-                    curr[j] = Math.Min(curr[j], matrix[i][j] + prev[j + 1]);
-            }
+            if (j + 1 < n)
+                min = Math.Min(matrix[i - 1][j + 1], min);
+
+            matrix[i][j] += min;
         }
 
-        return curr.Min();
+        return matrix[^1].Min();
     }
 }
