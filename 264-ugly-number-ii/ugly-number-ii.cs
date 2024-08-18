@@ -8,11 +8,10 @@ public class Solution
 
         while (--n > 0)
         {
-            var min = set.Min;
-            set.Add(min * 2);
-            set.Add(min * 3);
-            set.Add(min * 5);
-            set.Remove(min);
+            set.Add(set.Min * 2);
+            set.Add(set.Min * 3);
+            set.Add(set.Min * 5);
+            set.Remove(set.Min);
         }
 
         return (int)set.Min;
