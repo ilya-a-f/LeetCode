@@ -9,7 +9,9 @@ public class Solution
         while (--n > 0)
         {
             var min = set.Min;
-            set.UnionWith(factors.Select(f => f * min));
+            set.Add(min * 2);
+            set.Add(min * 3);
+            set.Add(min * 5);
             set.Remove(min);
         }
 
