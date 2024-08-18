@@ -6,9 +6,9 @@ public class Solution
 
     static Solution()
     {
-        var s = new SortedSet<long>([1]);
+        var s = new SortedSet<long>();
 
-        for (var n = s.Min; n <= int.MaxValue; n = s.Min)
+        for (var n = 1L; n <= int.MaxValue; n = s.Min)
         {
             cache.Add((int)n);
             s.Add(n * 2);
