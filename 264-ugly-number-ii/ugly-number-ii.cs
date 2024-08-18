@@ -2,9 +2,9 @@ public class Solution
 {
     static readonly int N = 1690;
 
-    static List<int> cache = new(N);
+    static List<long> cache = new(N);
 
-    public int NthUglyNumber(int n) => cache[n - 1];
+    public int NthUglyNumber(int n) => (int)cache[n - 1];
 
     static Solution()
     {
@@ -13,7 +13,7 @@ public class Solution
         for (var i = 0; i < N; i++)
         {
             var min = set.Min;
-            cache.Add((int)min);
+            cache.Add(min);
 
             set.Add(min * 2);
             set.Add(min * 3);
