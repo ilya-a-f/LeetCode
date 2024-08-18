@@ -8,8 +8,9 @@ public class Solution
 
         while (--n > 0)
         {
-            set.UnionWith(factors.Select(f => f * set.Min));
-            set.Remove(set.Min);
+            var min = set.Min;
+            set.UnionWith(factors.Select(f => f * min));
+            set.Remove(min);
         }
 
         return (int)set.Min;
