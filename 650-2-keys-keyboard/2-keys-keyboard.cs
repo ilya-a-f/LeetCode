@@ -4,7 +4,7 @@ public class Solution
     {
         1 => 0,
         _ when i > Math.Sqrt(n) => n,
-        _ when n % i != 0 => MinSteps(n, i + 1),
-        _ => i + MinSteps(n / i, i),
+        _ when n % i == 0 => MinSteps(n / i, i) + i,
+        _ => MinSteps(n, i + 1),
     };
 }
