@@ -4,7 +4,7 @@ public class Solution
     {
         var result = 0;
 
-        for (var i = 2; i <= (int)Math.Sqrt(n); i++)
+        for (var i = 2; i <= Math.Sqrt(n); i++)
         {
             while (n % i == 0)
             {
