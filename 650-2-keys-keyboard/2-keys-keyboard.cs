@@ -8,8 +8,8 @@ public class Solution
         {
             while (n % i == 0)
             {
-                n /= i;
                 result += i;
+                n /= i;
             }
         }
 
