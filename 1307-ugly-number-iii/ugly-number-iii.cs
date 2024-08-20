@@ -23,7 +23,7 @@ public class Solution
         return left;
 
         long GCD(long x, long y) =>
-            x % y == 0 ? y : GCD(y, x % y);
+            x == 0 ? y : GCD(y % x, x);
 
         bool CheckNumber(long num) =>
             + num / a  + num / b  + num / c
