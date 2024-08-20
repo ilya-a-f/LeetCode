@@ -14,7 +14,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckNumber(mid))
+            if (CountNumbers(mid) >= n)
                 right = mid - 1;
             else
                 left = mid + 1;
@@ -25,9 +25,9 @@ public class Solution
         long GCD(long x, long y) =>
             x == 0 ? y : GCD(y % x, x);
 
-        bool CheckNumber(long num) =>
+        long CountNumbers(long num) =>
             + num / a  + num / b  + num / c
             - num / ab - num / bc - num / ac
-            + num / abc >= n;
+            + num / abc;
     }
 }
