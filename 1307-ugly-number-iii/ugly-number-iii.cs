@@ -7,7 +7,7 @@ public class Solution
         var ac  = 1L * a  * c / GCD(a,  c);
         var abc = 1L * ab * c / GCD(ab, c);
 
-        var left = 1;
+        var left = 0;
         var right = int.MaxValue;
 
         while (left <= right)
@@ -26,7 +26,7 @@ public class Solution
         {
             if (x % y == 0)
                 return y;
-            
+
             return GCD(y, x % y);
         }
 
