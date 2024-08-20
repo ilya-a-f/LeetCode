@@ -22,21 +22,12 @@ public class Solution
 
         return left;
 
-        long GCD(long x, long y)
-        {
-            if (x % y == 0)
-                return y;
+        long GCD(long x, long y) =>
+            x % y == 0 ? y : GCD(y, x % y);
 
-            return GCD(y, x % y);
-        }
-
-        bool CheckNumber(long num)
-        {
-            var p = 0L;
-            p += num / a  + num / b  + num / c;
-            p -= num / ab + num / bc + num / ac;
-            p += num / abc;
-            return p >= n;
-        }
+        bool CheckNumber(long num) =>
+            + num / a  + num / b  + num / c
+            - num / ab - num / bc - num / ac
+            + num / abc >= n;
     }
 }
