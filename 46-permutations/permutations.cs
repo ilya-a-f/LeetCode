@@ -4,11 +4,10 @@ public class Solution
     {
         var result = new List<IList<int>>();
         var current = new List<int>();
-        var selected = new bool[nums.Length];
-        Generate();
+        Generate(selected: 0);
         return result;
 
-        void Generate()
+        void Generate(int selected)
         {
             if (current.Count == nums.Length)
             {
@@ -18,13 +17,11 @@ public class Solution
 
             for (var i = 0; i < nums.Length; i++)
             {
-                if (!selected[i])
+                if ((selected & 1 << i) == 0)
                 {
                     current.Add(nums[i]);
-                    selected[i] = true;
-                    Generate();
+                    Generate(selected | 1 << i);
                     current.RemoveAt(current.Count - 1);
-                    selected[i] = false;
                 }
             }
         }
