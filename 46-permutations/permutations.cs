@@ -2,9 +2,9 @@ public class Solution
 {
     public IList<IList<int>> Permute(int[] nums)
     {
-        var selected = new bool[nums.Length];
         var result = new List<IList<int>>();
         var current = new List<int>();
+        var selected = new bool[nums.Length];
         Generate();
         return result;
 
@@ -15,18 +15,16 @@ public class Solution
                 result.Add([..current]);
                 return;
             }
-            
-            for (var j = 0; j < nums.Length; j++)
+
+            for (var i = 0; i < nums.Length; i++)
             {
-                if (!selected[j])
+                if (!selected[i])
                 {
-                    selected[j] = true;
-                    current.Add(nums[j]);
-
+                    current.Add(nums[i]);
+                    selected[i] = true;
                     Generate();
-
-                    selected[j] = false;
                     current.RemoveAt(current.Count - 1);
+                    selected[i] = false;
                 }
             }
         }
