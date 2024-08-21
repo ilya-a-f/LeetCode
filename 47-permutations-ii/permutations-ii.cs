@@ -16,7 +16,7 @@ public class Solution
                 return;
             }
 
-            var prev = int.MinValue;
+            int? prev = null;
 
             for (var i = 0; i < nums.Length; i++)
             {
