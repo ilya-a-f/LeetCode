@@ -11,8 +11,7 @@ public class Solution
         {
             if (current.Count == nums.Length)
             {
-                var copy = current.ToList();
-                result.Add(copy);
+                result.Add([..current]);
                 return;
             }
 
