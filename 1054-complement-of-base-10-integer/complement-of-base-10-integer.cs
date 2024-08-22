@@ -1,5 +1,5 @@
 public class Solution
 {
     public int BitwiseComplement(int n) =>
-        n == 0 ? 1 : n ^ -1 >>> int.LeadingZeroCount(n);
+        n ^ -1 >>> Math.Min(31, int.LeadingZeroCount(n));
 }
