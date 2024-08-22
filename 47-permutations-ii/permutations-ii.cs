@@ -16,13 +16,13 @@ public class Solution
                 return;
             }
 
-            int? prev = null;
+            int? last = null;
 
             for (var i = 0; i < nums.Length; i++)
             {
-                if ((selected & 1 << i) == 0 && nums[i] != prev)
+                if ((selected & 1 << i) == 0 && nums[i] != last)
                 {
-                    prev = nums[i];
+                    last = nums[i];
                     current.Add(nums[i]);
                     Generate(selected | 1 << i);
                     current.RemoveAt(current.Count - 1);
