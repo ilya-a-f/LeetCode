@@ -12,17 +12,15 @@ public class Solution
         return result.Reduce().ToString();
     }
 
-    const string Pattern = @"(?<numerator>[-+]?\d+)/(?<denominator>\d+)";
-
-    private static Regex Regex = new(Pattern);
+    private static Regex Regex = new(@"(?<num>[-+]?\d+)/(?<den>\d+)");
 
     private static IEnumerable<Fraction> Parse(string expression)
     {
         foreach (Match match in Regex.Matches(expression))
         {
-            var numerator = int.Parse(match.Groups["numerator"].Value);
-            var denominator = int.Parse(match.Groups["denominator"].Value);
-            yield return new Fraction(numerator, denominator);
+            var num = int.Parse(match.Groups["num"].Value);
+            var den = int.Parse(match.Groups["den"].Value);
+            yield return new Fraction(num, den);
         }
     }
 }
