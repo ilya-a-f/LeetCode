@@ -38,13 +38,11 @@ public record Fraction(long Num, long Den)
 
     public Fraction Reduce()
     {
-        var (a, b) = (Math.Abs(Num), Den);
-
-        while (a != 0)
-            (a, b) = (b % a, a);
-
-        return new Fraction(Num / b, Den / b);
+        var gcd = GCD(Math.Abs(Num), Den);
+        return new Fraction(Num / gcd, Den / gcd);
     }
 
     public override string ToString() => $"{Num}/{Den}";
+
+    private long GCD(long a, long b) => a == 0 ? b : GCD(b % a, a);
 }
