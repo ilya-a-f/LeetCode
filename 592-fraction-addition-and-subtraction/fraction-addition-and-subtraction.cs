@@ -2,45 +2,49 @@ using System.Text.RegularExpressions;
 
 public class Solution
 {
-    const string pattern = @"(?<sign>[-+]?)(?<numerator>\d+)/(?<denominator>\d+)";
-
-    private static Regex Regex = new(pattern);
-
-    record struct Fraction(int Sign, int Numerator, int Denominator);
-
     public string FractionAddition(string expression)
     {
-        var fractions = Parse(expression).ToList();
+        var result = Fraction.Zero;
 
-        var denominator = 1;
-        foreach (var fraction in fractions)
-            denominator = LCM(denominator, fraction.Denominator);
+        foreach (var fraction in Parse(expression))
+            result += fraction;
 
-        var numerator = 0;        
-        foreach (var fraction in fractions)
-            numerator += fraction.Sign * denominator /
-                fraction.Denominator * fraction.Numerator;
-        
-        var gcd = GCD(Math.Abs(numerator), Math.Abs(denominator));
-        numerator /= gcd;
-        denominator /= gcd;
-
-        return $"{numerator}/{denominator}";
+        return result.Reduce().ToString();
     }
 
-    private IEnumerable<Fraction> Parse(string expression)
+    const string Pattern = @"(?<numerator>[-+]?\d+)/(?<denominator>\d+)";
+
+    private static Regex Regex = new(Pattern);
+
+    private static IEnumerable<Fraction> Parse(string expression)
     {
         foreach (Match match in Regex.Matches(expression))
         {
-            var sign = match.Groups["sign"].Value == "-" ? -1 : +1;
             var numerator = int.Parse(match.Groups["numerator"].Value);
             var denominator = int.Parse(match.Groups["denominator"].Value);
-            var fraction = new Fraction(sign, numerator, denominator);
-            yield return fraction;
+            yield return new Fraction(numerator, denominator);
         }
     }
+}
+
+record struct Fraction(int Num, int Den)
+{
+    public static Fraction Zero => new Fraction(0, 1);
+
+    public static Fraction operator +(Fraction a, Fraction b)
+    {
+        var num = a.Num * b.Den + b.Num * a.Den;
+        var den = a.Den * b.Den;
+        return new Fraction(num, den);
+    }
+
+    public Fraction Reduce()
+    {
+        var gcd = GCD(Math.Abs(Num), Den);
+        return new Fraction(Num / gcd, Den / gcd);
+    }
+
+    public override string ToString() => $"{Num}/{Den}";
 
     private int GCD(int a, int b) => a == 0 ? b : GCD(b % a, a);
-
-    private int LCM(int a, int b) => a * b / GCD(a, b);
 }
