@@ -25,7 +25,7 @@ public class Solution
     }
 }
 
-record Fraction(int Num, int Den)
+record Fraction(long Num, long Den)
 {
     public static Fraction Zero => new Fraction(0, 1);
 
@@ -44,5 +44,5 @@ record Fraction(int Num, int Den)
 
     public override string ToString() => $"{Num}/{Den}";
 
-    private int GCD(int a, int b) => a == 0 ? b : GCD(b % a, a);
+    private long GCD(long a, long b) => a == 0 ? b : GCD(b % a, a);
 }
