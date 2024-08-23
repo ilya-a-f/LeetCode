@@ -25,7 +25,7 @@ public class Solution
     }
 }
 
-record struct Fraction(int Num, int Den)
+record Fraction(int Num, int Den)
 {
     public static Fraction Zero => new Fraction(0, 1);
 
