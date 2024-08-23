@@ -25,7 +25,7 @@ public class Solution
     }
 }
 
-record Fraction(long Num, long Den)
+public record Fraction(long Num, long Den)
 {
     public static Fraction Zero => new Fraction(0, 1);
 
