@@ -38,7 +38,7 @@ public record Fraction(long Num, long Den)
 
     public Fraction Reduce()
     {
-        var gcd = GCD(Math.Abs(Num), Den);
+        var gcd = Math.Abs(GCD(Num, Den));
         return new Fraction(Num / gcd, Den / gcd);
     }
 
