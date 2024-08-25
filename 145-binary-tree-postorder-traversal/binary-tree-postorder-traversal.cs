@@ -2,26 +2,26 @@ public class Solution
 {
     public IList<int> PostorderTraversal(TreeNode root)
     {
-        var result = new List<int>();
         var stack = new Stack<(TreeNode, bool)>();
+        var result = new List<int>();
         stack.Push((root, false));
 
-        while (stack.Any())
+        while (stack.TryPop(out var next))
         {
-            var (node, visited) = stack.Pop();
-
-            if (node != null)
+            switch (next)
             {
-                if (visited)
-                {
+                case (null, _):
+                    break;
+
+                case (var node, true):
                     result.Add(node.val);
-                }
-                else
-                {
+                    break;
+
+                case (var node, false):
                     stack.Push((node, true));
                     stack.Push((node.right, false));
                     stack.Push((node.left, false));
-                }
+                    break;
             }
         }
 
