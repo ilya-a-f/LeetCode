@@ -2,9 +2,9 @@ public class Solution
 {
     public IList<int> Postorder(Node root)
     {
-        var stack = new Stack<(Node, bool)>();
+        var stack = new Stack<(Node, int)>();
         var result = new List<int>();
-        stack.Push((root, false));
+        stack.Push((root, 0));
 
         while (stack.TryPop(out var next))
         {
@@ -13,15 +13,13 @@ public class Solution
                 case (null, _):
                     break;
 
-                case (var node, true):
+                case (var node, var child) when child == node.children.Count:
                     result.Add(node.val);
                     break;
 
-                case (var node, false):
-                    stack.Push((node, true));
-                    for (var i = 1; i <= node.children.Count; i++)
-                        stack.Push((node.children[^i], false));
-
+                case (var node, var child):
+                    stack.Push((node, child + 1));
+                    stack.Push((node.children[child], 0));
                     break;
             }
         }
