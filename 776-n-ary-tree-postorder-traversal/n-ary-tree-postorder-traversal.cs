@@ -21,6 +21,7 @@ public class Solution
                     stack.Push((node, true));
                     for (var i = 1; i <= node.children.Count; i++)
                         stack.Push((node.children[^i], false));
+
                     break;
             }
         }
