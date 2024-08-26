@@ -6,21 +6,18 @@ public class Solution
         var result = new List<int>();
         stack.Push((root, 0));
 
-        while (stack.TryPop(out var next))
+        while (root != null && stack.Any())
         {
-            switch (next)
+            var (node, child) = stack.Pop();
+
+            if (child < node.children.Count)
             {
-                case (null, _):
-                    break;
-
-                case (var node, var child) when child == node.children.Count:
-                    result.Add(node.val);
-                    break;
-
-                case (var node, var child) when child < node.children.Count:
-                    stack.Push((node, child + 1));
-                    stack.Push((node.children[child], 0));
-                    break;
+                stack.Push((node, child + 1));
+                stack.Push((node.children[child], 0));
+            }
+            else
+            {
+                result.Add(node.val);
             }
         }
 
