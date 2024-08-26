@@ -2,22 +2,22 @@ public class Solution
 {
     public IList<int> Postorder(Node root)
     {
-        var stack = new Stack<(Node, int)>();
         var result = new List<int>();
-        stack.Push((root, 0));
+        var stack = new Stack<(Node, int)>();
+        if (root != null) stack.Push((root, 0));
 
-        while (root != null && stack.Any())
+        while (stack.TryPop(out var next))
         {
-            var (node, child) = stack.Pop();
+            var (node, n) = next;
 
-            if (child < node.children.Count)
+            if (node.children.Count == n)
             {
-                stack.Push((node, child + 1));
-                stack.Push((node.children[child], 0));
+                result.Add(node.val);
             }
             else
             {
-                result.Add(node.val);
+                stack.Push((node, n + 1));
+                stack.Push((node.children[n], 0));
             }
         }
 
