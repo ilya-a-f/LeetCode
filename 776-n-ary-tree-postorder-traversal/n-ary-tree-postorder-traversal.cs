@@ -5,18 +5,18 @@ public class Solution
         if (root == null)
             return [];
 
-        var stack = new Stack<(Node, int)>();
         var result = new List<int>();
+        var stack = new Stack<(Node node, int child)>();
         stack.Push((root, 0));
 
         while (stack.TryPop(out var next))
         {
-            var (node, n) = next;
+            var (node, child) = next;
 
-            if (n < node.children.Count)
+            if (child < node.children.Count)
             {
-                stack.Push((node, n + 1));
-                stack.Push((node.children[n], 0));
+                stack.Push((node, child + 1));
+                stack.Push((node.children[child], 0));
             }
             else
             {
