@@ -2,12 +2,12 @@ public class Solution
 {
     public int[] GetFinalState(int[] nums, int k, int multiplier)
     {
-        for (var i = 0; i < k; i++)
+        while (k --> 0)
         {
             ref var min = ref nums[0];
 
             foreach (ref var num in nums.AsSpan())
-                if (num < min)
+                if (min > num)
                     min = ref num;
 
             min *= multiplier;
