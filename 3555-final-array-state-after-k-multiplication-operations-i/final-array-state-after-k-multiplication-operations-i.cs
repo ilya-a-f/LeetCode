@@ -4,9 +4,13 @@ public class Solution
     {
         for (var i = 0; i < k; i++)
         {
-            var min = nums.Min();
-            var index = Array.IndexOf(nums, min);
-            nums[index] = min * multiplier;
+            ref var min = ref nums[0];
+
+            foreach (ref var num in nums.AsSpan())
+                if (num < min)
+                    min = ref num;
+
+            min *= multiplier;
         }
 
         return nums;
