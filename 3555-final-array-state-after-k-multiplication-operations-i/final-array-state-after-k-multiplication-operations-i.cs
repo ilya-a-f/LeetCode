@@ -6,7 +6,7 @@ public class Solution
 
         while (k --> 0)
         {
-            ref var min = ref nums[0];
+            ref var min = ref span[0];
 
             foreach (ref var num in span)
                 if (min > num)
