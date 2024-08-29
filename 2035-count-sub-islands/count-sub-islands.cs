@@ -18,22 +18,20 @@ public class Solution
 
         bool IsSubIsland(int i, int j)
         {
-            if (i < 0 || i == m || j < 0 || j == n || visited[i][j])
-                return true;
-
-            if (grid2[i][j] == 0)
+            if (i < 0 || i == m || j < 0 || j == n ||
+                grid2[i][j] == 0 || visited[i][j])
                 return true;
 
             if (grid1[i][j] == 0)
                 return false;
 
-            var island = true;
             visited[i][j] = true;
-            island &= IsSubIsland(i - 1, j);
-            island &= IsSubIsland(i + 1, j);
-            island &= IsSubIsland(i, j - 1);
-            island &= IsSubIsland(i, j + 1);
-            return island;
+            var subisland = true;
+            subisland &= IsSubIsland(i - 1, j);
+            subisland &= IsSubIsland(i + 1, j);
+            subisland &= IsSubIsland(i, j - 1);
+            subisland &= IsSubIsland(i, j + 1);
+            return subisland;
         }
     }
 }
