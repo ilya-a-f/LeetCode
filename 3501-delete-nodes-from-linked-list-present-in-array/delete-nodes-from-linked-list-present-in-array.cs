@@ -7,12 +7,10 @@ public class Solution
 
         while (node != null)
         {
-            ref var next = ref node.next;
-
             if (toDelete.Contains(node.val))
                 node = node.next;
             else
-                node = ref next;
+                node = ref node.next;
         }
 
         return head;
