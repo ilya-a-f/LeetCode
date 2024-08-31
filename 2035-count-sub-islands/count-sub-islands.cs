@@ -9,10 +9,8 @@ public class Solution
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
-        {
-            if (!visited[i, j] && grid2[i][j] == 1 && IsSubIsland(i, j))
-                result += 1;
-        }
+            if (grid2[i][j] == 1 && !visited[i, j])
+                result += IsSubIsland(i, j) ? 1 : 0;
 
         return result;
 
