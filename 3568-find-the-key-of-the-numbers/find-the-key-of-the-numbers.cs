@@ -5,18 +5,9 @@ public class Solution
         var result = 0;
         var nums = new[] { num1, num2, num3 };
 
-        for (var i = 0; i < 4; i++)
-        {
-            var digit = int.MaxValue;
-
-            foreach (var num in nums)
-                digit = Math.Min(digit, GetDigit(num, i));
-
-            result += digit * (int)Math.Pow(10, i);
-        }
+        for (var rank = 1; rank <= 1000; rank *= 10)
+            result += rank * nums.Min(num => num / rank % 10);
 
         return result;
-
-        int GetDigit(int num, int i) => num / (int)Math.Pow(10, i) % 10;
     }
 }
