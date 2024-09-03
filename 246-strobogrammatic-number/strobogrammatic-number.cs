@@ -1,22 +1,14 @@
 public class Solution
 {
-    public bool IsStrobogrammatic(string num)
+    public bool IsStrobogrammatic(string num) =>
+        num.Reverse().Zip(num).All(p => dict.GetValueOrDefault(p.First) == p.Second);
+
+    static readonly Dictionary<char, char> dict = new()
     {
-        var result = true;
-
-        for (var i = 0; i <= num.Length / 2 && result; i++)
-        {
-            result &= (num[i], num[num.Length - i - 1]) switch
-            {
-                ('9', '6') => true,
-                ('6', '9') => true,
-                ('8', '8') => true,
-                ('0', '0') => true,
-                ('1', '1') => true,
-                _          => false,
-            };
-        }
-
-        return result;
-    }
+        ['0'] = '0',
+        ['1'] = '1',
+        ['6'] = '9',
+        ['8'] = '8',
+        ['9'] = '6',
+    };
 }
