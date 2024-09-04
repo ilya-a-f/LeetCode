@@ -14,22 +14,22 @@ public class Solution
                 case -2: // turn left
                     dir = (-dir.Y, dir.X);
                     break;
-                
+
                 case -1: // turn right
                     dir = (dir.Y, -dir.X);
                     break;
-                
+
                 case var k when 1 <= k && k <= 9:
                     while (k --> 0)
                     {
                         var next = (pos.X + dir.X, pos.Y + dir.Y);
-                        if (!set.Contains(next))
-                            pos = next;
-                        else
+                        if (set.Contains(next))
                             break;
-                    }
 
-                    max = Math.Max(max, pos.X * pos.X + pos.Y * pos.Y);
+                        pos = next;
+                        max = Math.Max(max, pos.X * pos.X + pos.Y * pos.Y);
+                    }
+                    
                     break;
             }
         }
