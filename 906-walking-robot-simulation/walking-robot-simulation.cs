@@ -23,12 +23,12 @@ public class Solution
                     while (k --> 0)
                     {
                         var next = (pos.X + dir.X, pos.Y + dir.Y);
-                        if (set.Contains(next))
-                            break;
-                        else
+                        if (!set.Contains(next))
                             pos = next;
+                        else
+                            break;
                     }
-                    
+
                     max = Math.Max(max, pos.X * pos.X + pos.Y * pos.Y);
                     break;
             }
