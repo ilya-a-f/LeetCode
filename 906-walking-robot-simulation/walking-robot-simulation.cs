@@ -27,8 +27,9 @@ public class Solution
                             break;
 
                         pos = next;
-                        max = Math.Max(max, pos.X * pos.X + pos.Y * pos.Y);
                     }
+
+                    max = Math.Max(max, pos.X * pos.X + pos.Y * pos.Y);
                     break;
             }
         }
