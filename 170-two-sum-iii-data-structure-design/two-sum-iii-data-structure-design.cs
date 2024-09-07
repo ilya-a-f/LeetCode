@@ -6,7 +6,6 @@ public class TwoSum
         nums[number] = nums.ContainsKey(number);
 
     public bool Find(int value) =>
-        nums.Keys.Any(n => n * 2 == value ?
-            nums.GetValueOrDefault(n) :
-            nums.ContainsKey(value - n));
+        nums.Any(kv => kv.Key * 2 == value ?
+            kv.Value : nums.ContainsKey(value - kv.Key));
 }
