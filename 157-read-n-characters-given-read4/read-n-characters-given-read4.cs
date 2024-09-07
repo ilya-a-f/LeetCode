@@ -4,8 +4,12 @@ public class Solution : Reader4
     {
         var counter = 0;
 
-        foreach (var chr in ReadChars().Take(n))
+        foreach (var chr in ReadChars())
+        {
             buf[counter++] = chr;
+            if (counter == n)
+                break;
+        }
         
         return counter;
 
@@ -16,7 +20,6 @@ public class Solution : Reader4
             while (Read4(buf4) is var len && len > 0)
                 for (var i = 0; i < len; i++)
                     yield return buf4[i];
-                
-        }        
+        }
     }
 }
