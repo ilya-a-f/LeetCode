@@ -1,15 +1,11 @@
 public class Solution : Reader4
 {
-    IEnumerator<char> enumerator;
-
-    public Solution()
-    {
-        enumerator = ReadChars().GetEnumerator();
-    }
+    IEnumerator<char> enumerator = null;
 
     public int Read(char[] buf, int n)
     {
         var counter = 0;
+        enumerator ??= ReadChars().GetEnumerator();
 
         while (n --> 0 && enumerator.MoveNext())
             buf[counter++] = enumerator.Current;
@@ -17,7 +13,7 @@ public class Solution : Reader4
         return counter;
     }
 
-    IEnumerable<char> ReadChars()
+    private IEnumerable<char> ReadChars()
     {
         var buf4 = new char[4];
 
