@@ -1,19 +1,18 @@
 public class Solution : Reader4
 {
+    IEnumerator<char> enumerator;
+
     public int Read(char[] buf, int n)
     {
         var counter = 0;
+        enumerator = ReadInternal().GetEnumerator();
 
-        foreach (var chr in ReadChars())
-        {
-            buf[counter++] = chr;
-            if (counter == n)
-                break;
-        }
-        
+        while (n --> 0 && enumerator.MoveNext())
+            buf[counter++] = enumerator.Current;
+
         return counter;
 
-        IEnumerable<char> ReadChars()
+        IEnumerable<char> ReadInternal()
         {
             var buf4 = new char[4];
 
