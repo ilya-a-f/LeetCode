@@ -6,6 +6,6 @@ public class TwoSum
         nums[number] = nums.ContainsKey(number);
 
     public bool Find(int value) =>
-        int.IsEvenInteger(value) && nums.GetValueOrDefault(value / 2) ||
-        nums.Keys.Any(num => nums.ContainsKey(value - num) && num != value / 2);
+        nums.Any(kv => kv.Key << 1 == value ?
+            kv.Value : nums.ContainsKey(value - kv.Key));
 }
