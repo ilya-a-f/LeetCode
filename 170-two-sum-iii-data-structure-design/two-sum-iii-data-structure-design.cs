@@ -5,7 +5,7 @@ public class TwoSum
     public void Add(int number) =>
         nums[number] = nums.ContainsKey(number);
 
-    public bool Find(int value) =>
-        nums.Any(kv => kv.Key + kv.Key == value ?
-            kv.Value : nums.ContainsKey(value - kv.Key));
+    public bool Find(int value) => nums.Any(kv =>
+        kv.Key + kv.Key == value && kv.Value ||
+        kv.Key + kv.Key != value && nums.ContainsKey(value - kv.Key));
 }
