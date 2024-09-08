@@ -1,6 +1,6 @@
 public class Solution : Reader4
 {
-    IEnumerator<char> enumerator = null;
+    IEnumerator<char> enumerator;
 
     public int Read(char[] buf, int n)
     {
@@ -11,14 +11,14 @@ public class Solution : Reader4
             buf[counter++] = enumerator.Current;
 
         return counter;
-    }
 
-    private IEnumerable<char> ReadChars()
-    {
-        var buf4 = new char[4];
+        IEnumerable<char> ReadChars()
+        {
+            var buf4 = new char[4];
 
-        while (Read4(buf4) is var len && len > 0)
-            for (var i = 0; i < len; i++)
-                yield return buf4[i];
+            while (Read4(buf4) is var len && len > 0)
+                for (var i = 0; i < len; i++)
+                    yield return buf4[i];
+        }
     }
 }
