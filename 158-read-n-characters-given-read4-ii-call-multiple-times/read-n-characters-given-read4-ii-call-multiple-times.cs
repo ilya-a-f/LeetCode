@@ -7,7 +7,7 @@ public class Solution : Reader4
         var counter = 0;
         enumerator ??= ReadInternal().GetEnumerator();
 
-        while (n --> 0 && enumerator.MoveNext())
+        while (counter < n && enumerator.MoveNext())
             buf[counter++] = enumerator.Current;
 
         return counter;
