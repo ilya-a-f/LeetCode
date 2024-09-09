@@ -4,16 +4,17 @@ public class Solution
     {
         string result = null;
 
-        while (n != 0)
+        for (; n != 0; n /= -2)
         {
-            if (n % -2 is int d && d < 0)
+            var d = n % -2;
+
+            if (d < 0)
             {
                 n -= 2;
                 d += 2;
             }
 
             result = d + result;
-            n /= -2;
         }
 
         return result ?? "0";
