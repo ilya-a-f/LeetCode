@@ -6,15 +6,14 @@ public class Solution
 
         while (n != 0)
         {
-            (n, var rem) = int.DivRem(n, -2);
-
-            if (rem < 0)
+            if (n % -2 is int d && d < 0)
             {
-                n   += 1;
-                rem += 2;
+                n -= 1;
+                d += 2;
             }
 
-            result = rem + result;
+            result = d + result;
+            n /= -2;
         }
 
         return result ?? "0";
