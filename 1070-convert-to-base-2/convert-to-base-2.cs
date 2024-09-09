@@ -8,7 +8,7 @@ public class Solution
         {
             if (n % -2 is int d && d < 0)
             {
-                n -= 1;
+                n -= 2;
                 d += 2;
             }
 
