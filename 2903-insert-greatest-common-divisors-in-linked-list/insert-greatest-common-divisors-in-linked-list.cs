@@ -2,10 +2,13 @@ public class Solution
 {
     public ListNode InsertGreatestCommonDivisors(ListNode head)
     {
-        foreach (var node in Enumerate(head).SkipLast(1))
+        foreach (var node in Enumerate(head))
         {
-            var val = gcd(node.val, node.next.val);
-            node.next = new(val, node.next);
+            if (node.next != null)
+            {
+                var val = gcd(node.val, node.next.val);
+                node.next = new(val, node.next);
+            }
         }
 
         return head;
