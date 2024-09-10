@@ -12,16 +12,16 @@ public class Robot
         positions = new(k + 1);
 
         for (var i = 1; i <= w; i++)
-            positions.Add(new ([i, 0], "East"));
+            positions.Add(([i, 0], "East"));
 
         for (var i = 1; i <= h; i++)
-            positions.Add(new ([w, i], "North"));
+            positions.Add(([w, i], "North"));
 
         for (var i = w - 1; i >= 0; i--)
-            positions.Add(new ([i, h], "West"));
+            positions.Add(([i, h], "West"));
 
         for (var i = h - 1; i >= 0; i--)
-            positions.Add(new ([0, i], "South"));
+            positions.Add(([0, i], "South"));
 
         positions.Insert(0, positions[^1]);
         positions.RemoveAt(positions.Count - 1);
