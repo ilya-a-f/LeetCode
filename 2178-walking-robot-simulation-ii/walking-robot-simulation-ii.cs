@@ -1,18 +1,15 @@
-record struct Position(int[] Pos, string Dir);
-
 public class Robot
 {
-    int w = 0, h = 0;
-    int steps = 0, len = 0;
+    int steps = 0;
+    int w = 0, h = 0, k = 0;
     List<Position> positions = new();
+    record struct Position(int[] Pos, string Dir);
 
     public Robot(int width, int height)
     {
         w = width - 1;
         h = height - 1;
-        len = (h + w) * 2;
-
-        positions.Add(new ([0, 0], "South"));
+        k = (h + w) * 2;
 
         for (var i = 1; i <= w; i++)
             positions.Add(new ([i, 0], "East"));
@@ -23,14 +20,17 @@ public class Robot
         for (var i = w - 1; i >= 0; i--)
             positions.Add(new ([i, h], "West"));
 
-        for (var i = h - 1; i > 0; i--)
+        for (var i = h - 1; i >= 0; i--)
             positions.Add(new ([0, i], "South"));
+
+        positions.Insert(0, positions[^1]);
+        positions.RemoveAt(positions.Count - 1);
     }
 
     public void Step(int num) => steps += num;
 
-    public int[] GetPos() => positions[steps % len].Pos;
+    public int[] GetPos() => positions[steps % k].Pos;
 
     public string GetDir() => steps == 0 ?
-        "East" : positions[steps % len].Dir;
+        "East" : positions[steps % k].Dir;
 }
