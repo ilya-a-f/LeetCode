@@ -1,29 +1,27 @@
 public class Robot
 {
-    int width = 0;
-    int height = 0;
+    int w = 0;
+    int h = 0;
     (int X, int Y) pos = (0, 0);
     (int X, int Y) dir = (1, 0);
+    bool moved = false;
 
     public Robot(int width, int height)
     {
-        this.width = width;
-        this.height = height;
+        w = width - 1;
+        h = height - 1;
     }
 
     public void Step(int num)
     {
-        var len = (height - 1) * 2 + (width - 1) * 2;
-        num %= len;
-
-        if (pos is (0, 0))
-            dir = (0, -1);
+        moved = true;
+        num %= (h + w) * 2;
 
         while (num --> 0)
         {
             var (x, y) = (pos.X + dir.X, pos.Y + dir.Y);
 
-            if (x < 0 || x >= width || y < 0 || y >= height)
+            if (x < 0 || x > w || y < 0 || y > h)
                 dir = (-dir.Y, dir.X);
 
             pos.X += dir.X;
@@ -33,11 +31,11 @@ public class Robot
 
     public int[] GetPos() => [pos.X, pos.Y];
 
-    public string GetDir() => dir switch
+    public string GetDir() => !moved ? "East" : pos switch
     {
-        (0,  1) => "North",
-        (1,  0) => "East",
-        (0, -1) => "South",
-        (-1, 0) => "West",
+        var (x, y) when x != 0 && y == 0 => "East",
+        var (x, y) when x == w && y != 0 => "North",
+        var (x, y) when x != w && y == h => "West",
+        var (x, y) when x == 0 && y != h => "South",
     };
 }
