@@ -16,8 +16,8 @@ public class Solution
                 d += Math.Abs(radix);
             }
 
-            var c = d < 10 ? d + '0' : d + 'a' - 10;
-            result = (char)c + result;
+            d += d < 10 ? '0' : 'a' - 10;
+            result = (char)d + result;
         }
 
         return result ?? "0";
