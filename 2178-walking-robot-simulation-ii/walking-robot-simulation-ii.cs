@@ -1,41 +1,33 @@
 public class Robot
 {
-    int w = 0;
-    int h = 0;
-    (int X, int Y) pos = (0, 0);
-    (int X, int Y) dir = (1, 0);
-    bool moved = false;
+    int w = 0, h = 0;
+    int steps = 0, len = 0;
+    List<(int[] Pos, string Dir)> list = new();
 
     public Robot(int width, int height)
     {
         w = width - 1;
         h = height - 1;
+        len = (h + w) * 2;
+
+        list.Add(([0, 0], "South"));
+
+        for (var i = 1; i <= w; i++)
+            list.Add(([i, 0], "East"));
+
+        for (var i = 1; i <= h; i++)
+            list.Add(([w, i], "North"));
+
+        for (var i = w - 1; i >= 0; i--)
+            list.Add(([i, h], "West"));
+
+        for (var i = h - 1; i > 0; i--)
+            list.Add(([0, i], "South"));
     }
 
-    public void Step(int num)
-    {
-        moved = true;
-        num %= (h + w) * 2;
+    public void Step(int num) => steps += num;
 
-        while (num --> 0)
-        {
-            var (x, y) = (pos.X + dir.X, pos.Y + dir.Y);
+    public int[] GetPos() => list[steps % len].Pos;
 
-            if (x < 0 || x > w || y < 0 || y > h)
-                dir = (-dir.Y, dir.X);
-
-            pos.X += dir.X;
-            pos.Y += dir.Y;
-        }
-    }
-
-    public int[] GetPos() => [pos.X, pos.Y];
-
-    public string GetDir() => !moved ? "East" : pos switch
-    {
-        var (x, y) when x != 0 && y == 0 => "East",
-        var (x, y) when x == w && y != 0 => "North",
-        var (x, y) when x != w && y == h => "West",
-        var (x, y) when x == 0 && y != h => "South",
-    };
+    public string GetDir() => steps == 0 ? "East" : list[steps % len].Dir;
 }
