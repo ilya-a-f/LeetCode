@@ -1,6 +1,6 @@
 public class Robot
 {
-    int steps, k;
+    int steps, mod;
     List<(int[] Pos, string Dir)> positions;
 
     public Robot(int width, int height)
@@ -8,20 +8,20 @@ public class Robot
         var w = width - 1;
         var h = height - 1;
 
-        k = (h + w) * 2;
-        positions = new(k + 1);
+        mod = (h + w) * 2;
+        positions = new(mod + 1);
 
-        for (var i = 1; i <= w; i++)
-            positions.Add(([i, 0], "East"));
+        for (var x = 1; x <= w; x++)
+            positions.Add(([x, 0], "East"));
 
-        for (var i = 1; i <= h; i++)
-            positions.Add(([w, i], "North"));
+        for (var y = 1; y <= h; y++)
+            positions.Add(([w, y], "North"));
 
-        for (var i = w - 1; i >= 0; i--)
-            positions.Add(([i, h], "West"));
+        for (var x = w - 1; x >= 0; x--)
+            positions.Add(([x, h], "West"));
 
-        for (var i = h - 1; i >= 0; i--)
-            positions.Add(([0, i], "South"));
+        for (var y = h - 1; y >= 0; y--)
+            positions.Add(([0, y], "South"));
 
         positions.Insert(0, positions[^1]);
         positions.RemoveAt(positions.Count - 1);
@@ -29,7 +29,7 @@ public class Robot
 
     public void Step(int num) => steps += num;
 
-    public int[] GetPos() => positions[steps % k].Pos;
+    public int[] GetPos() => positions[steps % mod].Pos;
 
-    public string GetDir() => steps == 0 ? "East" : positions[steps % k].Dir;
+    public string GetDir() => steps == 0 ? "East" : positions[steps % mod].Dir;
 }
