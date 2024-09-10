@@ -9,7 +9,7 @@ public class Robot
         var h = height - 1;
 
         k = (h + w) * 2;
-        positions = new();
+        positions = new(k + 1);
 
         for (var i = 1; i <= w; i++)
             positions.Add(new ([i, 0], "East"));
