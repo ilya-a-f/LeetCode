@@ -7,23 +7,23 @@ public class Solution
 
         while (poly1 != null || poly2 != null)
         {
-            var power = int.MinValue;
-            var coeff = int.MinValue;
+            var coeff = 0;
+            var power = 0;
 
-            if (poly1 != null && poly2 != null && poly1.power == poly2.power)
+            if (poly1?.power == poly2?.power)
             {
                 coeff = poly1.coefficient + poly2.coefficient;
                 power = poly1.power;
                 poly1 = poly1.next;
                 poly2 = poly2.next;
             }
-            else if (poly2 == null || poly1?.power > poly2?.power)
+            else if (poly1?.power > poly2?.power || poly2 == null)
             {
                 coeff = poly1.coefficient;
                 power = poly1.power;
                 poly1 = poly1.next;
             }
-            else if (poly1 == null || poly1?.power < poly2?.power)
+            else if (poly1?.power < poly2?.power || poly1 == null)
             {
                 coeff = poly2.coefficient;
                 power = poly2.power;
@@ -37,6 +37,6 @@ public class Solution
             }
         }
 
-        return result;        
+        return result;
     }
 }
