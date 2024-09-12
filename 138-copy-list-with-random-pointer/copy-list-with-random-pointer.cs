@@ -13,7 +13,11 @@ public class Solution
 
         return GetNode(head);
 
-        Node GetNode(Node node) => node == null ? null :
-            map[node] = map.GetValueOrDefault(node) ?? new(node.val);
+        Node GetNode(Node node) => node switch
+        {
+            null => null,
+            var _ when map.TryGetValue(node, out var copy) => copy,
+            _ => map[node] = new(node.val),
+        };
     }
 }
