@@ -6,18 +6,18 @@ public class Solution
 
         for (var node = head; node != null; node = node.next)
         {
-            var copy = GetNode(node);
-            copy.next = GetNode(node.next);
-            copy.random = GetNode(node.random);
+            var copy = GetNodeCopy(node);
+            copy.next = GetNodeCopy(node.next);
+            copy.random = GetNodeCopy(node.random);
         }
 
-        return GetNode(head);
+        return GetNodeCopy(head);
 
-        Node GetNode(Node node) => node switch
+        Node GetNodeCopy(Node node) => node switch
         {
             null => null,
-            var _ when map.TryGetValue(node, out var copy) => copy,
-            _ => map[node] = new(node.val),
+            _ when map.TryGetValue(node, out var copy) => copy,
+            _ => map[node] = new Node(node.val),
         };
     }
 }
