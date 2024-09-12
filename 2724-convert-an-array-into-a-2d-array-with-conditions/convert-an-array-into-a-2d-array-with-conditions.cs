@@ -7,10 +7,10 @@ public class Solution
 
         foreach (var num in nums)
         {
-            if (++freq[num] > result.Count)
+            if (freq[num] == result.Count)
                 result.Add(new List<int>());
 
-            result[freq[num] - 1].Add(num);
+            result[freq[num]++].Add(num);
         }
 
         return result;
