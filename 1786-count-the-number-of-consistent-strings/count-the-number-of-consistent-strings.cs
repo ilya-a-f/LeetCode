@@ -2,23 +2,24 @@ public class Solution
 {
     public int CountConsistentStrings(string allowed, string[] words)
     {
-        var count = 0;
-        var mask = ~Chars(allowed);
+        var chars = 0;
+        var count = words.Length;
+
+        foreach (var c in allowed)
+            chars |= 1 << c;
+
+        Console.WriteLine(Convert.ToString(chars, 2));
 
         foreach (var word in words)
-            if ((Chars(word) & mask) == 0)
-                count += 1;
+        foreach (var c in word)
+        {
+            if (((1 << c) & ~chars) != 0)
+            {
+                count -= 1;
+                break;
+            }
+        }
 
         return count;
-
-        int Chars(string s)
-        {
-            var chars = 0;
-
-            foreach (var c in s)
-                chars |= 1 << c;
-
-            return chars;
-        }
     }
 }
