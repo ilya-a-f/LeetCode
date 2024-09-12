@@ -2,13 +2,16 @@ public class Solution
 {
     public ListNode FrequenciesOfElements(ListNode head)
     {
-        var freq = new Dictionary<int, int>();        
+        var result = null as ListNode;
+        var dict = new Dictionary<int, ListNode>();
+
         for (var node = head; node != null; node = node.next)
-            freq[node.val] = freq.GetValueOrDefault(node.val) + 1;
-        
-        ListNode result = null;
-        foreach (var (val, fr) in freq)
-            result = new ListNode(fr, result);
+        {
+            if (!dict.TryGetValue(node.val, out var freq))
+                result = dict[node.val] = freq = new(0, result);
+
+            freq.val += 1;
+        }            
 
         return result;
     }
