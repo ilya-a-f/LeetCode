@@ -8,7 +8,7 @@ public class Solution
         for (var node = head; node != null; node = node.next)
         {
             if (!dict.TryGetValue(node.val, out var freq))
-                freq = dict[node.val] = result = new(0, result);
+                dict[node.val] = freq = result = new(0, result);
 
             freq.val += 1;
         }
