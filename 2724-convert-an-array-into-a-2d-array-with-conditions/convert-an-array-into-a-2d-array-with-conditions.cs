@@ -2,13 +2,11 @@ public class Solution
 {
     public IList<IList<int>> FindMatrix(int[] nums)
     {
-        var dict = new Dictionary<int, int>();
+        Span<int> dict = stackalloc int[nums.Length + 1];
         var result = new List<IList<int>>();
 
         foreach (var num in nums)
         {
-            dict.TryAdd(num, 0);
-
             if (++dict[num] > result.Count)
                 result.Add(new List<int>());
 
