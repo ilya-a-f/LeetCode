@@ -2,11 +2,13 @@ public class Solution
 {
     public int CountConsistentStrings(string allowed, string[] words)
     {
-        var mask = ~Chars(allowed);
         var count = 0;
+        var mask = ~Chars(allowed);
+
         foreach (var word in words)
-            count += (Chars(word) & mask) == 0 ? 1 : 0;
-        
+            if ((Chars(word) & mask) == 0)
+                count += 1;
+
         return count;
 
         int Chars(string s)
@@ -15,7 +17,7 @@ public class Solution
 
             foreach (var c in s)
                 chars |= 1 << c;
-            
+
             return chars;
         }
     }
