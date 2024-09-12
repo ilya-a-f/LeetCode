@@ -2,15 +2,15 @@ public class Solution
 {
     public IList<IList<int>> FindMatrix(int[] nums)
     {
-        var dict = new int[nums.Length + 1];
+        var freq = new int[nums.Length + 1];
         var result = new List<IList<int>>();
 
         foreach (var num in nums)
         {
-            if (++dict[num] > result.Count)
+            if (++freq[num] > result.Count)
                 result.Add(new List<int>());
 
-            result[dict[num] - 1].Add(num);
+            result[freq[num] - 1].Add(num);
         }
 
         return result;
