@@ -2,7 +2,7 @@ public class Solution
 {
     public IList<IList<int>> FindMatrix(int[] nums)
     {
-        Span<int> dict = stackalloc int[nums.Length + 1];
+        var dict = new int[nums.Length + 1];
         var result = new List<IList<int>>();
 
         foreach (var num in nums)
