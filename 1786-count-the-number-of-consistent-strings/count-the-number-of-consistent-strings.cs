@@ -9,9 +9,9 @@ public class Solution
             chars |= 1 << c;
 
         foreach (var word in words)
-        foreach (var c in word)
+        foreach (var @char in word)
         {
-            if (((1 << c) & ~chars) != 0)
+            if (((1 << @char) & ~chars) != 0)
             {
                 count -= 1;
                 break;
