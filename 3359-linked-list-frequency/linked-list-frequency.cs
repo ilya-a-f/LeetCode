@@ -7,10 +7,10 @@ public class Solution
 
         for (var node = head; node != null; node = node.next)
         {
-            if (!dict.ContainsKey(node.val))
-                dict[node.val] = result = new(0, result);
+            if (!dict.TryGetValue(node.val, out var freq))
+                freq = dict[node.val] = result = new(0, result);
 
-            dict[node.val].val += 1;
+            freq.val += 1;
         }
 
         return result;
