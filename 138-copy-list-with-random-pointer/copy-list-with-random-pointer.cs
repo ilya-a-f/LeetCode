@@ -12,7 +12,7 @@ public class Solution
 
             if (!map.ContainsKey(node))
             {
-                map[node] = new(node.val);
+                map[node] = new Node(node.val);
                 map[node].next = CopyNode(node.next);
                 map[node].random = CopyNode(node.random);
             }
