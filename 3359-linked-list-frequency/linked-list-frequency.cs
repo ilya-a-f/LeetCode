@@ -7,13 +7,8 @@ public class Solution
             freq[node.val] = freq.GetValueOrDefault(node.val) + 1;
         
         ListNode result = null;
-        ref var current = ref result;
-
-        foreach (var (v, f) in freq)
-        {
-            current = new(f);
-            current = ref current.next;
-        }
+        foreach (var (val, fr) in freq)
+            result = new ListNode(fr, result);
 
         return result;
     }
