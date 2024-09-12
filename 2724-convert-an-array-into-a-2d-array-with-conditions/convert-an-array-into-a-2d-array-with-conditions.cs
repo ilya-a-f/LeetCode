@@ -4,18 +4,16 @@ public class Solution
     {
         var dict = new Dictionary<int, int>();
         var result = new List<IList<int>>();
-        
+
         foreach (var num in nums)
         {
-            if (dict.TryGetValue(num, out var row))
-                row = dict[num] += 1;
-            else
-                row = dict[num] = 0;
+            dict.TryAdd(num, 0);
+            var row = dict[num] += 1;
 
-            if (result.Count == row)
+            if (result.Count < row)
                 result.Add(new List<int>());
-            
-            result[row].Add(num);
+
+            result[row - 1].Add(num);
         }
 
         return result;
