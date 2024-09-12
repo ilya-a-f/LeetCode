@@ -11,7 +11,7 @@ public class Solution
         foreach (var word in words)
         foreach (var @char in word)
         {
-            if ((1 << @char & ~chars) != 0)
+            if ((~chars & 1 << @char) != 0)
             {
                 count -= 1;
                 break;
