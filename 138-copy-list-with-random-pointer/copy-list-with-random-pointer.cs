@@ -3,21 +3,17 @@ public class Solution
     public Node CopyRandomList(Node head)
     {
         var map = new Dictionary<Node, Node>();
-        return CopyNode(head);
 
-        Node CopyNode(Node node)
+        for (var node = head; node != null; node = node.next)
         {
-            if (node == null)
-                return null;
-
-            if (!map.ContainsKey(node))
-            {
-                map[node] = new Node(node.val);
-                map[node].next = CopyNode(node.next);
-                map[node].random = CopyNode(node.random);
-            }
-            
-            return map[node];
+            var copy = GetNode(node);
+            copy.next = GetNode(node.next);
+            copy.random = GetNode(node.random);
         }
+
+        return GetNode(head);
+
+        Node GetNode(Node node) => node == null ? null :
+            map[node] = map.GetValueOrDefault(node) ?? new(node.val);
     }
 }
