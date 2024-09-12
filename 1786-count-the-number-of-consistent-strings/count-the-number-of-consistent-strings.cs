@@ -4,6 +4,15 @@ public class Solution
     {
         var mask = ~Chars(allowed);
         return words.Count(word => (Chars(word) & mask) == 0);
-        int Chars(string s) => s.Aggregate(0, (a, c) => a | 1 << c);
+
+        int Chars(string s)
+        {
+            var chars = 0;
+
+            foreach (var c in s)
+                chars |= 1 << c;
+            
+            return chars;
+        }
     }
 }
