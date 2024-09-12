@@ -3,7 +3,11 @@ public class Solution
     public int CountConsistentStrings(string allowed, string[] words)
     {
         var mask = ~Chars(allowed);
-        return words.Count(word => (Chars(word) & mask) == 0);
+        var count = 0;
+        foreach (var word in words)
+            count += (Chars(word) & mask) == 0 ? 1 : 0;
+        
+        return count;
 
         int Chars(string s)
         {
