@@ -8,12 +8,11 @@ public class Solution
         foreach (var num in nums)
         {
             dict.TryAdd(num, 0);
-            var row = dict[num] += 1;
 
-            if (result.Count < row)
+            if (++dict[num] > result.Count)
                 result.Add(new List<int>());
 
-            result[row - 1].Add(num);
+            result[dict[num] - 1].Add(num);
         }
 
         return result;
