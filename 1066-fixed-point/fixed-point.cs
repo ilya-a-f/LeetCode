@@ -15,6 +15,6 @@ public class Solution
                 right = mid;
         }
 
-        return left < arr.Length && arr[left] == left ? left : -1;
+        return arr.ElementAtOrDefault(left) == left ? left : -1;
     }
 }
