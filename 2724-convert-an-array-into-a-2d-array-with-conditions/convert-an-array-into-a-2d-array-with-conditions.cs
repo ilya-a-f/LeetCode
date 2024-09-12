@@ -2,24 +2,20 @@ public class Solution
 {
     public IList<IList<int>> FindMatrix(int[] nums)
     {
+        var dict = new Dictionary<int, int>();
         var result = new List<IList<int>>();
         
         foreach (var num in nums)
         {
-            var added = false;
+            if (dict.TryGetValue(num, out var row))
+                row = dict[num] += 1;
+            else
+                row = dict[num] = 0;
 
-            foreach (var row in result)
-            {
-                if (!row.Contains(num))
-                {
-                    row.Add(num);
-                    added = true;
-                    break;
-                }
-            }
+            if (result.Count == row)
+                result.Add(new List<int>());
             
-            if (!added)
-                result.Add(new List<int>([num]));
+            result[row].Add(num);
         }
 
         return result;
