@@ -8,8 +8,6 @@ public class Solution
         foreach (var c in allowed)
             chars |= 1 << c;
 
-        Console.WriteLine(Convert.ToString(chars, 2));
-
         foreach (var word in words)
         foreach (var c in word)
         {
