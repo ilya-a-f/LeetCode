@@ -2,20 +2,26 @@ public class Solution
 {
     public IList<IList<int>> FindMatrix(int[] nums)
     {
-        var rows = new List<HashSet<int>>();
+        var result = new List<IList<int>>();
         
         foreach (var num in nums)
         {
             var added = false;
 
-            foreach (var row in rows)
-                if (added = row.Add(num))
+            foreach (var row in result)
+            {
+                if (!row.Contains(num))
+                {
+                    row.Add(num);
+                    added = true;
                     break;
+                }
+            }
             
             if (!added)
-                rows.Add(new([num]));
+                result.Add(new List<int>([num]));
         }
 
-        return rows.Select(s => s.ToList()).ToList<IList<int>>();
+        return result;
     }
 }
