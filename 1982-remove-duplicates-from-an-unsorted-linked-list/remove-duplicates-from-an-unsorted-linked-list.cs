@@ -2,30 +2,21 @@ public class Solution
 {
     public ListNode DeleteDuplicatesUnsorted(ListNode head)
     {
+        // 1st pass
         var toDelete = new Dictionary<int, bool>();
-
-        foreach (var node in Enumerate(head))
+        for (var node = head; node != null; node = node.next)
             toDelete[node.val] = toDelete.ContainsKey(node.val);
-        
-        ref var current = ref head;
-        while (current != null)
-        {
-            if (toDelete[current.val])
-                current = current.next;
-            else
-                current = ref current.next;
-        }
-        
-        return head;
 
-        IEnumerable<ListNode> Enumerate(ListNode node)
+        // 2nd pass
+        ref var curr = ref head;
+        while (curr != null)
         {
-            while (node != null)
-            {
-                var next = node.next;
-                yield return node;
-                node = next;
-            }
+            if (toDelete[curr.val])
+                curr = curr.next;
+            else
+                curr = ref curr.next;
         }
+
+        return head;
     }
 }
