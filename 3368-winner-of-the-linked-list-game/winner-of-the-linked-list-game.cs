@@ -1,7 +1,7 @@
 public class Solution
 {
     public string GameResult(ListNode head) =>
-        Values(head).Chunk(2).Sum(c => c[0] > c[1] ? +1 : -1) switch
+        Values(head).Chunk(2).Sum(c => Math.Sign(c[0] - c[1])) switch
         {
             > 0 => "Even",
             < 0 => "Odd",
