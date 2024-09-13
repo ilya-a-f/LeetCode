@@ -2,8 +2,8 @@ public class Solution
 {
     public int[] XorQueries(int[] arr, int[][] queries)
     {
-        var xor = 0;
-        var pre = Array.ConvertAll(arr, a => xor ^= a);
-        return Array.ConvertAll(queries, q => arr[q[0]] ^ pre[q[0]] ^ pre[q[1]]);
+        var acc = 0;
+        var xor = Array.ConvertAll(arr, a => acc ^= a);
+        return [..queries.Select(q => arr[q[0]] ^ xor[q[0]] ^ xor[q[1]])];
     }
 }
