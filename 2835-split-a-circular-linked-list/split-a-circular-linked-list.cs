@@ -2,29 +2,26 @@ public class Solution
 {
     public ListNode[] SplitCircularLinkedList(ListNode list)
     {
-        var count = 0;
+        var index = 0;
+        var slow = list;
+        var fast = list;
 
-        foreach (var node in Enumerate(list))
+        while (fast.next != list)
         {
-            count++;
+            if (int.IsEvenInteger(++index))
+                slow = slow.next;
 
-            if (node.next == list)
-                break;
+            fast = fast.next;
         }
+
+        //Console.WriteLine(slow.val + " " + fast.val);
+
         
-        var half = (count + 1) / 2;
-        var tail = Enumerate(list).ElementAt(half - 1);
-        var last = Enumerate(list).ElementAt(count - 1);
-        var head2 = tail.next;
-        tail.next = list;
-        last.next = head2;
+        var head1 = list;
+        var head2 = slow.next;
+        slow.next = head1;
+        fast.next = head2;
 
-        return [list, head2];
-
-        IEnumerable<ListNode> Enumerate(ListNode head)
-        {
-            for (var node = head; node != null; node = node.next)
-                yield return node;
-        }        
+        return [head1, head2];
     }
 }
