@@ -1,16 +1,20 @@
 public class Solution
 {
-    public string GameResult(ListNode head) =>
-        Values(head).Chunk(2).Sum(c => c[0] > c[1] ? +1 : -1) switch
+    public string GameResult(ListNode head)
+    {
+        var result = 0;
+
+        while (head != null)
+        {
+            result += head.val > head.next.val ? +1 : -1;
+            head = head.next.next;
+        }
+
+        return result switch
         {
             > 0 => "Even",
             < 0 => "Odd",
               _ => "Tie",
         };
-
-    private IEnumerable<int> Values(ListNode head)
-    {
-        for (var node = head; node != null; node = node.next)
-            yield return node.val;
     }
 }
