@@ -4,10 +4,11 @@ public class Solution
     {
         var score = 0;
 
-        while (head != null)
+        for (var even = head; even != null;)
         {
-            score += head.val > head.next.val ? +1 : -1;
-            head = head.next.next;
+            var odd = even.next;
+            score += even.val > odd.val ? +1 : -1;
+            even = odd.next;
         }
 
         return score switch
