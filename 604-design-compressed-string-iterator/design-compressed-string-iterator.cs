@@ -7,21 +7,22 @@ public class StringIterator
 
     public StringIterator(string compressedString)
     {
-        enumerator = Decode(compressedString).GetEnumerator();
+        enumerator = Decoder().GetEnumerator();
         hasNext = enumerator.MoveNext();
-    }
 
-    private IEnumerable<char> Decode(string compressedString)
-    {
-        var regex = new Regex(@"(?<chr>\w)(?<num>\d+)");
-
-        foreach (Match match in regex.Matches(compressedString))
+        IEnumerable<char> Decoder()
         {
-            var chr = match.Groups["chr"].Value[0];
-            var num = int.Parse(match.Groups["num"].Value);
+            var regex = new Regex(@"(?<chr>\w)(?<cnt>\d+)");
 
-            for (var i = 0; i < num; i++)
-                yield return chr;
+            foreach (Match match in regex.Matches(compressedString))
+            {
+                var chr = match.Groups["chr"].Value;
+                var cnt = match.Groups["cnt"].Value;
+                var num = int.Parse(cnt);
+
+                for (var i = 0; i < num; i++)
+                    yield return chr[0];
+            }
         }
     }
     
@@ -39,10 +40,3 @@ public class StringIterator
     
     public bool HasNext() => hasNext;
 }
-
-/**
- * Your StringIterator object will be instantiated and called as such:
- * StringIterator obj = new StringIterator(compressedString);
- * char param_1 = obj.Next();
- * bool param_2 = obj.HasNext();
- */
