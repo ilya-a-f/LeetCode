@@ -2,16 +2,16 @@ public class Solution
 {
     public ListNode[] SplitCircularLinkedList(ListNode list)
     {
-        var count = 1;
+        var len = 1;
         var fast = list;
         var slow = list;
 
         while (fast.next != list)
         {
-            count += 1;
+            len += 1;
             fast = fast.next;
 
-            if (int.IsOddInteger(count))
+            if (int.IsOddInteger(len))
                 slow = slow.next;
         }
 
