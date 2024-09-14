@@ -2,26 +2,19 @@ public class Solution
 {
     public int LongestSubarray(int[] nums)
     {
-        var result = 0;
-        var current = 0;
-        var max = int.MinValue;
+        int max = int.MinValue;
+        int result = 0, current = 0;
 
         foreach (var num in nums)
         {
             if (max < num)
             {
                 max = num;
-                result = current = 1;
+                result = current = 0;
             }
-            else if (max == num)
-            {
-                current += 1;
-                result = Math.Max(result, current);
-            }
-            else
-            {
-                current = 0;
-            }
+
+            current = max == num ? current += 1 : 0;
+            result = Math.Max(result, current);
         }
 
         return result;
