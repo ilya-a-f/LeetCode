@@ -2,11 +2,11 @@ public class Solution
 {
     public IList<int> TransformArray(int[] arr)
     {
-        var flag = true;
+        var changed = true;
 
-        while (flag)
+        while (changed)
         {
-            flag = false;
+            changed = false;
             var prev = arr[0];
 
             for (var i = 1; i < arr.Length - 1; i++)
@@ -16,12 +16,13 @@ public class Solution
                 if (arr[i] < prev && arr[i] < arr[i + 1])
                 {
                     arr[i]++;
-                    flag = true;
+                    changed = true;
                 }
-                else if (arr[i] > prev && arr[i] > arr[i + 1])
+                
+                if (arr[i] > prev && arr[i] > arr[i + 1])
                 {
                     arr[i]--;
-                    flag = true;
+                    changed = true;
                 }
 
                 prev = curr;
