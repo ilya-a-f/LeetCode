@@ -34,8 +34,8 @@ public class StringIterator
             hasNext = enumerator.MoveNext();
             return chr;
         }
-
-        return ' ';
+        else
+            return ' ';
     }
     
     public bool HasNext() => hasNext;
