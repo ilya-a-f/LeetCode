@@ -2,8 +2,8 @@ public class Solution
 {
     public int LongestSubarray(int[] nums)
     {
-        var count = 0;
-        var max = nums.Max();
-        return nums.Max(num => num == max ? count += 1 : count = 0);
+        var c = 0;
+        var m = nums.Max();
+        return nums.Max(n => n == m ? c += 1 : c = 0);
     }
 }
