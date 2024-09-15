@@ -5,8 +5,7 @@ public class Solution
 
     public int NumberOfDays(int year, int month)
     {
-        return (month == 2 && IsLeap()) ? 29 : numberOfdays[month - 1];
-
         bool IsLeap() => year % 4 == 0 && year % 100 != 0 || year % 400 == 0;
+        return numberOfdays[month - 1] + (month == 2 && IsLeap() ? 1 : 0);
     }
 }
