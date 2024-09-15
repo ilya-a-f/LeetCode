@@ -4,10 +4,7 @@ public class Solution
 
     public int NumberOfDays(int year, int month)
     {
-        if (month == 2 &&
-            year % 4 == 0 && year % 100 != 0 || year % 400 == 0)
-            return 29;
-
-        return numberOfdays[month - 1];
+        var isLeap = year % 4 == 0 && year % 100 != 0 || year % 400 == 0;
+        return (month == 2 && isLeap) ? 29 : numberOfdays[month - 1];
     }
 }
