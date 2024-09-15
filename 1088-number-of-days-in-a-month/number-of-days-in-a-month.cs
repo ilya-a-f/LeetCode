@@ -1,12 +1,13 @@
 public class Solution
 {
-    static int[] days = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+    static int[] numberOfdays = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
 
     public int NumberOfDays(int year, int month)
     {
-        if (month == 2 && year % 4 == 0 && (year % 100 != 0 || year % 400 == 0))
+        if (month == 2 &&
+            year % 4 == 0 && year % 100 != 0 || year % 400 == 0)
             return 29;
 
-        return days[month - 1];
+        return numberOfdays[month - 1];
     }
 }
