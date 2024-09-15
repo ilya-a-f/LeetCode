@@ -1,6 +1,6 @@
 public class Solution
 {
-    static readonly IReadOnlyList<int> numberOfdays =
+    private static readonly IReadOnlyList<int> numberOfdays =
         [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
     public int NumberOfDays(int year, int month)
