@@ -1,23 +1,22 @@
 public class MovingAverage
 {
-    int size = 0;
-    double sum = 0;
-    Queue<int> values = new();
+    int size;
+    double sum;
+    Queue<int> window;
 
     public MovingAverage(int size)
     {
         this.size = size;
-        values.EnsureCapacity(size);
+        this.window = new(size);
     }
-    
+
     public double Next(int val)
     {
+        if (window.Count == size)
+            sum -= window.Dequeue();
+
         sum += val;
-        values.Enqueue(val);
-        
-        if (values.Count > size)
-            sum -= values.Dequeue();
-        
-        return sum / values.Count;        
+        window.Enqueue(val);
+        return sum / window.Count;
     }
 }
