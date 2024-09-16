@@ -14,6 +14,10 @@ public class Solution
 
         return result;
 
-        int Minutes(string t) => int.Parse(t[0..2]) * 60 + int.Parse(t[3..5]);
+        int Minutes(string s)
+        {
+            var t = s.AsSpan();
+            return int.Parse(t[0..2]) * 60 + int.Parse(t[3..5]);
+        }
     }
 }
