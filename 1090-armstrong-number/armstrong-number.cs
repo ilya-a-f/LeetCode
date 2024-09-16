@@ -2,16 +2,12 @@ public class Solution
 {
     public bool IsArmstrong(int n)
     {
-        double sum = 0;
-        double num = n;
+        var s = 0d;
         var k = (int)Math.Log10(n) + 1;
 
-        while (n > 0)
-        {
-            (n, var d) = int.DivRem(n, 10);
-            sum += Math.Pow(d, k);
-        }
+        for (var i = n; i > 0; i /= 10)
+            s += Math.Pow(i % 10, k);
 
-        return sum == num;
+        return s == n;
     }
 }
