@@ -2,14 +2,14 @@ public class Solution
 {
     public int FindMinDifference(IList<string> timePoints)
     {
-        var result = int.MaxValue;
         var sorted = timePoints.Select(Minutes).Order().ToList();
-        var prev = sorted[^1] - 24 * 60;
+        var before = sorted[^1] - 24 * 60;
+        var result = int.MaxValue;
 
-        foreach (var time in sorted)
+        foreach (var now in sorted)
         {
-            result = Math.Min(result, time - prev);
-            prev = time;
+            result = Math.Min(result, now - before);
+            before = now;
         }
 
         return result;
