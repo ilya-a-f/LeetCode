@@ -4,11 +4,7 @@ public class Solution
     {
         var common = new HashSet<string>();
         var result = new HashSet<string>();
-        Process(s1);
-        Process(s2);
-        return [..result];
-
-        void Process(string s)
+        var process = (string s) =>
         {
             foreach (var word in s.Split())
             {
@@ -17,6 +13,10 @@ public class Solution
                 else
                     result.Remove(word);
             }
-        }
+        };
+
+        process(s1);
+        process(s2);
+        return [..result];
     }
 }
