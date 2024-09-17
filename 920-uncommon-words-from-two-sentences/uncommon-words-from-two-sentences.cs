@@ -11,7 +11,12 @@ public class Solution
         void Process(string s)
         {
             foreach (var word in s.Split())
-                _ = common.Add(word) ? uncommon.Add(word) : uncommon.Remove(word);
+            {
+                if (common.Add(word))
+                    uncommon.Add(word);
+                else
+                    uncommon.Remove(word);
+            }
         }
     }
 }
