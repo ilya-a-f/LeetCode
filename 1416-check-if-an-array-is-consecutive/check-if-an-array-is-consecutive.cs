@@ -20,6 +20,10 @@ public class Solution
             nums[idx] += mark;
         }
 
+        foreach (ref var num in nums.AsSpan())
+            if (num >= mark)
+                num -= mark;
+
         return result;
     }
 }
