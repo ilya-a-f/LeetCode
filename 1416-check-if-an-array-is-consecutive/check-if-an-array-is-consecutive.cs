@@ -21,11 +21,12 @@ public class Solution
             nums[idx] |= marked;
         }
 
-/*
+
         foreach (ref var num in nums.AsSpan())
-            if (num >= mark)
-                num -= mark;
-*/
+            num &= unmark;
+
+        //Console.WriteLine(string.Join(",", nums));
+
 
         return result;
     }
