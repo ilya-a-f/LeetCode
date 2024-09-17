@@ -2,17 +2,16 @@ public class Solution
 {
     public string[] UncommonFromSentences(string s1, string s2)
     {
-        var result = new HashSet<string>();
-        var common = new Dictionary<string, bool>();
+        var common = new HashSet<string>();
+        var uncommon = new HashSet<string>();
         Process(s1);
         Process(s2);
-        return [..result];
+        return [..uncommon];
 
         void Process(string s)
         {
             foreach (var word in s.Split())
-                common[word] = common.ContainsKey(word) ?
-                    result.Remove(word) : result.Add(word);
+                _ = common.Add(word) ? uncommon.Add(word) : uncommon.Remove(word);
         }
     }
 }
