@@ -1,30 +1,25 @@
 public class Solution
 {
-    const int mark = 1_000_000_000;
-
     public bool IsConsecutive(int[] nums)
     {
-        var result = true;
         var min = nums.Min();
+        var max = nums.Max();
+
+        if (max - min + 1 != nums.Length)
+            return false;
+
+        var marked = new bool[nums.Length];
 
         foreach (var num in nums)
         {
-            var idx = num - (num >= mark ? mark : 0) - min;
+            var idx = num - min;
 
-            if (idx >= nums.Length || nums[idx] >= mark)
-            {
-                result = false;
-                break;
-            }
+            if (idx >= nums.Length || marked[idx])
+                return false;
 
-            nums[idx] += mark;
+            marked[idx] = true;
         }
 
-        // restore array
-        foreach (ref var num in nums.AsSpan())
-            if (num >= mark)
-                num -= mark;
-
-        return result;
+        return true;
     }
 }
