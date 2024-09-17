@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int mark = 1_000_000_000;
+    const int mark = 1_000_000;
 
     public bool IsConsecutive(int[] nums)
     {
