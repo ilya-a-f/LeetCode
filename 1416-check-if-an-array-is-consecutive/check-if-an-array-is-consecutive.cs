@@ -12,12 +12,10 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var idx = num - min;
-
-            if (idx >= nums.Length || marked[idx])
+            if (marked[num - min])
                 return false;
-
-            marked[idx] = true;
+            else
+                marked[num - min] = true;
         }
 
         return true;
