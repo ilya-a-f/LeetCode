@@ -5,10 +5,7 @@ public class Solution
     public bool IsConsecutive(int[] nums)
     {
         var result = true;
-        var min = int.MaxValue;
-        foreach (var num in nums)
-            if (min > num)
-                min = num;
+        var min = nums.Min();
 
         foreach (var num in nums)
         {
@@ -23,12 +20,10 @@ public class Solution
             nums[idx] += mark;
         }
 
-        /*
         // restore array
         foreach (ref var num in nums.AsSpan())
             if (num >= mark)
                 num -= mark;
-        */
 
         return result;
     }
