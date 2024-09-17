@@ -9,7 +9,7 @@ public class Solution
             var idx = num >= 1_000_000 ? num - 1_000_000 : num;
             idx -= min;
 
-            if (idx < 0 || idx >= nums.Length)
+            if (idx < 0 || idx >= nums.Length || nums[idx] >= 1_000_000)
                 return false;
             else
                 nums[idx] += 1_000_000;
