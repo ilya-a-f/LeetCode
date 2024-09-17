@@ -16,8 +16,8 @@ public class Solution
             nums[idx] += 1_000_000;
         }
 
-        foreach (ref var num in nums.AsSpan())
-            num -= 1_000_000;
+        for (var i = 0; i < nums.Length; i++)
+            nums[i] -= 1_000_000;
 
         return true;
     }
