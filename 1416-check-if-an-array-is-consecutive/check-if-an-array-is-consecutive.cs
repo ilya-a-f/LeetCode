@@ -20,8 +20,8 @@ public class Solution
         {
             if (marked[num - min])
                 return false;
-            else
-                marked[num - min] = true;
+
+            marked[num - min] = true;
         }
 
         return true;
