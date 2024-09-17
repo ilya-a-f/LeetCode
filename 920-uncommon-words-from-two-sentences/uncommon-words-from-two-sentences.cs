@@ -4,11 +4,15 @@ public class Solution
     {
         var result = new HashSet<string>();
         var common = new Dictionary<string, bool>();
-
-        foreach (var word in s1.Split().Concat(s2.Split()))
-            common[word] = common.ContainsKey(word) ?
-                result.Remove(word) : result.Add(word);
-
+        Process(s1);
+        Process(s2);
         return [..result];
+
+        void Process(string s)
+        {
+            foreach (var word in s.Split())
+                common[word] = common.ContainsKey(word) ?
+                    result.Remove(word) : result.Add(word);
+        }
     }
 }
