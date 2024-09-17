@@ -14,7 +14,7 @@ public class Solution
         if (max - min + 1 != nums.Length)
             return false;
 
-        var marked = new bool[nums.Length];
+        var marked = new BitArray(nums.Length);
 
         foreach (var num in nums)
         {
