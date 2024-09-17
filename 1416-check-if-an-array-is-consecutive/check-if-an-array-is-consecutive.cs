@@ -4,6 +4,6 @@ public class Solution
     {
         Array.Sort(nums);
         var prev = nums[0];
-        return Array.TrueForAll(nums, n => prev++ == n);
+        return Array.TrueForAll(nums, n => n == prev++);
     }
 }
