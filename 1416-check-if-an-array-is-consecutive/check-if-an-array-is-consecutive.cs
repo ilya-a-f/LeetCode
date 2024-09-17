@@ -8,17 +8,13 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var idx = num >= mark ? num - mark : num;
-            idx -= min;
+            var idx = (num >= mark ? num - mark : num) - min;
 
             if (idx < 0 || idx >= nums.Length || nums[idx] >= mark)
                 return false;
-            
+
             nums[idx] += mark;
         }
-
-        for (var i = 0; i < nums.Length; i++)
-            nums[i] -= 1_000_000;
 
         return true;
     }
