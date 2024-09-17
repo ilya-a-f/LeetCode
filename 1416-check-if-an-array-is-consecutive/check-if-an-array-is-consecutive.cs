@@ -4,6 +4,7 @@ public class Solution
 
     public bool IsConsecutive(int[] nums)
     {
+        var result = true;
         var min = nums.Min();
 
         foreach (var num in nums)
@@ -11,11 +12,14 @@ public class Solution
             var idx = (num >= mark ? num - mark : num) - min;
 
             if (idx < 0 || idx >= nums.Length || nums[idx] >= mark)
-                return false;
+            {
+                result = false;
+                break;
+            }
 
             nums[idx] += mark;
         }
 
-        return true;
+        return result;
     }
 }
