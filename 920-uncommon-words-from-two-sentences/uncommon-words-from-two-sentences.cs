@@ -1,11 +1,16 @@
 public class Solution
 {
-    public string[] UncommonFromSentences(string s1, string s2) =>
-        Enumerable.Empty<string>()
-            .Concat(s1.Split())
-            .Concat(s2.Split())
-            .GroupBy(word => word)
-            .Where(gr => gr.Count() == 1)
-            .Select(gr => gr.Key)
-            .ToArray();
+    public string[] UncommonFromSentences(string s1, string s2)
+    {
+        var dict = new Dictionary<string, bool>();
+        var result = new HashSet<string>();
+        
+        foreach (var word in s1.Split())        
+            dict[word] = !dict.ContainsKey(word) ? result.Add(word) : result.Remove(word);
+
+        foreach (var word in s2.Split())
+            dict[word] = !dict.ContainsKey(word) ? result.Add(word) : result.Remove(word);
+
+        return [..result];
+    }
 }
