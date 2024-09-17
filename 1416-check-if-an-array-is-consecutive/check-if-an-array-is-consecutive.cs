@@ -1,9 +1,12 @@
 public class Solution
 {
+    const int mark = 1_000_000;
+
     public bool IsConsecutive(int[] nums)
     {
-        var min = nums.Min();
-        var mark = 1_000_000;
+        var min = int.MaxValue;
+        foreach (var num in nums)
+            min = Math.Min(min, num);
 
         foreach (var num in nums)
         {
@@ -13,7 +16,7 @@ public class Solution
             if (idx < 0 || idx >= nums.Length || nums[idx] >= mark)
                 return false;
             
-            nums[idx] += 1_000_000;
+            nums[idx] += mark;
         }
 
         for (var i = 0; i < nums.Length; i++)
