@@ -1,7 +1,6 @@
 public class Solution
 {
-    const int marked = 1 << 30;
-    const int unmark = ~marked;
+    const int mark = 1_000_000_000;
 
     public bool IsConsecutive(int[] nums)
     {
@@ -10,23 +9,23 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var idx = (num & unmark) - min;
+            var idx = num - (num >= mark ? mark : 0) - min;
 
-            if (idx >= nums.Length || (nums[idx] & marked) > 0)
+            if (idx >= nums.Length || nums[idx] >= mark)
             {
                 result = false;
                 break;
             }
 
-            nums[idx] |= marked;
+            nums[idx] += mark;
         }
 
-
+        /*
+        // restore array
         foreach (ref var num in nums.AsSpan())
-            num &= unmark;
-
-        //Console.WriteLine(string.Join(",", nums));
-
+            if (num >= mark)
+                num -= mark;
+        */
 
         return result;
     }
