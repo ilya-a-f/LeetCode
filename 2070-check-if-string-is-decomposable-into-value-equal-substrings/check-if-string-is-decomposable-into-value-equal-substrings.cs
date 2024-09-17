@@ -6,9 +6,9 @@ public class Solution
 
         for (var i = 0; i < s.Length;)
         {
-            if (Equals3(i))
+            if (Length3(i))
                 i += 3;
-            else if (!found2 && (found2 = Equals2(i)))
+            else if (!found2 && (found2 = Length2(i)))
                 i += 2;
             else
                 return false;
@@ -16,10 +16,10 @@ public class Solution
 
         return found2;
 
-        bool Equals2(int i) =>
+        bool Length2(int i) =>
             i + 1 < s.Length && s[i] == s[i + 1];
 
-        bool Equals3(int i) =>
+        bool Length3(int i) =>
             i + 1 < s.Length && s[i] == s[i + 1] &&
             i + 2 < s.Length && s[i] == s[i + 2];
     }
