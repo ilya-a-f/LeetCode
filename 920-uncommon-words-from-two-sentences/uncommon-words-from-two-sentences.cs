@@ -4,7 +4,7 @@ public class Solution
     {
         var common = new HashSet<string>();
         var result = new HashSet<string>();
-        Process(s1); Process(s2);
+        Process(s1 + " " + s2);
         return result.ToArray();
 
         void Process(string s)
