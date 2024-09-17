@@ -4,10 +4,11 @@ public class Solution
     {
         var common = new HashSet<string>();
         var result = new HashSet<string>();
-        Process(s1 + " " + s2);
+        UncommonFromSentence(s1);
+        UncommonFromSentence(s2);
         return result.ToArray();
 
-        void Process(string s)
+        void UncommonFromSentence(string s)
         {
             foreach (var word in s.Split())
             {
