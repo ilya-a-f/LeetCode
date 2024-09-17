@@ -5,7 +5,7 @@ public class Solution
         var min = nums.Min();
         var max = nums.Max();
 
-        if (max - min + 1 != nums.Length)
+        if (max - min + 1 > nums.Length)
             return false;
 
         var marked = new bool[nums.Length];
