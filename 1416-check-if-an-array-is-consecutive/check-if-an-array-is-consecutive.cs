@@ -3,7 +3,7 @@ public class Solution
     public bool IsConsecutive(int[] nums)
     {
         Array.Sort(nums);
-        var prev = nums[0];
-        return Array.TrueForAll(nums, n => n == prev++);
+        var next = nums[0];
+        return Array.TrueForAll(nums, n => n == next++);
     }
 }
