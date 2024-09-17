@@ -5,7 +5,10 @@ public class Solution
     public bool IsConsecutive(int[] nums)
     {
         var result = true;
-        var min = nums.Min();
+        var min = int.MaxValue;
+        foreach (var num in nums)
+            if (min > num)
+                min = num;
 
         foreach (var num in nums)
         {
