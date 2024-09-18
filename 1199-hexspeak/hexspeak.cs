@@ -8,7 +8,7 @@ public class Solution
         buffer.Replace('0', 'O');
         buffer.Replace('1', 'I');
 
-        if (buffer.ContainsAnyExcept("ABCDEFIO"))
+        if (buffer.ContainsAnyInRange('2', '9'))
             return "ERROR";
 
         return new string(buffer);
