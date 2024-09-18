@@ -5,7 +5,8 @@ public class Solution
         var start = 0;
 
         for (var i = 0; i <= nums.Length - k; i++)
-            start = (nums[i] > nums[start] ? i : start);
+            if (nums[i] > nums[start])
+                start = i;
 
         var result = new int[k];
         Array.Copy(nums, start, result, 0, k);
