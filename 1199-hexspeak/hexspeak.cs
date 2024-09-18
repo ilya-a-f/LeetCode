@@ -17,7 +17,7 @@ public class Solution
                     buffer[i] = 'I';
                     break;
 
-                case var c when '2' <= c && c <= '9':
+                case var c when c <= '9':
                     return "ERROR";
             }
         }
