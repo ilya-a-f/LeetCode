@@ -2,23 +2,23 @@ public class Solution
 {
     public int DietPlanPerformance(int[] calories, int k, int lower, int upper)
     {
-        var result = 0;
-        var total = 0;
+        var points = 0;
+        var consumed = 0;
 
         for (var i = 0; i < calories.Length; i++)
         {
-            total += calories[i];
+            consumed += calories[i];
 
             if (i - k >= 0)
-                total -= calories[i - k];
-            
-            if (i - k + 1 >= 0)
+                consumed -= calories[i - k];
+
+            if (i >= k - 1)
             {
-                result -= total < lower ? 1 : 0;
-                result += total > upper ? 1 : 0;
+                points -= consumed < lower ? 1 : 0;
+                points += consumed > upper ? 1 : 0;
             }
         }
-        
-        return result;
+
+        return points;
     }
 }
