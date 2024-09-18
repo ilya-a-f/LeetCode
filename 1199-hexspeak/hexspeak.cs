@@ -2,7 +2,7 @@ public class Solution
 {
     public string ToHexspeak(string num)
     {
-        Span<char> buffer = stackalloc char[12];
+        Span<char> buffer = stackalloc char[num.Length];
         long.Parse(num).TryFormat(buffer, out var n, "X");
 
         for (var i = 0; i < n; i++)
