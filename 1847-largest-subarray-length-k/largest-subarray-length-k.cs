@@ -5,7 +5,7 @@ public class Solution
         var start = 0;
 
         for (var i = 0; i <= nums.Length - k; i++)
-            if (nums[i] > nums[start])
+            if (nums[start] < nums[i])
                 start = i;
 
         var result = new int[k];
