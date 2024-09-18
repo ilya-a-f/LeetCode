@@ -12,11 +12,11 @@ public class Solution
                 case '0':
                     buffer[i] = 'O';
                     break;
-                
+
                 case '1':
                     buffer[i] = 'I';
                     break;
-                
+
                 case var c when '2' <= c && c <= '9':
                     return "ERROR";
             }
