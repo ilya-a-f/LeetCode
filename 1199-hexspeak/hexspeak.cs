@@ -4,13 +4,24 @@ public class Solution
     {
         Span<char> buffer = stackalloc char[12];
         long.Parse(num).TryFormat(buffer, out var n, "X");
-        buffer.Replace('0', 'O');
-        buffer.Replace('1', 'I');
-        buffer = buffer[..n];
 
-        if (buffer.ContainsAnyExcept("ABCDEFIO"))
-            return "ERROR";
+        for (var i = 0; i < n; i++)
+        {
+            switch (buffer[i])
+            {
+                case '0':
+                    buffer[i] = 'O';
+                    break;
+                
+                case '1':
+                    buffer[i] = 'I';
+                    break;
+                
+                case var c when '2' <= c && c <= '9':
+                    return "ERROR";
+            }
+        }
 
-        return new string(buffer);
+        return new string(buffer[..n]);
     }
 }
