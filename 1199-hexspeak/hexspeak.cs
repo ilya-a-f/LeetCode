@@ -2,13 +2,15 @@ public class Solution
 {
     public string ToHexspeak(string num)
     {
-        var n = long.Parse(num);
-        var s = Convert.ToString(n, 16).ToUpper();
-        s = s.Replace('0', 'O').Replace('1', 'I');
+        Span<char> buffer = stackalloc char[12];
+        long.Parse(num).TryFormat(buffer, out var n, "X");
+        buffer = buffer[..n];
+        buffer.Replace('0', 'O');
+        buffer.Replace('1', 'I');
 
-        if (s.Any(char.IsDigit))
+        if (buffer.ContainsAnyExcept("ABCDEFIO"))
             return "ERROR";
 
-        return s;
+        return new string(buffer);
     }
 }
