@@ -6,7 +6,7 @@ public class Solution
         var s = Convert.ToString(n, 16).ToUpper();
         s = s.Replace('0', 'O').Replace('1', 'I');
 
-        if (s.AsSpan().ContainsAnyExcept("ABCDEFIO"))
+        if (s.Any(char.IsDigit))
             return "ERROR";
 
         return s;
