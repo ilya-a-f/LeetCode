@@ -1,7 +1,12 @@
 public class Solution
 {
+    Dictionary<string, IList<int>> cache = new();
+
     public IList<int> DiffWaysToCompute(ReadOnlySpan<char> expression)
     {
+        if (cache.TryGetValue(new(expression), out var nums))
+            return nums;
+
         if (int.TryParse(expression, out var num))
             return [num];
 
@@ -11,11 +16,8 @@ public class Solution
         {
             if (!char.IsDigit(expression[i]))
             {
-                var res1 = DiffWaysToCompute(expression.Slice(0, i));
-                var res2 = DiffWaysToCompute(expression.Slice(i + 1));
-
-                foreach (var op1 in res1)
-                foreach (var op2 in res2)
+                foreach (var op1 in DiffWaysToCompute(expression.Slice(0, i)))
+                foreach (var op2 in DiffWaysToCompute(expression.Slice(i + 1)))
                 {
                     var res = expression[i] switch
                     {
@@ -29,6 +31,6 @@ public class Solution
             }
         }
 
-        return result;
+        return cache[new(expression)] = result;
     }
 }
