@@ -4,8 +4,19 @@ public class Solution
 
     public IList<int> DiffWaysToCompute(ReadOnlySpan<char> expression)
     {
+        var res = DiffWaysToCompute2(expression);
+        Console.WriteLine("Cache:");
+        foreach (var kv in cache)
+            Console.WriteLine($"{kv.Key} [{string.Join(',', kv.Value)}]");
+        return res;           
+    }
+
+    public IList<int> DiffWaysToCompute2(ReadOnlySpan<char> expression)
+    {
         if (cache.TryGetValue(new(expression), out var nums))
+        {
             return nums;
+        }
 
         if (int.TryParse(expression, out var num))
             return cache[new(expression)] = [num];
@@ -16,8 +27,8 @@ public class Solution
         {
             if (!char.IsDigit(expression[i]))
             {
-                foreach (var op1 in DiffWaysToCompute(expression.Slice(0, i)))
-                foreach (var op2 in DiffWaysToCompute(expression.Slice(i + 1)))
+                foreach (var op1 in DiffWaysToCompute2(expression.Slice(0, i)))
+                foreach (var op2 in DiffWaysToCompute2(expression.Slice(i + 1)))
                 {
                     var res = expression[i] switch
                     {
