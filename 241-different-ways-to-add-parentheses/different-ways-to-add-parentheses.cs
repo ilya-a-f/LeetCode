@@ -8,7 +8,7 @@ public class Solution
             return nums;
 
         if (int.TryParse(expression, out var num))
-            return [num];
+            return cache[new(expression)] = [num];
 
         var result = new List<int>();
 
