@@ -6,7 +6,9 @@ public class Solution
 
         for (var i = 0; i < expression.Length; i++)
         {
-            if ("+-*".Contains(expression[i]))
+            if (expression[i] == '+' ||
+                expression[i] == '-' ||
+                expression[i] == '*')
             {
                 foreach (var op1 in DiffWaysToCompute(expression[..i]))
                 foreach (var op2 in DiffWaysToCompute(expression[(i+1)..]))
