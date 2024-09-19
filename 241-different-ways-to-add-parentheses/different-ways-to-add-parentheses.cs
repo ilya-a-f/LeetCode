@@ -6,25 +6,20 @@ public class Solution
 
         for (var i = 0; i < expression.Length; i++)
         {
-            switch (expression[i])
+            if ("+-*".Contains(expression[i]))
             {
-                case '+':
-                    foreach (var op1 in DiffWaysToCompute(expression[..i]))
-                    foreach (var op2 in DiffWaysToCompute(expression[(i+1)..]))
-                        result.Add(op1 + op2);
-                    break;
+                foreach (var op1 in DiffWaysToCompute(expression[..i]))
+                foreach (var op2 in DiffWaysToCompute(expression[(i+1)..]))
+                {
+                    var res = expression[i] switch
+                    {
+                        '+' => op1 + op2,
+                        '-' => op1 - op2,
+                        '*' => op1 * op2,
+                    };
 
-                case '-':
-                    foreach (var op1 in DiffWaysToCompute(expression[..i]))
-                    foreach (var op2 in DiffWaysToCompute(expression[(i+1)..]))
-                        result.Add(op1 - op2);
-                    break;
-
-                case '*':
-                    foreach (var op1 in DiffWaysToCompute(expression[..i]))
-                    foreach (var op2 in DiffWaysToCompute(expression[(i+1)..]))
-                        result.Add(op1 * op2);
-                    break;
+                    result.Add(res);
+                }
             }
         }
 
