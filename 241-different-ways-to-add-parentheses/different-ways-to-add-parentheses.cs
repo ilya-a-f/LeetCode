@@ -2,6 +2,9 @@ public class Solution
 {
     public IList<int> DiffWaysToCompute(ReadOnlySpan<char> expression)
     {
+        if (int.TryParse(expression, out var num))
+            return [num];
+
         var result = new List<int>();
 
         for (var i = 0; i < expression.Length; i++)
@@ -26,9 +29,6 @@ public class Solution
             }
         }
 
-        if (result.Count == 0)
-            result.Add(int.Parse(expression));
-
-        return result;        
+        return result;
     }
 }
