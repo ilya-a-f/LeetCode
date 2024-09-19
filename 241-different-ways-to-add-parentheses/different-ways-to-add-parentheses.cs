@@ -1,6 +1,6 @@
 public class Solution
 {
-    public IList<int> DiffWaysToCompute(string expression)
+    public IList<int> DiffWaysToCompute(ReadOnlySpan<char> expression)
     {
         var result = new List<int>();
 
