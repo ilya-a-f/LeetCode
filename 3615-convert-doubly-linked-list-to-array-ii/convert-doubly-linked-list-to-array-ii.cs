@@ -2,13 +2,16 @@ public class Solution
 {
     public int[] ToArray(Node node)
     {
-        while (node.prev != null)
-            node = node.prev;
-        
         var result = new List<int>();
 
-        for (;node != null; node = node.next)
+        while (node.prev != null)
+            node = node.prev;
+
+        while (node != null)
+        {
             result.Add(node.val);
+            node = node.next;
+        }
 
         return result.ToArray();
     }
