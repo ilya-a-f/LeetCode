@@ -2,17 +2,18 @@ public class Solution
 {
     public int[] ToArray(Node node)
     {
-        var result = new List<int>();
+        Node head = null;
+        for (head = node; head.prev != null; head = head.prev);
 
-        while (node.prev != null)
-            node = node.prev;
+        var count = 0;
+        for (var curr = head; curr != null; curr = curr.next)
+            count += 1;
 
-        while (node != null)
-        {
-            result.Add(node.val);
-            node = node.next;
-        }
+        var index = 0;
+        var result = new int[count];
+        for (var curr = head; curr != null; curr = curr.next)
+            result[index++] = curr.val;
 
-        return result.ToArray();
+        return result;
     }
 }
