@@ -6,12 +6,13 @@ public class Solution
 
         for (var i = 0; i < expression.Length; i++)
         {
-            if (expression[i] == '+' ||
-                expression[i] == '-' ||
-                expression[i] == '*')
+            if (!char.IsDigit(expression[i]))
             {
-                foreach (var op1 in DiffWaysToCompute(expression[..i]))
-                foreach (var op2 in DiffWaysToCompute(expression[(i+1)..]))
+                var res1 = DiffWaysToCompute(expression.Slice(0, i));
+                var res2 = DiffWaysToCompute(expression.Slice(i + 1));
+
+                foreach (var op1 in res1)
+                foreach (var op2 in res2)
                 {
                     var res = expression[i] switch
                     {
