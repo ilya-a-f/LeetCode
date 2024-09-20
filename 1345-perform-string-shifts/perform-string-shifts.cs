@@ -2,11 +2,8 @@ public class Solution
 {
     public string StringShift(string s, int[][] shift)
     {
-        var total = shift.Sum(s => (s[0] == 0 ? 1 : -1) * s[1]);
-        total %= s.Length;
-        total += s.Length;
-        total %= s.Length;
-        return (s + s).Substring(total, s.Length);
-
+        var total = shift.Sum(s => s[1] * (s[0] == 0 ? 1 : -1));
+        var start = (total % s.Length + s.Length) % s.Length;
+        return (s + s).Substring(start, s.Length);
     }
 }
