@@ -15,7 +15,11 @@ public class Solution
             if (!dict.TryGetValue(pair[0], out var set1))
                 dict[pair[0]] = set1 = new();
 
+            if (!dict.TryGetValue(pair[1], out var set2))
+                dict[pair[1]] = set2 = new();
+
             set1.Add(pair[1]);
+            set2.Add(pair[0]);
         }
 
         foreach (var (s1, s2) in sentence1.Zip(sentence2))
@@ -23,8 +27,7 @@ public class Solution
             if (s1 == s2)
                 continue;
 
-            if (dict.GetValueOrDefault(s1)?.Contains(s2) != true &&
-                dict.GetValueOrDefault(s2)?.Contains(s1) != true)
+            if (dict.GetValueOrDefault(s1)?.Contains(s2) != true)
                 return false;
         }
 
