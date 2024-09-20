@@ -22,7 +22,10 @@ public class Solution
 
         foreach (var (s1, s2) in sentence1.Zip(sentence2))
         {
-            if (s1 != s2 && (!dict.TryGetValue(s1, out var list) || !list.Contains(s2)))
+            if (s1 == s2)
+                continue;
+            
+            if (dict.GetValueOrDefault(s1)?.Contains(s2) != true)
                 return false;
         }
 
