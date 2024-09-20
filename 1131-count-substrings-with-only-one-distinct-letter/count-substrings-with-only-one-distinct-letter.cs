@@ -4,13 +4,13 @@ public class Solution
     {
         var result = 0;
         var length = 0;
-        var prev = '\0';
+        char? p = null;
 
         foreach (var c in s)
         {
-            length = c == prev ? length + 1 : 1;
+            length = c == p ? length + 1 : 1;
             result += length;
-            prev = c;
+            p = c;
         }
 
         return result;
