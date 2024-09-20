@@ -3,16 +3,16 @@ public class Solution
     public int MissingNumber(int[] arr)
     {
         var d = (arr[^1] - arr[0]) / arr.Length;
+        var next = arr[0];       
 
-        if (d == 0)
-            return arr[0];
-
-        for (var i = 1; i < arr.Length; i++)
+        foreach (var a in arr)
         {
-            if (arr[i] != arr[i - 1] + d)
-                return arr[i - 1] + d;
+            if (a != next)
+                break;
+            
+            next += d;
         }
 
-        return int.MinValue;
+        return next;
     }
 }
