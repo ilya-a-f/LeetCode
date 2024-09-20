@@ -9,7 +9,7 @@ public class Solution
             return false;
 
         var dict = new Dictionary<string, HashSet<string>>();
-        
+
         foreach (var pair in similarPairs)
         {
             if (!dict.TryGetValue(pair[0], out var set1))
