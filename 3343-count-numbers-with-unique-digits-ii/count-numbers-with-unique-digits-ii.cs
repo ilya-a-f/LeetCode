@@ -6,17 +6,19 @@ public class Solution
 
         for (var i = a; i <= b; i++)
         {
-            var mask = 0;
+            var digits = 0;
 
             for (var n = i; n > 0; n /= 10)
             {
-                if ((mask & 1 << n % 10) != 0)
+                var digit = n % 10;
+
+                if ((digits & 1 << digit) != 0)
                 {
                     result -= 1;
                     break;
                 }
 
-                mask |= 1 << n % 10;
+                digits |= 1 << digit;
             }
         }
 
