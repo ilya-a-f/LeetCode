@@ -7,12 +7,20 @@ public class Solution
             return false;
 
         var dict = new Dictionary<string, HashSet<string>>();
-        AddToDictionary(similarPairs.Select(s => (s[0], s[1])));
-        AddToDictionary(sentence1.Select(s => (s, s)));
-        AddToDictionary(sentence2.Select(s => (s, s)));
+        
+        foreach (var pair in similarPairs)
+        {
+            dict.TryAdd(pair[0], new());
+            dict.TryAdd(pair[1], new());
+            dict[pair[0]].Add(pair[1]);
+            dict[pair[1]].Add(pair[0]);
+        }
 
         foreach (var (s1, s2) in sentence1.Zip(sentence2))
         {
+            if (s1 == s2)
+                continue;
+
             if (dict.TryGetValue(s1, out var list) && list.Contains(s2))
                 continue;
             
@@ -20,21 +28,5 @@ public class Solution
         }
 
         return true;
-
-        void AddToDictionary(IEnumerable<(string, string)> words)
-        {
-            foreach (var (w1, w2) in words)
-            {
-                if (!dict.TryGetValue(w1, out var list1))
-                    dict[w1] = list1 = new();
-
-                list1.Add(w2);
-
-                if (!dict.TryGetValue(w2, out var list2))
-                    dict[w2] = list2 = new();
-                
-                list2.Add(w1);
-            }
-        }
     }
 }
