@@ -3,17 +3,14 @@ public class Solution
     public int CountLetters(string s)
     {
         var result = 0;
-        var letters = 0;
+        var length = 0;
+        var prev = '\0';
 
-        for (var i = 0; i < s.Length; i++, letters = 0)
-        for (var j = i; j < s.Length; j++)
+        foreach (var c in s)
         {
-            letters |= 1 << s[j];
-
-            if (int.PopCount(letters) == 1)
-                result += 1;
-            else
-                break;
+            length = c == prev ? length + 1 : 1;
+            result += length;
+            prev = c;
         }
 
         return result;
