@@ -2,15 +2,15 @@ public class Solution
 {
     public int[] ToArray(Node node)
     {
-        var back = new List<int>();
-        var front = new Stack<int>();
+        var left = new Stack<int>();
+        var right = new List<int>();
 
-        for (var tail = node.next; tail != null; tail = tail.next)
-            back.Add(tail.val);
+        for (var prev = node.prev; prev != null; prev = prev.prev)
+            left.Push(prev.val);
 
-        for (var head = node.prev; head != null; head = head.prev)
-            front.Push(head.val);
+        for (var next = node.next; next != null; next = next.next)
+            right.Add(next.val);
 
-        return [..front, node.val, ..back];
+        return [..left, node.val, ..right];
     }
 }
