@@ -1,23 +1,31 @@
 public class Solution
 {
+    const int MaxSize = 6;
+
     public IList<int> LexicalOrder(int n)
     {
         var result = new List<int>();
-        var stack = new Stack<int>([1]);
+        var stack = new int[MaxSize];
+        var index = 0;
+        Push(1);
 
-        while (stack.TryPop(out var val))
+        while (TryPop() is var val && val > 0)
         {
             if (val <= n)
             {
                 result.Add(val);
 
                 if (val % 10 != 9)
-                    stack.Push(val + 1);
+                    Push(val + 1);
 
-                stack.Push(val * 10);
+                Push(val * 10);
             }
         }
 
         return result;
+
+        void Push(int val) => stack[index++] = val;
+
+        int TryPop() => index > 0 ? stack[--index] : 0;
     }
 }
