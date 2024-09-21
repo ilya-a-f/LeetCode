@@ -3,19 +3,21 @@ public class Solution
     public IList<int> LexicalOrder(int n)
     {
         var result = new List<int>();
-        Dfs(1);
-        return result;
+        var stack = new Stack<int>([1]);
 
-        void Dfs(int val)
+        while (stack.TryPop(out var val))
         {
             if (val <= n)
             {
                 result.Add(val);
-            
-                Dfs(val * 10);
+
                 if (val % 10 != 9)
-                    Dfs(val + 1);
+                    stack.Push(val + 1);
+
+                stack.Push(val * 10);
             }
         }
+
+        return result;
     }
 }
