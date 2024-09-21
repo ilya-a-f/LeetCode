@@ -4,7 +4,7 @@ public class Solution
 
     public IList<int> LexicalOrder(int n)
     {
-        var result = new List<int>();
+        var result = new List<int>(n);
         var stack = new int[MaxSize];
         var index = 0;
         Push(1);
