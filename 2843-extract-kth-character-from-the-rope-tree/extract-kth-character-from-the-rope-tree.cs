@@ -2,9 +2,9 @@ public class Solution
 {
     public char GetKthCharacter(RopeTreeNode root, int k)
     {
-        var result = '\0';
-        var found = Search(root);
-        return found ? result : throw new Exception("Not found");
+        var result = '$';
+        return Search(root) ? result:
+            throw new Exception("Not found");
 
         bool Search(RopeTreeNode node)
         {
@@ -16,22 +16,25 @@ public class Solution
                 case var _ when IsInternal(node) && k > node.len:
                     k -= node.len;
                     return false;
+                
+                case var _ when IsInternal(node) && k <= node.len:
+                    return Search(node.left) || Search(node.right);
 
                 case var _ when IsLeaf(node) && k > node.val.Length:
                     k -= node.val.Length;
                     return false;
-                
+
                 case var _ when IsLeaf(node) && k <= node.val.Length:
                     result = node.val[k - 1];
                     return true;
 
                 default:
-                    return Search(node.left) || Search(node.right);
+                    throw new Exception("Unreachable code");
             }
         }
 
-        bool IsLeaf(RopeTreeNode node) => node.len == 0;
-
         bool IsInternal(RopeTreeNode node) => node.len > 0;
+
+        bool IsLeaf(RopeTreeNode node) => node.len == 0;
     }
 }
