@@ -2,25 +2,21 @@ public class Solution
 {
     public char GetKthCharacter(RopeTreeNode root, int k)
     {
-        for (var node = root; node != null;)
+        while (root.val == string.Empty)
         {
-            if (k <= node.val.Length)
-                return node.val[k - 1];
-
-            var sizeOfLeft = node.left == null ? 0 :
-                Math.Max(node.left.len, node.left.val.Length);
+            var sizeOfLeft = (root.left?.len + root.left?.val.Length) ?? 0;
 
             if (k <= sizeOfLeft)
             {
-                node = node.left;
+                root = root.left;
             }
             else
             {
                 k -= sizeOfLeft;
-                node = node.right;
+                root = root.right;
             }
         }
 
-        throw new IndexOutOfRangeException();
+        return root.val[k - 1];
     }
 }
