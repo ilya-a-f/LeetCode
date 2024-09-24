@@ -4,7 +4,8 @@ public class Solution
     {
         while (root.val == string.Empty)
         {
-            var sizeOfLeft = (root.left?.len + root.left?.val.Length) ?? 0;
+            var sizeOfLeft = root.left == null ? 0 :
+                root.left.len + root.left.val.Length;
 
             if (k <= sizeOfLeft)
             {
