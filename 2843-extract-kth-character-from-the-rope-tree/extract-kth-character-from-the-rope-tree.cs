@@ -2,11 +2,11 @@ public class Solution
 {
     public char GetKthCharacter(RopeTreeNode root, int k)
     {
-        char result = '\0';
-        Dfs(root);
-        return result;
-        
-        bool Dfs(RopeTreeNode node)
+        var result = '\0';
+        var found = Search(root);
+        return found ? result : throw new Exception("Not found");
+
+        bool Search(RopeTreeNode node)
         {
             if (node == null)
                 return false;
@@ -19,13 +19,13 @@ public class Solution
                 return false;
             }
 
-            if (k <= node.val.Length)
+            if (k - 1 < node.val.Length)
             {
                 result = node.val[k - 1];
                 return true;
             }
 
-            return Dfs(node.left) || Dfs(node.right);
+            return Search(node.left) || Search(node.right);
         }
     }
 }
