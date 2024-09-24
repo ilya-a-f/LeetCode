@@ -8,24 +8,30 @@ public class Solution
 
         bool Search(RopeTreeNode node)
         {
-            if (node == null)
-                return false;
-
-            var len = Math.Max(node.len, node.val.Length);
-
-            if (k > len)
+            switch (k)
             {
-                k -= len;
-                return false;
-            }
+                case var _ when node == null:
+                    return false;
 
-            if (k - 1 < node.val.Length)
-            {
-                result = node.val[k - 1];
-                return true;
-            }
+                case var _ when IsInternal(node) && k > node.len:
+                    k -= node.len;
+                    return false;
 
-            return Search(node.left) || Search(node.right);
+                case var _ when IsLeaf(node) && k > node.val.Length:
+                    k -= node.val.Length;
+                    return false;
+                
+                case var _ when IsLeaf(node) && k <= node.val.Length:
+                    result = node.val[k - 1];
+                    return true;
+
+                default:
+                    return Search(node.left) || Search(node.right);
+            }
         }
+
+        bool IsLeaf(RopeTreeNode node) => node.len == 0;
+
+        bool IsInternal(RopeTreeNode node) => node.len > 0;
     }
 }
