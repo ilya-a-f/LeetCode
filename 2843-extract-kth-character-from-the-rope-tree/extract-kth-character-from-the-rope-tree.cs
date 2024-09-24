@@ -6,10 +6,10 @@ public class Solution
 
         while (stack.TryPop(out var node))
         {
-            var len = Math.Max(node.len, node.val.Length);
-            if (k > len)
+            var size = Math.Max(node.len, node.val.Length);
+            if (k > size)
             {
-                k -= len;
+                k -= size;
                 continue;
             }
 
@@ -23,6 +23,6 @@ public class Solution
                 stack.Push(node.left);
         }
 
-        throw new Exception("Unreachable code");
+        throw new IndexOutOfRangeException();
     }
 }
