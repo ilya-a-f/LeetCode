@@ -8,7 +8,7 @@ public class Solution
                 return node.val[k - 1];
 
             var sizeOfLeft = node.left == null ? 0 :
-                Math.Max(node.left.len , node.left.val.Length);
+                Math.Max(node.left.len, node.left.val.Length);
 
             if (k <= sizeOfLeft)
             {
