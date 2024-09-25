@@ -17,6 +17,9 @@ public class Solution
                     abbrIdx += 1;
                     break;
 
+                case '0':
+                    return false;
+
                 case var d when char.IsDigit(d) && d != '0':
                     var n = d - '0';
 
@@ -25,9 +28,6 @@ public class Solution
 
                     wordIdx += n;
                     break;
-
-                case '0':
-                    return false;
 
                 default:
                     throw new InvalidOperationException("Something went wrong");
