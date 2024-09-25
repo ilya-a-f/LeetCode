@@ -5,30 +5,32 @@ public class Solution
         var wordIdx = 0;
         var abbrIdx = 0;
 
-        while (abbrIdx < abbr.Length)
+        while (abbrIdx < abbr.Length && wordIdx < word.Length)
         {
-            if (char.IsLetter(abbr[abbrIdx]))
+            switch (abbr[abbrIdx])
             {
-                if (wordIdx >= word.Length || word[wordIdx] != abbr[abbrIdx])
+                case var c when char.IsLetter(c) && word[wordIdx] != c:
                     return false;
-                
-                wordIdx += 1;
-                abbrIdx += 1;
-            }
-            else
-            {
-                var num = abbr[abbrIdx] - '0';
 
-                if (num == 0)
+                case var c when char.IsLetter(c) && word[wordIdx] == c:
+                    wordIdx += 1;
+                    abbrIdx += 1;
+                    break;
+
+                case '0':
                     return false;
-                
-                while (++abbrIdx < abbr.Length && char.IsDigit(abbr[abbrIdx]))
-                    num = num * 10 + abbr[abbrIdx] - '0';
-                
-                wordIdx += num;
+
+                case var d when char.IsDigit(d) && d != '0':
+                    var n = d - '0';
+
+                    while (++abbrIdx < abbr.Length && char.IsDigit(abbr[abbrIdx]))
+                        n = n * 10 + abbr[abbrIdx] - '0';
+
+                    wordIdx += n;
+                    break;
             }
         }
 
-        return wordIdx == word.Length;
+        return wordIdx == word.Length && abbrIdx == abbr.Length;
     }
 }
