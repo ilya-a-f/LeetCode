@@ -7,8 +7,10 @@ public class Solution
 
         for (var i = 0; i < nums2.Length; i++)
         {
-            dict[nums2[i]] = dict.GetValueOrDefault(nums2[i]) ?? new();
-            dict[nums2[i]].Enqueue(i);
+            if (!dict.TryGetValue(nums2[i], out var indexes))
+                dict[nums2[i]] = indexes = new();
+
+            indexes.Enqueue(i);
         }
 
         for (var i = 0; i < nums1.Length; i++)
