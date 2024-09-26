@@ -6,8 +6,8 @@ public class MyCalendar
     {
         var i = Math.Abs(starts.BinarySearch(start) + 1);
 
-        if (i > 0 && ends[i - 1] > start ||
-            i < starts.Count && starts[i] < end)
+        if (i < starts.Count && starts[i] < end ||
+            i > 0 && ends[i - 1] > start)
             return false;
 
         starts.Insert(i, start);
