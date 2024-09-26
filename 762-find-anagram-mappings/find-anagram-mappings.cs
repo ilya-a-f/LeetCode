@@ -5,8 +5,8 @@ public class Solution
         var dict = Enumerable
             .Range(0, nums2.Length)
             .GroupBy(i => nums2[i], i => i)
-            .ToDictionary(gr => gr.Key, gr => gr.First());
+            .ToDictionary(gr => gr.Key, gr => new Queue<int>(gr));
 
-        return Array.ConvertAll(nums1, num => dict[num]);
+        return Array.ConvertAll(nums1, num => dict[num].Dequeue());
     }
 }
