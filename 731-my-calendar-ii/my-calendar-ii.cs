@@ -1,30 +1,41 @@
 public class MyCalendarTwo
 {
-    SortedDictionary<int, int> dict = new();
-    
+    List<int> times = new(), events = new();
+
     public bool Book(int start, int end)
     {
-        dict[start] = dict.GetValueOrDefault(start) + 1;
-        dict[end] = dict.GetValueOrDefault(end) - 1;
+        var i = InsertTime(start);
+        var j = InsertTime(end);
+
+        events[i] += 1;
+        events[j] -= 1;
 
         var sum = 0;
 
-        foreach (var (key, value) in dict)
+        foreach (var @event in events)
         {
-            if ((sum += value) >= 3)
+            if ((sum += @event) >= 3)
             {
-                dict[start] -= 1;
-                dict[end] += 1;
+                events[i] -= 1;
+                events[j] += 1;
                 return false;
             }
         }
 
         return true;
+
+        int InsertTime(int time)
+        {
+            var i = times.BinarySearch(time);
+
+            if (i < 0)
+            {
+                i = ~i;
+                times.Insert(i, time);
+                events.Insert(i, 0);
+            }
+
+            return i;
+        }
     }
 }
-
-/**
- * Your MyCalendarTwo object will be instantiated and called as such:
- * MyCalendarTwo obj = new MyCalendarTwo();
- * bool param_1 = obj.Book(start,end);
- */
