@@ -1,6 +1,6 @@
 public class MyCircularDeque
 {
-    int index;
+    int start;
     int count;
     int[] items;
 
@@ -14,10 +14,9 @@ public class MyCircularDeque
         if (count >= items.Length)
             return false;
 
-        index = (index + items.Length - 1) % items.Length;
-        items[index] = value;
+        start = (start + items.Length - 1) % items.Length;
+        items[start] = value;
         count += 1;
-        Console.WriteLine($"inFront({value}) " +string.Join(',', items) + $" index={index} count={count}");
         return true;
     }
     
@@ -26,9 +25,8 @@ public class MyCircularDeque
         if (count >= items.Length)
             return false;
         
-        items[(index + count) % items.Length] = value;
+        items[(start + count) % items.Length] = value;
         count += 1;
-        Console.WriteLine($"inLast({value}) " +string.Join(',', items) + $" index={index} count={count}");
         return true;
     }
     
@@ -37,8 +35,7 @@ public class MyCircularDeque
         if (count == 0)
             return false;
         
-        index = (index + 1) % items.Length;
-        Console.WriteLine($"delFront " + string.Join(',', items) + $" index={index} count={count}");
+        start = (start + 1) % items.Length;
         count -= 1;
         return true;
     }
@@ -49,13 +46,12 @@ public class MyCircularDeque
             return false;
         
         count -= 1;
-        Console.WriteLine($"delLast " + string.Join(',', items) + $" index={index} count={count}");
         return true;        
     }
     
-    public int GetFront() => count == 0 ? -1 : items[index];
+    public int GetFront() => count == 0 ? -1 : items[start];
     
-    public int GetRear() => count == 0 ? -1 : items[(index + count - 1) % items.Length];
+    public int GetRear() => count == 0 ? -1 : items[(start + count - 1) % items.Length];
     
     public bool IsEmpty() => count == 0;
     
