@@ -2,21 +2,23 @@ public class Solution
 {
     public char KthCharacter(int k)
     {
-        var word = new List<char>("a");
+        return Chars().ElementAt(k - 1);
 
-        while (true)
+        IEnumerable<char> Chars()
         {
-            var count = word.Count;
-            for (var i = 0; i < count; i++)
+            var word = new List<char>("a");
+            yield return word[0];
+
+            while (true)
             {
-                if (word.Count == k)
-                    return word[^1];
-
-                var next = word[i] == 'z' ? 'a' : (char)(word[i] + 1);
-                word.Add(next);
-            }            
+                var count = word.Count;
+                for (var i = 0; i < count; i++)
+                {
+                    var next = word[i] == 'z' ? 'a' : (char)(word[i] + 1);
+                    word.Add(next);
+                    yield return next;
+                }
+            }
         }
-
-        return word[^1];
     }
 }
