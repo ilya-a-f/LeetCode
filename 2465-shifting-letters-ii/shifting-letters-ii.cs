@@ -16,13 +16,14 @@ public class Solution
             arr[end + 1] += (direction == 1 ? -1 : 1);
         }
 
-        var result = s.ToCharArray();
         var current = 0;
+        var result = s.ToCharArray();
 
         for (var i = 0; i < s.Length; i++)
         {
             current += arr[i];
-            var c = s[i] - 'a' + size + current % size;
+            var c = s[i] - 'a';
+            c += size + current % size;
             result[i] = (char)(c % size + 'a');
         }
 
