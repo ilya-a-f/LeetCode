@@ -4,7 +4,6 @@ public class Solution
     {
         var set = new SortedSet<int>();
         set.Add(int.MinValue);
-        set.Add(int.MaxValue);
         var result = -1;
 
         foreach (var num in nums)
