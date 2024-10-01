@@ -15,6 +15,6 @@ public class Solution
                 freq[a] += 1;
         }
 
-        return freq.IndexOfAnyExcept(0) == -1;
+        return !freq.ContainsAnyExcept(0);
     }
 }
