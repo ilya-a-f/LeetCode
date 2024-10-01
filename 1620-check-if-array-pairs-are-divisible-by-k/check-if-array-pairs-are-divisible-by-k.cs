@@ -6,13 +6,18 @@ public class Solution
 
         foreach (var n in arr)
         {
-            var a = (n % k + k) % k;
-            var b = (k - a) % k;
+            var a = n % k;
+            if (a < 0)
+                a = (a + k) % k;
+
+            var b = k - a;
+            if (b == k)
+                b = 0;
 
             if (freq[b] > 0)
-                freq[b]--;
+                freq[b] -= 1;
             else
-                freq[a]++;
+                freq[a] += 1;
         }
 
         foreach (var f in freq)
