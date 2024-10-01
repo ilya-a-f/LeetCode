@@ -1,24 +1,22 @@
 public class Solution
 {
-    public int TwoSumLessThanK(int[] nums, int k)
+    public int TwoSumLessThanK(Span<int> nums, int k)
     {
-        Array.Sort(nums);
-
-        var i = 0;
-        var j = nums.Length - 1;
+        nums.Sort();
         var result = -1;
 
-        while (i < j)
+        while (nums.Length > 1)
         {
-            if (nums[i] + nums[j] >= k)
+            var sum = nums[0] + nums[^1];
+
+            if (sum >= k)
             {
-                j -= 1;
+                nums = nums[..^1];
+                continue;
             }
-            else
-            {
-                result = Math.Max(result, nums[i] + nums[j]);
-                i += 1;
-            }
+
+            nums = nums[1..];
+            result = Math.Max(sum, result);
         }
 
         return result;
