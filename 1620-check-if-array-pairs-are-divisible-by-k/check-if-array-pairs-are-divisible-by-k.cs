@@ -4,17 +4,16 @@ public class Solution
     {
         var freq = new int[k];
 
-        Array.ForEach(arr, n =>
+        foreach (var n in arr)
         {
             var a = (n % k + k) % k;
             var b = (k - a) % k;
 
-            _ = freq[b] switch
-            {
-                0 => freq[a]++,
-                _ => freq[b]--,
-            };
-        });
+            if (freq[b] != 0)
+                freq[b] -= 1;
+            else
+                freq[a] += 1;
+        }
 
         return freq.Sum() == 0;
     }
