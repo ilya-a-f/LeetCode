@@ -15,6 +15,10 @@ public class Solution
                 freq[a] += 1;
         }
 
-        return freq.All(f => f == 0);
+        foreach (var f in freq)
+            if (f != 0)
+                return false;
+        
+        return true;
     }
 }
