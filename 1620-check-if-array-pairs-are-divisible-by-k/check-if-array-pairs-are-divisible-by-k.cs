@@ -10,10 +10,11 @@ public class Solution
             var a = (n % k + k) % k;
             var b = (k - a) % k;
 
-            if (freq[b] > 0)
-                count -= (--freq[b] == 0 ? 1 : 0);
-            else
-                count += (freq[a]++ == 0 ? 1 : 0);
+            count += freq[b] switch
+            {
+                0 => freq[a]++ == 0 ? +1 : 0,
+                _ => --freq[b] == 0 ? -1 : 0,
+            };
         }
 
         return count == 0;
