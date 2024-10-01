@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int alphabet = 'z' - 'a' + 1;
+    static readonly int alphabet = 'z' - 'a' + 1;
 
     public string ShiftingLetters(string s, int[] shifts)
     {
