@@ -2,7 +2,7 @@ public class Solution
 {
     public bool CanArrange(int[] arr, int k)
     {
-        Span<int> freq = new int[k];
+        var freq = new int[k];
 
         foreach (var n in arr)
         {
@@ -15,6 +15,6 @@ public class Solution
                 freq[a] += 1;
         }
 
-        return !freq.ContainsAnyExcept(0);
+        return freq.All(f => f == 0);
     }
 }
