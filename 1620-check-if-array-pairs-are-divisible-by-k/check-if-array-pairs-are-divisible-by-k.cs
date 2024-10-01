@@ -9,15 +9,22 @@ public class Solution
             var a = (num % k + k) % k;
             var b = (k - a) % k;
 
-            if (dict.GetValueOrDefault(b) > 0)
-                dict[b] -= 1;
-            else
-                dict[a] = dict.GetValueOrDefault(a) + 1;
+            switch (dict.TryGetValue(b, out var c))
+            {
+                case true when c == 1:
+                    dict.Remove(b);
+                    break;
+                
+                case true:
+                    dict[b] -= 1;
+                    break;
+                
+                case false:
+                    dict[a] = dict.GetValueOrDefault(a) + 1;
+                    break;
+            }                
         }
-        var items = dict.Select(kv => $"[{kv.Key}, {kv.Value}]");
-        var str = string.Join(", ", items);
-        Console.WriteLine(str);
 
-        return dict.All(kv => kv.Value == 0);
+        return dict.Count == 0;
     }
 }
