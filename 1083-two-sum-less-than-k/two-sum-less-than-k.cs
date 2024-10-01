@@ -1,6 +1,6 @@
 public class Solution
 {
-    public int TwoSumLessThanK(Span<int> nums, int k)
+    public int TwoSumLessThanK(int[] nums, int k)
     {
         var set = new SortedSet<int>();
         set.Add(int.MinValue);
