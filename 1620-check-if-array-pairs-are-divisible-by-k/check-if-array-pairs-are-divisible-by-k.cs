@@ -4,21 +4,21 @@ public class Solution
     {
         var freq = new int[k];
 
-        foreach (var num in arr)
+        foreach (var n in arr)
         {
-            var a = (num % k + k) % k;
+            var a = (n % k + k) % k;
             var b = (k - a) % k;
 
             if (freq[b] > 0)
-                freq[b] -= 1;
+                freq[b]--;
             else
-                freq[a] += 1;
+                freq[a]++;
         }
 
         foreach (var f in freq)
             if (f != 0)
                 return false;
-        
+
         return true;
     }
 }
