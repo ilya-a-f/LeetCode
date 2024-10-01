@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 public class Solution
 {
     public bool CanArrange(int[] arr, int k)
@@ -11,10 +13,10 @@ public class Solution
 
             if (dict.TryGetValue(b, out var c))
             {
-                if ((dict[b] -= 1) == 0)
+                if (--dict[b] == 0)
                     dict.Remove(b);
             }
-            else                
+            else
                 dict[a] = dict.GetValueOrDefault(a) + 1;
         }
 
