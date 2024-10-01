@@ -2,22 +2,16 @@ public class Solution
 {
     public int TwoSumLessThanK(Span<int> nums, int k)
     {
-        nums.Sort();
+        var set = new SortedSet<int>();
+        set.Add(int.MinValue);
+        set.Add(int.MaxValue);
         var result = -1;
 
-        while (nums.Length > 1)
+        foreach (var num in nums)
         {
-            var sum = nums[0] + nums[^1];
-
-            if (sum >= k)
-            {
-                nums = nums[..^1];
-            }
-            else
-            {
-                nums = nums[1..];
-                result = Math.Max(sum, result);
-            }
+            var view = set.GetViewBetween(int.MinValue, k - num - 1);
+            result = Math.Max(num + view.Max, result);
+            set.Add(num);
         }
 
         return result;
