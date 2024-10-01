@@ -9,10 +9,8 @@ public class Solution
 
         for (var i = shifts.Length - 1; i >= 0; i--)
         {
-            shift += shifts[i] % size;
-            var c = s[i] - 'a';
-            c += shift;
-            c %= size;
+            shift = (shift + shifts[i]) % size;
+            var c = (shift + s[i] - 'a') % size;
             result[i] = (char)(c + 'a');
         }
 
