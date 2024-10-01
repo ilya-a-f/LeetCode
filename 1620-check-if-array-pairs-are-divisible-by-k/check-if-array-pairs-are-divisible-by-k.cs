@@ -6,13 +6,8 @@ public class Solution
 
         foreach (var n in arr)
         {
-            var a = n % k;
-            if (a < 0)
-                a = (a + k) % k;
-
-            var b = k - a;
-            if (b == k)
-                b = 0;
+            var a = (n % k + k) % k;
+            var b = (k - a) % k;
 
             if (freq[b] > 0)
                 freq[b] -= 1;
@@ -24,6 +19,6 @@ public class Solution
             if (f != 0)
                 return false;
 
-        return true;
+        return freq.All(f => f == 0);
     }
 }
