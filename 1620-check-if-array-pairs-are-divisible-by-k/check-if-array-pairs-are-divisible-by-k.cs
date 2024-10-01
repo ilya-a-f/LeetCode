@@ -11,8 +11,8 @@ public class Solution
 
             return freq[b] switch
             {
-                0 => freq[a]++ == 0 ? +1 : 0,
-                _ => --freq[b] == 0 ? -1 : 0,
+                0 => (++freq[a], +1).Item2,
+                _ => (--freq[b], -1).Item2,
             };
         });
     }
