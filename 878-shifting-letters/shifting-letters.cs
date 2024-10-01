@@ -4,18 +4,18 @@ public class Solution
 
     public string ShiftingLetters(string s, int[] shifts)
     {
-        for (var i = shifts.Length - 1; i > 0; i--)
-            shifts[i - 1] += shifts[i] % size;
-        
-        var result = new StringBuilder();
-        for (var i = 0; i < s.Length; i++)
+        var shift = 0;
+        var result = s.ToCharArray();
+
+        for (var i = shifts.Length - 1; i >= 0; i--)
         {
+            shift += shifts[i] % size;
             var c = s[i] - 'a';
-            c += shifts[i];
+            c += shift;
             c %= size;
-            result.Append((char)(c + 'a'));
+            result[i] = (char)(c + 'a');
         }
 
-        return result.ToString();
+        return new string(result);
     }
 }
