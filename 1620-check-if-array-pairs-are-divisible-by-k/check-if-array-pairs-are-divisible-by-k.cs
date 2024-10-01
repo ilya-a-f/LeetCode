@@ -1,25 +1,20 @@
-using System.Runtime.InteropServices;
-
 public class Solution
 {
     public bool CanArrange(int[] arr, int k)
     {
-        var dict = new Dictionary<int, int>();
+        var freq = new int[k];
 
         foreach (var num in arr)
         {
             var a = (num % k + k) % k;
             var b = (k - a) % k;
 
-            if (dict.TryGetValue(b, out var c))
-            {
-                if (--dict[b] == 0)
-                    dict.Remove(b);
-            }
+            if (freq[b] > 0)
+                freq[b] -= 1;
             else
-                dict[a] = dict.GetValueOrDefault(a) + 1;
+                freq[a] += 1;
         }
 
-        return !dict.Any();
+        return freq.All(f => f == 0);
     }
 }
