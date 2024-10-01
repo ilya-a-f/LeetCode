@@ -8,9 +8,12 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var view = set.GetViewBetween(int.MinValue, k - num - 1);
-            result = Math.Max(num + view.Max, result);
-            set.Add(num);
+            if (num < k)
+            {
+                var view = set.GetViewBetween(int.MinValue, k - num - 1);
+                result = Math.Max(result, num + view.Max);
+                set.Add(num);
+            }
         }
 
         return result;
