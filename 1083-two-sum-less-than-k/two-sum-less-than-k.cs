@@ -12,11 +12,12 @@ public class Solution
             if (sum >= k)
             {
                 nums = nums[..^1];
-                continue;
             }
-
-            nums = nums[1..];
-            result = Math.Max(sum, result);
+            else
+            {
+                nums = nums[1..];
+                result = Math.Max(sum, result);
+            }
         }
 
         return result;
