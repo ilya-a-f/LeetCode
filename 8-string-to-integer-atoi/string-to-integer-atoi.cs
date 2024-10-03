@@ -16,8 +16,7 @@ public class Solution
         {
             try
             {
-                var digit = s[index++] - '0';
-                result = checked(result * 10 + digit);
+                result = checked(s[index++] - '0' + result * 10);
             }
             catch (OverflowException)
             {
