@@ -18,7 +18,7 @@ public class Solution
             {
                 result = checked(result * 10 - '0' + s[index++]);
             }
-            catch(OverflowException)
+            catch (OverflowException)
             {
                 return sign == 1 ? int.MaxValue : int.MinValue;
             }
