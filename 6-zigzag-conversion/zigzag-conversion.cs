@@ -20,6 +20,12 @@ public class Solution
             index += delta;
         }
 
-        return string.Concat(rows.Where(row => row != null).Select(row => string.Concat(row)));
+        var result = new StringBuilder();
+
+        foreach (var row in rows)
+            if (row != null)
+                result.AppendJoin(string.Empty, row);
+
+        return result.ToString();
     }
 }
