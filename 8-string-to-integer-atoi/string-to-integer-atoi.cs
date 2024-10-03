@@ -16,7 +16,8 @@ public class Solution
         {
             try
             {
-                result = checked(result * 10 - '0' + s[index++]);
+                var digit = s[index++] - '0';
+                result = checked(result * 10 + digit);
             }
             catch (OverflowException)
             {
@@ -24,6 +25,6 @@ public class Solution
             }
         }
 
-        return result * sign;
+        return int.CopySign(result, sign);
     }
 }
