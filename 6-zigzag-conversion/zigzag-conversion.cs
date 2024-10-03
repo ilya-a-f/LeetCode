@@ -2,29 +2,24 @@ public class Solution
 {
     public string Convert(string s, int numRows)
     {
-        var index = 0;
-        var direction = numRows == 1 ? 0 : -1;
-        var rows = new List<char>[numRows];
+        if (numRows == 1)
+            return s;
 
-        for (var i = 0; i < numRows; i++)
-            rows[i] = new();
+        var index = 0;
+        var delta = -1;
+        var rows = new List<char>[numRows];
 
         foreach (var c in s)
         {
+            rows[index] ??= new();
             rows[index].Add(c);
 
             if (index == 0 || index == numRows - 1)
-                direction = -direction;
+                delta = -delta;
 
-            index += direction;
+            index += delta;
         }
 
-        var result = new StringBuilder();
-
-        foreach (var row in rows)
-        foreach (var c in row)
-            result.Append(c);
-
-        return result.ToString();
+        return string.Concat(rows.Where(row => row != null).Select(row => string.Concat(row)));
     }
 }
