@@ -4,23 +4,26 @@ public class Solution
     {
         var sign = 1;
         var index = 0;
-        var result = 0L;
+        var result = 0;
 
         while (index < s.Length && char.IsWhiteSpace(s[index]))
             index++;
         
         if (index < s.Length && char.IsBetween(s[index], '+', '-'))
-            sign = (s[index++] == '-') ? -1 : +1;
+            sign = s[index++] == '-' ? -1 : +1;
 
         while (index < s.Length && char.IsDigit(s[index]))
         {
-            result = result * 10 + s[index++] - '0';
-
-            var rounded = (int)long.Clamp(result * sign, int.MinValue, int.MaxValue);
-            if (rounded != result * sign)
-                return rounded;
+            try
+            {
+                result = checked(result * 10 - '0' + s[index++]);
+            }
+            catch(OverflowException)
+            {
+                return sign == 1 ? int.MaxValue : int.MinValue;
+            }
         }
 
-        return (int)result * sign;
+        return result * sign;
     }
 }
