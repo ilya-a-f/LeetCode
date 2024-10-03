@@ -9,7 +9,7 @@ public class Solution
         while (index < s.Length && char.IsWhiteSpace(s[index]))
             index++;
         
-        if (index < s.Length && (s[index] == '-' || s[index] == '+'))
+        if (index < s.Length && char.IsBetween(s[index], '+', '-'))
             sign = (s[index++] == '-') ? -1 : +1;
 
         while (index < s.Length && char.IsDigit(s[index]))
@@ -17,7 +17,7 @@ public class Solution
             result = result * 10 + s[index++] - '0';
 
             var rounded = (int)long.Clamp(result * sign, int.MinValue, int.MaxValue);
-            if (result * sign != rounded)
+            if (rounded != result * sign)
                 return rounded;
         }
 
