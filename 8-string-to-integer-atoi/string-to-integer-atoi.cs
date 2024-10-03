@@ -9,9 +9,9 @@ public class Solution
         var result = 0L;
         var state = State.Whitespace;
 
-        while (index < s.Length)
+        while (index <= s.Length)
         {
-            var c = s[index];
+            var c = index == s.Length ? '$' : s[index];
 
             switch (state)
             {
@@ -33,15 +33,13 @@ public class Solution
                     break;
 
                 case State.Conversion:
-                    if (!char.IsDigit(c))
-                    {
-                        state = State.Rounding;
-                        break;
-                    }
+                    if (char.IsDigit(c))
+                        result = result * 10 + s[index++] - '0';
                     
-                    result = result * 10 + s[index++] - '0';
-                    if (result > int.MaxValue || result < int.MinValue)
+                    if (!char.IsDigit(c) ||
+                        result > int.MaxValue || result < int.MinValue)
                         state = State.Rounding;
+
                     break;
 
                 case State.Rounding:
@@ -49,6 +47,6 @@ public class Solution
             }
         }
 
-        return (int)long.Clamp(result * sign, int.MinValue, int.MaxValue);
+        throw new Exception();
     }
 }
