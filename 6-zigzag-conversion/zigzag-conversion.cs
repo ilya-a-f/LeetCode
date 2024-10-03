@@ -7,12 +7,12 @@ public class Solution
 
         var index = 0;
         var delta = -1;
-        var rows = new List<char>[numRows];
+        var rows = new StringBuilder[numRows];
 
         foreach (var c in s)
         {
             rows[index] ??= new();
-            rows[index].Add(c);
+            rows[index].Append(c);
 
             if (index == 0 || index == numRows - 1)
                 delta = -delta;
@@ -21,10 +21,8 @@ public class Solution
         }
 
         var result = new StringBuilder();
-
         foreach (var row in rows)
-            if (row != null)
-                result.AppendJoin(string.Empty, row);
+            result.Append(row);
 
         return result.ToString();
     }
