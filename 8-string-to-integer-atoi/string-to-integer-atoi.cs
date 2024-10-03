@@ -9,7 +9,7 @@ public class Solution
         while (index < s.Length && char.IsWhiteSpace(s[index]))
             index++;
         
-        if (index < s.Length && "+-".Contains(s[index]))
+        if (index < s.Length && char.IsBetween(s[index], '+', '-'))
             sign = (s[index++] == '-') ? -1 : +1;
 
         while (index < s.Length && char.IsDigit(s[index]))
