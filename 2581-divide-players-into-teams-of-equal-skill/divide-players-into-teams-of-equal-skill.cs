@@ -2,17 +2,10 @@ public class Solution
 {
     public long DividePlayers(int[] skills)
     {
-        var min = int.MaxValue;
-        var max = int.MinValue;
-
-        foreach (var skill in skills)
-        {
-            min = Math.Min(min, skill);
-            max = Math.Max(max, skill);
-        }
-
         var teams = 0;
         var result = 0L;
+        var min = skills.Min();
+        var max = skills.Max();
         var target = min + max;
         var freq = new int[max - min + 1];
 
