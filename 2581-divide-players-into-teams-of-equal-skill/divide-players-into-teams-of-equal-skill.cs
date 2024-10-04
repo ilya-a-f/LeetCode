@@ -13,7 +13,7 @@ public class Solution
 
         var result = 0L;
         var target = min + max;
-        Span<int> freq = stackalloc int[max - min + 1];
+        var freq = new int[max - min + 1];
 
         foreach (var skill in skills)
         {
@@ -28,6 +28,6 @@ public class Solution
             }
         }
 
-        return freq.ContainsAnyExcept(0) ? -1 : result;
+        return freq.All(f => f == 0) ? result : -1;
     }
 }
