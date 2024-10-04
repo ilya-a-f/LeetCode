@@ -1,19 +1,22 @@
 public class Solution
 {
-    public long DividePlayers(int[] skill)
+    public long DividePlayers(int[] skills)
     {
         var result = 0L;
-        Array.Sort(skill);
-        var target = skill[0] + skill[^1];
+        var target = skills.Min() + skills.Max();
+        var dict = new Dictionary<int, int>();
 
-        for (int i = 0, j = skill.Length - 1; i < j; i++, j--)
+        foreach (var skill in skills)
         {
-            if (skill[i] + skill[j] == target)
-                result += skill[i] * skill[j];
+            if (dict.GetValueOrDefault(target - skill) > 0)
+            {
+                dict[target - skill] -= 1;
+                result += skill * (target - skill);
+            }
             else
-                return -1;
+                dict[skill] = dict.GetValueOrDefault(skill) + 1;            
         }
 
-        return result;        
+        return dict.All(kv => kv.Value == 0) ? result : -1;
     }
 }
