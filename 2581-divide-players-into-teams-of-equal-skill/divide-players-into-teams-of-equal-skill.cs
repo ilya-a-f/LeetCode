@@ -2,8 +2,6 @@ public class Solution
 {
     public long DividePlayers(int[] skills)
     {
-        var teams = 0;
-        var result = 0L;
         var min = int.MaxValue;
         var max = int.MinValue;
 
@@ -13,6 +11,7 @@ public class Solution
             max = Math.Max(max, skill);
         }
 
+        var result = 0L;
         var target = min + max;
         Span<int> freq = stackalloc int[max - min + 1];
 
@@ -20,7 +19,6 @@ public class Solution
         {
             if (freq[target - skill - min] > 0)
             {
-                teams += 1;
                 freq[target - skill - min] -= 1;
                 result += skill * (target - skill);
             }
@@ -30,6 +28,6 @@ public class Solution
             }
         }
 
-        return teams == skills.Length / 2 ? result : -1;
+        return freq.ContainsAnyExcept(0) ? -1: result;
     }
 }
