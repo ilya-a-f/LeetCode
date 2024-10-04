@@ -7,7 +7,7 @@ public class Solution
         var min = skills.Min();
         var max = skills.Max();
         var target = min + max;
-        var freq = new int[max - min + 1];
+        Span<int> freq = stackalloc int[max - min + 1];
 
         foreach (var skill in skills)
         {
