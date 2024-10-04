@@ -28,6 +28,6 @@ public class Solution
             }
         }
 
-        return freq.ContainsAnyExcept(0) ? -1: result;
+        return freq.ContainsAnyExcept(0) ? -1 : result;
     }
 }
