@@ -11,6 +11,7 @@ public class Solution
             max = Math.Max(max, skill);
         }
 
+        var teams = 0;
         var result = 0L;
         var target = min + max;
         var freq = new int[max - min + 1];
@@ -19,6 +20,7 @@ public class Solution
         {
             if (freq[target - skill - min] > 0)
             {
+                teams += 1;
                 freq[target - skill - min] -= 1;
                 result += skill * (target - skill);
             }
@@ -28,6 +30,6 @@ public class Solution
             }
         }
 
-        return freq.All(f => f == 0) ? result : -1;
+        return teams == skills.Length / 2 ? result : -1;
     }
 }
