@@ -4,8 +4,15 @@ public class Solution
     {
         var teams = 0;
         var result = 0L;
-        var min = skills.Min();
-        var max = skills.Max();
+        var min = int.MaxValue;
+        var max = int.MinValue;
+
+        foreach (var skill in skills)
+        {
+            min = Math.Min(min, skill);
+            max = Math.Max(max, skill);
+        }
+
         var target = min + max;
         Span<int> freq = stackalloc int[max - min + 1];
 
