@@ -14,19 +14,19 @@ public class Solution
         var teams = 0;
         var result = 0L;
         var target = min + max;
-        var freq = new int[max + 1];
+        var freq = new int[max - min + 1];
 
         foreach (var skill in skills)
         {
-            if (freq[target - skill] > 0)
+            if (freq[target - skill - min] > 0)
             {
                 teams += 1;
-                freq[target - skill] -= 1;
+                freq[target - skill - min] -= 1;
                 result += skill * (target - skill);
             }
             else
             {
-                freq[skill] += 1;
+                freq[skill - min] += 1;
             }
         }
 
