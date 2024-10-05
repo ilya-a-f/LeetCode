@@ -2,16 +2,19 @@ public class Solution
 {
     public int MyAtoi(string s)
     {
-        var sign = 1;
+        var sign = 0;
         var index = 0;
         var result = 0;
 
+        // Ignore any leading whitespace
         while (index < s.Length && char.IsWhiteSpace(s[index]))
             index++;
 
-        if (index < s.Length && char.IsBetween(s[index], '+', '-') && s[index++] == '-')
-            sign = -1;
+        // Determine the sign
+        if (index < s.Length && char.IsBetween(s[index], '+', '-'))
+            sign = s[index++] == '-' ? -1 : 1;
 
+        // Read the integer
         while (index < s.Length && char.IsDigit(s[index]))
         {
             try
@@ -19,9 +22,9 @@ public class Solution
                 var digit = s[index++] - '0';
                 result = checked(result * 10 + digit);
             }
-            catch (OverflowException)
+            catch (OverflowException) // Rounding
             {
-                return sign == 1 ? int.MaxValue : int.MinValue;
+                return sign == -1 ? int.MinValue : int.MaxValue;
             }
         }
 
