@@ -2,7 +2,7 @@ public class Solution
 {
     public bool CheckInclusion(string s1, string s2)
     {
-        var total = 0;
+        var count = 0;
         var chars = s1
             .GroupBy(c => c)
             .ToDictionary(g => g.Key, g => g.Count());
@@ -13,13 +13,14 @@ public class Solution
 
             // expand window
             if (chars.ContainsKey(s2[right]) && chars[s2[right]]-- > 0)
-                total += 1;
+                count += 1;
 
             // shrink window
             if (left >= 0 && chars.ContainsKey(s2[left]) && ++chars[s2[left]] > 0)
-                total -= 1;
+                count -= 1;
 
-            if (right - left == s1.Length && total == s1.Length)
+            // found premutation
+            if (count == s1.Length)
                 return true;
         }
 
