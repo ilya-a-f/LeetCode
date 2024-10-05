@@ -4,7 +4,7 @@ public class Solution
 
     public bool CheckInclusion(string s1, string s2)
     {
-        var freq = new int[size];
+        Span<int> freq = new int[size];
 
         foreach (var c in s1)
             freq[c - 'a'] += 1;
@@ -15,11 +15,9 @@ public class Solution
 
             if (i - s1.Length >= 0)
                 freq[s2[i - s1.Length] - 'a'] += 1;
-            
-            if (i + 1 >= s1.Length && freq.All(p => p == 0))
-            {                
+
+            if (i + 1 >= s1.Length && !freq.ContainsAnyExcept(0))
                 return true;
-            }
         }
 
         return false;
