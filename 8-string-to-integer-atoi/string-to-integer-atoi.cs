@@ -6,17 +6,6 @@ public class Solution
 
         try
         {
-            Parse();
-        }
-        catch (OverflowException)
-        {
-            return sign == -1 ? int.MinValue : int.MaxValue;
-        }
-
-        return int.CopySign(result, sign);
-
-        void Parse()
-        {
             // Ignore any leading whitespace
             while (index < s.Length && char.IsWhiteSpace(s[index]))
                 index++;
@@ -29,5 +18,11 @@ public class Solution
             while (index < s.Length && char.IsDigit(s[index]))
                 result = checked(result * 10 - '0' + s[index++]);
         }
+        catch (OverflowException) // Rounding
+        {
+            return sign == -1 ? int.MinValue : int.MaxValue;
+        }
+
+        return int.CopySign(result, sign);
     }
 }
