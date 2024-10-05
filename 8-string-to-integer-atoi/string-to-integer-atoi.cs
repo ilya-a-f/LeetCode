@@ -2,9 +2,7 @@ public class Solution
 {
     public int MyAtoi(string s)
     {
-        var sign = 0;
-        var index = 0;
-        var result = 0;
+        int sign = 0, index = 0, result = 0;
 
         // Ignore any leading whitespace
         while (index < s.Length && char.IsWhiteSpace(s[index]))
