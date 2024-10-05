@@ -1,10 +1,5 @@
 public class Solution
 {
-    int prev = 0;
-
-    public bool AreNumbersAscending(string s) => s
-        .Split()
-        .Where(w => char.IsDigit(w, 0))
-        .Select(int.Parse)
-        .All(n => prev < (prev = n));
+    public bool AreNumbersAscending(string s, int p = 0) =>
+        s.Split().All(w => !int.TryParse(w, out var n) || p < (p = n));
 }
