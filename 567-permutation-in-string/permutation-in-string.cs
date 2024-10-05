@@ -3,7 +3,7 @@ public class Solution
     public bool CheckInclusion(string s1, string s2)
     {
         var matched = 0;
-        var dict = s1.GroupBy(chr => chr)
+        var dict = s1.GroupBy(c => c)
             .ToDictionary(gr => gr.Key, gr => gr.Count());
 
         for (var i = 0; i < s2.Length; i++)
