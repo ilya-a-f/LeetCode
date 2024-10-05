@@ -8,19 +8,22 @@ public class Solution
         foreach (var c in s1)
             freq1[c]++;
 
-        var letters = freq1.Length - freq1.Count(0);
+        var unmatched = freq1.Length - freq1.Count(0);
 
         for (var i = 0; i < s2.Length; i++)
         {
             if (++freq2[s2[i]] == freq1[s2[i]])
-                letters -= 1;
+                unmatched -= 1;
 
-            if (i - s1.Length >= 0 &&
-                s2[i - s1.Length] is char c &&
-                freq2[c]-- == freq1[c])
-                letters += 1;
+            if (i - s1.Length >= 0)
+            {
+                var c = s2[i - s1.Length];
 
-            if (i + 1 >= s1.Length && letters == 0)
+                if (freq2[c]-- == freq1[c])
+                    unmatched += 1;
+            }
+
+            if (i + 1 >= s1.Length && unmatched == 0)
                 return true;
         }
 
