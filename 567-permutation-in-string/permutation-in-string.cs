@@ -2,27 +2,23 @@ public class Solution
 {
     public bool CheckInclusion(string s1, string s2)
     {
-        var letters = 0;
-        var freq1 = new int['z' - 'a' + 1];
-        var freq2 = new int['z' - 'a' + 1];
+        Span<int> freq1 = new int['z' + 1];
+        Span<int> freq2 = new int['z' + 1];
 
         foreach (var c in s1)
-            if (freq1[c - 'a']++ == 0)
-                letters += 1;
+            freq1[c]++;
 
-        Console.WriteLine(letters);
+        var letters = freq1.Length - freq1.Count(0);
 
         for (var i = 0; i < s2.Length; i++)
         {
-            if (++freq2[s2[i] - 'a'] == freq1[s2[i] - 'a'])
+            if (++freq2[s2[i]] == freq1[s2[i]])
                 letters -= 1;
 
             if (i - s1.Length >= 0 &&
                 s2[i - s1.Length] is char c &&
-                freq2[c - 'a']-- == freq1[c - 'a'])
+                freq2[c]-- == freq1[c])
                 letters += 1;
-
-            //Console.WriteLine($"i={i} {s2[i]} a={freq['a']} b={freq['b']} c={freq['c']} letters={letters} check={i + 1 >= s1.Length}");
 
             if (i + 1 >= s1.Length && letters == 0)
                 return true;
