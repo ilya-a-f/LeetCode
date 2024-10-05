@@ -2,21 +2,24 @@ public class Solution
 {
     public bool CheckInclusion(string s1, string s2)
     {
-        var matched = 0;
-        var dict = s1.GroupBy(c => c)
-            .ToDictionary(gr => gr.Key, gr => gr.Count());
+        var total = 0;
+        var chars = s1
+            .GroupBy(c => c)
+            .ToDictionary(g => g.Key, g => g.Count());
 
-        for (var i = 0; i < s2.Length; i++)
+        for (var right = 0; right < s2.Length; right++)
         {
-            var j = i - s1.Length;
+            var left = right - s1.Length;
 
-            if (dict.ContainsKey(s2[i]) && dict[s2[i]]-- > 0)
-                matched += 1;
+            // expand window
+            if (chars.ContainsKey(s2[right]) && chars[s2[right]]-- > 0)
+                total += 1;
 
-            if (j >= 0 && dict.ContainsKey(s2[j]) && ++dict[s2[j]] > 0)
-                matched -= 1;
+            // shrink window
+            if (left >= 0 && chars.ContainsKey(s2[left]) && ++chars[s2[left]] > 0)
+                total -= 1;
 
-            if (i + 1 >= s1.Length && matched == s1.Length)
+            if (right - left == s1.Length && total == s1.Length)
                 return true;
         }
 
