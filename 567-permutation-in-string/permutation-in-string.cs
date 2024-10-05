@@ -19,7 +19,7 @@ public class Solution
             if (left >= 0 && chars.ContainsKey(s2[left]) && ++chars[s2[left]] > 0)
                 count -= 1;
 
-            // found premutation
+            // found permutation
             if (count == s1.Length)
                 return true;
         }
