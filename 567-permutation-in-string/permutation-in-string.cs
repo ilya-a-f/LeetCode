@@ -4,7 +4,7 @@ public class Solution
 
     public bool CheckInclusion(string s1, string s2)
     {
-        Span<int> freq = new int[size];
+        Span<int> freq = stackalloc int[size];
 
         foreach (var c in s1)
             freq[c - 'a'] += 1;
