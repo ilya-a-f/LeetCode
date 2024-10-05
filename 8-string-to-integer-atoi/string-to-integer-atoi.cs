@@ -6,20 +6,21 @@ public class Solution
 
         try
         {
-            // Ignore any leading whitespace
+            // Whitespace
             while (index < s.Length && char.IsWhiteSpace(s[index]))
                 index++;
 
-            // Determine the sign
+            // Signedness
             if (index < s.Length && char.IsBetween(s[index], '+', '-'))
                 sign = s[index++] == '-' ? -1 : 1;
 
-            // Read the integer
+            // Conversion
             while (index < s.Length && char.IsDigit(s[index]))
-                result = checked(result * 10 - '0' + s[index++]);
+                result = checked(s[index++] - '0' + result * 10);
         }
-        catch (OverflowException) // Rounding
+        catch (OverflowException)
         {
+            // Rounding
             return sign == -1 ? int.MinValue : int.MaxValue;
         }
 
