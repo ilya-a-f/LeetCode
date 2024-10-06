@@ -1,11 +1,17 @@
 public class Solution
 {
-    static readonly IComparer<string> comparer =
-        Comparer<string>.Create((a, b) =>
-            (a + b).CompareTo(b + a));
+    public int MaxGoodNumber(int[] nums) => new[]
+    {
+        Concat(nums[0], nums[1], nums[2]),
+        Concat(nums[0], nums[2], nums[1]),
+        Concat(nums[1], nums[0], nums[2]),
+        Concat(nums[1], nums[2], nums[0]),
+        Concat(nums[2], nums[0], nums[1]),
+        Concat(nums[2], nums[1], nums[0]),
+    }.Max();
 
-    public int MaxGoodNumber(int[] nums) => nums
-        .Select(n => Convert.ToString(n, 2))        
-        .OrderDescending(comparer)
-        .Aggregate("", (a, s) => a + s, n => Convert.ToInt32(n, 2));
+    public int Concat(params int[] nums) =>
+        + (nums[0] << (int.Log2(nums[1]) + int.Log2(nums[2]) + 2))
+        + (nums[1] << (int.Log2(nums[2]) + 1))
+        + (nums[2]);
 }
