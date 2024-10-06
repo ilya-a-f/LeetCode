@@ -6,7 +6,7 @@ public class Solution
 
     public string LargestNumber(int[] nums)
     {
-        if (nums.All(num => num == 0))
+        if (nums.All(n => n == 0))
             return "0";
 
         var arr = Array.ConvertAll(nums, Convert.ToString);
