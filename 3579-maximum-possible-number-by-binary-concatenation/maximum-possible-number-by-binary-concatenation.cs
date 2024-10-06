@@ -10,5 +10,5 @@ public class Solution
         new[] { nums[2], nums[0], nums[1] }.Aggregate(Concat),
     }.Max();
 
-    int Concat(int a, int b) => (a << int.Log2(b) << 1) + b;
+    int Concat(int a, int b) => a << int.Log2(b) << 1 | b;
 }
