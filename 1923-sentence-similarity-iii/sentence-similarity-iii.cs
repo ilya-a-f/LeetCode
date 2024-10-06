@@ -2,18 +2,18 @@ public class Solution
 {
     public bool AreSentencesSimilar(string sentence1, string sentence2)
     {
+        var i = 0;
+        var j = 0;
         var a = sentence1.Split();
         var b = sentence2.Split();
-        var prefix = 0;
-        var suffix = 0;
         var min = Math.Min(a.Length, b.Length);
 
-        while (prefix < min && a[prefix] == b[prefix])
-            prefix += 1;
+        while (i < min && a[i] == b[i])
+            i += 1;
 
-        while (suffix < min && a[^(suffix + 1)] == b[^(suffix + 1)])
-            suffix += 1;
+        while (j < min && a[^(j + 1)] == b[^(j + 1)])
+            j += 1;
 
-        return prefix + suffix >= min;
+        return i + j >= min;
     }
 }
