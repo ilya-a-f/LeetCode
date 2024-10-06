@@ -1,14 +1,13 @@
 public class Solution
 {
+    static readonly IComparer<string> comparer =
+        Comparer<string>.Create((a, b) =>
+            (b + a).CompareTo(a + b));
+
     public string LargestNumber(int[] nums)
     {
-        if (nums.All(n => n == 0))
-            return "0";
-
-        var comparer = Comparer<int>.Create((a, b) =>
-             $"{b}{a}".CompareTo($"{a}{b}"));
-
-        Array.Sort(nums, comparer);
-        return string.Concat(nums);
+        var arr = Array.ConvertAll(nums, num => $"{num}");
+        Array.Sort(arr, comparer);
+        return arr[0] == "0" ? "0" : string.Concat(arr);
     }
 }
