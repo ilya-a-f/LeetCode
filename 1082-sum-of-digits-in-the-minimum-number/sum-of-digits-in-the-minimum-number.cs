@@ -1,5 +1,5 @@
 public class Solution
 {
     public int SumOfDigits(int[] nums) =>
-        int.IsOddInteger(nums.Min().ToString().Sum(c => c)) ? 0 : 1;
+        nums.Min().ToString().Aggregate(1, (a, c) => a ^ c & 1);
 }
