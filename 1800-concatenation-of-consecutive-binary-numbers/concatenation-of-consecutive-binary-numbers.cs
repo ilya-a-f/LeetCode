@@ -6,7 +6,9 @@ public class Solution
 
         for (var i = 1; i <= n; i++)
         {
-            result = ((result << int.Log2(i) << 1) + i) % 1_000_000_007;
+            result <<= int.Log2(i) + 1;
+            result += i;
+            result %= 1_000_000_007;
         }
 
         return (int)result;
