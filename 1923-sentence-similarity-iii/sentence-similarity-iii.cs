@@ -5,7 +5,11 @@ public class Solution
         var a = sentence1.Split();
         var b = sentence2.Split();
         var min = Math.Min(a.Length, b.Length);
-        return CommonPrefix() + CommonSuffix() >= min;
+        var prefix = CommonPrefix();
+        Array.Reverse(a);
+        Array.Reverse(b);
+        var suffix = CommonPrefix();
+        return prefix + suffix >= min;
 
         int CommonPrefix()
         {
@@ -15,16 +19,6 @@ public class Solution
                 i += 1;
 
             return i;
-        }
-
-        int CommonSuffix()
-        {
-            var j = 0;
-
-            while (j < min && a[^(j + 1)] == b[^(j + 1)])
-                j += 1;
-
-            return j;
         }
     }
 }
