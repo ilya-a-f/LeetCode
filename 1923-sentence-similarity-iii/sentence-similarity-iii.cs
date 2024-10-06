@@ -19,12 +19,12 @@ public class Solution
 
         int CommonSuffix()
         {
-            var j = 1;
+            var j = 0;
 
-            while (j <= min && a[^j] == b[^j])
+            while (j < min && a[^(j + 1)] == b[^(j + 1)])
                 j += 1;
 
-            return j - 1;
+            return j;
         }
     }
 }
