@@ -4,27 +4,18 @@ public class Solution
     {
         var a = sentence1.Split();
         var b = sentence2.Split();
-        var min = Math.Min(a.Length, b.Length);
-        return CommonPrefix() + CommonSuffix() >= min;
+        var m = Math.Min(a.Length, b.Length);
 
-        int CommonPrefix()
-        {
-            var i = 0;
+        // common prefix length
+        var i = 0;
+        while (i < m && a[i] == b[i])
+            i += 1;
 
-            while (i < min && a[i] == b[i])
-                i += 1;
+        // common suffix length
+        var j = 0;
+        while (j < m && a[^(j + 1)] == b[^(j + 1)])
+            j += 1;
 
-            return i;
-        }
-
-        int CommonSuffix()
-        {
-            var j = 0;
-
-            while (j < min && a[^(j + 1)] == b[^(j + 1)])
-                j += 1;
-
-            return j;
-        }
+        return i + j >= m;
     }
 }
