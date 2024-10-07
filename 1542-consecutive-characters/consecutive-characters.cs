@@ -2,17 +2,17 @@ public class Solution
 {
     public int MaxPower(string s)
     {
-        var maxPower = 0;
-        var curPower = 0;
-        var prevChar = 0;
+        var result = 0;
+        var length = 0;
+        char? p = null;
 
-        foreach (var curChar in s)
+        foreach (var c in s)
         {
-            curPower = curChar == prevChar ? curPower + 1 : 1;
-            prevChar = curChar;
-            maxPower = Math.Max(maxPower, curPower);
+            length = (p == c) ? length + 1 : 1;
+            result = Math.Max(result, length);
+            p = c;
         }
 
-        return maxPower;
+        return result;
     }
 }
