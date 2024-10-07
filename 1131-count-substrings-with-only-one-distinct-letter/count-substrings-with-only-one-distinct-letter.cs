@@ -8,7 +8,7 @@ public class Solution
 
         foreach (var c in s)
         {
-            length = c == p ? length + 1 : 1;
+            length = (p == c) ? length + 1 : 1;
             result += length;
             p = c;
         }
