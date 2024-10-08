@@ -2,13 +2,15 @@ public class Solution
 {
     public long[] MaximumCoins(int[] heroes, int[] monsters, int[] coins)
     {
-        var sum = 0L;
         Array.Sort(monsters, coins);
-        var prefix = Array.ConvertAll(coins, c => sum += c);
+
+        var sum = 0L;
+        var sums = Array.ConvertAll(coins, c => sum += c);
+
         return Array.ConvertAll(heroes, h =>
         {
-            var i = monsters.BinarySearch(m => m > h);
-            return prefix.ElementAtOrDefault(i - 1);
+            var index = monsters.BinarySearch(m => m > h);
+            return sums.ElementAtOrDefault(index - 1);
         });
     }
 }
@@ -23,6 +25,7 @@ public static class Extensions
         while (left < right)
         {
             var mid = left + (right - left) / 2;
+
             if (predicate(list[mid]))
                 right = mid;
             else
