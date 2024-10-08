@@ -2,18 +2,14 @@ public class Solution
 {
     public ListNode RemoveElements(ListNode head, int val)
     {
-        ref var current = ref head;
+        ref var node = ref head;
 
-        while (current != null)
+        while (node != null)
         {
-            if (current.val == val)
-            {
-                current = current.next;
-            }
+            if (val == node.val)
+                node = node.next;
             else
-            {
-                current = ref current.next;
-            }
+                node = ref node.next;
         }
 
         return head;
