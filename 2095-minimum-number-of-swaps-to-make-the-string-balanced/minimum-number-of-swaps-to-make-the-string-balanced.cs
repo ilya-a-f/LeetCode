@@ -4,27 +4,28 @@ public class Solution
     {
         var result = 0;
         var balance = 0; 
-        var buf = s.ToCharArray().AsSpan();
+        var buf = s.ToCharArray();
+        var left = 0;
+        var right = buf.Length - 1;
 
-        while (buf.Length > 0)
+        while (left <= right)
         {
-            balance += buf[0] == '[' ? +1 : -1;
+            balance += buf[left] == '[' ? +1 : -1;
 
             if (balance < 0)
             {
-                while (buf[^1] == '[')
-                    buf = buf[..^1];
-                
-                var tmp = buf[^1];
-                buf[^1] = buf[0];
-                buf[0] = tmp;
+                for (; buf[right] == '['; right--);
+
+                var tmp = buf[right];
+                buf[right] = buf[left];
+                buf[left] = tmp;
                 balance += 2;
                 result += 1;
             }
 
-            buf = buf[1..];
+            left += 1;
         }
 
-        return result;        
+        return result;
     }
 }
