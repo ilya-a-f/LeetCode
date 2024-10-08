@@ -9,7 +9,7 @@ public class Solution
 
         return Array.ConvertAll(heroes, h =>
         {
-            var index = monsters.BinarySearch(m => m > h);
+            var index = monsters.BinarySearch(h + 1);
             return sums.ElementAtOrDefault(index - 1);
         });
     }
@@ -17,7 +17,7 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch(this IList<int> list, Predicate<int> predicate)
+    public static int BinarySearch(this IList<int> list, int target)
     {
         var left = 0;
         var right = list.Count;
@@ -26,10 +26,10 @@ public static class Extensions
         {
             var mid = left + (right - left) / 2;
 
-            if (predicate(list[mid]))
-                right = mid;
-            else
+            if (list[mid] < target)
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
