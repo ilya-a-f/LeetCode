@@ -7,13 +7,13 @@ public class Solution
         var result = 0;
         var balance = 0;
 
-        while (left <= right)
+        while (left < right)
         {
             balance += (s[left] == '[') ? +1 : -1;
 
             if (balance < 0)
             {
-                while (s[right] == '[')
+                while (left < right && s[right] != '[')
                     right -= 1;
 
                 balance += 2;
