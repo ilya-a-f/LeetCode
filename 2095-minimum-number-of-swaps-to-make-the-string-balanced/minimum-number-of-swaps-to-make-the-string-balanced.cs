@@ -2,23 +2,20 @@ public class Solution
 {
     public int MinSwaps(string s)
     {
-        var result = 0;
-        var balance = 0; 
-        var buf = s.ToCharArray();
         var left = 0;
-        var right = buf.Length - 1;
+        var right = s.Length - 1;
+        var result = 0;
+        var balance = 0;
 
         while (left <= right)
         {
-            balance += buf[left] == '[' ? +1 : -1;
+            balance += (s[left] == '[') ? +1 : -1;
 
             if (balance < 0)
             {
-                for (; buf[right] == '['; right--);
+                while (s[right] == '[')
+                    right -= 1;
 
-                var tmp = buf[right];
-                buf[right] = buf[left];
-                buf[left] = tmp;
                 balance += 2;
                 result += 1;
             }
