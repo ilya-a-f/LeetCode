@@ -2,14 +2,16 @@ public class Solution
 {
     public int NumComponents(ListNode head, int[] nums)
     {
-        var set = new HashSet<int?>();
-        foreach (var num in nums)
-            set.Add(num);
-
         var result = 0;
+        var set = nums.ToHashSet();
+
         for (var node = head; node != null; node = node.next)
-            if (set.Contains(node.val) && !set.Contains(node.next?.val))
+        {
+            var nextVal = node.next?.val ?? int.MinValue;
+
+            if (set.Contains(node.val) && !set.Contains(nextVal))
                 result += 1;
+        }
 
         return result;
     }
