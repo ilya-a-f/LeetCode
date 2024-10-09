@@ -13,7 +13,7 @@ public class Solution
 
             while (left < right && s[right] == '1')
                 right -= 1;
-            
+
             result += right - left;
         }
 
