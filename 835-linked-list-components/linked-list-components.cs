@@ -5,11 +5,11 @@ public class Solution
         var result = 0;
         var set = nums.ToHashSet();
 
-        for (var node = head; node != null; node = node.next)
+        for (var curr = head; curr != null; curr = curr.next)
         {
-            var nextVal = node.next?.val ?? int.MinValue;
+            var nextVal = curr.next?.val ?? int.MinValue;
 
-            if (set.Contains(node.val) && !set.Contains(nextVal))
+            if (set.Contains(curr.val) && !set.Contains(nextVal))
                 result += 1;
         }
 
