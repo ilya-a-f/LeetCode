@@ -3,14 +3,15 @@ public class Solution
     public int NumComponents(ListNode head, int[] nums)
     {
         var result = 0;
+        var prevConnected = false;
         var set = nums.ToHashSet();
 
-        for (var curr = head; curr != null; curr = curr.next)
+        while (head != null)
         {
-            var nextVal = curr.next?.val ?? int.MinValue;
-
-            if (set.Contains(curr.val) && !set.Contains(nextVal))
-                result += 1;
+            var currConnected = set.Contains(head.val);
+            result += !prevConnected && currConnected ? 1 : 0;
+            prevConnected = currConnected;
+            head = head.next;
         }
 
         return result;
