@@ -4,14 +4,14 @@ public class Solution
     {
         var distinct = nums.ToHashSet();
 
-        foreach (var n in nums)
+        foreach (var num in nums)
         {
-            var num = 0;
+            var rev = 0;
 
-            for (var i = n; i > 0; i /= 10)
-                num = num * 10 + i % 10;
+            for (var i = num; i > 0; i /= 10)
+                rev = rev * 10 + i % 10;
 
-            distinct.Add(num);
+            distinct.Add(rev);
         }
 
         return distinct.Count;
