@@ -2,16 +2,14 @@ public class Solution
 {
     public string ToHexspeak(string num)
     {
-        Span<char> buffer = stackalloc char[num.Length];
-        long.Parse(num).TryFormat(buffer, out var n, "X");
-        buffer = buffer[..n];
+        var hex = long.Parse(num).ToString("X");
+        var buf = hex.ToCharArray().AsSpan();
 
-        buffer.Replace('0', 'O');
-        buffer.Replace('1', 'I');
-
-        if (buffer.ContainsAnyInRange('2', '9'))
+        if (buf.ContainsAnyInRange('2', '9'))
             return "ERROR";
 
-        return new string(buffer);
+        buf.Replace('0', 'O');
+        buf.Replace('1', 'I');
+        return new string(buf);
     }
 }
