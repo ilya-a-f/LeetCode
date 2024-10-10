@@ -2,18 +2,24 @@ public class Solution
 {
     public int CountDistinctIntegers(int[] nums)
     {
-        var distinct = nums.ToHashSet();
-        distinct.UnionWith(nums.Select(Reverse));
+        var distinct = new HashSet<int>();
+
+        foreach (var num in nums)
+        {
+            distinct.Add(num);
+            distinct.Add(Reverse(num));
+        }
+
         return distinct.Count;
     }
 
     private int Reverse(int num)
     {
-        var rev = 0;
+        var res = 0;
 
-        for (var n = num; n > 0; n /= 10)
-            rev = rev * 10 + n % 10;
+        for (; num != 0; num /= 10)
+            res = res * 10 + num % 10;
 
-        return rev;
+        return res;
     }
 }
