@@ -36,7 +36,7 @@ public class LRUCache
         var entry = new Entry(key, value);
         dict[key] = list.AddFirst(entry);
 
-        if (dict.Count > capacity)
+        if (list.Count > capacity)
         {
             dict.Remove(list.Last.Value.Key);
             list.Remove(list.Last);
