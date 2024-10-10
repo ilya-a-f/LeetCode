@@ -3,12 +3,12 @@ public class Solution
     public int MaxWidthRamp(int[] nums)
     {
         var result = 0;
-        var starts = new List<(int index, int value)>();
+        var starts = new List<(int Index, int Value)>();
         starts.Add((0, nums[0]));
 
         for (var i = 1; i < nums.Length; i++)
         {
-            if (starts[^1].value > nums[i])
+            if (starts[^1].Value > nums[i])
             {
                 starts.Add((i, nums[i]));
             }
@@ -30,13 +30,13 @@ public class Solution
             {
                 var mid = left + (right - left) / 2;
 
-                if (starts[mid].value <= num)
+                if (starts[mid].Value <= num)
                     right = mid;
                 else
                     left = mid + 1;
             }
 
-            return starts[left].index;
+            return starts[left].Index;
         }
     }
 }
