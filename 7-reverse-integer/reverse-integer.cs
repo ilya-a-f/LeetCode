@@ -6,11 +6,8 @@ public class Solution
         {
             var result = 0;
 
-            while (x != 0)
-            {
-                (x, var r) = int.DivRem(x, 10);
-                result = checked(result * 10 + r);
-            }
+            for (var n = x; n != 0; n /= 10)
+                result = checked(result * 10 + n % 10);
 
             return result;
         }
