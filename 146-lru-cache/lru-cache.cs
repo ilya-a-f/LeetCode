@@ -1,13 +1,15 @@
 public class LRUCache
 {
-    record struct Entry(int Key, int Value);
+    int capacity;
+    LinkedList<Entry> list;
+    Dictionary<int, LinkedListNode<Entry>> dict;
 
-    int capacity = 0;
-    LinkedList<Entry> list = new();
-    Dictionary<int, LinkedListNode<Entry>> dict = new();
+    record struct Entry(int Key, int Value);
 
     public LRUCache(int capacity)
     {
+        this.list = new();
+        this.dict = new(capacity);
         this.capacity = capacity;
     }
 
@@ -31,15 +33,13 @@ public class LRUCache
             return;
         }
 
-        if (dict.Count == capacity)
-        {
-            var last = list.Last;
-            list.Remove(last);
-            dict.Remove(last.Value.Key);
-        }
-
         var entry = new Entry(key, value);
-        var first = list.AddFirst(entry);
-        dict[key] = first;
+        dict[key] = list.AddFirst(entry);
+
+        if (dict.Count > capacity)
+        {
+            dict.Remove(list.Last.Value.Key);
+            list.Remove(list.Last);
+        }
     }
 }
