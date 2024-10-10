@@ -1,7 +1,12 @@
 public class Solution
 {
-    public int CountDistinctIntegers(int[] nums) =>
-        nums.Select(Reverse).Concat(nums).ToHashSet().Count();
+    public int CountDistinctIntegers(int[] nums)
+    {
+        var distinct = new HashSet<int>();
+        distinct.UnionWith(nums);
+        distinct.UnionWith(nums.Select(Reverse));
+        return distinct.Count;
+    }
 
     private int Reverse(int num)
     {
