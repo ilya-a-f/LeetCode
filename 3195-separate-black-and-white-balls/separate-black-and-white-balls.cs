@@ -8,8 +8,8 @@ public class Solution
 
         while (++left < --right)
         {
-            for (; left < right && s[left] == '0'; left++);
-            for (; left < right && s[right] == '1'; right--);
+            for (; left < right && s[left ] == '0'; ++left );
+            for (; left < right && s[right] == '1'; --right);
             result += right - left;
         }
 
