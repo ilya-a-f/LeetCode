@@ -30,10 +30,10 @@ public class Solution
             {
                 var mid = left + (right - left) / 2;
 
-                if (num < starts[mid].value)
-                    left = mid + 1;
-                else
+                if (starts[mid].value <= num)
                     right = mid;
+                else
+                    left = mid + 1;
             }
 
             return starts[left].index;
