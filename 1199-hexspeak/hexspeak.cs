@@ -4,24 +4,14 @@ public class Solution
     {
         Span<char> buffer = stackalloc char[num.Length];
         long.Parse(num).TryFormat(buffer, out var n, "X");
+        buffer = buffer[..n];
 
-        for (var i = 0; i < n; i++)
-        {
-            switch (buffer[i])
-            {
-                case '0':
-                    buffer[i] = 'O';
-                    break;
+        buffer.Replace('0', 'O');
+        buffer.Replace('1', 'I');
 
-                case '1':
-                    buffer[i] = 'I';
-                    break;
+        if (buffer.ContainsAnyInRange('2', '9'))
+            return "ERROR";
 
-                case var c when c <= '9':
-                    return "ERROR";
-            }
-        }
-
-        return new string(buffer[..n]);
+        return new string(buffer);
     }
 }
