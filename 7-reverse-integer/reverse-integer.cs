@@ -2,8 +2,6 @@ public class Solution
 {
     public int Reverse(int x)
     {
-        try
-        {
             var result = 0;
 
             for (var n = x; n != 0; n /= 10)
@@ -15,10 +13,5 @@ public class Solution
             }
 
             return result;
-        }
-        catch (OverflowException)
-        {
-            return -1;
-        }
     }
 }
