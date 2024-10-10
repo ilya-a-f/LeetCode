@@ -2,8 +2,7 @@ public class Solution
 {
     public int CountDistinctIntegers(int[] nums)
     {
-        var distinct = new HashSet<int>();
-        distinct.UnionWith(nums);
+        var distinct = nums.ToHashSet();
         distinct.UnionWith(nums.Select(Reverse));
         return distinct.Count;
     }
@@ -12,8 +11,8 @@ public class Solution
     {
         var rev = 0;
 
-        for (var i = num; i > 0; i /= 10)
-            rev = rev * 10 + i % 10;
+        for (var n = num; n > 0; n /= 10)
+            rev = rev * 10 + n % 10;
 
         return rev;
     }
