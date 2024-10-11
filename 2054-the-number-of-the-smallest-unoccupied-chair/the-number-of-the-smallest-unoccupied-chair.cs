@@ -2,9 +2,10 @@ public class Solution
 {
     public int SmallestChair(int[][] times, int targetFriend)
     {
-        var target = times[targetFriend][0];
         var used = new PriorityQueue<int, int>();
         var free = new PriorityQueue<int, int>();
+
+        var targetArrival = times[targetFriend][0];
 
         foreach (var time in times.OrderBy(t => t[0]))
         {
@@ -20,7 +21,7 @@ public class Solution
             var smallest = free.Count > 0 ? free.Dequeue() : used.Count;
             used.Enqueue(smallest, leaving);
 
-            if (arrival == target)
+            if (arrival == targetArrival)
                 return smallest;
         }
 
