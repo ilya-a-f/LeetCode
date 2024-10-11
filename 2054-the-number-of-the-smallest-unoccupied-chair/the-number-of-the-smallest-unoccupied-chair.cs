@@ -6,9 +6,8 @@ public class Solution
         var free = new PriorityQueue<int, int>();
 
         var targetArrival = times[targetFriend][0];
-        var order = times.Where(t => t[0] <= targetArrival).OrderBy(t => t[0]);
 
-        foreach (var time in order)
+        foreach (var time in times.OrderBy(t => t[0]))
         {
             var arrival = time[0];
             var leaving = time[1];
