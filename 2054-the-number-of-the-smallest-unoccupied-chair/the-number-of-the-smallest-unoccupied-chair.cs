@@ -20,11 +20,11 @@ public class Solution
                 free.Enqueue(chair, chair);
             }
 
-            var next = free.Count > 0 ? free.Dequeue() : used.Count;
-            used.Enqueue(next, leaving);
+            var sitOnChair = free.Count > 0 ? free.Dequeue() : used.Count;
+            used.Enqueue(sitOnChair, leaving);
 
             if (friend == targetFriend)
-                return next;
+                return sitOnChair;
         }
 
         throw new Exception("Unreachable code");
