@@ -7,7 +7,7 @@ public class Solution
 
         var targetArrival = times[targetFriend][0];
 
-        foreach (var time in times.OrderBy(t => t[0]))
+        foreach (var time in times.Where(t => t[0] <= targetArrival).OrderBy(t => t[0]))
         {
             var arrival = time[0];
             var leaving = time[1];
