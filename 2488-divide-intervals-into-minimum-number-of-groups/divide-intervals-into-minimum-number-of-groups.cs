@@ -8,11 +8,8 @@ public class Solution
         {
             var left = interval[0];
             var right = interval[1] + 1;
-
-            dict.TryAdd(left, 0);
-            dict[left] += 1;
-            dict.TryAdd(right, 0);
-            dict[right] -= 1;
+            dict[left] = dict.GetValueOrDefault(left) + 1;
+            dict[right] = dict.GetValueOrDefault(right) - 1;
         }
 
         var result = 0;
