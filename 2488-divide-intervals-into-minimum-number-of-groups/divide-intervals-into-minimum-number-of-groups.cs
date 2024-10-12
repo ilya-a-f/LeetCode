@@ -12,7 +12,9 @@ public class Solution
             dict[right] = dict.GetValueOrDefault(right) - 1;
         }
 
-        var result = 0;
-        return dict.Values.Max(v => result += v);
+        var sum = 0;
+        var arr = new KeyValuePair<int, int>[dict.Count];
+        dict.CopyTo(arr, 0);
+        return arr.Max(kv => sum += kv.Value);
     }
 }
