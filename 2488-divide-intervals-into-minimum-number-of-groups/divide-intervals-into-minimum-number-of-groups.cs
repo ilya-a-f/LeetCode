@@ -2,19 +2,25 @@ public class Solution
 {
     public int MinGroups(int[][] intervals)
     {
-        var min = intervals.Min(interval => interval.Min());
-        var max = intervals.Max(interval => interval.Max());
-        var arr = new int[max - min + 2];
+        var dict = new SortedDictionary<int, int>();
 
         foreach (var interval in intervals)
         {
             var left = interval[0];
             var right = interval[1] + 1;
-            arr[left - min] += 1;
-            arr[right - min] -= 1;
+            dict[left] = dict.GetValueOrDefault(left) + 1;
+            dict[right] = dict.GetValueOrDefault(right) - 1;
         }
 
-        var sum = 0;
-        return arr.Max(val => sum += val);
+        var result = 0;
+        var current = 0;
+
+        foreach (var value in dict.Values)
+        {
+            current += value;
+            result = Math.Max(result, current);
+        }
+
+        return result;
     }
 }
