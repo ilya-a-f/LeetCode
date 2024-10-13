@@ -6,33 +6,27 @@ public class Solution
     {
         var chars = s.ToList();
 
-        return (x > y) switch
-        {
-            true  => x * Remove(chars, "ab") + y * Remove(chars, "ba"),
-            false => y * Remove(chars, "ba") + x * Remove(chars, "ab"),
-        };
+        return (x > y) ?
+            Remove(chars, "ab") * x + Remove(chars, "ba") * y :
+            Remove(chars, "ba") * y + Remove(chars, "ab") * x ;
     }
 
     private int Remove(List<char> chars, string pattern)
     {
-        var count = 0;
-        var removed = 0;
+        var copied = 0;
 
         for (var i = 0; i < chars.Count; i++)
         {
-            if (chars.ElementAtOrDefault(count - 1) == pattern[0] &&
-                chars[i] == pattern[1])
-            {
-                count -= 1;
-                removed += 1;
-            }
-            else
-            {
-                chars[count++] = chars[i];
-            }
+            chars[copied++] = chars[i];
+
+            if (copied >= 2 &&
+                pattern[0] == chars[copied - 2] &&
+                pattern[1] == chars[copied - 1])
+                copied -= 2;
         }
 
-        CollectionsMarshal.SetCount(chars, count);
+        var removed = (chars.Count - copied) / 2;
+        CollectionsMarshal.SetCount(chars, copied);
         return removed;
     }
 }
