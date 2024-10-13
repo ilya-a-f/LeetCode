@@ -2,33 +2,26 @@ public class Solution
 {
     public int MaximumGain(string s, int x, int y)
     {
-        var result = 0;
+        var chars = s.ToList();
 
         if (x > y)
-        {
-            s = Remove(x, "ab");
-            s = Remove(y, "ba");
-        }
+            return Remove(x, "ab") + Remove(y, "ba");
         else
-        {
-            s = Remove(y, "ba");
-            s = Remove(x, "ab");
-        }
+            return Remove(y, "ba") + Remove(x, "ab");
 
-        return result;
-
-        string Remove(int points, string pattern)
+        int Remove(int points, string pattern)
         {
+            var total = 0;
             var stack = new List<char>();
 
-            foreach (var c in s)
+            foreach (var c in chars)
             {
                 var p = stack.Count > 0 ? stack[^1] : '\0';
 
                 if (p == pattern[0] && c == pattern[1])
                 {
                     stack.RemoveAt(stack.Count - 1);
-                    result += points;
+                    total += points;
                 }
                 else
                 {
@@ -36,7 +29,8 @@ public class Solution
                 }
             }
 
-            return string.Concat(stack);
+            chars = stack;
+            return total;
         }
     }
 }
