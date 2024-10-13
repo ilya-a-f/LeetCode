@@ -5,11 +5,11 @@ public class Solution
         var chars = s.ToList();
 
         if (x > y)
-            return Remove(x, "ab") + Remove(y, "ba");
+            return Remove("ab", x) + Remove("ba", y);
         else
-            return Remove(y, "ba") + Remove(x, "ab");
+            return Remove("ba", y) + Remove("ab", x);
 
-        int Remove(int points, string pattern)
+        int Remove(string pattern, int points)
         {
             var total = 0;
             var stack = new List<char>();
