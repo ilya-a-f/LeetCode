@@ -25,7 +25,7 @@ public class Solution
             {
                 stack.TryPeek(out var p);
 
-                if ($"{p}{c}" == pattern)
+                if (p == pattern[0] && c == pattern[1])
                 {
                     result += points;
                     stack.Pop();
