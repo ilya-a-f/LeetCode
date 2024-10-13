@@ -1,31 +1,29 @@
-using System.Runtime.InteropServices;
-
 public class Solution
 {
     public int MaximumGain(string s, int x, int y)
     {
-        var chars = s.ToList();
+        var buf = new StringBuilder(s);
 
         return (x > y) ?
-            Remove(chars, "ab") * x + Remove(chars, "ba") * y :
-            Remove(chars, "ba") * y + Remove(chars, "ab") * x ;
+            Remove(buf, "ab") * x + Remove(buf, "ba") * y :
+            Remove(buf, "ba") * y + Remove(buf, "ab") * x ;
     }
 
-    private int Remove(List<char> chars, string sub)
+    private int Remove(StringBuilder buf, string sub)
     {
         var copied = 0;
 
-        for (var i = 0; i < chars.Count; i++)
+        for (var i = 0; i < buf.Length; i++)
         {
-            chars[copied++] = chars[i];
+            buf[copied++] = buf[i];
 
-            if (copied >= 2 && chars[copied - 2] == sub[0] &&
-                copied >= 1 && chars[copied - 1] == sub[1])
+            if (copied >= 2 && buf[copied - 2] == sub[0] &&
+                copied >= 1 && buf[copied - 1] == sub[1])
                 copied -= 2;
         }
 
-        var removed = (chars.Count - copied) / 2;
-        CollectionsMarshal.SetCount(chars, copied);
+        var removed = (buf.Length - copied) / 2;
+        buf.Length = copied;
         return removed;
     }
 }
