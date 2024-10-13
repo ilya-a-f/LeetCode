@@ -17,8 +17,8 @@ public class Solution
         {
             buf[copied++] = buf[i];
 
-            if (copied >= 2 && buf[copied - 2] == sub[0] &&
-                copied >= 1 && buf[copied - 1] == sub[1])
+            if (copied >= 1 && buf[copied - 1] == sub[1] &&
+                copied >= 2 && buf[copied - 2] == sub[0])
                 copied -= 2;
         }
 
