@@ -4,10 +4,11 @@ public class Solution
     {
         var chars = s.ToList();
 
-        if (x > y)
-            return Remove("ab", x) + Remove("ba", y);
-        else
-            return Remove("ba", y) + Remove("ab", x);
+        return (x > y) switch
+        {
+            true  => Remove("ab", x) + Remove("ba", y),
+            false => Remove("ba", y) + Remove("ab", x),
+        };
 
         int Remove(string pattern, int points)
         {
@@ -20,8 +21,7 @@ public class Solution
 
                 if (p == pattern[0] && c == pattern[1])
                 {
-                    System.Runtime.InteropServices.CollectionsMarshal.SetCount(
-                        stack, stack.Count - 1);
+                    stack.RemoveAt(stack.Count - 1);
                     total += points;
                 }
                 else
