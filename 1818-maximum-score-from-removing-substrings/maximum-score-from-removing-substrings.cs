@@ -19,24 +19,24 @@ public class Solution
 
         string Remove(int points, string pattern)
         {
-            var stack = new Stack<char>();
+            var stack = new List<char>();
 
             foreach (var c in s)
             {
-                stack.TryPeek(out var p);
+                var p = stack.Any() ? stack[^1] : '\0';
 
                 if (p == pattern[0] && c == pattern[1])
                 {
                     result += points;
-                    stack.Pop();
+                    stack.RemoveAt(stack.Count - 1);
                 }
                 else
                 {
-                    stack.Push(c);
+                    stack.Add(c);
                 }
             }
 
-            return string.Concat(stack.Reverse());
+            return string.Concat(stack);
         }
     }
 }
