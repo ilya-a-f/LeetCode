@@ -11,7 +11,7 @@ public class Solution
             Remove(chars, "ba") * y + Remove(chars, "ab") * x ;
     }
 
-    private int Remove(List<char> chars, string pattern)
+    private int Remove(List<char> chars, string sub)
     {
         var copied = 0;
 
@@ -19,9 +19,8 @@ public class Solution
         {
             chars[copied++] = chars[i];
 
-            if (copied >= 2 &&
-                pattern[0] == chars[copied - 2] &&
-                pattern[1] == chars[copied - 1])
+            if (copied >= 2 && chars[copied - 2] == sub[0] &&
+                copied >= 1 && chars[copied - 1] == sub[1])
                 copied -= 2;
         }
 
