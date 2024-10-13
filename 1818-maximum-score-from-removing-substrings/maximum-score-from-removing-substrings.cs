@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 public class Solution
 {
     public int MaximumGain(string s, int x, int y)
@@ -6,32 +8,31 @@ public class Solution
 
         return (x > y) switch
         {
-            true  => Remove("ab", x) + Remove("ba", y),
-            false => Remove("ba", y) + Remove("ab", x),
+            true  => x * Remove(chars, "ab") + y * Remove(chars, "ba"),
+            false => y * Remove(chars, "ba") + x * Remove(chars, "ab"),
         };
+    }
 
-        int Remove(string pattern, int points)
+    private int Remove(List<char> chars, string pattern)
+    {
+        var count = 0;
+        var removed = 0;
+
+        for (var i = 0; i < chars.Count; i++)
         {
-            var total = 0;
-            var stack = new List<char>();
-
-            foreach (var c in chars)
+            if (chars.ElementAtOrDefault(count - 1) == pattern[0] &&
+                chars[i] == pattern[1])
             {
-                var p = stack.Count > 0 ? stack[^1] : '\0';
-
-                if (p == pattern[0] && c == pattern[1])
-                {
-                    stack.RemoveAt(stack.Count - 1);
-                    total += points;
-                }
-                else
-                {
-                    stack.Add(c);
-                }
+                count -= 1;
+                removed += 1;
             }
-
-            chars = stack;
-            return total;
+            else
+            {
+                chars[count++] = chars[i];
+            }
         }
+
+        CollectionsMarshal.SetCount(chars, count);
+        return removed;
     }
 }
