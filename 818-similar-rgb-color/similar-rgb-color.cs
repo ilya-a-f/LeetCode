@@ -6,7 +6,7 @@ public class Solution
         var colors = new int[16];
         
         for (var i = 0; i < 16; i++)
-            colors[i] = i * 17;
+            colors[i] = i << 4 | i;
 
         for (var i = 1; i < color.Length; i += 2)
         {
