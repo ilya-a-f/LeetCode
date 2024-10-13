@@ -16,11 +16,12 @@ public class Solution
 
             foreach (var c in chars)
             {
-                var p = stack.Any() ? stack[^1] : '\0';
+                var p = stack.Count > 0 ? stack[^1] : '\0';
 
                 if (p == pattern[0] && c == pattern[1])
                 {
-                    stack.RemoveAt(stack.Count - 1);
+                    System.Runtime.InteropServices.CollectionsMarshal.SetCount(
+                        stack, stack.Count - 1);
                     total += points;
                 }
                 else
