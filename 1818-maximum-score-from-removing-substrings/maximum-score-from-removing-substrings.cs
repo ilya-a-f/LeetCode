@@ -6,18 +6,18 @@ public class Solution
 
         if (x > y)
         {
-            s = Remove(x, 'a', 'b');
-            s = Remove(y, 'b', 'a');
+            s = Remove(x, "ab");
+            s = Remove(y, "ba");
         }
         else
         {
-            s = Remove(y, 'b', 'a');
-            s = Remove(x, 'a', 'b');
+            s = Remove(y, "ba");
+            s = Remove(x, "ab");
         }
 
         return result;
 
-        string Remove(int points, char c1, char c2)
+        string Remove(int points, string pattern)
         {
             var stack = new Stack<char>();
 
@@ -25,7 +25,7 @@ public class Solution
             {
                 stack.TryPeek(out var p);
 
-                if (p == c1 && c == c2)
+                if ($"{p}{c}" == pattern)
                 {
                     result += points;
                     stack.Pop();
