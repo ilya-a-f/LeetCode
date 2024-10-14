@@ -9,6 +9,9 @@ public class Solution
         while (k --> 0)
         {
             var num = queue.Dequeue();
+            if (num == 1)
+                return score + k + 1;
+
             score += num;
             num = (num + 2) / 3;
             queue.Enqueue(num, -num);
