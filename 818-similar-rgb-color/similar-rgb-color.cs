@@ -10,7 +10,7 @@ public class Solution
         {
             var hex = color.Slice(i, 2);
             var src = int.Parse(hex, HexNumber);
-            var low = 17 * (src / 17);
+            var low = src / 17 * 17;
             var hgh = low + 17;
             var dst = (hgh - src < src - low) ? low + 17 : low;
             dst.TryFormat(buf[i..], out _, "x2");
