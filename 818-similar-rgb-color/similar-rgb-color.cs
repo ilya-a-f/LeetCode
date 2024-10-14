@@ -10,9 +10,8 @@ public class Solution
             var div = src / 17;
             var low = div * 17;
             var hgh = low + 17;
-            var dst = (hgh - src < src - low) ? div + 1 : div;
-            var hex = Int2Hex(dst);
-            buf[i] = buf[i + 1] = hex;
+            var dst = (src - low < hgh - src) ? div : div + 1;
+            buf[i] = buf[i + 1] = Int2Hex(dst);
         }
 
         return new string(buf);
