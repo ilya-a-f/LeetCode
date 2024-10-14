@@ -5,7 +5,7 @@ public class Solution
     public string SimilarRGB(ReadOnlySpan<char> color)
     {
         Span<char> buf = stackalloc char[7];
-        Span<int> pos = stackalloc[] { 1, 3, 5 };
+        Span<int> pos = [1, 3, 5];
 
         foreach (var i in pos)
         {
