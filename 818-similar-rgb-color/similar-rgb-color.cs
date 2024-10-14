@@ -6,7 +6,7 @@ public class Solution
     {
         Span<char> buf = stackalloc char[7];
 
-        for (var i = 1; i < color.Length; i += 2)
+        foreach (var i in new[] { 1, 3, 5 })
         {
             var hex = color.Slice(i, 2);
             var src = int.Parse(hex, HexNumber);
