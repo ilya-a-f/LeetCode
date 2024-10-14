@@ -2,6 +2,11 @@ using static System.Globalization.NumberStyles;
 
 public class Solution
 {
+    static Solution()
+    {
+        Span<char> buf = stackalloc char[7];
+    }
+
     public string SimilarRGB(ReadOnlySpan<char> color)
     {
         Span<char> buf = stackalloc char[7];
