@@ -9,7 +9,7 @@ public class Solution
         for (var i = 1; i <= 5; i += 2)
         {
             var hex = color.Slice(i, 2);
-            var src = int.Parse(hex, HexNumber);
+            var src = Parse(hex[0]) * 16 + Parse(hex[1]);
             var low = 17 * (src / 17);
             var hgh = 17 * (src / 17 + 1);
             var dst = (hgh - src < src - low) ? hgh : low;
@@ -18,5 +18,7 @@ public class Solution
 
         buf[0] = '#';
         return new string(buf);
+
+        int Parse(char c) => c <= '9' ? c - '0' : c - 'a' + 10;
     }
 }
