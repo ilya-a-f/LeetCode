@@ -3,8 +3,8 @@ public class Solution
     public long MaxKelements(int[] nums, int k)
     {
         var score = 0L;
-        var items = nums.Select(num => (num, -num));
-        var queue = new PriorityQueue<int, int>(items);
+        var queue = new PriorityQueue<int, int>();
+        queue.EnqueueRange(nums.Select(num => (num, -num)));
 
         while (k --> 0)
         {
