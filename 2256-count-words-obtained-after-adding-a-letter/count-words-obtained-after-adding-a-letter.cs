@@ -3,7 +3,6 @@ public class Solution
     public int WordCount(string[] startWords, string[] targetWords)
     {
         var dict = new Dictionary<int, HashSet<int>>();
-        int Mask(string s) => s.Aggregate(0, (a, c) => a | 1 << c);
 
         foreach (var word in startWords)
         {
@@ -17,5 +16,15 @@ public class Solution
         return targetWords.Count(word =>
             dict.TryGetValue(word.Length - 1, out var set) &&
             set.Contains(Mask(word)));
+
+        int Mask(string s)
+        {
+            var mask = 0;
+
+            foreach (var c in s)
+                mask |= 1 << c;
+
+            return mask;
+        }
     }
 }
