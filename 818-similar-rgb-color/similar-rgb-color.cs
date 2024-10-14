@@ -11,8 +11,8 @@ public class Solution
             var hex = color.Slice(i, 2);
             var src = int.Parse(hex, HexNumber);
             var low = 17 * (src / 17);
-            var hgh = 17 * (src / 17 + 1);
-            var dst = (hgh - src < src - low) ? hgh : low;
+            var hgh = low + 17;
+            var dst = (hgh - src < src - low) ? low + 17 : low;
             dst.TryFormat(buf[i..], out _, "x2");
         }
 
