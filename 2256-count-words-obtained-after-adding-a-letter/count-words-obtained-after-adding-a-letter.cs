@@ -2,25 +2,14 @@ public class Solution
 {
     public int WordCount(string[] startWords, string[] targetWords)
     {
-        var dict = new Dictionary<int, HashSet<int>>();
-
-        foreach (var word in startWords)
-        {
-            var letters = Mask(word);
-
-            if (!dict.TryGetValue(word.Length, out var set))
-                dict[word.Length] = set = new();
-
-            for (int i = 'a'; i <= 'z'; i += 1)
-                set.Add(letters | 1 << i);
-        }
-
+        var masks = startWords.Select(Mask).ToHashSet();
         var result = 0;
 
         foreach (var word in targetWords)
         {
-            if (dict.TryGetValue(word.Length - 1, out var set) &&
-                set.Contains(Mask(word)))
+            var mask = Mask(word);
+
+            if (word.Any(c => masks.Contains(mask ^ 1 << c)))
                 result += 1;
         }
 
