@@ -6,17 +6,14 @@ public class Solution
         var items = nums.Select(num => (num, -num));
         var queue = new PriorityQueue<int, int>(items);
 
-        while (k --> 0)
+        while (queue.TryPeek(out var num, out _) && num != 1 && k > 0)
         {
-            var num = queue.Dequeue();
-            if (num == 1)
-                return score + k + 1;
-
+            k -= 1;
             score += num;
             num = (num + 2) / 3;
-            queue.Enqueue(num, -num);
+            queue.DequeueEnqueue(num, -num);
         }
 
-        return score;
+        return score + k;
     }
 }
