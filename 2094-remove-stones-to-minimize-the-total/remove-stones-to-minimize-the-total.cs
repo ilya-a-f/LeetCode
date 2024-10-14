@@ -1,0 +1,16 @@
+public class Solution
+{
+    public int MinStoneSum(int[] piles, int k)
+    {
+        var queue = new PriorityQueue<int, int>();
+        queue.EnqueueRange(piles.Select(p => (p, -p)));
+
+        while (k --> 0 && queue.TryPeek(out var pile, out _))
+        {
+            pile = (pile + 1) / 2;
+            queue.DequeueEnqueue(pile, -pile);
+        }
+
+        return queue.UnorderedItems.Sum(item => item.Element);
+    }
+}
