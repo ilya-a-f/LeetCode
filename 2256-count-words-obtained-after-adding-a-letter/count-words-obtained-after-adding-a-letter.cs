@@ -6,8 +6,7 @@ public class Solution
 
         return targetWords.Count(word =>
         {
-            var mask = Mask(word);
-            return word.Any(c => masks.Contains(mask ^ 1 << c));
+            return word.Any(c => masks.Contains(Mask(word) ^ 1 << c));
         });
 
         int Mask(string s)
