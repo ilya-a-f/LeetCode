@@ -6,9 +6,8 @@ public class Solution
         var items = nums.Select(num => (num, -num));
         var queue = new PriorityQueue<int, int>(items);
 
-        while (k > 0)
+        while (k > 0 && queue.TryPeek(out var num, out _) && num != 1)
         {
-            queue.TryPeek(out var num, out _);
             k -= 1;
             score += num;
             num = (num + 2) / 3;
