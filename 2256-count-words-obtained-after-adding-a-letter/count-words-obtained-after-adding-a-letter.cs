@@ -7,15 +7,24 @@ public class Solution
         foreach (var word in startWords)
         {
             var letters = Mask(word);
-            dict.TryAdd(word.Length, new());
+
+            if (!dict.TryGetValue(word.Length, out var set))
+                dict[word.Length] = set = new();
 
             for (int i = 'a'; i <= 'z'; i += 1)
-                dict[word.Length].Add(letters | 1 << i);
+                set.Add(letters | 1 << i);
         }
 
-        return targetWords.Count(word =>
-            dict.TryGetValue(word.Length - 1, out var set) &&
-            set.Contains(Mask(word)));
+        var result = 0;
+
+        foreach (var word in targetWords)
+        {
+            if (dict.TryGetValue(word.Length - 1, out var set) &&
+                set.Contains(Mask(word)))
+                result += 1;
+        }
+
+        return result;
 
         int Mask(string s)
         {
