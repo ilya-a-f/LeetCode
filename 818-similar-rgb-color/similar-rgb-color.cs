@@ -1,20 +1,21 @@
+using static System.Globalization.NumberStyles;
+
 public class Solution
 {
-    public string SimilarRGB(string color)
+    public string SimilarRGB(ReadOnlySpan<char> color)
     {
-        var result = "#";
-        var colors = new int[16];
-        
-        for (var i = 0; i < 16; i++)
-            colors[i] = i << 4 | i;
+        Span<char> result = stackalloc char[7];
 
         for (var i = 1; i < color.Length; i += 2)
         {
-            var @old = Convert.ToInt32($"{color[i]}{color[i + 1]}", 16);
-            var @new = colors.MinBy(c => Math.Abs(c - @old));
-            result += @new.ToString("x2");
+            var @old = int.Parse(color[i..(i + 2)], HexNumber);
+            var lo = 17 * (@old / 17);
+            var hi = 17 * (@old / 17 + 1);
+            var @new = hi - @old < @old - lo ? hi : lo;
+            @new.TryFormat(result[i..], out _, "x2");
         }
 
-        return result;
+        result[0] = '#';
+        return new string(result);
     }
 }
