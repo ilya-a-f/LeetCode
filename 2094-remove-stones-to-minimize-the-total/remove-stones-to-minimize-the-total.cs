@@ -5,7 +5,7 @@ public class Solution
         var queue = new PriorityQueue<int, int>();
         queue.EnqueueRange(piles.Select(p => (p, -p)));
 
-        while (k --> 0 && queue.TryPeek(out var pile, out _))
+        while (k --> 0 && queue.TryPeek(out var pile, out _) && pile != 1)
         {
             pile = (pile + 1) / 2;
             queue.DequeueEnqueue(pile, -pile);
