@@ -6,7 +6,7 @@ public class Solution
         var queue = new PriorityQueue<int, int>();
         queue.EnqueueRange(nums.Select(num => (num, -num)));
 
-        while (k --> 0 && queue.TryPeek(out var num, out _))
+        while (queue.TryPeek(out var num, out _) && k --> 0)
         {
             score += num;
             num = (num + 2) / 3;
