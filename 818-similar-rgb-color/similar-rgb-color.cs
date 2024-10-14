@@ -4,10 +4,10 @@ public class Solution
     {
         Span<char> buf = ['#','#','#','#','#','#','#'];
 
-        for (var i = 1; i < buf.Length;)
+        for (var i = 1; i < color.Length;)
         {
-            var src  = Hex2Int(color[i]) << 4 | Hex2Int(color[i + 1]);
-            var dst  = (src + 17 / 2) / 17;
+            var src = Hex2Int(color[i]) << 4 | Hex2Int(color[i + 1]);
+            var dst = (src + 17 / 2) / 17;
             buf[i++] = Int2Hex(dst);
             buf[i++] = Int2Hex(dst);
         }
