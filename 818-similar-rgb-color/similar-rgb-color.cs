@@ -12,7 +12,7 @@ public class Solution
             var src = int.Parse(hex, HexNumber);
             var low = 17 * (src / 17);
             var hgh = 17 * (src / 17 + 1);
-            var dst = (hgh - src < src - low) ? low + 17 : low;
+            var dst = (hgh - src < src - low) ? hgh : low;
             dst.TryFormat(buf[i..], out _, "x2");
         }
 
