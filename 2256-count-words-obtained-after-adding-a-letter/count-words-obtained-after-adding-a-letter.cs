@@ -5,15 +5,11 @@ public class Solution
         var masks = startWords.Select(Mask).ToHashSet();
         var result = 0;
 
-        foreach (var word in targetWords)
+        return targetWords.Count(word =>
         {
             var mask = Mask(word);
-
-            if (word.Any(c => masks.Contains(mask ^ 1 << c)))
-                result += 1;
-        }
-
-        return result;
+            return word.Any(c => masks.Contains(mask ^ 1 << c));
+        });
 
         int Mask(string s)
         {
