@@ -10,6 +10,14 @@ public class Solution
             return word.Any(c => masks.Contains(mask ^ 1 << c));
         });
 
-        int Mask(string s) => s.Aggregate(0, (a, c) => a | 1 << c);
+        int Mask(string s)
+        {
+            var mask = 0;
+
+            foreach (var c in s)
+                mask |= 1 << c;
+
+            return mask;
+        }
     }
 }
