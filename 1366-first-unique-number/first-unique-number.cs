@@ -14,7 +14,7 @@ public class FirstUnique
         {
             dict[value] = list.AddLast(value);
         }
-        else if (node != null)
+        else if (node is not null)
         {
             dict[value] = null;
             list.Remove(node);
