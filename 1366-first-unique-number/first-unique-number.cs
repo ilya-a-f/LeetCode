@@ -15,8 +15,11 @@ public class FirstUnique
     {
         if (!dict.TryGetValue(value, out var node))
             dict[value] = list.AddLast(value);
-        else if (node.List != null)
+        else if (node != null)
+        {
+            dict[value] = null;
             list.Remove(node);
+        }
     }
 
     public int ShowFirstUnique() => list.First?.Value ?? -1;
