@@ -3,22 +3,22 @@ public class Solution
     public int[] SmallestSubarrays(int[] nums)
     {
         var maximum = 0;
-        var lengths = new int[nums.Length];
-        var current = new int[sizeof(int) * 8];
+        var results = new int[nums.Length];
+        var lengths = new int[sizeof(int) * 8];
 
         for (var i = nums.Length - 1; i >= 0; i--)
         {
             maximum |= nums[i];
 
-            for (int j = 0; j < current.Length; j++)
+            for (int j = 0; j < lengths.Length; j++)
             {
                 if ((maximum & ~nums[i] & 1 << j) == 0)
-                    current[j] = 1;
+                    lengths[j] = 1;
 
-                lengths[i] = Math.Max(lengths[i], current[j]++);
+                results[i] = Math.Max(results[i], lengths[j]++);
             }
         }
 
-        return lengths;
+        return results;
     }
 }
