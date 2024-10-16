@@ -3,24 +3,24 @@ public class Solution
     public int[] SmallestSubarrays(int[] nums)
     {
         var maximum = 0;
-        var results = new int[nums.Length];
-        var lengths = new int[sizeof(int) * 8];
+        var lengths = new int[nums.Length];
+        var current = new int[sizeof(int) * 8];
 
         for (var i = nums.Length - 1; i >= 0; i--)
         {
+            var length = 0;
             maximum |= nums[i];
+            var diff = nums[i] ^ maximum;
 
-            for (var j = 0; j < lengths.Length; j++)
+            for (var j = 0; j < current.Length; j++)
             {
-                if (((~nums[i] & maximum) >> j & 1) != 0)
-                    lengths[j] += 1;
-                else
-                    lengths[j] = 1;
-
-                results[i] = Math.Max(results[i], lengths[j]);
+                current[j] = ((diff & 1 << j) != 0) ? current[j] + 1 : 1;
+                length = Math.Max(length, current[j]);
             }
+
+            lengths[i] = length;
         }
 
-        return results;
+        return lengths;
     }
 }
