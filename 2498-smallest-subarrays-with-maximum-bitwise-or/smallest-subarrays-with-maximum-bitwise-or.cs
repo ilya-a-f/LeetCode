@@ -4,7 +4,7 @@ public class Solution
     {
         var maximum = 0;
         var results = new int[nums.Length];
-        var lengths = new int[sizeof(int) * 8];
+        Span<int> lengths = stackalloc int[sizeof(int) * 8];
 
         for (var i = nums.Length - 1; i >= 0; i--)
         {
@@ -13,9 +13,9 @@ public class Solution
             for (int j = 0; j < lengths.Length; j++)
             {
                 if ((maximum & ~nums[i] & 1 << j) == 0)
-                    lengths[j] = i;
+                    lengths[j] = 0;
 
-                results[i] = Math.Max(results[i], lengths[j] - i + 1);
+                results[i] = Math.Max(results[i], ++lengths[j]);
             }
         }
 
