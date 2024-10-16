@@ -12,7 +12,9 @@ public class Solution
 
             for (int j = 0; j < current.Length; j++)
             {
-                current[j] *= (nums[i] ^ maximum) >> j & 1;
+                if (((nums[i] ^ maximum) >> j & 1) == 0)
+                    current[j] = 0;
+
                 lengths[i] = Math.Max(lengths[i], ++current[j]);
             }
         }
