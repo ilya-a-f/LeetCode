@@ -2,19 +2,25 @@ public class Solution
 {
     public int[] FindXSum(int[] nums, int k, int x)
     {
-        var n = nums.Length - k + 1;
-        var result = new int[n];
+        var result = new List<int>();
+        var freq = new Dictionary<int, int>();
 
-        for (var i = 0; i < n; i++)
-            result[i] = XSum(new ArraySegment<int>(nums, i, k));
+        for (var i = 0; i < nums.Length; i++)
+        {
+            freq[nums[i]] = freq.GetValueOrDefault(nums[i]) + 1;
 
-        return result;
+            if (i - k >= 0)
+                freq[nums[i - k]] -= 1;
 
-        int XSum(ArraySegment<int> arr) => arr
-            .GroupBy(a => a)
-            .OrderByDescending(gr => gr.Count())
-            .ThenByDescending(gr => gr.Key)
+            if (i >= k - 1)
+                result.Add(XSum());
+        }
+
+        return result.ToArray();
+
+        int XSum() => freq
+            .OrderByDescending(kv => (kv.Value, kv.Key))
             .Take(x)
-            .Sum(gr => gr.Key * gr.Count());
+            .Sum(kv => kv.Key * kv.Value);
     }
 }
