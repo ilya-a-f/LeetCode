@@ -13,9 +13,9 @@ public class Solution
             for (int j = 0; j < lengths.Length; j++)
             {
                 if ((maximum & ~nums[i] & 1 << j) == 0)
-                    lengths[j] = 1;
+                    lengths[j] = 0;
 
-                results[i] = Math.Max(results[i], lengths[j]++);
+                results[i] = Math.Max(results[i], ++lengths[j]);
             }
         }
 
