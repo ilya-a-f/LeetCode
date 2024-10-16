@@ -7,7 +7,8 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            freq[nums[i]] = freq.GetValueOrDefault(nums[i]) + 1;
+            freq.TryAdd(nums[i], 0);
+            freq[nums[i]] += 1;
 
             if (i - k >= 0)
                 freq[nums[i - k]] -= 1;
