@@ -21,7 +21,6 @@ public class Solution
 
         int XSum() => freq
             .OrderByDescending(kv => (kv.Value, kv.Key))
-            .Take(x)
-            .Sum(kv => kv.Key * kv.Value);
+            .Take(x).Sum(kv => kv.Key * kv.Value);
     }
 }
