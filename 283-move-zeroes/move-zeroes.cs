@@ -2,12 +2,17 @@ public class Solution
 {
     public void MoveZeroes(int[] nums)
     {
-        var i = 0;
+        for (int i = 0, j = 0; i < nums.Length; i++)
+        {
+            if (nums[i] != 0)
+            {
+                nums[j] = nums[i];
 
-        for (var j = 0; j < nums.Length; j++)
-            if (nums[j] != 0)
-                nums[i++] = nums[j];
+                if (i != j)
+                    nums[i] = 0;
 
-        Array.Fill(nums, 0, i, nums.Length - i);
+                j++;
+            }
+        };
     }
 }
