@@ -6,14 +6,20 @@ public class Solution
 
         int Map(int num)
         {
-            var size = num == 0 ? 1 : (int)Math.Log10(num) + 1;
-            Span<char> buf = stackalloc char[size];
-            num.TryFormat(buf, out _);
+            var n = 1;
+            var result = 0;
 
-            foreach (ref var d in buf)
-                d = (char)(mapping[d - '0'] + '0');
+            if (num == 0)
+                return mapping[0];
 
-            return int.Parse(buf);
+            while (num > 0)
+            {
+                result += mapping[num % 10] * n;
+                num /= 10;
+                n *= 10;
+            }
+
+            return result;
         }
     }
 }
