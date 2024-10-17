@@ -7,6 +7,8 @@ public class MapSum
     {
         vals.TryGetValue(key, out var prev);
         vals[key] = val;
+        if (prev == val)
+            return;
 
         for (var i = 0; i <= key.Length; i++)
         {
