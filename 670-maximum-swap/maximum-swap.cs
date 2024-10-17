@@ -2,14 +2,11 @@ public class Solution
 {
     public int MaximumSwap(int num)
     {
-        var n = (int)Math.Log10(num) + 1;
-        var buf = new char[n];
-        num.TryFormat(buf, out _);
-
         var result = num;
+        var buf = num.ToString().ToCharArray();
 
-        for (var i = 0; i < n - 1; i++)
-        for (var j = i + 1; j < n; j++)
+        for (var i = 0; i < buf.Length - 1; i++)
+        for (var j = i + 1; j < buf.Length; j++)
         {
             if (buf[j] > buf[i])
             {
