@@ -3,7 +3,7 @@ public class Solution
     public int MaximumSwap(int num)
     {
         var n = (int)Math.Log10(num) + 1;
-        Span<char> buf = stackalloc char[n];
+        var buf = new char[n];
         num.TryFormat(buf, out _);
 
         var result = num;
