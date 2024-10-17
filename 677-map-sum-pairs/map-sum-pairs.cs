@@ -1,22 +1,9 @@
 public class MapSum
 {
-    Dictionary<string, int> sums = new();
-    Dictionary<string, int> vals = new();
+    Dictionary<string, int> dict = new();
 
-    public void Insert(string key, int val)
-    {
-        vals.TryGetValue(key, out var prev);
-        vals[key] = val;
-        if (prev == val)
-            return;
+    public void Insert(string key, int val) => dict[key] = val;
 
-        for (var i = 0; i <= key.Length; i++)
-        {
-            var prefix = key[..i];
-            sums.TryAdd(prefix, 0);
-            sums[prefix] += val - prev;
-        }
-    }
-
-    public int Sum(string prefix) => sums.GetValueOrDefault(prefix);
+    public int Sum(string prefix) =>
+        dict.Where(kv => kv.Key.StartsWith(prefix)).Sum(kv => kv.Value);
 }
