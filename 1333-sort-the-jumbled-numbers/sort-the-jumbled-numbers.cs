@@ -1,17 +1,19 @@
 public class Solution
 {
-    public int[] SortJumbled(int[] mapping, int[] nums) =>
-        nums.OrderBy(num => Map(mapping, num)).ToArray();
-
-    private int Map(int[] mapping, int num)
+    public int[] SortJumbled(int[] mapping, int[] nums)
     {
-        Span<char> buf = stackalloc char[10];
-        num.TryFormat(buf, out var size);
-        buf = buf[..size];
+        return nums.OrderBy(Map).ToArray();
 
-        foreach (ref var d in buf)
-            d = (char)(mapping[d - '0'] + '0');
+        int Map(int num)
+        {
+            var size = num == 0 ? 1 : (int)Math.Log10(num) + 1;
+            Span<char> buf = stackalloc char[size];
+            num.TryFormat(buf, out _);
 
-        return int.Parse(buf);
+            foreach (ref var d in buf)
+                d = (char)(mapping[d - '0'] + '0');
+
+            return int.Parse(buf);
+        }
     }
 }
