@@ -16,8 +16,7 @@ public class Solution
             if (i - k >= 0)
             {
                 set.Remove((freq[nums[i - k]]--, nums[i - k]));
-                if (freq[nums[i - k]] != 0)
-                    set.Add((freq[nums[i - k]], nums[i - k]));
+                set.Add((freq[nums[i - k]], nums[i - k]));
             }
 
             if (i >= k - 1)
