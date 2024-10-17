@@ -2,7 +2,11 @@ public class Solution
 {
     public int[] SortJumbled(int[] mapping, int[] nums)
     {
-        return nums.OrderBy(Map).ToArray();
+        var map = new Dictionary<int, int>();
+        foreach (var num in nums)
+            map.TryAdd(num, Map(num));
+
+        return nums.OrderBy(num => map[num]).ToArray();
 
         int Map(int num)
         {
