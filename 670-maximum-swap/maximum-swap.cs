@@ -2,7 +2,6 @@ public class Solution
 {
     public int MaximumSwap(int num)
     {
-        var result = num;
         var buf = num.ToString().ToCharArray();
 
         for (var i = 0; i < buf.Length - 1; i++)
@@ -11,11 +10,11 @@ public class Solution
             if (buf[j] > buf[i])
             {
                 (buf[i], buf[j]) = (buf[j], buf[i]);
-                result = Math.Max(result, int.Parse(buf));
+                num = Math.Max(num, int.Parse(buf));
                 (buf[i], buf[j]) = (buf[j], buf[i]);
             }
         }
 
-        return result;
+        return num;
     }
 }
