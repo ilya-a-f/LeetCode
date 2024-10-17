@@ -1,4 +1,4 @@
-using Entry = (int count, int num);
+using Entry = (int Count, int Num);
 
 public class Solution
 {
@@ -34,9 +34,9 @@ public class Solution
 
             if (top.Count > x)
             {
-                var min = top.Min;
-                top.Remove(min);
-                bot.Add(min);
+                var entry = top.Min;
+                top.Remove(entry);
+                bot.Add(entry);
             }
         }
 
@@ -49,11 +49,11 @@ public class Solution
             top.Remove(rem);
             bot.Add(add);
 
-            if (top.Count < x && bot.Count > 0)
+            if (bot.Count > 0 && top.Count < x)
             {
-                var max = bot.Max;
-                bot.Remove(max);
-                top.Add(max);
+                var entry = bot.Max;
+                bot.Remove(entry);
+                top.Add(entry);
             }
         }
     }
@@ -61,25 +61,25 @@ public class Solution
 
 public class XSortedSet
 {
+    private SortedSet<Entry> Sorted { get; } = new();
+
     public long XSum { get; private set; }
 
-    public SortedSet<Entry> sorted { get; } = new();
+    public int Count => Sorted.Count;
 
-    public int Count => sorted.Count;
+    public Entry Min => Sorted.Min;
 
-    public Entry Min => sorted.Min;
-
-    public Entry Max => sorted.Max;
+    public Entry Max => Sorted.Max;
 
     public void Add(Entry entry)
     {
-        if (sorted.Add(entry))
-            XSum += 1L * entry.count * entry.num;
+        if (Sorted.Add(entry))
+            XSum += 1L * entry.Count * entry.Num;
     }
 
     public void Remove(Entry entry)
     {
-        if (sorted.Remove(entry))
-            XSum -= 1L * entry.count * entry.num;
+        if (Sorted.Remove(entry))
+            XSum -= 1L * entry.Count * entry.Num;
     }
 }
