@@ -2,12 +2,12 @@ public class Solution
 {
     public void MoveZeroes(int[] nums)
     {
-        var slow = 0;
+        var i = 0;
 
-        for (var fast = 0; fast < nums.Length; fast++)
-            if (nums[fast] != 0)
-                nums[slow++] = nums[fast];
-        
-        Array.Fill(nums, 0, slow, nums.Length - slow);
+        for (var j = 0; j < nums.Length; j++)
+            if (nums[j] != 0)
+                nums[i++] = nums[j];
+
+        Array.Fill(nums, 0, i, nums.Length - i);
     }
 }
