@@ -13,11 +13,11 @@ public class Solution
             var (node, depth) = stack.Pop();
             maxDepth = Math.Max(maxDepth, depth);
 
-            if (node.right != null)
-                stack.Push((node.right, depth + 1));
-
             if (node.left != null)
                 stack.Push((node.left, depth + 1));
+
+            if (node.right != null)
+                stack.Push((node.right, depth + 1));
         }
 
         return maxDepth;
