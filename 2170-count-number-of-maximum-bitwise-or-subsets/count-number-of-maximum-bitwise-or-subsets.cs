@@ -3,7 +3,10 @@ public class Solution
     public int CountMaxOrSubsets(int[] nums)
     {
         var result = 0;
-        var maximum = nums.Aggregate((a, n) => a | n);
+        var maximum = 0;
+
+        foreach (var num in nums)
+            maximum |= num;
 
         for (var i = 0; i < 1 << nums.Length; i++)
         {
