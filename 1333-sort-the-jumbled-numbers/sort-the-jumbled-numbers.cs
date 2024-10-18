@@ -6,15 +6,12 @@ public class Solution
 
         int Map(int num)
         {
-            if (num == 0)
-                return mapping[0];
-
-            var result = 0;
+            var mapped = (num == 0) ? mapping[0] : 0;
 
             for (var n = 1; num > 0; num /= 10, n *= 10)
-                result += mapping[num % 10] * n;
+                mapped += mapping[num % 10] * n;
 
-            return result;
+            return mapped;
         }
     }
 }
