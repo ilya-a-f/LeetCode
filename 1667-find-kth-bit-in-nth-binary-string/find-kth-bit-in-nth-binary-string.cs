@@ -7,16 +7,16 @@ public class Solution
 
         for (; n > 0; n--)
         {
-            switch (1 << n)
+            switch (1 << n >> 1)
             {
-                case var len when len / 2 == 1:
+                case 1:
                     return (char)('0' + invert % 2);
 
-                case var len when len / 2 == k:
+                case var m when m == k:
                     return (char)('1' - invert % 2);
 
-                case var len when len / 2 < k:
-                    k = len - k;
+                case var m when m < k:
+                    k = m * 2 - k;
                     invert += 1;
                     break;
             }
