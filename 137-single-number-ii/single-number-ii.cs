@@ -2,16 +2,16 @@ public class Solution
 {
     public int SingleNumber(int[] nums)
     {
-        var result = 0;
-        Span<int> counter = stackalloc int[sizeof(int) * 8];
+        var one = 0;
+        var two = 0;
 
         foreach (var num in nums)
-            for (var i = 0; i < counter.Length; i++)
-                counter[i] += num >> i & 1;
+        {
+            var a = ~num & one | num & ~one & ~two;
+            var b =  num & one | ~num & two;
+            (one, two) = (a, b);
+        }
 
-        for (var i = 0; i < counter.Length; i++)
-            result |= (counter[i] % 3 != 0) ? 1 << i : 0;
-
-        return result;
+        return one;
     }
 }
