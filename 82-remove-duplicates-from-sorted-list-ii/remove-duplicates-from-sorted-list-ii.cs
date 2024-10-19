@@ -6,16 +6,15 @@ public class Solution
 
         while (curr is not null)
         {
-            if (curr.val != curr.next?.val)
-            {
+            var next = curr.next;
+
+            while (curr.val == next?.val)
+                next = next.next;
+
+            if (curr.next == next)
                 curr = ref curr.next;
-            }
             else
-            {
-                var skip = curr.val;
-                while (curr?.val == skip)
-                    curr = curr.next;
-            }
+                curr = next;
         }
 
         return head;
