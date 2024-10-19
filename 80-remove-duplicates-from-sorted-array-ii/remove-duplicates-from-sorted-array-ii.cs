@@ -4,15 +4,11 @@ public class Solution
     {
         var count = 0;
 
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
-            var num = nums[i];
-
-            if (nums[..count] is [.., var x, var y] &&
-                x == num && y == num)
-                continue;
-            
-            nums[count++] = num;
+            if (nums[..count] is not [.., var x, var y] ||
+                x != num || y != num)
+                nums[count++] = num;
         }
 
         return count;
