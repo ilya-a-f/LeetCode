@@ -1,13 +1,14 @@
 public class Solution
 {
-    public int RemoveDuplicates(Span<int> nums)
+    public int RemoveDuplicates(int[] nums)
     {
         var count = 0;
 
         foreach (var num in nums)
         {
-            if (nums[..count] is not [.., var x, var y] ||
-                x != num || y != num)
+            if (count < 2 ||
+                nums[count - 1] != num ||
+                nums[count - 2] != num)
                 nums[count++] = num;
         }
 
