@@ -1,7 +1,7 @@
-using ListNodes = (ListNode prev, ListNode curr);
-
 public class Solution
 {
+    record struct ListNodes(ListNode prev, ListNode curr);
+
     public ListNode DeleteDuplicates(ListNode head)
     {
         ref var tail = ref head;
@@ -25,7 +25,7 @@ public class Solution
 
             for (var curr = head; curr != null; curr = curr.next)
             {
-                yield return (prev, curr);
+                yield return new ListNodes(prev, curr);
                 prev = curr;
             }
         }
