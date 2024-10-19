@@ -7,25 +7,21 @@ public class Solution
 
         for (; n > 0; n--)
         {
-            var len = 1 << n;
+            switch (1 << n)
+            {
+                case 2:
+                    return (char)('0' + (invert & 1));
+                
+                case var len when len == k * 2:
+                    return (char)('1' - (invert & 1));
 
-            if (len - 1 == 1)
-            {
-                result = 0;
-                break;
-            }
-            else if (k * 2 == len)
-            {
-                result = 1;
-                break;
-            }
-            else if (k * 2 > len)
-            {
-                invert += 1;
-                k = len - k;
+                case var len when len < k * 2:
+                    invert += 1;
+                    k = len - k;
+                    break;
             }
         }
 
-        return (char)('0' + result ^ invert & 1);
+        return '$';
     }
 }
