@@ -2,8 +2,8 @@ public class Solution
 {
     public ListNode DeleteDuplicates(ListNode head)
     {
+        int? prevVal = null;
         ref var tail = ref head;
-        var prevVal = int.MinValue;
 
         for (var curr = head; curr != null; curr = curr.next)
         {
