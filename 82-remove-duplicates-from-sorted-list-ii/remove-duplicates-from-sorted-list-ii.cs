@@ -1,4 +1,4 @@
-using Nodes = (ListNode prev, ListNode curr);
+using ListNodes = (ListNode prev, ListNode curr);
 
 public class Solution
 {
@@ -15,11 +15,11 @@ public class Solution
         tail = null;
         return head;
 
-        bool IsDistinct(Nodes nodes) =>
+        bool IsDistinct(ListNodes nodes) =>
             nodes.curr.val != nodes.prev?.val &&
             nodes.curr.val != nodes.curr.next?.val;
 
-        IEnumerable<Nodes> Nodes(ListNode head)
+        IEnumerable<ListNodes> Nodes(ListNode head)
         {
             ListNode prev = null;
 
