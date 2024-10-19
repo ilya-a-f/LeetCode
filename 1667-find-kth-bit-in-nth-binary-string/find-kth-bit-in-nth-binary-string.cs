@@ -21,11 +21,11 @@ public class Solution
             }
             else if (k > len / 2)
             {
-                invert = 1 - invert;
+                invert += 1;
                 k = len - k;
             }
         }
 
-        return (char)('0' + result ^ invert);
+        return (char)('0' + result ^ invert & 1);
     }
 }
