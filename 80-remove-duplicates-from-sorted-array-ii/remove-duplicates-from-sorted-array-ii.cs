@@ -2,16 +2,14 @@ public class Solution
 {
     public int RemoveDuplicates(int[] nums)
     {
-        var count = 0;
+        var length = 0;
 
         foreach (var num in nums)
         {
-            if (count < 2 ||
-                nums[count - 1] != num ||
-                nums[count - 2] != num)
-                nums[count++] = num;
+            if (length < 2 || nums[length - 2] != num)
+                nums[length++] = num;
         }
 
-        return count;
+        return length;
     }
 }
