@@ -2,14 +2,13 @@ public class Solution
 {
     public char FindKthBit(int n, int k)
     {
+        k -= 1;
         var invert = false;
         var result = int.MaxValue;
-        k -= 1;
+        var len = (1 << n) - 1;
 
-        for (; n != 0; n -= 1)
+        while (len > 0)
         {
-            var len = (1 << n) - 1;
-
             if (len == 1)
             {
                 result = 0;
@@ -27,6 +26,8 @@ public class Solution
                 k = len - k - 1;
                 invert = !invert;
             }
+
+            len /= 2;
         }
 
         return (char)('0' + (invert ? 1 - result : result));
