@@ -2,15 +2,17 @@ public class Solution
 {
     public ListNode DeleteDuplicates(ListNode head)
     {
-        var toDelete = new Dictionary<int, bool>();
-        for (var node = head; node != null; node = node.next)
-            toDelete[node.val] = toDelete.ContainsKey(node.val);
-
         ref var curr = ref head;
+
         while (curr != null)
         {
-            if (toDelete[curr.val])
-                curr = curr.next;
+            var next = curr;
+
+            while (curr.val == next?.val)
+                next = next.next;
+
+            if (curr.next != next)
+                curr = next;
             else
                 curr = ref curr.next;
         }
