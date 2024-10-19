@@ -19,8 +19,8 @@ public class Solution
             }
             else if (k > len / 2 + 1)
             {
-                k = len - k + 1;
                 invert = 1 - invert;
+                k = len - k + 1;
             }
         }
 
