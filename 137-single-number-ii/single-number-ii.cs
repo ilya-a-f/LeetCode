@@ -3,7 +3,7 @@ public class Solution
     public int SingleNumber(int[] nums)
     {
         var result = 0;
-        var counter = new int[sizeof(int) * 8];
+        Span<int> counter = stackalloc int[sizeof(int) * 8];
 
         foreach (var num in nums)
             for (var i = 0; i < counter.Length; i++)
