@@ -12,10 +12,10 @@ public class Solution
                 case 1:
                     return (char)('0' + invert % 2);
 
-                case var _ when n - 1 == int.Log2(k) && int.IsPow2(k):
+                case > 1 when 1 << (n - 1) == k:
                     return (char)('1' - invert % 2);
 
-                case var _ when 1 << (n - 1) < k:
+                case > 1 when 1 << (n - 1) < k:
                     k = (1 << n) - k;
                     invert += 1;
                     break;
