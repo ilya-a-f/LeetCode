@@ -9,13 +9,13 @@ public class Solution
         {
             switch (1 << n)
             {
-                case var len when 1 == len - 1:
+                case var len when len / 2 == 1:
                     return (char)('0' + invert % 2);
 
-                case var len when k == len / 2:
+                case var len when len / 2 == k:
                     return (char)('1' - invert % 2);
 
-                case var len when k > len / 2:
+                case var len when len / 2 < k:
                     k = len - k;
                     invert += 1;
                     break;
