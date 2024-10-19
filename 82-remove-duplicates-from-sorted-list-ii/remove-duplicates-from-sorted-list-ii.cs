@@ -4,19 +4,22 @@ public class Solution
     {
         ref var curr = ref head;
 
-        while (curr is not null)
+        var dupVal = -200;
+        for (var node = head; node != null; node = node.next)
         {
-            var next = curr.next;
-
-            while (curr.val == next?.val)
-                next = next.next;
-
-            if (curr.next == next)
-                curr = ref curr.next;
+            if (node.val == dupVal || node.next != null && node.val == node.next.val)
+            {
+                dupVal = node.val;
+            }
             else
-                curr = next;
+            {
+                curr = node;
+                curr = ref node.next;
+            }
         }
-
+        
+        curr = null;
         return head;
+
     }
 }
