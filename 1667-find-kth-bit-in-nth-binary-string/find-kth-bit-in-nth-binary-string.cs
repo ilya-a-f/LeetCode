@@ -2,17 +2,32 @@ public class Solution
 {
     public char FindKthBit(int n, int k)
     {
-        var len = (1 << n) - 1;
+        var invert = false;
+        var result = -88;
 
-        if (len == 1)
-            return '0';
+        for (; n != 0; n -= 1)
+        {
+            var len = (1 << n) - 1;
 
-        if (k - 1 == len / 2)
-            return '1';
-        
-        if (k - 1 < len / 2)
-            return FindKthBit(n - 1, k);
-        
-        return FindKthBit(n - 1, len - k + 1) == '0' ? '1' : '0';
+            if (len == 1)
+            {
+                result = 0;
+                break;
+            }
+
+            if (k - 1 == len / 2)
+            {
+                result = 1;
+                break;
+            }
+
+            if (k - 1 > len / 2)
+            {
+                k = len - k + 1;
+                invert = !invert;
+            }
+        }
+
+        return (char)('0' + (invert ? 1 - result : result));
     }
 }
