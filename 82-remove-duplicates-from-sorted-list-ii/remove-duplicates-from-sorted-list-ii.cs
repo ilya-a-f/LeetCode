@@ -15,11 +15,11 @@ public class Solution
         tail = null;
         return head;
 
-        bool IsDistinct(ListNodes nodes) =>
+        static bool IsDistinct(ListNodes nodes) =>
             nodes.curr.val != nodes.prev?.val &&
             nodes.curr.val != nodes.curr.next?.val;
 
-        IEnumerable<ListNodes> Nodes(ListNode head)
+        static IEnumerable<ListNodes> Nodes(ListNode head)
         {
             ListNode prev = null;
 
