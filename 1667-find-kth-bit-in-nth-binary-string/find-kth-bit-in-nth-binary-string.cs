@@ -3,7 +3,8 @@ public class Solution
     public char FindKthBit(int n, int k)
     {
         var invert = false;
-        var result = -88;
+        var result = int.MaxValue;
+        k -= 1;
 
         for (; n != 0; n -= 1)
         {
@@ -15,15 +16,15 @@ public class Solution
                 break;
             }
 
-            if (k - 1 == len / 2)
+            if (k == len / 2)
             {
                 result = 1;
                 break;
             }
 
-            if (k - 1 > len / 2)
+            if (k > len / 2)
             {
-                k = len - k + 1;
+                k = len - k - 1;
                 invert = !invert;
             }
         }
