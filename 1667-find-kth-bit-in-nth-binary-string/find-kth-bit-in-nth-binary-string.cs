@@ -5,22 +5,24 @@ public class Solution
         var invert = 0;
         var result = 0;
 
-        for (var len = (1 << n) - 1; len > 0; len /= 2)
+        for (; n > 0; n--)
         {
-            if (len == 1)
+            var len = 1 << n;
+
+            if (len - 1 == 1)
             {
                 result = 0;
                 break;
             }
-            else if (k == len / 2 + 1)
+            else if (k == len / 2)
             {
                 result = 1;
                 break;
             }
-            else if (k > len / 2 + 1)
+            else if (k > len / 2)
             {
                 invert = 1 - invert;
-                k = len - k + 1;
+                k = len - k;
             }
         }
 
