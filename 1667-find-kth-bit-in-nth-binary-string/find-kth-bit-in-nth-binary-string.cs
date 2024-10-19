@@ -12,7 +12,7 @@ public class Solution
                 case 1:
                     return (char)('0' + invert % 2);
 
-                case var _ when 1 << n >> 1 == k:
+                case var _ when 1 << (n - 1) == k:
                     return (char)('1' - invert % 2);
 
                 case var _ when 1 << n < k * 2:
