@@ -8,7 +8,7 @@ public class Solution
         {
             var mapped = mapping[num % 10];
 
-            for (var n = 10; n < num; n *= 10)
+            for (var n = 10; n <= num; n *= 10)
                 mapped += mapping[num / n % 10] * n;
 
             return mapped;
