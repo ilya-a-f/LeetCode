@@ -7,8 +7,8 @@ public class Solution
 
         foreach (var num in nums)
         {
-            one = ~num & one | num & ~one & ~two;
-            two = ~num & two | num & ~one & ~two;
+            one = num & ~one & ~two | ~num & one;
+            two = num & ~one & ~two | ~num & two;
         }
 
         return one;
