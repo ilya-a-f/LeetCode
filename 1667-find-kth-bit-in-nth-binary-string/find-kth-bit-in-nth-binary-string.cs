@@ -14,12 +14,12 @@ public class Solution
                 result = 0;
                 break;
             }
-            else if (k == len / 2)
+            else if (k * 2 == len)
             {
                 result = 1;
                 break;
             }
-            else if (k > len / 2)
+            else if (k * 2 > len)
             {
                 invert += 1;
                 k = len - k;
