@@ -4,17 +4,18 @@ public class Solution
     {
         ref var curr = ref head;
 
-        while (curr != null)
+        while (curr is not null)
         {
-            var next = curr;
-
-            while (curr.val == next?.val)
-                next = next.next;
-
-            if (curr.next != next)
-                curr = next;
-            else
+            if (curr.val != curr.next?.val)
+            {
                 curr = ref curr.next;
+            }
+            else
+            {
+                var skip = curr.val;
+                while (curr?.val == skip)
+                    curr = curr.next;
+            }
         }
 
         return head;
