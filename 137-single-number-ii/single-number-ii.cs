@@ -2,7 +2,8 @@ public class Solution
 {
     public int SingleNumber(int[] nums)
     {
-        int one = 0, two = 0;
+        var one = 0;
+        var two = 0;
 
         foreach (var num in nums)
         {
