@@ -3,7 +3,6 @@ public class Solution
     public char FindKthBit(int n, int k)
     {
         var invert = 0;
-        var result = 0;
 
         for (; n > 0; n--)
         {
