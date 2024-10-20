@@ -1,33 +1,31 @@
 public class Solution
 {
-    record struct ListNodes(ListNode prev, ListNode curr);
-
     public ListNode DeleteDuplicates(ListNode head)
     {
+        ListNode prev = null;
         ref var tail = ref head;
 
-        foreach (var nodes in Nodes(head).Where(IsDistinct))
+        foreach (var curr in Nodes(head))
         {
-            tail = nodes.curr;
-            tail = ref tail.next;
+            if (IsDistinct(prev, curr))
+            {
+                tail = curr;
+                tail = ref tail.next;
+            }
+
+            prev = curr;
         }
 
         tail = null;
         return head;
 
-        static bool IsDistinct(ListNodes nodes) =>
-            nodes.curr.val != nodes.prev?.val &&
-            nodes.curr.val != nodes.curr.next?.val;
+        bool IsDistinct(ListNode prev, ListNode curr) =>
+            curr.val != prev?.val && curr.val != curr.next?.val;
 
-        static IEnumerable<ListNodes> Nodes(ListNode head)
+        IEnumerable<ListNode> Nodes(ListNode head)
         {
-            ListNode prev = null;
-
-            for (var curr = head; curr != null; curr = curr.next)
-            {
-                yield return new ListNodes(prev, curr);
-                prev = curr;
-            }
+            for (var node = head; node != null; node = node.next)
+                yield return node;
         }
     }
 }
