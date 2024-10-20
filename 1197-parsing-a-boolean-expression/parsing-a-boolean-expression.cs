@@ -9,9 +9,9 @@ public class Solution
     {
         var stack = new Stack<Expression>();
 
-        for (var i = expression.Length - 1; i >= 0; i--)
+        for (var i = 1; i <= expression.Length; i++)
         {
-            switch (expression[i])
+            switch (expression[^i])
             {
                 case ',': break;
                 case '(': break;
