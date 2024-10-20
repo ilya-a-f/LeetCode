@@ -43,7 +43,7 @@ public class Solution
 
         var expr = stack.Pop();
         var lambda = Expression.Lambda<Func<bool>>(expr);
-        var function = lambda.Compile(true);
+        var function = lambda.Compile(false);
         return function();
     }
 }
