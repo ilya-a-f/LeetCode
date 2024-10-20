@@ -1,8 +1,13 @@
+using System.Linq.Expressions;
+
 public class Solution
 {
+    Expression t = Expression.Constant(true,  typeof(bool));
+    Expression f = Expression.Constant(false, typeof(bool));
+
     public bool ParseBoolExpr(string expression)
     {
-        var stack = new Stack<bool?>();
+        var stack = new Stack<Expression>();
 
         for (var i = 1; i <= expression.Length; i++)
         {
@@ -10,33 +15,36 @@ public class Solution
             {
                 case ',': break;
                 case '(': break;
-                case 't': stack.Push(true); break;
-                case 'f': stack.Push(false); break;
+                case 't': stack.Push(t); break;
+                case 'f': stack.Push(f); break;
                 case ')': stack.Push(null); break;
 
                 case '&':
-                    var and = true;
+                    var exprAnd = t;
                     while (stack.TryPop(out var pop) && pop != null)
-                        and &= pop.Value;
-                    stack.Push(and);
+                        exprAnd = Expression.AndAlso(exprAnd, pop);
+                    stack.Push(exprAnd);
                     break;
 
                 case '|':
-                    var or = false;
+                    var exprOr = f;
                     while (stack.TryPop(out var pop) && pop != null)
-                        or |= pop.Value;
-                    stack.Push(or);
+                        exprOr = Expression.OrElse(exprOr, pop);
+                    stack.Push(exprOr);
                     break;
 
                 case '!':
-                    var not = false;
+                    var exprNot = f;
                     while (stack.TryPop(out var pop) && pop != null)
-                        not = !pop.Value;
-                    stack.Push(not);
+                        exprNot = Expression.Not(pop);
+                    stack.Push(exprNot);
                     break;
             }
         }
 
-        return stack.Pop().Value;
+        var expr = stack.Pop();
+        var lambda = Expression.Lambda<Func<bool>>(expr);
+        var function = lambda.Compile();
+        return function();
     }
 }
