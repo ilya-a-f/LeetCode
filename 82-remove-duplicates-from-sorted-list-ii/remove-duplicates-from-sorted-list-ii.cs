@@ -2,8 +2,8 @@ public class Solution
 {
     public ListNode DeleteDuplicates(ListNode head)
     {
-        ListNode prev = null;
         ref var tail = ref head;
+        var prev = null as ListNode;
 
         foreach (var curr in Nodes(head))
         {
@@ -19,10 +19,10 @@ public class Solution
         tail = null;
         return head;
 
-        bool IsDistinct(ListNode prev, ListNode curr) =>
+        static bool IsDistinct(ListNode prev, ListNode curr) =>
             curr.val != prev?.val && curr.val != curr.next?.val;
 
-        IEnumerable<ListNode> Nodes(ListNode head)
+        static IEnumerable<ListNode> Nodes(ListNode head)
         {
             for (var node = head; node != null; node = node.next)
                 yield return node;
