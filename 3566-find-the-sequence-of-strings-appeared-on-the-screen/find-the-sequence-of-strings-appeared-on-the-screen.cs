@@ -11,7 +11,7 @@ public class Solution
             if (buf.Length == i)
                 buf.Append('$');
 
-            buf[^1] = c;
+            buf[i] = c;
             result.Add(buf.ToString());
         }
 
