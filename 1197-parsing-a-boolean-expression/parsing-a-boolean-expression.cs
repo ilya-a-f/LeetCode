@@ -13,13 +13,16 @@ public class Solution
         {
             switch (expression[i])
             {
-                case ',' or '(': break;
+                case ',': break;
+                case '(': break;
+                case 't': stack.Push(t); break;
+                case 'f': stack.Push(f); break;
                 case ')': stack.Push(null); break;
+
                 case '&':
                     var exprAnd = t;
                     while (stack.TryPop(out var pop) && pop != null)
                         exprAnd = Expression.AndAlso(pop, exprAnd);
-
                     stack.Push(exprAnd);
                     break;
 
@@ -27,7 +30,6 @@ public class Solution
                     var exprOr = f;
                     while (stack.TryPop(out var pop) && pop != null)
                         exprOr = Expression.OrElse(pop, exprOr);
-
                     stack.Push(exprOr);
                     break;
 
@@ -36,8 +38,6 @@ public class Solution
                     stack.Pop();
                     stack.Push(exprNot);
                     break;
-                case 't': stack.Push(t); break;
-                case 'f': stack.Push(f); break;
             }
         }
 
