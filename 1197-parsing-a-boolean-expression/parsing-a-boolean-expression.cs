@@ -1,13 +1,8 @@
-using System.Linq.Expressions;
-
 public class Solution
 {
-    Expression t = Expression.Constant(true,  typeof(bool));
-    Expression f = Expression.Constant(false, typeof(bool));
-
     public bool ParseBoolExpr(string expression)
     {
-        var stack = new Stack<Expression>();
+        var stack = new Stack<bool?>();
 
         for (var i = 1; i <= expression.Length; i++)
         {
@@ -15,36 +10,33 @@ public class Solution
             {
                 case ',': break;
                 case '(': break;
-                case 't': stack.Push(t); break;
-                case 'f': stack.Push(f); break;
                 case ')': stack.Push(null); break;
+                case 't': stack.Push(true); break;
+                case 'f': stack.Push(false); break;
 
                 case '&':
-                    var and = t;
+                    var and = true;
                     while (stack.TryPop(out var pop) && pop != null)
-                        and = Expression.AndAlso(and, pop);
+                        and &= pop.Value;
                     stack.Push(and);
                     break;
 
                 case '|':
-                    var or = f;
+                    var or = false;
                     while (stack.TryPop(out var pop) && pop != null)
-                        or = Expression.OrElse(or, pop);
+                        or |= pop.Value;
                     stack.Push(or);
                     break;
 
                 case '!':
-                    var not = f;
+                    var not = false;
                     while (stack.TryPop(out var pop) && pop != null)
-                        not = Expression.Not(pop);
+                        not = !pop.Value;
                     stack.Push(not);
                     break;
             }
         }
 
-        var expr = stack.Pop();
-        var lambda = Expression.Lambda<Func<bool>>(expr);
-        var function = lambda.Compile();
-        return function();
+        return stack.Pop().Value;
     }
 }
