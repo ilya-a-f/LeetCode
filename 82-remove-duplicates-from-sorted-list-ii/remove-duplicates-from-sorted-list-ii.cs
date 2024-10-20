@@ -2,22 +2,21 @@ public class Solution
 {
     public ListNode DeleteDuplicates(ListNode head)
     {
-        int? prevVal = null;
-        ref var tail = ref head;
+        ref var curr = ref head;
 
-        for (var curr = head; curr != null; curr = curr.next)
+        while (curr != null)
         {
-            if (curr.val != curr.next?.val &&
-                curr.val != prevVal)
-            {
-                tail = curr;
-                tail = ref tail.next;
-            }
+            var next = curr.next;
 
-            prevVal = curr.val;
+            while (curr.val == next?.val)
+                next = next.next;
+
+            if (curr.next == next)
+                curr = ref curr.next;
+            else
+                curr = next;
         }
 
-        tail = null;
         return head;
     }
 }
