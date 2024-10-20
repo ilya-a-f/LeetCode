@@ -9,23 +9,11 @@ public class Solution
             if (num == 2)
                 return -1;
 
-            var res = 0;
-
-            while (num > 0)
-            {
-                if (int.IsPow2(num + 1))
-                {
-                    res += num / 2;
-                    break;
-                }
-                else
-                {
-                    res += 1 << int.Log2(num);
-                    num -= 1 << int.Log2(num);
-                }
-            }
-
-            return res;
+            for (var i = 1; i < 31; i++)
+                if ((num & 1 << i) == 0)
+                    return num ^ 1 << i - 1;
+            
+            return -1;
         }
     }
 }
