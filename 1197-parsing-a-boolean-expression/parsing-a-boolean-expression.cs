@@ -2,8 +2,8 @@ using System.Linq.Expressions;
 
 public class Solution
 {
-    readonly Expression t = Expression.Constant(true,  typeof(bool));
-    readonly Expression f = Expression.Constant(false, typeof(bool));
+    Expression t = Expression.Constant(true,  typeof(bool));
+    Expression f = Expression.Constant(false, typeof(bool));
 
     public bool ParseBoolExpr(string expression)
     {
