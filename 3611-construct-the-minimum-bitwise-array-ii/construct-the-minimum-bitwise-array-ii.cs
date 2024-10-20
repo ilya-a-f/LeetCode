@@ -6,14 +6,8 @@ public class Solution
 
         int MinBitwise(int num)
         {
-            if (num == 2)
-                return -1;
-
-            for (var i = 1; i < 31; i++)
-                if ((num & 1 << i) == 0)
-                    return num ^ 1 << i - 1;
-            
-            return -1;
+            var c = int.TrailingZeroCount(~num);
+            return c == 0 ? -1 : num ^ 1 << --c;
         }
     }
 }
