@@ -22,14 +22,14 @@ public class Solution
                 case '&':
                     var and = t;
                     while (stack.TryPop(out var pop) && pop != null)
-                        and = Expression.AndAlso(pop, and);
+                        and = Expression.AndAlso(and, pop);
                     stack.Push(and);
                     break;
 
                 case '|':
                     var or = f;
                     while (stack.TryPop(out var pop) && pop != null)
-                        or = Expression.OrElse(pop, or);
+                        or = Expression.OrElse(or, pop);
                     stack.Push(or);
                     break;
 
