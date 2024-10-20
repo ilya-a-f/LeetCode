@@ -1,64 +1,49 @@
+using System.Linq.Expressions;
+
 public class Solution
 {
+    readonly Expression t = Expression.Constant(true, typeof(bool));
+    readonly Expression f = Expression.Constant(false, typeof(bool));
+
     public bool ParseBoolExpr(string expression)
     {
-        var values = new Stack<bool>([false]);
-        var operations = new Stack<char>(['|']);
-        var index = 0;
+        var stack = new Stack<Expression>();
 
-        while (index < expression.Length)
+        for (var i = expression.Length - 1; i >= 0; i--)
         {
-            //Console.WriteLine("Parsing " + expression[index]);
-            switch (expression[index++])
+            switch (expression[i])
             {
-                case '(' or ',':
+                case ',' or '(': break;
+                case ')': stack.Push(null); break;
+                case '&':
+                    var exprAnd = t;
+                    while (stack.TryPop(out var pop) && pop != null)
+                        exprAnd = Expression.AndAlso(pop, exprAnd);
+
+                    stack.Push(exprAnd);
                     break;
 
-                case ')':
-                {
-                    operations.Pop();
-                    var tf = values.Pop();
-                    var pop = values.Pop();
-                    tf = operations.Peek() switch
-                    {
-                        '&' => tf & pop,
-                        '|' => tf | pop,
-                        '!' => !tf | pop,
-                    };
-                    values.Push(tf);
-                    break;
-                }
-                
-                case var op when op == '&' || op == '|' || op == '!':
-                {
-                    var value = op == '&';
-                    values.Push(value);
-                    operations.Push(op);
-                    break;
-                }
+                case '|':
+                    var exprOr = f;
+                    while (stack.TryPop(out var pop) && pop != null)
+                        exprOr = Expression.OrElse(pop, exprOr);
 
-                case var b when b == 't' || b == 'f':
-                {
-                    var tf = b == 't';
-                    var pop = values.Pop();
-                    tf = operations.Peek() switch
-                    {
-                        '&' => tf & pop,
-                        '|' => tf | pop,
-                        '!' => !tf | pop,
-                    };
-                    values.Push(tf);
+                    stack.Push(exprOr);
                     break;
-                }
 
-                default:
-                    throw new Exception("Something went wrong");
+                case '!':
+                    var exprNot = Expression.Not(stack.Pop());
+                    stack.Pop();
+                    stack.Push(exprNot);
+                    break;
+                case 't': stack.Push(t); break;
+                case 'f': stack.Push(f); break;
             }
-
-            //Console.WriteLine(string.Join(",", values));
-            //Console.WriteLine(string.Join(",", operations));
         }
 
-        return values.Pop();
+        var expr = stack.Pop();
+        var lambda = Expression.Lambda<Func<bool>>(expr);
+        var function = lambda.Compile();
+        return function();
     }
 }
