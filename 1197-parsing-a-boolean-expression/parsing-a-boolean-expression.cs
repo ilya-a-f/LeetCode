@@ -15,23 +15,23 @@ public class Solution
                 case 'f': stack.Push(false); break;
 
                 case '&':
-                    var and = true;
+                    var and = stack.Pop();
                     while (stack.TryPop(out var pop) && pop != null)
                         and &= pop.Value;
                     stack.Push(and);
                     break;
 
                 case '|':
-                    var or = false;
+                    var or = stack.Pop();
                     while (stack.TryPop(out var pop) && pop != null)
                         or |= pop.Value;
                     stack.Push(or);
                     break;
 
                 case '!':
-                    var not = false;
+                    var not = !stack.Pop();
                     while (stack.TryPop(out var pop) && pop != null)
-                        not = !pop.Value;
+                        not = !pop;
                     stack.Push(not);
                     break;
             }
