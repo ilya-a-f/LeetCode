@@ -2,30 +2,22 @@ public class Solution
 {
     public ListNode DeleteDuplicates(ListNode head)
     {
+        int? prevVal = null;
         ref var tail = ref head;
-        var prev = null as ListNode;
 
-        foreach (var curr in Nodes(head))
+        for (var curr = head; curr != null; curr = curr.next)
         {
-            if (IsDistinct(prev, curr))
+            if (curr.val != curr.next?.val &&
+                curr.val != prevVal)
             {
                 tail = curr;
                 tail = ref tail.next;
             }
 
-            prev = curr;
+            prevVal = curr.val;
         }
 
         tail = null;
         return head;
-
-        static bool IsDistinct(ListNode prev, ListNode curr) =>
-            curr.val != prev?.val && curr.val != curr.next?.val;
-
-        static IEnumerable<ListNode> Nodes(ListNode head)
-        {
-            for (var node = head; node != null; node = node.next)
-                yield return node;
-        }
     }
 }
