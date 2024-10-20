@@ -6,14 +6,13 @@ public class Solution
         var result = new List<string>();
 
         for (var i = 0; i < target.Length; i++)
+        for (char c = 'a'; c <= target[i]; c++)
         {
-            buf.Append('$');
+            if (buf.Length == i)
+                buf.Append('$');
 
-            for (var j = 'a'; j <= target[i]; j++)
-            {
-                buf[^1] = j;
-                result.Add(buf.ToString());
-            }
+            buf[^1] = c;
+            result.Add(buf.ToString());
         }
 
         return result;
