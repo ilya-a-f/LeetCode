@@ -29,8 +29,9 @@ public class Solution
                     break;
 
                 case '!':
-                    var not = !stack.Pop();
-                    stack.Pop();
+                    var not = false;
+                    while (stack.TryPop(out var pop) && pop != null)
+                        not = !pop.Value;
                     stack.Push(not);
                     break;
             }
