@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] MinBitwiseArray(IList<int> nums)
     {
-        return nums.Select(MinBitwise).ToArray();
+        return [..nums.Select(MinBitwise)];
 
         int MinBitwise(int num)
         {
