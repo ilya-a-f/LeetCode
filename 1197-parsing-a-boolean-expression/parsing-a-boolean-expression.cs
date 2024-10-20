@@ -2,7 +2,7 @@ using System.Linq.Expressions;
 
 public class Solution
 {
-    readonly Expression t = Expression.Constant(true, typeof(bool));
+    readonly Expression t = Expression.Constant(true,  typeof(bool));
     readonly Expression f = Expression.Constant(false, typeof(bool));
 
     public bool ParseBoolExpr(string expression)
@@ -22,14 +22,14 @@ public class Solution
                 case '&':
                     var exprAnd = t;
                     while (stack.TryPop(out var pop) && pop != null)
-                        exprAnd = Expression.AndAlso(pop, exprAnd);
+                        exprAnd = Expression.AndAlso(exprAnd, pop);
                     stack.Push(exprAnd);
                     break;
 
                 case '|':
                     var exprOr = f;
                     while (stack.TryPop(out var pop) && pop != null)
-                        exprOr = Expression.OrElse(pop, exprOr);
+                        exprOr = Expression.OrElse(exprOr, pop);
                     stack.Push(exprOr);
                     break;
 
