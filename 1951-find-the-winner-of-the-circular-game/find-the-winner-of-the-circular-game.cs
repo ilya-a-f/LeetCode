@@ -6,7 +6,7 @@ public class Solution
         var list = new LinkedList<int>(range);
         var cur = list.First;
 
-        while (list.Count != 1)
+        while (list.Count > 1)
         {
             var skip = k % list.Count;
 
