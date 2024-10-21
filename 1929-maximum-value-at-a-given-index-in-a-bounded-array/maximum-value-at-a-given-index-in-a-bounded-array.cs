@@ -22,10 +22,12 @@ public class Solution
         {
             var n1 = Math.Min(value, index + 1);
             var n2 = value - Math.Max(0, value - n + index);
-            return SumOf(value, n1) + SumOf(value, n2) - value;
+            return SumN(value, n1) + SumN(value, n2) - value;
         }
 
-        long SumOf(int value, int count) => 
-            (2L * value - count + 1) * count / 2;
+        long SumN(int a, int c, int d = -1)
+        {
+            return (2L * a + d * (c - 1)) * c / 2;
+        }
     }
 }
