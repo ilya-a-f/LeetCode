@@ -2,12 +2,14 @@ public class Solution
 {
     public int FindTheWinner(int n, int k)
     {
-        var friends = Enumerable.Range(1, n);
-        var queue = new Queue<int>(friends);
+        var range = Enumerable.Range(1, n);
+        var queue = new Queue<int>(range);
 
         while (n --> 1)
         {
-            for (var i = 1; i < k; i++)
+            var skip = (k - 1) % queue.Count;
+
+            while (skip --> 0)
                 queue.Enqueue(queue.Dequeue());
 
             queue.Dequeue();
