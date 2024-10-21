@@ -20,9 +20,9 @@ public class Solution
 
         long CalcSum(int value)
         {
-            var n1 = Math.Min(value, index + 1);
-            var n2 = value - Math.Max(0, value - n + index);
-            return ApSum(value, n1) + ApSum(value, n2) - value;
+            var c1 = Math.Min(value, index + 1);
+            var c2 = value - Math.Max(0, value - n + index);
+            return ApSum(value, c1) + ApSum(value, c2) - value;
         }
 
         long ApSum(int a, int c, int d = -1) => (2L * a + d * (c - 1)) * c / 2;
