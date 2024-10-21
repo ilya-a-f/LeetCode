@@ -45,11 +45,11 @@ public class Solution
             var rem = (  freq[num], num);
             var add = (--freq[num], num);
 
-            bot.Remove(rem);
             top.Remove(rem);
+            bot.Remove(rem);
             bot.Add(add);
 
-            if (bot.Count > 0 && top.Count < x)
+            if (top.Count < x)
             {
                 var entry = bot.Max;
                 bot.Remove(entry);
