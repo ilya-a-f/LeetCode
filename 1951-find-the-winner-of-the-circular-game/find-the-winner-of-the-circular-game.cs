@@ -3,18 +3,21 @@ public class Solution
     public int FindTheWinner(int n, int k)
     {
         var range = Enumerable.Range(1, n);
-        var queue = new Queue<int>(range);
+        var list = new LinkedList<int>(range);
+        var winner = list.First;
 
-        while (n --> 1)
+        while (list.Count > 1)
         {
-            var skip = (k - 1) % queue.Count;
+            var skip = (k - 1) % list.Count;
 
             while (skip --> 0)
-                queue.Enqueue(queue.Dequeue());
+                winner = winner.Next ?? list.First;
 
-            queue.Dequeue();
+            var loser = winner;
+            winner = winner.Next ?? list.First;
+            list.Remove(loser);
         }
 
-        return queue.Dequeue();
+        return winner.Value;
     }
 }
