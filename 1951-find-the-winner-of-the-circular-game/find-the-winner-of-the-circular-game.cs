@@ -13,7 +13,6 @@ public class Solution
             while (skip --> 0)
                 cur = cur.Next ?? list.First;
 
-            //cur = cur.Next ?? list.First;
             list.Remove(cur.Previous ?? list.Last);
         }
 
