@@ -1,28 +1,38 @@
-public class Solution {
-    public double MinmaxGasDist(int[] stations, int k) {
-        double low = 0;
-        double high = 1e8;
+public class Solution
+{
+    const double epsilon = 0.000_001;
 
-        while(high - low > 1e-6) {
-            var mid = (high + low) / 2.0;
-
-            if(PossibleWithDistance(stations, k, mid)) {
-                high = mid;
-            } else {
-                low = mid;
-            }
-        }
-
-        return low;
-    }
-
-    private bool PossibleWithDistance(int[] stations, int k, double distance) 
+    public double MinmaxGasDist(int[] stations, int k)
     {
-        int used = 0;
-        for(int i = 0; i < stations.Length - 1; i++) {
-            used += (int)((stations[i + 1] - stations[i]) / distance);
+        var left = 0d;
+        var right = (stations.Max() - stations.Min()) / (double)k;
+
+        while (right - left > epsilon)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (IsPossible(mid))
+                right = mid;
+            else
+                left = mid;
         }
 
-        return used <= k;
+        return left;
+
+        bool IsPossible(double penalty)
+        {
+            var count = 0;
+            var prev = stations[0];
+
+            foreach (var station in stations)
+            {
+                count += (int)((station - prev) / penalty);
+                prev = station;
+                if (count > k)
+                    return false;
+            }
+
+            return true;
+        }
     }
 }
