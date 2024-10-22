@@ -1,6 +1,6 @@
 public class Solution
 {
-    const double epsilon = 0.000_0001;
+    const double epsilon = 0.000_01;
 
     public double MinmaxGasDist(int[] stations, int k)
     {
