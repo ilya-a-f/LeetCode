@@ -4,8 +4,8 @@ public class Solution
 
     public double MinmaxGasDist(int[] stations, int k)
     {
-        var left = 0d;
-        var right = (stations.Max() - stations.Min()) / (double)k;
+        double left = 0d;
+        double right = 1d * (stations.Max() - stations.Min()) / k;
 
         while (right - left > epsilon)
         {
@@ -28,6 +28,7 @@ public class Solution
             {
                 count += (int)((station - prev) / penalty);
                 prev = station;
+
                 if (count > k)
                     return false;
             }
