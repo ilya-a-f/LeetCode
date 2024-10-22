@@ -4,27 +4,28 @@ public class Solution
     {
         maxSum -= n;
         var left = 0;
-        var right = maxSum;
+        var right = maxSum + 10;
 
-        while (left <= right)
+        while (left < right)
         {
             var mid = left + (right - left) / 2;
 
-            if (CalcSum(mid) > maxSum)
-                right = mid - 1;
-            else
+            if (GetSum(mid) <= maxSum)
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
 
-        long CalcSum(int value)
+        long GetSum(int value)
         {
-            var c1 = Math.Min(value, index + 1);
-            var c2 = value - Math.Max(0, value - n + index);
-            return ApSum(value, c1) + ApSum(value, c2) - value;
+            var cLeft = Math.Min(value, index + 1);
+            var cRight = value - Math.Max(0, value + index - n);
+            return ApSum(value, cLeft) + ApSum(value, cRight) - value;
         }
 
+        // sum of arithmetic progression
         long ApSum(int a, int c, int d = -1) => (2L * a + d * (c - 1)) * c / 2;
     }
 }
