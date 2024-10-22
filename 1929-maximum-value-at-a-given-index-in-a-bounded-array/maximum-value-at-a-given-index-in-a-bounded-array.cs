@@ -21,7 +21,7 @@ public class Solution
         long GetSum(int value)
         {
             var cLeft = Math.Min(value, index + 1);
-            var cRight = value - Math.Max(0, value + index - n);
+            var cRight = Math.Min(value, n - index);
             return ApSum(value, cLeft) + ApSum(value, cRight) - value;
         }
 
