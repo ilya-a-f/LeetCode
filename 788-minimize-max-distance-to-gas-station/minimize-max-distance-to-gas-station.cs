@@ -1,13 +1,13 @@
 public class Solution
 {
-    const double epsilon = 0.000_001;
+    const double Epsilon = 1e-6;
 
     public double MinmaxGasDist(int[] stations, int k)
     {
         double left = 0d;
         double right = stations.Max();
 
-        while (right - left > epsilon)
+        while (right - left > Epsilon)
         {
             var mid = left + (right - left) / 2;
 
