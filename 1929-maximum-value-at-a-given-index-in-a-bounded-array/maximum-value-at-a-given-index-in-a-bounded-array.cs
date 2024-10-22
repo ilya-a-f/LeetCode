@@ -20,12 +20,14 @@ public class Solution
 
         long GetSum(int value)
         {
-            var cLeft = Math.Min(value, index + 1);
-            var cRight = Math.Min(value, n - index);
-            return ApSum(value, cLeft) + ApSum(value, cRight) - value;
-        }
+            var sum = 0L;
+            sum += SumOfAP(value, Math.Min(value, 1 + index)); // of left
+            sum += SumOfAP(value, Math.Min(value, n - index)); // of right
+            return sum - value;
 
-        // sum of arithmetic progression
-        long ApSum(int a, int c, int d = -1) => (2L * a + d * (c - 1)) * c / 2;
+            // Sum of Arithmetic Progression
+            long SumOfAP(int a, int c, int d = -1) =>
+                (2L * a + d * (c - 1)) * c / 2;
+        }
     }
 }
