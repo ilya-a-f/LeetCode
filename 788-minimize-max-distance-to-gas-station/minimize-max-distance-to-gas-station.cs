@@ -4,8 +4,8 @@ public class Solution
 
     public double MinmaxGasDist(int[] stations, int k)
     {
-        double left = 0d;
-        double right = 1d * (stations[^1] - stations[0]) / k;
+        var left = 0d;
+        var right = 1d * (stations[^1] - stations[0]) / k;
 
         while (right - left > Epsilon)
         {
