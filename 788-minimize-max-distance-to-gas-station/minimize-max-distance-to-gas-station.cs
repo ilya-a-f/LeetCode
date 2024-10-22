@@ -5,7 +5,7 @@ public class Solution
     public double MinmaxGasDist(int[] stations, int k)
     {
         double left = 0d;
-        double right = 1d * (stations.Max() - stations.Min()) / k;
+        double right = stations.Max();
 
         while (right - left > epsilon)
         {
