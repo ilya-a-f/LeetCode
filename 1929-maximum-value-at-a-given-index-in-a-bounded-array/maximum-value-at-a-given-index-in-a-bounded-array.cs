@@ -4,16 +4,16 @@ public class Solution
     {
         maxSum -= n;
         var left = 0;
-        var right = maxSum + 10;
+        var right = maxSum;
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
-            if (GetSum(mid) <= maxSum)
-                left = mid + 1;
+            if (GetSum(mid) > maxSum)
+                right = mid - 1;
             else
-                right = mid;
+                left = mid + 1;
         }
 
         return left;
