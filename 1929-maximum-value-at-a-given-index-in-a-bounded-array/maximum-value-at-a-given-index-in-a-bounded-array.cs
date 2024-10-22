@@ -8,14 +8,14 @@ public class Solution
 
         while (left <= right)
         {
-            var value = left + (right - left) / 2;
-            var sumL = Sum(value, Math.Min(value, 1 + index));
-            var sumR = Sum(value, Math.Min(value, n - index));
+            var mid = left + (right - left) / 2;
+            var sumL = Sum(mid, Math.Min(mid, 1 + index));
+            var sumR = Sum(mid, Math.Min(mid, n - index));
 
-            if (sumL + sumR - value > maxSum)
-                right = value - 1;
+            if (sumL + sumR - mid > maxSum)
+                right = mid - 1;
             else
-                left = value + 1;
+                left = mid + 1;
         }
 
         return left;
