@@ -1,6 +1,5 @@
 public class Solution
 {
-    const double max = 100_000_000;
     const double epsilon = 0.000_001;
 
     public double MinmaxGasDist(int[] stations, int k)
@@ -29,7 +28,9 @@ public class Solution
             while (index < stations.Length)
             {
                 if (prev + penalty >= stations[index])
+                {
                     prev = stations[index++];
+                }
                 else
                 {
                     prev += penalty;
