@@ -1,6 +1,6 @@
 public class Solution
 {
-    const double epsilon = 0.000_001;
+    const double epsilon = 0.000_0001;
 
     public double MinmaxGasDist(int[] stations, int k)
     {
@@ -26,7 +26,9 @@ public class Solution
 
             foreach (var station in stations)
             {
-                count += (int)((station - prev) / penalty);
+                var distance = station - prev;
+                var n = distance / penalty;
+                count += (int)n;
                 prev = station;
 
                 if (count > k)
