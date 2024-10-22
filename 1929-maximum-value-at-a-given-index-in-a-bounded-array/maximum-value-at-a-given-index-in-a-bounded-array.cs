@@ -8,26 +8,20 @@ public class Solution
 
         while (left <= right)
         {
-            var mid = left + (right - left) / 2;
+            var value = left + (right - left) / 2;
+            var sumL = Sum(value, Math.Min(value, 1 + index));
+            var sumR = Sum(value, Math.Min(value, n - index));
 
-            if (GetSum(mid) > maxSum)
-                right = mid - 1;
+            if (sumL + sumR - value > maxSum)
+                right = value - 1;
             else
-                left = mid + 1;
+                left = value + 1;
         }
 
         return left;
 
-        long GetSum(int value)
-        {
-            var sum = 0L;
-            sum += SumOfAP(value, Math.Min(value, 1 + index)); // of left
-            sum += SumOfAP(value, Math.Min(value, n - index)); // of right
-            return sum - value;
-
-            // Sum of Arithmetic Progression
-            long SumOfAP(int a, int c, int d = -1) =>
-                (2L * a + d * (c - 1)) * c / 2;
-        }
+        // Sum of Arithmetic Progression
+        long Sum(int first, int count, int diff = -1) =>
+            (2L * first + diff * (count - 1)) * count / 2;
     }
 }
