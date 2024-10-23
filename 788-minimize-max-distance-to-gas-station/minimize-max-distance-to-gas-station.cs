@@ -16,7 +16,7 @@ public class Solution
 
         while (right - left > Epsilon)
         {
-            var mid = left + (right - left) / 2;
+            var mid = (left + right) / 2;
 
             if (IsPossible(mid))
                 right = mid;
