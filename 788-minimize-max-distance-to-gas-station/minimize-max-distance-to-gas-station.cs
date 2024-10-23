@@ -6,12 +6,12 @@ public class Solution
     {
         var left = 0d;
         var right = 0d;
-        var gaps = new double[stations.Length - 1];
+        var distances = new double[stations.Length - 1];
         
-        for (var i = 0; i < gaps.Length; i++)
+        for (var i = 0; i < distances.Length; i++)
         {
-            gaps[i] = stations[i + 1] - stations[i];
-            right = Math.Max(right, gaps[i]);
+            distances[i] = stations[i + 1] - stations[i];
+            right = Math.Max(right, distances[i]);
         }
 
         while (right - left > Epsilon)
@@ -24,15 +24,15 @@ public class Solution
                 left = mid;
         }
 
-        return left;
+        return (left + right) / 2;
 
         bool IsPossible(double penalty)
         {
             var count = 0;
 
-            foreach (var gap in gaps)
+            foreach (var distance in distances)
             {
-                var n = (int)(gap / penalty);
+                var n = (int)(distance / penalty);
                 if ((count += n) > k)
                     return false;
             }
