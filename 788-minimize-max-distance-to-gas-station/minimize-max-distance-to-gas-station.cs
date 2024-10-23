@@ -14,6 +14,8 @@ public class Solution
             right = Math.Max(right, gaps[i]);
         }
 
+        Array.Sort(gaps);
+
         while (right - left > Epsilon)
         {
             var mid = left + (right - left) / 2;
