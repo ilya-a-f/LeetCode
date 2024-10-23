@@ -4,10 +4,15 @@ public class Solution
 
     public double MinmaxGasDist(int[] stations, int k)
     {
-        var gaps = stations.Skip(1).Zip(stations, (a, b) => 1d * a - b).ToList();
-
         var left = 0d;
-        var right = gaps.Max();
+        var right = 0d;
+        var gaps = new double[stations.Length - 1];
+        
+        for (var i = 0; i < gaps.Length; i++)
+        {
+            gaps[i] = stations[i + 1] - stations[i];
+            right = Math.Max(right, gaps[i]);
+        }
 
         while (right - left > Epsilon)
         {
