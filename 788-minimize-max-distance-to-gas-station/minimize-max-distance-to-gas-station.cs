@@ -7,7 +7,7 @@ public class Solution
         var left = 0d;
         var right = 0d;
         var distances = new double[stations.Length - 1];
-        
+
         for (var i = 0; i < distances.Length; i++)
         {
             distances[i] = stations[i + 1] - stations[i];
@@ -32,7 +32,7 @@ public class Solution
 
             foreach (var distance in distances)
             {
-                var n = (int)(Math.Ceiling(distance / penalty) - 1);
+                var n = (int)(distance / penalty);
                 if ((count += n) > k)
                     return false;
             }
