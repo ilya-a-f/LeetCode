@@ -32,7 +32,7 @@ public class Solution
 
             foreach (var distance in distances)
             {
-                var n = (int)(distance / penalty);
+                var n = (int)(Math.Ceiling(distance / penalty) - 1);
                 if ((count += n) > k)
                     return false;
             }
