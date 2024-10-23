@@ -32,9 +32,8 @@ public class Solution
 
             foreach (var gap in gaps)
             {
-                count += (int)(gap / penalty);
-
-                if (count > k)
+                var n = (int)(gap / penalty);
+                if ((count += n) > k)
                     return false;
             }
 
