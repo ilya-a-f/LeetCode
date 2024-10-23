@@ -4,11 +4,10 @@ public class Solution
 
     public double MinmaxGasDist(int[] stations, int k)
     {
+        var gaps = stations.Skip(1).Zip(stations, (a, b) => 1d * a - b).ToList();
+
         var left = 0d;
-        var right = 0d;
-        
-        for (var i = 1; i < stations.Length; i++)
-            right = Math.Max(right, stations[i] - stations[i - 1]);
+        var right = gaps.Max();
 
         while (right - left > Epsilon)
         {
@@ -25,14 +24,10 @@ public class Solution
         bool IsPossible(double penalty)
         {
             var count = 0;
-            var prev = stations[0];
 
-            foreach (var station in stations)
+            foreach (var gap in gaps)
             {
-                var distance = station - prev;
-                var n = distance / penalty;
-                count += (int)n;
-                prev = station;
+                count += (int)(gap / penalty);
 
                 if (count > k)
                     return false;
