@@ -1,6 +1,6 @@
 public class Solution
 {
-    static (int, int)[] moves =
+    static List<(int, int)> moves =
     [
         (-1, -2), (+1, -2), (-2, -1), (+2, -1),
         (+1, +2), (-1, +2), (+2, +1), (-2, +1),
@@ -15,38 +15,35 @@ public class Solution
             Array.Fill(path[i], -1);
         }
 
+        var field = new List<(int, int)>[m, n];
+        for (var i = 0; i < m; i++)
+        for (var j = 0; j < n; j++)
+        {
+            field[i, j] = new(moves.Count);
+
+            foreach (var (y, x) in moves)
+            {
+                var row = i + y;
+                var col = j + x;
+
+                if (row >= 0 && row < m && col >= 0 && col < n)
+                    field[i, j].Add((row, col));
+            }
+        }
+
         Dfs(0, r, c);
         return path;
 
         bool Dfs(int index, int i, int j)
         {
-            if (index == m * n)
-                return true;
-
-            if (i < 0 || i >= m || j < 0 || j >= n)
-                return false;
-            
-            if (path[i][j] != -1)
-                return false;
-
             path[i][j] = index;
 
-/*
-            foreach (var (di, dj) in moves)
-                if (Dfs(index + 1, i + di, j + dj))
+            if (index == m * n - 1)
+                return true;
+
+            foreach (var (ni, nj) in field[i,j])
+                if (path[ni][nj] == -1 && Dfs(index + 1, ni, nj))
                     return true;
-            
-            */
-            
-            if (Dfs(index + 1, i - 1, j - 2) ||
-                Dfs(index + 1, i + 1, j - 2) ||
-                Dfs(index + 1, i - 2, j - 1) ||
-                Dfs(index + 1, i + 2, j - 1) ||
-                Dfs(index + 1, i + 1, j + 2) ||
-                Dfs(index + 1, i - 1, j + 2) ||
-                Dfs(index + 1, i + 2, j + 1) ||
-                Dfs(index + 1, i - 2, j + 1))
-                return true;           
 
             path[i][j] = -1;
             return false;
