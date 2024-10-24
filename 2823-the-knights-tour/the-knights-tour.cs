@@ -1,5 +1,11 @@
 public class Solution
 {
+    static List<(int, int)> movements =
+    [
+        (-1, -2), (+1, -2), (-2, -1), (+2, -1),
+        (+1, +2), (-1, +2), (+2, +1), (-2, +1),
+    ];
+
     public int[][] TourOfKnight(int m, int n, int r, int c)
     {
         var board = new int[m][];
@@ -9,25 +15,19 @@ public class Solution
             Array.Fill(board[i], -1);
         }
 
-        var moves = new (int, int)[]
-        {
-            (-1, -2), (+1, -2), (-2, -1), (+2, -1),
-            (+1, +2), (-1, +2), (+2, +1), (-2, +1),
-        };
-
-        var field = new List<(int, int)>[m, n];
+        var moves = new List<(int, int)>[m, n];
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            field[i, j] = new(moves.Length);
+            moves[i, j] = new(movements.Count);
 
-            foreach (var (y, x) in moves)
+            foreach (var (y, x) in movements)
             {
                 var row = i + y;
                 var col = j + x;
 
                 if (row >= 0 && row < m && col >= 0 && col < n)
-                    field[i, j].Add((row, col));
+                    moves[i, j].Add((row, col));
             }
         }
 
@@ -41,7 +41,7 @@ public class Solution
             if (index == m * n)
                 return true;
 
-            foreach (var (ni, nj) in field[i,j])
+            foreach (var (ni, nj) in moves[i,j])
                 if (board[ni][nj] == -1 && Dfs(index, ni, nj))
                     return true;
 
