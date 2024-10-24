@@ -2,7 +2,7 @@ using Pos = (int y, int x);
 
 public class Solution
 {
-    static Pos[] movements =
+    static Pos[] moves =
     [
         (-1, -2), (+1, -2), (-2, -1), (+2, -1),
         (+1, +2), (-1, +2), (+2, +1), (-2, +1),
@@ -17,24 +17,7 @@ public class Solution
             Array.Fill(board[i], -1);
         }
 
-        var moves = new Pos[m, n][];
-        for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
-        {
-            var list = new List<Pos>(movements.Length);
-
-            foreach (var (y, x) in movements)
-            {
-                var row = i + y;
-                var col = j + x;
-
-                if (row >= 0 && row < m && col >= 0 && col < n)
-                    list.Add((row, col));
-            }
-
-            moves[i, j] = list.ToArray();
-        }
-
+        var movements = GetMovements();
         Dfs(0, r, c);
         return board;
 
@@ -45,12 +28,36 @@ public class Solution
             if (index == m * n)
                 return true;
 
-            foreach (var (ni, nj) in moves[i,j])
-                if (board[ni][nj] == -1 && Dfs(index, ni, nj))
+            foreach (var (ni, nj) in movements[i,j])
+                if (board[ni][nj] == -1 &&
+                    Dfs(index, ni, nj))
                     return true;
 
             board[i][j] = -1;
             return false;
+        }
+
+        Pos[,][] GetMovements()
+        {
+            var movements = new Pos[m, n][];
+            for (var i = 0; i < m; i++)
+            for (var j = 0; j < n; j++)
+            {
+                var list = new List<Pos>(moves.Length);
+
+                foreach (var (y, x) in moves)
+                {
+                    var row = i + y;
+                    var col = j + x;
+
+                    if (row >= 0 && row < m && col >= 0 && col < n)
+                        list.Add((row, col));
+                }
+
+                movements[i, j] = list.ToArray();
+            }
+
+            return movements;
         }
     }
 }
