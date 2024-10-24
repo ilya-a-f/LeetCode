@@ -41,27 +41,25 @@ public class Solution
         return board;
     }
 
-    static Coord[][][] InitMoves(int m, int n)
+    static List<Coord>[][] InitMoves(int m, int n)
     {
-        var moves = InitBoard<Coord[]>(m, n);
+        var moves = InitBoard<List<Coord>>(m, n);
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            var list = new List<Coord>();
+            var list = moves[row][col] = new();
 
             foreach (var (mr, mc) in movements)
                 if (IsValid(row + mr, col + mc))
                     list.Add((row + mr, col + mc));
-
-            moves[row][col] = list.ToArray();
         }
 
         foreach (var row in moves)
-            foreach (var col in row)
-                Array.Sort(col, (a, b) =>
-                    moves[a.row][a.col].Length -
-                        moves[b.row][b.col].Length);
+            foreach (var list in row)
+                list.Sort((a, b) =>
+                    moves[a.row][a.col].Count -
+                        moves[b.row][b.col].Count);
 
         return moves;
 
