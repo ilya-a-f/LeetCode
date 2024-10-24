@@ -2,27 +2,27 @@ using Coord = (int row, int col);
 
 public class Solution
 {
-    const int Empty = int.MinValue;
+    const int NotVisited = int.MinValue;
 
     public int[][] TourOfKnight(int m, int n, int r, int c)
     {
         var board = InitBoard(m, n);
         var moves = InitMoves(m, n);
-        Search(r, c, step: 0);
+        Visit(r, c, step: 0);
         return board;
 
-        bool Search(int row, int col, int step)
+        bool Visit(int row, int col, int step)
         {
-            board[row][col] = step++;
+            board[row][col] = step;
 
-            if (step == m * n)
+            if (++step == m * n)
                 return true;
 
             foreach (var (nr, nc) in moves[row][col])
-                if (board[nr][nc] == Empty && Search(nr, nc, step))
+                if (board[nr][nc] == NotVisited && Visit(nr, nc, step))
                     return true;
 
-            board[row][col] = Empty;
+            board[row][col] = NotVisited;
             return false;
         }
     }
@@ -34,7 +34,7 @@ public class Solution
         for (var row = 0; row < m; row++)
         {
             board[row] = new int[n];
-            Array.Fill(board[row], Empty);
+            Array.Fill(board[row], NotVisited);
         }
 
         return board;
@@ -52,7 +52,7 @@ public class Solution
         {
             var list = moves[row][col] = new();
 
-            foreach (var (mr, mc) in movements)
+            foreach (var (mr, mc) in Movements)
                 if (IsValid(row + mr, col + mc))
                     list.Add((row + mr, col + mc));
         }
@@ -69,7 +69,7 @@ public class Solution
             row >= 0 && row < m && col >= 0 && col < n;
     }
 
-    static Coord[] movements =
+    static Coord[] Movements =
     [
         (-1, -2), (+1, -2), (-2, -1), (+2, -1),
         (+1, +2), (-1, +2), (+2, +1), (-2, +1),
