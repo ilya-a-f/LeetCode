@@ -19,23 +19,22 @@ public class Solution
                 return true;
 
             foreach (var (nr, nc) in moves[row][col])
-                if (board[nr][nc] == Empty &&
-                    Search(nr, nc, step))
-                        return true;
+                if (board[nr][nc] == Empty && Search(nr, nc, step))
+                    return true;
 
             board[row][col] = Empty;
             return false;
         }
     }
 
-    static int[][] InitBoard(int m, int n, int val = Empty)
+    static int[][] InitBoard(int m, int n)
     {
         var board = new int[m][];
 
         for (var row = 0; row < m; row++)
         {
             board[row] = new int[n];
-            Array.Fill(board[row], val);
+            Array.Fill(board[row], Empty);
         }
 
         return board;
