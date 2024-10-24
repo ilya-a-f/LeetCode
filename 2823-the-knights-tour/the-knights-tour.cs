@@ -55,8 +55,8 @@ public class Solution
                     list.Add((row + mr, col + mc));
         }
 
-        foreach (var row in moves)
-        foreach (var list in row)
+        foreach (var lists in moves)
+        foreach (var list in lists)
             list.Sort((a, b) =>
                 moves[a.row][a.col].Count -
                 moves[b.row][b.col].Count);
