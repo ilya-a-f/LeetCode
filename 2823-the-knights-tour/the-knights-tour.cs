@@ -15,25 +15,25 @@ public class Solution
             Array.Fill(path[i], -1);
         }
 
-
         Dfs(0, r, c);
         return path;
 
         bool Dfs(int index, int i, int j)
         {
-            path[i][j] = index;
-
-            if (index == m * n - 1)
+            if (index == m * n)
                 return true;
+
+            if (i < 0 || i >= m || j < 0 || j >= n)
+                return false;
+            
+            if (path[i][j] != -1)
+                return false;
+
+            path[i][j] = index;
             
             foreach (var (di, dj) in moves)
-            {
-                if (i + di >= 0 && i + di < m &&
-                    j + dj >= 0 && j + dj < n &&
-                    path[i + di][j + dj] == -1 &&
-                    Dfs(index + 1, i + di, j + dj))
+                if (Dfs(index + 1, i + di, j + dj))
                     return true;
-            }
 
             path[i][j] = -1;
             return false;
