@@ -28,13 +28,13 @@ public class Solution
         }
     }
 
-    static int[][] InitBoard(int m, int n, int val = Empty)
+    static T[][] InitBoard<T>(int m, int n, T val = default)
     {
-        var board = new int[m][];
+        var board = new T[m][];
 
         for (var row = 0; row < m; row++)
         {
-            board[row] = new int[n];
+            board[row] = new T[n];
             Array.Fill(board[row], val);
         }
 
@@ -43,20 +43,16 @@ public class Solution
 
     static List<Coord>[][] InitMoves(int m, int n)
     {
-        var moves = new List<Coord>[m][];
+        var moves = InitBoard<List<Coord>>(m, n);
 
         for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
         {
-            moves[row] = new List<Coord>[n];
+            var list = moves[row][col] = new();
 
-            for (var col = 0; col < n; col++)
-            {
-                var list = moves[row][col] = new();
-
-                foreach (var (mr, mc) in movements)
-                    if (IsValid(row + mr, col + mc))
-                        list.Add((row + mr, col + mc));
-            }
+            foreach (var (mr, mc) in movements)
+                if (IsValid(row + mr, col + mc))
+                    list.Add((row + mr, col + mc));
         }
 
         foreach (var lists in moves)
