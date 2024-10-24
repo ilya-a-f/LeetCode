@@ -31,12 +31,13 @@ public class Solution
 
             path[i][j] = index;
 
+/*
             foreach (var (di, dj) in moves)
                 if (Dfs(index + 1, i + di, j + dj))
                     return true;
-
             
-            /*
+            */
+            
             if (Dfs(index + 1, i - 1, j - 2) ||
                 Dfs(index + 1, i + 1, j - 2) ||
                 Dfs(index + 1, i - 2, j - 1) ||
@@ -45,9 +46,7 @@ public class Solution
                 Dfs(index + 1, i - 1, j + 2) ||
                 Dfs(index + 1, i + 2, j + 1) ||
                 Dfs(index + 1, i - 2, j + 1))
-                return true;
-            */
-            
+                return true;           
 
             path[i][j] = -1;
             return false;
