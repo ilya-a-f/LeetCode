@@ -2,6 +2,8 @@ using Pos = (int y, int x);
 
 public class Solution
 {
+    static Dictionary<Pos, Pos[,][]> cache = new();
+
     static Pos[] moves =
     [
         (-1, -2), (+1, -2), (-2, -1), (+2, -1),
@@ -39,7 +41,10 @@ public class Solution
 
         Pos[,][] GetMovements()
         {
-            var movements = new Pos[m, n][];
+            if (cache.TryGetValue((m, n), out var movements))
+                return movements;
+
+            movements = new Pos[m, n][];
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
             {
@@ -57,7 +62,7 @@ public class Solution
                 movements[i, j] = list.ToArray();
             }
 
-            return movements;
+            return cache[(m, n)] =movements;
         }
     }
 }
