@@ -42,7 +42,12 @@ public class Solution
         Pos[,][] GetMovements()
         {
             if (cache.TryGetValue((m, n), out var movements))
+            {
+                Console.WriteLine("hit");
                 return movements;
+            }
+
+            Console.WriteLine("miss");
 
             movements = new Pos[m, n][];
             for (var i = 0; i < m; i++)
