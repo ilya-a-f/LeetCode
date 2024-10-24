@@ -41,15 +41,7 @@ public class Solution
 
         Pos[,][] GetMovements()
         {
-            if (cache.TryGetValue((m, n), out var movements))
-            {
-                Console.WriteLine("hit");
-                return movements;
-            }
-
-            Console.WriteLine("miss");
-
-            movements = new Pos[m, n][];
+            var movements = new Pos[m, n][];
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
             {
@@ -67,7 +59,15 @@ public class Solution
                 movements[i, j] = list.ToArray();
             }
 
-            return cache[(m, n)] =movements;
+            for (var i = 0; i < m; i++)
+            for (var j = 0; j < n; j++)
+            {
+                movements[i, j] = movements[i, j]
+                    .OrderBy(pos => movements[pos.y, pos.x].Length)
+                    .ToArray();
+            }
+
+            return movements;
         }
     }
 }
