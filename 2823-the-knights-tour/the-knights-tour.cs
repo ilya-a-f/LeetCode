@@ -32,14 +32,14 @@ public class Solution
             path[i][j] = index;
             
             if (Dfs(index + 1, i - 1, j - 2) ||
-                    Dfs(index + 1, i + 1, j - 2) ||
-                    Dfs(index + 1, i - 2, j - 1) ||
-                    Dfs(index + 1, i + 2, j - 1) ||
-                    Dfs(index + 1, i + 1, j + 2) ||
-                    Dfs(index + 1, i - 1, j + 2) ||
-                    Dfs(index + 1, i + 2, j + 1) ||
-                    Dfs(index + 1, i - 2, j + 1))
-                    return true;
+                Dfs(index + 1, i + 1, j - 2) ||
+                Dfs(index + 1, i - 2, j - 1) ||
+                Dfs(index + 1, i + 2, j - 1) ||
+                Dfs(index + 1, i + 1, j + 2) ||
+                Dfs(index + 1, i - 1, j + 2) ||
+                Dfs(index + 1, i + 2, j + 1) ||
+                Dfs(index + 1, i - 2, j + 1))
+                return true;
 
             path[i][j] = -1;
             return false;
