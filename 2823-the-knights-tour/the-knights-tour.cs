@@ -9,7 +9,6 @@ public class Solution
     public int[][] TourOfKnight(int m, int n, int r, int c)
     {
         var path = new int[m][];
-
         foreach (ref var row in path.AsSpan())
             row = [..Enumerable.Repeat(-1, n)];
 
@@ -17,21 +16,20 @@ public class Solution
         return path;
 
         bool Dfs(int index, int i, int j)
-        {                  
-            if (index == m * n)
-                return true;
-
-            if (i < 0 || i >= m || j < 0 || j >= n)
-                return false;
-            
-            if (path[i][j] != -1)
-                return false;
-
+        {            
             path[i][j] = index;
+
+            if (index == m * n - 1)
+                return true;
             
             foreach (var (di, dj) in moves)
-                if (Dfs(index + 1, i + di, j + dj))
+            {
+                if (i + di >= 0 && i + di < m &&
+                    j + dj >= 0 && j + dj < n &&
+                    path[i + di][j + dj] == -1 &&
+                    Dfs(index + 1, i + di, j + dj))
                     return true;
+            }
 
             path[i][j] = -1;
             return false;
