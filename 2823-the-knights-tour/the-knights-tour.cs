@@ -56,10 +56,10 @@ public class Solution
         }
 
         foreach (var row in moves)
-            foreach (var list in row)
-                list.Sort((a, b) =>
-                    moves[a.row][a.col].Count -
-                        moves[b.row][b.col].Count);
+        foreach (var list in row)
+            list.Sort((a, b) =>
+                moves[a.row][a.col].Count -
+                moves[b.row][b.col].Count);
 
         return moves;
 
