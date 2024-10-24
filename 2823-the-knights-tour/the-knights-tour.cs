@@ -1,16 +1,32 @@
-using Pos = (int y, int x);
+using Coord = (int y, int x);
 
 public class Solution
 {
-    static Dictionary<Pos, Pos[,][]> cache = new();
-
-    static Pos[] moves =
-    [
-        (-1, -2), (+1, -2), (-2, -1), (+2, -1),
-        (+1, +2), (-1, +2), (+2, +1), (-2, +1),
-    ];
-
     public int[][] TourOfKnight(int m, int n, int r, int c)
+    {
+        var movements = GetMovements(m, n);
+        var board = GetBoard(m, n);
+        Search(step: 0, r, c);
+        return board;
+
+        bool Search(int step, int i, int j)
+        {
+            board[i][j] = step++;
+
+            if (step == m * n)
+                return true;
+
+            foreach (var (ni, nj) in movements[i,j])
+                if (board[ni][nj] == -1 &&
+                    Search(step, ni, nj))
+                    return true;
+
+            board[i][j] = -1;
+            return false;
+        }
+    }
+
+    static int[][] GetBoard(int m, int n)
     {
         var board = new int[m][];
         for (var i = 0; i < m; ++i)
@@ -19,33 +35,22 @@ public class Solution
             Array.Fill(board[i], -1);
         }
 
-        var movements = GetMovements();
-        Dfs(0, r, c);
         return board;
+    }
 
-        bool Dfs(int index, int i, int j)
+    static Coord[] moves =
+    [
+        (-1, -2), (+1, -2), (-2, -1), (+2, -1),
+        (+1, +2), (-1, +2), (+2, +1), (-2, +1),
+    ];
+
+    static Coord[,][] GetMovements(int m, int n)
         {
-            board[i][j] = index++;
-
-            if (index == m * n)
-                return true;
-
-            foreach (var (ni, nj) in movements[i,j])
-                if (board[ni][nj] == -1 &&
-                    Dfs(index, ni, nj))
-                    return true;
-
-            board[i][j] = -1;
-            return false;
-        }
-
-        Pos[,][] GetMovements()
-        {
-            var movements = new Pos[m, n][];
+            var movements = new Coord[m, n][];
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
             {
-                var list = new List<Pos>(moves.Length);
+                var list = new List<Coord>(moves.Length);
 
                 foreach (var (y, x) in moves)
                 {
@@ -69,5 +74,4 @@ public class Solution
 
             return movements;
         }
-    }
 }
