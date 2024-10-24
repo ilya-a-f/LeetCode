@@ -1,3 +1,5 @@
+using Pos = (int y, int x);
+
 public class Solution
 {
     static (int, int)[] movements =
@@ -15,11 +17,11 @@ public class Solution
             Array.Fill(board[i], -1);
         }
 
-        var moves = new List<(int, int)>[m, n];
+        var moves = new Pos[m, n][];
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            moves[i, j] = new(movements.Length);
+            var list = new List<Pos>();
 
             foreach (var (y, x) in movements)
             {
@@ -27,8 +29,10 @@ public class Solution
                 var col = j + x;
 
                 if (row >= 0 && row < m && col >= 0 && col < n)
-                    moves[i, j].Add((row, col));
+                    list.Add((row, col));
             }
+
+            moves[i, j] = list.ToArray();
         }
 
         Dfs(0, r, c);
