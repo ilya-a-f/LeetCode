@@ -2,7 +2,7 @@ using Pos = (int y, int x);
 
 public class Solution
 {
-    static (int, int)[] movements =
+    static Pos[] moves =
     [
         (-1, -2), (+1, -2), (-2, -1), (+2, -1),
         (+1, +2), (-1, +2), (+2, +1), (-2, +1),
@@ -17,24 +17,6 @@ public class Solution
             Array.Fill(board[i], -1);
         }
 
-        var moves = new Pos[m, n][];
-        for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
-        {
-            var list = new List<Pos>();
-
-            foreach (var (y, x) in movements)
-            {
-                var row = i + y;
-                var col = j + x;
-
-                if (row >= 0 && row < m && col >= 0 && col < n)
-                    list.Add((row, col));
-            }
-
-            moves[i, j] = list.ToArray();
-        }
-
         Dfs(0, r, c);
         return board;
 
@@ -45,12 +27,21 @@ public class Solution
             if (index == m * n)
                 return true;
 
-            foreach (var (ni, nj) in moves[i,j])
-                if (board[ni][nj] == -1 && Dfs(index, ni, nj))
+            foreach (var (di, dj) in moves)
+            {
+                var (ni, nj) = (i + di, j + dj);
+
+                if (IsValid(ni, nj) &&
+                    board[ni][nj] == -1 &&
+                    Dfs(index, ni, nj))
                     return true;
+            }
 
             board[i][j] = -1;
             return false;
         }
+
+        bool IsValid(int row, int col) =>
+            row >= 0 && row < m && col >= 0 && col < n;
     }
 }
