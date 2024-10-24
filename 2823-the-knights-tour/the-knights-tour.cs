@@ -15,11 +15,11 @@ public class Solution
             Array.Fill(path[i], -1);
         }
 
-        var field = new List<(int, int)>[m, n];
+        var field = new List<int>[m * n];
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            field[i, j] = new(moves.Count);
+            field[i * n + j] = new(moves.Count);
 
             foreach (var (y, x) in moves)
             {
@@ -27,7 +27,7 @@ public class Solution
                 var col = j + x;
 
                 if (row >= 0 && row < m && col >= 0 && col < n)
-                    field[i, j].Add((row, col));
+                    field[i * n + j].Add(row * n + col);
             }
         }
 
@@ -41,9 +41,13 @@ public class Solution
             if (index == m * n)
                 return true;
 
-            foreach (var (ni, nj) in field[i,j])
+            foreach (var next in field[i * n + j])
+            {
+                var ni = next / n;
+                var nj = next % n;
                 if (path[ni][nj] == -1 && Dfs(index, ni, nj))
                     return true;
+            }
 
             path[i][j] = -1;
             return false;
