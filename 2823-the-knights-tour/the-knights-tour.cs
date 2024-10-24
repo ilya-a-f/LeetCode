@@ -4,12 +4,12 @@ public class Solution
 {
     public int[][] TourOfKnight(int m, int n, int r, int c)
     {
-        var moves = GetMoves(m, n);
-        var board = GetBoard(m, n, -1);
-        Search(r, c);
+        var board = InitBoard(m, n, -1);
+        var moves = InitMoves(m, n);
+        Search(r, c, step: 0);
         return board;
 
-        bool Search(int i, int j, int step = 0)
+        bool Search(int i, int j, int step)
         {
             board[i][j] = step++;
 
@@ -17,57 +17,59 @@ public class Solution
                 return true;
 
             foreach (var (ni, nj) in moves[i][j])
-                if (board[ni][nj] == -1 && Search(ni, nj, step))
-                    return true;
+                if (board[ni][nj] == -1 &&
+                    Search(ni, nj, step))
+                        return true;
 
             board[i][j] = -1;
             return false;
         }
     }
 
-    static T[][] GetBoard<T>(int m, int n, T init)
+    static T[][] InitBoard<T>(int m, int n, T init = default)
     {
         var board = new T[m][];
-        for (var i = 0; i < m; ++i)
+
+        foreach (ref var row in board.AsSpan())
         {
-            board[i] = new T[n];
-            Array.Fill(board[i], init);
+            row = new T[n];
+            Array.Fill(row, init);
         }
 
         return board;
     }
+
+    static Coord[][][] InitMoves(int m, int n)
+    {
+        var moves = InitBoard<Coord[]>(m, n);
+        
+        for (var i = 0; i < m; i++)        
+        for (var j = 0; j < n; j++)
+        {
+            var list = new List<Coord>();
+
+            foreach (var (y, x) in movements)
+                if (IsValid(i + y, j + x, m, n))
+                    list.Add((i + y, j + x));
+
+            moves[i][j] = list.ToArray();
+        }
+
+        foreach (var row in moves)
+            foreach (var col in row)
+                Array.Sort(col, (a, b) =>
+                    moves[a.y][a.x].Length -
+                        moves[b.y][b.x].Length);
+
+        return moves;
+    }
+
+    static bool IsValid(int i, int j, int m, int n) =>
+        i >= 0 && i < m && j >= 0 && j < n;
 
     static Coord[] movements =
     [
         (-1, -2), (+1, -2), (-2, -1), (+2, -1),
         (+1, +2), (-1, +2), (+2, +1), (-2, +1),
     ];
-
-    static Coord[][][] GetMoves(int m, int n)
-    {
-        var moves = GetBoard<Coord[]>(m, n, null);
-        
-        for (var i = 0; i < m; i++)        
-        for (var j = 0; j < n; j++)
-        {
-            var list = new List<Coord>(movements.Length);
-
-            foreach (var (y, x) in movements)
-            {
-                var row = i + y;
-                var col = j + x;
-
-                if (row >= 0 && row < m && col >= 0 && col < n)
-                    list.Add((row, col));
-            }
-
-            moves[i][j] = list.ToArray();
-        }
-
-        foreach (var row in moves)
-        foreach (ref var col in row.AsSpan())
-            col = col.OrderBy(p => moves[p.y][p.x].Length).ToArray();
-
-        return moves;
-    }
 }
