@@ -1,50 +1,42 @@
 public class Solution
 {
+    static List<(int, int)> moves =
+    [
+        (-1, -2), (+1, -2), (-2, -1), (+2, -1),
+        (+1, +2), (-1, +2), (+2, +1), (-2, +1),
+    ];
+
     public int[][] TourOfKnight(int m, int n, int r, int c)
     {
-        var board = new int[m][];
+        var path = new int[m][];
         for (var i = 0; i < m; ++i)
         {
-            board[i] = new int[n];
-            Array.Fill(board[i], -1);
+            path[i] = new int[n];
+            Array.Fill(path[i], -1);
         }
 
-        if (!this.Visit(board, m, n, r, c, 0))
-        {
-            board[r][c] = 0;
-        }
 
-        return board;
-    }
+        Dfs(0, r, c);
+        return path;
 
-    private bool Visit(int[][] board, int m, int n, int i, int j, int step)
-    {
-        if (step == m * n)
-        {
-            return true;
-        }
+        bool Dfs(int index, int i, int j)
+        {            
+            path[i][j] = index;
 
-        if (i < 0 || j < 0 || i >= m || j >= n || board[i][j] >= 0)
-        {
+            if (index == m * n - 1)
+                return true;
+            
+            foreach (var (di, dj) in moves)
+            {
+                if (i + di >= 0 && i + di < m &&
+                    j + dj >= 0 && j + dj < n &&
+                    path[i + di][j + dj] == -1 &&
+                    Dfs(index + 1, i + di, j + dj))
+                    return true;
+            }
+
+            path[i][j] = -1;
             return false;
         }
-
-        board[i][j] = step;
-
-        if (this.Visit(board, m, n, i + 1, j + 2, step + 1) ||
-            this.Visit(board, m, n, i + 2, j + 1, step + 1) ||
-            this.Visit(board, m, n, i - 1, j - 2, step + 1) ||
-            this.Visit(board, m, n, i - 2, j - 1, step + 1) ||
-            this.Visit(board, m, n, i + 1, j - 2, step + 1) ||
-            this.Visit(board, m, n, i + 2, j - 1, step + 1) ||
-            this.Visit(board, m, n, i - 1, j + 2, step + 1) ||
-            this.Visit(board, m, n, i - 2, j + 1, step + 1))
-        {
-            return true;
-        }
-
-        board[i][j] = -1;
-
-        return false;
     }
 }
