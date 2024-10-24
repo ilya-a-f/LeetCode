@@ -31,10 +31,10 @@ public class Solution
         var board = new T[m][];
 
         foreach (ref var row in board.AsSpan())
-        {
             row = new T[n];
+
+        foreach (var row in board)
             Array.Fill(row, init);
-        }
 
         return board;
     }
