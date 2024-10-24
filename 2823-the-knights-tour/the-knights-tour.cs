@@ -2,11 +2,11 @@ using Coord = (int row, int col);
 
 public class Solution
 {
-    const int Empty = -1;
+    const int Empty = int.MinValue;
 
     public int[][] TourOfKnight(int m, int n, int r, int c)
     {
-        var board = InitBoard(m, n, Empty);
+        var board = InitBoard(m, n);
         var moves = InitMoves(m, n);
         Search(r, c, step: 0);
         return board;
