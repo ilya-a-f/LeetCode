@@ -28,15 +28,12 @@ public class Solution
 
     static T[][] InitBoard<T>(int m, int n, T init = default)
     {
-        var board = new T[m][];
-
-        foreach (ref var row in board.AsSpan())
-            row = new T[n];
-
-        foreach (var row in board)
-            Array.Fill(row, init);
-
-        return board;
+        return Array.ConvertAll(new int[m], _ =>
+        {
+            var arr = new T[n];
+            Array.Fill(arr, init);
+            return arr;
+        });
     }
 
     static Coord[][][] InitMoves(int m, int n)
