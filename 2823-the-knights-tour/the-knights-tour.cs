@@ -1,6 +1,6 @@
 public class Solution
 {
-    static List<(int, int)> movements =
+    static (int, int)[] movements =
     [
         (-1, -2), (+1, -2), (-2, -1), (+2, -1),
         (+1, +2), (-1, +2), (+2, +1), (-2, +1),
@@ -19,7 +19,7 @@ public class Solution
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            moves[i, j] = new(movements.Count);
+            moves[i, j] = new(movements.Length);
 
             foreach (var (y, x) in movements)
             {
