@@ -8,18 +8,21 @@ public class Solution
     {
         var board = InitBoard(m, n);
         var moves = InitMoves(m, n);
-        Visit(r, c, step: 0);
+        TryVisit(r, c, step: 0);
         return board;
 
-        bool Visit(int row, int col, int step)
+        bool TryVisit(int row, int col, int step)
         {
+            if (board[row][col] != NotVisited)
+                return false;
+
             board[row][col] = step;
 
             if (++step == m * n)
                 return true;
 
             foreach (var (nr, nc) in moves[row][col])
-                if (board[nr][nc] == NotVisited && Visit(nr, nc, step))
+                if (TryVisit(nr, nc, step))
                     return true;
 
             board[row][col] = NotVisited;
