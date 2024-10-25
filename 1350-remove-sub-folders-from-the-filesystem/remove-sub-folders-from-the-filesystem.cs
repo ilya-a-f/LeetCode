@@ -11,27 +11,23 @@ public class Solution
     public IList<string> RemoveSubfolders(string[] folders)
     {
         var root = new Folder();
-        var result = new List<string>();
+        return folders.Order().Where(TryInsert).ToList();
 
-        foreach (var folder in folders.OrderBy(f => f.Length))
-            if (TryInsert(root, folder))
-                result.Add(folder);
-        
-        return result;
-    }
-
-    private bool TryInsert(Folder cur, string folder)
-    {
-        foreach (var name in folder.Split('/', RemoveEmptyEntries))
+        bool TryInsert(string folder)
         {
-            if (!cur.SubFolders.TryGetValue(name, out var sub))
-                cur = cur.SubFolders[name] = new();
-            else if (!sub.Inserted)
-                cur = sub;
-            else
-                return false;
-        }
+            var cur = root;
 
-        return cur.Inserted = true;
+            foreach (var name in folder.Split('/', RemoveEmptyEntries))
+            {
+                if (!cur.SubFolders.TryGetValue(name, out var sub))
+                    cur = cur.SubFolders[name] = new();
+                else if (!sub.Inserted)
+                    cur = sub;
+                else
+                    return false;
+            }
+
+            return cur.Inserted = true;
+        }
     }
 }
