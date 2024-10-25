@@ -10,7 +10,7 @@ public class Solution
 
     public IList<string> RemoveSubfolders(string[] folders)
     {
-        Array.Sort(folders);
+        folders = folders.OrderBy(f => f.Length).ToArray();
         var root = new Folder();
         var result = new List<string>();
 
