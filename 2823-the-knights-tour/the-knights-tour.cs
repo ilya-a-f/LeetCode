@@ -59,11 +59,15 @@ public class Solution
                     list.Add((row + mr, col + mc));
         }
 
-        foreach (var lists in moves)
-        foreach (var list in lists)
+        for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
+        {
+            var list = moves[row][col];
+
             list.Sort((a, b) =>
                 moves[a.Row][a.Col].Count -
                 moves[b.Row][b.Col].Count);
+        }
 
         return moves;
 
