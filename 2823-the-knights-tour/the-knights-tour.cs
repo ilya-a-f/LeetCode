@@ -1,4 +1,4 @@
-using Coord = (int row, int col);
+using Coord = (int Row, int Col);
 
 public class Solution
 {
@@ -16,9 +16,8 @@ public class Solution
             if (board[row][col] != NotVisited)
                 return false;
 
-            board[row][col] = step;
-
-            if (++step == m * n)
+            board[row][col] = step++;
+            if (step == m * n)
                 return true;
 
             foreach (var (nr, nc) in moves[row][col])
@@ -63,8 +62,8 @@ public class Solution
         foreach (var lists in moves)
         foreach (var list in lists)
             list.Sort((a, b) =>
-                moves[a.row][a.col].Count -
-                moves[b.row][b.col].Count);
+                moves[a.Row][a.Col].Count -
+                moves[b.Row][b.Col].Count);
 
         return moves;
 
