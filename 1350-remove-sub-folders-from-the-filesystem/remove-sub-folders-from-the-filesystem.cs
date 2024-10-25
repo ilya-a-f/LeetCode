@@ -1,3 +1,5 @@
+using static System.StringSplitOptions;
+
 public class Solution
 {
     public class Folder
@@ -19,25 +21,18 @@ public class Solution
         return result;
     }
 
-    private bool TryInsert(Folder root, string folder)
+    private bool TryInsert(Folder cur, string folder)
     {
-        var current = root;
-
-        foreach (var dir in folder.Split('/', StringSplitOptions.RemoveEmptyEntries))
+        foreach (var name in folder.Split('/', RemoveEmptyEntries))
         {
-            if (current.SubFolders.TryGetValue(dir, out var subfolder))
-            {
-                if (subfolder.Inserted)
-                    return false;
-                else
-                    current = subfolder;
-            }
+            if (!cur.SubFolders.TryGetValue(name, out var sub))
+                cur = cur.SubFolders[name] = new();
+            else if (!sub.Inserted)
+                cur = sub;
             else
-            {
-                current = current.SubFolders[dir] = new();
-            }
+                return false;
         }
 
-        return current.Inserted = true;
+        return cur.Inserted = true;
     }
 }
