@@ -11,7 +11,7 @@ public class Solution
     public IList<string> RemoveSubfolders(string[] folders)
     {
         var root = new Folder();
-        return [..folders.Order().Where(TryInsert)];
+        return folders.Order().Where(TryInsert).ToList();
 
         bool TryInsert(string folder)
         {
