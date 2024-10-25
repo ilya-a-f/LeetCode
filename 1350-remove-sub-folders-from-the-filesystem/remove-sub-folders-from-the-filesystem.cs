@@ -10,11 +10,10 @@ public class Solution
 
     public IList<string> RemoveSubfolders(string[] folders)
     {
-        folders = folders.OrderBy(f => f.Length).ToArray();
         var root = new Folder();
         var result = new List<string>();
 
-        foreach (var folder in folders)
+        foreach (var folder in folders.OrderBy(f => f.Length))
             if (TryInsert(root, folder))
                 result.Add(folder);
         
