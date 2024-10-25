@@ -4,30 +4,30 @@ public class Solution
 {
     public class Folder
     {
-        public bool Inserted;
-        public Dictionary<string, Folder> SubFolders = new();
+        public bool Added;
+        public Dictionary<string, Folder> Subs = new();
     }
 
     public IList<string> RemoveSubfolders(string[] folders)
     {
         var root = new Folder();
-        return folders.Order().Where(TryInsert).ToList();
+        return folders.Order().Where(TryAdd).ToList();
 
-        bool TryInsert(string folder)
+        bool TryAdd(string folder)
         {
             var cur = root;
 
             foreach (var name in folder.Split('/', RemoveEmptyEntries))
             {
-                if (!cur.SubFolders.TryGetValue(name, out var sub))
-                    cur = cur.SubFolders[name] = new();
-                else if (!sub.Inserted)
-                    cur = sub;
-                else
+                if (!cur.Subs.TryGetValue(name, out var sub))
+                    cur = cur.Subs[name] = new();
+                else if (sub.Added)
                     return false;
+                else
+                    cur = sub;
             }
 
-            return cur.Inserted = true;
+            return cur.Added = true;
         }
     }
 }
