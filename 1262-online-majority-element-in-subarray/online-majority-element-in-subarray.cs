@@ -25,7 +25,7 @@ public class MajorityChecker
         {
             var i = Random.Shared.Next(left, right);
 
-            if (probes.Add(arr[i]) && probes.Count <= right - left + 1)
+            if (probes.Add(arr[i]))
             {
                 var indices = positions[arr[i]];
                 var start = indices.BinarySearch(left);
