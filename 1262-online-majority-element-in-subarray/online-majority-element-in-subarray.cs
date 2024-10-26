@@ -19,8 +19,6 @@ public class MajorityChecker
 
     public int Query(int left, int right, int threshold)
     {
-        var probes = new HashSet<int>();
-
         for (var probe = 0; probe < ProbeCount; probe++)
         {
             var i = Random.Shared.Next(left, right);
