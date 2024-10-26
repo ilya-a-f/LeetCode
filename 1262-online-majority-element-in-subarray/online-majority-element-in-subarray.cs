@@ -25,8 +25,8 @@ public class MajorityChecker
         {
             var i = Random.Shared.Next(left, right + 1);
 
-            //if (probes.Add(arr[i]))
-            //{
+            if (probes.Add(arr[i]))
+            {
                 var indices = positions[arr[i]];
                 var start = indices.BinarySearch(left);
                 var end = indices.BinarySearch(right);
@@ -35,7 +35,7 @@ public class MajorityChecker
 
                 if (end - start >= threshold)
                     return arr[i];
-            //}
+            }
         }
 
         return -1;
