@@ -5,11 +5,10 @@ class Solution
         var length = arr.Length();
         var peak   = BinarySearch(0, length - 1, i => arr.Get(i) > arr.Get(i + 1));
         var indexL = BinarySearch(0, peak, i => arr.Get(i) >= target);
+        var indexR = BinarySearch(peak, length, i => arr.Get(i) <= target);
 
         if (indexL < length && arr.Get(indexL) == target)
             return indexL;
-
-        var indexR = BinarySearch(peak, length, i => arr.Get(i) <= target);
 
         if (indexR < length && arr.Get(indexR) == target)
             return indexR;
