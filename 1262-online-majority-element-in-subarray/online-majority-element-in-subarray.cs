@@ -21,11 +21,11 @@ public class MajorityChecker
     {
         var probes = new HashSet<int>();
 
-        for (var count = ProbeCount; count > 0; count--)
+        for (var probe = 0; probe < ProbeCount; probe++)
         {
             var i = Random.Shared.Next(left, right);
 
-            if (probes.Add(arr[i]))
+            if (probes.Add(arr[i]) && probes.Count <= right - left + 1)
             {
                 var indices = positions[arr[i]];
                 var start = indices.BinarySearch(left);
