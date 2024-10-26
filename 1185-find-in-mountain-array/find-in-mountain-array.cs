@@ -1,34 +1,34 @@
 class Solution
 {
-    public int FindInMountainArray(int target, MountainArray mountainArr)
+    public int FindInMountainArray(int target, MountainArray arr)
     {
-        var length = mountainArr.Length();
-        var peak = BinarySearch(0, length - 1, i =>
-            mountainArr.Get(i) > mountainArr.Get(i + 1));
+        var length = arr.Length();
+        var peak   = BinarySearch(0, length - 1, i => arr.Get(i) > arr.Get(i + 1));
+        var indexL = BinarySearch(0, peak, i => arr.Get(i) >= target);
 
-        var index1 = BinarySearch(0, peak, i => mountainArr.Get(i) >= target);
-        var index2 = BinarySearch(peak, length, i => mountainArr.Get(i) <= target);
+        if (indexL < length && arr.Get(indexL) == target)
+            return indexL;
 
-        if (index1 < length && mountainArr.Get(index1) == target)
-            return index1;
-        else if (index2 < length && mountainArr.Get(index2) == target)
-            return index2;
-        else
-            return -1;
+        var indexR = BinarySearch(peak, length, i => arr.Get(i) <= target);
 
-        int BinarySearch(int left, int right, Predicate<int> predicate)
+        if (indexR < length && arr.Get(indexR) == target)
+            return indexR;
+
+        return -1;
+    }
+
+    private static int BinarySearch(int left, int right, Predicate<int> predicate)
+    {
+        while (left < right)
         {
-            while (left < right)
-            {
-                var mid = left + (right - left) / 2;
+            var mid = left + (right - left) / 2;
 
-                if (predicate(mid))
-                    right = mid;
-                else
-                    left = mid + 1;
-            }
-
-            return left;
+            if (predicate(mid))
+                right = mid;
+            else
+                left = mid + 1;
         }
+
+        return left;
     }
 }
