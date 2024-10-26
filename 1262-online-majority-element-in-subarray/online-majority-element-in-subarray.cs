@@ -25,9 +25,12 @@ public class MajorityChecker
         {
             var i = Random.Shared.Next(left, right + 1);
 
-            if (probes.Add(arr[i]) && positions[arr[i]].Count >= threshold)
+            if (probes.Add(arr[i]))
             {
                 var indices = positions[arr[i]];
+                
+                //positions[arr[i]].Count >= threshold
+
                 var start = indices.BinarySearch(left);
                 var end = indices.BinarySearch(right);
                 start = start < 0 ? ~start : start;
