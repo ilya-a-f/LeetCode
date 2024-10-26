@@ -29,7 +29,8 @@ public class MajorityChecker
             {
                 var indices = positions[arr[i]];
                 
-                //positions[arr[i]].Count >= threshold
+                if (indices.Count < threshold)
+                    continue;
 
                 var start = indices.BinarySearch(left);
                 var end = indices.BinarySearch(right);
