@@ -29,9 +29,10 @@ public class MajorityChecker
             if (probes.Add(arr[i]))
             {
                 var indexes = elements[arr[i]];
-                var index = indexes.BinarySearch(left);
-                var start = index < 0 ? ~index : index;
-                var end = BinarySearch(indexes, right + 1);
+                var start = indexes.BinarySearch(left);
+                var end = indexes.BinarySearch(right);
+                start = start < 0 ? ~start : start;
+                end = Math.Abs(end + 1);
 
                 if (end - start >= threshold)
                     return arr[i];
@@ -39,23 +40,5 @@ public class MajorityChecker
         }
 
         return -1;
-    }
-
-    public int BinarySearch(IList<int> arr, int target)
-    {
-        var left = 0;
-        var right = arr.Count;
-
-        while (left < right)
-        {
-            var mid = left + (right - left) / 2;
-
-            if (arr[mid] >= target)
-                right = mid;
-            else
-                left = mid + 1;
-        }
-
-        return left;
     }
 }
