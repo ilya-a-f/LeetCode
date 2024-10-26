@@ -5,17 +5,17 @@ public class Solution
         var depths = new Dictionary<int, int>();
         var maxLeft = 0;
         var maxRight = 0;
-        Left2Right(root, 0);
-        Right2Left(root, 0);
+        Left2Right(root, depth: 0);
+        Right2Left(root, depth: 0);
         return Array.ConvertAll(queries, q => depths[q]);
 
         void Left2Right(TreeNode node, int depth)
         {
             if (node != null)
             {
-                depths.TryAdd(node.val, 0);
-                depths[node.val] = Math.Max(depths[node.val], maxLeft);
-                maxLeft = Math.Max(maxLeft, depth);
+                var d = depths.GetValueOrDefault(node.val);
+                depths[node.val] = Math.Max(d, maxLeft);
+                maxLeft = Math.Max(depth, maxLeft);
                 Left2Right(node.left, depth + 1);
                 Left2Right(node.right, depth + 1);
             }
@@ -25,9 +25,9 @@ public class Solution
         {
             if (node != null)
             {
-                depths.TryAdd(node.val, 0);
-                depths[node.val] = Math.Max(depths[node.val], maxRight);
-                maxRight = Math.Max(maxRight, depth);
+                var d = depths.GetValueOrDefault(node.val);
+                depths[node.val] = Math.Max(d, maxRight);
+                maxRight = Math.Max(depth, maxRight);
                 Right2Left(node.right, depth + 1);
                 Right2Left(node.left, depth + 1);
             }
