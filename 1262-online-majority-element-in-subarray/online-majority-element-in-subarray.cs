@@ -8,7 +8,7 @@ public class MajorityChecker
     {
         for (var i = 0; i < arr.Length; i++)
         {
-            elements[arr[i]] = elements.GetValueOrDefault(arr[i]) ?? new();
+            elements.TryAdd(arr[i], new());
             elements[arr[i]].Add(i);
         }
 
