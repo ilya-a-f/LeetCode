@@ -3,7 +3,7 @@ public class Solution
     public int MaximizeSweetness(int[] sweetness, int k)
     {
         var left = 0;
-        var right = int.MaxValue;
+        var right = sweetness.Sum();
 
         while (left <= right)
         {
