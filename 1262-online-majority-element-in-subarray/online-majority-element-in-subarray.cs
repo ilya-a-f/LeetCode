@@ -2,7 +2,7 @@ public class MajorityChecker
 {
     int[] arr = [];
     Dictionary<int, List<int>> elements = new();
-    const int ProbeCount = 20;
+    const int ProbeCount = 10;
 
     public MajorityChecker(int[] arr)
     {
