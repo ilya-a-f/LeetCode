@@ -2,6 +2,7 @@ public class MajorityChecker
 {
     int[] arr = [];
     Dictionary<int, List<int>> elements = new();
+    const int ProbeCount = 20;
 
     public MajorityChecker(int[] arr)
     {
@@ -19,23 +20,19 @@ public class MajorityChecker
     public int Query(int left, int right, int threshold)
     {
         var probes = new HashSet<int>();
-        //Console.WriteLine($"Query from {left} to {right} with threshold={threshold}");
-        var count = 20;
+        var count = ProbeCount;
 
         while (count --> 0)
         {
             var i = Random.Shared.Next(left, right + 1);
-            var num = arr[i];
-            //Console.WriteLine($"Checking {arr[i]}...");
-            if (probes.Add(num))
+
+            if (probes.Add(arr[i]))
             {
-                var indexes = elements[num];
-                //Console.WriteLine(string.Join(", ", indexes));
+                var indexes = elements[arr[i]];
                 var start = BinarySearch(indexes, left);
                 var end = BinarySearch(indexes, right + 1);
-                //Console.WriteLine($"start={start} end={end} count={end-start}");
                 if (end - start >= threshold)
-                    return num;
+                    return arr[i];
             }
         }
 
