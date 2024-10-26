@@ -1,6 +1,6 @@
 public class Solution
 {
-    public int MaximizeSweetness(int[] sweetness, int k)
+    public int MaximizeSweetness(int[] chunks, int k)
     {
         var left = 0;
         var right = int.MaxValue;
@@ -17,23 +17,22 @@ public class Solution
 
         return right;
 
-        bool CheckSweetness(int target)
+        bool CheckSweetness(int sweetness)
         {
             var count = 0;
             var current = 0;
 
-            foreach (var chunk in sweetness)
+            foreach (var chunk in chunks)
             {
                 current += chunk;
 
-                if (current >= target)
+                if (current >= sweetness)
                 {
-                    count += 1;
                     current = 0;
-                }
 
-                if (count > k)
-                    return false;
+                    if (++count > k)
+                        return false;
+                }
             }
 
             return true;
