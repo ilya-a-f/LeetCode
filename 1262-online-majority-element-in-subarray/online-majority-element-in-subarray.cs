@@ -6,15 +6,13 @@ public class MajorityChecker
 
     public MajorityChecker(int[] arr)
     {
-        this.arr = arr;
-
         for (var i = 0; i < arr.Length; i++)
         {
-            if (!elements.TryGetValue(arr[i], out var indexes))
-                elements[arr[i]] = indexes = new();
-            
-            indexes.Add(i);
-        }        
+            elements[arr[i]] = elements.GetValueOrDefault(arr[i]) ?? new();
+            elements[arr[i]].Add(i);
+        }
+
+        this.arr = arr;
     }
     
     public int Query(int left, int right, int threshold)
@@ -23,7 +21,7 @@ public class MajorityChecker
 
         for (var count = ProbeCount; count > 0; count--)
         {
-            var i = Random.Shared.Next(left, right);
+            var i = Random.Shared.Next(left, right + 1);
 
             if (probes.Add(arr[i]))
             {
