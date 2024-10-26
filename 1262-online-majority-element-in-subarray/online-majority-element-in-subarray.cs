@@ -1,20 +1,22 @@
 public class MajorityChecker
 {
-    int[] arr = [];
-    Dictionary<int, List<int>> elements = new();
     const int ProbeCount = 20;
+
+    int[] arr;
+    Dictionary<int, List<int>> positions;
 
     public MajorityChecker(int[] arr)
     {
+        this.arr = arr;
+        this.positions = new();
+
         for (var i = 0; i < arr.Length; i++)
         {
-            elements.TryAdd(arr[i], new());
-            elements[arr[i]].Add(i);
+            positions.TryAdd(arr[i], new());
+            positions[arr[i]].Add(i);
         }
-
-        this.arr = arr;
     }
-    
+
     public int Query(int left, int right, int threshold)
     {
         var probes = new HashSet<int>();
@@ -25,9 +27,9 @@ public class MajorityChecker
 
             if (probes.Add(arr[i]))
             {
-                var indexes = elements[arr[i]];
-                var start = indexes.BinarySearch(left);
-                var end = indexes.BinarySearch(right);
+                var indices = positions[arr[i]];
+                var start = indices.BinarySearch(left);
+                var end = indices.BinarySearch(right);
                 start = start < 0 ? ~start : start;
                 end = Math.Abs(end + 1);
 
