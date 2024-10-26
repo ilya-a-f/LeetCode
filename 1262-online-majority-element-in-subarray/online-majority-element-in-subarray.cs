@@ -19,8 +19,8 @@ public class MajorityChecker
     public int Query(int left, int right, int threshold)
     {
         var probes = new HashSet<int>();
-        //Console.WriteLine($"Query from {left} to {right} with threshold={threshold}");
-        var count = 10;
+        Console.WriteLine($"Query from {left} to {right} with threshold={threshold}");
+        var count = 8;
 
         while (count --> 0)
         {
