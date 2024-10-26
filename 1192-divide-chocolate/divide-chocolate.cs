@@ -1,36 +1,36 @@
 public class Solution
 {
-    public int MaximizeSweetness(int[] chunks, int k)
+    public int MaximizeSweetness(int[] sweetness, int k)
     {
         var left = 0;
-        var right = int.MaxValue;
+        var right = sweetness.Sum();
 
         while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckSweetness(mid))
+            if (CheckMaxSweetness(mid))
                 right = mid - 1;
             else
                 left = mid + 1;
         }
 
+        Console.WriteLine(CheckMaxSweetness(3));
+
         return right;
 
-        bool CheckSweetness(int sweetness)
+        bool CheckMaxSweetness(int max)
         {
-            var count = 0;
+            var pieces = 0;
             var current = 0;
 
-            foreach (var chunk in chunks)
+            foreach (var chunk in sweetness)
             {
                 current += chunk;
-
-                if (current >= sweetness)
+                if (current >= max)
                 {
                     current = 0;
-
-                    if (++count > k)
+                    if (++pieces >= k + 1)
                         return false;
                 }
             }
