@@ -12,8 +12,10 @@ public class MajorityChecker
 
         for (var i = 0; i < arr.Length; i++)
         {
-            positions.TryAdd(arr[i], new());
-            positions[arr[i]].Add(i);
+            if (!positions.TryGetValue(arr[i], out var indices))
+                positions[arr[i]] = indices = new();
+
+            indices.Add(i);
         }
     }
 
