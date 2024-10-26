@@ -19,8 +19,8 @@ public class MajorityChecker
     
     public int Query(int left, int right, int threshold)
     {
-        var probes = new HashSet<int>();
         var count = ProbeCount;
+        var probes = new HashSet<int>();
 
         while (count --> 0)
         {
@@ -29,8 +29,10 @@ public class MajorityChecker
             if (probes.Add(arr[i]))
             {
                 var indexes = elements[arr[i]];
-                var start = BinarySearch(indexes, left);
+                var index = indexes.BinarySearch(left);
+                var start = index < 0 ? ~index : index;
                 var end = BinarySearch(indexes, right + 1);
+
                 if (end - start >= threshold)
                     return arr[i];
             }
@@ -57,9 +59,3 @@ public class MajorityChecker
         return left;
     }
 }
-
-/**
- * Your MajorityChecker object will be instantiated and called as such:
- * MajorityChecker obj = new MajorityChecker(arr);
- * int param_1 = obj.Query(left,right,threshold);
- */
