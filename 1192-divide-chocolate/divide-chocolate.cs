@@ -9,7 +9,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CalcPieces(mid) < k + 1)
+            if (CalcPieces(mid) <= k)
                 right = mid - 1;
             else
                 left = mid + 1;
