@@ -3,9 +3,9 @@ class Solution
     public int FindInMountainArray(int target, MountainArray arr)
     {
         var length = arr.Length();
-        var peak   = BinarySearch(0, length - 1, i => arr.Get(i) > arr.Get(i + 1));
-        var indexL = BinarySearch(0, peak, i => arr.Get(i) >= target);
-        var indexR = BinarySearch(peak, length, i => arr.Get(i) <= target);
+        var middle = BinarySearch(0, length - 1,  i => arr.Get(i) > arr.Get(i + 1));
+        var indexL = BinarySearch(0, middle,      i => arr.Get(i) >= target);
+        var indexR = BinarySearch(middle, length, i => arr.Get(i) <= target);
 
         if (indexL < length && arr.Get(indexL) == target)
             return indexL;
