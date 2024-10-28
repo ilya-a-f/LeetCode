@@ -12,15 +12,7 @@ public class Solution
             dict[right] = dict.GetValueOrDefault(right) - 1;
         }
 
-        var result = 0;
-        var current = 0;
-
-        foreach (var value in dict.Values)
-        {
-            current += value;
-            result = Math.Max(result, current);
-        }
-
-        return result;
+        var sum = 0;
+        return dict.Values.Max(val => sum += val);
     }
 }
