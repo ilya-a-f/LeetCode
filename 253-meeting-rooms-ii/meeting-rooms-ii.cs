@@ -13,8 +13,6 @@ public class Solution
         }
 
         var sum = 0;
-        var values = new KeyValuePair<int, int>[dict.Count];
-        dict.CopyTo(values, 0);
-        return values.Max(kv => sum += kv.Value);
+        return dict.Values.Max(val => sum += val);
     }
 }
