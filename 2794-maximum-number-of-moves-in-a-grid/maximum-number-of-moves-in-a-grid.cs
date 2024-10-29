@@ -4,14 +4,15 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
+
+        var move = 0;
         var curr = new bool[m];
         var prev = new bool[m];
         Array.Fill(prev, true);
-        var col = 0;
 
-        while (prev.Contains(true) && col++ < n)
+        while (prev.Contains(true) && move++ < n)
         {
-            for (var row = 0; row < m; row++)
+            for (int row = 0, col = move; row < m; row++)
             {
                 curr[row]  = Prev(row    ) && Value(row, col) > Value(row    , col - 1);
                 curr[row] |= Prev(row - 1) && Value(row, col) > Value(row - 1, col - 1);
@@ -21,7 +22,7 @@ public class Solution
             (prev, curr) = (curr, prev);
         }
 
-        return col - 1;
+        return move - 1;
 
         bool Prev(int row) => row >= 0 && row < m && prev[row];
 
