@@ -6,18 +6,17 @@ public class Solution
             return s;
 
         var index = 0;
-        var delta = -1;
+        var delta = 1;
         var rows = new StringBuilder[numRows];
 
         foreach (var c in s)
         {
             rows[index] ??= new();
             rows[index].Append(c);
+            index += delta;
 
             if (index == 0 || index == numRows - 1)
                 delta = -delta;
-
-            index += delta;
         }
 
         var result = new StringBuilder();
