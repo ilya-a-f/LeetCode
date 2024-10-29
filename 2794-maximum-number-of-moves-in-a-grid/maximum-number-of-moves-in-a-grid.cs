@@ -17,6 +17,7 @@ public class Solution
                 curr[row]  = Prev(row    ) && Value(row, col) > Value(row    , col - 1);
                 curr[row] |= Prev(row - 1) && Value(row, col) > Value(row - 1, col - 1);
                 curr[row] |= Prev(row + 1) && Value(row, col) > Value(row + 1, col - 1);
+
                 canMove   |= curr[row];
             }
 
