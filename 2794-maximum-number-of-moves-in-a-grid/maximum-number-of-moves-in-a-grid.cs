@@ -4,25 +4,31 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var cache = Array.ConvertAll(grid, _ => new int[n]);
-        var result = 0;
+        var prev = new bool[m];
+        var curr = new bool[m];
+        Array.Fill(prev, true);
 
-        for (var col = n - 2; col >= 0; col--)
-        for (var row = 0; row < m; row++)
+        for (var col = 1; col < n; col++)
         {
-            if (row - 1 >= 0 && grid[row - 1][col + 1] > grid[row][col])
-                cache[row][col] = Math.Max(cache[row][col], 1 + cache[row - 1][col + 1]);
-            
-            if (grid[row][col + 1] > grid[row][col])
-                cache[row][col] = Math.Max(cache[row][col], 1 + cache[row][col + 1]);
-            
-            if (row + 1 < m && grid[row + 1][col + 1] > grid[row][col])
-                cache[row][col] = Math.Max(cache[row][col], 1 + cache[row + 1][col + 1]);
+            var canMove = false;
+
+            for (var row = 0; row < m; row++)
+            {
+                var value = grid[row][col];
+
+                curr[row]  =                 prev[row    ] && value > grid[row    ][col - 1];
+                curr[row] |= row - 1 >= 0 && prev[row - 1] && value > grid[row - 1][col - 1];
+                curr[row] |= row + 1  < m && prev[row + 1] && value > grid[row + 1][col - 1];
+
+                canMove |= curr[row];
+            }
+
+            if (!canMove)
+                return col - 1;
+
+            (prev, curr) = (curr, prev);
         }
 
-        foreach (var row in cache)
-            Console.WriteLine(string.Join(",", row));
-
-        return cache.Max(row => row[0]);
+        return n - 1;
     }
 }
