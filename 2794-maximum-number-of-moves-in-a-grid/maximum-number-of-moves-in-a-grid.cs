@@ -9,7 +9,7 @@ public class Solution
         Array.Fill(prev, true);
         var col = 0;
 
-        while (prev.Contains(true) && col++ < n )
+        while (prev.Contains(true) && col++ < n)
         {
             for (var row = 0; row < m; row++)
             {
@@ -19,8 +19,6 @@ public class Solution
             }
 
             (prev, curr) = (curr, prev);
-            if (!prev.Contains(true))
-                return col - 1;
         }
 
         return col - 1;
