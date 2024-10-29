@@ -12,8 +12,11 @@ public class Solution
             Array.Fill(cache[i], -1);
         }
 
-        for (var i = 0; i < m; i++)
-            GetMoves(row: i, col: 0);
+        for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
+        {
+            GetMoves(row, col);
+        }
 
         return cache.Max(row => row[0]);
 
