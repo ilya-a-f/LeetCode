@@ -9,7 +9,6 @@ public class Solution
         for (var i = 0; i < m; i++)
         {
             cache[i] = new int[n];
-            Array.Fill(cache[i], -1);
         }
 
         for (var col = n - 1; col >= 0; col--)
@@ -22,9 +21,6 @@ public class Solution
 
         int GetMoves(int row, int col)
         {
-            if (cache[row][col] != -1)
-                return cache[row][col];
-
             if (!IsValid(row, col))
                 return cache[row][col] = 0;
 
