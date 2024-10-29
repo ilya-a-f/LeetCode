@@ -9,7 +9,7 @@ public class Solution
         Array.Fill(prev, true);
         var col = 0;
 
-        while (col++ < n && prev.Contains(true))
+        while (prev.Contains(true) && col++ < n )
         {
             for (var row = 0; row < m; row++)
             {
