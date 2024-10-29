@@ -9,7 +9,7 @@ public class Solution
         for (var i = 0; i < m; i++)
             cache[i] = new int[n];
 
-        for (var col = n - 1; col >= 0; col--)
+        for (var col = n - 2; col >= 0; col--)
         for (var row = 0; row < m; row++)
         {
             GetMoves(row, col);
@@ -32,7 +32,7 @@ public class Solution
         }
 
         bool IsValid(int row, int col) =>
-            row >= 0 && row < m && col >= 0 && col < n;
+            row >= 0 && row < m ;
 
         int GetValue(int row, int col) =>
             IsValid(row, col) ? grid[row][col] : int.MinValue;
