@@ -13,33 +13,19 @@ public class Solution
             if (cache.TryGetValue((row, col), out var moves))
                 return moves;
 
-            //Console.Write($"Checking row={row} col={col}...");
-
             if (!IsValid(row, col))
-            {
-                //Console.WriteLine("not valid");
-                return 0;
-            }
-
-            var m1 = GetMoves(row - 1, col + 1);
-            var m2 = GetMoves(row + 0, col + 1);
-            var m3 = GetMoves(row + 1, col + 1);
-
-            var v1 = GetValue(row - 1, col + 1);
-            var v2 = GetValue(row + 0, col + 1);
-            var v3 = GetValue(row + 1, col + 1);
+                return cache[(row, col)] = 0;
 
             var result = 0;
-            if (v1 > grid[row][col])
-                result = Math.Max(result, m1 + 1);
+            if (GetValue(row - 1, col + 1) > grid[row][col])
+                result = Math.Max(result, 1 + GetMoves(row - 1, col + 1));
             
-            if (v2 > grid[row][col])
-                result = Math.Max(result, m2 + 1);
+            if (GetValue(row + 0, col + 1) > grid[row][col])
+                result = Math.Max(result, 1 + GetMoves(row + 0, col + 1));
             
-            if (v3 > grid[row][col])
-                result = Math.Max(result, m3 + 1);
+            if (GetValue(row + 1, col + 1) > grid[row][col])
+                result = Math.Max(result, 1 + GetMoves(row + 1, col + 1));
             
-            //Console.WriteLine(result);
             return cache[(row, col)] = result;
         }
 
