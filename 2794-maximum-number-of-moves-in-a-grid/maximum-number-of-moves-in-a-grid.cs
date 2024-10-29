@@ -1,17 +1,15 @@
 public class Solution
 {
-    Dictionary<(int r, int c), int> cache = new();
-
     public int MaxMoves(int[][] grid)
     {
         var m = grid.Length;
         var n = grid[0].Length;
         var cache = new int[m][];
 
-        foreach (ref var row in cache.AsSpan())
+        for (var i = 0; i < m; i++)
         {
-            row = new int[n];
-            Array.Fill(row, -1);
+            cache[i] = new int[n];
+            Array.Fill(cache[i], -1);
         }
 
         return Enumerable.Range(0, m).Max(row => GetMoves(row, col: 0));
