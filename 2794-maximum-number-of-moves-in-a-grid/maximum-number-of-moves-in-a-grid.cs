@@ -7,9 +7,9 @@ public class Solution
         var curr = new bool[m];
         var prev = new bool[m];
         Array.Fill(prev, true);
-        var col = 1;
+        var col = 0;
 
-        while (col < n && prev.Contains(true))
+        while (col++ < n && prev.Contains(true))
         {
             for (var row = 0; row < m; row++)
             {
@@ -21,7 +21,6 @@ public class Solution
             (prev, curr) = (curr, prev);
             if (!prev.Contains(true))
                 return col - 1;
-            col++;
         }
 
         return col - 1;
