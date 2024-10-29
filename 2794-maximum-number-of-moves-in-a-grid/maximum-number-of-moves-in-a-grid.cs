@@ -12,7 +12,10 @@ public class Solution
             Array.Fill(cache[i], -1);
         }
 
-        return Enumerable.Range(0, m).Max(row => GetMoves(row, col: 0));
+        for (var i = 0; i < m; i++)
+            GetMoves(row: i, col: 0);
+
+        return cache.Max(row => row[0]);
 
         int GetMoves(int row, int col)
         {
