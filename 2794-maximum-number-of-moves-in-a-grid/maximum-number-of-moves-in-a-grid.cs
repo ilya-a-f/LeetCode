@@ -19,25 +19,20 @@ public class Solution
 
         int GetMoves(int row, int col)
         {
-            if (GetValue(row - 1, col + 1) > grid[row][col])
+            if (row - 1 >= 0 && grid[row - 1][col + 1] > grid[row][col])
                 cache[row][col] = Math.Max(cache[row][col], 1 + GetCache(row - 1, col + 1));
             
-            if (GetValue(row + 0, col + 1) > grid[row][col])
+            if (grid[row][col + 1] > grid[row][col])
                 cache[row][col] = Math.Max(cache[row][col], 1 + GetCache(row + 0, col + 1));
             
-            if (GetValue(row + 1, col + 1) > grid[row][col])
+            if (row + 1 < m && grid[row + 1][col + 1] > grid[row][col])
                 cache[row][col] = Math.Max(cache[row][col], 1 + GetCache(row + 1, col + 1));
 
             return cache[row][col];
         }
 
-        bool IsValid(int row, int col) =>
-            row >= 0 && row < m ;
-
-        int GetValue(int row, int col) =>
-            IsValid(row, col) ? grid[row][col] : int.MinValue;
+        int GetValue(int row, int col) => grid[row][col];
         
-        int GetCache(int row, int col) =>
-            IsValid(row, col) ? cache[row][col] : 0;
+        int GetCache(int row, int col) => cache[row][col];
     }
 }
