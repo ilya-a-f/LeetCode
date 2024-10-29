@@ -31,13 +31,13 @@ public class Solution
             var result = 0;
 
             if (GetValue(row - 1, col + 1) > grid[row][col])
-                result = Math.Max(result, 1 + GetMoves(row - 1, col + 1));
+                result = Math.Max(result, 1 + GetCache(row - 1, col + 1));
             
             if (GetValue(row + 0, col + 1) > grid[row][col])
-                result = Math.Max(result, 1 + GetMoves(row + 0, col + 1));
+                result = Math.Max(result, 1 + GetCache(row + 0, col + 1));
             
             if (GetValue(row + 1, col + 1) > grid[row][col])
-                result = Math.Max(result, 1 + GetMoves(row + 1, col + 1));
+                result = Math.Max(result, 1 + GetCache(row + 1, col + 1));
 
             return cache[row][col] = result;
         }
@@ -47,5 +47,8 @@ public class Solution
 
         int GetValue(int row, int col) =>
             IsValid(row, col) ? grid[row][col] : int.MinValue;
+        
+        int GetCache(int row, int col) =>
+            IsValid(row, col) ? cache[row][col] : 0;
     }
 }
