@@ -12,8 +12,8 @@ public class Solution
             Array.Fill(cache[i], -1);
         }
 
+        for (var col = n - 1; col >= 0; col--)
         for (var row = 0; row < m; row++)
-        for (var col = 0; col < n; col++)
         {
             GetMoves(row, col);
         }
