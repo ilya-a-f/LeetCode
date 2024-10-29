@@ -14,10 +14,9 @@ public class Solution
 
             for (var row = 0; row < m; row++)
             {
-                var value  = grid[row][col];
-                curr[row]  =                 prev[row    ] && value > grid[row    ][col - 1];
-                curr[row] |= row - 1 >= 0 && prev[row - 1] && value > grid[row - 1][col - 1];
-                curr[row] |= row + 1  < m && prev[row + 1] && value > grid[row + 1][col - 1];
+                curr[row]  = Prev(row    ) && Value(row, col) > Value(row    , col - 1);
+                curr[row] |= Prev(row - 1) && Value(row, col) > Value(row - 1, col - 1);
+                curr[row] |= Prev(row + 1) && Value(row, col) > Value(row + 1, col - 1);
                 canMove   |= curr[row];
             }
 
@@ -28,5 +27,11 @@ public class Solution
         }
 
         return n - 1;
+
+        bool Prev(int row) =>
+            row >= 0 && row < m && prev[row];
+
+        int Value(int row, int col) =>
+            row >= 0 && row < m && col >= 0 && col < n ? grid[row][col] : int.MinValue;
     }
 }
