@@ -3,7 +3,13 @@ class Solution
     public int Search(ArrayReader reader, int target)
     {
         var left = 0;
-        var right = int.MaxValue;
+        var right = 1;
+
+        while (reader.Get(right) < target)
+        {
+            left = right;
+            right <<= 1;
+        }
 
         while (left < right)
         {
