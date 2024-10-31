@@ -3,7 +3,7 @@ public class Solution
     public string SmallestGoodBase(string n)
     {
         var num = long.Parse(n);
-        var result = long.MaxValue;
+        var result = long.MaxValue - 1;
         var maxDigits = long.Log2(num) + 1;
 
         for (var digits = 2; digits <= maxDigits; digits++)
