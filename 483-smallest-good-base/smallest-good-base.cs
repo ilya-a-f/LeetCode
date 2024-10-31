@@ -2,20 +2,19 @@ public class Solution
 {
     public string SmallestGoodBase(string n)
     {
-        var num = decimal.Parse(n);
-        var result = num - 1;
+        var num = long.Parse(n);
+        var result = long.MaxValue;
+        var maxDigits = long.Log2(num) + 1;
 
-        for (var digits = 2; digits < 100; digits++)
+        for (var digits = 2; digits <= maxDigits; digits++)
         {
-            //Console.WriteLine($"digits={digits}");
-            var left = 2m;
+            var left = 2L;
             var right = result;
 
             while (left < right)
             {
-                var mid = decimal.Floor((left + right) / 2);
+                var mid = left + (right - left) / 2;
                 var value = ConvertFromBase(digits, mid);
-                //Console.WriteLine("value="+ value);
 
                 if (value < num)
                     left = mid + 1;
@@ -23,38 +22,31 @@ public class Solution
                     right = mid;
             }
 
-            //Console.WriteLine($"Found={left} Convert={ConvertFromBase(digits, left)} num={num}");
-
             if (ConvertFromBase(digits, left) == num)
                 result = Math.Min(result, left);
-            
-            //Console.WriteLine($"result={result}");
         }
 
         return result.ToString();
     }
 
-    private decimal ConvertFromBase(int digits, decimal @base)
+    private long ConvertFromBase(int digits, long @base)
     {
-        //Console.WriteLine($"$called cfb {digits} {@base}");
-        var value = 0m;
-        var multi = 1m;
+        var value = 1L;
+        var multi = 1L;
 
         try
         {
-            for (var i = 0; i < digits; i++)
+            for (var i = 1; i < digits; i++)
             {
-                //Console.WriteLine(i);
-                value += multi;
-                multi *= @base;
+                multi = checked(@base * multi);
+                value = checked(value + multi);
             }
         }
-        catch(OverflowException)
+        catch (OverflowException)
         {
-            return decimal.MaxValue;
+            return long.MaxValue;
         }
 
-        //Console.WriteLine($"digits={digits}, base={@base}, value={value}");
         return value;
     }
 }
