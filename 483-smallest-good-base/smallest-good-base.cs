@@ -6,7 +6,7 @@ public class Solution
         var result = long.MaxValue;
         var maxDigits = long.Log2(num) + 1;
 
-        for (var digits = 2; digits <= maxDigits; digits++)
+        for (var digits = maxDigits; digits >= 2; digits--)
         {
             var baseLo = 2L;
             var baseHi = result;
@@ -16,38 +16,31 @@ public class Solution
                 var @base = baseLo + (baseHi - baseLo) / 2;
                 var value = ConvertFromBase(digits, @base);
 
-                if (value == num)
-                {
-
-                }
-
                 if (value < num)
                     baseLo = @base + 1;
-                else if (value > num)
-                    baseHi = @base;
                 else
-                {
-                    result = Math.Min(result, @base);
-                    break;
-                }
+                    baseHi = @base;
             }
+
+            if (num == ConvertFromBase(digits, baseLo))
+                result = Math.Min(result, baseLo);
         }
 
         return result.ToString();
     }
 
-    private long ConvertFromBase(int digits, long @base)
+    private long ConvertFromBase(long digits, long @base)
     {
+        var limit = long.MaxValue / @base;
         var value = 1L;
         var multi = 1L;
-        var limit = long.MaxValue / @base;
 
         for (var i = 1; i < digits; i++)
         {
             if (multi >= limit)
                 return long.MaxValue;
 
-            multi *= @base;            
+            multi *= @base;
             value += multi;
         }
 
