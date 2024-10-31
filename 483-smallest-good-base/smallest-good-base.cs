@@ -8,22 +8,22 @@ public class Solution
 
         for (var digits = 2; digits <= maxDigits; digits++)
         {
-            var left = 2L;
-            var right = result;
+            var baseLo = 2L;
+            var baseHi = result;
 
-            while (left < right)
+            while (baseLo < baseHi)
             {
-                var mid = left + (right - left) / 2;
-                var value = ConvertFromBase(digits, mid);
+                var @base = baseLo + (baseHi - baseLo) / 2;
+                var value = ConvertFromBase(digits, @base);
 
                 if (value < num)
-                    left = mid + 1;
+                    baseLo = @base + 1;
                 else
-                    right = mid;
+                    baseHi = @base;
             }
 
-            if (ConvertFromBase(digits, left) == num)
-                result = Math.Min(result, left);
+            if (num == ConvertFromBase(digits, baseLo))
+                result = Math.Min(result, baseLo);
         }
 
         return result.ToString();
@@ -38,8 +38,8 @@ public class Solution
         {
             for (var i = 1; i < digits; i++)
             {
-                multi = checked(@base * multi);
-                value = checked(value + multi);
+                multi = checked(multi * @base);
+                value = checked(multi + value);
             }
         }
         catch (OverflowException)
