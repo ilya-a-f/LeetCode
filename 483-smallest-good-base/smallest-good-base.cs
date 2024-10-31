@@ -37,7 +37,7 @@ public class Solution
 
         for (var i = 1; i < digits; i++)
         {
-            if (multi >= limit)
+            if (multi > limit)
                 return long.MaxValue;
             else
                 multi *= @base;
