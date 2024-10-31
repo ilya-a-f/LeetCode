@@ -18,14 +18,19 @@ public class Solution
 
                 if (value == num)
                 {
+
+                }
+
+                if (value < num)
+                    baseLo = @base + 1;
+                else if (value > num)
+                    baseHi = @base;
+                else
+                {
                     result = Math.Min(result, @base);
                     break;
                 }
-                else if (value < num)
-                    baseLo = @base + 1;
-                else
-                    baseHi = @base;
-            }                
+            }
         }
 
         return result.ToString();
