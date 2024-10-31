@@ -6,7 +6,7 @@ public class Solution
         var result = long.MaxValue;
         var maxDigits = long.Log2(num) + 1;
 
-        for (var digits = maxDigits; digits >= 2; digits--)
+        for (var digits = 2; digits <= maxDigits; digits++)
         {
             var baseLo = 2L;
             var baseHi = result;
@@ -29,22 +29,20 @@ public class Solution
         return result.ToString();
     }
 
-    private long ConvertFromBase(long digits, long @base)
+    private long ConvertFromBase(int digits, long @base)
     {
         var value = 1L;
         var multi = 1L;
+        var limit = long.MaxValue / @base;
 
-        try
+        for (var i = 1; i < digits; i++)
         {
-            for (var i = 1; i < digits; i++)
-            {
-                multi = checked(multi * @base);
-                value = checked(multi + value);
-            }
-        }
-        catch (OverflowException)
-        {
-            return long.MaxValue;
+            if (multi >= limit)
+                return long.MaxValue;
+            else
+                multi *= @base;
+            
+            value = multi + value;
         }
 
         return value;
