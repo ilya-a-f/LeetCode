@@ -1,52 +1,23 @@
-public class Solution
-{
-    public string SmallestGoodBase(string n)
-    {
-        var num = long.Parse(n);
-        var result = long.MaxValue;
-        var maxDigits = long.Log2(num) + 1;
-
-        for (var digits = 2; digits <= maxDigits; digits++)
-        {
-            var baseLo = 2L;
-            var baseHi = result;
-
-            while (baseLo < baseHi)
-            {
-                var @base = baseLo + (baseHi - baseLo) / 2;
-                var value = ConvertFromBase(digits, @base);
-
-                if (value < num)
-                    baseLo = @base + 1;
-                else
-                    baseHi = @base;
+public class Solution {
+    public string SmallestGoodBase(string n) {
+        long low = long.Parse(n);
+        int high = (int) (Math.Log(low + 1) / Math.Log(2)) - 1;
+        
+        long result = low - 1;
+        for (int m = high; m > 1; m--) {
+            long k = (long) Math.Pow(low, 1.0 / m);
+            if (Geometric(k, m) == low) {
+                return k.ToString();
             }
-
-            if (num == ConvertFromBase(digits, baseLo))
-                result = Math.Min(result, baseLo);
         }
-
         return result.ToString();
     }
 
-    private long ConvertFromBase(int digits, long @base)
-    {
-        var value = 1L;
-        var multi = 1L;
-
-        try
-        {
-            for (var i = 1; i < digits; i++)
-            {
-                multi = checked(multi * @base);
-                value = checked(multi + value);
-            }
+    private long Geometric(long b, int m) {
+        long result = 0;
+        for (int i = 0; i <= m; i++) {
+            result = 1 + result * b;
         }
-        catch (OverflowException)
-        {
-            return long.MaxValue;
-        }
-
-        return value;
+        return result;
     }
 }
