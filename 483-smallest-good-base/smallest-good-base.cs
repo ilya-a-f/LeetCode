@@ -1,33 +1,43 @@
 public class Solution {
-    public string SmallestGoodBase(string n) {
-            long num = long.Parse(n);
-    for (int i=63;i>0;i--)
+    private bool ValidNum(long num, long baseV)
     {
-        long l = 2, h = num - 1; 
-       while(l<=h)
+        while(num >= baseV)
         {
-            long m = l + (h - l) / 2;
-            long sum = 0, x = 1, flag = 0;
-            for(int j=0;j<=i;j++)
+            if(num %baseV != 1)
+                return false;
+
+            num /= baseV;
+        }
+
+        return num == 1;
+    }
+    public string SmallestGoodBase(string n) {
+        if(n == string.Concat('1', n).ToString())
+            return "2";
+
+        BigInteger target = BigInteger.Parse(n);
+        var res = target-1;
+        var end = 2 * BigInteger.Log(target);
+        for(int m = 3; m <= end; m++)
+        {
+            BigInteger left =2, right = target+10;
+            while(left <= right)
             {
-                sum += x;
-                if (sum >= num) break;
-                if(j<i && (num-sum)/m<x)
+                var temp = left + (right-left)/2;
+                var sum = BigInteger.Pow(temp, m) - 1;
+                if(sum == target * (temp-1))
                 {
-                    flag = 1;
+                    res = BigInteger.Min(res, temp);
                     break;
                 }
-                else if (j < i)
-                {
-                    x *= m;
-                }
+                
+                if(sum < target * (temp-1))
+                    left = temp+1;
+                else 
+                    right = temp-1;
             }
-            if (sum > num || flag == 1) { h = m - 1; }
-            else if (sum < num) { l = m + 1; }
-            else return m.ToString();
-            
         }
-    }
-    return "";
+
+        return res.ToString();
     }
 }
