@@ -16,14 +16,16 @@ public class Solution
                 var @base = baseLo + (baseHi - baseLo) / 2;
                 var value = ConvertFromBase(digits, @base);
 
-                if (value < num)
+                if (value == num)
+                {
+                    result = Math.Min(result, @base);
+                    break;
+                }
+                else if (value < num)
                     baseLo = @base + 1;
                 else
                     baseHi = @base;
-            }
-
-            if (num == ConvertFromBase(digits, baseLo))
-                result = Math.Min(result, baseLo);
+            }                
         }
 
         return result.ToString();
