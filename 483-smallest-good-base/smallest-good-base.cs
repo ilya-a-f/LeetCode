@@ -1,49 +1,37 @@
-public class Solution
+public class Solution 
 {
-    public string SmallestGoodBase(string n)
+    public string SmallestGoodBase(string n) 
     {
-        var num = long.Parse(n);
-        var result = long.MaxValue - 1;
-        var maxDigits = long.Log2(num) + 1;
+        var target = BigInteger.Parse(n);
+        var result = target - 1;
 
-        for (var digits = 2; digits <= maxDigits; digits++)
+        for(int m = 2; m <= 2 * BigInteger.Log(target); ++m)
         {
-            var baseLo = 2L;
-            var baseHi = result;
+            BigInteger left = 2;
+            BigInteger right = target + 10;
 
-            while (baseLo < baseHi)
+            while(left <= right)
             {
-                var @base = baseLo + (baseHi - baseLo) / 2;
-                var value = ConvertFromBase(digits, @base);
+                var temp = left + (right - left)/2;
+                var sum = (BigInteger.Pow(temp, m) - 1);
 
-                if (value < num)
-                    baseLo = @base + 1;
+                if( sum == target * (temp - 1))
+                {   
+                    result = BigInteger.Min(result, temp);
+                    break;
+                }
+
+                if( sum < target * (temp - 1))
+                {
+                    left = temp + 1;
+                }
                 else
-                    baseHi = @base;
+                {
+                    right = temp - 1;
+                }
             }
-
-            if (num == ConvertFromBase(digits, baseLo))
-                result = Math.Min(result, baseLo);
         }
 
         return result.ToString();
-    }
-
-    private long ConvertFromBase(long digits, long @base)
-    {
-        var limit = long.MaxValue / @base;
-        var value = 1L;
-        var multi = 1L;
-
-        for (var i = 1; i < digits; i++)
-        {
-            if (multi > limit)
-                return long.MaxValue;
-
-            multi *= @base;
-            value += multi;
-        }
-
-        return value;
     }
 }
