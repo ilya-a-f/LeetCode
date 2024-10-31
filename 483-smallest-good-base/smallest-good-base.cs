@@ -6,7 +6,7 @@ public class Solution
         var result = long.MaxValue;
         var maxDigits = long.Log2(num) + 1;
 
-        for (var digits = maxDigits; digits >= 2; digits--)
+        for (var digits = 2; digits <= maxDigits; digits++)
         {
             var baseLo = 2L;
             var baseHi = result;
@@ -37,7 +37,7 @@ public class Solution
 
         for (var i = 1; i < digits; i++)
         {
-            if (multi >= limit)
+            if (multi > limit)
                 return long.MaxValue;
 
             multi *= @base;
