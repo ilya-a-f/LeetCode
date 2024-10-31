@@ -1,43 +1,52 @@
-public class Solution {
-    private bool ValidNum(long num, long baseV)
+public class Solution
+{
+    public string SmallestGoodBase(string n)
     {
-        while(num >= baseV)
-        {
-            if(num %baseV != 1)
-                return false;
+        var num = long.Parse(n);
+        var result = long.MaxValue;
+        var maxDigits = long.Log2(num) + 1;
 
-            num /= baseV;
+        for (var digits = maxDigits; digits >= 2; digits--)
+        {
+            var baseLo = 2L;
+            var baseHi = result;
+
+            while (baseLo < baseHi)
+            {
+                var @base = baseLo + (baseHi - baseLo) / 2;
+                var value = ConvertFromBase(digits, @base);
+
+                if (value < num)
+                    baseLo = @base + 1;
+                else
+                    baseHi = @base;
+            }
+
+            if (num == ConvertFromBase(digits, baseLo))
+                result = Math.Min(result, baseLo);
         }
 
-        return num == 1;
+        return result.ToString();
     }
-    public string SmallestGoodBase(string n) {
-        if(n == string.Concat('1', n).ToString())
-            return "2";
 
-        BigInteger target = BigInteger.Parse(n);
-        var res = target-1;
-        var end = 2 * BigInteger.Log(target);
-        for(int m = 3; m <= end; m++)
+    private long ConvertFromBase(long digits, long @base)
+    {
+        var value = 1L;
+        var multi = 1L;
+
+        try
         {
-            BigInteger left =2, right = target+10;
-            while(left <= right)
+            for (var i = 1; i < digits; i++)
             {
-                var temp = left + (right-left)/2;
-                var sum = BigInteger.Pow(temp, m) - 1;
-                if(sum == target * (temp-1))
-                {
-                    res = BigInteger.Min(res, temp);
-                    break;
-                }
-                
-                if(sum < target * (temp-1))
-                    left = temp+1;
-                else 
-                    right = temp-1;
+                multi = checked(multi * @base);
+                value = checked(multi + value);
             }
         }
+        catch (OverflowException)
+        {
+            return long.MaxValue;
+        }
 
-        return res.ToString();
+        return value;
     }
 }
