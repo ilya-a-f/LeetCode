@@ -1,10 +1,16 @@
 public class Solution
 {
-    public string MakeFancyString(IEnumerable<char> s, int count = 0, char prev = '\0') =>
-        s.Aggregate(new StringBuilder(), (sb, c) => c switch
+    public string MakeFancyString(string s)
+    {
+        var buf = new StringBuilder();
+
+        foreach (var c in s)
         {
-            _ when c == prev && count >= 2 => sb,
-            _ when c == prev && count < 2 => (sb.Append(c), count += 1).Item1,
-            _ when c != prev => (sb.Append(c), count = 1, prev = c).Item1,
-        }).ToString();
+            if (buf is not [.., var a, var b] || c != a || c != b)
+                buf.Append(c);
+        }
+
+        return buf.ToString();
+        
+    }
 }
