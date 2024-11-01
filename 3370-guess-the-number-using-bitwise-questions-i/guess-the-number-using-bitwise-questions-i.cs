@@ -2,11 +2,11 @@ public class Solution : Problem
 {
     public int FindNumber()
     {
-        var result = 0;
+        var number = 0;
 
         for (var i = 1; i != 0; i <<= 1)
-            result |= CommonSetBits(i) * i;
+            number |= i * CommonSetBits(i);
 
-        return result;
+        return number;
     }
 }
