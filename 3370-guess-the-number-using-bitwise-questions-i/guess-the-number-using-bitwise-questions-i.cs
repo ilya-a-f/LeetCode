@@ -5,7 +5,10 @@ public class Solution : Problem
         var number = 0;
 
         for (var i = 1; i != 0; i <<= 1)
-            number |= i * CommonSetBits(i);
+        {
+            if (CommonSetBits(i) != 0)
+                number |= i;
+        }
 
         return number;
     }
