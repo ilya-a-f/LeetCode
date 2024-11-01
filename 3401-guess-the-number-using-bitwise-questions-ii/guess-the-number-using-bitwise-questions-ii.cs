@@ -2,8 +2,8 @@ public class Solution : Problem
 {
     public int FindNumber()
     {
-        var number = 0;
         var count = CommonBits(0);
+        var number = 0;
 
         for (var i = 1; i != 0; i <<= 1)
         {
