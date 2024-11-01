@@ -11,6 +11,5 @@ public class Solution
         }
 
         return buf.ToString();
-        
     }
 }
