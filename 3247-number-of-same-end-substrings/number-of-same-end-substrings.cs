@@ -17,10 +17,8 @@ public class Solution
             var result = 0;
             //Console.WriteLine($"query=[{q[0]}, {q[1]}]");
 
-            for (var c = 'a'; c <= 'z'; c++)
+            foreach (var (c, indices) in dict)
             {
-                if (dict.TryGetValue(c, out var indices))
-                {
                     //Console.WriteLine($"c={c} indices={string.Join(',', indices)}");
                     var start = indices.BinarySearch(q[0]);
                     var end = indices.BinarySearch(q[1]);
@@ -31,7 +29,6 @@ public class Solution
                     var add = (n + 1) * n / 2;
                     result += add;
                     //Console.WriteLine($"add={add}");
-                }
             }
 
 
