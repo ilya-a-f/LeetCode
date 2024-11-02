@@ -14,7 +14,7 @@ public class Solution
 
         return Array.ConvertAll(queries, q =>
         {
-            var total = 0;
+            var count = 0;
 
             foreach (var indices in dict.Values)
             {
@@ -23,10 +23,10 @@ public class Solution
                 start = start < 0 ? ~start : start;
                 end = Math.Abs(end + 1);
                 var n = end - start;
-                total += n * ++n;
+                count += n * (n + 1) / 2;
             }
 
-            return total / 2;
+            return count;
         });
     }
 }
