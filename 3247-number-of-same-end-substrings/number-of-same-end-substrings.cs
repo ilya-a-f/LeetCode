@@ -2,15 +2,10 @@ public class Solution
 {
     public int[] SameEndSubstringCount(string s, int[][] queries)
     {
-        var dict = new Dictionary<char, List<int>>();
-
-        for (var i = 0; i < s.Length; i++)
-        {
-            if (!dict.TryGetValue(s[i], out var indices))
-                dict[s[i]] = indices = new();
-
-            indices.Add(i);
-        }
+        var dict = Enumerable
+            .Range(0, s.Length)
+            .GroupBy(i => s[i])
+            .ToDictionary(g => g.Key, g => g.ToList());
 
         return Array.ConvertAll(queries, q =>
         {
@@ -18,11 +13,13 @@ public class Solution
 
             foreach (var indices in dict.Values)
             {
-                var start = indices.BinarySearch(q[0]);
+                var beg = indices.BinarySearch(q[0]);
+                var lowerBound = beg < 0 ? ~beg : beg;
+
                 var end = indices.BinarySearch(q[1]);
-                start = start < 0 ? ~start : start;
-                end = Math.Abs(end + 1);
-                var n = end - start;
+                var upperBound = Math.Abs(end + 1);
+
+                var n = upperBound - lowerBound;
                 count += n * (n + 1) / 2;
             }
 
