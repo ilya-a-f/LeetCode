@@ -14,26 +14,19 @@ public class Solution
 
         return Array.ConvertAll(queries, q =>
         {
-            var result = 0;
-            //Console.WriteLine($"query=[{q[0]}, {q[1]}]");
+            var total = 0;
 
-            foreach (var (c, indices) in dict)
+            foreach (var indices in dict.Values)
             {
-                    //Console.WriteLine($"c={c} indices={string.Join(',', indices)}");
-                    var start = indices.BinarySearch(q[0]);
-                    var end = indices.BinarySearch(q[1]);
-                    start = start < 0 ? ~start : start;
-                    end = Math.Abs(end + 1);
-                    //Console.WriteLine($"start={start} end={end}");
-                    var n = end - start;
-                    var add = (n + 1) * n / 2;
-                    result += add;
-                    //Console.WriteLine($"add={add}");
+                var start = indices.BinarySearch(q[0]);
+                var end = indices.BinarySearch(q[1]);
+                start = start < 0 ? ~start : start;
+                end = Math.Abs(end + 1);
+                var n = end - start;
+                total += n * ++n;
             }
 
-
-            //Console.WriteLine($"result={result}");
-            return result;
+            return total / 2;
         });
     }
 }
