@@ -1,5 +1,5 @@
 public class Solution
 {
-    public bool IsBalanced(string num, int sign = 1) =>
-        num.Sum(n => (n - '0') * (sign *= -1)) == 0;
+    public bool IsBalanced(string num) =>
+        num.Select((n, i) => int.IsEvenInteger(i) ? n - '0' : '0' - n).Sum() == 0;
 }
