@@ -2,17 +2,12 @@ public class Solution
 {
     public int LargestCombination(int[] candidates)
     {
-        var dict = new Dictionary<int, int>();
+        var freq = new int[sizeof(int) * 8];
 
         foreach (var num in candidates)
-        {
-            for (var i = 0; i < sizeof(int) * 8; i++)
-            {
-                dict.TryAdd(i, 0);
-                dict[i] += num >> i & 1;
-            }
-        }
+        for (var i = 0; i < sizeof(int) * 8; i++)
+            freq[i] += num >> i & 1;
 
-        return dict.Values.Max();
+        return freq.Max();
     }
 }
