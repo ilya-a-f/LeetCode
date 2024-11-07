@@ -15,7 +15,8 @@ public class Solution
         {
             if (end > start)
             {
-                weights.Add(total += (end - start));
+                total += end - start;
+                weights.Add(total);
                 starts.Add(start);
                 ends.Add(end);
             }
