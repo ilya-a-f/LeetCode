@@ -3,14 +3,16 @@ public class Solution
     public int LargestCombination(int[] candidates)
     {
         var result = 0;
+        var size = sizeof(int) * 8;
+        Span<int> freq = stackalloc int[size];
 
-        for (var i = 0; i < sizeof(int) * 8; i++)
+        foreach (var num in candidates)
         {
-            var count = 0;
-
-            foreach (var num in candidates)
-                if ((num & 1 << i) != 0)
-                    result = Math.Max(result, ++count);
+            for (var i = 0; i < size; i++)
+            {
+                freq[i] += num >> i & 1;
+                result = Math.Max(result, freq[i]);
+            }
         }
 
         return result;
