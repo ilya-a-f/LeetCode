@@ -2,7 +2,7 @@ public class Solution
 {
     public int LargestCombination(int[] candidates)
     {
-        var freq = new int[sizeof(int) * 8];
+        Span<int> freq = stackalloc int[sizeof(int) * 8];
         var result = 0;
 
         foreach (var num in candidates)
