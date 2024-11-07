@@ -9,10 +9,8 @@ public class Solution
             var count = 0;
 
             foreach (var num in candidates)
-            {
-                count += num >> i & 1;
-                result = Math.Max(result, count);
-            }
+                if ((num & 1 << i) != 0)
+                    result = Math.Max(result, ++count);
         }
 
         return result;
