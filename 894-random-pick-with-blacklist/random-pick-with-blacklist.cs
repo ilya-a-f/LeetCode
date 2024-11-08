@@ -6,12 +6,10 @@ public class Solution
 
     public Solution(int n, int[] blacklist)
     {
-        Array.Sort(blacklist);
-
         var weight = 0;
         var start = 0;
 
-        foreach (var end in blacklist.Append(n))
+        foreach (var end in blacklist.Append(n).Order())
         {
             if (end > start)
             {
