@@ -4,11 +4,13 @@ public class Solution
     {
         var xor = nums.Aggregate((a, n) => a ^ n);
 
-        return Enumerable.Range(0, nums.Length).Select(i =>
+        var ans = Enumerable.Range(0, nums.Length).Select(i =>
         {
             var k = xor ^ ((1 << maximumBit) - 1);
             xor ^= nums[^(i + 1)];
             return k;
-        }).ToArray();
+        });
+
+        return [..ans];
     }
 }
