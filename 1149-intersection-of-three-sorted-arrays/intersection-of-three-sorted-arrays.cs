@@ -2,8 +2,8 @@ public class Solution
 {
     public IList<int> ArraysIntersection(int[] arr1, int[] arr2, int[] arr3)
     {
-        var result = new List<int>();
         int i1 = 0, i2 = 0, i3 = 0;
+        var result = new List<int>();
 
         while (i1 < arr1.Length && i2 < arr2.Length && i3 < arr3.Length)
         {
