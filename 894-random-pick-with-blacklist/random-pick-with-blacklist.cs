@@ -8,15 +8,15 @@ public class Solution
     {
         Array.Sort(blacklist);
 
-        var total = 0;
+        var weight = 0;
         var start = 0;
 
         foreach (var end in blacklist.Append(n))
         {
             if (end > start)
             {
-                total += end - start;
-                weights.Add(total);
+                weight += end - start;
+                weights.Add(weight);
                 starts.Add(start);
                 ends.Add(end);
             }
