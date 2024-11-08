@@ -1,9 +1,8 @@
 public class Solution
 {
-    public int[] GetMaximumXor(int[] nums, int maximumBit)
-    {
-        Array.Reverse(nums);
-        var xor = nums.Aggregate((a, n) => a ^ n);
-        return nums.Select(num => (xor ^= num) ^ ((1 << maximumBit) - 1) ^ num).ToArray();
-    }
+    public int[] GetMaximumXor(int[] nums, int maximumBit, int xor = 0) => nums
+        .Select(num => xor ^= num)
+        .Select(num => ((1 << maximumBit) - 1) ^ num)
+        .Reverse()
+        .ToArray();
 }
