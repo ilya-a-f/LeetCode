@@ -2,12 +2,10 @@ public class Solution
 {
     public int[] GetMaximumXor(int[] nums, int maximumBit)
     {
-        var xor = 0;
         var result = new int[nums.Length];
         var maximum = (1 << maximumBit) - 1;
 
-        for (var i = 0; i < nums.Length; i++)
-            xor ^= nums[i];
+        var xor = nums.Aggregate((a, n) => a ^ n);
 
         for (var i = 0; i < nums.Length; i++)
         {
