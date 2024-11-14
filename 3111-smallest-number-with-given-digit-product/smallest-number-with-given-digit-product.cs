@@ -5,20 +5,17 @@ public class Solution
         if (n == 1)
             return "1";
 
-        var digits = new List<int>();
+        var digits = new Stack<sbyte>();
 
-        for (var i = 9; i > 1 && n != 1; i--)
+        for (sbyte i = 9; i > 1 && n > 1; i--)
         {
             while (n % i == 0)
             {
-                digits.Add(i);
+                digits.Push(i);
                 n /= i;
             }
         }
 
-        if (n >= 10)
-            return "-1";
-
-        return string.Concat(digits.Order());
+        return n == 1 ? string.Concat(digits) : "-1";
     }
 }
