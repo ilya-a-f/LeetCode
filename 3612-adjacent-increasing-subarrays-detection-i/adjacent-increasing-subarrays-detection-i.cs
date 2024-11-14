@@ -3,8 +3,7 @@ public class Solution
     public bool HasIncreasingSubarrays(IList<int> nums, int k)
     {
         int lenA = 0, lenB = 0;
-        var prevA = int.MinValue;
-        var prevB = int.MinValue;        
+        int? prevA = null, prevB = null;
 
         for (int a = 0, b = k; b < nums.Count; a++, b++)
         {
