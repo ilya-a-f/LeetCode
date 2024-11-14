@@ -2,19 +2,15 @@ public class Solution
 {
     public int MaxIncreasingSubarrays(IList<int> nums)
     {
-        var len = new int[nums.Count];
         var k = 0;
+        var len = new int[nums.Count];
+        len[0] = 1;
 
-        for (var i = 0; i < nums.Count; i++)
+        for (var i = 1; i < nums.Count; i++)
         {
-            if (i > 0 && nums[i - 1] < nums[i])
-                len[i] = len[i - 1] + 1;
-            else
-                len[i] = 1;
-            
-            var j = i - k - 1;
-            
-            if (j >= 0 && len[i] >= k + 1 && len[j] >= k + 1)
+            len[i] = nums[i - 1] < nums[i] ? len[i - 1] + 1 : 1;
+
+            if (len[i] >= k + 1 && len.ElementAtOrDefault(i - k - 1) >= k + 1)
                 k += 1;
         }
 
