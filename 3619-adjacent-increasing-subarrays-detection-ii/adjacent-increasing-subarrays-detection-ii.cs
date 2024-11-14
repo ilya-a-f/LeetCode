@@ -12,7 +12,9 @@ public class Solution
             else
                 len[i] = 1;
             
-            if (len[i] >= k + 1 && len.ElementAtOrDefault(i - k - 1) >= k + 1)
+            var j = i - k - 1;
+            
+            if (j >= 0 && len[i] >= k + 1 && len[j] >= k + 1)
                 k += 1;
         }
 
