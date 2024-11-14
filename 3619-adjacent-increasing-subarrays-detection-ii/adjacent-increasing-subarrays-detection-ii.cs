@@ -2,20 +2,36 @@ public class Solution
 {
     public int MaxIncreasingSubarrays(IList<int> nums)
     {
-        var k = 0;
-        var lengths = new int[nums.Count];
-        var length = 0;
-        var prev = int.MinValue;
+        var left = 1;
+        var right = nums.Count;
 
-        for (var i = 0; i < nums.Count; i++)
+        while (left <= right)
         {
-            lengths[i] = nums[i] > prev ? ++length : length = 1;            
-            prev = nums[i];
+            var mid = left + (right - left) / 2;
 
-            if (lengths[i] >= k + 1 && i - k - 1 >= 0 && lengths[i - k - 1] >= k + 1)
-                k += 1;
+            if (CheckK(mid))
+                left = mid + 1;
+            else
+                right = mid - 1;
         }
 
-        return k;
+        return right;
+
+        bool CheckK(int k)
+        {
+            int lenA = 0, lenB = 0;
+            int? prevA = null, prevB = null;
+
+            for (int a = 0, b = k; b < nums.Count; a++, b++)
+            {
+                lenA = prevA < (prevA = nums[a]) ? lenA + 1 : 1;
+                lenB = prevB < (prevB = nums[b]) ? lenB + 1 : 1;
+
+                if (lenA >= k && lenB >= k)
+                    return true;
+            }
+
+            return false;
+        }
     }
 }
