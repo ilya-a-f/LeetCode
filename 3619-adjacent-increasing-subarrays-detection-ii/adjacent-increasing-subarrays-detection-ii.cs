@@ -4,7 +4,14 @@ public class Solution
     {
         var len = 0;
         var pre = int.MinValue;
-        var arr = nums.Select(num => len = pre < (pre = num) ? len + 1 : 1).ToArray();
+        var arr = new List<int>(nums.Count);
+        
+        foreach (var num in nums)
+        {
+            len = pre < num ? len + 1 : 1;
+            arr.Add(len);
+            pre = num;
+        }
 
         var left = 1;
         var right = nums.Count / 2;
