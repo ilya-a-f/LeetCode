@@ -5,7 +5,7 @@ public class Solution
         var k = 0;
         var len = 0;
         var prev = int.MinValue;
-        var queue = new Queue<int>();
+        var queue = new Queue<int>(nums.Count / 2);
 
         foreach (var num in nums)
         {
