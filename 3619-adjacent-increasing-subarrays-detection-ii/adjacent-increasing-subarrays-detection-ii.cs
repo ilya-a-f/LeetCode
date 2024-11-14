@@ -3,15 +3,25 @@ public class Solution
     public int MaxIncreasingSubarrays(IList<int> nums)
     {
         var k = 0;
-        var len = new int[nums.Count];
-        len[0] = 1;
+        var len = 0;
+        var prev = int.MinValue;
+        var queue = new Queue<int>();
 
-        for (var i = 1; i < nums.Count; i++)
+        foreach (var num in nums)
         {
-            len[i] = nums[i - 1] < nums[i] ? len[i - 1] + 1 : 1;
+            len = prev < num ? len + 1 : 1;
+            queue.Enqueue(len);
+            prev = num;
 
-            if (len[i] >= k + 1 && len.ElementAtOrDefault(i - k - 1) >= k + 1)
-                k += 1;
+            //Console.WriteLine($"num={num} k={k} len={len} queue={string.Join(",", queue)}");
+
+            if (queue.Count > 1)
+            {
+                if (queue.Peek() >= k + 1 && len >= k + 1)
+                    k += 1;
+                else
+                    queue.Dequeue();
+            }
         }
 
         return k;
