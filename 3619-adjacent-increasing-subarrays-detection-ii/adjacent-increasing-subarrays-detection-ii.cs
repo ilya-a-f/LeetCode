@@ -3,8 +3,8 @@ public class Solution
     public int MaxIncreasingSubarrays(IList<int> nums)
     {
         var len = 0;
-        var prev = int.MinValue;
-        var lens = nums.Select(num => len = prev < (prev = num) ? len + 1 : 1).ToArray();
+        var pre = int.MinValue;
+        var arr = nums.Select(num => len = pre < (pre = num) ? len + 1 : 1).ToArray();
 
         var left = 1;
         var right = nums.Count / 2;
@@ -23,12 +23,9 @@ public class Solution
 
         bool CheckK(int k)
         {
-
             for (int a = 0, b = k; b < nums.Count; a++, b++)
-            {
-                if (lens[a] >= k && lens[b] >= k)
+                if (arr[a] >= k && arr[b] >= k)
                     return true;
-            }
 
             return false;
         }
