@@ -9,16 +9,12 @@ public class Solution
 
         foreach (var num in nums)
         {
-            len = prev < num ? len + 1 : 1;
-            prev = num;
+            len = prev < (prev = num) ? len + 1 : 1;
 
-            if (queue.Any())
-            {
-                if (queue.Peek() >= k + 1 && len >= k + 1)
-                    k += 1;
-                else
-                    queue.Dequeue();
-            }
+            if (queue.TryPeek(out var peek) && peek >= k + 1 && len >= k + 1)
+                k += 1;
+            else
+                queue.TryDequeue(out _);
 
             queue.Enqueue(len);
         }
