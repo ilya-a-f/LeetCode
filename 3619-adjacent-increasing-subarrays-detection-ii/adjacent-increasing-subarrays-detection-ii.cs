@@ -3,7 +3,7 @@ public class Solution
     public int MaxIncreasingSubarrays(IList<int> nums)
     {
         var left = 1;
-        var right = nums.Count;
+        var right = nums.Count / 2;
 
         while (left <= right)
         {
