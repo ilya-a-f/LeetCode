@@ -5,9 +5,9 @@ public class Solution
         if (n == 1)
             return "1";
 
-        var digits = new Stack<sbyte>();
+        var digits = new Stack<int>();
 
-        for (sbyte i = 9; i > 1 && n > 1; i--)
+        for (var i = 9; i > 1; i--)
         {
             while (n % i == 0)
             {
