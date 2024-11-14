@@ -2,18 +2,17 @@ public class Solution
 {
     public bool HasIncreasingSubarrays(IList<int> nums, int k)
     {
-        var lengths = new Queue<int>(k);
-        var length = 0;
-        var prev = int.MinValue;
+        var len = 0;
+        var prev = null as int?;
+        var queue = new Queue<int>(k);
 
-        for (var i = 0; i < nums.Count; i++)
+        foreach (var num in nums)
         {
-            length = nums[i] > prev ? length + 1 : 1;
-            lengths.Enqueue(length);
-            //Console.WriteLine($"i={i} length={length} count={lengths.Count}");
-            prev = nums[i];
+            len = prev < num ? len + 1 : 1;
+            queue.Enqueue(len);
+            prev = num;
 
-            if (lengths.Count > k && lengths.Dequeue() >= k && length >= k)
+            if (queue.Count > k && queue.Dequeue() >= k && len >= k)
                 return true;
         }
 
