@@ -9,6 +9,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
             var stores = quantities.Sum(q => (q + mid - 1) / mid);
+
             if (stores <= n)
                 right = mid;
             else
