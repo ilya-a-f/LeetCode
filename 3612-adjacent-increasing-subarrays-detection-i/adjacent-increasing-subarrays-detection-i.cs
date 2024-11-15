@@ -2,18 +2,19 @@ public class Solution
 {
     public bool HasIncreasingSubarrays(IList<int> nums, int k)
     {
-        int lenA = 0, lenB = 0;
-        int? prevA = null, prevB = null;
+        return Lengths().Skip(k).Zip(Lengths()).Any(p => p.First >= k && p.Second >= k);
 
-        for (int a = 0, b = k; b < nums.Count; a++, b++)
+        IEnumerable<int> Lengths()
         {
-            lenA = prevA < (prevA = nums[a]) ? lenA + 1 : 1;
-            lenB = prevB < (prevB = nums[b]) ? lenB + 1 : 1;
+            var len = 0;
+            var prev = int.MinValue;
 
-            if (lenA >= k && lenB >= k)
-                return true;
+            foreach (var num in nums)
+            {
+                len = prev < num ? len + 1 : 1;
+                yield return len;
+                prev = num;
+            }
         }
-
-        return false;
     }
 }
