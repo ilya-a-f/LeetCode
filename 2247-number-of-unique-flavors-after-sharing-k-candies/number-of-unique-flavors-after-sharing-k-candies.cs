@@ -2,18 +2,20 @@ public class Solution
 {
     public int ShareCandies(int[] candies, int k)
     {
-        var flavors = candies.GroupBy(c => c)
-            .ToDictionary(g => g.Key, g => g.Count());
+        var dict = new Dictionary<int, int>();
 
-        var count = flavors.Count;
+        foreach (var candy in candies)
+            dict[candy] = dict.GetValueOrDefault(candy) + 1;
+
+        var count = dict.Count;
         var result = int.MinValue;
 
         for (var i = 0; i < candies.Length; i++)
         {
-            if (--flavors[candies[i]] == 0)
+            if (--dict[candies[i]] == 0)
                 count -= 1;
 
-            if (i - k >= 0 && flavors[candies[i - k]]++ == 0)
+            if (i - k >= 0 && dict[candies[i - k]]++ == 0)
                 count += 1;
 
             if (i + 1 >= k && result < count)
