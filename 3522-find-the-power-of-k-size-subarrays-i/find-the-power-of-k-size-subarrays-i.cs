@@ -8,12 +8,8 @@ public class Solution
         var lengths = Array.ConvertAll(nums, num =>
             len = prev == (prev = num) - 1 ? len + 1 : 1);
 
-        for (var i = 0; i <= nums.Length - k; i++)
-        { 
-            var j = i + k - 1;
-            var good = lengths[j] >= k;
-            result[i] = good ? nums[j] : -1;
-        }
+        for (int i = 0, j = k - 1; j < nums.Length; i++, j++)
+            result[i] = lengths[j] >= k ? nums[j] : -1;
 
         return result;
     }
