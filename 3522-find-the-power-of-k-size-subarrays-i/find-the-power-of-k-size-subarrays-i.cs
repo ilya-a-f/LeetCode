@@ -7,12 +7,9 @@ public class Solution
         var lens = Array.ConvertAll(nums, num => len = prev + 1 == (prev = num) ? len + 1 : 1);
         var result = new int[nums.Length - k + 1];
 
-        //Console.WriteLine(string.Join(",", lens));
-
-        for (var i = 0; i <= nums.Length - k; i++)
+        for (var i = 0; i < nums.Length - k + 1; i++)
         { 
             var j = i + k - 1;
-            //Console.WriteLine($"i={i} j={j} start={lens[i]} end={lens[j]}");
 
             if (lens[j] - lens[i] == k - 1)
                 result[i] = nums[j];
