@@ -5,6 +5,7 @@ public class Solution
         var len = 1;
         var prev = int.MinValue;
         var result = new int[nums.Length - k + 1];
+
         var lengths = Array.ConvertAll(nums, num =>
             len = prev == (prev = num) - 1 ? len + 1 : 1);
 
