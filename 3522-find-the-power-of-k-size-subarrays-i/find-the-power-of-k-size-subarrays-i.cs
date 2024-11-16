@@ -7,11 +7,15 @@ public class Solution
         var result = new int[nums.Length - k + 1];
         var lengths = new int[nums.Length];
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 1; i < nums.Length; i++)
         {
-            lengths[i] = len = prev + 1 == (prev = nums[i]) ? len + 1 : 1;
-        }
-        
+            if (nums[i] - nums[i - 1] == 1)            
+                lengths[i] = lengths[i - 1] + 1;
+            else
+                lengths[i] = 0;
+
+            prev = nums[i];
+        }        
 
         for (var i = 0; i <= nums.Length - k; i++)
         { 
