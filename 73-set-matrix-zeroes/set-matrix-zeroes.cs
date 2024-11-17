@@ -27,14 +27,14 @@ public class Solution
         for (var i = m - 1; i >= 0; i--)
         for (var j = n - 1; j >= 0; j--)
         {
-            if (i == 0 && firstRowHas0)
+            var setZero = false;
+            setZero |= i == 0 && firstRowHas0;            
+            setZero |= j == 0 && firstColHas0;
+            setZero |= i != 0 && matrix[i][0] == 0;
+            setZero |= j != 0 && matrix[0][j] == 0;
+
+            if (setZero)
                 matrix[i][j] = 0;
-            
-            if (j == 0 && firstColHas0)
-                matrix[i][j] = 0;
-            
-            if (i != 0 && j != 0 && (matrix[i][0] == 0 || matrix[0][j] == 0))
-                matrix[i][j] = 0;                
         }
     }
 }
