@@ -11,8 +11,8 @@ public class Solution
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            firstRowHas0 |= i == 0 && matrix[i][j] == 0;
-            firstColHas0 |= j == 0 && matrix[i][j] == 0;
+            firstRowHas0 |= i == 0 && matrix[0][j] == 0;
+            firstColHas0 |= j == 0 && matrix[i][0] == 0;
 
             if (matrix[i][j] == 0)
             {
@@ -21,20 +21,15 @@ public class Solution
             }
         }
 
-        //foreach (var row in matrix)
-          //  Console.WriteLine(string.Join(" ", row));
-
         for (var i = m - 1; i >= 0; i--)
         for (var j = n - 1; j >= 0; j--)
         {
-            var setZero = false;
-            setZero |= i == 0 && firstRowHas0;            
-            setZero |= j == 0 && firstColHas0;
-            setZero |= i != 0 && matrix[i][0] == 0;
-            setZero |= j != 0 && matrix[0][j] == 0;
-
-            if (setZero)
-                matrix[i][j] = 0;
+            var zero = false;
+            zero |= i == 0 && firstRowHas0;
+            zero |= j == 0 && firstColHas0;
+            zero |= i != 0 && matrix[i][0] == 0;
+            zero |= j != 0 && matrix[0][j] == 0;
+            matrix[i][j] = zero ? 0 : matrix[i][j];
         }
     }
 }
