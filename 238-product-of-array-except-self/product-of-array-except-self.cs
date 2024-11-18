@@ -4,16 +4,16 @@ public class Solution
     {
         var result = new int[nums.Length];
 
-        for (int i = 0, prod = 1; i < nums.Length; i++)
+        for (int prefix = 1, i = 0; i < nums.Length; i++)
         {
-            result[i] = prod;
-            prod *= nums[i];            
+            result[i] = prefix;
+            prefix *= nums[i];
         }
 
-        for (int i = nums.Length - 1, prod = 1; i >= 0; i--)
+        for (int suffix = 1, j = 1; j <= nums.Length; j++)
         {
-            result[i] *= prod;
-            prod *= nums[i];
+            result[^j] *= suffix;
+            suffix *= nums[^j];
         }
 
         return result;
