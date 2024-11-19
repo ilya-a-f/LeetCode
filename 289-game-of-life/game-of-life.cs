@@ -21,9 +21,9 @@ public class Solution
 
             var next = count switch
             {
-                < 2 or > 3 => 0,
                 2 => board[i][j],
                 3 => 1,
+                _ => 0,
             };
 
             board[i][j] |= next << 1;
