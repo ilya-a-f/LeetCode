@@ -9,8 +9,11 @@ public class Solution
         primes[0] = primes[1] = false;
 
         for (var i = 2; i * i < n; i++)
-        for (var j = i * i; primes[i] && j < n; j += i)
-            primes[j] = false;
+        {
+            if (primes[i])
+                for (var j = i * i; j < n; j += i)
+                    primes[j] = false;
+        }
 
         var count = 0;
         foreach (bool isPrime in primes)
