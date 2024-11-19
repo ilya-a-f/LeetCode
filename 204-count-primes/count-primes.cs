@@ -11,8 +11,8 @@ public class Solution
             {
                 count += 1;
 
-                for (long j = i + i; j < n; j += i)
-                    primes[(int)j] = false;
+                for (var j = i + i; j < n; j += i)
+                    primes[j] = false;
             }
         }
 
