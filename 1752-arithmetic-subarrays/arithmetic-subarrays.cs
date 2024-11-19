@@ -12,8 +12,8 @@ public class Solution
             var arr = nums[beg..end];
 
             Array.Sort(arr);
-            var diff = arr[1] - arr[0];
-            var isArithmetic = arr.Skip(1).Zip(arr).All(p => p.First - p.Second == diff);
+            //var diff = arr[1] - arr[0];
+            var isArithmetic = arr.Skip(1).Zip(arr).All(p => p.First - p.Second == arr[1] - arr[0]);
             result[i] = isArithmetic;
         }
 
