@@ -14,7 +14,7 @@ public class Solution
                 count += 1;
 
                 if (i <= limit)
-                    for (var j = i * i; j < n; j += i)
+                    for (var j = i; j < n; j += i)
                         primes[j] = false;
             }
         }
