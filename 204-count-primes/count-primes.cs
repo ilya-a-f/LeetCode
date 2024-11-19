@@ -3,9 +3,7 @@ public class Solution
     public int CountPrimes(int n)
     {
         var count = 0;
-        var limit = (int)Math.Sqrt(n);
-        var primes = new bool[n];
-        Array.Fill(primes, true);
+        var primes = new BitArray(n, true);
 
         for (var i = 2; i < n; i++)
         {
@@ -13,9 +11,11 @@ public class Solution
             {
                 count += 1;
 
-                if (i <= limit)
-                    for (var j = i; j < n; j += i)
+                if (1L * i * i < n)
+                {
+                    for (var j = i * i; j < n; j += i)
                         primes[j] = false;
+                }
             }
         }
 
