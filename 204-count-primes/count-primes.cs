@@ -3,8 +3,7 @@ public class Solution
     public int CountPrimes(int n)
     {
         var count = 0;
-        var primes = new BitArray(n);
-        primes.SetAll(true);
+        var primes = new BitArray(n, true);
 
         for (var i = 2; i < n; i++)
         {
@@ -17,6 +16,6 @@ public class Solution
             }
         }
 
-        return count;        
+        return count;
     }
 }
