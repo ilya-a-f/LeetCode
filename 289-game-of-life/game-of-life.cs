@@ -34,7 +34,7 @@ public class Solution
             board[i][j] >>= 1;
     }
 
-    static readonly IReadOnlyList<(int, int)> neighbors =
+    static readonly (int, int)[] neighbors =
     [
         (-1, -1), (-1, 0), (-1, +1),
         ( 0, -1),          ( 0, +1),
