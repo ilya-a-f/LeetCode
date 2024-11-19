@@ -9,7 +9,7 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            current += nums[i];
+            current += nums.ElementAt(i);
             current -= nums.ElementAtOrDefault(i - k);
 
             freq.TryAdd(nums[i], 0);
