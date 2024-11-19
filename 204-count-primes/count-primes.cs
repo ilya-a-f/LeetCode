@@ -12,7 +12,7 @@ public class Solution
             {
                 count += 1;
 
-                if (i <= limit)
+                if (1L * i * i < n)
                 {
                     for (var j = i * i; j < n; j += i)
                         array[j] = true;
