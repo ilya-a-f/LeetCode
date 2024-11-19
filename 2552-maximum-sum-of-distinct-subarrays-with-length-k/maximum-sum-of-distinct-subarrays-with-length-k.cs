@@ -20,7 +20,7 @@ public class Solution
             if (i - k >= 0 && --freq[nums[i - k]] == 0)
                 count -= 1;
 
-            if (i + 1 >= k && count == k && current > result)
+            if (i + 1 >= k && count == k && result < current)
                 result = current;
         }
 
