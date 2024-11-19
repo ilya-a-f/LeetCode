@@ -2,7 +2,7 @@ public class Solution
 {
     public long MaximumSubarraySum(int[] nums, int k)
     {
-        var freq = new Dictionary<int, int>();
+        var freq = new Dictionary<int, int>(k);
         var count = 0L;
         var result = 0L;
         var current = 0L;
