@@ -2,29 +2,26 @@ public class Solution
 {
     public long MaximumSubarraySum(int[] nums, int k)
     {
-        var count = 0;
+        var freq = new Dictionary<int, int>();
+        var count = 0L;
         var result = 0L;
         var current = 0L;
-        var dict = new Dictionary<int, int>();
 
         for (var i = 0; i < nums.Length; i++)
         {
             current += nums[i];
-            dict.TryAdd(nums[i], 0);
+            current -= nums.ElementAtOrDefault(i - k);
 
-            if (dict[nums[i]]++ == 0)
+            freq.TryAdd(nums[i], 0);
+
+            if (freq[nums[i]]++ == 0)
                 count += 1;
 
-            if (i - k >= 0)
-            {
-                current -= nums[i - k];
+            if (i - k >= 0 && --freq[nums[i - k]] == 0)
+                count -= 1;
 
-                if (--dict[nums[i - k]] == 0)
-                    count -= 1;
-            }
-            
-            if (i + 1 >= k && count == k)
-                result = Math.Max(result, current);
+            if (i + 1 >= k && count == k && current > result)
+                result = current;
         }
 
         return result;
