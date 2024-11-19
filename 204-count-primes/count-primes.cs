@@ -4,7 +4,8 @@ public class Solution
     {
         var count = 0;
         var limit = (int)Math.Sqrt(n);
-        var primes = new BitArray(n, true);
+        var primes = new bool[n];
+        Array.Fill(primes, true);
 
         for (var i = 2; i < n; i++)
         {
