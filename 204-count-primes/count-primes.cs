@@ -3,18 +3,18 @@ public class Solution
     public int CountPrimes(int n)
     {
         var count = 0;
-        var primes = new BitArray(n, true);
+        var array = new BitArray(n);
 
         for (var i = 2; i < n; i++)
         {
-            if (primes[i])
+            if (array[i] == false)
             {
                 count += 1;
 
                 if (1L * i * i < n)
                 {
                     for (var j = i * i; j < n; j += i)
-                        primes[j] = false;
+                        array[j] = true;
                 }
             }
         }
