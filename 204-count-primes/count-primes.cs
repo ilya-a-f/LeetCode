@@ -2,22 +2,20 @@ public class Solution
 {
     public int CountPrimes(int n)
     {
-        if (n <= 2)
-            return 0;
-
+        var count = 0;
+        var limit = (int)Math.Sqrt(n);
         var primes = new BitArray(n, true);
-        primes[0] = primes[1] = false;
 
-        for (var i = 2; i * i < n; i++)
+        for (var i = 2; i < n; i++)
         {
             if (primes[i])
-                for (var j = i * i; j < n; j += i)
-                    primes[j] = false;
-        }
+            {
+                count += 1;
 
-        var count = 0;
-        foreach (bool isPrime in primes)
-            count += isPrime ? 1 : 0;
+                for (var j = i * i; i <= limit && j < n; j += i)
+                    primes[j] = false;
+            }
+        }
 
         return count;
     }
