@@ -13,7 +13,7 @@ public class Solution
             {
                 count += 1;
 
-                for (var j = i * i; i <= limit && j < n; j += i)
+                for (var j = i + i; j < n; j += i)
                     primes[j] = false;
             }
         }
