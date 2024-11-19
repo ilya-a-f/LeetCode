@@ -3,19 +3,20 @@ public class Solution
     public int CountPrimes(int n)
     {
         var count = 0;
-        var array = new BitArray(n);
+        var primes = new BitArray(n);
+        primes.SetAll(true);
 
         for (var i = 2; i < n; i++)
         {
-            if (array[i] == false)
+            if (primes[i])
             {
                 count += 1;
 
-                for (var j = i; j < n; j += i)
-                    array[j] = true;
+                for (var j = i + i; j < n; j += i)
+                    primes[j] = false;
             }
         }
 
-        return count;
+        return count;        
     }
 }
