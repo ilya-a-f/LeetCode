@@ -2,20 +2,20 @@ public class Solution
 {
     public int CountPrimes(int n)
     {
-        var result = 0;
-        var bitArray = new BitArray(n);
-        bitArray.SetAll(true);
+        var count = 0;
+        var array = new BitArray(n);
 
         for (var i = 2; i < n; i++)
         {
-            if (bitArray[i] == true)
+            if (array[i] == false)
             {
-                result += 1;
+                count += 1;
+
                 for (var j = i; j < n; j += i)
-                    bitArray[j] = false;
+                    array[j] = true;
             }
         }
 
-        return result;                
+        return count;
     }
 }
