@@ -2,9 +2,10 @@ public class Solution
 {
     public int[] RearrangeArray(int[] nums)
     {
-        var res = new int[nums.Length];
         var pos = -2;
         var neg = -1;
+        var len = nums.Length;
+        var res = new int[len];
 
         foreach (var num in nums)
         {
