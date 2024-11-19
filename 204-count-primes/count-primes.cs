@@ -4,6 +4,7 @@ public class Solution
     {
         var count = 0;
         var array = new BitArray(n);
+        var limit = Math.Sqrt(n);
 
         for (var i = 2; i < n; i++)
         {
@@ -11,7 +12,7 @@ public class Solution
             {
                 count += 1;
 
-                if (1L * i * i < n)
+                if (i <= limit)
                 {
                     for (var j = i * i; j < n; j += i)
                         array[j] = true;
