@@ -12,11 +12,13 @@ public class Solution
 
             foreach (var (r, c) in neighbors)
             {
-                if (i + r >= 0 && i + r < m &&
-                    j + c >= 0 && j + c < n)
-                    count += board[i + r][j + c] & 1;
+                var row = i + r;
+                var col = j + c;
+
+                if (row >= 0 && row < m && col >= 0 && col < n)
+                    count += board[row][col] & 1;
             }
-            
+
             var next = count switch
             {
                 < 2 or > 3 => 0,
@@ -32,7 +34,7 @@ public class Solution
             board[i][j] >>= 1;
     }
 
-    static readonly (int, int)[] neighbors =
+    static readonly IReadOnlyList<(int, int)> neighbors =
     [
         (-1, -1), (-1, 0), (-1, +1),
         ( 0, -1),          ( 0, +1),
