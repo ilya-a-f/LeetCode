@@ -11,7 +11,7 @@ public class Solution
             {
                 count += 1;
 
-                for (long j = 1L * i * i; j < n; j += i)
+                for (long j = i + i; j < n; j += i)
                     primes[(int)j] = false;
             }
         }
