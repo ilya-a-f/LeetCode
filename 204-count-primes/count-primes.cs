@@ -4,7 +4,6 @@ public class Solution
     {
         var count = 0;
         var array = new BitArray(n);
-        var limit = (int)Math.Sqrt(n);
 
         for (var i = 2; i < n; i++)
         {
