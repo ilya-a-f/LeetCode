@@ -5,18 +5,17 @@ public class Solution
     private IEnumerable<string> Generate(int n)
     {
         if (n == 0)
-            return [string.Empty];
-
-        var result = new List<string>();
+        {
+            yield return string.Empty;
+            yield break;
+        }
 
         foreach (var str in ValidStrings(n - 1))
         {
-            result.Add(str + '1');
+            yield return str + '1';
 
             if (str.Length == 0 || str[^1] == '1')
-                result.Add(str + '0');
+                yield return str + '0';
         }
-
-        return result;
     }
 }
