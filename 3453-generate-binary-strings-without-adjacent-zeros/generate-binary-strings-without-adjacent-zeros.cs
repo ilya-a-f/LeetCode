@@ -14,7 +14,7 @@ public class Solution
         {
             yield return str + '1';
 
-            if (str.Length == 0 || str[^1] == '1')
+            if (!str.EndsWith('0'))
                 yield return str + '0';
         }
     }
