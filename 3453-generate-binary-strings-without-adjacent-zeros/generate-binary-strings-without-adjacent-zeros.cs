@@ -1,6 +1,8 @@
 public class Solution
 {
-    public IList<string> ValidStrings(int n)
+    public IList<string> ValidStrings(int n) => Generate(n).ToList();
+
+    private IEnumerable<string> Generate(int n)
     {
         if (n == 0)
             return [string.Empty];
