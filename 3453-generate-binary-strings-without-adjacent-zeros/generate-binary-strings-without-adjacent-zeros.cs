@@ -10,7 +10,7 @@ public class Solution
             yield break;
         }
 
-        foreach (var str in ValidStrings(n - 1))
+        foreach (var str in Generate(n - 1))
         {
             yield return str + '1';
 
