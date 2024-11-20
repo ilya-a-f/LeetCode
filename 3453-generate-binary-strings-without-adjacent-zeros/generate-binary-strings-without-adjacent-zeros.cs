@@ -2,22 +2,17 @@ public class Solution
 {
     public IList<string> ValidStrings(int n)
     {
+        if (n == 0)
+            return [string.Empty];
+
         var result = new List<string>();
-        result.AddRange(["0", "1"]);
 
-        for (var i = 1; i < n; i++)
+        foreach (var str in ValidStrings(n - 1))
         {
-            var next = new List<string>();
+            result.Add(str + '1');
 
-            foreach (var str in result)
-            {
-                next.Add(str + '1');
-
-                if (str[^1] != '0')
-                    next.Add(str + '0');
-            }
-
-            result = next;
+            if (str.Length == 0 || str[^1] == '1')
+                result.Add(str + '0');
         }
 
         return result;
