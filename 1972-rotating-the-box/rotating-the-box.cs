@@ -9,23 +9,25 @@ public class Solution
         // rotation
         for (var row = 0; row < rows; row++)
         for (var col = 0; col < cols; col++)
+        {
             result[col][rows - row - 1] = box[row][col];
+        }
 
         (rows, cols) = (cols, rows);
 
         // gravity
         for (int col = 0; col < cols; col++)
-        for (int row = 1, i = 0; row <= rows; row++)
+        for (int row = 1, p = 0; row <= rows; row++)
         {
             switch (result[^row][col])
             {
                 case '#':
                     result[^row][col] = '.';
-                    result[^++i][col] = '#';
+                    result[^++p][col] = '#';
                     break;
 
                 case '*':
-                    i = row;
+                    p = row;
                     break;
 
                 case '.':
