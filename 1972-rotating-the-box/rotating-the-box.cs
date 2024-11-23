@@ -33,8 +33,8 @@ public class Solution
                     i = row;
                     break;
 
-                //case '.':
-                //    break;
+                case '.':
+                    break;
             }
         }
 
