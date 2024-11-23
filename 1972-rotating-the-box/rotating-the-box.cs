@@ -11,9 +11,11 @@ public class Solution
         for (var col = 0; col < cols; col++)
             result[col][rows - row - 1] = box[row][col];
 
+        (rows, cols) = (cols, rows);
+
         // gravity
-        for (int col = 0; col < rows; col++)
-        for (int row = 1, i = 0; row <= cols; row++)
+        for (int col = 0; col < cols; col++)
+        for (int row = 1, i = 0; row <= rows; row++)
         {
             switch (result[^row][col])
             {
