@@ -6,16 +6,11 @@ public class Solution
         var cols = box[0].Length;
         var result = Array.ConvertAll(new char[cols], _ => new char[rows]);
 
-        // transpose
+        // rotation
         for (var row = 0; row < rows; row++)
         for (var col = 0; col < cols; col++)
-            result[col][row] = box[row][col];
+            result[col][rows - row - 1] = box[row][col];
 
-        // reverse
-        foreach (var row in result)
-            Array.Reverse(row);
-        
-        // rotation
         (rows, cols) = (cols, rows);
 
         // gravity
