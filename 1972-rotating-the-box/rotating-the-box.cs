@@ -6,20 +6,24 @@ public class Solution
         var n = box[0].Length;
         var result = Array.ConvertAll(new char[n], _ => new char[m]);
 
-        // rotation
+        // transpose
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
-            result[col][m - row - 1] = box[row][col];
+            result[col][row] = box[row][col];
+        
+        // reverse
+        foreach (var row in result)
+            Array.Reverse(row);
 
         // gravity
-        for (var col = 0; col < m; col++)
-        for (int row = n - 1, i = n; row >= 0; row--)
+        for (int col = 0; col < m; col++)
+        for (int row = 1, i = 0; row <= n; row++)
         {
-            switch (result[row][col])
+            switch (result[^row][col])
             {
                 case '#':
-                    result[row][col] = '.';
-                    result[--i][col] = '#';
+                    result[^row][col] = '.';
+                    result[^++i][col] = '#';
                     break;
 
                 case '*':
