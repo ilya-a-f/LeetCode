@@ -2,22 +2,25 @@ public class Solution
 {
     public char[][] RotateTheBox(char[][] box)
     {
-        var m = box.Length;
-        var n = box[0].Length;
-        var result = Array.ConvertAll(new char[n], _ => new char[m]);
+        var rows = box.Length;
+        var cols = box[0].Length;
+        var result = Array.ConvertAll(new char[cols], _ => new char[rows]);
 
         // transpose
-        for (var row = 0; row < m; row++)
-        for (var col = 0; col < n; col++)
+        for (var row = 0; row < rows; row++)
+        for (var col = 0; col < cols; col++)
             result[col][row] = box[row][col];
-        
+
         // reverse
         foreach (var row in result)
             Array.Reverse(row);
+        
+        // rotation
+        (rows, cols) = (cols, rows);
 
         // gravity
-        for (int col = 0; col < m; col++)
-        for (int row = 1, i = 0; row <= n; row++)
+        for (int col = 0; col < cols; col++)
+        for (int row = 1, i = 0; row <= rows; row++)
         {
             switch (result[^row][col])
             {
@@ -30,8 +33,8 @@ public class Solution
                     i = row;
                     break;
 
-                case '.':
-                    break;
+                //case '.':
+                //    break;
             }
         }
 
