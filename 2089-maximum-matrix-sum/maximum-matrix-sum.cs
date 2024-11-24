@@ -2,21 +2,21 @@ public class Solution
 {
     public long MaxMatrixSum(int[][] matrix)
     {
-        var result = 0L;
-        var count = 0;
+        var neg = 0;
+        var res = 0L;
         var min = int.MaxValue;
 
         foreach (var row in matrix)
-        foreach (var elem in row)
+        foreach (var num in row)
         {
-            result += Math.Abs(elem);
-            count += int.IsNegative(elem) ? 1 : 0;
-            min = Math.Min(min, Math.Abs(elem));
+            res += Math.Abs(num);
+            neg += int.IsNegative(num) ? 1 : 0;
+            min = Math.Min(min, Math.Abs(num));
         }
 
-        if (int.IsOddInteger(count))
-            result -= 2 * min;
+        if (int.IsOddInteger(neg))
+            res -= 2 * min;
 
-        return result;
+        return res;
     }
 }
