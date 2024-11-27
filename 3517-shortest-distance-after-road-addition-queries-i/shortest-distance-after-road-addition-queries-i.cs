@@ -16,9 +16,9 @@ public class Solution
         int ShortestDistance()
         {
             var queue = new Queue<(int, int)>();
-            var visited = new HashSet<int>();
+            var visited = new bool[n];
             queue.Enqueue((0, 0));
-            visited.Add(0);
+            //visited.Add(0);
 
             while (queue.Any())
             {
@@ -29,8 +29,11 @@ public class Solution
                     if (to == n - 1)
                         return distance + 1;
 
-                    if (visited.Add(to))
+                    if (!visited[to])
+                    {
+                        visited[to] = true;
                         queue.Enqueue((to, distance + 1));
+                    }
                 }
             }
 
