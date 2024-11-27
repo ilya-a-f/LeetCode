@@ -3,6 +3,7 @@ public class Solution
     public int[] ShortestDistanceAfterQueries(int n, int[][] queries)
     {
         var roads = new Dictionary<int, List<int>>();
+        var visited = new bool[n];
 
         for (var i = 0; i < n - 1; i++)
             roads[i] = new List<int>([i + 1]);
@@ -15,8 +16,8 @@ public class Solution
 
         int ShortestDistance()
         {
-            Span<bool> visited = stackalloc bool[n];
             var queue = new Queue<int>([0]);
+            Array.Fill(visited, false);
 
             for (var distance = 0; queue.Any(); distance++)
             {
