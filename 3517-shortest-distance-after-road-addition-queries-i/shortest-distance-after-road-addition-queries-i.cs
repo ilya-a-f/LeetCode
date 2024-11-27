@@ -18,16 +18,16 @@ public class Solution
             var queue = new Queue<(int, int)>();
             Span<bool> visited = stackalloc bool[n];
             queue.Enqueue((0, 0));
-            //visited.Add(0);
 
             while (queue.Any())
             {
                 var (from, distance) = queue.Dequeue();
+                if (from == n - 1)
+                    return distance;
                 
                 foreach (var to in roads[from])
                 {
-                    if (to == n - 1)
-                        return distance + 1;
+
 
                     if (!visited[to])
                     {
