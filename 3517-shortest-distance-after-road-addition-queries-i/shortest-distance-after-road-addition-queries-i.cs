@@ -7,7 +7,7 @@ public class Solution
         var roads = new Dictionary<int, List<int>>();
 
         for (var i = 0; i < n - 1; i++)
-            roads[i] = new List<int>([i + 1]);
+            roads[i] = [i + 1];
 
         return Array.ConvertAll(queries, q =>
         {
@@ -19,10 +19,9 @@ public class Solution
         {
             queue.Clear();
             queue.Enqueue(0);
-            Array.Fill(visit, false);
-            //Span<bool> visit = stackalloc bool[n];
+            Array.Clear(visit);
 
-            for (var distance = 0; queue.Any(); distance++)
+            for (var distance = 1; queue.Any(); distance++)
             {
                 for (var i = queue.Count; i > 0; i--)
                 {
@@ -31,7 +30,7 @@ public class Solution
                     foreach (var to in roads[from])
                     {
                         if (to == n - 1)
-                            return distance + 1;
+                            return distance;
 
                         if (!visit[to])
                         {
