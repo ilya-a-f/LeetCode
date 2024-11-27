@@ -6,7 +6,7 @@ public class Solution
 
         for (var i = 0; i < n - 1; i++)
             roads[i] = new List<int>([i + 1]);
-        
+
         return Array.ConvertAll(queries, q =>
         {
             roads[q[0]].Add(q[1]);
@@ -14,7 +14,7 @@ public class Solution
         });
 
         int ShortestDistance()
-        {            
+        {
             var visited = new bool[n];
             var queue = new Queue<int>([0]);
 
