@@ -23,13 +23,17 @@ public class Solution
             while (queue.Any())
             {
                 var (from, distance) = queue.Dequeue();
-                if (from == n - 1)
-                    return distance;
                 
                 foreach (var to in roads[from])
+                {
+                    if (to == n - 1)
+                        return distance + 1;
+
                     if (visited.Add(to))
                         queue.Enqueue((to, distance + 1));
+                }
             }
+
 
             throw new Exception("Unreachable code");
         }
