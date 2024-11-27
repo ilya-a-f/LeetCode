@@ -26,14 +26,15 @@ public class Solution
                 for (var i = queue.Count; i > 0; i--)
                 {
                     var from = queue.Dequeue();
-                
+
                     foreach (var to in roads[from])
                     {
                         if (to == n - 1)
                             return distance + 1;
 
-                        if (!visit[to] && (visit[to] = true))
+                        if (!visit[to])
                         {
+                            visit[to] = true;
                             queue.Enqueue(to);
                         }
                     }
