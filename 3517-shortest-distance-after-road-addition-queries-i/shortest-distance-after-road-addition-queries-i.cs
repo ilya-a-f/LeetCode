@@ -16,7 +16,7 @@ public class Solution
         int ShortestDistance()
         {
             var queue = new Queue<(int, int)>();
-            var visited = new bool[n];
+            Span<bool> visited = stackalloc bool[n];
             queue.Enqueue((0, 0));
             //visited.Add(0);
 
