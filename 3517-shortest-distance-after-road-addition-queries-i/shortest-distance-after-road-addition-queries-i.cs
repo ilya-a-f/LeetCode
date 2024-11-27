@@ -19,8 +19,8 @@ public class Solution
         {
             queue.Clear();
             queue.Enqueue(0);
-            //Array.Fill(visit, false);
-            Span<bool> visit = stackalloc bool[n];
+            Array.Fill(visit, false);
+            //Span<bool> visit = stackalloc bool[n];
 
             for (var distance = 0; queue.Any(); distance++)
             {
