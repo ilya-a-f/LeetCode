@@ -14,29 +14,28 @@ public class Solution
         });
 
         int ShortestDistance()
-        {
-            var queue = new Queue<(int, int)>();
-            Span<bool> visited = stackalloc bool[n];
-            queue.Enqueue((0, 0));
+        {            
+            var visited = new bool[n];
+            var queue = new Queue<int>([0]);
 
-            while (queue.Any())
+            for (var distance = 0; queue.Any(); distance++)
             {
-                var (from, distance) = queue.Dequeue();
-                if (from == n - 1)
-                    return distance;
-                
-                foreach (var to in roads[from])
+                for (var i = queue.Count; i > 0; i--)
                 {
-
-
-                    if (!visited[to])
+                    var from = queue.Dequeue();
+                    if (from == n - 1)
+                        return distance;
+                
+                    foreach (var to in roads[from])
                     {
-                        visited[to] = true;
-                        queue.Enqueue((to, distance + 1));
+                        if (!visited[to])
+                        {
+                            visited[to] = true;
+                            queue.Enqueue(to);
+                        }
                     }
                 }
             }
-
 
             throw new Exception("Unreachable code");
         }
