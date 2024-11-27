@@ -32,9 +32,8 @@ public class Solution
                         if (to == n - 1)
                             return distance + 1;
 
-                        if (!visit[to])
+                        if (!visit[to] && (visit[to] = true))
                         {
-                            visit[to] = true;
                             queue.Enqueue(to);
                         }
                     }
