@@ -2,8 +2,9 @@ public class Solution
 {
     public int[] ShortestDistanceAfterQueries(int n, int[][] queries)
     {
+        var visit = new bool[n];
+        var queue = new Queue<int>(n);
         var roads = new Dictionary<int, List<int>>();
-        var visited = new bool[n];
 
         for (var i = 0; i < n - 1; i++)
             roads[i] = new List<int>([i + 1]);
@@ -16,8 +17,9 @@ public class Solution
 
         int ShortestDistance()
         {
-            var queue = new Queue<int>([0]);
-            Array.Fill(visited, false);
+            queue.Clear();
+            queue.Enqueue(0);
+            Array.Fill(visit, false);
 
             for (var distance = 0; queue.Any(); distance++)
             {
@@ -29,9 +31,9 @@ public class Solution
                 
                     foreach (var to in roads[from])
                     {
-                        if (!visited[to])
+                        if (!visit[to])
                         {
-                            visited[to] = true;
+                            visit[to] = true;
                             queue.Enqueue(to);
                         }
                     }
