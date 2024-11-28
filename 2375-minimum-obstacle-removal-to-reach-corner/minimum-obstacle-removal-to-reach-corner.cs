@@ -8,7 +8,8 @@ public class Solution
 
         for (var i = 0; i < m; i++)
         {
-            minimum[i] = [..Enumerable.Repeat(int.MaxValue, n)];
+            minimum[i] = new int[n];
+            Array.Fill(minimum[i], int.MaxValue);
         }
 
         var queue = new Queue<(int, int)>();
