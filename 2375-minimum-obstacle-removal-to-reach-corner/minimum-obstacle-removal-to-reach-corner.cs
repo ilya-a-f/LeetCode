@@ -4,16 +4,12 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var removed = new int[m][];
+
         var queue = new Queue<(int, int)>();
         queue.Enqueue((0, 0));
 
-        foreach (ref var row in removed.AsSpan())
-        {
-            row = new int[n];
-            Array.Fill(row, int.MaxValue);
-        }
-        
+        var removed = Array.ConvertAll(grid, _ => new int[n]);
+        Array.ForEach(removed, row => Array.Fill(row, int.MaxValue));
         removed[0][0] = 0;
 
         while (queue.Any())
