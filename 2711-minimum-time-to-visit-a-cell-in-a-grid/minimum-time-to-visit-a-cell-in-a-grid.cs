@@ -28,11 +28,10 @@ public class Solution
             {
                 var nr = r + dr;
                 var nc = c + dc;
+                var time = minimum[r][c] + 1;
 
                 if (nr >= 0 && nr < m && nc >= 0 && nc < n)
                 {
-                    var time = minimum[r][c] + 1;
-
                     if (grid[nr][nc] > time)
                     {
                         var idle = grid[nr][nc] - time;
