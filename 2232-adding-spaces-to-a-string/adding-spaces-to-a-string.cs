@@ -12,7 +12,7 @@ public class Solution
                 result.Append(' ');
                 j += 1;
             }
-            
+
             result.Append(s[i]);
         }
 
