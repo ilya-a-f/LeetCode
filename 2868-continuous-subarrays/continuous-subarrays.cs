@@ -15,7 +15,7 @@ public class Solution
             if (freq[nums[right]]++ == 0)
                 sorted.Add(nums[right]);
 
-            while (sorted.Count >= 2 && sorted.Max - sorted.Min > 2)
+            while (sorted.Max - sorted.Min > 2)
             {
                 if (--freq[nums[left]] == 0)
                     sorted.Remove(nums[left]);
