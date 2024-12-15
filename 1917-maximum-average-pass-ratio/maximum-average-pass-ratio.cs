@@ -4,7 +4,7 @@ public class Solution
     {
         public double Ratio => Pass / Total;
         public double Priority => Pass / Total - (Pass + 1) / (Total + 1);
-        public void AddExtraStudent() { Pass++; Total++; }
+        public void AddExtraStudent() { Pass += 1; Total += 1; }
     }
 
     public double MaxAverageRatio(int[][] classes, int extraStudents)
