@@ -1,9 +1,9 @@
 public class Solution
 {
-    record struct Class(int Pass, int Total)
+    record struct Class(double Pass, double Total)
     {
-        public double Ratio => 1d * Pass / Total;
-        public double Priority => 1d * Pass / Total - 1d * (Pass + 1) / (Total + 1);
+        public double Ratio => Pass / Total;
+        public double Priority => Pass / Total - (Pass + 1) / (Total + 1);
         public void AddExtraStudent() { Pass++; Total++; }
     }
 
