@@ -1,6 +1,6 @@
 public class Solution
 {
-    record struct Class(int Pass, int Total)
+    record struct Class(double Pass, double Total)
     {
         public double Ratio => (double)Pass / Total;
         public double ExtraRatio => (double)(Pass + 1) / (Total + 1);
