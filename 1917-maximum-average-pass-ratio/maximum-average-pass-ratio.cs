@@ -9,7 +9,7 @@ public class Solution
 
     public double MaxAverageRatio(int[][] classes, int extraStudents)
     {
-        var queue = new PriorityQueue<Class, double>();
+        var queue = new PriorityQueue<Class, double>(classes.Length);
 
         foreach (var c in classes)
         {
