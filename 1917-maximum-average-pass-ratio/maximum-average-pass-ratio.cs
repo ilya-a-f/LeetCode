@@ -11,17 +11,20 @@ public class Solution
     {
         var queue = new PriorityQueue<Class, double>();
 
-        foreach (var cls in classes)
+        foreach (var c in classes)
         {
-            var elem = new Class(cls[0], cls[1]);
-            queue.Enqueue(elem, elem.Priority);
+            if (c is [var pass, var total])
+            {
+                var clazz = new Class(pass, total);
+                queue.Enqueue(clazz, clazz.Priority);
+            }
         }
 
         while (extraStudents --> 0)
         {
-            var cls = queue.Dequeue();
-            cls.AddExtraStudent();
-            queue.Enqueue(cls, cls.Priority);
+            var clazz = queue.Dequeue();
+            clazz.AddExtraStudent();
+            queue.Enqueue(clazz, clazz.Priority);
         }
 
         return queue.UnorderedItems.Average(item => item.Element.Ratio);
