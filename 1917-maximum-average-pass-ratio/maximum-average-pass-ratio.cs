@@ -3,7 +3,8 @@ public class Solution
     record struct Class(int Pass, int Total)
     {
         public double Ratio => (double)Pass / Total;
-        public double Priority => (double)Pass / Total - (double)(Pass + 1) / (Total + 1);
+        public double NextRation => (double)(Pass + 1) / (Total + 1);
+        public double Priority => Ratio - NextRation;
         public void AddExtraStudent() { Pass++; Total++; }
     }
 
