@@ -2,11 +2,10 @@ public class Solution
 {
     public int[] FindRightInterval(int[][] intervals)
     {
-        var n = intervals.Length;
-        var indices = new int[n];
-        var starts = new int[n];
+        var starts = new int[intervals.Length];
+        var indices = new int[intervals.Length];
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < intervals.Length; i++)
         {
             indices[i] = i;
             starts[i] = intervals[i][0];
