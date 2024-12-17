@@ -2,8 +2,16 @@ public class Solution
 {
     public int[] FindRightInterval(int[][] intervals)
     {
-        var starts = intervals.Select(interval => interval[0]).ToArray();
-        var indices = Enumerable.Range(0, intervals.Length).ToArray();
+        var n = intervals.Length;
+        var indices = new int[n];
+        var starts = new int[n];
+
+        for (var i = 0; i < n; i++)
+        {
+            indices[i] = i;
+            starts[i] = intervals[i][0];
+        }
+
         Array.Sort(starts, indices);
 
         return Array.ConvertAll(intervals, interval =>
