@@ -8,10 +8,13 @@ public class Solution
 
         return Array.ConvertAll(intervals, interval =>
         {
-            var end = interval[1];
-            var i = Array.BinarySearch(starts, end);
-            i = i < 0 ? ~i : i;
-            return i < indices.Length ? indices[i] : -1;
+            var at = Array.BinarySearch(starts, interval[1]) switch
+            {
+                var i when i < 0 => ~i,
+                var i when i >= 0 => i,
+            };
+
+            return at < indices.Length ? indices[at] : -1;
         });
     }
 }
