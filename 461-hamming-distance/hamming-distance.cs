@@ -4,7 +4,7 @@ public class Solution
     {
         if (x == 0 && y == 0)
             return dist;
-        else if (int.IsEvenInteger(x) == int.IsEvenInteger(y))
+        else if (x % 2 == y % 2)
             return HammingDistance(x >>> 1, y >>> 1, dist);
         else
             return HammingDistance(x >>> 1, y >>> 1, dist + 1);
