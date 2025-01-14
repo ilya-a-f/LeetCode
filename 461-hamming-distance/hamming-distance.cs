@@ -1,9 +1,10 @@
 public class Solution
 {
-    public int HammingDistance(int x, int y)
-    {
-        var result = 0;
-        for (var d = x ^ y; d > 0; result++, d &= d - 1);
-        return result;
-    }
+    public int HammingDistance(int x, int y, int dist = 0) =>
+        x == 0 && y == 0 ? dist : (x & 1, y & 1) switch
+        {
+            (1, 0) => HammingDistance(x >>> 1, y >>> 1, dist + 1),
+            (0, 1) => HammingDistance(x >>> 1, y >>> 1, dist + 1),
+                 _ => HammingDistance(x >>> 1, y >>> 1, dist),
+        };
 }
