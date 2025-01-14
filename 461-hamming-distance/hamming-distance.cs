@@ -1,11 +1,5 @@
 public class Solution
 {
-    public int HammingDistance(int x, int y, int dist = 0)
-    {
-        if (x == 0 && y == 0)
-            return dist;
-
-        var diff = (x & 1) ^ (y & 1);
-        return HammingDistance(x >>> 1, y >>> 1, dist + diff);
-    }
+    public int HammingDistance(int x, int y) => (x | y) == 0 ? 0 :
+        HammingDistance(x >>> 1, y >>> 1) + ((x & 1) ^ (y & 1));
 }
