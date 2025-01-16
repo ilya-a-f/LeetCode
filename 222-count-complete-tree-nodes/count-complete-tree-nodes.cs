@@ -20,15 +20,11 @@ public class Solution
         bool CheckCount(int count)
         {
             var node = root;
-            var path = Convert.ToString(count, 2);
+            var mask = 1 << int.Log2(count);
 
-            for (var i = 1; i < path.Length; i++)
+            while ((mask >>>= 1) != 0)
             {
-                node = path[i] switch
-                {
-                    '0' => node?.left,
-                    '1' => node?.right,
-                };
+                node = (count & mask) != 0 ? node?.right : node?.left;
             }
 
             return node != null;
