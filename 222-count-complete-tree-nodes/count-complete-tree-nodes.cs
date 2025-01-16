@@ -2,20 +2,20 @@ public class Solution
 {
     public int CountNodes(TreeNode root)
     {
-        var lo = 0;
-        var hi = int.MaxValue;
+        var min = 0;
+        var max = int.MaxValue;
 
-        while (lo <= hi)
+        while (min <= max)
         {
-            var mid = lo + (hi - lo) / 2;
+            var mid = min + (max - min) / 2;
 
             if (CheckCount(root, mid))
-                lo = mid + 1;
+                min = mid + 1;
             else
-                hi = mid - 1;
+                max = mid - 1;
         }
 
-        return hi;
+        return max;
     }
 
     private bool CheckCount(TreeNode node, int count)
