@@ -22,9 +22,9 @@ public class Solution
             var node = root;
             var path = Convert.ToString(count, 2);
 
-            foreach (var dir in path.Skip(1))
+            for (var i = 1; i < path.Length; i++)
             {
-                node = dir switch
+                node = path[i] switch
                 {
                     '0' => node?.left,
                     '1' => node?.right,
