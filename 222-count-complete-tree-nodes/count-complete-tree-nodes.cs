@@ -22,9 +22,13 @@ public class Solution
             var node = root;
             var mask = 1 << int.Log2(count);
 
-            while ((mask >>>= 1) != 0)
+            while ((mask >>>= 1) != 0 && node != null)
             {
-                node = (count & mask) != 0 ? node?.right : node?.left;
+                node = (count & mask) switch
+                {
+                    0 => node.left,
+                    _ => node.right,
+                };
             }
 
             return node != null;
