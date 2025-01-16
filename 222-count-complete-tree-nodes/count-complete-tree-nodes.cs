@@ -2,35 +2,36 @@ public class Solution
 {
     public int CountNodes(TreeNode root)
     {
-        var min = 1;
-        var max = int.MaxValue;
-        var dummy = new TreeNode(int.MinValue, null, root);
+        var lo = 1;
+        var hi = int.MaxValue;
 
-        while (min < max)
+        while (lo <= hi)
         {
-            var mid = min + (max - min) / 2;
-            var path = Convert.ToString(mid, 2);
+            var mid = lo + (hi - lo) / 2;
 
-            if (CheckNodeExists(dummy, path))
-                min = mid + 1;
+            if (CheckCount(mid))
+                lo = mid + 1;
             else
-                max = mid;
+                hi = mid - 1;
         }
 
-        return min - 1;
-    }
+        return hi;
 
-    public bool CheckNodeExists(TreeNode node, ReadOnlySpan<char> path)
-    {
-        for (var i = 0; i < path.Length && node != null; i++)
+        bool CheckCount(int count)
         {
-            node = path[i] switch
-            {
-                '0' => node.left,
-                '1' => node.right,
-            };
-        }
+            var node = root;
+            var path = Convert.ToString(count, 2);
 
-        return node != null;
+            foreach (var dir in path.Skip(1))
+            {
+                node = dir switch
+                {
+                    '0' => node?.left,
+                    '1' => node?.right,
+                };
+            }
+
+            return node != null;
+        }
     }
 }
