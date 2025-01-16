@@ -22,7 +22,7 @@ public class Solution
     {
         var mask = 1 << int.Log2(count);
 
-        while ((mask >>>= 1) != 0 && node != null)
+        while (node != null && (mask >>>= 1) != 0)
         {
             node = (count & mask) switch
             {
@@ -31,6 +31,6 @@ public class Solution
             };
         }
 
-        return count == 0 || node != null;
+        return node != null || count == 0;
     }
 }
