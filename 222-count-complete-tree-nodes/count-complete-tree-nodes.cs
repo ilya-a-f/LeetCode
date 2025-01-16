@@ -22,11 +22,15 @@ public class Solution
 
     public bool CheckNodeExists(TreeNode node, ReadOnlySpan<char> path)
     {
-        return node != null && path switch
+        for (var i = 0; i < path.Length && node != null; i++)
         {
-            [       ] => true,
-            ['0', ..] => CheckNodeExists(node.left, path[1..]),
-            ['1', ..] => CheckNodeExists(node.right, path[1..]),
-        };
+            node = path[i] switch
+            {
+                '0' => node.left,
+                '1' => node.right,
+            };
+        }
+
+        return node != null;
     }
 }
