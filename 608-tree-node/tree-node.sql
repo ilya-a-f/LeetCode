@@ -8,7 +8,7 @@ select
 from [Tree] as t
 outer apply
 (
-    select top 1 1 as p_id
+    select top 1 p_id
     from [Tree]
     where p_id = t.id
 ) c
