@@ -4,9 +4,9 @@ select
         when t.p_id is null then 'Root'
         when exists
         (
-            select c.id
-            from [Tree] as c
-            where c.p_id = t.id
+            select 1
+            from [Tree]
+            where p_id = t.id
         ) then 'Inner'
         else 'Leaf'
     end as [type]
