@@ -8,12 +8,7 @@ select
 from [Tree] as t
 outer apply
 (
-    select case when exists 
-    (
-        select id
-        from [Tree]
-        where p_id = t.id
-    )
-    then 1 else null end as id
-
+    select top 1 c.id
+    from [Tree] as c
+    where c.p_id = t.id
 ) child
