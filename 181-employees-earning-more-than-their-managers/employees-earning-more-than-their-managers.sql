@@ -1,6 +1,11 @@
 select
     e.name as [Employee]
 from [Employee] e
-    inner join [Employee] m on
+where exists
+(
+    select 1
+    from [Employee] m
+    where
         e.managerId = m.id and
         e.salary > m.salary
+)
