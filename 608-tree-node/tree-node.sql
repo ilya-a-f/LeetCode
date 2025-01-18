@@ -6,9 +6,7 @@ select
         else 'Inner'
     end as [type]
 from [Tree] as t
-outer apply
-(
-    select top 1 p_id
-    from [Tree]
-    where p_id = t.id
-) c
+    left join
+    (
+        select distinct p_id from [Tree]
+    ) c on t.id = c.p_id
