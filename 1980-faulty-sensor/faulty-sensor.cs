@@ -1,17 +1,19 @@
 public class Solution
 {
-    public int BadSensor(Span<int> sensor1, Span<int> sensor2)
+    public int BadSensor(int[] sensor1, int[] sensor2)
     {
-        var i = sensor1.CommonPrefixLength(sensor2);
-        var n = sensor1.Length - 1;
-
-        if (i > n)
+        var i = sensor1.AsSpan().CommonPrefixLength(sensor2);
+        if (i == sensor1.Length)
             return -1;
 
-        
+        var s1 = true;
+        var s2 = true;
 
-        var s1 = sensor1[i..n].SequenceEqual(sensor2[(i + 1)..]);
-        var s2 = sensor2[i..n].SequenceEqual(sensor1[(i + 1)..]);
+        for (; i + 1 < sensor1.Length; i++)
+        {
+            s1 &= sensor1[i] == sensor2[i + 1];
+            s2 &= sensor2[i] == sensor1[i + 1];
+        }
 
         return (s1, s2) switch
         {
