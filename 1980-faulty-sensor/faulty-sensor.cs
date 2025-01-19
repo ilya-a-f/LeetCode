@@ -8,6 +8,8 @@ public class Solution
         if (i > n)
             return -1;
 
+        
+
         var s1 = sensor1[i..n].SequenceEqual(sensor2[(i + 1)..]);
         var s2 = sensor2[i..n].SequenceEqual(sensor1[(i + 1)..]);
 
