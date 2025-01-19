@@ -19,8 +19,9 @@ public class Solution
 
         while (n > 0)
         {
-            (n, var digit) = int.DivRem(n, 10);
-            if (!(digits[digit] ^= true))
+            (n, var d) = int.DivRem(n, 10);
+
+            if (!(digits[d] ^= true))
                 return false;
         }
 
