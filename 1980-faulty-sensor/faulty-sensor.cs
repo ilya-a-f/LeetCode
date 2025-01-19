@@ -14,6 +14,9 @@ public class Solution
             var s1 = sensor1[i - 1] == sensor2[i];
             var s2 = sensor2[i - 1] == sensor1[i];
 
+            if (!s1 && !s2)
+                return 3;
+
             if (s1 && !s2)
                 return 1;
             
