@@ -14,14 +14,13 @@ public class Solution
             var s1 = sensor1[i - 1] == sensor2[i];
             var s2 = sensor2[i - 1] == sensor1[i];
 
-            if (!s1 && !s2)
-                return 3;
-
-            if (s1 && !s2)
-                return 1;
-            
-            if (s2 && !s1)
-                return 2;
+            switch (s1, s2)
+            {
+                case (true, true): continue;
+                case (true, false): return 1;
+                case (false, true): return 2;
+                case (false, false): throw new Exception("Invalid data");
+            }
         }
 
         return -1;
