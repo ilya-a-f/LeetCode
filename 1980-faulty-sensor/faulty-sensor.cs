@@ -19,7 +19,7 @@ public class Solution
                 case (true, true): continue;
                 case (true, false): return 1;
                 case (false, true): return 2;
-                case (false, false): throw new Exception("Invalid data");
+                case (false, false): throw new Exception("Invalid input");
             }
         }
 
