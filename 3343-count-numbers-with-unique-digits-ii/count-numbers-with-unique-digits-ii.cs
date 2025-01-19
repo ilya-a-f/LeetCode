@@ -2,27 +2,27 @@ public class Solution
 {
     public int NumberCount(int a, int b)
     {
-        var result = 0;
+        var count = 0;
 
-        for (var i = a; i <= b; i++)
+        for (var n = a; n <= b; n++)
         {
-            if (HaveUniqueDigits(i))
-                result += 1;
+            if (HaveUniqueDigits(n))
+                count += 1;
         }
 
-        return result;
+        return count;
     }
 
     public bool HaveUniqueDigits(int n)
     {
-        var digits = 0;
+        Span<bool> digits = stackalloc bool[10];
 
         while (n > 0)
         {
             (n, var digit) = int.DivRem(n, 10);
 
-            if ((digits & 1 << digit) == 0)
-                digits |= 1 << digit;
+            if (digits[digit] == false)
+                digits[digit] = true;
             else
                 return false;
         }
