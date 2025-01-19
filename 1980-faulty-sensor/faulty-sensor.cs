@@ -2,8 +2,8 @@ public class Solution
 {
     public int BadSensor(int[] sensor1, int[] sensor2)
     {
-        int i = 0;
-        
+        var i = 0;
+
         while (i < sensor1.Length && sensor1[i] == sensor2[i])
         {
             i += 1;
