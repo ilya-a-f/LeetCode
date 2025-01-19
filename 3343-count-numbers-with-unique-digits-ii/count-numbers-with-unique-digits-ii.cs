@@ -20,10 +20,7 @@ public class Solution
         while (n > 0)
         {
             (n, var digit) = int.DivRem(n, 10);
-
-            if (digits[digit] == false)
-                digits[digit] = true;
-            else
+            if (!(digits[digit] ^= true))
                 return false;
         }
 
