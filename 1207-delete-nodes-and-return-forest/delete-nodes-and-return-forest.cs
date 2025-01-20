@@ -2,24 +2,28 @@ public class Solution
 {
     public IList<TreeNode> DelNodes(TreeNode root, int[] to_delete)
     {
-        var toDelete = to_delete.ToHashSet();
         var result = new List<TreeNode>();
-        root = DelNodesDfs(root, true);
+        var toDelete = to_delete.ToHashSet();
+        DelNodesDfs(ref root, isRoot: true);
         return result;
 
-        TreeNode DelNodesDfs(TreeNode node, bool isRoot)
+        void DelNodesDfs(ref TreeNode node, bool isRoot)
         {
-            if (node == null)
-                return null;
+            if (node != null)
+            {
+                var deleted = toDelete.Contains(node.val);
+                DelNodesDfs(ref node.left, deleted);
+                DelNodesDfs(ref node.right, deleted);
 
-            var deleted = toDelete.Contains(node.val);
-            node.left = DelNodesDfs(node.left, deleted);
-            node.right = DelNodesDfs(node.right, deleted);
-
-            if (!deleted && isRoot)
-                result.Add(node);
-
-            return deleted ? null : node;
+                if (deleted)
+                {
+                    node = null;
+                }
+                else if (isRoot)
+                {
+                    result.Add(node);
+                }
+            }
         }
     }
 }
