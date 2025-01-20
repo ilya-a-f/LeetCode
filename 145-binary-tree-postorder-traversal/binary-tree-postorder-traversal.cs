@@ -2,29 +2,39 @@ public class Solution
 {
     public IList<int> PostorderTraversal(TreeNode root)
     {
+        var last = null as TreeNode;
         var result = new List<int>();
-        var stack = new Stack<(TreeNode node, bool visited)>();
-        stack.Push((root, false));
+        var stack = new Stack<TreeNode>();
+        PushLeftNodes(root);
+        //Console.WriteLine("stack=["+ string.Join(',', stack.Select(s => s.val))+']');
 
-        while (stack.TryPop(out var next))
+        while (stack.TryPeek(out var node))
         {
-            switch (next)
+            //Console.WriteLine("peek=" + node.val + " last="+last?.val);
+            //Console.WriteLine("stack=["+ string.Join(',', stack.Select(s => s.val))+']');            
+
+            if (node.right == last || node.right == null)
             {
-                case (null, _):
-                    break;
-
-                case (var node, true):
-                    result.Add(node.val);
-                    break;
-
-                case (var node, false):
-                    stack.Push((node, true));
-                    stack.Push((node.right, false));
-                    stack.Push((node.left, false));
-                    break;
+                result.Add(node.val);
+                last = stack.Pop();
             }
+            else
+            {
+                PushLeftNodes(node.right);
+            }
+
+            //Console.WriteLine();
         }
 
         return result;
+
+        void PushLeftNodes(TreeNode node)
+        {
+            while (node != null)
+            {
+                stack.Push(node);
+                node = node.left;
+            }
+        }
     }
 }
