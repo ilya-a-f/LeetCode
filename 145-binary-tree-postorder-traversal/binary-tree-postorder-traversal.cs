@@ -7,12 +7,12 @@ public class Solution
         TreeNode last = null;
         PushLeftNodes(root);
 
-        while (stack.TryPeek(out var node))
+        while (stack.TryPeek(out var peek))
         {
-            if (node.right == last || node.right == null)
+            if (peek.right == last || peek.right == null)
                 result.Add((last = stack.Pop()).val);
             else
-                PushLeftNodes(node.right);
+                PushLeftNodes(peek.right);
         }
 
         return result;
