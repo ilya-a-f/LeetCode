@@ -11,11 +11,10 @@ public class Solution
             var mid = left + (right - left) / 2;
 
             if (arr[mid] == mid)
-                result = mid;
-
-            if (arr[mid] < mid)
+                result = right = mid;
+            else if (arr[mid] < mid)
                 left = mid + 1;
-            else
+            else // arr[mid] > mid
                 right = mid;
         }
 
