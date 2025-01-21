@@ -2,9 +2,9 @@ public class Solution
 {
     public bool IsConsecutive(int[] nums)
     {
+        var set = new HashSet<int>(nums.Length);
         var min = int.MaxValue;
         var max = int.MinValue;
-        var set = new HashSet<int>(nums.Length);
 
         foreach (var num in nums)
         {
