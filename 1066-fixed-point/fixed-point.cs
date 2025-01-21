@@ -3,20 +3,18 @@ public class Solution
     public int FixedPoint(int[] arr)
     {
         var left = 0;
-        var right = arr.Length - 2;
+        var right = arr.Length;
 
-        while (left <= right)
+        while (left < right)
         {
             var mid = left + (right - left) / 2;
 
-            if (arr[mid] >= mid)
-                right = mid - 1;
-            else
+            if (arr[mid] < mid)
                 left = mid + 1;
-                
+            else
+                right = mid;
         }
-        Console.WriteLine(left);
 
-        return arr[left] == left ? left : -1;
+        return arr.ElementAtOrDefault(left) == left ? left : -1;
     }
 }
