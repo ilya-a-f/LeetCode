@@ -3,7 +3,7 @@ public class Solution
     public int FixedPoint(int[] arr)
     {
         var left = 0;
-        var right = arr.Length;
+        var right = arr.Length - 1;
 
         while (left < right)
         {
@@ -15,6 +15,6 @@ public class Solution
                 right = mid;
         }
 
-        return arr.ElementAtOrDefault(left) == left ? left : -1;
+        return (arr[left] == left) ? left : -1;
     }
 }
