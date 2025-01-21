@@ -1,6 +1,6 @@
 public class Solution
 {
-    int mark = 1 << (sizeof(int) * 8 - 1);
+    int mask = 1 << (sizeof(int) * 8 - 1);
 
     public bool IsConsecutive(int[] nums)
     {
@@ -9,16 +9,17 @@ public class Solution
 
         for (var i = 0; i < nums.Length && result; i++)
         {
-            var idx = (nums[i] & ~mark) - min;
+            var idx = (nums[i] & ~mask) - min;
 
-            if (idx >= nums.Length || ((nums[idx] ^= mark) & mark) == 0)
-            {
+            if (idx < nums.Length && (nums[idx] & mask) == 0)
+                nums[idx] |= mask;
+            else
                 result = false;
-            }
         }
 
+        // restore input
         for (var i = 0; i < nums.Length; i++)
-            nums[i] &= ~mark;
+            nums[i] &= ~mask;
 
         return result;
     }
