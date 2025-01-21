@@ -2,19 +2,22 @@ public class Solution
 {
     public bool IsConsecutive(int[] nums)
     {
-        var set = new HashSet<int>(nums.Length);
-        var min = int.MaxValue;
-        var max = int.MinValue;
+        var delta = nums.Min() - 1;
+
+        foreach (ref var num in nums.AsSpan())
+            num -= delta;
 
         foreach (var num in nums)
         {
-            min = Math.Min(min, num);
-            max = Math.Max(max, num);
+            var idx = Math.Abs(num) - 1;
 
-            if (!set.Add(num))
+            if (idx >= nums.Length)
+                return false;
+            
+            if ((nums[idx] *= -1) > 0)
                 return false;
         }
 
-        return max - min + 1 == nums.Length;
+        return true;
     }
 }
