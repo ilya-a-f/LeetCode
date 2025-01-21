@@ -1,23 +1,25 @@
 public class Solution
 {
+    int mark = 1 << (sizeof(int) * 8 - 1);
+
     public bool IsConsecutive(int[] nums)
     {
-        var delta = nums.Min() - 1;
+        var result = true;
+        var min = nums.Min();
 
-        foreach (ref var num in nums.AsSpan())
-            num -= delta;
-
-        foreach (var num in nums)
+        for (var i = 0; i < nums.Length && result; i++)
         {
-            var idx = Math.Abs(num) - 1;
+            var idx = (nums[i] & ~mark) - min;
 
-            if (idx >= nums.Length)
-                return false;
-            
-            if ((nums[idx] *= -1) > 0)
-                return false;
+            if (idx >= nums.Length || ((nums[idx] ^= mark) & mark) == 0)
+            {
+                result = false;
+            }
         }
 
-        return true;
+        for (var i = 0; i < nums.Length; i++)
+            nums[i] &= ~mark;
+
+        return result;
     }
 }
