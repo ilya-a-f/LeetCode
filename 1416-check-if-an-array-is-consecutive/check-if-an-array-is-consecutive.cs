@@ -4,7 +4,7 @@ public class Solution
     {
         var min = int.MaxValue;
         var max = int.MinValue;
-        var set = new HashSet<int>();
+        var set = new HashSet<int>(nums.Length);
 
         foreach (var num in nums)
         {
