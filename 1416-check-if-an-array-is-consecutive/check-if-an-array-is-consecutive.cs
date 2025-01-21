@@ -1,6 +1,6 @@
 public class Solution
 {
-    int mask = 1 << sizeof(int) * 8 - 1;
+    int mask = 1 << (sizeof(int) * 8 - 1);
 
     public bool IsConsecutive(int[] nums)
     {
