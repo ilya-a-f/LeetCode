@@ -9,7 +9,7 @@ public class Solution
 
         while (stack.TryPeek(out var peek))
         {
-            if (peek.right == last || peek.right == null)
+            if (peek.right == null || peek.right == last)
                 result.Add((last = stack.Pop()).val);
             else
                 PushLeftNodes(peek.right);
@@ -19,8 +19,11 @@ public class Solution
 
         void PushLeftNodes(TreeNode node)
         {
-            for (; node != null; node = node.left)
+            while (node != null)
+            {
                 stack.Push(node);
+                node = node.left;
+            }
         }
     }
 }
