@@ -4,8 +4,8 @@ public class Solution
     {
         while (string.IsNullOrEmpty(root.val))
         {
-            var leftLen = root.left?.len ?? 0;
-            leftLen += root.left?.val.Length ?? 0;
+            var leftLen = root.left == null ? 0 :
+                Math.Max(root.left.len, root.left.val.Length);
 
             if (k <= leftLen)
             {
