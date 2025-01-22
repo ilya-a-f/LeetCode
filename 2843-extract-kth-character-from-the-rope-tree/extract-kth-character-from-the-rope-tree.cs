@@ -2,18 +2,18 @@ public class Solution
 {
     public char GetKthCharacter(RopeTreeNode root, int k)
     {
-        while (string.IsNullOrEmpty(root.val))
+        while (root.val == string.Empty)
         {
-            var leftLen = root.left == null ? 0 :
-                Math.Max(root.left.len, root.left.val.Length);
+            var sizeOfLeft = root.left == null ? 0 :
+                root.left.len + root.left.val.Length;
 
-            if (k <= leftLen)
+            if (k <= sizeOfLeft)
             {
                 root = root.left;
             }
             else
             {
-                k -= leftLen;
+                k -= sizeOfLeft;
                 root = root.right;
             }
         }
