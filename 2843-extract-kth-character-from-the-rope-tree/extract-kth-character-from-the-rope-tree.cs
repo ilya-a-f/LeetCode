@@ -4,7 +4,8 @@ public class Solution
     {
         while (string.IsNullOrEmpty(root.val))
         {
-            var leftLen = root.left?.len + root.left?.val.Length;
+            var leftLen = root.left?.len ?? 0;
+            leftLen += root.left?.val.Length ?? 0;
 
             if (k <= leftLen)
             {
@@ -12,7 +13,7 @@ public class Solution
             }
             else
             {
-                k -= leftLen ?? 0;
+                k -= leftLen;
                 root = root.right;
             }
         }
