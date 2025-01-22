@@ -3,22 +3,26 @@ public class Solution
     public TreeNode BstToGst(TreeNode root)
     {
         var sum = 0;
-        var node = root;
-        var nodes = new Stack<TreeNode>();
+        var stack = new Stack<TreeNode>();
+        var children = new Stack<TreeNode>();
+        PushRightNodes(root);
 
-        while (node != null || nodes.Any())
-        {
-            while (node != null)
-            {
-                nodes.Push(node);
-                node = node.right;
-            }
-
-            node = nodes.Pop();
-            sum = node.val += sum;
-            node = node.left;
+        while (stack.TryPop(out var node))
+        {            
+            node.val = sum += node.val;
+            //Console.WriteLine($"node={node.val} sum={sum}");
+            PushRightNodes(node.left);
         }
 
         return root;
+
+        void PushRightNodes(TreeNode node)
+        {
+            while (node != null)
+            {
+                stack.Push(node);
+                node = node.right;
+            }
+        }
     }
 }
