@@ -1,11 +1,22 @@
 public class Solution
 {
-    public char GetKthCharacter(RopeTreeNode root, int k) =>
-        root.val != string.Empty ? root.val[k - 1] :
-        (root.left?.len + root.left?.val.Length) switch
+    public char GetKthCharacter(RopeTreeNode root, int k)
+    {
+        while (string.IsNullOrEmpty(root.val))
         {
-            null => GetKthCharacter(root.right, k),
-            int leftLen when k <= leftLen => GetKthCharacter(root.left, k),
-            int leftLen when k  > leftLen => GetKthCharacter(root.right, k - leftLen),
-        };
+            var leftLen = root.left?.len + root.left?.val.Length;
+
+            if (k <= leftLen)
+            {
+                root = root.left;
+            }
+            else
+            {
+                k -= leftLen ?? 0;
+                root = root.right;
+            }
+        }
+
+        return root.val[k - 1];
+    }
 }
