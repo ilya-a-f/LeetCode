@@ -1,7 +1,8 @@
+using static System.StringSplitOptions;
+enum State { Pre, In, Post };
+
 public class Solution
 {
-    enum State { Pre, In, Post };
-
     public TreeNode BstToGst(TreeNode root)
     {
         var sum = 0;
@@ -14,27 +15,35 @@ public class Solution
         {
             switch (next)
             {
+                /*
                 case (null, _):
                     dstStack.Push(null);
                     break;
+                */
 
                 case (var node, State.Pre):
-                    srcStack.Push((node, State.Post));
-                    srcStack.Push((node.left, State.Pre));
                     srcStack.Push((node, State.In));
-                    srcStack.Push((node.right, State.Pre));
+                    if (node.right != null)
+                        srcStack.Push((node.right, State.Pre));
+                    else
+                        dstStack.Push(null);
                     break;
 
                 case (var node, State.In):
                     sumStack.Push(sum += node.val);
+                    srcStack.Push((node, State.Post));
+                    //srcStack.Push((node.left, State.Pre));
+                    if (node.left != null)
+                        srcStack.Push((node.left, State.Pre));
+                    else
+                        dstStack.Push(null);
                     break;
 
                 case (var node, State.Post):
                     var val = sumStack.Pop();
                     var left = dstStack.Pop();
                     var right = dstStack.Pop();
-                    var newNode = new TreeNode(val, left, right);
-                    dstStack.Push(newNode);
+                    dstStack.Push(new(val, left, right));
                     break;
             }
         }
