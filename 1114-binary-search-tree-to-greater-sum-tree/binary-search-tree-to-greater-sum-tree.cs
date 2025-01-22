@@ -19,14 +19,14 @@ public class Solution
                     break;
 
                 case (var node, State.Pre):
+                    srcStack.Push((node, State.Post));
+                    srcStack.Push((node.left, State.Pre));
                     srcStack.Push((node, State.In));
                     srcStack.Push((node.right, State.Pre));
                     break;
 
                 case (var node, State.In):
                     sumStack.Push(sum += node.val);
-                    srcStack.Push((node, State.Post));
-                    srcStack.Push((node.left, State.Pre));
                     break;
 
                 case (var node, State.Post):
