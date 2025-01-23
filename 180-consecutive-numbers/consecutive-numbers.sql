@@ -8,5 +8,3 @@ from
     from Logs
 ) t
 where num = num1 and num = num2
-
-
