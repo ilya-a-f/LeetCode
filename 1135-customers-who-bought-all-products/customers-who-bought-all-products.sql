@@ -1,6 +1,6 @@
 with P as
 (
-    select count(*) as total from Product
+    select count(product_key) as total from Product
 ),
 C as
 (
