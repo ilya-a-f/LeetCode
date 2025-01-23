@@ -10,9 +10,9 @@ public class Solution
         var srcStack = new Stack<(TreeNode, State)>();
         srcStack.Push((root, State.Pre));
 
-        while (srcStack.TryPop(out var pop))
+        while (srcStack.Any())
         {
-            switch (pop)
+            switch (srcStack.Pop())
             {
                 case (null, _):
                     dstStack.Push(null);
