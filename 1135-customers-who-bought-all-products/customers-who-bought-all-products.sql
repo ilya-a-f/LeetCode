@@ -1,9 +1,13 @@
-with cnt as
+with P as
 (
-    select customer_id, count(distinct product_key) as products
+    select count(*) as total from Product
+),
+C as
+(
+    select customer_id, count(distinct product_key) as bought
     from Customer
     group by customer_id
 )
-select customer_id
-from cnt
-where products - (select count(*) from Product) = 0
+select C.customer_id
+from C, P
+where P.total = C.bought
