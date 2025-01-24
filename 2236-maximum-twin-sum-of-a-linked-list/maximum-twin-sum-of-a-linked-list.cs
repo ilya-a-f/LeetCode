@@ -9,7 +9,7 @@ public class Solution
             .Max(p => p.First.val + p.Second.val);
 
         // restore linked list
-        ReverseList(tail);
+        //ReverseList(tail);
         return result;
     }
 
