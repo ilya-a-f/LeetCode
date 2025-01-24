@@ -5,8 +5,10 @@ public class Solution
         var count = head.Nodes().Count();
         var middle = head.Nodes().ElementAt(count / 2);
         var reverse = middle.ReverseList();
-        var result = head.Nodes().Zip(reverse.Nodes())
-            .Max(p => p.First.val + p.Second.val);
+        var result = head.Nodes()
+            .Zip(reverse.Nodes())
+            .Select(p => p.First.val + p.Second.val)
+            .Max();
 
         // restore input
         reverse.ReverseList();
