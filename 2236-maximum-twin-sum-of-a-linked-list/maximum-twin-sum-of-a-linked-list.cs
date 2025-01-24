@@ -4,12 +4,13 @@ public class Solution
     {
         var count = head.Nodes().Count();
         var middle = head.Nodes().ElementAt(count / 2);
-        var twins = middle.ReverseList();
-        var result = head.Nodes().Zip(twins.Nodes())
+        var reverse = middle.ReverseList();
+        var result = head.Nodes().Zip(reverse.Nodes())
             .Max(p => p.First.val + p.Second.val);
 
         // restore input
-        middle.ReverseList();
+        reverse.ReverseList();
+        head.PrintList();
         return result;
     }
 }
@@ -18,9 +19,11 @@ public static class ListNodeExtensions
 {
     public static IEnumerable<ListNode> Nodes(this ListNode head)
     {
-        for (var node = head; node != null; node = node.next)
+        while (head != null)
         {
-            yield return node;
+            var next = head.next;
+            yield return head;
+            head = next;
         }
     }
 
@@ -37,5 +40,12 @@ public static class ListNodeExtensions
         }
 
         return prev;
+    }
+
+    public static void PrintList(this ListNode head)
+    {
+        var values = head.Nodes().Select(n => n.val);
+        var str = string.Join(',', values);
+        Console.WriteLine($"[{str}]");
     }
 }
