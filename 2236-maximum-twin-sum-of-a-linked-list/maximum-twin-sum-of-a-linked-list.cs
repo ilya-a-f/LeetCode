@@ -7,8 +7,8 @@ public class Solution
         var reverse = middle.ReverseList();
 
         var result = head.Nodes()
-            .Zip(reverse.Nodes(), (a, b) => a.val + b.val)
-            .Max();
+            .Zip(reverse.Nodes())
+            .Max(p => p.First.val + p.Second.val);
 
         // restore input
         reverse.ReverseList();
