@@ -8,7 +8,8 @@ public class Solution
         var result = Enumerate(head).Zip(Enumerate(tail))
             .Max(p => p.First.val + p.Second.val);
 
-        ReverseList(tail); // restore linked list
+        // restore linked list
+        ReverseList(tail);
         return result;
     }
 
