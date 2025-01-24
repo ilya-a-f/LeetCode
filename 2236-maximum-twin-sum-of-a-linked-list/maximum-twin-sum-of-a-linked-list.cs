@@ -32,14 +32,12 @@ public static class ListNodeExtensions
 
     public static ListNode ReverseList(this ListNode head)
     {
-        ListNode node = head, prev = null;
+        ListNode prev = null;
 
-        while (node != null)
+        foreach (var node in head.Nodes())
         {
-            var next = node.next;
             node.next = prev;
             prev = node;
-            node = next;
         }
 
         return prev;
