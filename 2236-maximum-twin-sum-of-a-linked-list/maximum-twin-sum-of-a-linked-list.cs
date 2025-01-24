@@ -5,9 +5,9 @@ public class Solution
         var count = head.Nodes().Count();
         var middle = head.Nodes().ElementAt(count / 2);
         var reverse = middle.ReverseList();
+
         var result = head.Nodes()
-            .Zip(reverse.Nodes())
-            .Select(p => p.First.val + p.Second.val)
+            .Zip(reverse.Nodes(), (a, b) => a.val + b.val)
             .Max();
 
         // restore input
