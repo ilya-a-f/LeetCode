@@ -27,8 +27,7 @@ public class Solution
 
         while (node != null)
         {
-            var next = node.next;
-            node.next = prev;
+            (var next, node.next) = (node.next, prev);
             (prev, node) = (node, next);
         }
 
