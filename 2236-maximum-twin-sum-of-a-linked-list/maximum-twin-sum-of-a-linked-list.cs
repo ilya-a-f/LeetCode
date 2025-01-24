@@ -4,15 +4,16 @@ public class Solution
     {
         var count = head.Nodes().Count();
         var middle = head.Nodes().ElementAt(count / 2);
-        var reverse = middle.ReverseList();
+        var reversed = middle.ReverseList();
 
         var result = head.Nodes()
-            .Zip(reverse.Nodes())
+            .Zip(reversed.Nodes())
             .Max(p => p.First.val + p.Second.val);
 
         // restore input
-        // reverse.ReverseList();
+        reversed.ReverseList();
         // head.PrintList();
+
         return result;
     }
 }
