@@ -6,8 +6,7 @@ public class Solution
         var middle = head.Nodes().ElementAt(count / 2);
         var reversed = middle.ReverseList();
 
-        var result = head.Nodes()
-            .Zip(reversed.Nodes())
+        var result = head.Nodes().Zip(reversed.Nodes())
             .Max(p => p.First.val + p.Second.val);
 
         // restore input
