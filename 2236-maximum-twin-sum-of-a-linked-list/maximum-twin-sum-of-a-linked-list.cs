@@ -6,12 +6,13 @@ public class Solution
         var middle = head.Nodes().ElementAt(count / 2);
         var reverse = middle.ReverseList();
 
-        var result = head.Nodes().Zip(reverse.Nodes())
+        var result = head.Nodes()
+            .Zip(reverse.Nodes())
             .Max(p => p.First.val + p.Second.val);
 
         // restore input
-        reverse.ReverseList();
-        head.PrintList();
+        // reverse.ReverseList();
+        // head.PrintList();
         return result;
     }
 }
