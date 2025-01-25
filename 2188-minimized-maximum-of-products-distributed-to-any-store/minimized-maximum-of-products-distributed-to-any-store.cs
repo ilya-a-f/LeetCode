@@ -8,7 +8,6 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var stores = quantities.Sum(q => (q + mid - 1) / mid);
 
             if (CanDistribute(mid))
                 right = mid;
