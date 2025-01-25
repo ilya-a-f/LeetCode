@@ -3,7 +3,7 @@ public class Solution
     public int MinimizedMaximum(int n, int[] quantities)
     {
         var left = 1;
-        var right = int.MaxValue;//quantities.Max();
+        var right = quantities.Max();
 
         while (left < right)
         {
