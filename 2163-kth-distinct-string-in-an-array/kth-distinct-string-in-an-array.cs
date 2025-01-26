@@ -2,7 +2,7 @@ public class Solution
 {
     public string KthDistinct(string[] arr, int k)
     {
-        var dict = new OrderedDictionary<string, int>();
+        var dict = new OrderedDictionary<string, int>(arr.Length);
 
         foreach (var str in arr)
         {
