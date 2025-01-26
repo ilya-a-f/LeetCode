@@ -2,16 +2,16 @@ public class Solution
 {
     public string KthDistinct(string[] arr, int k)
     {
-        var dict = new OrderedDictionary<string, int>(arr.Length);
+        var dict = new OrderedDictionary<string, bool>(arr.Length);
 
         foreach (var str in arr)
         {
-            dict[str] = dict.GetValueOrDefault(str) + 1;
+            dict[str] = !dict.ContainsKey(str);
         }
 
-        foreach (var (str, count) in dict)
+        foreach (var (str, unique) in dict)
         {
-            if (count == 1 && --k == 0)
+            if (unique && --k == 0)
                 return str;
         }
 
