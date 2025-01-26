@@ -2,7 +2,7 @@ public class Solution
 {
     public string KthDistinct(string[] arr, int k)
     {
-        var dict = new Dictionary<string, bool>();
+        var dict = new OrderedDictionary<string, bool>();
 
         foreach (var str in arr)
             dict[str] = !dict.ContainsKey(str);
