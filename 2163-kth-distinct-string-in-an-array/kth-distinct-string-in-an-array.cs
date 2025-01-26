@@ -6,8 +6,8 @@ public class Solution
 
         foreach (var str in arr)
         {
-            dict.TryAdd(str, 0);
-            dict[str] += 1;
+            dict.TryGetValue(str, out var count);
+            dict[str] = count + 1;
         }
 
         foreach (var (str, count) in dict)
