@@ -6,10 +6,7 @@ public class Solution
 
         foreach (var str in arr)
         {
-            if (dict.TryGetValue(str, out var count))
-                dict[str] = count + 1;
-            else
-                dict[str] = 1;
+            dict[str] = dict.GetValueOrDefault(str) + 1;
         }
 
         foreach (var (str, count) in dict)
