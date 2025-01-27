@@ -8,7 +8,7 @@ public class Solution
         var items = Enumerable.Range(0, n).Select(i => (i, i));
         queue.EnqueueRange(items);
 
-        while (k --> 0 && queue.TryDequeue(out var i, out _) && piles[i] != 1)
+        while (k --> 0 && queue.TryDequeue(out var i, out _))
         {
             piles[i] -= piles[i] / 2;
             queue.Enqueue(i, i);
