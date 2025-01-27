@@ -2,9 +2,13 @@ public class Solution
 {
     public int MinStoneSum(int[] piles, int k)
     {
-        var result = piles.Sum();
+        var result = 0;
         var queue = new PriorityQueue<int, int>();
-        queue.EnqueueRange(piles.Select(p => (p, -p)));
+        foreach (var pile in piles)
+        {
+            result += pile;
+            queue.Enqueue(pile, -pile);
+        }
 
         while (k --> 0 && queue.TryPeek(out var pile, out _) && pile != 1)
         {
