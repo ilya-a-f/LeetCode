@@ -8,8 +8,9 @@ public class Solution
 
         while (k --> 0 && queue.TryPeek(out var pile, out _) && pile != 1)
         {
-            total -= pile / 2;
-            pile  -= pile / 2;
+            var remove = pile / 2;
+            total -= remove;
+            pile -= remove;
             queue.DequeueEnqueue(pile, -pile);
         }
 
