@@ -4,13 +4,17 @@ public class Solution
     {
         var comparer = Comparer<int>.Create((a, b) => piles[b] - piles[a]);
         var queue = new PriorityQueue<int, int>(comparer);
-        var items = Enumerable.Range(0, piles.Length).Select(i => (i, i));
-        queue.EnqueueRange(items);
 
-        while (k --> 0 && queue.TryDequeue(out var i, out _))
+        for (var i = 0; i < piles.Length; i++)
+            queue.Enqueue(piles[i], i);
+
+        while (k --> 0 && queue.TryDequeue(out _, out var i))
         {
+            if (piles[i] == 1)
+                break;
+
             piles[i] -= piles[i] / 2;
-            queue.Enqueue(i, i);
+            queue.Enqueue(piles[i], i);
         }
 
         return piles.Sum();
