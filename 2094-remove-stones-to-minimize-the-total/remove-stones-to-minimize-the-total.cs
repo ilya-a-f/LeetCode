@@ -6,12 +6,12 @@ public class Solution
         var queue = new PriorityQueue<int, int>();
         queue.EnqueueRange(piles.Select(p => (p, -p)));
 
-        while (k --> 0 && queue.Dequeue() is int pile && pile != 1)
+        while (k --> 0 && queue.TryPeek(out var pile, out _) && pile != 1)
         {
             var remove = pile / 2;
             total -= remove;
             pile -= remove;
-            queue.Enqueue(pile, -pile);
+            queue.DequeueEnqueue(pile, -pile);
         }
 
         return total;
