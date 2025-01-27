@@ -2,18 +2,18 @@ public class Solution
 {
     public int MinStoneSum(int[] piles, int k)
     {
-        var total = piles.Sum();
-        var queue = new PriorityQueue<int, int>();
-        queue.EnqueueRange(piles.Select(p => (p, -p)));
+        var n = piles.Length;
+        var comparer = Comparer<int>.Create((a, b) => piles[b] - piles[a]);
+        var queue = new PriorityQueue<int, int>(comparer);
+        var items = Enumerable.Range(0, n).Select(i => (i, i));
+        queue.EnqueueRange(items);
 
-        while (k --> 0 && queue.TryDequeue(out var pile, out _) && pile != 1)
+        while (k --> 0 && queue.TryDequeue(out var i, out _) && piles[i] != 1)
         {
-            var remove = pile / 2;
-            total -= remove;
-            pile -= remove;
-            queue.Enqueue(pile, -pile);
+            piles[i] -= piles[i] / 2;
+            queue.Enqueue(i, i);
         }
 
-        return total;
+        return piles.Sum();
     }
 }
