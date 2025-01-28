@@ -1,15 +1,5 @@
 public class Solution : Problem
 {
-    public int FindNumber()
-    {
-        var number = 0;
-
-        for (var i = 1; i != 0; i <<= 1)
-        {
-            if (CommonSetBits(i) != 0)
-                number |= i;
-        }
-
-        return number;
-    }
+    public int FindNumber() =>
+        Enumerable.Range(0, sizeof(int) * 8).Sum(i => CommonSetBits(1 << i) << i);
 }
