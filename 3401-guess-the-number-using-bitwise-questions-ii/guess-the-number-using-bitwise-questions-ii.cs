@@ -11,7 +11,7 @@ public class Solution : Problem
         {
             var isOne = CommonBits(i) > zeroes;
             zeroes += isOne ? 1 : -1;
-            number += isOne ? i : 0;
+            number += isOne ? i :  0;
         }
 
         return number;
