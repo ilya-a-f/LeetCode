@@ -2,17 +2,17 @@ public class Solution : Problem
 {
     public int FindNumber()
     {
-        var count = CommonBits(0);
-        var number = 0;
+        var result = 0;
+        var initial = CommonBits(0);
 
-        for (var i = 1; i != 0; i <<= 1)
+        for (var i = 0; i < sizeof(int) * 8; i++)
         {
-            if (CommonBits(i) > count)
-                number |= i;
+            if (CommonBits(1 << i) > initial)
+                result |= 1 << i;
 
-            CommonBits(i);
+            CommonBits(1 << i);
         }
 
-        return number;
+        return result;
     }
 }
