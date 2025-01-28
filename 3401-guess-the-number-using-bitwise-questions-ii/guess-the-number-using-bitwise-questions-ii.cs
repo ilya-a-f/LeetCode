@@ -1,15 +1,17 @@
 public class Solution : Problem
 {
+    const int numberOfBits = 30;
+
     public int FindNumber()
     {
         var number = 0;
         var common = CommonBits(0);
 
-        for (var i = 0; i < 31; i++)
+        for (var i = 1; i < 1 << numberOfBits; i <<= 1)
         {
-            if (CommonBits(1 << i) > common)
+            if (CommonBits(i) > common)
             {
-                number |= 1 << i;
+                number |= i;
                 common += 1;
             }
             else
@@ -17,6 +19,5 @@ public class Solution : Problem
         }
 
         return number;
-
     }
 }
