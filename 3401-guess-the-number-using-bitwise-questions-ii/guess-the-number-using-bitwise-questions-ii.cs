@@ -7,7 +7,7 @@ public class Solution : Problem
         var zeros = CommonBits(0);
         //Console.WriteLine("init=" + zeros);
 
-        for (var i = 0; i < 30; i++)
+        for (var i = 0; i < 31; i++)
         {
             var cb = CommonBits(1 << i);
             //Console.WriteLine($"i={i} zeros={zeros} {cb}");
