@@ -1,18 +1,29 @@
+using static System.Reflection.BindingFlags;
 public class Solution : Problem
 {
     public int FindNumber()
     {
         var result = 0;
-        var initial = CommonBits(0);
+        var zeros = CommonBits(0);
+        //Console.WriteLine("init=" + zeros);
 
-        for (var i = 0; i < sizeof(int) * 8; i++)
+        for (var i = 0; i < 30; i++)
         {
-            if (CommonBits(1 << i) > initial)
-                result |= 1 << i;
+            var cb = CommonBits(1 << i);
+            //Console.WriteLine($"i={i} zeros={zeros} {cb}");
 
-            CommonBits(1 << i);
+            if (cb > zeros)
+            {
+                result |= 1 << i;
+                zeros += 1;
+            }
+            else
+                zeros -= 1;
+
+            //Console.WriteLine(Convert.ToString(result, 2));
         }
 
         return result;
+
     }
 }
