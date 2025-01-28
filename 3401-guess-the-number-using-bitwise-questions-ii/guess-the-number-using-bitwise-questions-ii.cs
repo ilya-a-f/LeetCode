@@ -10,8 +10,8 @@ public class Solution : Problem
         for (var i = 1; i <= maxNumber; i <<= 1)
         {
             var isOne = CommonBits(i) > zeroes;
-            zeroes += isOne ? 1 : -1;
-            number += isOne ? i : 0;
+            zeroes += isOne ? +1 : -1;
+            number += isOne ? +i : -0;
         }
 
         return number;
