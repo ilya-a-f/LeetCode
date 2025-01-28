@@ -1,29 +1,22 @@
-using static System.Reflection.BindingFlags;
 public class Solution : Problem
 {
     public int FindNumber()
     {
-        var result = 0;
-        var zeros = CommonBits(0);
-        //Console.WriteLine("init=" + zeros);
+        var number = 0;
+        var common = CommonBits(0);
 
         for (var i = 0; i < 31; i++)
         {
-            var cb = CommonBits(1 << i);
-            //Console.WriteLine($"i={i} zeros={zeros} {cb}");
-
-            if (cb > zeros)
+            if (CommonBits(1 << i) > common)
             {
-                result |= 1 << i;
-                zeros += 1;
+                number |= 1 << i;
+                common += 1;
             }
             else
-                zeros -= 1;
-
-            //Console.WriteLine(Convert.ToString(result, 2));
+                common -= 1;
         }
 
-        return result;
+        return number;
 
     }
 }
