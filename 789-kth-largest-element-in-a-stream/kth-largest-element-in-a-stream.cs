@@ -4,47 +4,36 @@ public class KthLargest
 {
     int count;
     int limit;
-    SortedSet<int> set;
-    Dictionary<int, int> dict;
+    SortedDictionary<int, int> dict;
 
     public KthLargest(int k, int[] nums)
     {
         count = 0;
         limit = k;
-        set = new();
-        dict = new(k);
+        dict = new();
         Array.ForEach(nums, AddInternal);
     }
 
     public int Add(int val)
     {
         AddInternal(val);
-        return set.Min;
+        return dict.Keys.First();
     }
 
     private void AddInternal(int val)
     {
-        var min = set.Min;
+        dict.TryAdd(val, 0);
+        dict[val] += 1;
+        count++;
 
-        if (count < limit)
+        if (count > limit)
         {
-            count++;
-            set.Add(val);
-            dict[val] = dict.GetValueOrDefault(val) + 1;
-        }
-        else if (val > min)
-        {
-            set.Add(val);
-            dict[val] = dict.GetValueOrDefault(val) + 1;
-
+            count -= 1;
+            var min = dict.Keys.First();
             if (--dict[min] == 0)
-            {
                 dict.Remove(min);
-                set.Remove(min);
-            }
         }
 
-        Debug.Assert(set.Count <= limit);
         Debug.Assert(dict.Count <= limit);
     }
 }
