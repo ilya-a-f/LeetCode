@@ -12,7 +12,8 @@ public class KthLargest
 
     public int Add(int val)
     {
-        queue.Enqueue(val, val);
+        if (queue.Count < limit || val > queue.Peek())
+            queue.Enqueue(val, val);
 
         if (queue.Count > limit)
             queue.Dequeue();
