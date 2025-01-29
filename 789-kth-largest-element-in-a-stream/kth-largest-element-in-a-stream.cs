@@ -6,7 +6,7 @@ public class KthLargest
     public KthLargest(int k, int[] nums)
     {
         this.k = k;
-        queue.EnqueueRange(nums.Select(n => (n, n)));
+        queue.EnqueueRange(nums.OrderDescending().Take(k).Select(n => (n, n)));
         queue.Enqueue(int.MinValue, int.MinValue);
 
         while (queue.Count > k)
