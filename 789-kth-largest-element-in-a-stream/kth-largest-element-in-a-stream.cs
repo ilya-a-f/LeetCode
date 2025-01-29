@@ -2,15 +2,13 @@ public class KthLargest
 {
     int count;
     int limit;
-    SortedSet<int> set;
-    Dictionary<int, int> dict;
+    SortedSet<int> set = new();
+    Dictionary<int, int> dict = new();
 
     public KthLargest(int k, int[] nums)
     {
         count = 0;
         limit = k;
-        set = new ();
-        dict = new (k);
         Array.ForEach(nums, AddInternal);
     }
 
