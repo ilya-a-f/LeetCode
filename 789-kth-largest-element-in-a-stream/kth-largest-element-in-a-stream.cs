@@ -1,19 +1,19 @@
 public class KthLargest
 {
     int limit;
-    PriorityQueue<int, int> queue;
+    PriorityQueue<int, int> queue = new();
 
     public KthLargest(int k, int[] nums)
     {
         limit = k;
-        queue = new(nums.Select(n => (n, n)));
+        Array.ForEach(nums, num => Add(num));
     }
 
     public int Add(int val)
     {
         queue.Enqueue(val, val);
 
-        while (queue.Count > limit)
+        if (queue.Count > limit)
             queue.Dequeue();
 
         return queue.Peek();
