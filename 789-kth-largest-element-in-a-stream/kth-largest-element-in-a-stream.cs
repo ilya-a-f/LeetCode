@@ -5,7 +5,8 @@ public class KthLargest
 
     public KthLargest(int k, int[] nums)
     {
-        queue = new(limit = k);
+        limit = k;
+        queue = new(limit);
         Array.ForEach(nums, num => Add(num));
     }
 
