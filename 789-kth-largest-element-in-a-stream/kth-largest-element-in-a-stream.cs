@@ -6,19 +6,21 @@ public class KthLargest
     public KthLargest(int k, int[] nums)
     {
         this.k = k;
-        this.queue.EnsureCapacity(k + 1);
-
-        foreach (var num in nums)
-            Add(num);
+        queue.EnsureCapacity(k + 1);
+        Array.ForEach(nums, AddInternal);
     }
 
     public int Add(int val)
     {
-        queue.Enqueue(val, val);
-
-        if (queue.Count > k)
-            queue.Dequeue();
-
+        AddInternal(val);
         return queue.Peek();
+    }
+
+    private void AddInternal(int val)
+    {
+        if (queue.Count < k)
+            queue.Enqueue(val, val);
+        else
+            queue.EnqueueDequeue(val, val);
     }
 }
