@@ -9,7 +9,8 @@ public class KthLargest
     {
         count = 0;
         limit = k;
-        dict.EnsureCapacity(k);
+        dict = new(k);
+        set = new();
         Array.ForEach(nums, AddInternal);
     }
 
