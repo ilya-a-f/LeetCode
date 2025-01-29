@@ -6,7 +6,7 @@ public class KthLargest
     public KthLargest(int k, int[] nums)
     {
         this.k = k;
-        this.queue.EnsureCapacity(k + 2);
+        this.queue.EnsureCapacity(k + 10);
 
         foreach (var num in nums)
             Add(num);
