@@ -5,8 +5,9 @@ public class KthLargest
     public KthLargest(int k, int[] nums)
     {
         queue.EnsureCapacity(k + 1);
-        var init = Enumerable.Repeat(int.MinValue, k);
-        queue.EnqueueRange(init, int.MinValue);
+
+        for (var i = 0; i < k; i++)
+            queue.Enqueue(int.MinValue, int.MinValue);
 
         foreach (var num in nums)
             Add(num);
