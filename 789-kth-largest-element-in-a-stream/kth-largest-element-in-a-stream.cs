@@ -5,6 +5,7 @@ public class KthLargest
     int count;
     int limit;
     SortedDictionary<int, int> dict;
+    SortedSet<int> set = new();
 
     public KthLargest(int k, int[] nums)
     {
@@ -23,15 +24,19 @@ public class KthLargest
     private void AddInternal(int val)
     {
         dict.TryAdd(val, 0);
+        set.Add(val);
         dict[val] += 1;
         count++;
 
         if (count > limit)
         {
             count -= 1;
-            var min = dict.Keys.First();
+            var min = set.Min;
             if (--dict[min] == 0)
+            {
                 dict.Remove(min);
+                set.Remove(min);
+            }
         }
 
         Debug.Assert(dict.Count <= limit);
