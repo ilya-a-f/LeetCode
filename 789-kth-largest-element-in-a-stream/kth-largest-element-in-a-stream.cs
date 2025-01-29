@@ -24,16 +24,19 @@ public class KthLargest
 
     private void AddInternal(int val)
     {
+        var min = set.Min;
+        dict.TryAdd(val, 0);
+
         if (count < limit)
         {
             count++;
             set.Add(val);
-            dict[val] = dict.GetValueOrDefault(val) + 1;
+            dict[val]++;
         }
-        else if (set.Min is int min && val > min)
+        else if (val > min)
         {
             set.Add(val);
-            dict[val] = dict.GetValueOrDefault(val) + 1;
+            dict[val]++;
 
             if (--dict[min] == 0)
             {
