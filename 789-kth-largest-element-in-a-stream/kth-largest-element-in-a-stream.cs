@@ -2,8 +2,8 @@ public class KthLargest
 {
     int count;
     int limit;
-    SortedSet<int> set = new();
-    Dictionary<int, int> dict = new();
+    SortedSet<int> set;
+    Dictionary<int, int> dict;
 
     public KthLargest(int k, int[] nums)
     {
