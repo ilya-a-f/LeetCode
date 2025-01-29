@@ -1,13 +1,12 @@
 public class KthLargest
 {
+    int k;
     PriorityQueue<int, int> queue = new();
 
     public KthLargest(int k, int[] nums)
     {
-        queue.EnsureCapacity(k + 1);
-
-        for (var i = 0; i < k; i++)
-            queue.Enqueue(int.MinValue, int.MinValue);
+        this.k = k;
+        this.queue.EnsureCapacity(k + 1);
 
         foreach (var num in nums)
             Add(num);
@@ -15,7 +14,11 @@ public class KthLargest
 
     public int Add(int val)
     {
-        queue.EnqueueDequeue(val, val);
+        queue.Enqueue(val, val);
+
+        if (queue.Count > k)
+            queue.Dequeue();
+
         return queue.Peek();
     }
 }
