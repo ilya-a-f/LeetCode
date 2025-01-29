@@ -2,8 +2,8 @@ public class KthLargest
 {
     int count;
     int limit;
-    Dictionary<int, int> dict = new();
     SortedSet<int> set = new();
+    Dictionary<int, int> dict = new();
 
     public KthLargest(int k, int[] nums)
     {
@@ -14,23 +14,13 @@ public class KthLargest
 
     public int Add(int val)
     {
+        set.Add(val);
         dict.TryAdd(val, 0);
+        dict[val]++;
+        count++;
 
-        if (count < limit)
-        {
-            dict[val] += 1;
-            count += 1;
-            set.Add(val);
-        }
-        else if (val > set.Min)
-        {
-            var min = set.Min;
-            if (--dict[min] == 0)
-                set.Remove(min);
-
-            dict[val] += 1;
-            set.Add(val);
-        }
+        if (count > limit && --dict[set.Min] == 0)
+            set.Remove(set.Min);
 
         return set.Min;
     }
