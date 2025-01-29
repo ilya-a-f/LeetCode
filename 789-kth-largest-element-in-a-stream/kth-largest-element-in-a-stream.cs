@@ -20,7 +20,10 @@ public class KthLargest
         count++;
 
         if (count > limit && --dict[set.Min] == 0)
+        {
+            dict.Remove(set.Min);
             set.Remove(set.Min);
+        }
 
         return set.Min;
     }
