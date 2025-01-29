@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 public class KthLargest
 {
     int count;
@@ -9,8 +11,8 @@ public class KthLargest
     {
         count = 0;
         limit = k;
-        dict = new(k);
         set = new();
+        dict = new(k);
         Array.ForEach(nums, AddInternal);
     }
 
@@ -39,5 +41,8 @@ public class KthLargest
                 set.Remove(min);
             }
         }
+
+        Debug.Assert(set.Count <= limit);
+        Debug.Assert(dict.Count <= limit);
     }
 }
