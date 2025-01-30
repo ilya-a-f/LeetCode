@@ -5,24 +5,13 @@ public class Solution
         for (var i = 0; i < nums.Length;)
         {
             var pos = nums[i];
-            //Console.WriteLine($"i={i} num/pos={nums[i]}");
 
             if (nums[i] == nums[pos])
                 i++;
             else
-                Swap(ref nums[i], ref nums[pos]);
-            
-            //var str = string.Join(",", nums);
-            //Console.WriteLine($"after [{str}]");
+                (nums[i], nums[pos]) = (nums[pos], nums[i]);
         }
 
-        return [nums[^1], nums[^2]];
-
-        void Swap(ref int a, ref int b)
-        {
-            var temp = b;
-            b = a;
-            a = temp;
-        }
+        return [nums[^2], nums[^1]];
     }
 }
