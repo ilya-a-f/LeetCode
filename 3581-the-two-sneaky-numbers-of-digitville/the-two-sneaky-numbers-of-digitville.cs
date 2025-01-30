@@ -2,16 +2,18 @@ public class Solution
 {
     public int[] GetSneakyNumbers(int[] nums)
     {
-        for (var i = 0; i < nums.Length;)
-        {
-            var pos = nums[i];
+        var i = 0;
 
-            if (nums[i] == nums[pos])
-                i++;
+        while (i < nums.Length)
+        {
+            var j = nums[i];
+
+            if (nums[i] != nums[j])
+                (nums[i], nums[j]) = (nums[j], nums[i]); // swapping
             else
-                (nums[i], nums[pos]) = (nums[pos], nums[i]);
+                i++;
         }
 
-        return [nums[^2], nums[^1]];
+        return nums[^2..];
     }
 }
