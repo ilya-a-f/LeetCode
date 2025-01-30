@@ -6,9 +6,9 @@ public class Solution
         {
             var j = nums[i];
 
-            (nums[i], nums[j]) = (nums[j], nums[i]); // swap
-
-            if (nums[i] == nums[j])
+            if (nums[i] != nums[j])
+                (nums[i], nums[j]) = (nums[j], nums[i]); // swap
+            else
                 i++;
         }
 
