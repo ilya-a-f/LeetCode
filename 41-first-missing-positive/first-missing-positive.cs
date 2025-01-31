@@ -6,11 +6,12 @@ public class Solution
         {
             while (nums[i] != i + 1)
             {
-                var j = nums[i] - 1;
+                long j = nums[i] - 1;
 
                 if (j < 0 || j >= nums.Length || nums[j] == nums[i])
                     break;
-                
+
+                // swap
                 (nums[i], nums[j]) = (nums[j], nums[i]);
             }
         }
