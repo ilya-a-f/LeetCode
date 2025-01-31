@@ -10,10 +10,11 @@ public class Solution
             {
                 var j = nums[i] - min;
 
-                if (j < nums.Length && nums[j] != nums[i])
-                    (nums[i], nums[j]) = (nums[j], nums[i]);
-                else
+                if (j >= nums.Length || nums[j] == nums[i])
                     return false;
+
+                // swap
+                (nums[i], nums[j]) = (nums[j], nums[i]);
             }
         }
 
