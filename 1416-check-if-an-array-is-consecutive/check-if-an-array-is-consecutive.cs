@@ -1,26 +1,22 @@
 public class Solution
 {
-    int mask = 1 << (sizeof(int) * 8 - 1);
-
     public bool IsConsecutive(int[] nums)
     {
-        var result = true;
         var min = nums.Min();
 
-        for (var i = 0; i < nums.Length && result; i++)
+        for (var i = 0; i < nums.Length; i++)
         {
-            var idx = (nums[i] & ~mask) - min;
+            while (nums[i] != min + i)
+            {
+                var j = nums[i] - min;
 
-            if (idx < nums.Length && (nums[idx] & mask) == 0)
-                nums[idx] |= mask;
-            else
-                result = false;
+                if (j >= nums.Length || nums[j] == nums[i])
+                    return false;
+                
+                (nums[i], nums[j]) = (nums[j], nums[i]);
+            }
         }
 
-        // restore input
-        for (var i = 0; i < nums.Length; i++)
-            nums[i] &= ~mask;
-
-        return result;
+        return true;
     }
 }
