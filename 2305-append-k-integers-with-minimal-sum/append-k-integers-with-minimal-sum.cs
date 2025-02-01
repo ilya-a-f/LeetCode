@@ -6,26 +6,22 @@ public class Solution
         var result = 0L;
         Array.Sort(nums);
 
-        foreach (var num in nums)
+        foreach (var curr in nums)
         {
-            var count = Math.Min(num - prev, k);
-            if (count > 0)
-            {
-                var sum = Sum(prev, count);
+            var n = Math.Min(curr - prev, k);
+            n = Math.Max(n, 0);
+            result += SumAP(prev, n);
+            prev = curr + 1;
 
-                result += sum;
-                if ((k -= count) == 0)
-                    break;
-            }
-
-            prev = num + 1;
+            if ((k -= n) == 0)
+                break;
         }
 
-        result += Sum(prev, k);
+        result += SumAP(prev, k);
         return result;
 
         // Sum of Arithmetic Progression
-        long Sum(int first, int count, int diff = 1) =>
-	        (2L * first + diff * (count - 1)) * count / 2;
+        long SumAP(int a, int n, int d = 1) =>
+            (2L * a + d * (n - 1)) * n / 2;
     }
 }
