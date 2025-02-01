@@ -4,10 +4,12 @@ public class Solution
     {
         var min = nums.Min();
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < nums.Length;)
         {
-            while (nums[i] != i + min)
-            {
+            if (nums[i] == i + min)
+                i++;
+            else
+            {            
                 var j = nums[i] - min;
 
                 if (j >= nums.Length || nums[j] == nums[i])
