@@ -14,16 +14,11 @@ public class Solution
 
         var result = new List<int>();
 
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var (i, num) in nums.Index())
         {
-            var j = nums[i] - 1;
-            if (i != j && nums[i] == nums[j])
-                result.Add(nums[i]);
+            if (num != i + 1)
+                result.Add(num);
         }
-
-        
-
-        //Console.WriteLine(string.Join(",", nums));
 
         return result;
     }
