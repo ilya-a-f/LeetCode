@@ -4,8 +4,9 @@ public class Solution
     {        
         var prev = 1;
         var result = 0L;
+        Array.Sort(nums);
 
-        foreach (var curr in nums.Order())
+        foreach (var curr in nums)
         {
             var n = Math.Min(curr - prev, k);
             n = Math.Max(n, 0);
