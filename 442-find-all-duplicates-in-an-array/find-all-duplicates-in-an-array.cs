@@ -12,14 +12,6 @@ public class Solution
                 i += 1;
         }
 
-        var result = new List<int>();
-
-        foreach (var (i, num) in nums.Index())
-        {
-            if (num != i + 1)
-                result.Add(num);
-        }
-
-        return result;
+        return nums.Where((num, i) => num != i + 1).ToList();
     }
 }
