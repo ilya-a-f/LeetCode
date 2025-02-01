@@ -2,10 +2,24 @@ public class Solution
 {
     public IList<int> FindDisappearedNumbers(int[] nums)
     {
-        Array.ForEach(nums, num =>
-            nums[Math.Abs(num) - 1] = int.CopySign(nums[Math.Abs(num) - 1], -1));
+        for (var i = 0; i < nums.Length;)
+        {
+            var j = nums[i] - 1;
+            
+            if (nums[i] != nums[j])
+                (nums[i], nums[j]) = (nums[j], nums[i]);
+            else
+                i++;
+        }
 
-        return Enumerable.Range(1, nums.Length)
-            .Where(i => nums[i - 1] > 0).ToList();
+        var result = new List<int>();
+
+        for (var i = 0; i < nums.Length; i++)
+        {
+            if (nums[i] != i + 1)
+                result.Add(i + 1);
+        }
+
+        return result;
     }
 }
