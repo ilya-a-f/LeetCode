@@ -11,6 +11,6 @@ public class Solution
             dict.SetAt(index, op[1], op[1]);
         }
 
-        return [..dict.Values];
+        return [..dict.Keys];
     }
 }
