@@ -2,22 +2,23 @@ public class Solution
 {
     public int MissingNumber(int[] nums)
     {
-        nums = [..nums, 0];
+        if (!nums.Contains(0))
+            return 0;
 
         for (var i = 0; i < nums.Length;)
         {
-            var j = nums[i];
+            var j = nums[i] - 1;
 
-            if (nums[i] != nums[j])
+            if (j >= 0 && nums[i] != nums[j])
                 (nums[i], nums[j]) = (nums[j], nums[i]);
             else
                 i++;
         }
 
-        for (var i = 0; i < nums.Length; i++)
-            if (nums[i] != i)
+        for (var i = 1; i <= nums.Length; i++)
+            if (nums[i - 1] != i)
                 return i;
             
-        return 0;
+        return int.MinValue;
     }
 }
