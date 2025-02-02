@@ -2,8 +2,8 @@ public class Solution
 {
     public int[] ArrayChange(int[] nums, int[][] operations)
     {
-        var items = nums.Select(num => new KeyValuePair<int, int>(num, num));
-        var dict = new OrderedDictionary<int, int>(items);
+        var dict = new OrderedDictionary<int, int>();
+        Array.ForEach(nums, num => dict.Add(num, num));
 
         foreach (var op in operations)
         {
