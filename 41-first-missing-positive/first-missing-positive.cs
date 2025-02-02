@@ -2,18 +2,14 @@ public class Solution
 {
     public int FirstMissingPositive(int[] nums)
     {
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < nums.Length;)
         {
-            while (nums[i] != i + 1)
-            {
-                long j = nums[i] - 1;
+            var j = nums[i] - 1L;
 
-                if (j < 0 || j >= nums.Length || nums[j] == nums[i])
-                    break;
-
-                // swap
+            if (j >= 0 && j < nums.Length && nums[j] != nums[i])
                 (nums[i], nums[j]) = (nums[j], nums[i]);
-            }
+            else
+                i++;
         }
 
         for (var i = 0; i < nums.Length; i++)
