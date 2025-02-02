@@ -10,7 +10,7 @@ public class Solution
             var index = dict[op[0]];
             nums[index] = op[1];
             dict[op[1]] = index;
-            dict.Remove(op[0]);
+            //dict.Remove(op[0]);
         }
 
         //foreach (var (n, i) in dict)
