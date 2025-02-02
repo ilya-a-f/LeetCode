@@ -13,8 +13,10 @@ public class Solution
         }
 
         for (var i = 0; i < nums.Length; i++)
+        {
             if (nums[i] == nums.Length)
                 return i;
+        }
 
         return nums.Length;
     }
