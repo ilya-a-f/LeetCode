@@ -6,12 +6,11 @@ public class Solution
             .Range(0, nums.Length)
             .ToDictionary(i => nums[i]);
 
-        foreach (var op in operations)
+        Array.ForEach(operations, op =>
         {
             dict.Remove(op[0], out var i);
-            dict[op[1]] = i;
-            nums[i] = op[1];
-        }
+            dict.Add(nums[i] = op[1], i);
+        });
 
         return nums;
     }
