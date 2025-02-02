@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] ArrayChange(int[] nums, int[][] operations)
     {
-        var dict = new OrderedDictionary<int, int>();
+        var dict = new OrderedDictionary<int, int>(nums.Length);
         Array.ForEach(nums, num => dict.Add(num, num));
 
         foreach (var op in operations)
