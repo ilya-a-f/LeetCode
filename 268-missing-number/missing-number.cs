@@ -12,12 +12,12 @@ public class Solution
                 i++;
         }
 
-        foreach (var (i, num) in nums.Index())
+        for (var i = 0; i < nums.Length; i++)
         {
-            if (num == nums.Length)
+            if (nums[i] == nums.Length)
                 return i;
         }
-            
+
         return nums.Length;
     }
 }
