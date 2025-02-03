@@ -9,10 +9,10 @@ public class Solution
         foreach (var num in nums)
             sumR += num;
 
-        for (var i = 0; i < nums.Length - 1; i++)
+        foreach (var num in nums.AsSpan(..^1))
         {
-            sumL += nums[i];
-            sumR -= nums[i];
+            sumL += num;
+            sumR -= num;
             result += (sumL >= sumR) ? 1 : 0;
         }
 
