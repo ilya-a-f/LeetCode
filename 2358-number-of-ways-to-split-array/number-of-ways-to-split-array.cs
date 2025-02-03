@@ -6,9 +6,8 @@ public class Solution
         var sum = nums.Sum(Convert.ToInt64);
         var result = 0;
 
-        for (var i = 0; i < nums.Length - 1; i++)
-            if ((acc += nums[i]) >= sum - acc)
-                result += 1;
+        foreach (var num in nums.AsSpan(..^1))
+            result += ((acc += num) >= sum - acc) ? 1 : 0;
 
         return result;
     }
