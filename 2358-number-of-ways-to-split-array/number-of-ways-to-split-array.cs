@@ -2,14 +2,17 @@ public class Solution
 {
     public int WaysToSplitArray(int[] nums)
     {
-        var sumL = 0L;
-        var sumR = nums.Sum(num => 1L * num);
         var result = 0;
+        var sumL = 0L;
+        var sumR = 0L;
 
-        for (var i = 0; i < nums.Length - 1; i++)
+        foreach (var num in nums)
+            sumR += num;
+
+        foreach (var num in nums.AsSpan(..^1))
         {
-            sumL += nums[i];
-            sumR -= nums[i];
+            sumL += num;
+            sumR -= num;
             result += (sumL >= sumR) ? 1 : 0;
         }
 
