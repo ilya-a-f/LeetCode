@@ -3,8 +3,11 @@ public class Solution
     public int WaysToSplitArray(int[] nums)
     {
         var sumL = 0L;
-        var sumR = nums.Sum(Convert.ToInt64);
+        var sumR = 0L;
         var result = 0;
+
+        foreach (var num in nums)
+            sumR += num;
 
         var span = nums.AsSpan(..^1);
 
