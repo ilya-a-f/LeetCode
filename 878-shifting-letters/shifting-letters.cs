@@ -1,17 +1,17 @@
 public class Solution
 {
-    static readonly int alphabet = 'z' - 'a' + 1;
+    const int alphabet = 'z' - 'a' + 1;
 
     public string ShiftingLetters(string s, int[] shifts)
     {
-        var shift = 0;
+        var shift = -'a';
         var result = s.ToCharArray();
 
-        for (var i = s.Length - 1; i >= 0; i--)
+        for (var i = 1; i <= s.Length; i++)
         {
-            shift = (shift + shifts[i]) % alphabet;
-            var c = (shift + s[i] - 'a') % alphabet;
-            result[i] = (char)(c + 'a');
+            shift = (shift + shifts[^i]) % alphabet;
+            var c = (shift + result[^i]) % alphabet;
+            result[^i] = (char)(c + 'a');
         }
 
         return new string(result);
