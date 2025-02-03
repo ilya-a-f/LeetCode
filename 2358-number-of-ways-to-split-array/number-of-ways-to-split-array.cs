@@ -8,6 +8,6 @@ public class Solution
         return nums
             .Take(nums.Length - 1)
             .Select(num => acc += num)
-            .Count(_ => acc >= sum - acc);
+            .Count(acc => acc * 2 >= sum);
     }
 }
