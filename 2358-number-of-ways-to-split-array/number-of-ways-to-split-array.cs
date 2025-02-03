@@ -9,9 +9,7 @@ public class Solution
         foreach (var num in nums)
             sumR += num;
 
-        var span = nums.AsSpan(..^1);
-
-        foreach (var num in span)
+        foreach (var num in nums.AsSpan(..^1))
         {
             sumL += num;
             sumR -= num;
