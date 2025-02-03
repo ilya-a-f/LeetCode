@@ -4,15 +4,7 @@ public class Solution
     {
         var sumL = 0L;
         var sumR = nums.Sum(Convert.ToInt64);
-        var result = 0;
-
-        for (var i = 0; i < nums.Length - 1; i++)
-        {
-            sumL += nums[i];
-            sumR -= nums[i];
-            result += (sumL >= sumR) ? 1 : 0;
-        }
-
-        return result;
+        return nums.SkipLast(1).Count(num =>
+            (sumL += num) >= (sumR -= num));
     }
 }
