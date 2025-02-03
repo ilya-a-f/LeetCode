@@ -6,11 +6,14 @@ public class Solution
         var sumR = nums.Sum(Convert.ToInt64);
         var result = 0;
 
-        for (var i = 0; i < nums.Length - 1; i++)
+        var span = nums.AsSpan(..^1);
+
+        foreach (var num in span)
         {
-            sumL += nums[i];
-            sumR -= nums[i];
-            result += (sumL >= sumR) ? 1 : 0;
+            sumL += num;
+            sumR -= num;
+            if (sumL >= sumR)
+                result += 1;
         }
 
         return result;
