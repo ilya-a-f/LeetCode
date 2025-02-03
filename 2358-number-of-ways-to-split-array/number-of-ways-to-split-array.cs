@@ -6,13 +6,14 @@ public class Solution
         var sumR = 0L;
         var result = 0;
 
-        foreach (var num in nums)
-            sumR += num;
+        for (var i = 0; i < nums.Length; i++)
+            sumR += nums[i];
 
-        foreach (var num in nums.AsSpan(..^1))
+        for (var i = 0; i < nums.Length - 1; i++)
         {
-            sumL += num;
-            sumR -= num;
+            sumL += nums[i];
+            sumR -= nums[i];
+
             if (sumL >= sumR)
                 result += 1;
         }
