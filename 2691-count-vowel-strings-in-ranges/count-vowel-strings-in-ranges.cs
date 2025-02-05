@@ -1,7 +1,5 @@
 public class Solution
 {
-    static readonly int vowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
-
     public int[] VowelStrings(string[] words, int[][] queries)
     {
         var count = 0;
@@ -14,4 +12,6 @@ public class Solution
 
         int CountVowelStrings(int[] q) => prefix[q[1]] - prefix.ElementAtOrDefault(q[0] - 1);
     }
+
+    static readonly int vowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
 }
