@@ -3,6 +3,7 @@ public class Solution
     public int[] VowelStrings(string[] words, int[][] queries)
     {
         var count = 0;
+        var vowels = "aeiou".ToHashSet();
         var prefix = Array.ConvertAll(words, PrefixVowelStrings);
         return Array.ConvertAll(queries, CountVowelStrings);
 
@@ -13,5 +14,5 @@ public class Solution
         bool IsVowel(char c) => vowels.Contains(c);
     }
 
-    static readonly HashSet<char> vowels = "aeiou".ToHashSet();
+    
 }
