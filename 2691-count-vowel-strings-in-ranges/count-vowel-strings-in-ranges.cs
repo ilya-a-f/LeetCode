@@ -1,15 +1,17 @@
 public class Solution
 {
+    static readonly int vowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
+
     public int[] VowelStrings(string[] words, int[][] queries)
     {
         var count = 0;
-        var prefix = Array.ConvertAll(words, w => count += IsVowelString(w) ? 1 : 0);
+        var prefix = Array.ConvertAll(words, PrefixVowelStrings);
+        return Array.ConvertAll(queries, CountVowelStrings);
 
-        return Array.ConvertAll(queries, q =>
-            prefix[q[1]] - prefix.ElementAtOrDefault(q[0] - 1));
+        bool IsVowel(char c) => (vowels & 1 << c) != 0;
+
+        int PrefixVowelStrings(string s) => IsVowel(s[0]) && IsVowel(s[^1]) ? ++count : count;
+
+        int CountVowelStrings(int[] q) => prefix[q[1]] - prefix.ElementAtOrDefault(q[0] - 1);
     }
-
-    bool IsVowel(char c) => "aeiou".Contains(c);
-
-    bool IsVowelString(string s) => IsVowel(s[0]) && IsVowel(s[^1]);
 }
