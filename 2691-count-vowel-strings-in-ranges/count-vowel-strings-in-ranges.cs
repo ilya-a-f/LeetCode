@@ -11,6 +11,6 @@ public class Solution
             vowels.Contains(s[0]) && vowels.Contains(s[^1]) ? ++count : count;
 
         int QueryVowelStrings(int[] q) =>
-            prefix.ElementAt(q[1]) - prefix.ElementAtOrDefault(q[0] - 1);
+            prefix[q[1]] - (q[0] > 0 ? prefix[q[0] - 1] : 0);
     }
 }
