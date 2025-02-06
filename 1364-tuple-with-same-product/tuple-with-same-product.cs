@@ -4,22 +4,13 @@ public class Solution
     {
         var dict = new Dictionary<int, int>();
 
-        for (var i = 0; i < nums.Length; i++)
-        for (var j = 0; j < nums.Length; j++)
+        for (var i = 0; i < nums.Length - 1; i++)
+        for (var j = i + 1; j < nums.Length; j++)
         {
-            if (i != j)
-            {
-                var product = nums[i] * nums[j];
-                dict.TryAdd(product, 0);
-                dict[product] += 1;
-            }
+            var product = nums[i] * nums[j];
+            dict[product] = dict.GetValueOrDefault(product) + 1;
         }
 
-        var result = 0;
-
-        foreach (var (product, count) in dict)
-            result += count * (count / 2 - 1) * 2;
-
-        return result;                
+        return dict.Values.Sum(count => count * (count - 1) * 4);
     }
 }
