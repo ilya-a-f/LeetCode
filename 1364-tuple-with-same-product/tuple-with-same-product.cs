@@ -9,9 +9,9 @@ public class Solution
         for (var j = i + 1; j < nums.Length; j++)
         {
             var product = nums[i] * nums[j];
-            dict.TryAdd(product, 0);
-            result += dict[product];
-            dict[product] += 1;
+            if (dict.TryGetValue(product, out var count))
+                result += count;
+            dict[product] = count + 1;
         }
 
         return result * 8;
