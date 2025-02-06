@@ -12,9 +12,9 @@ public class Solution
             var product = nums[i] * nums[j];
             var count = dict.GetValueOrDefault(product);
             dict[product] = count + 1;
-            result += count;
+            result += count * 8;
         }
 
-        return result * 8;
+        return result;
     }
 }
