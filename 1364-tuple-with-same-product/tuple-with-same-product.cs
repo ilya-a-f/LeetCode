@@ -2,15 +2,18 @@ public class Solution
 {
     public int TupleSameProduct(int[] nums)
     {
+        var result = 0;
         var dict = new Dictionary<int, int>();
 
         for (var i = 0; i < nums.Length - 1; i++)
         for (var j = i + 1; j < nums.Length; j++)
         {
             var product = nums[i] * nums[j];
-            dict[product] = dict.GetValueOrDefault(product) + 1;
+            dict.TryAdd(product, 0);
+            result += dict[product];
+            dict[product] += 1;
         }
 
-        return dict.Values.Sum(count => 4 * count * (count - 1));
+        return result * 8;
     }
 }
