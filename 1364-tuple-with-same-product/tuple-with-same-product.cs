@@ -11,6 +11,6 @@ public class Solution
             dict[product] = dict.GetValueOrDefault(product) + 1;
         }
 
-        return dict.Values.Sum(count => count * (count - 1) * 4);
+        return dict.Values.Sum(count => 4 * count * (count - 1));
     }
 }
