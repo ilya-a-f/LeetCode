@@ -3,7 +3,7 @@ public class Solution
     public int TupleSameProduct(int[] nums)
     {
         var result = 0;
-        var dict = new Dictionary<int, int>();
+        var dict = new Dictionary<int, int>(nums.Length * nums.Length);
 
         for (var i = 0; i < nums.Length - 1; i++)
         for (var j = i + 1; j < nums.Length; j++)
