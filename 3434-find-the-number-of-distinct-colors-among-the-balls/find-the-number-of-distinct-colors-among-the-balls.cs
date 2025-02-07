@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 public class Solution
 {
     public int[] QueryResults(int limit, int[][] queries)
@@ -16,9 +18,9 @@ public class Solution
                 result -= 1;
 
             balls[x] = y;
-            colors.TryAdd(y, 0);
+            ref var color = ref CollectionsMarshal.GetValueRefOrAddDefault(colors, y, out var exists);
 
-            if (colors[y]++ == 0)
+            if (color++ == 0)
                 result += 1;
 
             return result;
