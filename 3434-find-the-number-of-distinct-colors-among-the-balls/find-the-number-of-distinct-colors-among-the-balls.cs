@@ -2,9 +2,9 @@ public class Solution
 {
     public int[] QueryResults(int limit, int[][] queries)
     {
-        var balls = new Dictionary<int, int>();
-        var colors = new Dictionary<int, int>();
-        var colorsCount = 0;
+        var result = 0;
+        var balls  = new Dictionary<int, int>(queries.Length);
+        var colors = new Dictionary<int, int>(queries.Length);
 
         return Array.ConvertAll(queries, q =>
         {
@@ -14,13 +14,14 @@ public class Solution
             colors.TryAdd(y, 0);
 
             if (balls.TryGetValue(x, out var color) && --colors[color] == 0)
-                colorsCount -= 1;
+                result -= 1;
+
+            balls[x] = y;
             
             if (++colors[y] == 1)
-                colorsCount += 1;
+                result += 1;
 
-            balls[x] = y;            
-            return colorsCount;
+            return result;
         });
     }
 }
