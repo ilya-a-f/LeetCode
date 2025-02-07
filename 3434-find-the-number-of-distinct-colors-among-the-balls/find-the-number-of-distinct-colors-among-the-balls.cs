@@ -11,7 +11,7 @@ public class Solution
             var x = q[0];
             var y = q[1];
 
-            if (balls.TryGetValue(x, out var color) && --colors[color] == 0)
+            if (balls.TryGetValue(x, out var c) && --colors[c] == 0)
                 count -= 1;
 
             balls[x] = y;
