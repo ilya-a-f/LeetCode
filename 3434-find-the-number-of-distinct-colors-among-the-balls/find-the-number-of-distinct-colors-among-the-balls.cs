@@ -10,7 +10,7 @@ public class Solution
             var x = q[0];
             var y = q[1];
 
-            if (balls.Remove(x, out var color) && --colors[color] == 0)
+            if (balls.TryGetValue(x, out var color) && --colors[color] == 0)
                 colors.Remove(color);            
 
             colors.TryAdd(y, 0);
