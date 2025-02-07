@@ -14,10 +14,10 @@ public class Solution
 
         var result = new List<int>();
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 1; i <= nums.Length; i++)
         {
-            if (nums[i] != i + 1)
-                result.Add(i + 1);
+            if (nums[i - 1] != i)
+                result.Add(i);
         }
 
         return result;
