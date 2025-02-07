@@ -4,20 +4,23 @@ public class Solution
     {
         var balls = new Dictionary<int, int>();
         var colors = new Dictionary<int, int>();
+        var colorsCount = 0;
 
         return Array.ConvertAll(queries, q =>
         {
             var x = q[0];
             var y = q[1];
 
-            if (balls.TryGetValue(x, out var color) && --colors[color] == 0)
-                colors.Remove(color);            
-
             colors.TryAdd(y, 0);
-            colors[y] += 1;
-            balls[x] = y;           
+
+            if (balls.TryGetValue(x, out var color) && --colors[color] == 0)
+                colorsCount -= 1;
             
-            return colors.Count;
+            if (++colors[y] == 1)
+                colorsCount += 1;
+
+            balls[x] = y;            
+            return colorsCount;
         });
     }
 }
