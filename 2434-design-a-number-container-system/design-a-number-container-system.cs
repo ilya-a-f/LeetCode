@@ -5,6 +5,7 @@ public class NumberContainers
 
     public void Change(int index, int number)
     {
+        // remove old
         if (idx2num.TryGetValue(index, out var oldNum))
         {
             if (oldNum == number)
@@ -15,6 +16,7 @@ public class NumberContainers
                 num2idx.Remove(oldNum);
         }
 
+        // add new
         if (!num2idx.TryGetValue(number, out var indices))
             num2idx[number] = indices = new();
 
