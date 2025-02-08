@@ -4,16 +4,16 @@ public class Solution
     {
         var sum = 0;
         var result = 0;
-        Span<int> freq = k < 1 ? stackalloc int[k] : new int[k];
+        var freq = new int[k];
         freq[0] = 1;
 
         foreach (var num in nums)
         {
             sum = (sum + num) % k;
             sum += sum < 0 ? k : 0;
-            result += freq[sum]++;
+            freq[sum]++;
         }
 
-        return result;
+        return freq.Sum(n => n * (n - 1) / 2);
     }
 }
