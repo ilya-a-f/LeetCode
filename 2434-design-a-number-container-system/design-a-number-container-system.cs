@@ -11,12 +11,9 @@ public class NumberContainers
         {
             if (old == number)
                 return;
-
-            num2idx[old].Remove(index);
-        
-            //if (num2idx[old].Count == 0)
-             //   num2idx.Remove(old);
-        }
+            else
+                num2idx[old].Remove(index);
+        }       
 
         if (!num2idx.TryGetValue(number, out var indices))
             num2idx[number] = indices = new();
