@@ -8,7 +8,7 @@ public class Solution
         foreach (var num in nums)
         {
             sum += num % k + k;
-            freq[sum % k] += 1;
+            freq[sum %= k] += 1;
         }
 
         var res = freq[0];
