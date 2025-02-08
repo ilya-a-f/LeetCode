@@ -13,6 +13,9 @@ public class NumberContainers
         if (found && prev != number)
             num2idx[prev].Remove(index);
 
+        if (found && num2idx[prev].Count == 0)
+            num2idx.Remove(prev);
+
         if (!num2idx.TryGetValue(number, out var indices))
             num2idx[number] = indices = new();
 
