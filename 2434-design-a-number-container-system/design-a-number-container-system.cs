@@ -5,18 +5,16 @@ public class NumberContainers
 
     public void Change(int index, int number)
     {
-        if (idx2num.TryGetValue(index, out var prev))
+        if (idx2num.TryGetValue(index, out var oldNum))
         {
-            if (prev == number)
+            if (oldNum == number)
                 return;
 
-            if (prev != number)
-            {
-                num2idx[prev].Remove(index);
+            var oldIdx = num2idx[oldNum];
+            oldIdx.Remove(index);
 
-                if (num2idx[prev].Count == 0)
-                    num2idx.Remove(prev);
-            }
+            if (oldIdx.Count == 0)
+                num2idx.Remove(oldNum);
         }
 
         if (!num2idx.TryGetValue(number, out var indices))
