@@ -9,11 +9,11 @@ public class Solution
 
         foreach (var num in nums)
         {
-            sum = (sum + num) % k;
-            sum += sum < 0 ? k : 0;
-            freq[sum]++;
+            sum += num;
+            var i = (sum % k + k) % k;
+            freq[i]++;
         }
 
-        return freq.Sum(n => n * (n - 1) / 2);
+        return freq.Sum(f => f * (f - 1) / 2);
     }
 }
