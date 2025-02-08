@@ -9,6 +9,9 @@ public class NumberContainers
     {
         if (idx2num.TryGetValue(index, out var old))
         {
+            if (old == number)
+                return;
+
             num2idx[old].Remove(index);
         
             if (num2idx[old].Count == 0)
