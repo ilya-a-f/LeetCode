@@ -7,7 +7,7 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            sum = (sum + nums[i]) % k;
+            sum = checked((sum + nums[i]) % k);
             dict.TryAdd(sum, i);
 
             if (sum == 0 && i >= 1)
