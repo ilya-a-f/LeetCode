@@ -8,11 +8,12 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             sum = (sum + nums[i]) % k;
+            dict.TryAdd(sum, i);
 
-            if (sum == 0 && i > 0)
+            if (sum == 0 && i >= 1)
                 return true;
 
-            if (!dict.TryAdd(sum, i) && i - dict[sum] > 1)
+            if (i - dict[sum] >= 2)
                 return true;
         }
 
