@@ -11,10 +11,11 @@ public class Solution
             freq[sum % k] += 1;
         }
 
-        var result = freq[0];
-        foreach (var f in freq)
-            result += f * (f - 1) / 2;
+        var res = freq[0];
 
-        return result;
+        foreach (var f in freq)
+            res += f * (f - 1) / 2;
+
+        return res;
     }
 }
