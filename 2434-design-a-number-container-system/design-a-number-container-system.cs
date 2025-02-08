@@ -22,7 +22,7 @@ public class NumberContainers
 
     public int Find(int number)
     {
-        var indices = num2idx.GetValueOrDefault(number);
+        num2idx.TryGetValue(number, out var indices);
         return indices?.Count > 0 ? indices.Min : -1;
     }
 }
