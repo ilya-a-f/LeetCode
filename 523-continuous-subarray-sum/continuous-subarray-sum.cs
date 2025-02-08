@@ -2,12 +2,20 @@ public class Solution
 {
     public bool CheckSubarraySum(int[] nums, int k)
     {
-        var sum = 0;
         var dict = new Dictionary<int, int>() { [0] = -1 };
+        var sum = 0;
 
-        return nums
-            .Select(num => (sum += num) % k)
-            .Where((s, i) => !dict.TryAdd(s, i) && i - dict[s] >= 2)
-            .Any();
+        for (var i = 0; i < nums.Length; i++)
+        {
+            sum += nums[i] % k;
+            var rem = sum % k;
+
+            //Console.WriteLine($"num={num} sum={sum} rem={rem}");
+
+            if (!dict.TryAdd(rem, i) && i - dict[rem] > 1)
+                return true;
+        }
+
+        return false;
     }
 }
