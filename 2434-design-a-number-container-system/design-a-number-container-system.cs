@@ -13,7 +13,7 @@ public class NumberContainers
         if (!number2indices.TryGetValue(number, out var indices))
             number2indices[number] = indices = new();
 
-        number2indices[number].Add(index);
+        indices.Add(index);
         index2number[index] = number;
     }
     
