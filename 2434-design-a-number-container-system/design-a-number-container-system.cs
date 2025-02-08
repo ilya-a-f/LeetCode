@@ -3,8 +3,6 @@ public class NumberContainers
     Dictionary<int, int> idx2num = new();
     Dictionary<int, SortedSet<int>> num2idx = new();
 
-    public NumberContainers() { }
-
     public void Change(int index, int number)
     {
         var found = idx2num.TryGetValue(index, out var prev);
