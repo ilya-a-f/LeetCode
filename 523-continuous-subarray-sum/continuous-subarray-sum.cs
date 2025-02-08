@@ -3,7 +3,7 @@ public class Solution
     public bool CheckSubarraySum(int[] nums, int k)
     {
         var sum = 0;
-        var dict = new Dictionary<int, int>(nums.Length);
+        var dict = new Dictionary<int, int>();
 
         for (var i = 0; i < nums.Length; i++)
         {
