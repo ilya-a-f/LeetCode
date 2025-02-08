@@ -1,7 +1,7 @@
 public class NumberContainers
 {
     Dictionary<int, int> idx2num = new();
-    Dictionary<int, SortedSet<int>> num2idx = new();
+    Dictionary<int, SortedSet<int?>> num2idx = new();
 
     public void Change(int index, int number)
     {
@@ -27,6 +27,6 @@ public class NumberContainers
     public int Find(int number)
     {
         num2idx.TryGetValue(number, out var indices);
-        return indices?.Count > 0 ? indices.Min : -1;
+        return indices?.Min ?? -1;
     }
 }
