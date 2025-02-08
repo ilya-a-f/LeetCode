@@ -7,17 +7,17 @@ public class NumberContainers
 
     public void Change(int index, int number)
     {
-        var found = idx2num.TryGetValue(index, out var old);
+        var found = idx2num.TryGetValue(index, out var prev);
 
-        if (found && old == number)
+        if (found && prev == number)
             return;
-                
-        if (found && old != number)
-            num2idx[old].Remove(index);
+
+        if (found && prev != number)
+            num2idx[prev].Remove(index);
 
         if (!num2idx.TryGetValue(number, out var indices))
             num2idx[number] = indices = new();
-    
+
         idx2num[index] = number;
         indices.Add(index);
     }
