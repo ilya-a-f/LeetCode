@@ -11,9 +11,7 @@ public class NumberContainers
                 return;
 
             var oldIdx = num2idx[oldNum];
-            oldIdx.Remove(index);
-
-            if (oldIdx.Count == 0)
+            if (oldIdx.Remove(index) && oldIdx.Count == 0)
                 num2idx.Remove(oldNum);
         }
 
