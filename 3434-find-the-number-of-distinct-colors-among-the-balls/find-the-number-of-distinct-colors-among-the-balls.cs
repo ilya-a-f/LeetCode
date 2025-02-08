@@ -7,16 +7,19 @@ public class Solution
 
         return Array.ConvertAll(queries, q =>
         {
-            var x = q[0];
-            var y = q[1];
+            var ball = q[0];
+            var color = q[1];
 
             // clear old color
-            if (balls.TryGetValue(x, out var c) && --colors[c] == 0)
-                colors.Remove(c);
+            var found = balls.TryGetValue(ball, out var old);
+            if (found && --colors[old] == 0)
+                colors.Remove(old);
 
             // paint new color
-            balls[x] = y;
-            colors[y] = colors.GetValueOrDefault(y) + 1;
+            balls[ball] = color;
+            colors.TryAdd(color, 0);
+            colors[color] += 1;
+
             return colors.Count;
         });
     }
