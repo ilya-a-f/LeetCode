@@ -7,13 +7,12 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            sum += nums[i] % k;
-            var rem = sum % k;
+            sum = (sum + nums[i] % k) % k;
 
-            if (rem == 0 && i > 0)
+            if (sum == 0 && i > 0)
                 return true;
 
-            if (!dict.TryAdd(rem, i) && i - dict[rem] > 1)
+            if (!dict.TryAdd(sum, i) && i - dict[sum] > 1)
                 return true;
         }
 
