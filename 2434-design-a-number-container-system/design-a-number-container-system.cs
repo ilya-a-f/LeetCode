@@ -12,12 +12,9 @@ public class NumberContainers
 
         if (!num2idx.TryGetValue(number, out var indices))
             num2idx[number] = indices = new();
-        
-        if (old != number)
-        {
-            num2idx[number].Add(index);
-            idx2num[index] = number;
-        }
+    
+        num2idx[number].Add(index);
+        idx2num[index] = number;
     }
 
     public int Find(int number)
