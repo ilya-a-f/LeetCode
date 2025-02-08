@@ -1,29 +1,25 @@
 public class NumberContainers
 {
-    Dictionary<int, int> index2number = new();
-    Dictionary<int, SortedSet<int>> number2indices = new();
+    Dictionary<int, int> idx2num = new();
+    Dictionary<int, SortedSet<int>> num2idx = new();
 
     public NumberContainers() { }
     
     public void Change(int index, int number)
     {
-        if (index2number.TryGetValue(index, out var old))
-            number2indices[old].Remove(index);
+        if (idx2num.TryGetValue(index, out var old))
+            num2idx[old].Remove(index);
 
-        if (!number2indices.TryGetValue(number, out var indices))
-            number2indices[number] = indices = new();
+        if (!num2idx.TryGetValue(number, out var indices))
+            num2idx[number] = indices = new();
 
-        indices.Add(index);
-        index2number[index] = number;
+        num2idx[number].Add(index);
+        idx2num[index] = number;
     }
     
     public int Find(int number)
     {
-        number2indices.TryGetValue(number, out var indices);
-
-        if (indices != null && indices.Count != 0)
-            return indices.Min;
-        else
-            return -1;
+        var indices = num2idx.GetValueOrDefault(number);
+        return indices?.Count > 0 ? indices.Min : -1;
     }
 }
