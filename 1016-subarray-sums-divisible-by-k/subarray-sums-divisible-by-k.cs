@@ -4,7 +4,7 @@ public class Solution
     {
         var sum = 0;
         var result = 0;
-        Span<int> freq = k < 10 ? stackalloc int[k] : new int[k];
+        Span<int> freq = k < 1 ? stackalloc int[k] : new int[k];
         freq[0] = 1;
 
         foreach (var num in nums)
