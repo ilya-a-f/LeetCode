@@ -14,8 +14,8 @@ public class NumberContainers
 
             num2idx[old].Remove(index);
         
-            if (num2idx[old].Count == 0)
-                num2idx.Remove(old);
+            //if (num2idx[old].Count == 0)
+             //   num2idx.Remove(old);
         }
 
         if (!num2idx.TryGetValue(number, out var indices))
