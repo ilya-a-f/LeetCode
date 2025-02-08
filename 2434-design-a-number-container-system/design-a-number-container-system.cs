@@ -7,7 +7,10 @@ public class NumberContainers
 
     public void Change(int index, int number)
     {
-        if (idx2num.TryGetValue(index, out var old) && old != number)
+        if (idx2num.GetValueOrDefault(index) == number)
+            return;
+
+        if (idx2num.TryGetValue(index, out var old))
             num2idx[old].Remove(index);
 
         if (!num2idx.TryGetValue(number, out var indices))
