@@ -5,8 +5,8 @@ public class Solution
         var goodPairs = nums
             .Select((num, i) => num - i)
             .GroupBy(diff => diff)
-            .Select(gr => 1L * gr.Count())
-            .Sum(n => n * (n - 1) / 2);
+            .Select(gr => gr.Count())
+            .Sum(n => 1L * n * (n - 1) / 2);
 
         var n = 1L * nums.Length;
         var allPairs = n * (n - 1) / 2;
