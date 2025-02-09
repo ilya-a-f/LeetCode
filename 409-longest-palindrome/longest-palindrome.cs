@@ -6,7 +6,7 @@ public class Solution
 
         foreach (var c in s)
             letters ^= 1ul << c;
-        
+
         var n = BitOperations.PopCount(letters);
         return Math.Min(s.Length, s.Length - n + 1);
     }
