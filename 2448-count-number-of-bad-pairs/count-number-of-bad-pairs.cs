@@ -11,9 +11,11 @@ public class Solution
             dict[diff] += 1;
         }
 
-        var result = 1L * nums.Length * (nums.Length - 1) / 2;
-        foreach (var n in dict.Values)
-            result -= 1L * n * (n - 1) / 2;
+        var n = 1L * nums.Length;
+        var result = n * (n - 1) / 2;
+
+        foreach (var (k, v) in dict)
+            result -= 1L * v * (v - 1) / 2;
 
         return result;
     }
