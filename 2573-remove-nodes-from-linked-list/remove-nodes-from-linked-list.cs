@@ -28,4 +28,17 @@ public class Solution
             node = next;
         }
     }
+
+    public ListNode Reverse(ListNode head)
+    {
+        ListNode prev = null;
+
+        foreach (var node in Enumerate(head))
+        {
+            node.next = prev;
+            prev = node;
+        }
+
+        return prev;
+    }
 }
