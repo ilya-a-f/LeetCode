@@ -1,5 +1,9 @@
 public class Solution
 {
     public int LongestPalindrome(string s) =>
-        Math.Min(s.Length, 1 + s.GroupBy(c => c).Sum(g => g.Count() & ~1));
+        BitOperations.PopCount(s.Aggregate(0ul, (a, c) => a ^ 1ul << c)) switch
+        {
+            0 => s.Length,
+            var n => s.Length - n + 1,
+        };
 }
