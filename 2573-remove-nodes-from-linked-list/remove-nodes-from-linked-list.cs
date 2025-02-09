@@ -2,12 +2,12 @@ public class Solution
 {
     public ListNode RemoveNodes(ListNode head)
     {
+        LinkNodeExtensions.Reverse(ref head);
         ListNode prev = null;
         var max = int.MinValue;
 
-        foreach (var node in head.Reverse().Enumerate())
+        foreach (var node in head.Enumerate())
         {
-            //Console.WriteLine($"{node.val} >= {max} ? {node.val >= max}");
             if (node.val >= max)
             {
                 max = node.val;
@@ -32,16 +32,19 @@ public static class LinkNodeExtensions
         }
     }
 
-    public static ListNode Reverse(this ListNode head)
+    public static ListNode Reverse(ref ListNode head)
     {
         ListNode prev = null;
 
-        foreach (var node in Enumerate(head))
+        while (head is not null)
         {
-            node.next = prev;
-            prev = node;
+            var next = head.next;
+            head.next = prev;
+            prev = head;
+            head = next;
         }
 
+        head = prev;
         return prev;
     }
 }
