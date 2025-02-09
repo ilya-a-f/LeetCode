@@ -3,22 +3,18 @@ public class Solution
     public int CountNicePairs(int[] nums)
     {
         var dict = new Dictionary<int, int>();
+        var result = 0;
 
         foreach (var num in nums)
         {
             var diff = num - Rev(num);
             dict.TryAdd(diff, 0);
+            result += dict[diff];
+            result %= 1_000_000_007;
             dict[diff] += 1;
         }
 
-        var result = 0L;
-        foreach (var (k, v) in dict)
-        {
-            result += 1L * v * (v - 1) / 2;
-            result %= 1_000_000_007;
-        }
-
-        return (int)result;
+        return result;
 
         int Rev(int num)
         {
