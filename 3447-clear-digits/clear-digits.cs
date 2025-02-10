@@ -2,16 +2,16 @@ public class Solution
 {
     public string ClearDigits(string s)
     {
-        var stack = new Stack<char>();
+        var buf = new StringBuilder();
 
         foreach (var c in s)
         {
             if (char.IsDigit(c))
-                stack.Pop();
+                buf.Length -= 1;
             else
-                stack.Push(c);
+                buf.Append(c);
         }
 
-        return string.Concat(stack.Reverse());
+        return buf.ToString();
     }
 }
