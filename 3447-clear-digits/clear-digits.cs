@@ -2,7 +2,7 @@ public class Solution
 {
     public string ClearDigits(string s)
     {
-        var buf = new StringBuilder();
+        var buf = new StringBuilder(s.Length);
 
         foreach (var c in s)
         {
