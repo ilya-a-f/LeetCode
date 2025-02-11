@@ -8,25 +8,23 @@ public class Solution
         {
             result.Append(c);
 
-            while (CheckContains())
+            if (EndsWith(result, part))
                 result.Length -= part.Length;
         }
 
         return result.ToString();
+    }
 
-        bool CheckContains()
-        {
-            var start = result.Length - part.Length;
-            if (start < 0)
-                return false;            
+    public bool EndsWith(StringBuilder buf, string str)
+    {
+        var start = buf.Length - str.Length;
+        if (start < 0)
+            return false;
 
-            for (var i = 0; i < part.Length; i++)
-            {
-                if (result[start + i] != part[i])
-                    return false;
-            }
-            
-            return true;
-        }
+        for (var i = 0; i < str.Length; i++)
+            if (buf[start + i] != str[i])
+                return false;
+
+        return true;
     }
 }
