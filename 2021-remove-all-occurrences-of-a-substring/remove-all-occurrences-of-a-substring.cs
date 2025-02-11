@@ -7,7 +7,6 @@ public class Solution
         foreach (var c in s)
         {
             result.Append(c);
-
             if (result.EndsWith(part))
                 result.Length -= part.Length;
         }
