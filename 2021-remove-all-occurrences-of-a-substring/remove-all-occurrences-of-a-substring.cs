@@ -8,14 +8,17 @@ public class Solution
         {
             result.Append(c);
 
-            if (EndsWith(result, part))
+            if (result.EndsWith(part))
                 result.Length -= part.Length;
         }
 
         return result.ToString();
     }
+}
 
-    public bool EndsWith(StringBuilder buf, string str)
+public static class Extensions
+{
+    public static bool EndsWith(this StringBuilder buf, string str)
     {
         var start = buf.Length - str.Length;
         if (start < 0)
