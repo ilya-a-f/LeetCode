@@ -2,8 +2,8 @@ public class Solution
 {
     public int MaximumSum(int[] nums)
     {
-        var dict = new Dictionary<int, int>();
         var result = -1;
+        var dict = new Dictionary<int, int>();
 
         foreach (var num in nums)
         {
@@ -11,10 +11,9 @@ public class Solution
 
             if (!dict.TryAdd(sum, num))
             {
-                var prev = dict[sum];
-                result = Math.Max(result, num + prev);
-                dict[sum] = Math.Max(prev, num);
-            }               
+                result = Math.Max(num + dict[sum], result);
+                dict[sum] = Math.Max(num, dict[sum]);
+            }
         }
 
         return result;
