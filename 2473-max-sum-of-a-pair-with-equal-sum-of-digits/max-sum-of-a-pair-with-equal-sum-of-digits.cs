@@ -3,7 +3,7 @@ public class Solution
     public int MaximumSum(int[] nums)
     {
         var result = -1;
-        var dict = new Dictionary<int, int>(nums.Length);
+        var dict = new Dictionary<int, int>();
 
         foreach (var num in nums)
         {
