@@ -12,7 +12,7 @@ public class Solution
             if (!dict.TryAdd(sum, num))
             {
                 result = Math.Max(result, dict[sum] + num);
-                dict[sum] = Math.Max(num, dict[sum]);
+                dict[sum] = Math.Max(dict[sum], num);
             }
         }
 
