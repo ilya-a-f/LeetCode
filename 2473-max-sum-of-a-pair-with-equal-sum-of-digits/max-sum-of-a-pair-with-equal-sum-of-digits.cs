@@ -3,14 +3,14 @@ public class Solution
     public int MaximumSum(int[] nums)
     {
         var result = -1;
-        Span<int> dict = stackalloc int[100];
-        dict.Fill(int.MinValue);
+        var dict = new Dictionary<int, int>();
 
         foreach (var num in nums)
         {
-            var sum = SumOfDigits(num);
-            result = Math.Max(result, dict[sum] + num);
-            dict[sum] = Math.Max(dict[sum], num);
+            var sum = num.ToString().Sum(c => c - '0');
+            var prev = dict.GetValueOrDefault(sum, int.MinValue);
+            result = Math.Max(result, prev + num);
+            dict[sum] = Math.Max(prev, num);
         }
 
         return result;
