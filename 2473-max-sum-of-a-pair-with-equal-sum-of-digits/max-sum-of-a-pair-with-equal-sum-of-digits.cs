@@ -9,15 +9,12 @@ public class Solution
         {
             var sum = SumOfDigits(num);
 
-            if (!dict.TryGetValue(sum, out var prev))
+            if (!dict.TryAdd(sum, num))
             {
-                dict[sum] = num;
-            }
-            else
-            {
+                var prev = dict[sum];
                 result = Math.Max(result, num + prev);
                 dict[sum] = Math.Max(prev, num);
-            }
+            }               
         }
 
         return result;
