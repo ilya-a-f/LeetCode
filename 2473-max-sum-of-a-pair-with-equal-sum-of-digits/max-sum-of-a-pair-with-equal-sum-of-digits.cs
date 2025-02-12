@@ -11,7 +11,7 @@ public class Solution
 
             if (!dict.TryAdd(sum, num))
             {
-                result = Math.Max(num + dict[sum], result);
+                result = Math.Max(result, dict[sum] + num);
                 dict[sum] = Math.Max(num, dict[sum]);
             }
         }
@@ -23,9 +23,12 @@ public class Solution
     {
         var sum = 0;
 
-        for (; num > 0; num /= 10)
-            sum += num % 10;
-        
+        while (num > 0)
+        {
+            (num, var rem) = int.DivRem(num, 10);
+            sum += rem;
+        }
+
         return sum;
     }
 }
