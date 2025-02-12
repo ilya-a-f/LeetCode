@@ -3,9 +3,8 @@ public class Solution
     public int MaximumSum(int[] nums)
     {
         var result = -1;
-        const int MaxSum = 100;
-        var dict = new int[MaxSum];
-        Array.Fill(dict, int.MinValue);
+        Span<int> dict = stackalloc int[100];
+        dict.Fill(int.MinValue);
 
         foreach (var num in nums)
         {
