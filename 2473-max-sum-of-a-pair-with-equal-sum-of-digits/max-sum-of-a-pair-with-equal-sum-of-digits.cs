@@ -7,10 +7,13 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var sum = num.ToString().Sum(c => c - '0');
-            var prev = dict.GetValueOrDefault(sum, int.MinValue);
-            result = Math.Max(result, prev + num);
-            dict[sum] = Math.Max(prev, num);
+            var sum = SumOfDigits(num);
+
+            if (!dict.TryAdd(sum, num))
+            {
+                result = Math.Max(result, dict[sum] + num);
+                dict[sum] = Math.Max(dict[sum], num);
+            }
         }
 
         return result;
