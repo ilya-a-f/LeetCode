@@ -3,7 +3,7 @@ public class Solution
     public int MaximumSum(int[] nums)
     {
         var result = -1;
-        Span<int> dict = stackalloc int[100];
+        Span<int> dict = stackalloc int[82];
         dict.Fill(int.MinValue);
 
         foreach (var num in nums)
