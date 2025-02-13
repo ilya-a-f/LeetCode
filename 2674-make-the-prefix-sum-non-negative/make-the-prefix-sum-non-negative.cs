@@ -10,10 +10,10 @@ public class Solution
         {
             //Console.WriteLine($"num={num} sum={sum} sum+num={sum + num} result={result}");
 
-            queue.Enqueue(num, num);
-            sum += num;
+            if (num < 0)
+                queue.Enqueue(num, num);            
 
-            if (sum < 0)
+            if ((sum += num) < 0)
             {
                 result += 1;
                 sum -= queue.Dequeue();
