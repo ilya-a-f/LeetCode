@@ -2,8 +2,8 @@ public class Solution
 {
     public bool IsStrobogrammatic(string num)
     {
-        for (int i = 0, j = num.Length - 1; i <= j; i++, j--)
-            if (num[i] != GetStroboDigit(num[j]))
+        for (var i = 0; i < num.Length; i++)
+            if (num[i] != GetStroboDigit(num[^(i + 1)]))
                 return false;
 
         return true;
