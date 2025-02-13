@@ -2,19 +2,22 @@ public class Solution
 {
     public int MinOperations(int[] nums, int k)
     {
-        var queue = new PriorityQueue<long, long>();
-        queue.EnqueueRange(nums.Select(n => ((long)n, (long)n)));
+        var queue = new PriorityQueue<int, int>();
+        queue.EnqueueRange(nums.Select(n => (n, n)));
         var result = 0;
 
         while (queue.TryPeek(out var peek, out _) && peek < k)
         {
             result += 1;
             var x = queue.Dequeue();
-            var y = queue.Dequeue();
-            var n = Math.Min(x, y) * 2 + Math.Max(x, y);
-            queue.Enqueue(n, n);
+            if (queue.TryDequeue(out var y, out _))
+            {
+                var n = 1L * Math.Min(x, y) * 2 + Math.Max(x, y);
+                if (n < k)
+                    queue.Enqueue((int)n, (int)n);
+            }
         }
 
-        return result;                
+        return result;
     }
 }
