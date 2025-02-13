@@ -9,6 +9,7 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             freq.TryAdd(nums[i], 0);
+
             if (freq[nums[i]]++ == 0)
                 distinct += 1;
 
