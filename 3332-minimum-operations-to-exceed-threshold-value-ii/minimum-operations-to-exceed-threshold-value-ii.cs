@@ -5,7 +5,7 @@ public class Solution
         var operations = 0;
         var heap = new MinHeap<int>(nums);
 
-        while (heap.TryDequeue(out var x) && x < k)
+        while (heap.TryDequeue(out var x) && (x < k))
         {
             operations += 1;
 
@@ -28,7 +28,7 @@ public class MinHeap<T>
 
     public void Enqueue(T value) =>
         queue.Enqueue(value, value);
-    
+
     public bool TryDequeue(out T value) =>
         queue.TryDequeue(out value, out _);
 }
