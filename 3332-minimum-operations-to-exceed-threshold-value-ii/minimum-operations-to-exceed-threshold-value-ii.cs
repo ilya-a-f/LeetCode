@@ -3,8 +3,8 @@ public class Solution
     public int MinOperations(int[] nums, int k)
     {
         var operations = 0;
-        var items = nums.Select(num => (num, num));
-        var queue = new PriorityQueue<int, int>(items);
+        var queue = new PriorityQueue<int, int>();
+        queue.EnqueueRange(nums.Select(num => (num, num)));
 
         while (queue.TryDequeue(out var x, out _) && x < k)
         {
