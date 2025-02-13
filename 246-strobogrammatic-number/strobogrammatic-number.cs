@@ -1,15 +1,10 @@
 public class Solution
 {
-    public bool IsStrobogrammatic(ReadOnlySpan<char> num)
+    public bool IsStrobogrammatic(string num)
     {
-        while (!num.IsEmpty)
-        {
-            if (num[0] != GetStroboDigit(num[^1]))
+        for (int i = 0, j = num.Length - 1; i <= j; i++, j--)
+            if (num[i] != GetStroboDigit(num[j]))
                 return false;
-            
-            var len = Math.Max(0, num.Length - 2);
-            num = num.Slice(1, len);
-        }
 
         return true;
 
