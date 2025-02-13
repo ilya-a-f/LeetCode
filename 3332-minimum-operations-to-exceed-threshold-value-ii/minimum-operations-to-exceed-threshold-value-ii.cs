@@ -4,7 +4,7 @@ public class Solution
     {
         var operations = 0;
         var queue = new PriorityQueue<int, int>();
-        queue.EnqueueRange(nums.Select(num => (num, num)));
+        queue.EnqueueRange(nums.Select(n => (n, n)));
 
         while (queue.TryDequeue(out var x, out _) && x < k)
         {
