@@ -10,7 +10,7 @@ public class Solution
         {
             operations += 1;
 
-            if (queue.TryDequeue(out var y, out _) && x * 2 < k - y)
+            if (queue.TryDequeue(out var y, out _) && 2 * x < k - y)
                 queue.Enqueue(2 * x + y, 2 * x + y);
         }
 
