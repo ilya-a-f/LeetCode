@@ -10,12 +10,8 @@ public class Solution
         {
             result += 1;
 
-            if (queue.TryDequeue(out var y, out _) && y < k)
-            {
-                var n = 1L * Math.Min(x, y) * 2 + Math.Max(x, y);
-                if (n < k)
-                    queue.Enqueue((int)n, (int)n);
-            }
+            if (queue.TryDequeue(out var y, out _) && x * 2 < k - y)
+                queue.Enqueue(2 * x + y, 2 * x + y);
         }
 
         return result;
