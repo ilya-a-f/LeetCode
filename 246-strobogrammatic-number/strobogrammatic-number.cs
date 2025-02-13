@@ -11,14 +11,14 @@ public class Solution
 
         return true;
 
-        char GetStroboDigit(char ch) => ch switch
+        char GetStroboDigit(char c) => c switch
         {
             '0' => '0',
             '1' => '1',
             '6' => '9',
             '8' => '8',
             '9' => '6',
-              _ => 'X',
+              _ => '~',
         };
     }
 }
