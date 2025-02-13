@@ -1,7 +1,13 @@
 public class Solution
 {
-    public bool IsStrobogrammatic(string num) =>
-        num.Reverse().Zip(num).All(p => GetNumber(p.First) == p.Second);
+    public bool IsStrobogrammatic(string num)
+    {
+        for (var i = 0; i <= num.Length / 2; i++)
+            if (num[i] != GetNumber(num[^(i + 1)]))
+                return false;
+
+        return true;
+    }
 
     static char GetNumber(char ch) => ch switch
     {
