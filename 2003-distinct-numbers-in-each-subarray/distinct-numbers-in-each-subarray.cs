@@ -4,20 +4,16 @@ public class Solution
     {
         var freq = new Dictionary<int, int>();
         var result = new int[nums.Length - k + 1];
-        var distinct = 0;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            freq.TryAdd(nums[i], 0);
-
-            if (freq[nums[i]]++ == 0)
-                distinct += 1;
+            freq[nums[i]] = freq.GetValueOrDefault(nums[i]) + 1;
 
             if (i - k >= 0 && --freq[nums[i - k]] == 0)
-                distinct -= 1;
+                freq.Remove(nums[i - k]);
 
             if (i - k + 1 >= 0)
-                result[i - k + 1] = distinct;
+                result[i - k + 1] = freq.Count;
         }
 
         return result;
