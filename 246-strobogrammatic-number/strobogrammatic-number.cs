@@ -3,8 +3,11 @@ public class Solution
     public bool IsStrobogrammatic(string num)
     {
         for (var i = 0; i < num.Length; i++)
-            if (num[i] != GetStroboDigit(num[^(i + 1)]))
+        {
+            var j = num.Length - i - 1;
+            if (num[i] != GetStroboDigit(num[j]))
                 return false;
+        }
 
         return true;
 
