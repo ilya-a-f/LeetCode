@@ -5,6 +5,6 @@ public class Solution
         var mid = p.IndexOf('*');
         var beg = s.IndexOf(p[..mid]);
         var end = s.LastIndexOf(p[(mid + 1)..]);
-        return beg != -1 && end != -1 && beg + mid <= end;
+        return beg >= 0 && end >= 0 && beg + mid <= end;
     }
 }
