@@ -1,8 +1,8 @@
 public class ProductOfNumbers
 {
-    List<int> products = new([1]);
+    List<int> products = new();
 
-    public ProductOfNumbers() { }
+    public ProductOfNumbers() => products.Add(1);
     
     public void Add(int num)
     {
