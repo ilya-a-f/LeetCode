@@ -2,11 +2,10 @@ public class Solution
 {
     public bool HasMatch(string s, string p)
     {
-        var mid = p.IndexOf('*');
-        var beg = s.IndexOf(p[..mid]);
-        if (beg < 0)
+        var split = p.Split('*');
+        if (s.IndexOf(split[0]) is int i && i < 0)
             return false;
-        var end = s.IndexOf(p[(mid + 1)..], beg + mid);
-        return end >= 0;
+
+        return s.IndexOf(split[1], i + split[0].Length) >= 0;
     }
 }
