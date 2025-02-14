@@ -3,7 +3,7 @@ public class ProductOfNumbers
     List<int> products = new();
 
     public ProductOfNumbers() => products.Add(1);
-    
+
     public void Add(int num)
     {
         if (num == 0)
@@ -11,15 +11,15 @@ public class ProductOfNumbers
             products.Clear();
             products.Add(1);
         }
-        else
+        else        
             products.Add(num * products[^1]);
     }
-    
+
     public int GetProduct(int k)
     {
-        if (products.Count <= k)
-            return 0;
-        else
+        if (products.Count > k)
             return products[^1] / products[^(k + 1)];
+        else
+            return 0;
     }
 }
