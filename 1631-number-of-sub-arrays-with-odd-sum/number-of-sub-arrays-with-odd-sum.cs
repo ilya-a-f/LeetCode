@@ -2,17 +2,9 @@ public class Solution
 {
     public int NumOfSubarrays(int[] arr)
     {
-        var odd = 0;
-        var sum = 0;
-
-        foreach (var num in arr)
-        {
-            sum += num;
-            odd += sum % 2;
-        }
-        
-
-        var even = arr.Length - odd;
-        return (int)((1L * even * odd + odd) % 1_000_000_007);
+        var sum = 0L;
+        var odd = arr.Sum(num => (sum += num) % 2);
+        var res = odd * (arr.Length - odd + 1);
+        return (int)(res % 1_000_000_007);
     }
 }
