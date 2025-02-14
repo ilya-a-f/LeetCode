@@ -29,10 +29,10 @@ public static class Extensions
         {
             var mid = left + (right - left) / 2;
 
-            if (list[mid] > target)
-                right = mid;
-            else
+            if (list[mid] <= target)
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
