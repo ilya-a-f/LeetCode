@@ -14,7 +14,7 @@ public class ProductOfNumbers
     {
         if (products.Count <= k)
             return 0;
-        else
-            return products[^1] / products[^(k + 1)];
+
+        return products[^1] / products[^(k + 1)];
     }
 }
