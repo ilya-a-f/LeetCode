@@ -7,7 +7,10 @@ public class ProductOfNumbers
         if (num == 0)
             products.Clear();
         else
-            products.Add(products.LastOrDefault(1) * num);
+        {
+            var last = products.LastOrDefault(1);
+            products.Add(last * num);
+        }
     }
 
     public int GetProduct(int k)
