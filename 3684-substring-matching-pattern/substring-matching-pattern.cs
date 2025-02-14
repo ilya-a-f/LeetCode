@@ -1,7 +1,7 @@
 public class Solution
 {
     public bool HasMatch(string s, string p) =>
-        p.Split('*') is [var beg, var end] &&
-        s.IndexOf(beg) is int i && i >= 0 &&
-        s.IndexOf(end, i + beg.Length) >= 0;
+        p.Split('*') is [var a, var b] &&
+        s.IndexOf(a) is var i && i >= 0 &&
+        s.IndexOf(b, i + a.Length) >= 0;
 }
