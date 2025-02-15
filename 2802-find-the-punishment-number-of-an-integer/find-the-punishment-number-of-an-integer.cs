@@ -1,17 +1,21 @@
 public class Solution
 {
     const int Max = 1000;
-    static List<int> cache = new();
+    static List<int> cache = CalcCache();
 
-    static Solution()
+    public static List<int> CalcCache()
     {
+        var list = new List<int>();
+
         for (var i = 1; i <= Max; i++)
         {
             var str = (i * i).ToString();
 
             if (Partition(str, i))
-                cache.Add(i * i);
+                list.Add(i);
         }
+
+        return list;
     }
 
     public static bool Partition(ReadOnlySpan<char> str, int sum)
@@ -31,5 +35,5 @@ public class Solution
     }
 
     public int PunishmentNumber(int n) =>
-        cache.TakeWhile(i => i <= n * n).Sum();
+        cache.TakeWhile(i => i <= n).Sum(i => i * i);
 }
