@@ -8,11 +8,8 @@ public class Solution
 
     public static bool TryPartition(ReadOnlySpan<char> str, int sum)
     {
-        if (sum < 0)
-            return false;
-
-        if (str.IsEmpty)
-            return sum == 0;      
+        if (sum < 0 || str.IsEmpty)
+            return sum == 0;
 
         for (var i = 1; i <= str.Length; i++)
         {
