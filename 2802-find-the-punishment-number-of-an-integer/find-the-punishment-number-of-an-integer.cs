@@ -9,10 +9,10 @@ public class Solution
 
         for (var i = 1; i <= n; i++)
         {
-            if (!cache.TryGetValue(i, out var canBePartitioned))
-                cache[i] = canBePartitioned = TryPartition((i * i).ToString(), i);
+            if (!cache.ContainsKey(i))
+                cache[i] = TryPartition((i * i).ToString(), i);
 
-            if (canBePartitioned)
+            if (cache[i])
                 result += i * i;
         }
 
