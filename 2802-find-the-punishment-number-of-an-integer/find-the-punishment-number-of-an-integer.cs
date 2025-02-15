@@ -1,24 +1,12 @@
 public class Solution
 {
-    const int Max = 1000;
-    static List<int> cache = CalcCache();
+    const int MaxN = 1000;
+    static List<int> cache = Enumerable
+        .Range(1, MaxN)
+        .Where(i => TryPartition((i * i).ToString(), i))
+        .ToList();
 
-    public static List<int> CalcCache()
-    {
-        var list = new List<int>();
-
-        for (var i = 1; i <= Max; i++)
-        {
-            var str = (i * i).ToString();
-
-            if (Partition(str, i))
-                list.Add(i);
-        }
-
-        return list;
-    }
-
-    public static bool Partition(ReadOnlySpan<char> str, int sum)
+    public static bool TryPartition(ReadOnlySpan<char> str, int sum)
     {
         if (str.IsEmpty)
             return sum == 0;
@@ -27,7 +15,7 @@ public class Solution
         {
             var part = int.Parse(str[..i]);
 
-            if (Partition(str[i..], sum - part))
+            if (sum - part >= 0 && TryPartition(str[i..], sum - part))
                 return true;
         }
 
