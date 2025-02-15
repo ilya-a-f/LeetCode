@@ -2,25 +2,20 @@ public class Solution
 {
     public int ButtonWithLongestTime(int[][] events)
     {
-        var buttonIndex = int.MaxValue;
-        var pushTime = int.MinValue;
-        var lastTime = 0;
+        var prevTime = 0;
+        var result = (Time: int.MaxValue, Button: int.MaxValue);
 
         foreach (var @event in events)
         {
-            var index = @event[0];
+            var bttn = @event[0];
             var time = @event[1];
 
-            if (time - lastTime > pushTime ||
-                time - lastTime == pushTime && index < buttonIndex)
-            {
-                buttonIndex = index;
-                pushTime = time - lastTime;
-            }
+            if ((prevTime - time, bttn).CompareTo(result) < 0)
+                result = (prevTime - time, bttn);
 
-            lastTime = time;
+            prevTime = time;
         }
 
-        return buttonIndex;        
+        return result.Button; 
     }
 }
