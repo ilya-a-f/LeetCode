@@ -1,12 +1,25 @@
 public class Solution
 {
     const int MaxN = 1000;
+    static Dictionary<int, bool> cache = new(MaxN);
 
-    static List<int> cache = Enumerable.Range(1, MaxN)
-        .Where(i => TryPartition((i * i).ToString(), i))
-        .ToList();
+    public int PunishmentNumber(int n)
+    {
+        var result = 0;
 
-    public static bool TryPartition(ReadOnlySpan<char> str, int sum)
+        for (var i = 1; i <= n; i++)
+        {
+            if (!cache.TryGetValue(i, out var canBePartitioned))
+                cache[i] = canBePartitioned = TryPartition((i * i).ToString(), i);
+
+            if (canBePartitioned)
+                result += i * i;
+        }
+
+        return result;
+    }
+
+    public bool TryPartition(ReadOnlySpan<char> str, int sum)
     {
         if (sum < 0 || str.IsEmpty)
             return sum == 0;
@@ -20,10 +33,5 @@ public class Solution
         }
 
         return false;
-    }
-
-    public int PunishmentNumber(int n)
-    {
-        return cache.TakeWhile(i => i <= n).Sum(i => i * i);
     }
 }
