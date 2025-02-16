@@ -3,49 +3,46 @@ public class Solution
     public int[] ConstructDistancedSequence(int n)
     {
         var len = 2 * n - 1;
-        var taken = new bool[n];
         var result = new int[len];
-        var current = new int[len];
-        Search(0);
+        var visited = new HashSet<int>();
+        Search(index: 0);
         return result;
 
-        void Search(int index)
+        bool Search(int index)
         {
             if (index == len)
             {
-                result = [..current];
-                return;
+                return true;
             }
            
-            if (current[index] != 0)
+            if (result[index] != 0)
             {
-                Search(index + 1);
-                return;
+                return Search(index + 1);
             }
 
             for (var i = n; i >= 1; i--)
             {
-                if (taken[i - 1])
-                    continue;
-                
-                if (result[index] > i)
-                    continue;
-                
-                var delta = i == 1 ? 0 : i;
-                if (index + delta >= len ||
-                    current[index + delta] != 0)
-                    continue;
+                if (!visited.Contains(i))
+                {                
+                    var delta = i == 1 ? 0 : i;
+                    if (index + delta >= len ||
+                        result[index + delta] != 0)
+                        continue;
 
-                taken[i - 1] = true;
-                current[index] = i;
-                current[index + delta] = i;
+                    visited.Add(i);
+                    result[index] = i;
+                    result[index + delta] = i;
 
-                Search(index + 1);
+                    if (Search(index + 1))
+                        return true;
 
-                taken[i - 1] = false;
-                current[index] = 0;
-                current[index + delta] = 0;
+                    visited.Remove(i);
+                    result[index] = 0;
+                    result[index + delta] = 0;                    
+                }
             }
+
+            return false;
         }
     }
 }
