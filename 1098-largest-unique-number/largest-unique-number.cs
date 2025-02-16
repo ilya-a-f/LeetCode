@@ -2,18 +2,18 @@ public class Solution
 {
     public int LargestUniqueNumber(int[] nums)
     {
-        var unique = new SortedSet<int>();
-        var visited = new HashSet<int>();
+        var arr = new int[nums.Max() + 1];
 
         foreach (var num in nums)
+            arr[num]++;
+
+        var result = -1;
+        for (var i = 0; i < arr.Length; i++)
         {
-            if (visited.Add(num))
-                unique.Add(num);
-            else
-                unique.Remove(num);
+            if (arr[i] == 1)
+                result = i;
         }
 
-        return unique.Any() ? unique.Max() : -1;
+        return result;
     }
-
 }
