@@ -3,7 +3,7 @@ public class Solution
     public int LargestUniqueNumber(int[] nums)
     {
         Array.Sort(nums);
-        var value = int.MaxValue;
+        var value = 0;
         var count = 0;
 
         for (var i = nums.Length - 1; i >= 0; i--)
@@ -13,10 +13,7 @@ public class Solution
             else if (count == 1)
                 break;
             else
-            {
-                value = nums[i];
-                count = 1;
-            }
+                (value, count) = (nums[i], 1);
         }
 
         return count == 1 ? value : -1;
