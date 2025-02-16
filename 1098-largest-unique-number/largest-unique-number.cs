@@ -2,21 +2,22 @@ public class Solution
 {
     public int LargestUniqueNumber(int[] nums)
     {
-        var value = 0;
         var count = 0;
+        var result = 0;
         Array.Sort(nums);
         Array.Reverse(nums);
 
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
-            if (nums[i] == value)
+            
+            if (num == result)
                 count++;
             else if (count == 1)
                 break;
             else
-                (value, count) = (nums[i], 1);
+                (result, count) = (num, 1);
         }
 
-        return count == 1 ? value : -1;
+        return count == 1 ? result : -1;
     }
 }
