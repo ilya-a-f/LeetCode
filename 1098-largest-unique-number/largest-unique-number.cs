@@ -2,16 +2,16 @@ public class Solution
 {
     public int LargestUniqueNumber(int[] nums)
     {
-        var dict = new int[nums.Max() + 1];
+        var dict = new SortedDictionary<int, int>();
 
         foreach (var num in nums)
-            dict[num]++;
+            dict[num] = dict.GetValueOrDefault(num) + 1;
 
         var result = -1;
-        for (var i = 0; i < dict.Length; i++)
+        foreach (var kv in dict)
         {
-            if (dict[i] == 1)
-                result = i;
+            if (kv.Value == 1)
+                result = kv.Key;
         }
 
         return result;
