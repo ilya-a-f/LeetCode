@@ -15,13 +15,7 @@ public class Solution
             if (index >= len)
             {
                 var all = taken.All(t => t);
-                var cmp = current.Zip(result)
-                    .SkipWhile(p => p.First == p.Second)
-                    .Select(p => p.First - p.Second)
-                    .FirstOrDefault(0);
-            
-
-                if (all && cmp > 0)
+                if (all)
                     result = [..current];
 
                 return;
