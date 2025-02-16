@@ -2,15 +2,15 @@ public class Solution
 {
     public int LargestUniqueNumber(int[] nums)
     {
-        var arr = new int[nums.Max() + 1];
+        var dict = new int[nums.Max() + 1];
 
         foreach (var num in nums)
-            arr[num]++;
+            dict[num]++;
 
         var result = -1;
-        for (var i = 0; i < arr.Length; i++)
+        for (var i = 0; i < dict.Length; i++)
         {
-            if (arr[i] == 1)
+            if (dict[i] == 1)
                 result = i;
         }
 
