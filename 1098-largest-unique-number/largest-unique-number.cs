@@ -2,18 +2,23 @@ public class Solution
 {
     public int LargestUniqueNumber(int[] nums)
     {
-        var dict = new SortedDictionary<int, int>();
+        Array.Sort(nums);
+        var value = int.MaxValue;
+        var count = 0;
 
-        foreach (var num in nums)
-            dict[-num] = dict.GetValueOrDefault(-num) + 1;
-
-        var result = -1;
-        foreach (var kv in dict)
+        for (var i = nums.Length - 1; i >= 0; i--)
         {
-            if (kv.Value == 1)
-                return -kv.Key;
+            if (nums[i] == value)
+                count++;
+            else if (count == 1)
+                break;
+            else
+            {
+                value = nums[i];
+                count = 1;
+            }
         }
 
-        return result;
+        return count == 1 ? value : -1;
     }
 }
