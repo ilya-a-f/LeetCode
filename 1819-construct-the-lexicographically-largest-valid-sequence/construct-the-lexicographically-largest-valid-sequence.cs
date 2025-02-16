@@ -6,18 +6,14 @@ public class Solution
         var taken = new bool[n];
         var result = new int[len];
         var current = new int[len];
-        Console.WriteLine(len);
         Search(0);
         return result;
 
         void Search(int index)
         {
-            if (index >= len)
+            if (index == len)
             {
-                var all = taken.All(t => t);
-                if (all)
-                    result = [..current];
-
+                result = [..current];
                 return;
             }
            
@@ -36,7 +32,8 @@ public class Solution
                     continue;
                 
                 var delta = i == 1 ? 0 : i;
-                if (index + delta >= len || current[index + delta] != 0)
+                if (index + delta >= len ||
+                    current[index + delta] != 0)
                     continue;
 
                 taken[i - 1] = true;
