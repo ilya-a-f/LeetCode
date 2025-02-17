@@ -2,26 +2,31 @@ public class Solution
 {
     public bool ConfusingNumber(int n)
     {
-        var s = 0;
+        var m = 0;
 
         for (var i = n; i > 0; i /= 10)
         {
-            var d = (i % 10) switch
-            {
-                0 => 0,
-                1 => 1,
-                6 => 9,
-                8 => 8,
-                9 => 6,
-                _ => -1,
-            };
-
-            if (d == -1)
+            if (TryRotate(i % 10, out var rotated))
+                m = m * 10 + rotated;
+            else
                 return false;
-            
-            s = s * 10 + d;
         }
 
-        return s != n;        
+        return m != n;
+    }
+
+    public bool TryRotate(int digit, out int rotated)
+    {
+        rotated = digit switch
+        {
+            0 => 0,
+            1 => 1,
+            6 => 9,
+            8 => 8,
+            9 => 6,
+            _ => -1,
+        };
+
+        return rotated != -1;
     }
 }
