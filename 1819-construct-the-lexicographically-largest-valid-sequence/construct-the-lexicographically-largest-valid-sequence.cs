@@ -3,39 +3,41 @@ public class Solution
     public int[] ConstructDistancedSequence(int n)
     {
         var result = new int[2 * n - 1];
-        var visited = new bool[n + 1];
-        Search(index: 0);
+        var picked = new bool[n + 1];
+        Search(i: 0);
         return result;
 
-        bool Search(int index)
+        bool Search(int i)
         {
-            if (index == result.Length)
+            if (i == result.Length)
                 return true;
 
-            if (result[index] != 0)
-                return Search(index + 1);
+            if (result[i] != 0)
+                return Search(i + 1);
 
-            for (var i = n; i >= 1; i--)
-            {
-                var distance = i == 1 ? 0 : i;
+            var found = false;
+            for (var val = n; val > 1 && !found; val--)
+                found = TryValue(val, i, i + val);
 
-                if (!visited[i] &&
-                    index + distance < result.Length &&
-                    result[index + distance] == 0)
-                {
-                    result[index] = i;
-                    result[index + distance] = i;
-                    visited[i] = true;
+            return found || TryValue(1, i, i);
+        }
 
-                    if (Search(index + 1))
-                        return true;
+        bool TryValue(int val, int i, int j)
+        {
+            if (picked[val])
+                return false;
 
-                    result[index] = 0;
-                    result[index + distance] = 0;
-                    visited[i] = false;
-                }
-            }
+            if (j >= result.Length || result[j] != 0)
+                return false;
 
+            result[i] = result[j] = val;
+            picked[val] = true;
+
+            if (Search(i + 1))
+                return true;
+
+            result[i] = result[j] = 0;
+            picked[val] = false;
             return false;
         }
     }
