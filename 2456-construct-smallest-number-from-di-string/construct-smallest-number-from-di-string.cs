@@ -3,7 +3,7 @@ public class Solution
     public string SmallestNumber(string pattern)
     {
         var n = pattern.Length;
-        var result = new List<int>(n + 1);
+        var result = new List<int>();
         var picked = new bool[10];
         Search(0);
         return string.Concat(result);
