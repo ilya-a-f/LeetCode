@@ -22,8 +22,8 @@ public class Solution
                 if (picked[num])
                     continue;
 
-                if (pattern[i] == 'I' && num > result[i - 1] ||
-                    pattern[i] == 'D' && num < result[i - 1] ||
+                if (pattern[i] == 'I' && num > result[^1] ||
+                    pattern[i] == 'D' && num < result[^1] ||
                     pattern[i] == '~')
                 {
                     picked[num] = true;
