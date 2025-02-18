@@ -4,6 +4,6 @@ public class Solution
     {
         var n = 0;
         var max = nums.Max();
-        return nums.Max(num => (num == max) ? ++n : n = 0);
+        return nums.Max(num => n = (num == max) ? n + 1 : 0);
     }
 }
