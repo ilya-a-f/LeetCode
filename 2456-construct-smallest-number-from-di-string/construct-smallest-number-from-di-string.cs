@@ -16,13 +16,15 @@ public class Solution
             if (index == n + 1)
                 return true;
 
-            var dir = index > 0 ? pattern[index - 1] : '~';
-
             for (var num = '1'; num <= '9'; num++)
             {
-                if (dir == 'I' && result[^1] > num ||
-                    dir == 'D' && result[^1] < num ||
-                    picked[num] == true)
+                if (picked[num])
+                    continue;
+
+                if (index > 0 && pattern[index - 1] == 'I' && result[^1] > num)
+                    continue;
+
+                if (index > 0 && pattern[index - 1] == 'D' && result[^1] < num)
                     continue;
 
                 picked[num] = true;
