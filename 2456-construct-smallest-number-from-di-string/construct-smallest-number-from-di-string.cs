@@ -7,12 +7,12 @@ public class Solution
         var result = new StringBuilder(n);
         var picked = new bool['9' + 1];
 
-        if (!Search(0))
+        if (!Search())
             throw new Exception("Result not found!");
 
         return result.ToString();
 
-        bool Search(int i)
+        bool Search(int i = 0)
         {
             if (i == n)
                 return true;
@@ -22,8 +22,8 @@ public class Solution
                 if (picked[num])
                     continue;
 
-                if (pattern[i] == 'I' && num > result[^1] ||
-                    pattern[i] == 'D' && num < result[^1] ||
+                if (pattern[i] == 'I' && num > result[i - 1] ||
+                    pattern[i] == 'D' && num < result[i - 1] ||
                     pattern[i] == '~')
                 {
                     picked[num] = true;
