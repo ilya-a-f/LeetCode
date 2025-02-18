@@ -2,8 +2,9 @@ public class Solution
 {
     public string SmallestNumber(string pattern)
     {
+        pattern = '~' + pattern;
         var n = pattern.Length;
-        var result = new StringBuilder(n + 1);
+        var result = new StringBuilder(n);
         var picked = new bool['9' + 1];
 
         if (!Search(index: 0))
@@ -13,18 +14,14 @@ public class Solution
 
         bool Search(int index)
         {
-            if (index == n + 1)
+            if (index == n)
                 return true;
 
             for (var num = '1'; num <= '9'; num++)
             {
-                if (picked[num])
-                    continue;
-
-                if (index > 0 && pattern[index - 1] == 'I' && result[^1] > num)
-                    continue;
-
-                if (index > 0 && pattern[index - 1] == 'D' && result[^1] < num)
+                if (pattern[index] == 'I' && result[^1] > num ||
+                    pattern[index] == 'D' && result[^1] < num ||
+                    picked[num] == true)
                     continue;
 
                 picked[num] = true;
