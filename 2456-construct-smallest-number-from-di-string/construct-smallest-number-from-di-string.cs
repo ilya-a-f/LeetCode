@@ -13,25 +13,30 @@ public class Solution
             if (index == n + 1)
                 return true;
 
-            var dir = index > 0 ?  pattern[index - 1] : '~';
+            var dir = index > 0 ? pattern[index - 1] : '~';
 
             for (var d = '1'; d <= '9'; d++)
-            {
-                if (dir == 'I' && result[^1] > d ||
-                    dir == 'D' && result[^1] < d ||
-                    picked[d] == true)
-                    continue;
-
-                picked[d] = true;
-                result.Append(d);
-
-                if (Search(index + 1))
+                if (TryDigit(index, dir, d))
                     return true;
 
-                picked[d] = false;
-                result.Length -= 1;
-            }
+            return false;
+        }
 
+        bool TryDigit(int index, char dir, char d)
+        {
+            if (dir == 'I' && result[^1] > d ||
+                dir == 'D' && result[^1] < d ||
+                picked[d] == true)
+                return false;
+
+            picked[d] = true;
+            result.Append(d);
+
+            if (Search(index + 1))
+                return true;
+
+            picked[d] = false;
+            result.Length -= 1;
             return false;
         }
     }
