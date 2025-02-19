@@ -13,7 +13,7 @@ public class Solution
 
             for (var letter = 'a'; letter <= 'c'; letter++)
             {
-                if (result.Length == 0 || result[^1] != letter)
+                if (i == 0 || result[i - 1] != letter)
                 {
                     result.Append(letter);
 
