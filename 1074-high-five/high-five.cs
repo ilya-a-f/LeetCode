@@ -29,6 +29,4 @@ public class Solution
 
         return result.ToArray();
     }
-
-
 }
