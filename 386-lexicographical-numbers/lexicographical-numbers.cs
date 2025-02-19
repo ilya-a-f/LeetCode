@@ -4,28 +4,27 @@ public class Solution
 
     public IList<int> LexicalOrder(int n)
     {
-        var result = new List<int>(n);
-        var stack = new int[MaxSize];
-        var index = 0;
-        Push(1);
+        var result = new List<int>();
+        Generate(0);
+        return result;
 
-        while (TryPop() is var val && val > 0)
+        void Generate(int i)
         {
-            if (val <= n)
+            if (i >= 1 && i <= n)
+                result.Add(i);
+
+            if (i > n)
+                return;
+
+            for (var j = 0; j <= 9; j++)
             {
-                result.Add(val);
+                if (i == 0 && j == 0)
+                    continue;
 
-                if (val % 10 != 9)
-                    Push(val + 1);
-
-                Push(val * 10);
+                Generate(i * 10 + j); 
             }
         }
 
         return result;
-
-        void Push(int val) => stack[index++] = val;
-
-        int TryPop() => index > 0 ? stack[--index] : 0;
     }
 }
