@@ -11,7 +11,7 @@ public class Solution
             var score = item[1];
 
             if (!dict.TryGetValue(id, out var scores))
-                dict[id] = scores = new();
+                dict[id] = scores = new(topScoreCount + 1);
 
                 TryInsert(scores, score);
         }
