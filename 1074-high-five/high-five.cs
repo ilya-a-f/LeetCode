@@ -2,51 +2,32 @@ public class Solution
 {
     public int[][] HighFive(int[][] items)
     {
-        var dict = new Dictionary<int, List<int>>();
-        const int topScoreCount = 5;
+        var order = items.OrderBy(it => it[0])
+                .ThenByDescending(it => it[1]);
 
-        foreach (var item in items)
+        var result = new List<int[]>();
+        var count = 0;
+
+        foreach (var item in order)
         {
             var id = item[0];
             var score = item[1];
 
-            if (!dict.TryGetValue(id, out var scores))
-                dict[id] = scores = new();
-
-            TryInsert(scores, score);
-        }
-
-        var result = new List<int[]>();
-
-        foreach (var (id, scores) in dict)
-        {
-            var sum = scores.Sum();
-            var average = sum / scores.Count;
-            result.Add([id, average]);
-        }
-
-        result.Sort((a, b) => a[0] - b[0]);
-        return result.ToArray();
-
-        void TryInsert(List<int> scores, int score)
-        {
-            var inserted = false;
-            
-            for (var i = 0; !inserted && i < scores.Count; i++)
+            if (result.Count == 0 || result[^1][0] != id)
             {
-                if (scores[i] < score)
-                {
-                    scores.Insert(i, score);
-                    inserted = true;
-                    break;
-                }
+                if (result.Count > 0)
+                    result[^1][1] /= 5;
+
+                count = 1;
+                result.Add([id, score]);
             }
-
-            if (!inserted)
-                scores.Add(score);
-
-            if (scores.Count > 5)
-                scores.RemoveAt(scores.Count - 1);
+            else if (count++ < 5)
+            {
+                result[^1][1] += score;
+            }
         }
+
+        result[^1][1] /= 5;
+        return result.ToArray();
     }
 }
