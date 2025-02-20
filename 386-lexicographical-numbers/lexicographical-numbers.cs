@@ -5,18 +5,23 @@ public class Solution
     public IList<int> LexicalOrder(int n)
     {
         var result = new List<int>();
-        for (var i = 1; i <= 9; i++)
-            Dfs(i);
+        Dfs(0);
 
         return result;
 
         void Dfs(int val)
         {
-            if (val <= n)
+            for (var i = 0; i <= 9; i++)
             {
-                result.Add(val);
-                for (var i = 0; i <= 9; i++)
-                    Dfs(val * 10 + i);
+                if (val == 0 && i == 0)
+                    continue;
+                
+                var next = val * 10 + i;
+                if (next <= n)
+                {
+                    result.Add(next);
+                    Dfs(next);
+                }
             }
         }
     }
