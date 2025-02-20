@@ -4,27 +4,32 @@ public class Solution
 
     public IList<int> LexicalOrder(int n)
     {
-        var result = new List<int>();
-        Generate(0);
-        return result;
+        var result = new List<int>([1]);
+        var num = 1;
 
-        void Generate(int i)
+        while (result.Count < n)
         {
-            if (i >= 1 && i <= n)
-                result.Add(i);
-
-            if (i > n)
-                return;
-
-            for (var j = 0; j <= 9; j++)
+            //Console.WriteLine($"num={num}");
+            if (num * 10 > n)
             {
-                if (i == 0 && j == 0)
-                    continue;
-
-                Generate(i * 10 + j); 
+                num += 1;
+                while (num % 10 == 0)
+                    num /= 10;
             }
+            else
+                num *= 10;
+
+            //Console.WriteLine($"generated {num}");
+            if (num <= n)
+                result.Add(num); 
         }
 
         return result;
+
+        void GenerateNext(int i)
+        {
+
+            
+        }
     }
 }
