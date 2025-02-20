@@ -4,27 +4,20 @@ public class Solution
 
     public IList<int> LexicalOrder(int n)
     {
-        var result = new List<int>([1]);
-        var num = 1;
-
-        while (result.Count < n)
-        {
-            if (num >= n || num * 10 > n)
-            {
-                num += 1;
-                while (num % 10 == 0)
-                    num /= 10;
-                
-                //if (num > n)
-                  //  num = num / 10 + 1;
-            }
-            else
-                num *= 10;
-
-            if (num <= n)
-                result.Add(num);
-        }
+        var result = new List<int>();
+        for (var i = 1; i <= 9; i++)
+            Dfs(i);
 
         return result;
+
+        void Dfs(int val)
+        {
+            if (val <= n)
+            {
+                result.Add(val);
+                for (var i = 0; i <= 9; i++)
+                    Dfs(val * 10 + i);
+            }
+        }
     }
 }
