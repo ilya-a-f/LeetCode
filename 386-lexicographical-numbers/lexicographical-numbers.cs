@@ -9,27 +9,22 @@ public class Solution
 
         while (result.Count < n)
         {
-            //Console.WriteLine($"num={num}");
             if (num >= n || num * 10 > n)
             {
                 num += 1;
                 while (num % 10 == 0)
                     num /= 10;
+                
+                //if (num > n)
+                  //  num = num / 10 + 1;
             }
             else
                 num *= 10;
 
-            //Console.WriteLine($"generated {num}");
             if (num <= n)
-                result.Add(num); 
+                result.Add(num);
         }
 
         return result;
-
-        void GenerateNext(int i)
-        {
-
-            
-        }
     }
 }
