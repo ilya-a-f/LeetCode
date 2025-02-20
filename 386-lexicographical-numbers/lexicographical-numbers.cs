@@ -10,7 +10,7 @@ public class Solution
         while (result.Count < n)
         {
             //Console.WriteLine($"num={num}");
-            if (num * 10 > n)
+            if (num >= n || num * 10 > n)
             {
                 num += 1;
                 while (num % 10 == 0)
