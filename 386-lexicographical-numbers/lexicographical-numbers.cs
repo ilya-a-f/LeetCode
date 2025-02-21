@@ -7,19 +7,17 @@ public class Solution
 
         while (result.Count < n)
         {
-            result.Add(num);
-
-            if (num * 10 <= n)
+            if (num <= n)
             {
+                result.Add(num);
                 num *= 10;
+                continue;
             }
-            else
-            {
-                while (num % 10 == 9 || num >= n)
-                    num /= 10;
+            
+            while (num % 10 == 9 || num >= n)
+                num /= 10;
 
-                num += 1;
-            }
+            num += 1;
         }
 
         return result;
