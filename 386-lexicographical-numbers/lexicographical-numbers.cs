@@ -15,8 +15,7 @@ public class Solution
             else
             {
                 num += 1;
-                while (num % 10 == 0)
-                    num /= 10;
+                for (; num % 10 == 0; num /= 10);
             }
         }
 
