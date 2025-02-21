@@ -10,13 +10,16 @@ public class Solution
             if (num <= n)
             {
                 result.Add(num);
-                num *= 10;
+                
+                if (num * 10 <= n)
+                {
+                    num *= 10;
+                    continue;
+                }
             }
-            else
-            {
-                num += 1;
-                for (; num % 10 == 0; num /= 10);
-            }
+
+            num += 1;
+            for (; num % 10 == 0; num /= 10);
         }
 
         return result;
