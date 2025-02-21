@@ -13,8 +13,8 @@ public class Solution
                 num *= 10;
                 continue;
             }
-            
-            while (num % 10 == 9 || num >= n)
+
+            while (num % 10 == 9)
                 num /= 10;
 
             num += 1;
