@@ -11,13 +11,13 @@ public class Solution
             {
                 result.Add(num);
                 num *= 10;
-                continue;
             }
-
-            while (num % 10 == 9)
-                num /= 10;
-
-            num += 1;
+            else
+            {
+                num += 1;
+                while (num % 10 == 0)
+                    num /= 10;
+            }
         }
 
         return result;
