@@ -3,8 +3,8 @@ public class Solution
     public IList<int> LexicalOrder(int n)
     {
         var result = new List<int>(n);
-        const int MaxSize = 6;
-        Span<int> stack = stackalloc int[MaxSize];
+        var size = (int)Math.Log10(n) + 1;
+        Span<int> stack = stackalloc int[size + 1];
         var index = 0;
         Push(stack, 1);
 
