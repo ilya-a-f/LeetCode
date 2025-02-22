@@ -1,33 +1,18 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     public int val;
- *     public TreeNode left;
- *     public TreeNode right;
- *     public TreeNode(int val=0, TreeNode left=null, TreeNode right=null) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
 public class Solution
 {
     public TreeNode RecoverFromPreorder(string traversal)
     {
-        var root = null as TreeNode;
         var stack = new Stack<TreeNode>();
 
         foreach (var (val, depth) in Parse(traversal))
         {
             var node = new TreeNode(val);
-            root ??= node;
 
             if (depth == stack.Count)
             {
                 if (stack.TryPeek(out var peek))
                     peek.left = node;
-                
+
                 stack.Push(node);
             }
             else
@@ -41,6 +26,10 @@ public class Solution
                 stack.Push(node);                
             }
         }
+
+        TreeNode root = null;
+        while (stack.TryPop(out var pop))
+            root = pop;
 
         return root;
     }
