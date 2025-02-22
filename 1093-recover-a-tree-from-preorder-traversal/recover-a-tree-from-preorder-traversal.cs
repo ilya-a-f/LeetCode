@@ -6,25 +6,19 @@ public class Solution
 
         foreach (var (val, depth) in Parse(traversal))
         {
-            var node = new TreeNode(val);
+            while (stack.Count > depth)
+                stack.Pop();
 
-            if (depth == stack.Count)
+            if (stack.TryPeek(out var peek))
             {
-                if (stack.TryPeek(out var peek))
-                    peek.left = node;
+                ref var node = ref peek.left;
+                if (node != null)
+                    node = ref peek.right;
 
-                stack.Push(node);
+                stack.Push(node = new(val));
             }
             else
-            {
-                while (stack.Count != depth)
-                    stack.Pop();
-                
-                if (stack.TryPeek(out var peek))
-                    peek.right = node;
-                
-                stack.Push(node);                
-            }
+                stack.Push(new(val));
         }
 
         TreeNode root = null;
@@ -38,20 +32,13 @@ public class Solution
     {
         for (var i = 0; i < traversal.Length;)
         {
-            var val = 0;
-            var depth = 0;
+            var (val, depth) = (0, 0);
 
-            while (i < traversal.Length && traversal[i] == '-')
-            {
+            for (; i < traversal.Length && traversal[i] == '-'; i++)
                 depth += 1;
-                i += 1;
-            }
 
-            while (i < traversal.Length && traversal[i] != '-')
-            {
+            for (; i < traversal.Length && traversal[i] != '-'; i++)
                 val = val * 10 + traversal[i] - '0';
-                i += 1;
-            }
 
             yield return (val, depth);
         }
