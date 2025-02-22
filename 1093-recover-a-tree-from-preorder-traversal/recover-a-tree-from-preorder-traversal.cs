@@ -2,6 +2,7 @@ public class Solution
 {
     public TreeNode RecoverFromPreorder(string traversal)
     {
+        var root = null as TreeNode;
         var stack = new Stack<TreeNode>();
 
         foreach (var (val, depth) in Parse(traversal))
@@ -9,21 +10,13 @@ public class Solution
             while (stack.Count > depth)
                 stack.Pop();
 
+            var node = new TreeNode(val);
             if (stack.TryPeek(out var peek))
-            {
-                ref var node = ref peek.left;
-                if (node != null)
-                    node = ref peek.right;
+                (peek.left == null ? ref peek.left : ref peek.right) = node;
 
-                stack.Push(node = new(val));
-            }
-            else
-                stack.Push(new(val));
+            stack.Push(node);
+            root ??= node;
         }
-
-        TreeNode root = null;
-        while (stack.TryPop(out var pop))
-            root = pop;
 
         return root;
     }
