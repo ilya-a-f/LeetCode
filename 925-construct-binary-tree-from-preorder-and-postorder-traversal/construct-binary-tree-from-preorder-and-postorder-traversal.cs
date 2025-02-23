@@ -6,7 +6,9 @@ public class Solution
 
         switch (preorder.Length)
         {
-            case 0: return null;
+            case 0:
+            case var _ when preorder[0] != postorder[^1]:
+                throw new Exception("Invalid input");
 
             case 1: return new(preorder[0]);
 
@@ -27,27 +29,9 @@ public class Solution
                     left = ConstructFromPrePost(preorder[1..i], postorder[..j]),
                     right = ConstructFromPrePost(preorder[i..], postorder[j..^1]),
                 };
-
+            
             default:
                 throw new Exception("Invalid input");
         }
-
-        //Console.WriteLine($"cons pre={Print(preorder)} post={Print(postorder)}");
-        //Console.WriteLine($"i={i} of {postorder[^2]}");
-        //Console.WriteLine($"j={j} of {preorder[1]}");
-
-        string Print(ReadOnlySpan<int> span)
-        {
-            var buf = new StringBuilder();
-            buf.Append('[');
-            foreach (var num in span)
-            {
-                buf.Append(num);
-                buf.Append(',');
-            }
-
-            buf.Append(']');
-            return buf.ToString();
-        } 
     }
 }
