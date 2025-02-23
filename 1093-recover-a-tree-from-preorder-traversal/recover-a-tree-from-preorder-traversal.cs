@@ -23,16 +23,6 @@ public class Solution
         return root;
     }
 
-    public ref TreeNode RefEmptyChild(TreeNode node)
-    {
-        if (node.left == null)
-            return ref node.left;
-        else if (node.right == null)
-            return ref node.right;
-        else
-            return ref NullRef<TreeNode>();
-    }
-
     public IEnumerable<(int depth, int val)> Parse(string traversal)
     {
         for (var i = 0; i < traversal.Length;)
@@ -47,5 +37,15 @@ public class Solution
 
             yield return (depth, val);
         }
+    }
+
+    public ref TreeNode RefEmptyChild(TreeNode node)
+    {
+        if (node.left == null)
+            return ref node.left;
+        else if (node.right == null)
+            return ref node.right;
+        else
+            return ref NullRef<TreeNode>();
     }
 }
