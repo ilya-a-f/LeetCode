@@ -2,7 +2,7 @@ public class Solution
 {
     public TreeNode ConstructFromPrePost(ReadOnlySpan<int> preorder, ReadOnlySpan<int> postorder)
     {
-        System.Diagnostics.Debug.Assert(preorder.Length == postorder.Length);
+        //System.Diagnostics.Debug.Assert(preorder.Length == postorder.Length);
 
         if (preorder.Length == 0)
             return null;
