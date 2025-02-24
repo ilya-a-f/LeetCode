@@ -89,7 +89,7 @@ public class Tree
         }
     }
 
-    public bool Dfs(IVisitor visitor, int node, int? parent = null, int depth = 0)
+    public bool Dfs(IVisitor visitor, int node = 0, int? parent = null, int depth = 0)
     {
         var isLeaf = dict[node].Count == 1 && node != 0;
 
