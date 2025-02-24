@@ -83,11 +83,11 @@ public class Tree
         dict = Enumerable.Range(0, edges.Length + 1)
             .ToDictionary(i => i, _ => new List<int>());
 
-        Array.ForEach(edges, edge =>
+        foreach (var edge in edges)
         {
             dict[edge[0]].Add(edge[1]);
             dict[edge[1]].Add(edge[0]);
-        });
+        }
     }
 
     public bool Dfs(IVisitor visitor, int node, int? parent = null, int depth = 0)
