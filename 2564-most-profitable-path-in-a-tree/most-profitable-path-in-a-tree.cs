@@ -80,8 +80,11 @@ public class Tree
     public Tree(int[][] edges, int root)
     {
         this.root = root;
-        dict = Enumerable.Range(0, edges.Length + 1)
-            .ToDictionary(i => i, _ => new List<int>());
+
+        for (var i = 0; i <= edges.Length; i++)
+        {
+            dict[i] = new();
+        }
 
         foreach (var edge in edges)
         {
