@@ -6,9 +6,8 @@ public class Solution
         var bob = new Bob();
         tree.Dfs(bob, bobStart);
 
-        var aliceStart = 0;
         var alice = new Alice(bob.Path, amount);
-        tree.Dfs(alice, aliceStart);
+        tree.Dfs(alice, node: 0);
         return alice.MaxProfit;
     }
 
