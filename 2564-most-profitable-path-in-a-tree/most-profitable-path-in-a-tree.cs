@@ -80,13 +80,14 @@ public class Tree
     public Tree(int[][] edges, int root)
     {
         this.root = root;
-        dict = Enumerable.Range(0, edges.Length + 1).ToDictionary(i => i, _ => new List<int>());
+        dict = Enumerable.Range(0, edges.Length + 1)
+            .ToDictionary(i => i, _ => new List<int>());
 
-        foreach (var edge in edges)
+        Array.ForEach(edges, edge =>
         {
             dict[edge[0]].Add(edge[1]);
             dict[edge[1]].Add(edge[0]);
-        }
+        });
     }
 
     public bool Dfs(IVisitor visitor, int node, int? parent = null, int depth = 0)
