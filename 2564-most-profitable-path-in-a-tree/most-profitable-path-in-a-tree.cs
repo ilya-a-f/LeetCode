@@ -4,34 +4,29 @@ public class Solution
     {
         var tree = new Tree(edges, root: 0);
         var bob = new Bob();
-        var bobPath = bob.GetBobPath(tree, bobStart);
-        var alice = new Alice(bobPath, amount);
-        var result = alice.GetAlicePathReward(tree);
-        return result;
+        tree.Dfs(bobStart, bob);
+
+        var alice = new Alice(bob.Path, amount);
+        tree.Dfs(node: 0, alice);
+        return alice.Result;
     }
 }
 
 public class Bob : Tree.IVisitor
 {
-    Dictionary<int, int> path = new();
+    public Dictionary<int, int> Path { get; }= new();
     int depth = 0;
 
     public bool OnEnter(int node, bool isLeaf)
     {
-        path.Add(node, depth++);
+        Path.Add(node, depth++);
         return node == 0;
     }
 
     public void OnLeave(int node)
     {
-        path.Remove(node);
+        Path.Remove(node);
         depth -= 1;
-    }
-
-    public Dictionary<int, int> GetBobPath(Tree tree, int bob)
-    {
-        tree.Dfs(bob, this);
-        return path;                
     }
 }
 
@@ -39,7 +34,7 @@ public class Alice : Tree.IVisitor
 {
     int time = 0;
     int current = 0;
-    int result = int.MinValue;
+    public int Result = int.MinValue;
     Dictionary<int, int> bobPath;
     int[] amount;
 
@@ -52,8 +47,8 @@ public class Alice : Tree.IVisitor
     public bool OnEnter(int node, bool isLeaf)
     {
         current += GetReward(node, time++);
-        if (isLeaf)
-            result = Math.Max(result, current);
+        if (isLeaf && current > Result)
+            Result = current;
 
         return false;
     }
@@ -74,12 +69,6 @@ public class Alice : Tree.IVisitor
             return amount[node] / 2;
         else
             return amount[node];
-    }
-
-    public int GetAlicePathReward(Tree tree)
-    {
-        tree.Dfs(0, this);
-        return result;
     }
 }
 
