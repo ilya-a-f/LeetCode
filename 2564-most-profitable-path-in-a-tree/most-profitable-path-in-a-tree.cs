@@ -4,11 +4,11 @@ public class Solution
     {
         var tree = new Tree(edges, root: 0);
         var bob = new Bob();
-        tree.Dfs(bobStart, bob);
+        tree.Dfs(bob, bobStart);
 
         var aliceStart = 0;
         var alice = new Alice(bob.Path, amount);
-        tree.Dfs(aliceStart, alice);
+        tree.Dfs(alice, aliceStart);
         return alice.MaxProfit;
     }
 }
@@ -80,9 +80,7 @@ public class Tree
     public Tree(int[][] edges, int root)
     {
         this.root = root;
-
-        for (var i = 0; i <= edges.Length; i++)
-            dict[i] = new();
+        dict = Enumerable.Range(0, edges.Length + 1).ToDictionary(i => i, _ => new List<int>());
 
         foreach (var edge in edges)
         {
@@ -91,7 +89,7 @@ public class Tree
         }
     }
 
-    public bool Dfs(int node, IVisitor visitor, int? parent = null, int depth = 0)
+    public bool Dfs(IVisitor visitor, int node, int? parent = null, int depth = 0)
     {
         var isLeaf = dict[node].Count == 1 && node != 0;
 
@@ -103,7 +101,7 @@ public class Tree
             if (next == parent)
                 continue;
 
-            if (Dfs(next, visitor, node, depth + 1))
+            if (Dfs(visitor, next, node, depth + 1))
                 return true;
         }
 
