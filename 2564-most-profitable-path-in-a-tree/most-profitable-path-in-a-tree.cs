@@ -2,7 +2,7 @@ public class Solution
 {
     public int MostProfitablePath(int[][] edges, int bobStart, int[] amount)
     {
-        var tree = new Tree(edges, root: 0);
+        var tree = new Tree(edges);
         var bob = new Bob();
         tree.Dfs(bob, bobStart);
 
@@ -11,58 +11,58 @@ public class Solution
         tree.Dfs(alice, aliceStart);
         return alice.MaxProfit;
     }
-}
 
-public class Bob : Tree.IVisitor
-{
-    public Dictionary<int, int> Path { get; } = new();
-
-    public bool OnEnter(int node, int depth, bool isLeaf)
+    public class Bob : Tree.IVisitor
     {
-        Path.Add(node, depth);
-        return node == 0;
+        public Dictionary<int, int> Path { get; } = new();
+
+        public bool OnEnter(int node, int depth, bool isLeaf)
+        {
+            Path.Add(node, depth);
+            return node == 0;
+        }
+
+        public void OnLeave(int node, int depth, bool isLeaf)
+        {
+            Path.Remove(node);
+        }
     }
 
-    public void OnLeave(int node, int depth, bool isLeaf)
+    public class Alice : Tree.IVisitor
     {
-        Path.Remove(node);
-    }
-}
+        int[] amount;
+        int curProfit = 0;
+        Dictionary<int, int> bobPath;
 
-public class Alice : Tree.IVisitor
-{
-    int[] amount;
-    int curProfit = 0;
-    Dictionary<int, int> bobPath;
+        public int MaxProfit { get; private set; } = int.MinValue;
 
-    public int MaxProfit { get; private set; } = int.MinValue;
+        public Alice(Dictionary<int, int> bobPath, int[] amount)
+        {
+            this.bobPath = bobPath;
+            this.amount = amount;
+        }
 
-    public Alice(Dictionary<int, int> bobPath, int[] amount)
-    {
-        this.bobPath = bobPath;
-        this.amount = amount;
-    }
+        public bool OnEnter(int node, int depth, bool isLeaf)
+        {
+            curProfit += GetProfit(node, depth);
+            if (isLeaf && curProfit > MaxProfit)
+                MaxProfit = curProfit;
 
-    public bool OnEnter(int node, int depth, bool isLeaf)
-    {
-        curProfit += GetProfit(node, depth);
-        if (isLeaf && curProfit > MaxProfit)
-            MaxProfit = curProfit;
+            return false;
+        }
 
-        return false;
-    }
+        public void OnLeave(int node, int depth, bool isLeaf)
+        {
+            curProfit -= GetProfit(node, depth);
+        }
 
-    public void OnLeave(int node, int depth, bool isLeaf)
-    {
-        curProfit -= GetProfit(node, depth);
-    }
-
-    public int GetProfit(int node, int time)
-    {
-        if (bobPath.TryGetValue(node, out var bobTime) && bobTime <= time)
-            return (bobTime == time) ? amount[node] / 2 : 0;
-        else
-            return amount[node];
+        public int GetProfit(int node, int time)
+        {
+            if (bobPath.TryGetValue(node, out var bobTime) && bobTime <= time)
+                return bobTime == time ? amount[node] / 2 : 0;
+            else
+                return amount[node];
+        }
     }
 }
 
@@ -74,13 +74,10 @@ public class Tree
         void OnLeave(int node, int depth, bool isLeaf);
     }
 
-    int root;
     Dictionary<int, List<int>> dict = new();
 
-    public Tree(int[][] edges, int root)
+    public Tree(int[][] edges)
     {
-        this.root = root;
-
         for (var i = 0; i <= edges.Length; i++)
         {
             dict[i] = new();
@@ -95,7 +92,7 @@ public class Tree
 
     public bool Dfs(IVisitor visitor, int node, int? parent = null, int depth = 0)
     {
-        var isLeaf = dict[node].Count == 1 && node != root;
+        var isLeaf = dict[node].Count == 1 && node != 0;
 
         if (visitor.OnEnter(node, depth, isLeaf))
             return true;
