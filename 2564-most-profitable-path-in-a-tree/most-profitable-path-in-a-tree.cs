@@ -30,7 +30,7 @@ public class Solution
     public class Alice : Tree.IVisitor
     {
         int[] amount;
-        int curProfit = 0;
+        int curProfit;
         Dictionary<int, int> bobPath;
 
         public int MaxProfit { get; private set; } = int.MinValue;
