@@ -95,7 +95,7 @@ public class Tree
 
     public bool Dfs(IVisitor visitor, int node, int? parent = null, int depth = 0)
     {
-        var isLeaf = dict[node].Count == 1 && node != 0;
+        var isLeaf = dict[node].Count == 1 && node != root;
 
         if (visitor.OnEnter(node, depth, isLeaf))
             return true;
