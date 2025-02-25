@@ -7,21 +7,22 @@ public class Solution
         tree.Dfs(bob, bobStart);
 
         var alice = new Alice(bob.Path, amount);
-        tree.Dfs(alice, node: 0);
+        tree.Dfs(alice, Tree.Root);
         return alice.MaxProfit;
     }
 
     public class Bob : Tree.IVisitor
     {
+        // node -> time
         public Dictionary<int, int> Path { get; } = new();
 
-        public bool OnEnter(int node, int depth, bool isLeaf)
+        public bool Enter(int node, int time, bool isLeaf)
         {
-            Path.Add(node, depth);
-            return node == 0;
+            Path.Add(node, time);
+            return node == Tree.Root;
         }
 
-        public void OnLeave(int node, int depth, bool isLeaf)
+        public void Leave(int node, int time, bool isLeaf)
         {
             Path.Remove(node);
         }
@@ -41,18 +42,18 @@ public class Solution
             this.amount = amount;
         }
 
-        public bool OnEnter(int node, int depth, bool isLeaf)
+        public bool Enter(int node, int time, bool isLeaf)
         {
-            curProfit += GetProfit(node, depth);
-            if (isLeaf && curProfit > MaxProfit)
+            curProfit += GetProfit(node, time);
+            if (MaxProfit < curProfit && isLeaf)
                 MaxProfit = curProfit;
 
             return false;
         }
 
-        public void OnLeave(int node, int depth, bool isLeaf)
+        public void Leave(int node, int time, bool isLeaf)
         {
-            curProfit -= GetProfit(node, depth);
+            curProfit -= GetProfit(node, time);
         }
 
         public int GetProfit(int node, int time)
@@ -67,10 +68,12 @@ public class Solution
 
 public class Tree
 {
+    public const int Root = 0;
+
     public interface IVisitor
     {
-        bool OnEnter(int node, int depth, bool isLeaf);
-        void OnLeave(int node, int depth, bool isLeaf);
+        bool Enter(int node, int time, bool isLeaf);
+        void Leave(int node, int time, bool isLeaf);
     }
 
     Dictionary<int, List<int>> dict = new();
@@ -89,11 +92,11 @@ public class Tree
         }
     }
 
-    public bool Dfs(IVisitor visitor, int node = 0, int? parent = null, int depth = 0)
+    public bool Dfs(IVisitor visitor, int node, int? parent = null, int time = 0)
     {
-        var isLeaf = dict[node].Count == 1 && node != 0;
+        var isLeaf = dict[node].Count == 1 && node != Tree.Root;
 
-        if (visitor.OnEnter(node, depth, isLeaf))
+        if (visitor.Enter(node, time, isLeaf))
             return true;
 
         foreach (var next in dict[node])
@@ -101,11 +104,11 @@ public class Tree
             if (next == parent)
                 continue;
 
-            if (Dfs(visitor, next, node, depth + 1))
+            if (Dfs(visitor, next, node, time + 1))
                 return true;
         }
 
-        visitor.OnLeave(node, depth, isLeaf);
+        visitor.Leave(node, time, isLeaf);
         return false;
     }
 }
