@@ -1,10 +1,22 @@
 public class Solution
 {
-    int max = 0;
-    int min = 0;
-
     public int MaxAbsoluteSum(int[] nums) =>
-        nums.Max(num => Math.Max(
-            max = Math.Max(+num, max + num),
-            min = Math.Max(-num, min - num)));
+        Math.Max(nums.Kadane(), nums.Select(num => -num).Kadane());
+}
+
+public static class Extensions
+{
+    public static T Kadane<T>(this IEnumerable<T> nums) where T : INumber<T>
+    {
+        T max = T.Zero;
+        T cur = T.Zero;
+
+        foreach (var num in nums)
+        {
+            cur = T.Max(num, cur + num);
+            max = T.Max(max, cur);
+        }
+
+        return max;
+    }
 }
