@@ -2,9 +2,7 @@ public class Solution
 {
     public int MaxAbsoluteSum(int[] nums)
     {
-        var res = 0;
-        var max = 0;
-        var min = 0;
+        int min = 0, max = 0, res = 0;
 
         foreach (var num in nums)
         {
