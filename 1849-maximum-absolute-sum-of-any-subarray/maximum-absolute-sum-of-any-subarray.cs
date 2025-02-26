@@ -1,12 +1,9 @@
 public class Solution
 {
-    public int MaxAbsoluteSum(int[] nums)
-    {
-        int cur = 0, cum = 0;
-
-        var max = nums.Max(num => cur = Math.Max(num, num + cur));
-        var min = nums.Max(num => cum = Math.Max(-num, -num + cum));
-
-        return Math.Max(max, min);
-    }
+    public int MaxAbsoluteSum(int[] nums, int max = 0, int min = 0) =>
+        nums.SelectMany(num => new[]
+        {
+            max = Math.Max(+num, max + num),
+            min = Math.Max(-num, min - num),
+        }).Max();
 }
