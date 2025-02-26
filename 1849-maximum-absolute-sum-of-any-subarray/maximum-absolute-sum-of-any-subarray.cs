@@ -2,17 +2,11 @@ public class Solution
 {
     public int MaxAbsoluteSum(int[] nums)
     {
-        int min = 0, max = 0, res = 0;
+        int cur = 0, cum = 0;
 
-        foreach (var num in nums)
-        {
-            max = Math.Max(num, num + max);
-            min = Math.Min(num, num + min);
+        var max = nums.Max(num => cur = Math.Max(num, num + cur));
+        var min = nums.Max(num => cum = Math.Max(-num, -num + cum));
 
-            res = Math.Max(res, +max);
-            res = Math.Max(res, -min);
-        }
-
-        return res;
+        return Math.Max(max, min);
     }
 }
