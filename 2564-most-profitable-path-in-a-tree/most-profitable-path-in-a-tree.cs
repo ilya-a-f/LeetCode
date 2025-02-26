@@ -16,13 +16,13 @@ public class Solution
         // node -> time
         public Dictionary<int, int> Path { get; } = new();
 
-        public bool Enter(int node, int time, bool isLeaf)
+        public bool Enter(int bobTime, int node, bool isLeaf)
         {
-            Path.Add(node, time);
+            Path.Add(node, bobTime);
             return node == Tree.Root;
         }
 
-        public void Leave(int node, int time, bool isLeaf)
+        public void Leave(int bobTime, int node, bool isLeaf)
         {
             Path.Remove(node);
         }
@@ -42,26 +42,30 @@ public class Solution
             this.amount = amount;
         }
 
-        public bool Enter(int node, int time, bool isLeaf)
+        public bool Enter(int aliceTime, int node, bool isLeaf)
         {
-            curProfit += GetProfit(node, time);
+            curProfit += GetProfit(aliceTime, node);
             if (MaxProfit < curProfit && isLeaf)
                 MaxProfit = curProfit;
 
             return false;
         }
 
-        public void Leave(int node, int time, bool isLeaf)
+        public void Leave(int aliceTime, int node, bool isLeaf)
         {
-            curProfit -= GetProfit(node, time);
+            curProfit -= GetProfit(aliceTime, node);
         }
 
-        public int GetProfit(int node, int time)
+        public int GetProfit(int aliceTime, int node)
         {
-            if (bobPath.TryGetValue(node, out var bobTime) && bobTime <= time)
-                return bobTime == time ? amount[node] / 2 : 0;
-            else
-                return amount[node];
+            var bobTime = bobPath.GetValueOrDefault(node, int.MaxValue);
+
+            return (bobTime - aliceTime) switch
+            {
+                  0 => amount[node] / 2,
+                > 0 => amount[node],
+                < 0 => 0,
+            };
         }
     }
 }
@@ -72,8 +76,8 @@ public class Tree
 
     public interface IVisitor
     {
-        bool Enter(int node, int time, bool isLeaf);
-        void Leave(int node, int time, bool isLeaf);
+        bool Enter(int time, int node, bool isLeaf);
+        void Leave(int time, int node, bool isLeaf);
     }
 
     Dictionary<int, List<int>> dict = new();
@@ -96,7 +100,7 @@ public class Tree
     {
         var isLeaf = dict[node].Count == 1 && node != Tree.Root;
 
-        if (visitor.Enter(node, time, isLeaf))
+        if (visitor.Enter(time, node, isLeaf))
             return true;
 
         foreach (var next in dict[node])
@@ -108,7 +112,7 @@ public class Tree
                 return true;
         }
 
-        visitor.Leave(node, time, isLeaf);
+        visitor.Leave(time, node, isLeaf);
         return false;
     }
 }
