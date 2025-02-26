@@ -2,8 +2,7 @@ public class Solution
 {
     public int MaxAbsoluteSum(int[] nums)
     {
-        var resMax = int.MinValue;
-        var resMin = int.MaxValue;
+        var result = int.MinValue;
         var curMax = 0;
         var curMin = 0;
 
@@ -11,10 +10,10 @@ public class Solution
         {
             curMax = Math.Max(num, curMax + num);
             curMin = Math.Min(num, curMin + num);            
-            resMax = Math.Max(resMax, curMax);
-            resMin = Math.Min(resMin, curMin);
+            result = Math.Max(result, curMax);
+            result = Math.Max(result, Math.Abs(curMin));
         }
 
-        return Math.Max(resMax, Math.Abs(resMin));
+        return result;
     }
 }
