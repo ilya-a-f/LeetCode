@@ -10,7 +10,8 @@ public class Solution
         {
             curMax = Math.Max(num, curMax + num);
             curMin = Math.Min(num, curMin + num);            
-            result = new[] { result, curMax, Math.Abs(curMin) }.Max();
+            result = Math.Max(result, +curMax);
+            result = Math.Max(result, -curMin);
         }
 
         return result;
