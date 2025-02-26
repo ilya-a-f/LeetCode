@@ -10,10 +10,11 @@ public class Solution
 
 public static class Extensions
 {
-    public static T Kadane<T>(this IEnumerable<T> nums) where T : INumber<T>
+    public static T Kadane<T>(this IEnumerable<T> nums)
+        where T : INumber<T>, IMinMaxValue<T>
     {
-        T max = T.Zero;
-        T cur = T.Zero;
+        var cur = T.Zero;
+        var max = T.MinValue;
 
         foreach (var num in nums)
         {
