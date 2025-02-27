@@ -2,26 +2,25 @@ public class Solution
 {
     public int FindMaxConsecutiveOnes(int[] nums)
     {
-        var flipped = 0;
-        var notflipped = 0;
+        var notFlipped = 0;
+        var hasFlipped = 0;
         var result = int.MinValue;
 
         foreach (var num in nums)
         {
             if (num == 0)
             {
-                flipped = notflipped + 1;
-                notflipped = 0;
+                hasFlipped = notFlipped + 1;
+                notFlipped = 0;
             }
-
-            if (num == 1)
+            else
             {
-                flipped += 1;
-                notflipped += 1;
+                notFlipped += 1;
+                hasFlipped += 1;
             }
 
-            result = Math.Max(result, flipped);
-            result = Math.Max(result, notflipped);
+            //result = Math.Max(result, notFlipped);
+            result = Math.Max(result, hasFlipped);
         }       
 
         return result;         
