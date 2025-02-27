@@ -96,7 +96,7 @@ public class Tree
         }
     }
 
-    public bool Dfs(IVisitor visitor, int node, int? parent = null, int time = 0)
+    public bool Dfs(IVisitor visitor, int node = Root, int? parent = null, int time = 0)
     {
         var isLeaf = dict[node].Count == 1 && node != Tree.Root;
 
