@@ -2,11 +2,10 @@ public class Solution
 {
     public int FindMaxConsecutiveOnes(int[] nums)
     {
-        var result = 0;
         var notFlipped = 0;
         var hasFlipped = 0;
 
-        foreach (var num in nums)
+        return nums.Max(num =>
         {
             if (num == 1)
             {
@@ -19,10 +18,7 @@ public class Solution
                 notFlipped = 0;
             }
 
-            result = Math.Max(result, hasFlipped);
-            result = Math.Max(result, notFlipped);
-        }
-
-        return result;
+            return hasFlipped;
+        });
     }
 }
