@@ -15,10 +15,11 @@ public class Solution
             }
             else // num == 0
             {
-                hasFlipped = notFlipped + 1;
+                hasFlipped = 1 + notFlipped;
                 notFlipped = 0;
             }
 
+            result = Math.Max(result, notFlipped);
             result = Math.Max(result, hasFlipped);
         }
 
