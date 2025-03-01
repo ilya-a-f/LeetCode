@@ -2,23 +2,22 @@ public class Solution
 {
     public int[] ApplyOperations(int[] nums)
     {
-        var n = nums.Length;
-        var j = 0;
+        var write = 0;
         
-        for (var i = 0; i < n; i++)
+        for (var read = 0; read < nums.Length; read++)
         {
-            if (i + 1 < n && nums[i] == nums[i + 1])
+            if (read + 1 < nums.Length && nums[read] == nums[read + 1])
             {
-                nums[i] <<= 1;
-                nums[i + 1] = 0;
+                nums[read] <<= 1;
+                nums[read + 1] = 0;
             }
 
-            if (nums[i] != 0)
-                nums[j++] = nums[i];
+            if (nums[read] != 0)
+            {
+                (nums[read], nums[write]) = (nums[write], nums[read]);
+                write += 1;
+            }
         }
-
-        while (j < n)
-            nums[j++] = 0;
 
         return nums;
     }
