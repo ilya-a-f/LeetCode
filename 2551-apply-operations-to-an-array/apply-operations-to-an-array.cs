@@ -3,7 +3,6 @@ public class Solution
     public int[] ApplyOperations(int[] nums)
     {
         var n = nums.Length;
-        var result = new int[n];
         var j = 0;
         
         for (var i = 0; i < n; i++)
@@ -15,9 +14,12 @@ public class Solution
             }
 
             if (nums[i] != 0)
-                result[j++] = nums[i];
+                nums[j++] = nums[i];
         }
 
-        return result;
+        while (j < n)
+            nums[j++] = 0;
+
+        return nums;
     }
 }
