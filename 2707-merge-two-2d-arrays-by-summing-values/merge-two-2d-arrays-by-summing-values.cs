@@ -4,37 +4,37 @@ public class Solution
     {
         var i1 = 0;
         var i2 = 0;
-        var n1 = nums1.Length;
-        var n2 = nums2.Length;
-        var result = new List<int[]>(n1 + n2);
+        var result = new List<int[]>();
 
-        while (i1 < n1 && i2 < n2)
+        while (i1 < nums1.Length && i2 < nums2.Length)
         {
             var (id1, val1) = nums1[i1];
             var (id2, val2) = nums2[i2];
 
-            if (id1 == id2)
+            switch (id1 - id2)
             {
-                result.Add([id1, val1 + val2]);
-                i1++;
-                i2++;
-            }
-            else if (id1 < id2)
-            {
-                result.Add([id1, val1]);
-                i1++;
-            }
-            else
-            {
-                result.Add([id2, val2]);
-                i2++;
+                case 0:
+                    result.Add([id1, val1 + val2]);
+                    i1 += 1;
+                    i2 += 1;
+                    break;
+                
+                case < 0:
+                    result.Add([id1, val1]);
+                    i1 += 1;
+                    break;
+
+                case > 0:
+                    result.Add([id2, val2]);
+                    i2 += 1;
+                    break;
             }
         }
 
-        while (i1 < n1)
+        while (i1 < nums1.Length)
             result.Add(nums1[i1++]);
 
-        while (i2 < n2)
+        while (i2 < nums2.Length)
             result.Add(nums2[i2++]);
 
         return result.ToArray();
@@ -43,12 +43,9 @@ public class Solution
 
 public static class Extensions
 {
-    public static void Deconstruct<T>(this IList<T> list, out T first, out T second)
+    public static void Deconstruct<T>(this T[] arr, out T first, out T second)
     {
-        if (list.Count != 2)
-            throw new Exception("Invalid input");
-
-        first = list[0];
-        second = list[1];
+        first = arr[0];
+        second = arr[1];
     }
 }
