@@ -5,7 +5,6 @@ public class Solution
         var i1 = 0;
         var i2 = 0;
         var result = new List<int[]>();
-        result.EnsureCapacity(nums1.Length + nums2.Length);
 
         while (i1 < nums1.Length && i2 < nums2.Length)
         {
