@@ -11,20 +11,20 @@ public class Solution
             var (id1, val1) = nums1[i1];
             var (id2, val2) = nums2[i2];
 
-            switch (id1 - id2)
+            switch (id1.CompareTo(id2))
             {
-                case 0:
+                case 0: // id1 == id2
                     result.Add([id1, val1 + val2]);
                     i1 += 1;
                     i2 += 1;
                     break;
-                
-                case < 0:
+
+                case < 0: // id1 < id2
                     result.Add([id1, val1]);
                     i1 += 1;
                     break;
 
-                case > 0:
+                case > 0: // id1 > id2
                     result.Add([id2, val2]);
                     i2 += 1;
                     break;
