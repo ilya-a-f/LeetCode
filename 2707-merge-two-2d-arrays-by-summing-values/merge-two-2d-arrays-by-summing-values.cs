@@ -2,28 +2,43 @@ public class Solution
 {
     public int[][] MergeArrays(int[][] nums1, int[][] nums2)
     {
-        var buffer = new int[1001];
-        foreach (var num in nums1)
-            buffer[num[0]] += num[1];
+        var i1 = 0;
+        var i2 = 0;
+        var result = new List<int[]>();
 
-        var len = nums1.Length;   
-        foreach (var num in nums2)
+        while (i1 < nums1.Length && i2 < nums2.Length)
         {
-            if (buffer[num[0]] == 0)
-                len += 1;
+            var id1  = nums1[i1][0];
+            var id2  = nums2[i2][0];
+            var val1 = nums1[i1][1];
+            var val2 = nums2[i2][1];
 
-            buffer[num[0]] += num[1];
+            switch (id1.CompareTo(id2))
+            {
+                case 0: // id1 == id2
+                    result.Add([id1, val1 + val2]);
+                    i1 += 1;
+                    i2 += 1;
+                    break;
+
+                case < 0: // id1 < id2
+                    result.Add([id1, val1]);
+                    i1 += 1;
+                    break;
+
+                case > 0: // id1 > id2
+                    result.Add([id2, val2]);
+                    i2 += 1;
+                    break;
+            }
         }
 
-        var result = new int[len][];
-        var write = 0;
-        for (var i = 0; i < buffer.Length; i++)
-        {
-            if (buffer[i] != 0)
-                result[write++] = [i, buffer[i]];
+        while (i1 < nums1.Length)
+            result.Add(nums1[i1++]);
 
-        }
+        while (i2 < nums2.Length)
+            result.Add(nums2[i2++]);
 
-        return result;
+        return result.ToArray();
     }
 }
