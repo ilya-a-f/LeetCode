@@ -1,5 +1,5 @@
 public class Solution
 {
     public int[] PivotArray(int[] nums, int pivot) =>
-        [..nums.OrderBy(num => Math.Sign(num - pivot))];
+        nums.OrderBy(n => Math.Sign(n - pivot)).ToArray();
 }
