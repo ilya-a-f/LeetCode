@@ -9,12 +9,8 @@ public class Solution
         {
             consumed += calories[i];
             consumed -= calories.ElementAtOrDefault(i - k);
-
-            if (i >= k - 1)
-            {
-                points -= consumed < lower ? 1 : 0;
-                points += consumed > upper ? 1 : 0;
-            }
+            points -= i >= k - 1 && consumed < lower ? 1 : 0;
+            points += i >= k - 1 && consumed > upper ? 1 : 0;
         }
 
         return points;
