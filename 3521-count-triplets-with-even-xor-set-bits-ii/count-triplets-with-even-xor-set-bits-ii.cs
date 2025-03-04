@@ -7,24 +7,19 @@ public class Solution
 
         foreach (var arr in new[] { a, b, c })
         {
-            var odd = 0L;
-            var even = 0L;
+            var curOdd = 0L;
+            var curEven = 0L;
 
             foreach (var num in arr)
             {
-                if (int.IsEvenInteger(int.PopCount(num)))
-                {
-                    odd += resOdd;
-                    even += resEven;
-                }
-                else
-                {
-                    odd += resEven;
-                    even += resOdd;
-                }
+                var bitCount = int.PopCount(num);
+                var isEven = int.IsEvenInteger(bitCount);
+                (isEven ? ref curOdd : ref curEven) += resOdd;
+                (isEven ? ref curEven : ref curOdd) += resEven;
             }
 
-            (resOdd, resEven) = (odd, even);
+            resOdd = curOdd;
+            resEven = curEven;
         }
 
         return resEven;
