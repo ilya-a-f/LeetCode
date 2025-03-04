@@ -8,9 +8,7 @@ public class Solution
         for (var i = 0; i < calories.Length; i++)
         {
             consumed += calories[i];
-
-            if (i - k >= 0)
-                consumed -= calories[i - k];
+            consumed -= calories.ElementAtOrDefault(i - k);
 
             if (i >= k - 1)
             {
