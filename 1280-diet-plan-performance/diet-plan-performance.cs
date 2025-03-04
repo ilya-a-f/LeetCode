@@ -7,10 +7,10 @@ public class Solution
 
         for (var i = 0; i < calories.Length; i++)
         {
-            total += calories.ElementAt(i);
-            total -= calories.ElementAtOrDefault(i - k);
-            score += (i >= k - 1 && total > upper) ? 1 : 0;
-            score -= (i >= k - 1 && total < lower) ? 1 : 0;
+            total += calories[i];
+            total -= i >= k ? calories[i - k] : 0;
+            score += i >= k - 1 && total > upper ? 1 : 0;
+            score -= i >= k - 1 && total < lower ? 1 : 0;
         }
 
         return score;
