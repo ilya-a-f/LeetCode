@@ -2,13 +2,10 @@ public class Solution
 {
     public bool CheckPowersOfThree(int n)
     {
-        while (n > 0)
-        {
-            (n, var rem) = int.DivRem(n, 3);
-            if (rem == 2)
+        for (; n > 0; n /= 3)
+            if (n % 3 == 2)
                 return false;
-        }
 
-        return true;        
+        return true;
     }
 }
