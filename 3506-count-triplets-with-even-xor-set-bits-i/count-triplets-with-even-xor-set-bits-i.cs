@@ -12,22 +12,20 @@ public class Solution
 
             foreach (var num in arr)
             {
-                if (int.PopCount(num) % 2 == 1)
-                {
-                    a_even += odd;
-                    a_odd += even;
-                }
-                else
+                if (int.IsEvenInteger(int.PopCount(num)))
                 {
                     a_odd += odd;
                     a_even += even;
+                }
+                else
+                {
+                    a_even += odd;
+                    a_odd += even;
                 }
             }
 
             odd = a_odd;
             even = a_even;
-
-            // (odd, even) = (odd * a_even + even * a_odd, odd * a_odd + even * a_even);
         }
 
         return even;
