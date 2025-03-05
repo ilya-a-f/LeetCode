@@ -6,7 +6,10 @@ public class Solution
 
         foreach (var num in arr)
         {
-            if (nums.Contains(num / 2) && int.IsEvenInteger(num) || nums.Contains(num * 2))
+            if (int.IsEvenInteger(num) && nums.Contains(num / 2))
+                return true;
+
+            if (nums.Contains(num * 2))
                 return true;
 
             nums.Add(num);
