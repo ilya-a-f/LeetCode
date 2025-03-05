@@ -6,36 +6,41 @@ public class Solution
 
         foreach (var len in Decompose(s))
         {
-            Console.WriteLine(len);
-            if (len % 3 == 1)
-                return false;
-            
-            if (len % 3 == 2)
+            switch (len.Length % 3)
             {
-                if (!found2)
-                    found2 = true;
-                else
-                    return false;
+                case 0: continue;
+                case 1: return false;
+                case 2 when found2: return false;
+                case 2 when !found2: found2 = true; break;
+                default: throw new InvalidOperationException("Error");
             }
         }
 
         return found2;
 
-        IEnumerable<int> Decompose(string s)
+        IEnumerable<string> Decompose(string s)
         {
-            var len = 1;
-            var pre = s[0];
+            var subs = "";
 
-            for (var i = 1; i < s.Length; i++)
+            foreach (var c in s)
             {
-                if (s[i] != pre)
-                    yield return len;
-                
-                len = s[i] == pre ? len + 1 : 1;
-                pre = s[i];
+                if (string.IsNullOrEmpty(subs) || subs[0] == c)
+                    subs += c;
+                else
+                {
+                    yield return subs;
+                    subs = "" + c;
+                }
+
+                if (subs.Length == 3)
+                {
+                    yield return subs;
+                    subs = "";
+                }
             }
 
-            yield return len;
+            if (!string.IsNullOrEmpty(subs))
+                yield return subs;
         }
     }
 }
