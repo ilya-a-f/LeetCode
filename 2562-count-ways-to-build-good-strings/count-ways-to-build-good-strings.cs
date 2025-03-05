@@ -4,6 +4,7 @@ public class Solution
 
     public int CountGoodStrings(int low, int high, int zero, int one)
     {
+        /*
         var result = 0;
         var dict = new Dictionary<int, int>();
 
@@ -31,28 +32,34 @@ public class Solution
             dict[len] = (Count(len - zero) + Count(len - one)) % Module;
             return dict[len];
         }
+        */
 
-        /*
-        var result = 0;
         var dp = new int[high + 1];
+        dp[0] = 1;
 
         for (var i = 1; i <= high; i++)
         {
-            var count = 0;
 
             if (i - zero >= 0)
+            {
                 dp[i] += dp[i - zero];
+                dp[i] %= Module;
+            }
             
             if (i - one >= 0)
-                dp[i] += dp[i - one];                
-
-            if (i >= low)
             {
-
+                dp[i] += dp[i - one];                
+                dp[i] %= Module;
             }
         }
 
+        var result = 0;
+        for (var i = low; i <= high; i++)
+        {
+            result += dp[i];
+            result %= Module;
+        }
+
         return result;
-        */
     }
 }
