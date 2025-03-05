@@ -6,13 +6,13 @@ public class Solution
 
         foreach (var len in Decompose(s))
         {
-            switch (len.Length % 3)
+            switch (len?.Length)
             {
-                case 0: continue;
                 case 1: return false;
                 case 2 when found2: return false;
                 case 2 when !found2: found2 = true; break;
-                default: throw new InvalidOperationException("Error");
+                case 3: continue;
+                default: throw new Exception("Fail");
             }
         }
 
@@ -20,27 +20,21 @@ public class Solution
 
         IEnumerable<string> Decompose(string s)
         {
-            var subs = "";
+            var sub = "";
 
             foreach (var c in s)
             {
-                if (string.IsNullOrEmpty(subs) || subs[0] == c)
-                    subs += c;
-                else
+                if (sub.Length == 3 || sub.Length > 0 && sub[^1] != c)
                 {
-                    yield return subs;
-                    subs = "" + c;
+                    yield return sub;
+                    sub = "";
                 }
 
-                if (subs.Length == 3)
-                {
-                    yield return subs;
-                    subs = "";
-                }
+                sub += c;
             }
 
-            if (!string.IsNullOrEmpty(subs))
-                yield return subs;
+            if (sub != "")
+                yield return sub;
         }
     }
 }
