@@ -1,32 +1,24 @@
 public class Solution
 {
-    public int TripletCount(params int[][] arrs)
+    public int TripletCount(int[] a, int[] b, int[] c)
     {
-        var res = new int[2];
-        res[0] = 1;
+        var total = (odd: 0, even: 1);
 
-        foreach (var arr in arrs)
+        foreach (var arr in new[] { a, b, c })
         {
-            int odd = 0, evn = 0;
+            var curr = (odd: 0, even: 0);
 
             foreach (var num in arr)
             {
-                if (int.IsEvenInteger(int.PopCount(num)))
-                {
-                    odd += res[1];
-                    evn += res[0];
-                }
-
-                if (int.IsOddInteger(int.PopCount(num)))
-                {
-                    evn += res[1];
-                    odd += res[0];
-                }
+                var bitCount = int.PopCount(num);
+                var isEven = int.IsEvenInteger(bitCount);
+                (isEven ? ref curr.odd : ref curr.even) += total.odd;
+                (isEven ? ref curr.even : ref curr.odd) += total.even;
             }
 
-            (res[0], res[1]) = (evn, odd);
+            total = curr;
         }
 
-        return res[0];
+        return total.even;
     }
 }
