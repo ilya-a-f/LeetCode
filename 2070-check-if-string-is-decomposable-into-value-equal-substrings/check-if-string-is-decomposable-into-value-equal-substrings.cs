@@ -12,28 +12,28 @@ public class Solution
                 case 2 when found2: return false;
                 case 2 when !found2: found2 = true; break;
                 case 3: continue;
-                default: throw new Exception("Sorry");
+                default: throw new Exception("Error");
             }
         }
 
         return found2;
+    }
 
-        IEnumerable<string> Decompose(string s)
+    public IEnumerable<string> Decompose(string s)
+    {
+        var sub = "";
+
+        foreach (var c in s)
         {
-            var sub = "";
-
-            foreach (var c in s)
+            if (sub != "" && sub[0] != c || sub.Length == 3)
             {
-                if (sub.Length == 3 || sub.Length > 0 && sub[^1] != c)
-                {
-                    yield return sub;
-                    sub = "";
-                }
-
-                sub += c;
+                yield return sub;
+                sub = "";
             }
 
-            yield return sub;
+            sub += c;
         }
+
+        yield return sub;
     }
 }
