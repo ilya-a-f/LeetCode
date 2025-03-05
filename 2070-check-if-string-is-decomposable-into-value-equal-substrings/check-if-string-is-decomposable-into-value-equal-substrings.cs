@@ -6,7 +6,7 @@ public class Solution
 
         foreach (var sub in Decompose(s))
         {
-            switch (sub?.Length)
+            switch (sub.Length)
             {
                 case 1: return false;
                 case 2 when found2: return false;
