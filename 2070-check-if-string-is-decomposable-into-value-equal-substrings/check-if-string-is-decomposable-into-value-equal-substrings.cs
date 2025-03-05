@@ -4,23 +4,38 @@ public class Solution
     {
         var found2 = false;
 
-        for (var i = 0; i < s.Length;)
+        foreach (var len in Decompose(s))
         {
-            if (Length3(i))
-                i += 3;
-            else if (!found2 && (found2 = Length2(i)))
-                i += 2;
-            else
+            Console.WriteLine(len);
+            if (len % 3 == 1)
                 return false;
+            
+            if (len % 3 == 2)
+            {
+                if (!found2)
+                    found2 = true;
+                else
+                    return false;
+            }
         }
 
         return found2;
 
-        bool Length3(int i) =>
-            i + 1 < s.Length && s[i] == s[i + 1] &&
-            i + 2 < s.Length && s[i] == s[i + 2];
+        IEnumerable<int> Decompose(string s)
+        {
+            var len = 1;
+            var pre = s[0];
 
-        bool Length2(int i) =>
-            i + 1 < s.Length && s[i] == s[i + 1];
+            for (var i = 1; i < s.Length; i++)
+            {
+                if (s[i] != pre)
+                    yield return len;
+                
+                len = s[i] == pre ? len + 1 : 1;
+                pre = s[i];
+            }
+
+            yield return len;
+        }
     }
 }
