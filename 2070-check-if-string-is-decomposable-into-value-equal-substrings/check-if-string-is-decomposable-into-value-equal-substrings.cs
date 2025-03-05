@@ -4,15 +4,15 @@ public class Solution
     {
         var found2 = false;
 
-        foreach (var len in Decompose(s))
+        foreach (var sub in Decompose(s))
         {
-            switch (len?.Length)
+            switch (sub?.Length)
             {
                 case 1: return false;
                 case 2 when found2: return false;
                 case 2 when !found2: found2 = true; break;
                 case 3: continue;
-                default: throw new Exception("Fail");
+                default: throw new Exception("Sorry");
             }
         }
 
@@ -33,8 +33,7 @@ public class Solution
                 sub += c;
             }
 
-            if (sub != "")
-                yield return sub;
+            yield return sub;
         }
     }
 }
