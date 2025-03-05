@@ -4,11 +4,11 @@ public class Solution
     {
         var total = (odd: 0, even: 1);
 
-        foreach (var arr in new[] { a, b, c })
+        foreach (var nums in new[] { a, b, c })
         {
             var curr = (odd: 0, even: 0);
 
-            foreach (var num in arr)
+            foreach (var num in nums)
             {
                 var bitCount = int.PopCount(num);
                 var isEven = int.IsEvenInteger(bitCount);
