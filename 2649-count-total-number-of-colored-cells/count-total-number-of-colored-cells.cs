@@ -1,7 +1,4 @@
 public class Solution
 {
-    public long ColoredCells(int n)
-    {
-        return 1L + (n - 1) * (8 + (n - 2) * 4L) / 2;
-    }
+    public long ColoredCells(int n) => 2L * n * (n - 1) + 1;
 }
