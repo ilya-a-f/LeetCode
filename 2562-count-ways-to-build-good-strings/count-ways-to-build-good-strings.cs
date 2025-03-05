@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int Module = 1_000_000_007;
+    const int Modulo = 1_000_000_007;
 
     public int CountGoodStrings(int low, int high, int zero, int one)
     {
@@ -8,24 +8,24 @@ public class Solution
         var dp = new int[high + 1];
         dp[0] = 1;
 
-        for (var i = 0; i <= high; i++)
+        for (var i = 1; i <= high; i++)
         {
-            if (i - zero >= 0)
+            if (i >= zero)
             {
                 dp[i] += dp[i - zero];
-                dp[i] %= Module;
+                dp[i] %= Modulo;
             }
             
-            if (i - one >= 0)
+            if (i >= one)
             {
-                dp[i] += dp[i - one];                
-                dp[i] %= Module;
+                dp[i] += dp[i - one];
+                dp[i] %= Modulo;
             }
 
             if (i >= low && i <= high)
             {
                 result += dp[i];
-                result %= Module;
+                result %= Modulo;
             }
         }
 
