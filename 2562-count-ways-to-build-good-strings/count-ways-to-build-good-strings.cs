@@ -22,7 +22,7 @@ public class Solution
                 dp[i] %= Modulo;
             }
 
-            if (i >= low && i <= high)
+            if (i >= low)
             {
                 result += dp[i];
                 result %= Modulo;
