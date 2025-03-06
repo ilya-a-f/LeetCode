@@ -6,26 +6,29 @@ public class Solution
 
         for (var i = 0; i < n * n;)
         {
-            var (srcRow, srcCol) = int.DivRem(i, n);
-            var (dstRow, dstCol) = int.DivRem(grid[srcRow][srcCol] - 1, n);
+            var (rowS, colS) = int.DivRem(i, n);
+            var currentValue = grid[rowS][colS];
+            var (rowT, colT) = int.DivRem(currentValue - 1, n);
 
-            if (grid[dstRow][dstCol] != grid[srcRow][srcCol])
+            if (grid[rowT][colT] != grid[rowS][colS])
             {
-                var value = grid[srcRow][srcCol];
-                grid[srcRow][srcCol] = grid[dstRow][dstCol];
-                grid[dstRow][dstCol] = value;
+                // swap source and target
+                var src = grid[rowS][colS];
+                var tgt = grid[rowT][colT];
+                grid[rowS][colS] = tgt;
+                grid[rowT][colT] = src;
             }
             else
                 i += 1;
         }
 
-        for (var i = 1; i <= n * n; i++)
+        for (var val = 1; val <= n * n; val++)
         {
-            var (row, col) = int.DivRem(i - 1, n);
-            if (grid[row][col] != i)
-                return [grid[row][col], i];
+            var (row, col) = int.DivRem(val - 1, n);
+            if (grid[row][col] != val)
+                return [grid[row][col], val];
         }
 
-        throw new Exception("Unreachable code");
+        throw new Exception("Invalid input");
     }
 }
