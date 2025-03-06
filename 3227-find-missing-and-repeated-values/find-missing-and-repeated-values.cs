@@ -13,10 +13,9 @@ public class Solution
             if (grid[rowS][colS] != grid[rowT][colT])
             {
                 // swap
-                var source = grid[rowS][colS];
-                var target = grid[rowT][colT];
-                grid[rowS][colS] = target;
-                grid[rowT][colT] = source;
+                ref var source = ref grid[rowS][colS];
+                ref var target = ref grid[rowT][colT];
+                (target, source) = (source, target);
             }
             else
                 i += 1;
