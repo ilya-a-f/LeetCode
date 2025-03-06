@@ -2,24 +2,30 @@ public class Solution
 {
     public int[] FindMissingAndRepeatedValues(int[][] grid)
     {
-        var n = grid[0].Length;
-        var f = new Dictionary<int, int>(n * n);
+        var n = grid.Length;
 
-        foreach (var e in grid.SelectMany(r => r))
+        for (var i = 0; i < n * n;)
         {
-            f[e] = f.GetValueOrDefault(e) + 1;
-        }
+            var (srcRow, srcCol) = int.DivRem(i, n);
+            var (dstRow, dstCol) = int.DivRem(grid[srcRow][srcCol] - 1, n);
 
-        var a = 0;
-        var b = 0;
+            if (grid[dstRow][dstCol] != grid[srcRow][srcCol])
+            {
+                var value = grid[srcRow][srcCol];
+                grid[srcRow][srcCol] = grid[dstRow][dstCol];
+                grid[dstRow][dstCol] = value;
+            }
+            else
+                i += 1;
+        }
 
         for (var i = 1; i <= n * n; i++)
         {
-            var c = f.GetValueOrDefault(i);
-            a = c == 2 ? i : a;
-            b = c == 0 ? i : b;
+            var (row, col) = int.DivRem(i - 1, n);
+            if (grid[row][col] != i)
+                return [grid[row][col], i];
         }
 
-        return [a, b];
+        throw new Exception("Unreachable code");
     }
 }
