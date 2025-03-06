@@ -22,7 +22,7 @@ public class Solution
                 i += 1;
         }
 
-        // find result
+        // finding
         for (var i = 1; i <= n * n; i++)
         {
             var (row, col) = int.DivRem(i - 1, n);
@@ -30,7 +30,6 @@ public class Solution
                 return [grid[row][col], i];
         }
 
-        // invalid input
         return [];
     }
 }
