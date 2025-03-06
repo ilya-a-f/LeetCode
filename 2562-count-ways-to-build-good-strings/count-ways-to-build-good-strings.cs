@@ -15,7 +15,7 @@ public class Solution
                 dp[i] += dp[i - zero];
                 dp[i] %= Modulo;
             }
-            
+
             if (i >= one)
             {
                 dp[i] += dp[i - one];
