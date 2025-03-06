@@ -5,8 +5,7 @@ public class Solution
     public int CountGoodStrings(int low, int high, int zero, int one)
     {
         var result = 0;
-        var dp = new int[high + 1];
-        dp[0] = 1;
+        int[] dp = [1, ..new int[high]];
 
         for (var i = 1; i <= high; i++)
         {
