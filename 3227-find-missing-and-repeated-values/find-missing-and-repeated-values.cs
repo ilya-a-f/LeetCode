@@ -12,11 +12,11 @@ public class Solution
 
             if (grid[rowS][colS] != grid[rowT][colT])
             {
-                // swap source and target
-                var src = grid[rowS][colS];
-                var tgt = grid[rowT][colT];
-                grid[rowS][colS] = tgt;
-                grid[rowT][colT] = src;
+                // swap
+                var source = grid[rowS][colS];
+                var target = grid[rowT][colT];
+                grid[rowS][colS] = target;
+                grid[rowT][colT] = source;
             }
             else
                 i += 1;
