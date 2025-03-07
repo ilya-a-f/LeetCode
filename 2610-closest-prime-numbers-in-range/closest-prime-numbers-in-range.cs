@@ -2,7 +2,8 @@ public class Solution
 {
     public int[] ClosestPrimes(int left, int right)
     {
-        var arr = new BitArray(right + 1, true);
+        var arr = new bool[right + 1];
+        Array.Fill(arr, true);
 
         for (var i = 0; i <= right; i++)
         {
