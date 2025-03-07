@@ -21,9 +21,10 @@ public class Solution
         return result;
     }
 
-    public IEnumerable<int> GeneratePrimes(int min, int max)
+    public IList<int> GeneratePrimes(int min, int max)
     {
         var isPrime = new BitArray(max + 1, true);
+        var res = new List<int>();
         var i = 2;
 
         for (; i * i <= max; i++)
@@ -32,7 +33,7 @@ public class Solution
                 continue;
 
             if (i >= min)
-                yield return i;
+                res.Add(i);
 
             for (var j = i * i; j <= max; j += i)
                 isPrime[j] = false;
@@ -41,7 +42,9 @@ public class Solution
         for (; i <= max; i++)
         {
             if (i >= min && isPrime[i])
-                yield return i;
+                res.Add(i);
         }
+
+        return res;
     }
 }
