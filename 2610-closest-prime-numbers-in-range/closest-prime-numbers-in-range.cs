@@ -2,6 +2,9 @@ public class Solution
 {
     public int[] ClosestPrimes(int left, int right)
     {
+        var num1 = null as int?;
+        var num2 = null as int?;
+        var prev = null as int?;
         var arr = new bool[right + 1];
         Array.Fill(arr, true);
 
@@ -15,17 +18,9 @@ public class Solution
             
             for (var j = i + i; j <= right; j += i)
                 arr[j] = false;
-        }
-        
-        var num1 = null as int?;
-        var num2 = null as int?;
-        var prev = null as int?;
-
-        for (var i = left; i <= right; i++)
-        {
-            if (arr[i])
+            
+            if (arr[i] && i >= left)
             {
-
                 if ((i - prev != null && i - prev < num2 - num1) || num2 - num1 == null)
                     (num1, num2) = (prev, i);
 
