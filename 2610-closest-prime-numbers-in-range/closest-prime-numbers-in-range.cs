@@ -6,7 +6,7 @@ public class Solution
         int? num2 = null;
         int? prev = null;
 
-        foreach (var i in GeneratePrimes(right))
+        foreach (var i in GeneratePrimes(left, right))
         {
             if (i >= left)
             {
@@ -21,28 +21,29 @@ public class Solution
         }
 
         return num1.HasValue && num2.HasValue ? [num1.Value, num2.Value] : [-1, -1];
+    }
 
-        IEnumerable<int> GeneratePrimes(int max)
+    public IEnumerable<int> GeneratePrimes(int left, int right)
+    {
+        var isPrime = new BitArray(right + 1, true);
+        isPrime[0] = false;
+        isPrime[1] = false;
+        var i = 2;
+
+        for (; i * i <= right; i++)
         {
-            var isPrime = new BitArray(right + 1, true);
-            isPrime[0] = false;
-            isPrime[1] = false;
-            var i = 2;
-
-            for (; i * i <= max; i++)
+            if (isPrime[i])
             {
-                if (isPrime[i])
-                {
+                if (i >= left)
                     yield return i;
 
-                    for (var j = i * i; j <= max; j += i)
-                        isPrime[j] = false;
-                }
+                for (var j = i * i; j <= right; j += i)
+                    isPrime[j] = false;
             }
-
-            for (; i <= max; i++)
-                if (isPrime[i])
-                    yield return i;
         }
+
+        for (; i <= right; i++)
+            if (i >= left && isPrime[i])
+                yield return i;
     }
 }
