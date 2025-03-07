@@ -2,34 +2,31 @@ public class Solution
 {
     public bool CanChange(string start, string target)
     {
-        var idxS = 0;
-        var idxT = 0;
+        var s = 0;
+        var t = 0;
         var n = start.Length;
 
-        while (idxS < n || idxT < n)
+        for (; s < n || t < n; s++, t++)
         {
-            while (idxS < n && start[idxS] == '_')
-                idxS += 1;
-            
-            while (idxT < n && target[idxT] == '_')
-                idxT += 1;
-            
-            if (idxS == n || idxT == n)
+            while (s < n && start[s] == '_')
+                s += 1;
+
+            while (t < n && target[t] == '_')
+                t += 1;
+
+            if (s == n || t == n)
                 break;
-            
-            if (start[idxS] != target[idxT])
+
+            if (start[s] != target[t])
                 return false;
-            
-            if (start[idxS] == 'L' && idxS < idxT)
+
+            if (start[s] == 'L' && s < t)
                 return false;
-            
-            if (start[idxS] == 'R' && idxS > idxT)
+
+            if (start[s] == 'R' && s > t)
                 return false;
-            
-            idxS += 1;
-            idxT += 1;
         }
 
-        return idxS == n && idxT == n;
+        return s == n && t == n;
     }
 }
