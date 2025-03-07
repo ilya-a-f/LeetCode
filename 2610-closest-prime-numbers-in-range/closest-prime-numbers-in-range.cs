@@ -23,24 +23,24 @@ public class Solution
     public IEnumerable<int> GeneratePrimes(int left, int right)
     {
         var isPrime = new BitArray(right + 1, true);
-        isPrime[0] = false;
-        isPrime[1] = false;
         var i = 2;
 
         for (; i * i <= right; i++)
         {
-            if (isPrime[i])
-            {
-                if (i >= left)
-                    yield return i;
+            if (!isPrime[i])
+                continue;
 
-                for (var j = i * i; j <= right; j += i)
-                    isPrime[j] = false;
-            }
+            if (i >= left)
+                yield return i;
+
+            for (var j = i * i; j <= right; j += i)
+                isPrime[j] = false;
         }
 
         for (; i <= right; i++)
+        {
             if (i >= left && isPrime[i])
                 yield return i;
+        }
     }
 }
