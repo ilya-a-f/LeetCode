@@ -8,13 +8,10 @@ public class Solution
 
         foreach (var i in GeneratePrimes(left, right))
         {
-            if ((i - prev != null && i - prev < num2 - num1) || num2 - num1 == null)
+            if ((prev != null && i - prev < num2 - num1) || num2 - num1 == null)
                 (num1, num2) = (prev, i);
 
             prev = i;
-
-            if (num2 - num1 == 2)
-                break;
         }
 
         return num1.HasValue && num2.HasValue ? [num1.Value, num2.Value] : [-1, -1];
@@ -38,9 +35,9 @@ public class Solution
                 isPrime[j] = false;
         }
 
-        for (i = Math.Max(i, min); i <= max; i++)
+        for (; i <= max; i++)
         {
-            if (isPrime[i])
+            if (i >= min && isPrime[i])
                 yield return i;
         }
     }
