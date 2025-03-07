@@ -5,11 +5,16 @@ public class Solution
         int? num1 = null;
         int? num2 = null;
         int? prev = null;
+        int? diff = null;
 
         foreach (var i in GeneratePrimes(left, right))
         {
-            if ((prev != null && i - prev < num2 - num1) || num2 - num1 == null)
+            if (prev != null && i - prev < diff || diff == null)
+            {
                 (num1, num2) = (prev, i);
+                if ((diff = num2 - num1) == 2)
+                    break;
+            }
 
             prev = i;
         }
