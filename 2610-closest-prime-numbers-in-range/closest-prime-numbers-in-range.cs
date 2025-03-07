@@ -2,21 +2,21 @@ public class Solution
 {
     public int[] ClosestPrimes(int left, int right)
     {
-        var num1 = null as int?;
-        var num2 = null as int?;
-        var prev = null as int?;
+        int? num1 = null;
+        int? num2 = null;
+        int? prev = null;
 
         var isPrime = new BitArray(right + 1, true);
         isPrime[0] = false;
         isPrime[1] = false;
 
-        for (var i = 0; i <= right; i++)
+        for (var i = 2; i <= right; i++)
         {
             if (isPrime[i] == false)
                 continue;
             
-            for (var j = i + i; j <= right; j += i)
-                isPrime[j] = false;
+            for (var j = 1l * i * i; j <= right; j += i)
+                isPrime[(int)j] = false;
             
             if (i >= left)
             {
