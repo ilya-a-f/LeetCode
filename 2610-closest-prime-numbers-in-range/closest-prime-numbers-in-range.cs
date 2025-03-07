@@ -12,9 +12,6 @@ public class Solution
             {
                 result = [prev, i];
                 diff = i - prev;
-
-                if (diff == 2)
-                    break;
             }
 
             prev = i;
