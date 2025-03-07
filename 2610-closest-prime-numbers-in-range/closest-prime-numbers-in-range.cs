@@ -22,8 +22,9 @@ public class Solution
 
     public IEnumerable<int> GeneratePrimes(int left, int right)
     {
-        var isPrime = new BitArray(right + 1, true);
         var i = 2;
+        var isPrime = new BitArray(right + 1);
+        isPrime.SetAll(true);
 
         for (; i * i <= right; i++)
         {
