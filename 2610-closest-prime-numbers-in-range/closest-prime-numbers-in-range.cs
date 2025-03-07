@@ -5,21 +5,20 @@ public class Solution
         var num1 = null as int?;
         var num2 = null as int?;
         var prev = null as int?;
-        var arr = new bool[right + 1];
-        Array.Fill(arr, true);
+
+        var isPrime = new BitArray(right + 1, true);
+        isPrime[0] = false;
+        isPrime[1] = false;
 
         for (var i = 0; i <= right; i++)
         {
-            if (i == 0 || i == 1 || arr[i] == false)
-            {
-                arr[i] = false;
+            if (isPrime[i] == false)
                 continue;
-            }
             
             for (var j = i + i; j <= right; j += i)
-                arr[j] = false;
+                isPrime[j] = false;
             
-            if (arr[i] && i >= left)
+            if (i >= left)
             {
                 if ((i - prev != null && i - prev < num2 - num1) || num2 - num1 == null)
                     (num1, num2) = (prev, i);
