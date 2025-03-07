@@ -6,18 +6,8 @@ public class Solution
         int? num2 = null;
         int? prev = null;
 
-        var isPrime = new BitArray(right + 1, true);
-        isPrime[0] = false;
-        isPrime[1] = false;
-
-        for (var i = 2; i <= right; i++)
+        foreach (var i in GeneratePrimes(right))
         {
-            if (isPrime[i] == false)
-                continue;
-            
-            for (var j = 1l * i * i; j <= right; j += i)
-                isPrime[(int)j] = false;
-            
             if (i >= left)
             {
                 if ((i - prev != null && i - prev < num2 - num1) || num2 - num1 == null)
@@ -31,5 +21,28 @@ public class Solution
         }
 
         return num1.HasValue && num2.HasValue ? [num1.Value, num2.Value] : [-1, -1];
+
+        IEnumerable<int> GeneratePrimes(int max)
+        {
+            var isPrime = new BitArray(right + 1, true);
+            isPrime[0] = false;
+            isPrime[1] = false;
+            var i = 2;
+
+            for (; i * i <= max; i++)
+            {
+                if (isPrime[i])
+                {
+                    yield return i;
+
+                    for (var j = i * i; j <= max; j += i)
+                        isPrime[j] = false;
+                }
+            }
+
+            for (; i <= max; i++)
+                if (isPrime[i])
+                    yield return i;
+        }
     }
 }
