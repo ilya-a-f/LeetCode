@@ -2,22 +2,34 @@ public class Solution
 {
     public bool CanChange(string start, string target)
     {
-        //Console.WriteLine(string.Join(',', Sequence(start)));
-        //Console.WriteLine(string.Join(',', Sequence(target)));
-        if (Sequence(start).Count() != Sequence(target).Count())
-            return false;
+        var idxS = 0;
+        var idxT = 0;
+        var n = start.Length;
 
-        return Sequence(start).Zip(Sequence(target)).All(p =>
+        while (idxS < n || idxT < n)
         {
-            //Console.WriteLine(p);
-        
-        return p switch
-        {
-            ({Index: var idx1, Item: 'L'}, {Index: var idx2, Item: 'L'}) => idx1 >= idx2,
-            ({Index: var idx1, Item: 'R'}, {Index: var idx2, Item: 'R'}) => idx1 <= idx2,
-            _ => false,
-        };});
+            while (idxS < n && start[idxS] == '_')
+                idxS += 1;
+            
+            while (idxT < n && target[idxT] == '_')
+                idxT += 1;
+            
+            if (idxS == n || idxT == n)
+                break;
+            
+            if (start[idxS] != target[idxT])
+                return false;
+            
+            if (start[idxS] == 'L' && idxS < idxT)
+                return false;
+            
+            if (start[idxS] == 'R' && idxS > idxT)
+                return false;
+            
+            idxS += 1;
+            idxT += 1;
+        }
 
-        IEnumerable<(int Index, char Item)> Sequence(string s) => s.Index().Where(p => p.Item != '_');
+        return idxS == n && idxT == n;
     }
 }
