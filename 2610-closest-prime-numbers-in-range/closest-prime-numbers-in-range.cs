@@ -2,16 +2,18 @@ public class Solution
 {
     public int[] ClosestPrimes(int left, int right)
     {
-        var prev = -1_000_000_000;
-        var diff = +1_000_000_000;
+        var prev = int.MinValue;
+        var diff = int.MinValue;
         int[] result = [-1, -1];
 
         foreach (var i in GeneratePrimes(left, right))
         {
-            if (i - prev < diff)
+            if (prev != int.MinValue && prev - i > diff)
             {
                 result = [prev, i];
-                if ((diff = i - prev) == 2)
+                diff = prev - i;
+
+                if (diff == -2)
                     break;
             }
 
