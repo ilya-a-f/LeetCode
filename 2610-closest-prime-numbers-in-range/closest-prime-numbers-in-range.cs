@@ -1,49 +1,38 @@
-public class Solution
-{
-    public int[] ClosestPrimes(int left, int right)
-    {
-        int[] result = null;
-        int prev = int.MinValue;
-        int diff = int.MaxValue;
+using System;
+using System.Collections.Generic;
 
-        foreach (var curr in GeneratePrimes(left, right))
-        {
-            if (prev != int.MinValue && curr - prev < diff)
-            {
-                result = [prev, curr];
-                diff = curr - prev;
-
-                if (diff == 2)
-                    break;
-            }
-
-            prev = curr;
+public class Solution {
+    // Function to check if a number is prime
+    private bool IsPrime(int num) {
+        if (num < 2) return false;
+        for (int d = 2; d <= Math.Sqrt(num); d++) {
+            if (num % d == 0) return false;
         }
-
-        return result ?? [-1, -1];
+        return true;
     }
 
-    public IEnumerable<int> GeneratePrimes(int min, int max)
-    {
-        var isPrime = new BitArray(max + 1, true);
-        var i = 2;
+    public int[] ClosestPrimes(int left, int right) {
+        int mn_diff = int.MaxValue;
+        int past_prime = -1;
+        int[] pair = {-1, -1};
 
-        for (; i * i <= max; i++)
-        {
-            if (!isPrime[i])
-                continue;
-
-            if (i >= min)
-                yield return i;
-
-            for (var j = i * i; j <= max; j += i)
-                isPrime[j] = false;
+        // Iterate over the range [max(2, left), right]
+        for (int x = Math.Max(2, left); x <= right; x++) {
+            if (IsPrime(x)) {  // Check if the number is prime
+                if (past_prime != -1) { // Ensure we have a previous prime
+                    int diff = x - past_prime;
+                    if (diff < mn_diff) {
+                        mn_diff = diff;
+                        pair[0] = past_prime;
+                        pair[1] = x;
+                    }
+                }
+                past_prime = x;  // Update last encountered prime
+                
+                // If we found the minimum possible gap, return immediately
+                if (mn_diff <= 2) return pair;
+            }
         }
-
-        for (; i <= max; i++)
-        {
-            if (i >= min && isPrime[i])
-                yield return i;
-        }
+        return pair;
     }
 }
