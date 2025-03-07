@@ -43,7 +43,7 @@ public class Solution
         }
 
         for (; i <= right; i++)
-            if (i >= left && isPrime[i])
+            if (isPrime[i])
                 yield return i;
     }
 }
