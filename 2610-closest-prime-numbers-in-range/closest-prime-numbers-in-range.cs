@@ -8,13 +8,10 @@ public class Solution
 
         foreach (var i in GeneratePrimes(left, right))
         {
-            if (i >= left)
-            {
-                if ((i - prev != null && i - prev < num2 - num1) || num2 - num1 == null)
-                    (num1, num2) = (prev, i);
+            if ((i - prev != null && i - prev < num2 - num1) || num2 - num1 == null)
+                (num1, num2) = (prev, i);
 
-                prev = i;
-            }
+            prev = i;
 
             if (num2 - num1 == 2)
                 break;
@@ -43,7 +40,7 @@ public class Solution
         }
 
         for (; i <= right; i++)
-            if (isPrime[i])
+            if (i >= left && isPrime[i])
                 yield return i;
     }
 }
