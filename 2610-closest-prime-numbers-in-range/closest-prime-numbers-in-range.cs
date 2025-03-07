@@ -3,26 +3,24 @@ public class Solution
     public int[] ClosestPrimes(int left, int right)
     {
         int[] result = null;
-        var prev = int.MinValue;
-        var diff = int.MaxValue;
-        return GeneratePrimes(left, right).Skip(1)
-            .Zip(GeneratePrimes(left, right), (a,b) => new int[] { b, a })
-            .DefaultIfEmpty([-1, -1])
-            .MinBy(a => a[1] - a[0]);
-/*
-        foreach (var i in GeneratePrimes(left, right))
+        int prev = int.MinValue;
+        int diff = int.MaxValue;
+
+        foreach (var curr in GeneratePrimes(left, right))
         {
-            if (prev != int.MinValue && i - prev < diff)
+            if (1L * curr - prev < diff)
             {
-                result = [prev, i];
-                diff = i - prev;
+                result = [prev, curr];
+                diff = curr - prev;
+
+                if (diff == 2)
+                    break;
             }
 
-            prev = i;
+            prev = curr;
         }
 
         return result ?? [-1, -1];
-        */
     }
 
     public IEnumerable<int> GeneratePrimes(int min, int max)
