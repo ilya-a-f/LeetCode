@@ -20,27 +20,27 @@ public class Solution
         return num1.HasValue && num2.HasValue ? [num1.Value, num2.Value] : [-1, -1];
     }
 
-    public IEnumerable<int> GeneratePrimes(int left, int right)
+    public IEnumerable<int> GeneratePrimes(int min, int max)
     {
         var i = 2;
-        var isPrime = new BitArray(right + 1);
+        var isPrime = new BitArray(max + 1);
         isPrime.SetAll(true);
 
-        for (; i * i <= right; i++)
+        for (; i * i <= max; i++)
         {
             if (!isPrime[i])
                 continue;
 
-            if (i >= left)
+            if (i >= min)
                 yield return i;
 
-            for (var j = i * i; j <= right; j += i)
+            for (var j = i * i; j <= max; j += i)
                 isPrime[j] = false;
         }
 
-        for (; i <= right; i++)
+        for (i = Math.Max(i, min); i <= max; i++)
         {
-            if (i >= left && isPrime[i])
+            if (isPrime[i])
                 yield return i;
         }
     }
