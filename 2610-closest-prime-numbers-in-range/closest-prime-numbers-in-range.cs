@@ -26,8 +26,9 @@ public class Solution
         var isPrime = new BitArray(max + 1);
         isPrime.SetAll(true);
         var i = 2;
+        var sqrt = (int)Math.Sqrt(max);
 
-        for (; i * i <= max; i++)
+        for (; i <= sqrt; i++)
         {
             if (!isPrime[i])
                 continue;
