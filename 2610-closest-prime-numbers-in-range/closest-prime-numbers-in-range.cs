@@ -24,10 +24,9 @@ public class Solution
     public IEnumerable<int> GeneratePrimes(int min, int max)
     {
         var isPrime = new BitArray(max + 1, true);
-        var sqrt = (int)Math.Sqrt(max);
         var i = 2;
 
-        for (; i <= sqrt; i++)
+        for (; i * i <= max; i++)
         {
             if (!isPrime[i])
                 continue;
