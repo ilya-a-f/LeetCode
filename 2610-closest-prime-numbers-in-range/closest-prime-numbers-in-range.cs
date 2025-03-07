@@ -2,31 +2,30 @@ public class Solution
 {
     public int[] ClosestPrimes(int left, int right)
     {
-        int? num1 = null;
-        int? num2 = null;
-        int? prev = null;
-        int? diff = null;
+        var prev = int.MaxValue;
+        var diff = int.MaxValue;
+        int[] result = [-1, -1];
 
         foreach (var i in GeneratePrimes(left, right))
         {
-            if (prev != null && i - prev < diff || diff == null)
+            if (prev != int.MaxValue && i - prev < diff)
             {
-                (num1, num2) = (prev, i);
-                if ((diff = num2 - num1) == 2)
+                result = [prev, i];
+                if ((diff = i - prev) == 2)
                     break;
             }
 
             prev = i;
         }
 
-        return num1.HasValue && num2.HasValue ? [num1.Value, num2.Value] : [-1, -1];
+        return result;
     }
 
     public IEnumerable<int> GeneratePrimes(int min, int max)
     {
-        var i = 2;
         var isPrime = new BitArray(max + 1);
         isPrime.SetAll(true);
+        var i = 2;
 
         for (; i * i <= max; i++)
         {
