@@ -30,6 +30,9 @@ public class Solution
 
                 prev = i;
             }
+
+            if (num2 - num1 == 2)
+                break;
         }
 
         return num1.HasValue && num2.HasValue ? [num1.Value, num2.Value] : [-1, -1];
