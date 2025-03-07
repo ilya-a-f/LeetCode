@@ -8,7 +8,7 @@ public class Solution
 
         foreach (var curr in GeneratePrimes(left, right))
         {
-            if (1L * curr - prev < diff)
+            if (prev != int.MinValue && curr - prev < diff)
             {
                 result = [prev, curr];
                 diff = curr - prev;
