@@ -2,25 +2,25 @@ public class Solution
 {
     public int[] ClosestPrimes(int left, int right)
     {
+        int[] result = null;
         var prev = int.MinValue;
-        var diff = int.MinValue;
-        int[] result = [-1, -1];
+        var diff = int.MaxValue;
 
         foreach (var i in GeneratePrimes(left, right))
         {
-            if (prev != int.MinValue && prev - i > diff)
+            if (prev != int.MinValue && i - prev < diff)
             {
                 result = [prev, i];
-                diff = prev - i;
+                diff = i - prev;
 
-                if (diff == -2)
+                if (diff == 2)
                     break;
             }
 
             prev = i;
         }
 
-        return result;
+        return result ?? [-1, -1];
     }
 
     public IEnumerable<int> GeneratePrimes(int min, int max)
