@@ -13,9 +13,9 @@ public class Solution
             if (i == start.Length || j == result.Length)
                 return i == start.Length && j == result.Length;
 
-            if (start[i] != result[j] ||
-                start[i] == 'L' && i < j ||
-                start[i] == 'R' && i > j)
+            if (start[i] == 'L' && i < j ||
+                start[i] == 'R' && i > j ||
+                start[i] != result[j])
                 return false;
         }
 
