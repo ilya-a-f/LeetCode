@@ -2,21 +2,21 @@ public class Solution
 {
     public int MinimumRecolors(string blocks, int k)
     {
-        var max = 0;
-        var cur = 0;
+        var maxBlack = 0;
+        var curBlack = 0;
 
         for (var i = 0; i < blocks.Length; i++)
         {
             if (blocks[i] == 'B')
-                cur += 1;
+                curBlack += 1;
 
             if (i - k >= 0 && blocks[i - k] == 'B')
-                cur -= 1;
+                curBlack -= 1;
 
             if (i + 1 >= k)
-                max = Math.Max(max, cur);
+                maxBlack = Math.Max(maxBlack, curBlack);
         }
 
-        return k - max;
+        return k - maxBlack;
     }
 }
