@@ -4,14 +4,15 @@ public class Solution
     {
         var max = 0;
         var cur = 0;
-        
+
         for (var i = 0; i < blocks.Length; i++)
         {
-            cur += blocks[i] == 'B' ? 1 : 0;
+            if (blocks[i] == 'B')
+                cur += 1;
 
-            if (i - k >= 0)
-                cur -= blocks[i - k] == 'B' ? 1 : 0;
-            
+            if (i - k >= 0 && blocks[i - k] == 'B')
+                cur -= 1;
+
             if (i + 1 >= k)
                 max = Math.Max(max, cur);
         }
