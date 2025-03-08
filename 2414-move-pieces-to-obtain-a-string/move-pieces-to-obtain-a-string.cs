@@ -2,27 +2,34 @@ public class Solution
 {
     public bool CanChange(string start, string target)
     {
-        var s = 0;
-        var t = 0;
-        var n = start.Length;
-
-        for (; s < n || t < n; s++, t++)
+        foreach (var (s, t) in Generate(start).Zip(Generate(target)))
         {
-            while (s < n && start[s] == '_')
-                s += 1;
+            switch (s.ch, t.ch)
+            {
+                case ('L', 'L') when s.index >= t.index:
+                case ('R', 'R') when s.index <= t.index:
+                    continue;
+                
+                case ('$', '$'):
+                    return true;
 
-            while (t < n && target[t] == '_')
-                t += 1;
-
-            if (s == n || t == n)
-                return s == t;
-
-            if (start[s] != target[t] ||
-                start[s] == 'L' && s < t ||
-                start[s] == 'R' && s > t)
-                return false;
+                default:
+                    return false;
+            }
         }
 
-        return true;
+        return false;
+
+        IEnumerable<(char ch, int index)> Generate(string s)
+        {
+            for (var i = 0; i < s.Length; i++)
+            {
+                if (s[i] != '_')
+                    yield return (s[i], i);
+            }
+
+            while (true)
+                yield return ('$', int.MaxValue);
+        }
     }
 }
