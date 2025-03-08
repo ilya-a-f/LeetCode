@@ -14,16 +14,11 @@ public class Solution
             while (t < n && target[t] == '_')
                 t += 1;
 
-            if (s == n || t == n)
-                break;
-
-            if (start[s] != target[t])
-                break;
-
-            if (start[s] == 'L' && s < t)
-                break;
-
-            if (start[s] == 'R' && s > t)
+            if (s == n ||
+                t == n ||
+                start[s] != target[t] ||
+                start[s] == 'L' && s < t ||
+                start[s] == 'R' && s > t)
                 break;
         }
 
