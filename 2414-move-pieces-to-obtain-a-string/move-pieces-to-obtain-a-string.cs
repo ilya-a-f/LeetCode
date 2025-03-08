@@ -18,13 +18,13 @@ public class Solution
                 break;
 
             if (start[s] != target[t])
-                return false;
+                break;
 
             if (start[s] == 'L' && s < t)
-                return false;
+                break;
 
             if (start[s] == 'R' && s > t)
-                return false;
+                break;
         }
 
         return s == n && t == n;
