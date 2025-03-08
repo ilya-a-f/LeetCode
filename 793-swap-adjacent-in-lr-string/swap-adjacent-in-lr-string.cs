@@ -2,16 +2,18 @@ public class Solution
 {
     public bool CanTransform(string start, string result)
     {
-        for (int i = 0, j = 0; i < start.Length || j < result.Length; i++, j++)
+        var n = start.Length;
+
+        for (int i = 0, j = 0; i < n || j < n; i++, j++)
         {
-            while (i < start.Length && start[i] == 'X')
+            while (i < n && start[i] == 'X')
                 i += 1;
 
-            while (j < result.Length && result[j] == 'X')
+            while (j < n && result[j] == 'X')
                 j += 1;
 
-            if (i == start.Length || j == result.Length)
-                return i == start.Length && j == result.Length;
+            if (i == n || j == n)
+                return i == n && j == n;
 
             if (start[i] == 'L' && i < j ||
                 start[i] == 'R' && i > j ||
