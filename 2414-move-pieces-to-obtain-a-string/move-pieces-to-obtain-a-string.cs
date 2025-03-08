@@ -4,21 +4,23 @@ public class Solution
     {
         return Pieces(start)
             .Zip(Pieces(target), (s, t) => (s, t))
-            .All(p => (p.s.c, p.t.c) switch
+            .All(p => (p.s.chr, p.t.chr, p.s.idx, p.t.idx) switch
             {
-                ('L', 'L') when p.s.i >= p.t.i => true,
-                ('R', 'R') when p.s.i <= p.t.i => true,
-                ('$', '$') => true,
+                ('L', 'L', var i, var j) when i >= j => true,
+                ('R', 'R', var i, var j) when i <= j => true,
+                ('$', '$', var i, var j) when i == j => true,
                 _ => false,
             });
 
-        IEnumerable<(char c, int i)> Pieces(string s)
+        IEnumerable<(char chr, int idx)> Pieces(string s)
         {
             for (var i = 0; i < s.Length; i++)
+            {
                 if (s[i] != '_')
                     yield return (s[i], i);
+            }
 
-            yield return ('$', int.MaxValue);
+            yield return ('$', s.Length);
         }
     }
 }
