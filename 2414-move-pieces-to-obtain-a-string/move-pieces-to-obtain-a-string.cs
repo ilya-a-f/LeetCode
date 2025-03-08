@@ -4,11 +4,11 @@ public class Solution
     {
         return Pieces(start)
             .Zip(Pieces(target), (s, t) => (s, t))
-            .All(p => (p.s.chr, p.t.chr, p.s.idx, p.t.idx) switch
+            .All(p => (p.s.chr, p.t.chr) switch
             {
-                ('L', 'L', var i, var j) when i >= j => true,
-                ('R', 'R', var i, var j) when i <= j => true,
-                ('$', '$', var i, var j) when i == j => true,
+                ('L', 'L') => p.s.idx >= p.t.idx,
+                ('R', 'R') => p.s.idx <= p.t.idx,
+                ('$', '$') => true,
                 _ => false,
             });
 
