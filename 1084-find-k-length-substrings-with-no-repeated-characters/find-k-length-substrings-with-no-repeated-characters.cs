@@ -8,12 +8,15 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            freq.TryAdd(s[i], 0);
-            freq[s[i]] += 1;
+            // expand
+            if (!freq.TryAdd(s[i], 1))
+                freq[s[i]] += 1;
 
+            // shrink
             if (i - k >= 0 && --freq[s[i - k]] == 0)
                 freq.Remove(s[i - k]);
 
+            // count
             if (i + 1 >= k && freq.Count == k)
                 result += 1;
         }
