@@ -6,14 +6,13 @@ public class Solution
         var length = 0;
         int? prev = null;
 
-        for (var i = 0; i < colors.Length + k - 1; i++)
+        foreach (var color in colors.Concat(colors.Take(k - 1)))
         {
-            var curr = colors[i % colors.Length];
-            length = curr != prev ? length + 1 : 1;
+            length = prev != color ? length + 1 : 1;
             result += length >= k ? 1 : 0;
-            prev = curr;
+            prev = color;
         }
-        
+
         return result;
     }
 }
