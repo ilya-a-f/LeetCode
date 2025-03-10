@@ -2,7 +2,7 @@ public class Solution
 {
     int allVowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
 
-    bool IsVowel(char c) => (1 << c & allVowels) != 0;
+    bool IsVowel(char chr) => (1 << chr & allVowels) != 0;
 
     public int CountOfSubstrings(string word, int k)
     {
@@ -10,8 +10,7 @@ public class Solution
 
         for (var i = 0; i < word.Length; i++)
         {
-            var vowels = 0;
-            var consonants = 0;
+            int vowels = 0, consonants = 0;
 
             for (var j = i; j < word.Length; j++)
             {
@@ -20,7 +19,8 @@ public class Solution
                 else
                     consonants += 1;
 
-                if (consonants == k && (vowels & allVowels) == allVowels)
+                if ((vowels & allVowels) == allVowels &&
+                    consonants == k)
                     count += 1;
             }
         }
