@@ -5,18 +5,14 @@ public class Solution
         var index = 0;
         var result = 0;
 
-        while (index < word.Length)
+        for (;index < word.Length;)
         {
             if (word[index] != 'a')
                 index++;
 
             var start = index;
 
-            if (TryEatVowel('a') &&
-                TryEatVowel('e') &&
-                TryEatVowel('i') &&
-                TryEatVowel('o') &&
-                TryEatVowel('u'))
+            if ("aeiou".All(TryEatVowel))
                     result = Math.Max(result, index - start);
         }
 
