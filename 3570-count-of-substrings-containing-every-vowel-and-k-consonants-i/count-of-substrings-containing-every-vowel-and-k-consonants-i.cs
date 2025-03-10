@@ -18,6 +18,9 @@ public class Solution
 
             if ((vowels ^ v) == 0 && c == k)
                 result += 1;
+            
+            if (c > k)
+                break;
         }
 
         return result;
