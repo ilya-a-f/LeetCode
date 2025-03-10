@@ -13,7 +13,7 @@ public class Solution
             var start = index;
 
             if ("aeiou".All(TryEatVowel))
-                    result = Math.Max(result, index - start);
+                result = Math.Max(result, index - start);
         }
 
         return result;
