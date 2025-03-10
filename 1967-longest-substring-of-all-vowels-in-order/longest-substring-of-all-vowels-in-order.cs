@@ -1,38 +1,36 @@
 public class Solution
 {
-    char NextVowel(char chr) => chr switch
-    {
-        '^' => 'a',
-        'a' => 'e',
-        'e' => 'i',
-        'i' => 'o',
-        'o' => 'u',
-        'u' => '$',
-    };
-
     public int LongestBeautifulSubstring(string word)
     {
-        var prev = '^';
-        var length = 0;
+        var index = 0;
         var result = 0;
 
-        for (var i = 0; i < word.Length; i++)
+        while (index < word.Length)
         {
-            if (word[i] == prev || word[i] == NextVowel(prev))
-            {
-                prev = word[i];
-                length += 1;
-            }
-            else
-            {
-                prev = word[i] == 'a' ? 'a' : '^';
-                length = word[i] == 'a' ? 1 : 0;
-            }
+            var start = index;
 
-            if (NextVowel(prev) == '$')
-                result = Math.Max(result, length);
+            if (EatVowel('a') &&
+                EatVowel('e') &&
+                EatVowel('i') &&
+                EatVowel('o') &&
+                EatVowel('u'))
+                    result = Math.Max(result, index - start);
+
+            if (index != word.Length && word[index] != 'a')
+                index++;
         }
 
         return result;
+
+        bool EatVowel(char c)
+        {
+            if (index == word.Length || word[index] != c)
+                return false;
+
+            while (index < word.Length && word[index] == c)
+                index++;
+            
+            return true;
+        }
     }
 }
