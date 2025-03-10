@@ -2,32 +2,33 @@ public class Solution
 {
     public int LongestBeautifulSubstring(string word)
     {
-        var index = 0;
+        var i = 0;
         var result = 0;
 
-        while (index < word.Length)
+        while (i < word.Length)
         {
-            for (;index < word.Length && word[index] != 'a'; index++);
+            while (i < word.Length && word[i] != 'a')
+                i++;
 
-            var start = index;
+            var start = i;
 
             if (TryEatVowel('a') &&
                 TryEatVowel('e') &&
                 TryEatVowel('i') &&
                 TryEatVowel('o') &&
                 TryEatVowel('u'))
-                    result = Math.Max(result, index - start);
+                    result = Math.Max(result, i - start);
         }
 
         return result;
 
         bool TryEatVowel(char vowel)
         {
-            if (index >= word.Length || word[index] != vowel)
+            if (i >= word.Length || word[i] != vowel)
                 return false;
 
-            while (index < word.Length && word[index] == vowel)
-                index++;
+            while (i < word.Length && word[i] == vowel)
+                i++;
 
             return true;
         }
