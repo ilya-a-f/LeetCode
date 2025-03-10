@@ -7,8 +7,7 @@ public class Solution
 
         while (index < word.Length)
         {
-            while (index < word.Length && word[index] != 'a')
-                index++;
+            for (;index < word.Length && word[index] != 'a'; index++);
 
             var start = index;
 
