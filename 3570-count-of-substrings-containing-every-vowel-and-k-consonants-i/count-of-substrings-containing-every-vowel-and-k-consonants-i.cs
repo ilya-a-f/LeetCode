@@ -13,14 +13,11 @@ public class Solution
         {
             if ((vowels & 1 << word[j]) != 0)
                 v |= 1 << word[j];
-            else
-                c += 1;
+            else if (++c > k)
+                break;
 
             if ((vowels ^ v) == 0 && c == k)
                 result += 1;
-            
-            if (c > k)
-                break;
         }
 
         return result;
