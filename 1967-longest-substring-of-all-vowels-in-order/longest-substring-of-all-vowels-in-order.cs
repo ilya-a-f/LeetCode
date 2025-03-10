@@ -5,10 +5,10 @@ public class Solution
         var index = 0;
         var result = 0;
 
-        for (;index < word.Length; index++)
+        while (index < word.Length)
         {
-            if (word[index] != 'a')
-                continue;
+            while (index < word.Length && word[index] != 'a')
+                index++;
 
             var start = index;
 
@@ -18,8 +18,6 @@ public class Solution
                 TryEatVowel('o') &&
                 TryEatVowel('u'))
                     result = Math.Max(result, index - start);
-            
-            index--;
         }
 
         return result;
