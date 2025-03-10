@@ -1,6 +1,7 @@
 public class Solution
 {
-    static int allVowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
+    static readonly int allVowels = 
+        "aeiou".Aggregate(0, (a, c) => a | 1 << c);
 
     public int CountOfSubstrings(string word, int k)
     {
@@ -8,8 +9,8 @@ public class Solution
 
         for (var i = 0; i < word.Length; i++)
         {
-            var consonants = 0;
             var vowels = 0;
+            var consonants = 0;
 
             for (var j = i; j < word.Length; j++)
             {
@@ -20,9 +21,6 @@ public class Solution
                 
                 if (consonants == k && (vowels & allVowels) == allVowels)
                     result += 1;
-                
-                if (consonants > k)
-                    break;
             }
         }
 
