@@ -7,29 +7,26 @@ public class Solution
 
         while (index < word.Length)
         {
-            var start = index;
-
-            if (EatVowel('a') &&
-                EatVowel('e') &&
-                EatVowel('i') &&
-                EatVowel('o') &&
-                EatVowel('u'))
-                    result = Math.Max(result, index - start);
-
-            if (index != word.Length && word[index] != 'a')
+            if (word[index] != 'a')
                 index++;
+
+            var start = index;
+            
+            if (TryEatVowel('a') && TryEatVowel('e') &&
+                TryEatVowel('i') && TryEatVowel('o') && TryEatVowel('u'))
+                    result = Math.Max(result, index - start);
         }
 
         return result;
 
-        bool EatVowel(char c)
+        bool TryEatVowel(char vowel)
         {
-            if (index == word.Length || word[index] != c)
+            if (index == word.Length || word[index] != vowel)
                 return false;
 
-            while (index < word.Length && word[index] == c)
+            while (index < word.Length && word[index] == vowel)
                 index++;
-            
+
             return true;
         }
     }
