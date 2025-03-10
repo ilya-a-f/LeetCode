@@ -11,9 +11,12 @@ public class Solution
                 index++;
 
             var start = index;
-            
-            if (TryEatVowel('a') && TryEatVowel('e') &&
-                TryEatVowel('i') && TryEatVowel('o') && TryEatVowel('u'))
+
+            if (TryEatVowel('a') &&
+                TryEatVowel('e') &&
+                TryEatVowel('i') &&
+                TryEatVowel('o') &&
+                TryEatVowel('u'))
                     result = Math.Max(result, index - start);
         }
 
@@ -21,7 +24,7 @@ public class Solution
 
         bool TryEatVowel(char vowel)
         {
-            if (index == word.Length || word[index] != vowel)
+            if (index >= word.Length || word[index] != vowel)
                 return false;
 
             while (index < word.Length && word[index] == vowel)
