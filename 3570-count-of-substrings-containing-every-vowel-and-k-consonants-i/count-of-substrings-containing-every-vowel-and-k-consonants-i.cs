@@ -17,7 +17,7 @@ public class Solution
                 break;
 
             if ((vowels ^ v) == 0 && c == k)
-                result += 1;
+                result++;
         }
 
         return result;
