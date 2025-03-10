@@ -7,8 +7,10 @@ public class Solution
 
         while (index < word.Length)
         {
-            if (word[index] != 'a')
-                index++;
+            TryEatVowel('u');
+            TryEatVowel('o');
+            TryEatVowel('i');
+            TryEatVowel('e');
 
             var start = index;
 
