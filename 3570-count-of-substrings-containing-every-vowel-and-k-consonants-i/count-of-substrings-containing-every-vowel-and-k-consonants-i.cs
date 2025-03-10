@@ -1,11 +1,12 @@
 public class Solution
 {
-    static readonly int allVowels = 
-        "aeiou".Aggregate(0, (a, c) => a | 1 << c);
+    int allVowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
+
+    bool IsVowel(char c) => (1 << c & allVowels) != 0;
 
     public int CountOfSubstrings(string word, int k)
     {
-        var result = 0;
+        var count = 0;
 
         for (var i = 0; i < word.Length; i++)
         {
@@ -14,16 +15,16 @@ public class Solution
 
             for (var j = i; j < word.Length; j++)
             {
-                if ((1 << word[j] & allVowels) != 0)
+                if (IsVowel(word[j]))
                     vowels |= 1 << word[j];
                 else
                     consonants += 1;
-                
+
                 if (consonants == k && (vowels & allVowels) == allVowels)
-                    result += 1;
+                    count += 1;
             }
         }
 
-        return result;
+        return count;
     }
 }
