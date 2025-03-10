@@ -1,8 +1,8 @@
 public class Solution
 {
-    int allVowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
+    static int allVowels = "aeiou".Aggregate(0, (a, c) => a | 1 << c);
 
-    bool IsVowel(char chr) => (1 << chr & allVowels) != 0;
+    static bool IsVowel(char chr) => (1 << chr & allVowels) != 0;
 
     public int CountOfSubstrings(string word, int k)
     {
