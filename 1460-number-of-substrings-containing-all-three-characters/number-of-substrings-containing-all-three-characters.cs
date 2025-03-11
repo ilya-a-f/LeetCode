@@ -21,9 +21,10 @@ public class Solution
         int Start()
         {
             var start = int.MaxValue;
+
             foreach (var i in last)
                 start = Math.Min(start, i);
-            
+
             return start;
         }
     }
