@@ -10,12 +10,20 @@ public class Solution
         for (var i = 0; i < s.Length; i++)
         {
             last[s[i] - 'a'] = i;
-            var start = last.Min();
 
-            if (start != int.MinValue)
+            if (Start() is var start && start != int.MinValue)
                 result += start + 1;
         }
 
         return result;
+
+        int Start()
+        {
+            var start = int.MaxValue;
+            foreach (var i in last)
+                start = Math.Min(start, i);
+            
+            return start;
+        }
     }
 }
