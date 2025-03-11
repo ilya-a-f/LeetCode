@@ -10,8 +10,9 @@ public class Solution
         for (var i = 0; i < s.Length; i++)
         {
             last[s[i] - 'a'] = i;
+            var start = Start();
 
-            if (Start() is var start && start != int.MinValue)
+            if (start != int.MinValue)
                 result += start + 1;
         }
 
