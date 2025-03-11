@@ -8,11 +8,9 @@ public class Solution
         for (var i = 0; i < seq.Length; i++)
         {
             if (seq[i] == '(')
-                result[i] = ++depth;
+                result[i] = ++depth % 2;
             else
-                result[i] = depth--;
-
-            result[i] %= 2;
+                result[i] = depth-- % 2;
         }
 
         return result;
