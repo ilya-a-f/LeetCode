@@ -2,7 +2,7 @@ public class Solution
 {
     public int[] MaxDepthAfterSplit(string seq)
     {
-        int maxDepth = 0, curDepth = 0;
+        int curDepth = 0, maxDepth = 0;
         var result = new int[seq.Length];
 
         for (var i = 0; i < seq.Length; i++)
@@ -16,7 +16,7 @@ public class Solution
         }
 
         foreach (ref var res in result.AsSpan())
-            res = (int)((res - 1) / (maxDepth / 2f));
+            res = res > maxDepth / 2 ? 1 : 0;
 
         return result;
     }
