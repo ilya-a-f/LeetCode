@@ -2,18 +2,24 @@ public class Solution
 {
     public int[] MaxDepthAfterSplit(string seq)
     {
-        var depth = 0;
-        var result = new List<int>(seq.Length);
+        var maxDepth = 0;
+        var curDepth = 0;
+        var depths = new int[seq.Length];
+        var result = new int[seq.Length];
 
-        foreach (var c in seq)
+        for (var i = 0; i < seq.Length; i++)
         {
-            if (c == '(')
-                result.Add(++depth);
+            if (seq[i] == '(')
+                depths[i] = ++curDepth;
             else
-                result.Add(depth--);
+                depths[i] = curDepth--;
+
+            maxDepth = Math.Max(maxDepth, curDepth);
         }
 
-        var halfDepth = result.Max() / 2;
-        return result.Select(d => d > halfDepth ? 1 : 0).ToArray();
+        for (var i = 0; i < seq.Length; i++)
+            result[i] = depths[i] > maxDepth / 2 ? 1 : 0;
+
+        return result;
     }
 }
