@@ -1,8 +1,9 @@
 public class Solution
 {
+    const int size = 'c' - 'a' + 1;
+
     public int NumberOfSubstrings(string s)
     {
-        const int size = 'c' - 'a' + 1;
         var last = new int[size];
         Array.Fill(last, -1);
         var result = 0;
