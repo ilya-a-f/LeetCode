@@ -1,9 +1,22 @@
 public class Solution
 {
-    public int MaxDepth(string s, int depth = 0) => s.Max(c => c switch
+    public int MaxDepth(string s)
     {
-        '(' => ++depth,
-        ')' => --depth,
-            _ => depth,
-    });        
+        var depth = 0;
+        var result = 0;
+
+        foreach (var c in s)
+        {
+            depth += c switch
+            {
+                '(' => +1,
+                ')' => -1,
+                _ => 0,
+            };
+
+            result = Math.Max(result, depth);
+        }
+
+        return result;
+    }
 }
