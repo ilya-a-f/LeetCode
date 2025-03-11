@@ -15,8 +15,8 @@ public class Solution
             maxDepth = Math.Max(maxDepth, curDepth);
         }
 
-        foreach (ref var res in result.AsSpan())
-            res = res > maxDepth / 2 ? 1 : 0;
+        for (var i = 0; i < seq.Length; i++)
+            result[i] = 2 * result[i] > maxDepth ? 1 : 0;
 
         return result;
     }
