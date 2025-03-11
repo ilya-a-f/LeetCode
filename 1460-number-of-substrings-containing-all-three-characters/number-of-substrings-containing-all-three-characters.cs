@@ -4,9 +4,9 @@ public class Solution
 
     public int NumberOfSubstrings(string s)
     {
+        var result = 0;
         var last = new int[size];
         Array.Fill(last, -1);
-        var result = 0;
 
         for (var i = 0; i < s.Length; i++)
         {
