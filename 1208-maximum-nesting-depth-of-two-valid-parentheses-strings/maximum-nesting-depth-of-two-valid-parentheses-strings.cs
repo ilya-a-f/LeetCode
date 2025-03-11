@@ -16,7 +16,7 @@ public class Solution
         }
 
         foreach (ref var res in result.AsSpan())
-            res = res > maxDepth / 2 ? 1 : 0;
+            res = (int)((res - 1) / (maxDepth / 2f));
 
         return result;
     }
