@@ -7,12 +7,15 @@ public class Solution
         var result = 0;
         var last = new int[size];
         Array.Fill(last, -1);
+        var set = new SortedSet<int>();
 
         for (var i = 0; i < s.Length; i++)
         {
-            last[s[i] - 'a'] = i;
-            var start = last.Min();
-            result += start + 1;
+            ref var j = ref last[s[i] - 'a'];
+            set.Remove(j);
+            set.Add(j = i);
+            if (set.Count == size)
+                result += set.Min + 1;
         }
 
         return result;
