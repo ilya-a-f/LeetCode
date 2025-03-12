@@ -9,8 +9,8 @@ public class Solution
         {
             if ((result & 1L << i) == 0)
             {
-                result |= (n & 1L) << i;
-                n >>>= 1;
+                result |= (1L & n) << i;
+                n >>= 1;
             }
         }
 
