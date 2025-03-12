@@ -10,16 +10,16 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch(this int[] nums, Predicate<int> predicate)
+    public static int BinarySearch<T>(this T[] arr, Predicate<T> predicate)
     {
         var left = 0;
-        var right = nums.Length;
+        var right = arr.Length;
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
 
-            if (predicate(nums[mid]))
+            if (predicate(arr[mid]))
                 right = mid;
             else
                 left = mid + 1;
