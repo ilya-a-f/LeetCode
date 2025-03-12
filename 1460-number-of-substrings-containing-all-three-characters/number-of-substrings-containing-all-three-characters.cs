@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int size = 'c' - 'a' + 1;
+    const int alphabet = 'c' - 'a' + 1;
 
     public int NumberOfSubstrings(string s)
     {
@@ -16,7 +16,7 @@ public class Solution
             dict[s[i]] = i;
             set.Add(i);
 
-            if (dict.Count == size)
+            if (dict.Count == alphabet)
                 result += set.Min + 1;
         }
 
