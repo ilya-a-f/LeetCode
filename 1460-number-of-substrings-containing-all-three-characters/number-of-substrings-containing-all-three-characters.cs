@@ -10,13 +10,13 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            if (last.Remove(s[i], out var j))
+            if (last.TryGetValue(s[i], out var j))
                 set.Remove(j);
             
             last[s[i]] = i;
             set.Add(i);
 
-            if (set.Count == size)
+            if (last.Count == size)
                 result += set.Min + 1;
         }
 
