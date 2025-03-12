@@ -5,14 +5,16 @@ public class Solution
     public int NumberOfSubstrings(string s)
     {
         var result = 0;
-        var last = new int[size];
+        var last = new Dictionary<int, int>();
         var set = new SortedSet<int>();
-        Array.Fill(last, int.MinValue);
 
         for (var i = 0; i < s.Length; i++)
         {
-            set.Remove(last[s[i] - 'a']);
-            set.Add(last[s[i] - 'a'] = i);
+            if (last.TryGetValue(s[i], out var j))
+                set.Remove(j);
+            
+            last[s[i]] = i;
+            set.Add(i);
 
             if (set.Count == size)
                 result += set.Min + 1;
