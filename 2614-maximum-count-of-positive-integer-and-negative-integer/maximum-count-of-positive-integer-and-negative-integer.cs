@@ -2,9 +2,9 @@ public class Solution
 {
     public int MaximumCount(int[] nums)
     {
-        var indexP = nums.BinarySearch(num => num > 0);
-        var indexPZ = nums.BinarySearch(num => num >= 0);
-        return Math.Max(indexPZ, nums.Length - indexP);
+        var upperBound = nums.BinarySearch(num => num > 0);
+        var lowerBound = nums.BinarySearch(num => num >= 0);
+        return Math.Max(lowerBound, nums.Length - upperBound);
     }
 }
 
