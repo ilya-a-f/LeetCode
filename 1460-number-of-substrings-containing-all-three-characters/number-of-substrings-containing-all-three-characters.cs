@@ -11,9 +11,8 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            ref var j = ref last[s[i] - 'a'];
-            set.Remove(j);
-            set.Add(j = i);
+            set.Remove(last[s[i] - 'a']);
+            set.Add(last[s[i] - 'a'] = i);
 
             if (set.Count == size)
                 result += set.Min + 1;
