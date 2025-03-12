@@ -10,7 +10,7 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            if (last.TryGetValue(s[i], out var j))
+            if (last.Remove(s[i], out var j))
                 set.Remove(j);
             
             last[s[i]] = i;
