@@ -11,7 +11,7 @@ public class Solution
             {
                 '(' => +1,
                 ')' => -1,
-                _ => 0,
+                 _  =>  0,
             };
 
             result = Math.Max(result, depth);
