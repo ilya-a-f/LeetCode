@@ -4,7 +4,7 @@ public class Solution
     {
         var left = 0;
         var right = queries.Length;
-        var diff = new int[nums.Length + 1];
+        var update = new int[nums.Length + 1];
 
         while (left <= right)
         {
@@ -16,31 +16,26 @@ public class Solution
                 left = mid + 1;
         }
 
-        return left > queries.Length ? -1 : left;
+        return left <= queries.Length ? left : -1;
 
         bool CheckZeroArray(int k)
         {
-            Array.Clear(diff);
+            Array.Clear(update);
 
             for (var i = 0; i < k; i++)
             {
                 var l = queries[i][0];
-                var r = queries[i][1];
-                var v = queries[i][2];
-                diff[l] += v;
-                diff[r + 1] -= v;
+                var r = queries[i][1] + 1;
+                update[l] += queries[i][2];
+                update[r] -= queries[i][2];
             }
 
-            for (var j = 1; j <= nums.Length; j++)
-            {
-                diff[j] += diff[j - 1];
-            }
+            for (var i = 1; i <= nums.Length; i++)
+                update[i] += update[i - 1];
 
-            for (var j = 0; j < nums.Length; j++)
-            {
-                if (nums[j] - diff[j] > 0)
+            for (var i = 0; i < nums.Length; i++)
+                if (nums[i] > update[i])
                     return false;
-            }
 
             return true;
         }
