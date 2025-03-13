@@ -18,10 +18,6 @@ public class Solution
 
         return left > queries.Length ? -1 : left;
 
-        //var diff = new int[nums.Length + 1];
-        //Console.WriteLine(CheckZeroArray(2));
-        //return -1;
-
         bool CheckZeroArray(int k)
         {
             Array.Clear(diff);
@@ -35,14 +31,10 @@ public class Solution
                 diff[r + 1] -= v;
             }
 
-            //Console.WriteLine(string.Join(',', diff));
-
             for (var j = 1; j <= nums.Length; j++)
             {
                 diff[j] += diff[j - 1];
             }
-
-            //Console.WriteLine(string.Join(',', diff));
 
             for (var j = 0; j < nums.Length; j++)
             {
