@@ -34,7 +34,7 @@ public class Solution
                 update[i] += update[i - 1];
 
             for (var i = 0; i < nums.Length; i++)
-                if (nums[i] > update[i])
+                if (update[i] < nums[i])
                     return false;
 
             return true;
