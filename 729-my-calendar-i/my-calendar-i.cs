@@ -8,7 +8,7 @@ public class MyCalendar
         var prevStart = starts.GetViewBetween(int.MinValue, start).Max;
         var nextStart = starts.GetViewBetween(start, int.MaxValue).Min;
 
-        if (prevStart.HasValue && ends[prevStart ?? -1] > start ||
+        if (prevStart.HasValue && ends[prevStart.Value] > start ||
             nextStart < end)
             return false;
 
