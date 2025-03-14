@@ -7,15 +7,16 @@ public class MyCalendar
     {
         starts.Add(int.MinValue);
         starts.Add(int.MaxValue);
+        ends[int.MinValue] = int.MinValue;
+        ends[int.MaxValue] = int.MaxValue;
     }
 
     public bool Book(int start, int end)
     {
-        var nextStart = starts.GetViewBetween(start, int.MaxValue).Min;
-        var prevStart = starts.GetViewBetween(int.MinValue, start).Max;
-        var prevEnd = ends.GetValueOrDefault(prevStart, int.MinValue);
+        var prevStart = starts.GetViewBetween(int.MinValue, end - 1).Max;
+        var prevEnd = ends[prevStart];
 
-        if (prevEnd > start || nextStart < end)
+        if (prevEnd > start)
             return false;
 
         starts.Add(start);
