@@ -1,25 +1,28 @@
 public class MyCalendar
 {
-    SortedSet<int> starts = new([int.MinValue, int.MaxValue]);
-    Dictionary<int, int> intervals = new()
+    SortedSet<int> starts = new()
+    {
+        int.MinValue,
+        int.MaxValue,
+    };
+
+    Dictionary<int, int> ends = new() // start -> end
     {
         [int.MinValue] = int.MinValue,
         [int.MaxValue] = int.MaxValue,
-    }; //[int.MinValue, int.MaxValue]);
+    };
 
     public bool Book(int start, int end)
     {
-        var prevStart = starts.GetViewBetween(int.MinValue, start).Max;
-        var nextStart = starts.GetViewBetween(start, int.MaxValue).Min;
-        var prevEnd = intervals.GetValueOrDefault(prevStart);
-        var nextEnd = intervals.GetValueOrDefault(nextStart);
+        var prev = starts.GetViewBetween(int.MinValue, start).Max;
+        var next = starts.GetViewBetween(start, int.MaxValue).Min;
 
-        if (Intersect(start, end, prevStart, prevEnd) ||
-            Intersect(start, end, nextStart, nextEnd))
+        if (Intersect(start, end, prev, ends[prev]) ||
+            Intersect(start, end, next, ends[next]))
             return false;
 
         starts.Add(start);
-        intervals[start] = end;
+        ends[start] = end;
         return true;
 
         bool Intersect(int start1, int end1, int start2, int end2) =>
