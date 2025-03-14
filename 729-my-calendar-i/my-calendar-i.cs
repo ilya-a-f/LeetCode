@@ -11,8 +11,8 @@ public class MyCalendar
 
     public bool Book(int start, int end)
     {
-        var prevStart = starts.GetViewBetween(int.MinValue, start).Max;
         var nextStart = starts.GetViewBetween(start, int.MaxValue).Min;
+        var prevStart = starts.GetViewBetween(int.MinValue, start).Max;
         var prevEnd = ends.GetValueOrDefault(prevStart, int.MinValue);
 
         if (prevEnd > start || nextStart < end)
