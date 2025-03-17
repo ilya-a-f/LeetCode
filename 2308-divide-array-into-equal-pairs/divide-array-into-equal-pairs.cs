@@ -4,6 +4,6 @@ public class Solution
     {
         var set = new HashSet<int>();
         Array.TrueForAll(nums, n => set.Add(n) || set.Remove(n));
-        return !set.Any();
+        return set.Count == 0;
     }
 }
