@@ -1,30 +1,41 @@
 public class MyCalendarTwo
 {
-    SortedSet<int> times = new();
-    Dictionary<int, int> bookings = new();
+    List<int> times = new(), events = new();
 
     public bool Book(int start, int end)
     {
-        times.Add(start);
-        times.Add(end);
-        
-        bookings[start] = bookings.GetValueOrDefault(start) + 1;
-        bookings[end] = bookings.GetValueOrDefault(end) - 1;
+        var i = InsertTime(start);
+        var j = InsertTime(end);
 
-        var booking = 0;
+        events[i] += 1;
+        events[j] -= 1;
 
-        foreach (var time in times.GetViewBetween(0, end - 1))
+        var sum = 0;
+
+        foreach (var @event in events)
         {
-            booking += bookings[time];
-
-            if (booking > 2)
+            if ((sum += @event) >= 3)
             {
-                bookings[start] -= 1;
-                bookings[end] += 1;
+                events[i] -= 1;
+                events[j] += 1;
                 return false;
             }
         }
-            
+
         return true;
+
+        int InsertTime(int time)
+        {
+            var i = times.BinarySearch(time);
+
+            if (i < 0)
+            {
+                i = ~i;
+                times.Insert(i, time);
+                events.Insert(i, 0);
+            }
+
+            return i;
+        }
     }
 }
