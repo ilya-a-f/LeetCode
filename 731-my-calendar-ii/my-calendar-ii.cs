@@ -1,41 +1,31 @@
 public class MyCalendarTwo
 {
-    List<int> times = new(), events = new();
+    record struct Interval(int Start, int End)
+    {
+        public bool IsOverlapping(Interval other) =>
+            this.Start < other.End && other.Start < End;
+
+        public Interval Overlap(Interval other) => new Interval(
+            Math.Max(this.Start, other.Start),
+            Math.Min(this.End, other.End));
+    }
+
+    List<Interval> singleBooking = new();
+    List<Interval> doubleBooking = new();
 
     public bool Book(int start, int end)
     {
-        var i = InsertTime(start);
-        var j = InsertTime(end);
+        var interval = new Interval(start, end);
 
-        events[i] += 1;
-        events[j] -= 1;
-
-        var sum = 0;
-
-        foreach (var @event in events)
-        {
-            if ((sum += @event) >= 3)
-            {
-                events[i] -= 1;
-                events[j] += 1;
+        foreach (var db in doubleBooking)
+            if (db.IsOverlapping(interval))
                 return false;
-            }
-        }
 
+        foreach (var sb in singleBooking)
+            if (interval.IsOverlapping(sb))
+                doubleBooking.Add(interval.Overlap(sb));
+
+        singleBooking.Add(interval);
         return true;
-
-        int InsertTime(int time)
-        {
-            var i = times.BinarySearch(time);
-
-            if (i < 0)
-            {
-                i = ~i;
-                times.Insert(i, time);
-                events.Insert(i, 0);
-            }
-
-            return i;
-        }
     }
 }
