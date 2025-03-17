@@ -2,8 +2,7 @@ public class MyCalendarTwo
 {
     record struct Interval(int Start, int End)
     {
-        public bool IsOverlapping(Interval other) =>
-            this.Start < other.End && other.Start < End;
+        public bool IsValid => this.Start < this.End;
 
         public Interval Overlap(Interval other) => new Interval(
             Math.Max(this.Start, other.Start),
@@ -18,12 +17,12 @@ public class MyCalendarTwo
         var interval = new Interval(start, end);
 
         foreach (var db in doubleBooking)
-            if (db.IsOverlapping(interval))
+            if (db.Overlap(interval).IsValid)
                 return false;
 
         foreach (var sb in singleBooking)
-            if (interval.IsOverlapping(sb))
-                doubleBooking.Add(interval.Overlap(sb));
+            if (interval.Overlap(sb) is var overlap && overlap.IsValid)
+                doubleBooking.Add(overlap);
 
         singleBooking.Add(interval);
         return true;
