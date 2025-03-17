@@ -1,20 +1,26 @@
 public class MyCalendarTwo
 {
-    SortedDictionary<int, int> dict = new();
+    SortedSet<int> times = new();
+    Dictionary<int, int> bookings = new();
 
     public bool Book(int start, int end)
     {
-        dict[start] = dict.GetValueOrDefault(start) + 1;
-        dict[end] = dict.GetValueOrDefault(end) - 1;
+        times.Add(start);
+        times.Add(end);
+        
+        bookings[start] = bookings.GetValueOrDefault(start) + 1;
+        bookings[end] = bookings.GetValueOrDefault(end) - 1;
 
         var booking = 0;
 
-        foreach (var val in dict.Values)
+        foreach (var time in times)
         {
-            if ((booking += val) > 2)
+            booking += bookings[time];
+
+            if (booking > 2)
             {
-                dict[start] -= 1;
-                dict[end] += 1;
+                bookings[start] -= 1;
+                bookings[end] += 1;
                 return false;
             }
         }
