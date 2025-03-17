@@ -13,7 +13,7 @@ public class MyCalendarTwo
 
         var booking = 0;
 
-        foreach (var time in times)
+        foreach (var time in times.GetViewBetween(0, end - 1))
         {
             booking += bookings[time];
 
