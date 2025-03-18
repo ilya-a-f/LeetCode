@@ -1,35 +1,20 @@
 public class MyCalendarThree
 {
-    List<int> times = new(), events = new();
+    SortedList<int, int> events = new();
 
     public int Book(int start, int end)
     {
-        var i = InsertTime(start);
-        var j = InsertTime(end);
-
-        events[i] += 1;
-        events[j] -= 1;
+        events.TryAdd(start, 0);
+        events.TryAdd(end, 0);
+        events[start] += 1;
+        events[end] -= 1;
 
         var sum = 0;
         var max = 0;
 
         foreach (var @event in events)
-            max = Math.Max(max, sum += @event);
+            max = Math.Max(max, sum += @event.Value);
 
         return max;
-
-        int InsertTime(int time)
-        {
-            var i = times.BinarySearch(time);
-
-            if (i < 0)
-            {
-                i = ~i;
-                times.Insert(i, time);
-                events.Insert(i, 0);
-            }
-
-            return i;
-        }
     }
 }
