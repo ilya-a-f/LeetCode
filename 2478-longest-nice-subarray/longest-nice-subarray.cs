@@ -2,8 +2,8 @@ public class Solution
 {
     public int LongestNiceSubarray(int[] nums)
     {
-        var setBits = 0;
         var result = 0;
+        var setBits = 0;
 
         for (var i = 0; i < nums.Length; i++, setBits = 0)
         for (var j = i; j < nums.Length; j++)
