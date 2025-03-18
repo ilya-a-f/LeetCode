@@ -18,19 +18,12 @@ public class MyCalendarTwo
         var newBooking = new Booking(start, end);
 
         foreach (var booking in doubleBooking)
-        {
             if (newBooking.Intersecting(booking))
                 return false;
-        }
 
         foreach (var booking in singleBooking)
-        {
             if (newBooking.Intersecting(booking))
-            {
-                var intersection = newBooking.Intersection(booking);
-                doubleBooking.Add(intersection);
-            }
-        }
+                doubleBooking.Add(newBooking.Intersection(booking));
 
         singleBooking.Add(newBooking);
         return true;
