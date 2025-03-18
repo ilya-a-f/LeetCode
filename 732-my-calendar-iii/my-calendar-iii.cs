@@ -8,13 +8,7 @@ public class MyCalendarThree
         events.TryAdd(end, 0);
         events[start] += 1;
         events[end] -= 1;
-
         var sum = 0;
-        var max = 0;
-
-        foreach (var @event in events)
-            max = Math.Max(max, sum += @event.Value);
-
-        return max;
+        return events.Max(ev => sum += ev.Value);
     }
 }
