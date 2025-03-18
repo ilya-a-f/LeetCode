@@ -4,7 +4,6 @@ public class Solution
     {
         var bits = 0;
         var result = 0;
-        var maxLength = sizeof(int) * 8;
 
         for (var i = 0; i < nums.Length; i++, bits = 0)
         for (var j = i; j < nums.Length; j++)
