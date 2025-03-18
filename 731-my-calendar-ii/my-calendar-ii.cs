@@ -1,25 +1,35 @@
 public class MyCalendarTwo
 {
-    SortedList<int, int> events = new();
+    public record struct Booking(int Start, int End)
+    {
+        public bool IsEmpty => this.Start >= this.End;
+
+        public Booking Intersection(Booking other) => new(
+            Start: Math.Max(this.Start, other.Start),
+            End: Math.Min(this.End, other.End));
+    }
+
+    List<Booking> singleBooking = new();
+    List<Booking> doubleBooking = new();
 
     public bool Book(int start, int end)
     {
-        events.TryAdd(start, 0);
-        events.TryAdd(end, 0);
-        events[start] += 1;
-        events[end] -= 1;
+        var newBooking = new Booking(start, end);
 
-        var sum = 0;
-        var max = 0;
+        foreach (var booking in doubleBooking)
+        {
+            if (!newBooking.Intersection(booking).IsEmpty)
+                return false;
+        }
 
-        foreach (var val in events.Values)
-            max = Math.Max(max, sum += val);
+        foreach (var booking in singleBooking)
+        {
+            var intersection = newBooking.Intersection(booking);
+            if (!intersection.IsEmpty)
+                doubleBooking.Add(intersection);
+        }
 
-        if (max <= 2)
-            return true;
-
-        events[start] -= 1;
-        events[end] += 1;
-        return false;
+        singleBooking.Add(newBooking);
+        return true;
     }
 }
