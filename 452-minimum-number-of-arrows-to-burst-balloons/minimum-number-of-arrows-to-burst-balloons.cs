@@ -2,7 +2,7 @@ public class Solution
 {
     public int FindMinArrowShots(int[][] points)
     {
-        var starts = points.ToLookup(p => p[0], p => p[1]);
+        var dict = points.GroupBy(p => p[0]).ToDictionary(gr => gr.Key);
         var set = new SortedSet<int>(points.Select(p => p[0]));
         var ends = new SortedList<int, int>();
 
@@ -28,8 +28,8 @@ public class Solution
                 var min = set.Min;
                 set.Remove(min);
 
-                foreach (var end in starts[min])
-                    ends[end] -= 1;
+                foreach (var point in dict[min])
+                    ends[point[1]] -= 1;
             }            
         }
 
