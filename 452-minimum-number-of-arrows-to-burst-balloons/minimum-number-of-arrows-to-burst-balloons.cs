@@ -4,11 +4,12 @@ public class Solution
     {
         var result = 0;
         var intersection = Interval.Empty;
-        var intervals = Array.ConvertAll(points, Interval.FromPoint);
-        Array.Sort(intervals);
+        //var intervals = Array.ConvertAll(points, Interval.FromPoint);
+        //Array.Sort(intervals);
 
-        foreach (var interval in intervals)
+        foreach (var point in points.OrderBy(p => p[0]))
         {
+            var interval = Interval.FromPoint(point);
             intersection = interval.GetIntersection(intersection);
             if (intersection.IsEmpty)
             {
