@@ -3,21 +3,17 @@ public class Solution
     public int MinOperations(int[] nums)
     {
         var result = 0;
+        var next1 = 0;
+        var next2 = 0;
 
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
-            if (nums[i] == 0)
-            {
-                if (i + 2 >= nums.Length)
-                    return -1;
-                
-                result += 1;
-                nums[i + 0] = 1 - nums[i + 0];
-                nums[i + 1] = 1 - nums[i + 1];
-                nums[i + 2] = 1 - nums[i + 2];
-            }
+            var flip = next1 ^ next2 ^ num ^ 1;
+            result += flip;
+            (next1, next2) = (next2, flip);
         }
 
-        return result;
+
+        return next1 + next2 == 0 ? result : -1;
     }
 }
