@@ -6,10 +6,11 @@ public class Solution
     public int FindMinArrowShots(int[][] points)
     {
         var result = 0;
-        Array.Sort(points, comparer);
         var intersection = Interval.Empty;
 
-        foreach (var point in points)
+        //Array.Sort(points, comparer);
+
+        foreach (var point in points.OrderBy(p => p[0]))
         {
             var interval = new Interval(point[0], point[1]);
             intersection = interval.GetIntersection(intersection);
