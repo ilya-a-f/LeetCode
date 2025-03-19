@@ -1,13 +1,13 @@
 public class Solution
 {
     static readonly IComparer<int[]> comparer =
-        Comparer<int[]>.Create((a, b) => Math.Sign(1L * a[0] - b[0]));
+        Comparer<int[]>.Create((a, b) => a[0].CompareTo(b[0]));
 
     public int FindMinArrowShots(int[][] points)
     {
         var result = 0;
-        var intersection = Interval.Empty;
         Array.Sort(points, comparer);
+        var intersection = Interval.Empty;
 
         foreach (var point in points)
         {
