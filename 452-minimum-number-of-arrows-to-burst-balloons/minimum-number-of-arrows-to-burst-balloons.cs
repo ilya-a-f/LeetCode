@@ -31,7 +31,9 @@ public record struct Interval(int Start, int End): IComparable<Interval>
         End: Math.Min(this.End, other.End));
 
     public int CompareTo(Interval other) =>
-        (this.Start, this.End).CompareTo((other.Start, other.End));
+        this.Start == other.Start ?
+            this.End.CompareTo(other.End) :
+            this.Start.CompareTo(other.Start);
 
     public bool IsEmpty => this.Start > this.End;
 
