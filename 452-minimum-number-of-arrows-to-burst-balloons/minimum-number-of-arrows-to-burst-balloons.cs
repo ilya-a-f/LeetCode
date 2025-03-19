@@ -1,36 +1,35 @@
 public class Solution
 {
+    public record struct Interval(int Start, int End)
+    {
+        public bool IsIntersecting(Interval other) =>
+            this.Start <= other.End && other.Start <= this.End;
+
+        public Interval GetIntersection(Interval other) => new(
+            Start: Math.Max(this.Start, other.Start),
+            End: Math.Min(this.End, other.End));
+    }
+
     public int FindMinArrowShots(int[][] points)
     {
-        var dict = points.GroupBy(p => p[0]).ToDictionary(gr => gr.Key);
-        var set = new SortedSet<int>(points.Select(p => p[0]));
-        var ends = new SortedList<int, int>();
-
-        foreach (var point in points)
-        {
-            var end = point[1];
-            ends.TryAdd(end, 0);
-            ends[end] += 1;
-        }
-
         var result = 0;
+        var intersection = null as Interval?;
+        var ordered = points.OrderBy(p => p[0]).ThenBy(p => p[1]);
 
-        for (var i = 0; i < ends.Count; i++)
+        foreach (var point in ordered)
         {
-            var x = ends.GetKeyAtIndex(i);
-            if (ends[x] == 0)
-                continue;
-            
-            result += 1;
-            
-            while (set.Count > 0 && set.Min <= x)
+            var interval = new Interval(point[0], point[1]);
+            if (intersection != null && interval.IsIntersecting(intersection.Value))
             {
-                var min = set.Min;
-                set.Remove(min);
+                intersection = interval.GetIntersection(intersection.Value);
+            }
+            else
+            {
+                result += 1;
+                intersection = interval;
+            }
 
-                foreach (var point in dict[min])
-                    ends[point[1]] -= 1;
-            }            
+            
         }
 
         return result;
