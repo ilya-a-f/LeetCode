@@ -14,7 +14,7 @@ public class Solution
     {
         var result = 0;
         var intersection = null as Interval?;
-        var ordered = points.OrderBy(p => p[0]).ThenBy(p => p[1]);
+        var ordered = points.OrderBy(p => p[1]).ThenBy(p => p[0]);
 
         foreach (var point in ordered)
         {
