@@ -5,7 +5,7 @@ public class Solution
         var result = 0;
         var intersection = Interval.Empty;
 
-        foreach (var point in points.OrderBy(p => p[1]))
+        foreach (var point in points.OrderBy(p => p[0]))
         {
             var interval = Interval.FromPoint(point);
             intersection = interval.GetIntersection(intersection);
