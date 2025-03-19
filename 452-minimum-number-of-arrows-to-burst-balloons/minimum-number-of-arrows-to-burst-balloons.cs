@@ -7,12 +7,11 @@ public class Solution
     {
         var result = 0;
         var intersection = Interval.Empty;
-        
         Array.Sort(points, comparer);
 
         foreach (var point in points)
         {
-            var interval = Interval.FromPoint(point);
+            var interval = new Interval(point[0], point[1]);
             intersection = interval.GetIntersection(intersection);
 
             if (intersection.IsEmpty)
@@ -28,9 +27,6 @@ public class Solution
 
 public record struct Interval(int Start, int End)
 {
-    public static Interval FromPoint(int[] point) =>
-        new Interval(point[0], point[1]);
-
     public static Interval Empty =>
         new Interval(int.MaxValue, int.MinValue);
 
