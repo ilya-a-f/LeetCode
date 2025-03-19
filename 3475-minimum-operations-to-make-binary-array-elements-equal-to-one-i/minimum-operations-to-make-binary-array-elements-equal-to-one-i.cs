@@ -1,6 +1,6 @@
 public class Solution
 {
-    public int MinOperations(int[] nums)
+    public int MinOperations(ReadOnlySpan<int> nums)
     {
         var result = 0;
         var flipNext = 0;
@@ -10,10 +10,11 @@ public class Solution
         {
             var flipCurr = flipNext ^ num ^ 1;
             flipNext = flipNextNext ^ flipCurr;
-            result += flipNextNext = flipCurr;
+            flipNextNext = flipCurr;
+            result += flipCurr;
         }
 
-        if (flipNext + flipNextNext != 0)
+        if (flipNext != 0 || flipNextNext != 0)
             return -1;
 
         return result;
