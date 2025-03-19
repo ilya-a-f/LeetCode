@@ -7,10 +7,9 @@ public class Solution
     {
         var result = 0;
         var intersection = Interval.Empty;
+        Array.Sort(points, comparer);
 
-        //Array.Sort(points, comparer);
-
-        foreach (var point in points.OrderBy(p => p[0]))
+        foreach (var point in points)
         {
             var interval = new Interval(point[0], point[1]);
             intersection = interval.GetIntersection(intersection);
