@@ -4,8 +4,9 @@ public class Solution
     {
         var result = 0;
         var intersection = Interval.Empty;
+        Array.Sort(points, (a, b) => a[0].CompareTo(b[0]));
 
-        foreach (var point in points.OrderBy(p => p[0]))
+        foreach (var point in points)
         {
             var interval = Interval.FromPoint(point);
             intersection = interval.GetIntersection(intersection);
