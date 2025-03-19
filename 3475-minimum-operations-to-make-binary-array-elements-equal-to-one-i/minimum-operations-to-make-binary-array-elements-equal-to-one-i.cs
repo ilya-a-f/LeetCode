@@ -14,6 +14,6 @@ public class Solution
             flip2 = flip0;
         }
 
-        return flip0 + flip1 == 0 ? result : -1;
+        return flip0 + flip1 + flip2 == 0 ? result : -1;
     }
 }
