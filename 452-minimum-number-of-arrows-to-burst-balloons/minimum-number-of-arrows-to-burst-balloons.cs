@@ -1,7 +1,7 @@
 public class Solution
 {
     static readonly IComparer<int[]> comparer =
-        Comparer<int[]>.Create((a, b) => a[0].CompareTo(b[0]));
+        Comparer<int[]>.Create((a, b) => Math.Sign(a[0] - b[0]));
 
     public int FindMinArrowShots(int[][] points)
     {
