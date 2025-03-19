@@ -29,15 +29,15 @@ public record struct Interval(int Start, int End): IComparable<Interval>
     public Interval GetIntersection(Interval other) => new(
         Start: Math.Max(this.Start, other.Start),
         End: Math.Min(this.End, other.End));
-        
+
     public int CompareTo(Interval other) =>
-        (this.Start, this.End).CompareTo((other.Start, other.End));
+        this.Start == other.Start ? this.End.CompareTo(other.End) : this.Start.CompareTo(other.Start);
 
     public bool IsEmpty => this.Start > this.End;
-    
+
     public static Interval Empty =>
         new Interval(int.MaxValue, int.MinValue);
-    
+
     public static Interval FromPoint(int[] point) =>
         new Interval(point[0], point[1]);
 }
