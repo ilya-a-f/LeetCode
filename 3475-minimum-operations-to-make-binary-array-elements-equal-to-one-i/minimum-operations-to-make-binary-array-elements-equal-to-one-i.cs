@@ -14,7 +14,8 @@ public class Solution
             result += flipCurr;
         }
 
-        if (flipNext != 0 || flipNextNext != 0)
+        if (flipNextNext != 0 ||
+            flipNext != 0)
             return -1;
 
         return result;
