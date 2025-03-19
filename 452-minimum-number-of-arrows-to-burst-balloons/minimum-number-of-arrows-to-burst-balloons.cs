@@ -4,8 +4,10 @@ public class Solution
     {
         var result = 0;
         var intersection = Interval.Empty;
+        var intervals = Array.ConvertAll(points, Interval.FromPoint);
+        Array.Sort(intervals);
 
-        foreach (var interval in points.Select(Interval.FromPoint).Order())
+        foreach (var interval in intervals)
         {
             intersection = interval.GetIntersection(intersection);
             if (intersection.IsEmpty)
