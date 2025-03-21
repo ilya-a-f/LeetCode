@@ -2,7 +2,6 @@ public class Solution
 {
     public long[] SumOfThree(long num)
     {
-        var f = num / 3;
-        return (3 * f == num) ? [f - 1, f, f + 1] : [];
+        return num % 3 == 0 ? [num / 3 - 1, num / 3, num / 3 + 1] : [];
     }
 }
