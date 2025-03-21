@@ -8,9 +8,12 @@ public class Solution
 
         foreach (var c in s)
         {
-            current = c == prev + 1 ? current + 1 : 1;
+            if (prev + 1 == (prev = c))
+                current += 1;
+            else
+                current = 1;
+
             result = Math.Max(result, current);
-            prev = c;
         }
 
         return result;
