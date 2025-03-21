@@ -2,29 +2,25 @@ public class Solution
 {
     public IList<string> FindAllRecipes(string[] recipes, IList<IList<string>> ingredients, string[] supplies)
     {
-        var canMakeDict = new Dictionary<string, bool>();
-        Array.ForEach(supplies, s => canMakeDict[s] = true);
+        var recipeDict = recipes.Zip(ingredients).ToDictionary(p => p.First, p => p.Second);
+        var canMakeDict = supplies.ToDictionary(s => s, s => true);
+        return recipes.Where(CanMake).ToList();
 
-        var recipeDict = Enumerable.Range(0, recipes.Length)
-            .ToDictionary(i => recipes[i], i => ingredients[i]);
-        
-        return recipes.Where(TryMake).ToList();
-
-        bool TryMake(string ingredient)
+        bool CanMake(string recipe)
         {
-            if (canMakeDict.TryGetValue(ingredient, out var canMake))
+            if (canMakeDict.TryGetValue(recipe, out var canMake))
                 return canMake;
 
-            if (!recipeDict.TryGetValue(ingredient, out var subIngredients))
+            if (!recipeDict.TryGetValue(recipe, out var ingredients))
                 return false;
-            
-            canMake = true;
-            canMakeDict[ingredient] = false;
 
-            foreach (var subIngredient in subIngredients)
-                canMake &= TryMake(subIngredient);
+            canMakeDict[recipe] = false;
 
-            return canMakeDict[ingredient] = canMake;
+            foreach (var ingredient in ingredients)
+                if (!CanMake(ingredient))
+                    return false;
+
+            return canMakeDict[recipe] = true;
         }
     }
 }
