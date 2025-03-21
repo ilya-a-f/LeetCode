@@ -15,12 +15,7 @@ public class Solution
                 return false;
 
             canMakeDict[recipe] = false;
-
-            foreach (var ingredient in ingredients)
-                if (!CanMake(ingredient))
-                    return false;
-
-            return canMakeDict[recipe] = true;
+            return canMakeDict[recipe] = ingredients.All(CanMake);
         }
     }
 }
