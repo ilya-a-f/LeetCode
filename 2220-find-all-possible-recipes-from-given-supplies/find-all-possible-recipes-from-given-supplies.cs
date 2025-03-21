@@ -11,11 +11,11 @@ public class Solution
             if (canMakeDict.TryGetValue(recipe, out var canMake))
                 return canMake;
 
-            if (!recipeDict.TryGetValue(recipe, out var subRecipes))
+            if (!recipeDict.TryGetValue(recipe, out var ingredients))
                 return false;
 
             canMakeDict[recipe] = false;
-            canMakeDict[recipe] = subRecipes.All(CanMake);
+            canMakeDict[recipe] = ingredients.All(CanMake);
             return canMakeDict[recipe];
         }
     }
