@@ -8,7 +8,7 @@ public class Solution
 
         foreach (var curr in s)
         {
-            length = (curr - prev == 1) ? length + 1 : 1;
+            length = (curr == ++prev) ? length + 1 : 1;
             result = Math.Max(result, length);
             prev = curr;
         }
