@@ -4,13 +4,12 @@ public class Solution
     {
         var result = 0;
         var length = 0;
-        char? prev = null;
+        char? p = null;
 
-        foreach (var curr in s)
+        foreach (var c in s)
         {
-            length = (curr == ++prev) ? length + 1 : 1;
+            length = ++p == (p = c) ? length + 1 : 1;
             result = Math.Max(result, length);
-            prev = curr;
         }
 
         return result;
