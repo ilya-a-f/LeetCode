@@ -2,8 +2,8 @@ public class Solution
 {
     public IList<string> FindAllRecipes(string[] recipes, IList<IList<string>> ingredients, string[] supplies)
     {
-        var recipeDict = recipes.Zip(ingredients).ToDictionary();
         var canMakeDict = supplies.ToDictionary(s => s, s => true);
+        var recipeDict = recipes.Zip(ingredients).ToDictionary();
         return recipes.Where(CanMake).ToList();
 
         bool CanMake(string recipe)
