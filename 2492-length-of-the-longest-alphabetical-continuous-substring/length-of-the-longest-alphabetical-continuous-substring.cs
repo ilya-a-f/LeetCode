@@ -2,7 +2,7 @@ public class Solution
 {
     public int LongestContinuousSubstring(string s)
     {
-        var result = 1;
+        var result = 0;
         var length = 0;
         char? prev = null;
 
