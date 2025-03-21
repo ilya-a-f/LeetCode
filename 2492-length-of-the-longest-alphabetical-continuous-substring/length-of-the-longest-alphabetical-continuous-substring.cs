@@ -3,13 +3,18 @@ public class Solution
     public int LongestContinuousSubstring(string s)
     {
         var result = 0;
+        var length = 0;
+        char? prev = null;
 
-        for (int i = 0, j = 0; i < s.Length; i++)
+        foreach (var curr in s)
         {
-            if (s[i] != s[j] + i - j)
-                j = i;
+            if (curr - prev == 1)
+                length += 1;
+            else
+                length = 1;
 
-            result = Math.Max(result, i - j + 1);
+            result = Math.Max(result, length);
+            prev = curr;
         }
 
         return result;
