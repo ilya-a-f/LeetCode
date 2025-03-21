@@ -8,8 +8,9 @@ public class Solution
 
         foreach (var c in s)
         {
-            length = ++p == (p = c) ? length + 1 : 1;
+            length = p + 1 == c ? length + 1 : 1;
             result = Math.Max(result, length);
+            p = c;
         }
 
         return result;
