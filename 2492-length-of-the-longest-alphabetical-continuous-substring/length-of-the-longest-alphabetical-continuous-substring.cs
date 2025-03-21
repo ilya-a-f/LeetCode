@@ -13,8 +13,8 @@ public class Solution
             else
                 length = 1;
 
-            result = Math.Max(result, length);
             prev = curr;
+            result = Math.Max(result, length);
         }
 
         return result;
