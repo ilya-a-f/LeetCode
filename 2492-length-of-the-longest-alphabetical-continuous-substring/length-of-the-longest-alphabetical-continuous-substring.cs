@@ -8,11 +8,8 @@ public class Solution
 
         foreach (var curr in s)
         {
-            if (curr - prev == 1)
-                result = Math.Max(result, ++length);
-            else
-                length = 1;
-
+            length = (curr - prev == 1) ? length + 1 : 1;
+            result = Math.Max(result, length);
             prev = curr;
         }
 
