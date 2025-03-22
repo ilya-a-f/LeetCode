@@ -23,7 +23,7 @@ public class Solution
             var curr = num;
             var length = 1;
 
-            while (curr <= Limit && freq[curr] >= 2 && freq.ContainsKey(curr * curr))
+            while (freq[curr] >= 2 && curr <= Limit && freq.ContainsKey(curr * curr))
             {
                 curr *= curr;
                 length += 2;
