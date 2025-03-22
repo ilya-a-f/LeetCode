@@ -11,8 +11,8 @@ public class Solution
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
         // 1 = special case
-        if (freq.Remove(1, out var count))
-            result = count + count % 2 - 1;
+        if (freq.Remove(1, out var n))
+            result = n + n % 2 - 1;
 
         foreach (var num in freq.Keys)
         {
