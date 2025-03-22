@@ -1,5 +1,7 @@
 public class Solution
 {
+    static readonly int Limit = (int)Math.Sqrt(int.MaxValue);
+
     public int MaximumLength(int[] nums)
     {
         var result = 0;
@@ -17,7 +19,8 @@ public class Solution
             var length = 1;
             var curr = num;
 
-            while (freq.GetValueOrDefault(curr) >= 2 && freq.ContainsKey(curr *= curr))
+            while (curr <= Limit && freq[curr] >= 2 &&
+                freq.ContainsKey(curr *= curr))
                 length += 2;
 
             result = Math.Max(result, length);
