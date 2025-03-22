@@ -5,10 +5,10 @@ public class Solution
         var result = 0;
         var prev = bottom - 1;
 
-        foreach (var spec in special.Order())
+        foreach (var floor in special.Order())
         {
-            result = Math.Max(result, spec - prev - 1);
-            prev = spec;
+            result = Math.Max(result, floor - prev - 1);
+            prev = floor;
         }
 
         return Math.Max(result, top - prev);
