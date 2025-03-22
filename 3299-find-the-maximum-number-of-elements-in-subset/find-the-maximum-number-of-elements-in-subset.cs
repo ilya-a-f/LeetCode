@@ -8,23 +8,22 @@ public class Solution
         foreach (var num in nums)
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
-        if (freq.TryGetValue(1, out var ones))
+        if (freq.TryGetValue(1, out var count))
         {
-            result = ones + ones % 2 - 1;
+            result = count + count % 2 - 1;
             freq.Remove(1);
-        }        
+        }
 
         foreach (var num in freq.Keys)
         {
-            if (!TryGetExactSqrt(num, out var sqrt) ||
-                freq.GetValueOrDefault(sqrt) <= 1)
+            var sqrt = (int)Math.Sqrt(num);
+
+            if (sqrt * sqrt != num || freq.GetValueOrDefault(sqrt) <= 1)
             {
                 var length = 1;
                 var current = num;
 
-                while (freq[current] >= 2 &&
-                    1L * current * current <= int.MaxValue &&
-                    freq.ContainsKey(current * current))
+                while (freq[current] >= 2 && freq.ContainsKey(current * current))
                 {
                     length += 2;
                     current *= current;
@@ -35,12 +34,5 @@ public class Solution
         }
 
         return result;
-
-        bool TryGetExactSqrt(int num, out int sqrt)
-        {
-
-            sqrt = (int)Math.Sqrt(num);
-            return sqrt * sqrt == num;
-        }
     }
 }
