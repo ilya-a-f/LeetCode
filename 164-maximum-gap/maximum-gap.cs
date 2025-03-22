@@ -14,17 +14,19 @@ public class Solution
 
 public static class Extensions
 {
+    const int Size = 100;
+
     public static void RadixSort(this int[] arr)
     {
         var max = arr.Max();
         var buckets = Array.ConvertAll(
-            new int[100], _ => new List<int>());
+            new int[Size], _ => new List<int>());
 
-        for (var r = 1; r <= max; r *= 100)
+        for (var r = 1; r <= max; r *= Size)
         {
             foreach (var num in arr)
             {
-                var b = num / r % 100;
+                var b = num / r % Size;
                 buckets[b].Add(num);
             }
 
