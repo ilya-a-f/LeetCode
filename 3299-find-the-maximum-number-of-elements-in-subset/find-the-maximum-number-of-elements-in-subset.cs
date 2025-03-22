@@ -14,16 +14,11 @@ public class Solution
 
         foreach (var num in freq.Keys)
         {
-            var curr = num;
             var length = 1;
+            var curr = num;
 
-            while (freq.GetValueOrDefault(curr) >= 2 &&
-                1L * curr * curr <= int.MaxValue &&
-                freq.ContainsKey(curr * curr))
-            {
-                curr *= curr;
+            while (freq.GetValueOrDefault(curr) >= 2 && freq.ContainsKey(curr *= curr))
                 length += 2;
-            }
 
             result = Math.Max(result, length);
         }
