@@ -27,8 +27,8 @@ public static class Extensions
             var num = arr[i];
             if ((num & 1 << n) != 0)
             {
-                index -= 1;
-                (arr[i], arr[index]) = (arr[index], arr[i]);
+                //index -= 1;
+                (arr[i], arr[--index]) = (arr[index], arr[i]);
             }
             else
                 i++;
