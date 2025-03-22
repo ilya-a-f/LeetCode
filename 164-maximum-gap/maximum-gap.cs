@@ -15,9 +15,7 @@ public class Solution
     {
         var max = nums.Max();
         var len = (int)Math.Log10(max) + 1;
-        var buckets = new List<int>[10];
-        foreach (ref var bucket in buckets.AsSpan())
-            bucket = new();
+        var buckets = Array.ConvertAll<int, List<int>>(new int[10], _ => new());
 
         for (var i = 0; i < len; i++)
         {
