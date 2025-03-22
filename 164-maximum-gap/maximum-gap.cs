@@ -16,7 +16,7 @@ public static class Extensions
 {
     public static void RadixSort(this int[] arr, int start, int end, int n = sizeof(int) * 8 - 1)
     {
-        if (start >= end)
+        if (start >= end || n < 0)
             return;
 
         var index = end;
@@ -34,10 +34,7 @@ public static class Extensions
         }
 
 
-        if (n > 0)
-        {
-            arr.RadixSort(start, index, n - 1);
-            arr.RadixSort(index, end, n - 1);
-        }
+        arr.RadixSort(start, index, n - 1);
+        arr.RadixSort(index, end, n - 1);
     }
 }
