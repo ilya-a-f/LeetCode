@@ -16,10 +16,14 @@ public class Solution
 
         foreach (var num in freq.Keys)
         {
+            var sqrt = (int)Math.Sqrt(num);
+            if (sqrt * sqrt == num && freq.GetValueOrDefault(sqrt) >= 2)
+                continue;
+
             var curr = num;
             var length = 1;
 
-            while (freq[curr] >= 2 && freq.ContainsKey(curr * curr))
+            while (curr <= Limit && freq[curr] >= 2 && freq.ContainsKey(curr * curr))
             {
                 curr *= curr;
                 length += 2;
