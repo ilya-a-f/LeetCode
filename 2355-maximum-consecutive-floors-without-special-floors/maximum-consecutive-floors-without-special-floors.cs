@@ -5,6 +5,6 @@ public class Solution
         Array.Sort(special);
         var next = special.Append(top + 1);
         var prev = special.Prepend(bottom - 1);
-        return next.Zip(prev).Max(p => p.First - p.Second) - 1;
+        return next.Zip(prev, (a, b) => a - b).Max() - 1;
     }
 }
