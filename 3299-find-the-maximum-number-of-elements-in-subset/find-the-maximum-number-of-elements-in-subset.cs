@@ -2,15 +2,19 @@ public class Solution
 {
     public int MaximumLength(int[] nums)
     {
+        var result = 0;
         var freq = new Dictionary<int, int>();
+
         foreach (var num in nums)
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
-        var result = 0;
         if (freq.TryGetValue(1, out var ones))
+        {
             result = ones + ones % 2 - 1;
+            freq.Remove(1);
+        }        
 
-        foreach (var num in nums)
+        foreach (var num in freq.Keys)
         {
             if (!TryGetExactSqrt(num, out var sqrt) ||
                 freq.GetValueOrDefault(sqrt) <= 1)
@@ -34,6 +38,7 @@ public class Solution
 
         bool TryGetExactSqrt(int num, out int sqrt)
         {
+
             sqrt = (int)Math.Sqrt(num);
             return sqrt * sqrt == num;
         }
