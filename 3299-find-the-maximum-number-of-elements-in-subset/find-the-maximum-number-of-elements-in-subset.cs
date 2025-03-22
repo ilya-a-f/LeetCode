@@ -21,9 +21,9 @@ public class Solution
             var curr = num;
             var length = 1;
 
-            while (1L * curr * curr <= int.MaxValue &&
-                freq.ContainsKey(curr * curr) &&
-                freq[curr] >= 2)
+            while (1L * curr * curr <= int.MaxValue
+                && freq.ContainsKey(curr * curr)
+                && freq[curr] >= 2)
             {
                 curr *= curr;
                 length += 2;
