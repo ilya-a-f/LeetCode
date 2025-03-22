@@ -1,6 +1,6 @@
 public class Solution
 {
-    static readonly int Limit = (int)Math.Sqrt(int.MaxValue);
+    static readonly int Limit = 1_000_000_000;
 
     public int MaximumLength(int[] nums)
     {
