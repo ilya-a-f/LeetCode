@@ -3,7 +3,8 @@ public class Solution
     public int MaximumLength(int[] nums)
     {
         var freq = new Dictionary<int, int>();
-        Array.ForEach(nums, num => freq[num] = freq.GetValueOrDefault(num) + 1);
+        foreach (var num in nums)
+            freq[num] = freq.GetValueOrDefault(num) + 1;
 
         var result = 0;
         if (freq.TryGetValue(1, out var ones))
