@@ -11,6 +11,6 @@ public class Solution
             prev = spec;
         }
 
-        return Math.Max(result, top - special.Max());
+        return Math.Max(result, top - prev);
     }
 }
