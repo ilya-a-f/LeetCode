@@ -12,16 +12,17 @@ public class Solution
                 case 0 when closest == int.MinValue:
                     result += 1;
                     break;
-
-                case 0 when closest != int.MinValue:
-                    var dist = (i - closest + 1) / 2;
-                    result = Math.Max(result, dist);
+                
+                case 1 when closest == int.MinValue:
+                    closest = i;
                     break;
 
-                case 1:
+                case 1 when closest != int.MinValue:
                     closest = i;
                     break;
             }
+
+            result = Math.Max(result, (i - closest + 1) / 2);
         }
 
         result = Math.Max(result, seats.Length - closest - 1);
