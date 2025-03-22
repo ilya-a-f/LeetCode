@@ -8,7 +8,7 @@ public class Solution
         foreach (var num in nums)
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
-        // 1 = special case
+        // "1" - special case
         if (freq.Remove(1, out var n))
             result = n + n % 2 - 1;
 
@@ -19,8 +19,11 @@ public class Solution
 
             while (freq.GetValueOrDefault(curr) >= 2 &&
                 1L * curr * curr <= int.MaxValue &&
-                freq.ContainsKey(curr *= curr))
+                freq.ContainsKey(curr * curr))
+            {
+                curr *= curr;
                 length += 2;
+            }
 
             result = Math.Max(result, length);
         }
