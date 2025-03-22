@@ -14,14 +14,13 @@ public class Solution
     public void Sort(int[] nums)
     {
         var max = nums.Max();
-        var len = (int)Math.Log10(max) + 1;
-        var buckets = Array.ConvertAll<int, List<int>>(new int[10], _ => new());
+        var buckets = Array.ConvertAll(
+            new int[10], _ => new List<int>());
 
-        for (var i = 0; i < len; i++)
+        for (var r = 1; r <= max; r *= 10)
         {
             foreach (var num in nums)
             {
-                var r = (int)Math.Pow(10, i);
                 var b = num / r % 10;
                 buckets[b].Add(num);
             }
