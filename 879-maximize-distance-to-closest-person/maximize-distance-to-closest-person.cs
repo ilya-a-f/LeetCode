@@ -3,26 +3,28 @@ public class Solution
     public int MaxDistToClosest(int[] seats)
     {
         var result = 0;
-        var lastPersonPos = int.MinValue;
+        var closest = int.MinValue;
 
         for (var i = 0; i < seats.Length; i++)
         {
             switch (seats[i])
             {
-                case 0 when lastPersonPos == int.MinValue:
+                case 0 when closest == int.MinValue:
                     result += 1;
                     break;
-                
-                case 0 when lastPersonPos != int.MinValue:
-                    result = Math.Max(result, (i - lastPersonPos + 1) / 2);
+
+                case 0 when closest != int.MinValue:
+                    var dist = (i - closest + 1) / 2;
+                    result = Math.Max(result, dist);
                     break;
-                
+
                 case 1:
-                    lastPersonPos = i;
+                    closest = i;
                     break;
             }
         }
 
-        return Math.Max(result, seats.Length - lastPersonPos - 1);
+        result = Math.Max(result, seats.Length - closest - 1);
+        return result;
     }
 }
