@@ -2,7 +2,7 @@ public class Solution
 {
     public int MaximumGap(int[] nums)
     {
-        nums.RadixSort();
+        nums.RadixSort(0, nums.Length);
         var result = 0;
 
         for (var i = 1; i < nums.Length; i++)
@@ -14,28 +14,30 @@ public class Solution
 
 public static class Extensions
 {
-    const int Size = 100;
-
-    public static void RadixSort(this int[] arr)
+    public static void RadixSort(this int[] arr, int start, int end, int n = sizeof(int) * 8 - 1)
     {
-        var max = arr.Max();
-        var buckets = Array.ConvertAll(
-            new int[Size], _ => new List<int>());
+        if (start >= end)
+            return;
 
-        for (var r = 1; r <= max; r *= Size)
+        var index = end;
+
+        for (var i = start; i < index;)
         {
-            foreach (var num in arr)
+            var num = arr[i];
+            if ((num & 1 << n) != 0)
             {
-                var b = num / r % Size;
-                buckets[b].Add(num);
+                index -= 1;
+                (arr[i], arr[index]) = (arr[index], arr[i]);
             }
+            else
+                i++;
+        }
 
-            var index = 0;
-            foreach (var bucket in buckets)
-            foreach (var num in bucket)
-                arr[index++] = num;
 
-            Array.ForEach(buckets, bucket => bucket.Clear());
+        if (n > 0)
+        {
+            arr.RadixSort(start, index, n - 1);
+            arr.RadixSort(index, end, n - 1);
         }
     }
 }
