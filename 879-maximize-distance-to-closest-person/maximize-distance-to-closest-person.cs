@@ -7,20 +7,13 @@ public class Solution
 
         for (var i = 0; i < seats.Length; i++)
         {
-            switch (seats[i])
+            if (seats[i] == 0)
             {
-                case 0 when closest == int.MinValue:
+                if (closest == int.MinValue)
                     result += 1;
-                    break;
-                
-                case 1 when closest == int.MinValue:
-                    closest = i;
-                    break;
-
-                case 1 when closest != int.MinValue:
-                    closest = i;
-                    break;
             }
+            else
+                closest = i;
 
             result = Math.Max(result, (i - closest + 1) / 2);
         }
