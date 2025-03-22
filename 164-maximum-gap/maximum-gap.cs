@@ -17,24 +17,21 @@ public static class Extensions
 {
     public static void RadixSort(this int[] arr, int start, int end, int n)
     {
-        if (start >= end || n < 0)
-            return;
-
         var index = end;
 
         for (var i = start; i < index;)
         {
             var num = arr[i];
             if ((num & 1 << n) != 0)
-            {
-                //index -= 1;
                 (arr[i], arr[--index]) = (arr[index], arr[i]);
-            }
             else
                 i++;
         }
 
-        arr.RadixSort(start, index, n - 1);
-        arr.RadixSort(index, end, n - 1);
+        if (start != index && n > 0)
+            arr.RadixSort(start, index, n - 1);
+        
+        if (index != end && n > 0)
+            arr.RadixSort(index, end, n - 1);
     }
 }
