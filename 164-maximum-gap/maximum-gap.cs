@@ -16,8 +16,10 @@ public static class Extensions
 {
     public static void RadixSort(this int[] arr, int start, int end, int bitMask = int.MinValue)
     {
-        var index = end;
+        System.Diagnostics.Debug.Assert(start <= end);
+        System.Diagnostics.Debug.Assert(bitMask != 0);
 
+        var index = end;
         for (var i = start; i < index;)
         {
             if ((arr[i] & bitMask) != 0)
@@ -28,7 +30,7 @@ public static class Extensions
 
         if (start != index && bitMask != 1)
             arr.RadixSort(start, index, bitMask >>> 1);
-        
+
         if (index != end && bitMask != 1)
             arr.RadixSort(index, end, bitMask >>> 1);
     }
