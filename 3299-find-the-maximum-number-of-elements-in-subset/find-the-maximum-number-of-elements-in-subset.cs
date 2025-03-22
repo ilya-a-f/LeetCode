@@ -11,17 +11,16 @@ public class Solution
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
         // 1 = special case
-        if (freq.TryGetValue(1, out var count))
-        {
+        if (freq.Remove(1, out var count))
             result = count + count % 2 - 1;
-            freq.Remove(1);
-        }
 
         foreach (var num in freq.Keys)
         {
+            /*
             var sqrt = (int)Math.Sqrt(num);
             if (sqrt * sqrt == num && freq.GetValueOrDefault(sqrt) >= 2)
                 continue;
+            */
 
             var curr = num;
             var length = 1;
