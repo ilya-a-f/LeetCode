@@ -2,18 +2,27 @@ public class Solution
 {
     public int MaxDistToClosest(int[] seats)
     {
-        var maxEmpty = 0;
-        var curEmpty = 0;
-        int? firstEmpty = null;
+        var result = 0;
+        var lastPersonPos = int.MinValue;
 
-        foreach (var seat in seats)
+        for (var i = 0; i < seats.Length; i++)
         {
-            firstEmpty ??= seat == 1 ? curEmpty : null;
-            curEmpty = seat == 0 ? curEmpty + 1 : 0;
-            maxEmpty = Math.Max(curEmpty, maxEmpty);
+            switch (seats[i])
+            {
+                case 0 when lastPersonPos == int.MinValue:
+                    result += 1;
+                    break;
+                
+                case 0 when lastPersonPos != int.MinValue:
+                    result = Math.Max(result, (i - lastPersonPos + 1) / 2);
+                    break;
+                
+                case 1:
+                    lastPersonPos = i;
+                    break;
+            }
         }
 
-        var arr = new[] { firstEmpty ?? int.MinValue, (maxEmpty + 1) / 2, curEmpty };
-        return arr.Max();
+        return Math.Max(result, seats.Length - lastPersonPos - 1);
     }
 }
