@@ -14,7 +14,7 @@ public class Solution
 
 public static class Extensions
 {
-    const int Size = 99;
+    const int Size = 101;
 
     public static void RadixSort(this int[] arr)
     {
