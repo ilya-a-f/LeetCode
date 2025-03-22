@@ -14,6 +14,8 @@ public class Solution
             freq.Remove(1);
         }
 
+        var limit = (int)Math.Sqrt(int.MaxValue);
+
         foreach (var num in freq.Keys)
         {
             var sqrt = (int)Math.Sqrt(num);
@@ -23,10 +25,10 @@ public class Solution
                 var length = 1;
                 var current = num;
 
-                while (freq[current] >= 2 && freq.ContainsKey(current * current))
+                while (freq[current] >= 2 && current <= limit && freq.ContainsKey(checked(current * current)))
                 {
-                    length += 2;
                     current *= current;
+                    length += 2;
                 }
 
                 result = Math.Max(result, length);
