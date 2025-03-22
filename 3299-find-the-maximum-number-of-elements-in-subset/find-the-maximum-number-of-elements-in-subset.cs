@@ -14,20 +14,13 @@ public class Solution
 
         foreach (var num in freq.Keys)
         {
-            var sqrt = (int)Math.Sqrt(num);
-            if (sqrt * sqrt == num && freq.GetValueOrDefault(sqrt) >= 2)
-                continue;
-
             var curr = num;
             var length = 1;
 
-            while (1L * curr * curr <= int.MaxValue
-                && freq.ContainsKey(curr * curr)
-                && freq[curr] >= 2)
-            {
-                curr *= curr;
+            while (freq.GetValueOrDefault(curr) >= 2 &&
+                1L * curr * curr <= int.MaxValue &&
+                freq.ContainsKey(curr *= curr))
                 length += 2;
-            }
 
             result = Math.Max(result, length);
         }
