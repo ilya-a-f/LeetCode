@@ -18,13 +18,13 @@ public static class Extensions
     {
         var max = arr.Max();
         var buckets = Array.ConvertAll(
-            new int[10], _ => new List<int>());
+            new int[100], _ => new List<int>());
 
-        for (var r = 1; r <= max; r *= 10)
+        for (var r = 1; r <= max; r *= 100)
         {
             foreach (var num in arr)
             {
-                var b = num / r % 10;
+                var b = num / r % 100;
                 buckets[b].Add(num);
             }
 
