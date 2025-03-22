@@ -2,9 +2,8 @@ public class Solution
 {
     public int MaximumLength(int[] nums)
     {
-        var freq = nums
-            .GroupBy(num => num)
-            .ToDictionary(gr => gr.Key, gr => gr.Count());
+        var freq = new Dictionary<int, int>();
+        Array.ForEach(nums, num => freq[num] = freq.GetValueOrDefault(num) + 1);
 
         var result = 0;
         if (freq.TryGetValue(1, out var ones))
@@ -12,12 +11,13 @@ public class Solution
 
         foreach (var num in nums)
         {
-            if (!TryGetExactSqrt(num, out var sqrt) || freq.GetValueOrDefault(sqrt) <= 1)
+            if (!TryGetExactSqrt(num, out var sqrt) ||
+                freq.GetValueOrDefault(sqrt) <= 1)
             {
                 var length = 1;
                 var current = num;
 
-                while (freq[current] >= 2 && 
+                while (freq[current] >= 2 &&
                     1L * current * current <= int.MaxValue &&
                     freq.ContainsKey(current * current))
                 {
@@ -30,8 +30,8 @@ public class Solution
         }
 
         return result;
-        
-        static bool TryGetExactSqrt(int num, out int sqrt)
+
+        bool TryGetExactSqrt(int num, out int sqrt)
         {
             sqrt = (int)Math.Sqrt(num);
             return sqrt * sqrt == num;
