@@ -3,15 +3,18 @@ public class Solution
     public int MaxDistToClosest(int[] seats)
     {
         var result = 0;
-        var closest = null as int?;
+        var closest = int.MinValue;
 
         for (var i = 0; i < seats.Length; i++)
         {
-            closest = seats[i] == 1 ? i : closest;
-            result += seats[i] == 0 && closest == null ? 1 : 0;
-            result = Math.Max(result, (i - (closest ?? 0) + 1) / 2);
+            if (seats[i] == 1)
+                closest = i;
+            else if (closest == int.MinValue)
+                result += 1;
+            else
+                result = Math.Max(result, (i - closest + 1) / 2);
         }
 
-        return Math.Max(result, seats.Length - closest.Value - 1);
+        return Math.Max(result, seats.Length - closest - 1);
     }
 }
