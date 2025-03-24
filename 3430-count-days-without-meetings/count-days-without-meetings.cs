@@ -4,7 +4,7 @@ public class Solution
     {
         var result = 0;
         var prevEnd = 0;
-        Array.Sort(meetings, (a, b) => a[0].CompareTo(b[0]));
+        Array.Sort(meetings, (a, b) => a[0] - b[0]);
 
         foreach (var meeting in meetings)
         {
