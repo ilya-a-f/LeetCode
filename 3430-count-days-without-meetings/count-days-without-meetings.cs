@@ -8,9 +8,7 @@ public class Solution
 
         foreach (var meeting in meetings)
         {
-            if (meeting is not [var start, var end])
-                return int.MinValue;
-
+            var (start, end) = (meeting[0], meeting[1]);
             result += Math.Max(0, start - prevEnd - 1);
             prevEnd = Math.Max(end, prevEnd);
         }
