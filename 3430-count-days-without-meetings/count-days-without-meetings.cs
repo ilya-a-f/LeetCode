@@ -13,7 +13,7 @@ public class Solution
             prevEnd = Math.Max(end, prevEnd);
         }
 
-        result += Math.Max(0, days - prevEnd);
+        result += days - prevEnd;
         return result;
     }
 }
