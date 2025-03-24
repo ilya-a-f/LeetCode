@@ -4,13 +4,10 @@ public class Solution
     {
         var last = 0;
         var result = 0;
-        Array.Sort(meetings, (a, b) => (a[0], b[1]).CompareTo((b[0], b[1])));
 
-        foreach (var meeting in meetings)        
+        foreach (var (start, end) in meetings.Select(m => (m[0], m[1])).Order())
         {
-            var start = meeting[0];
-            var end = meeting[1];
-            result += Math.Max(0, start - last - 1);            
+            result += Math.Max(0, start - last - 1);
             last = Math.Max(last, end);
         }
 
