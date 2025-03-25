@@ -8,15 +8,15 @@ public class Solution
 
     bool CheckValidCuts(IEnumerable<(int start, int end)> intervals)
     {
-        var last = 0;
         var cuts = 0;
+        int? lastEnd = null;
 
         foreach (var interval in intervals.Order())
         {
-            if (interval.start >= last && interval.start != 0 && ++cuts >= CutsLimit)
+            if (interval.start >= lastEnd && ++cuts >= CutsLimit)
                 return true;
-                
-            last = Math.Max(last, interval.end);
+
+            lastEnd = Math.Max(lastEnd ?? int.MinValue, interval.end);
         }
 
         return false;
