@@ -1,28 +1,24 @@
 public class Solution
 {
-    public bool CheckValidCuts(int n, int[][] rectangles)
+    const int CutsLimit = 2;
+
+    public bool CheckValidCuts(int n, int[][] rectangles) =>
+        CheckValidCuts(rectangles.Select(r => (r[0], r[2]))) ||
+        CheckValidCuts(rectangles.Select(r => (r[1], r[3])));
+
+    bool CheckValidCuts(IEnumerable<(int start, int end)> intervals)
     {
-        var canX = GetSlices(GetXIntervals()).Take(2).Count() >= 2;
-        var canY = GetSlices(GetYIntervals()).Take(2).Count() >= 2;
-        return canX || canY;
+        var last = 0;
+        var cuts = 0;
 
-        IEnumerable<int> GetSlices(IEnumerable<(int start, int end)> intervals)
+        foreach (var interval in intervals.Order())
         {
-            var last = 0;
-
-            foreach (var interval in intervals)
-            {
-                if (interval.start >= last && interval.start != 0)
-                    yield return interval.start;
-
-                last = Math.Max(last, interval.end);
-            }
+            if (interval.start >= last && interval.start != 0 && ++cuts >= CutsLimit)
+                return true;
+                
+            last = Math.Max(last, interval.end);
         }
 
-        IEnumerable<(int start, int end)> GetXIntervals() =>
-            rectangles.Select(r => (r[0], r[2])).Order();
-
-        IEnumerable<(int start, int end)> GetYIntervals() =>
-            rectangles.Select(r => (r[1], r[3])).Order();
+        return false;
     }
 }
