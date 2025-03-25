@@ -12,7 +12,7 @@ public class Solution
 
             foreach (var interval in intervals)
             {
-                if (interval.start >= last && last != 0)
+                if (interval.start >= last && interval.start != 0)
                     yield return interval.start;
 
                 last = Math.Max(last, interval.end);
