@@ -6,7 +6,7 @@ public class Solution
         CheckValidCuts(rectangles.Select(r => (r[0], r[2]))) ||
         CheckValidCuts(rectangles.Select(r => (r[1], r[3])));
 
-    bool CheckValidCuts(IEnumerable<(int start, int end)> intervals)
+    public bool CheckValidCuts(IEnumerable<(int start, int end)> intervals)
     {
         var cuts = 0;
         var lastEnd = 0;
