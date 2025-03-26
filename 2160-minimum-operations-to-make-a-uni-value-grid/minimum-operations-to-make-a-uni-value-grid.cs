@@ -2,20 +2,12 @@ public class Solution
 {
     public int MinOperations(int[][] grid, int x)
     {
-        var m = grid.Length;
-        var n = grid[0].Length;
-        var mid = grid.SelectMany(row => row).Order().ElementAt(m * n / 2);
-        var result = 0;
+        var nums = grid.SelectMany(row => row);
+        if (nums.Any(num => num % x != grid[0][0] % x))
+            return -1;
 
-        foreach (var row in grid)
-        foreach (var num in row)
-        {
-            if (num % x != grid[0][0] % x)
-                return -1;
-
-            result += Math.Abs(num - mid) / x;
-        }
-
-        return result;
+        var length = grid.Length * grid[0].Length;
+        var mid = nums.Order().ElementAt(length / 2);
+        return nums.Sum(num => Math.Abs(num - mid) / x);
     }
 }
