@@ -3,15 +3,16 @@ public class Solution
     public int[][] Merge(int[][] intervals)
     {
         Array.Sort(intervals, (a, b) => a[0] - b[0]);
-        var result = intervals.Take(1).ToList();
+        var result = new List<int[]>();
+        var current = intervals[0];
 
-        foreach (var interval in intervals)
+        foreach (var interval in intervals.Skip(1))
         {
-            var current = result[^1];
-
-            if (current[0] > interval[1] || interval[0] > current[1])
+            if (current[0] > interval[1] ||
+                current[1] < interval[0])
             {
-                result.Add(interval);
+                result.Add(current);
+                current = interval;
             }
             else
             {
@@ -20,6 +21,7 @@ public class Solution
             }
         }
 
+        result.Add(current);
         return result.ToArray();
     }
 }
