@@ -8,18 +8,16 @@ public class Solution
 
         for (var i = 0; i < intervals.Length; i++)
         {
-            var interval = intervals[i];
-
-            if (current[0] > interval[1] ||
-                current[1] < interval[0])
+            if (current[0] > intervals[i][1] ||
+                current[1] < intervals[i][0])
             {
                 result.Add(current);
-                current = interval;
+                current = intervals[i];
             }
             else
             {
-                current[0] = Math.Min(current[0], interval[0]);
-                current[1] = Math.Max(current[1], interval[1]);
+                current[0] = Math.Min(current[0], intervals[i][0]);
+                current[1] = Math.Max(current[1], intervals[i][1]);
             }
         }
 
