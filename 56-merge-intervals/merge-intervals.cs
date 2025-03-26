@@ -6,8 +6,10 @@ public class Solution
         var result = new List<int[]>();
         var current = intervals[0];
 
-        foreach (var interval in intervals.Skip(1))
+        for (var i = 0; i < intervals.Length; i++)
         {
+            var interval = intervals[i];
+
             if (current[0] > interval[1] ||
                 current[1] < interval[0])
             {
