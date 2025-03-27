@@ -16,8 +16,10 @@ public class Solution
         var right = new SubArray(dominant, count, Length: nums.Count);
 
         foreach (var num in nums)
+        {
             if (left.Add(num) && right.Remove(num))
                 return left.Length - 1;
+        }
 
         return -1;
     }
