@@ -2,41 +2,42 @@ public class Solution
 {
     public int MinimumIndex(IList<int> nums)
     {
-        var (dominant, total) = FindDominant();
-        var count = 0;
-        var left = 0;
-        var right = nums.Count;
+        var (dominant, count) = FindDominant(nums);
+        var (leftCount, leftLen) = (0, 0);
+        var (rightCount, rightLen) = (count, nums.Count);
 
-        foreach (var (i, num) in nums.Index())
+        for (var index = 0; index < nums.Count; index++)
         {
-            left += 1;
-            right -= 1;
-            count += num == dominant ? 1 : 0;
+            leftLen += 1;
+            rightLen -= 1;
+            leftCount += nums[index] == dominant ? 1 : 0;
+            rightCount -= nums[index] == dominant ? 1 : 0;
 
-            if (IsValid(count, left) && IsValid(total - count, right))
-                return i;
+            if (leftCount > leftLen / 2 &&
+                rightCount > rightLen / 2)
+                return index;
         }
 
         return -1;
+    }
 
-        bool IsValid(int count, int length) => count > length / 2;
+    public (int dominant, int total) FindDominant(IList<int> nums)
+    {
+        var major = 0;
+        var count = 0;
+        var total = 0;
 
-        (int dominant, int count) FindDominant()
+        foreach (var num in nums)
         {
-            var count = 0;
-            var candidate = 0;
-
-            foreach (var num in nums)
-            {
-                candidate = count == 0 ? num : candidate;
-                count += candidate == num ? +1 : -1;
-            }
-
-            count = 0;
-            foreach (var num in nums)
-                count += num == candidate ? +1 : 0;
-            
-            return (candidate, count);
+            major = count == 0 ? num : major;
+            count += major == num ? +1 : -1;
         }
+
+        foreach (var num in nums)
+        {
+            total += num == major ? 1 : 0;
+        }
+
+        return (major, total);
     }
 }
