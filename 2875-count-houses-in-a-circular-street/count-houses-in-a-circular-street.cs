@@ -2,21 +2,19 @@ public class Solution
 {
     public int HouseCount(Street street, int k)
     {
-        do
-        {
-            street.CloseDoor();
-            street.MoveRight();
-        } while (k --> 0);
-
         var count = 0;
         street.OpenDoor();
 
-        do
+        for (var i = 0; i < k; i++)
         {
-            count += 1;
             street.MoveRight();
+
+            if (street.IsDoorOpen())
+            {
+                street.CloseDoor();
+                count = i + 1;
+            }
         }
-        while (!street.IsDoorOpen());
 
         return count;
     }
