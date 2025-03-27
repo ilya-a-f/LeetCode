@@ -2,7 +2,7 @@ public class Solution
 {
     public int HouseCount(Street street, int k)
     {
-        var count = 0;
+        var result = 0;
         street.OpenDoor();
 
         for (var i = 0; i < k; i++)
@@ -12,10 +12,10 @@ public class Solution
             if (street.IsDoorOpen())
             {
                 street.CloseDoor();
-                count = i + 1;
+                result = i + 1;
             }
         }
 
-        return count;
+        return result;
     }
 }
