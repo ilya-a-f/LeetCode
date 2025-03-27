@@ -3,10 +3,10 @@ public class Solution
     record struct SubArray(int Dominant, int Count, int Length)
     {
         public bool Add(int num) =>
-            (Count += Convert.ToInt32(num == Dominant)) > ++Length / 2;
+            (Count += num == Dominant ? 1 : 0) > ++Length / 2;
 
         public bool Remove(int num) =>
-            (Count -= Convert.ToInt32(num == Dominant)) > --Length / 2;
+            (Count -= num == Dominant ? 1 : 0) > --Length / 2;
     }
 
     public int MinimumIndex(IList<int> nums)
