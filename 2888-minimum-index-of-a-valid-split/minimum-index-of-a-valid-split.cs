@@ -3,24 +3,23 @@ public class Solution
     public int MinimumIndex(IList<int> nums)
     {
         var (dominant, count) = FindDominant();
-
+        var current = 0;
         var left = 0;
-        var right = count;
+        var right = nums.Count;
 
-        for (var i = 0; i < nums.Count; i++)
+        foreach (var (i, num) in nums.Index())
         {
-            if (nums[i] == dominant)
-            {
-                left += 1;
-                right -= 1;
-            
-                if (left > (i + 1) / 2 &&
-                    right > (nums.Count - i - 1) / 2)
-                    return i;
-            }
+            left += 1;
+            right -= 1;
+            current += num == dominant ? 1 : 0;
+
+            if (IsValid(current, left) && IsValid(count - current, right))
+                return i;
         }
 
         return -1;
+
+        bool IsValid(int count, int length) => count > length / 2;
 
         (int dominant, int count) FindDominant()
         {
