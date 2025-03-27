@@ -3,22 +3,37 @@ public class Solution
     public int MinimumIndex(IList<int> nums)
     {
         var (dominant, count) = FindDominant(nums);
-        var (leftCount, leftLen) = (0, 0);
-        var (rightCount, rightLen) = (count, nums.Count);
+        var left = new SubArray(dominant, Count: 0, Length: 0);
+        var right = new SubArray(dominant, count, nums.Count);
 
-        for (var index = 0; index < nums.Count; index++)
+        foreach (var num in nums)
         {
-            leftLen += 1;
-            rightLen -= 1;
-            leftCount += nums[index] == dominant ? 1 : 0;
-            rightCount -= nums[index] == dominant ? 1 : 0;
-
-            if (leftCount > leftLen / 2 &&
-                rightCount > rightLen / 2)
-                return index;
+            if (left.Add(num) && right.Remove(num))
+                return left.Length - 1;
         }
 
         return -1;
+    }
+
+    record struct SubArray(int Dominant, int Count, int Length)
+    {
+        public bool Add(int num)
+        {
+            Length += 1;
+            if (num == Dominant)
+                Count += 1;
+            
+            return Count > Length / 2;
+        }
+
+        public bool Remove(int num)
+        {
+            Length -= 1;
+            if (num == Dominant)
+                Count -= 1;
+            
+            return Count > Length / 2;
+        }
     }
 
     public (int dominant, int total) FindDominant(IList<int> nums)
