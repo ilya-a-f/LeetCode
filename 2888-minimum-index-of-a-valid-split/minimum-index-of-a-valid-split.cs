@@ -12,8 +12,8 @@ public class Solution
     public int MinimumIndex(IList<int> nums)
     {
         var (dominant, count) = FindDominant(nums);
-        var left = new SubArray(dominant, Count: 0, Length: 0);
-        var right = new SubArray(dominant, count, Length: nums.Count);
+        var left = new SubArray(dominant, 0, 0);
+        var right = new SubArray(dominant, count, nums.Count);
 
         foreach (var num in nums)
         {
