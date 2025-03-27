@@ -8,9 +8,8 @@ public class Solution
             street.MoveRight();
         } while (k --> 0);
 
-        street.OpenDoor();
-
         var count = 0;
+        street.OpenDoor();
 
         do
         {
