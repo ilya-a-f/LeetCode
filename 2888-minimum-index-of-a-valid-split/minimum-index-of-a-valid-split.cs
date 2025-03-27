@@ -2,8 +2,8 @@ public class Solution
 {
     public int MinimumIndex(IList<int> nums)
     {
-        var (dominant, count) = FindDominant();
-        var current = 0;
+        var (dominant, total) = FindDominant();
+        var count = 0;
         var left = 0;
         var right = nums.Count;
 
@@ -11,9 +11,9 @@ public class Solution
         {
             left += 1;
             right -= 1;
-            current += num == dominant ? 1 : 0;
+            count += num == dominant ? 1 : 0;
 
-            if (IsValid(current, left) && IsValid(count - current, right))
+            if (IsValid(count, left) && IsValid(total - count, right))
                 return i;
         }
 
