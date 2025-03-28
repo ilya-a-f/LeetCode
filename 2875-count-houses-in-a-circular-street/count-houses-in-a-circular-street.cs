@@ -5,14 +5,14 @@ public class Solution
         var result = 0;
         street.OpenDoor();
 
-        for (var i = 0; i < k; i++)
+        for (var i = 1; i <= k; i++)
         {
             street.MoveRight();
 
             if (street.IsDoorOpen())
             {
                 street.CloseDoor();
-                result = i + 1;
+                result = i;
             }
         }
 
