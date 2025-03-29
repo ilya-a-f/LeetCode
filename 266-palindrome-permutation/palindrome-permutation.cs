@@ -2,11 +2,8 @@ public class Solution
 {
     public bool CanPermutePalindrome(string s)
     {
-        var chars = 0;
-
-        foreach (var c in s)
-            chars ^= 1 << c;
-
-        return int.PopCount(chars) <= 1;
+        var set = new HashSet<char>();
+        s.All(c => set.Add(c) || set.Remove(c));
+        return set.Count <= 1;
     }
 }
