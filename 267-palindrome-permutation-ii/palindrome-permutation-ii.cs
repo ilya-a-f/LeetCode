@@ -10,16 +10,18 @@ public class Solution
             .Where((c, i) => int.IsOddInteger(i))
             .ToArray();
 
+        var buffer = new char[s.Length];
+        buffer[buffer.Length / 2] = mid.FirstOrDefault();
         var result = new List<string>();
         var picked = new bool[chars.Length];
-        Search(string.Empty, string.Empty);
+        Search(index: 0);
         return result;
 
-        void Search(string head, string tail)
+        void Search(int index)
         {
-            if (head.Length == chars.Length)
+            if (index == chars.Length)
             {
-                result.Add(head + mid + tail);
+                result.Add(new string(buffer));
                 return;
             }
 
@@ -29,7 +31,8 @@ public class Solution
                 {
                     prev = chars[i];
                     picked[i] = true;
-                    Search(head + chars[i], chars[i] + tail);
+                    buffer[index] = buffer[^(index + 1)] = chars[i];
+                    Search(index + 1);
                     picked[i] = false;
                 }
             }
