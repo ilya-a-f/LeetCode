@@ -9,32 +9,33 @@ public class Solution
         for (var i = 0; i < s.Length; i += 2)
             chars.RemoveAt(i / 2);
 
-        var visited = new bool[chars.Count];
+        var head = new List<char>();
         var result = new List<string>();
-        var current = new List<char>();
+        var visited = new bool[chars.Count];
         Search();
         return result;
 
         void Search()
         {
-            if (current.Count == chars.Count)
+            if (head.Count == chars.Count)
             {
-                var tail = ((IEnumerable<char>)current).Reverse();
-                result.Add(string.Concat([..current, ..mid, ..tail]));
+                var tail = head.ToArray();
+                Array.Reverse(tail);
+                var res = string.Concat([..head, ..mid, ..tail]);
+                result.Add(res);
                 return;
-            }
-            
-            char? prev = null;
-            for (var j = 0; j < chars.Count; j++)
+            }            
+
+            for (int i = 0, prev = '\0'; i < chars.Count; i++)
             {
-                if (!visited[j] && chars[j] != prev)
+                if (!visited[i] && chars[i] != prev)
                 {
-                    visited[j] = true;
-                    current.Add(chars[j]);
+                    prev = chars[i];
+                    visited[i] = true;
+                    head.Add(chars[i]);
                     Search();
-                    current.RemoveAt(current.Count - 1);
-                    visited[j] = false;
-                    prev = chars[j];
+                    head.RemoveAt(head.Count - 1);
+                    visited[i] = false;
                 }
             }
         }
