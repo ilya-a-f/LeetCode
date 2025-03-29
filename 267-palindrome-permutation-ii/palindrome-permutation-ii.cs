@@ -30,8 +30,8 @@ public class Solution
             {
                 if (prev != chars[i] && !picked[i])
                 {
-                    picked[i] = true;
                     prev = chars[i];
+                    picked[i] = true;
                     buffer[index] = chars[i];
                     buffer[^(index + 1)] = chars[i];
                     Search(index + 1);
