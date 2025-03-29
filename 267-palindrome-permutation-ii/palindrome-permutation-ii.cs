@@ -25,20 +25,21 @@ public class Solution
 
             for (int i = 0, prev = 0; i < chars.Count; i++)
             {
-                if (!picked[i] && prev != (prev = chars[i]))
+                if (prev != chars[i] && !picked[i])
                 {
+                    prev = chars[i];
                     picked[i] = true;
                     Search(head + chars[i], chars[i] + tail);
                     picked[i] = false;
                 }
             }
         }
-    }
 
-    public string FindCharsWithOddFrequency(string s)
-    {
-        var set = new HashSet<char>();
-        s.All(c => set.Add(c) || set.Remove(c));
-        return string.Concat(set);
+        string FindCharsWithOddFrequency(string s)
+        {
+            var set = new HashSet<char>();
+            s.All(c => set.Add(c) || set.Remove(c));
+            return string.Concat(set);
+        }
     }
 }
