@@ -19,15 +19,11 @@ public class Solution
         {
             if (head.Count == chars.Count)
             {
-                var res = new StringBuilder();
-                var tail = head.ToArray();
-                Array.Reverse(tail);
-                res.AppendJoin("", head);
-                res.AppendJoin("", mid);
-                res.AppendJoin("", tail);
-                result.Add(res.ToString());
+                var tail = head.ToList();
+                tail.Reverse();
+                result.Add(string.Concat([..head, ..mid, ..tail]));
                 return;
-            }
+            }            
 
             for (int i = 0, prev = '\0'; i < chars.Count; i++)
             {
