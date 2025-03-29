@@ -27,10 +27,10 @@ public class Solution
             {
                 if (prev != chars[i] && !picked[i])
                 {
+                    prev = chars[i];
                     picked[i] = true;
                     Search(head + chars[i], chars[i] + tail);
                     picked[i] = false;
-                    prev = chars[i];
                 }
             }
         }
