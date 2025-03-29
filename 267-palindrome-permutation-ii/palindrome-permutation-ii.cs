@@ -13,9 +13,7 @@ public class Solution
         var result = new List<string>();
         var buffer = new char[s.Length];
         var picked = new bool[chars.Length];
-
-        if (mid.Length > 0)
-            buffer[s.Length / 2] = mid[0];
+        buffer[s.Length / 2] = mid.FirstOrDefault();
 
         Search(index: 0);
         return result;
@@ -35,7 +33,9 @@ public class Solution
                 if (prev != chars[i] && !picked[i])
                 {
                     picked[i] = true;
-                    prev = buffer[index] = buffer[^(index + 1)] = chars[i];
+                    prev = chars[i];
+                    buffer[index] = chars[i];
+                    buffer[^(index + 1)] = chars[i];
                     Search(index + 1);
                     picked[i] = false;
                 }
