@@ -2,9 +2,10 @@ public class Solution
 {
     public IList<string> GeneratePalindromes(string s)
     {
-        if (!CheckForPalindrome(out var mid))
+        var mid = FindCharsWithOddFrequency(s);
+        if (mid.Length > 1)
             return [];
-
+        
         var chars = s.Order().ToList();
         for (var i = 0; i < s.Length; i += 2)
             chars.RemoveAt(i / 2);
@@ -24,7 +25,7 @@ public class Solution
 
             for (int i = 0, prev = 0; i < chars.Count; i++)
             {
-                if (!visited[i] && chars[i] != prev)
+                if (prev != chars[i] && !visited[i])
                 {
                     prev = chars[i];
                     visited[i] = true;
@@ -33,18 +34,12 @@ public class Solution
                 }
             }
         }
+    }
 
-        bool CheckForPalindrome(out string mid)
-        {
-            var mids = s
-                .GroupBy(c => c)
-                .ToDictionary(g => g.Key, g => g.Count())
-                .Where(kv => int.IsOddInteger(kv.Value))
-                .Select(kv => kv.Key.ToString())
-                .ToList();
-
-            mid = mids.FirstOrDefault("");
-            return mids.Count <= 1;
-        }
+    public string FindCharsWithOddFrequency(string s)
+    {
+        var set = new HashSet<char>();
+        s.All(c => set.Add(c) || set.Remove(c));
+        return string.Concat(set);
     }
 }
