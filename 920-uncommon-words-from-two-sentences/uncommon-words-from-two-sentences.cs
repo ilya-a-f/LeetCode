@@ -2,9 +2,21 @@ public class Solution
 {
     public string[] UncommonFromSentences(string s1, string s2)
     {
-        var freq = new Dictionary<string, int>();
-        Array.ForEach(s1.Split(), w => freq[w] = freq.GetValueOrDefault(w) + 1);
-        Array.ForEach(s2.Split(), w => freq[w] = freq.GetValueOrDefault(w) + 1);
-        return freq.Where(kv => kv.Value == 1).Select(kv => kv.Key).ToArray();
+        var result = new HashSet<string>();
+        var unique = new HashSet<string>();
+        UncommonFromSentence(s1);
+        UncommonFromSentence(s2);
+        return result.ToArray();
+
+        void UncommonFromSentence(string s)
+        {
+            foreach (var word in s.Split())
+            {
+                if (unique.Add(word))
+                    result.Add(word);
+                else
+                    result.Remove(word);
+            }
+        }
     }
 }
