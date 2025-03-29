@@ -20,9 +20,9 @@ public class Solution
             {
                 result.Add(head + mid + tail);
                 return;
-            }            
+            }
 
-            for (int i = 0, prev = '\0'; i < chars.Count; i++)
+            for (int i = 0, prev = 0; i < chars.Count; i++)
             {
                 if (!visited[i] && chars[i] != prev)
                 {
@@ -38,7 +38,7 @@ public class Solution
         {
             mid = "";
             var odds = 0;
-            Span<int> freq = stackalloc int['z' + 1];
+            var freq = new int['z' + 1];
 
             foreach (var c in s)
                 odds += int.IsOddInteger(++freq[c]) ? +1 : -1;
