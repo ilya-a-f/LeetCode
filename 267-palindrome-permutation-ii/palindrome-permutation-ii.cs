@@ -9,17 +9,16 @@ public class Solution
         for (var i = 0; i < s.Length; i += 2)
             chars.RemoveAt(i / 2);
 
-        var head = new List<char>();
         var result = new List<string>();
         var visited = new bool[chars.Count];
-        Search();
+        Search(string.Empty, string.Empty);
         return result;
 
-        void Search()
+        void Search(string head, string tail)
         {
-            if (head.Count == chars.Count)
+            if (head.Length == chars.Count)
             {
-                result.Add(BuildResultString(head, mid));
+                result.Add(head + mid + tail);
                 return;
             }            
 
@@ -29,17 +28,15 @@ public class Solution
                 {
                     prev = chars[i];
                     visited[i] = true;
-                    head.Add(chars[i]);
-                    Search();
-                    head.RemoveAt(head.Count - 1);
+                    Search(head + chars[i], chars[i] + tail);
                     visited[i] = false;
                 }
             }
         }
 
-        bool CheckForPalindrome(string s, out List<char> mid)
+        bool CheckForPalindrome(string s, out string mid)
         {
-            mid = [];
+            mid = "";
             var odds = 0;
             Span<int> freq = stackalloc int['z' + 1];
 
@@ -48,25 +45,9 @@ public class Solution
 
             for (var i = 'a'; i <= 'z'; i++)
                 if (int.IsOddInteger(freq[i]))
-                    mid = [i];
+                    mid = $"{i}";
 
             return odds <= 1;
-        }
-
-        string BuildResultString(List<char> head, List<char> mid)
-        {
-            var res = new StringBuilder();
-
-            for (var i = 0; i < head.Count; i++)
-                res.Append(head[i]);
-
-            for (var i = 0; i < mid.Count; i++)
-                res.Append(mid[i]);
-
-            for (var i = 1; i <= head.Count; i++)
-                res.Append(head[^i]);
-
-            return res.ToString();
         }
     }
 }
