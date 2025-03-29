@@ -10,12 +10,9 @@ public class Solution
 
         void UncommonFromSentence(string s)
         {
-            foreach (var word in s.Split())
+            foreach (var w in s.Split())
             {
-                if (unique.Add(word))
-                    result.Add(word);
-                else
-                    result.Remove(word);
+                var t = unique.Add(w) && result.Add(w) || result.Remove(w);
             }
         }
     }
