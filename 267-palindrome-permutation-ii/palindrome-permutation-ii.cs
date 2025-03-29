@@ -2,16 +2,14 @@ public class Solution
 {
     public IList<string> GeneratePalindromes(string s)
     {
-        var set = new HashSet<char>();
-        s.All(c => set.Add(c) || set.Remove(c));
-        if (set.Count > 1)
+        var mid = GetCharsWithOddFrequency(s);
+        if (mid.Length > 1)
             return [];
 
         var chars = s.Order()
             .Where((c, i) => int.IsOddInteger(i))
             .ToArray();
 
-        var mid = string.Concat(set);
         var result = new List<string>();
         var picked = new bool[chars.Length];
         Search(string.Empty, string.Empty);
