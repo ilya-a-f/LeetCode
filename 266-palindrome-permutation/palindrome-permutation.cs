@@ -1,5 +1,5 @@
 public class Solution
 {
     public bool CanPermutePalindrome(string s) =>
-        s.GroupBy(c => c).Sum(gr => gr.Count() % 2) <= 1;
+        s.Aggregate(0, (a, c) => a ^ 1 << c, a => int.PopCount(a) <= 1);
 }
