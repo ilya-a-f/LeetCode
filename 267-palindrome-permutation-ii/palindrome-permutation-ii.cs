@@ -19,9 +19,7 @@ public class Solution
         {
             if (head.Count == chars.Count)
             {
-                var tail = head.ToList();
-                tail.Reverse();
-                result.Add(string.Concat([..head, ..mid, ..tail]));
+                result.Add(BuildResultString(head, mid));
                 return;
             }            
 
@@ -39,7 +37,7 @@ public class Solution
             }
         }
 
-        bool CheckForPalindrome(string s, out char[] mid)
+        bool CheckForPalindrome(string s, out List<char> mid)
         {
             mid = [];
             var odds = 0;
@@ -53,6 +51,22 @@ public class Solution
                     mid = [i];
 
             return odds <= 1;
+        }
+
+        string BuildResultString(List<char> head, List<char> mid)
+        {
+            var res = new StringBuilder();
+
+            for (var i = 0; i < head.Count; i++)
+                res.Append(head[i]);
+
+            for (var i = 0; i < mid.Count; i++)
+                res.Append(mid[i]);
+
+            for (var i = 1; i <= head.Count; i++)
+                res.Append(head[^i]);
+
+            return res.ToString();
         }
     }
 }
