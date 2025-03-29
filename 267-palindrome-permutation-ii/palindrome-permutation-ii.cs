@@ -6,8 +6,7 @@ public class Solution
         if (mid.Length > 1)
             return [];
 
-        var filter = (char c, int i) => i % 2 != 0;
-        var chars = s.Order().Where(filter).ToArray();
+        var chars = s.Order().Where((c, i) => i % 2 != 0).ToArray();
         var result = new List<string>();
         var picked = new bool[chars.Length];
         Search(string.Empty, string.Empty);
