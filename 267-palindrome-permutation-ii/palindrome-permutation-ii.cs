@@ -36,12 +36,13 @@ public class Solution
 
         bool CheckForPalindrome(out string mid)
         {
-            mid = "";
-            var freq = new Dictionary<char, int>();
-            foreach (var c in s)
-                freq[c] = freq.GetValueOrDefault(c) + 1;
-            
-            var mids = freq.Where(kv => int.IsOddInteger(kv.Value)).Select(kv => kv.Key.ToString()).ToList();
+            var mids = s
+                .GroupBy(c => c)
+                .ToDictionary(g => g.Key, g => g.Count())
+                .Where(kv => int.IsOddInteger(kv.Value))
+                .Select(kv => kv.Key.ToString())
+                .ToList();
+
             mid = mids.FirstOrDefault("");
             return mids.Count <= 1;
         }
