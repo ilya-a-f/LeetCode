@@ -5,13 +5,13 @@ public class Solution
         var mid = FindCharsWithOddFrequency(s);
         if (mid.Length > 1)
             return [];
-        
+
         var chars = s.Order().ToList();
         for (var i = 0; i < s.Length; i += 2)
             chars.RemoveAt(i / 2);
 
         var result = new List<string>();
-        var visited = new bool[chars.Count];
+        var picked = new bool[chars.Count];
         Search(string.Empty, string.Empty);
         return result;
 
@@ -25,12 +25,11 @@ public class Solution
 
             for (int i = 0, prev = 0; i < chars.Count; i++)
             {
-                if (prev != chars[i] && !visited[i])
+                if (!picked[i] && prev != (prev = chars[i]))
                 {
-                    prev = chars[i];
-                    visited[i] = true;
+                    picked[i] = true;
                     Search(head + chars[i], chars[i] + tail);
-                    visited[i] = false;
+                    picked[i] = false;
                 }
             }
         }
