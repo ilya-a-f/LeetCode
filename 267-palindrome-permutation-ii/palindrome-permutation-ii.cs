@@ -40,19 +40,10 @@ public class Solution
             var freq = new Dictionary<char, int>();
             foreach (var c in s)
                 freq[c] = freq.GetValueOrDefault(c) + 1;
-
-            foreach (var (c, f) in freq)
-            {
-                if (int.IsOddInteger(f))
-                {
-                    if (mid != "")
-                        return false;
-                    else
-                        mid = c.ToString();
-                }
-            }
-
-            return true;
+            
+            var mids = freq.Where(kv => int.IsOddInteger(kv.Value)).Select(kv => kv.Key.ToString()).ToList();
+            mid = mids.FirstOrDefault("");
+            return mids.Count <= 1;
         }
     }
 }
