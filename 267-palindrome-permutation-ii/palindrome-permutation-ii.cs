@@ -26,9 +26,7 @@ public class Solution
                 return;
             }
 
-            int prev = 0;
-
-            for (var i = 0; i < chars.Length; i++)
+            for (int prev = 0, i = 0; i < chars.Length; i++)
             {
                 if (prev != chars[i] && !picked[i])
                 {
