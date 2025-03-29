@@ -7,8 +7,8 @@ public class Solution
             return [];
 
         var chars = s.Order().ToList();
-        for (var i = 0; i < s.Length; i += 2)
-            chars.RemoveAt(i / 2);
+        for (var i = 0; i < (s.Length + 1) / 2; i++)
+            chars.RemoveAt(i);
 
         var result = new List<string>();
         var picked = new bool[chars.Count];
