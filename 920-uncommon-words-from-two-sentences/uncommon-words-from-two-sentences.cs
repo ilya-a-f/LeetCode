@@ -4,16 +4,8 @@ public class Solution
     {
         var result = new HashSet<string>();
         var unique = new HashSet<string>();
-        UncommonFromSentence(s1);
-        UncommonFromSentence(s2);
+        Array.TrueForAll(s1.Split(), w => unique.Add(w) && result.Add(w) || !result.Contains(w) || result.Remove(w));
+        Array.TrueForAll(s2.Split(), w => unique.Add(w) && result.Add(w) || !result.Contains(w) || result.Remove(w));
         return result.ToArray();
-
-        void UncommonFromSentence(string s)
-        {
-            foreach (var w in s.Split())
-            {
-                var t = unique.Add(w) && result.Add(w) || result.Remove(w);
-            }
-        }
     }
 }
