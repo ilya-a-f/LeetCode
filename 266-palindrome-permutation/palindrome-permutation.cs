@@ -2,11 +2,11 @@ public class Solution
 {
     public bool CanPermutePalindrome(string s)
     {
-        var freq = new Dictionary<char, int>();
+        var chars = 0;
 
         foreach (var c in s)
-            freq[c] = freq.GetValueOrDefault(c) + 1;
+            chars ^= 1 << c;
 
-        return freq.Values.Count(int.IsOddInteger) <= 1;
+        return int.PopCount(chars) <= 1;
     }
 }
