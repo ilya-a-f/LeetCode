@@ -2,14 +2,11 @@ public class Solution
 {
     public IList<string> GeneratePalindromes(string s)
     {
-        var mid = FindCharsWithOddFrequency(s);
+        var mid = GetCharsWithOddFrequency(s);
         if (mid.Length > 1)
             return [];
 
-        var chars = s.Order().ToList();
-        for (var i = 0; i < (s.Length + 1) / 2; i++)
-            chars.RemoveAt(i);
-
+        var chars = s.Order().Where((c, i) => int.IsOddInteger(i)).ToList();
         var result = new List<string>();
         var picked = new bool[chars.Count];
         Search(string.Empty, string.Empty);
@@ -23,7 +20,7 @@ public class Solution
                 return;
             }
 
-            for (int i = 0, prev = 0; i < chars.Count; i++)
+            for (int prev = 0, i = 0; i < chars.Count; i++)
             {
                 if (prev != chars[i] && !picked[i])
                 {
@@ -35,7 +32,7 @@ public class Solution
             }
         }
 
-        string FindCharsWithOddFrequency(string s)
+        string GetCharsWithOddFrequency(string s)
         {
             var set = new HashSet<char>();
             s.All(c => set.Add(c) || set.Remove(c));
