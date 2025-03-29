@@ -6,21 +6,22 @@ public class Solution
         if (mid.Length > 1)
             return [];
 
-        var chars = s.Order().Where((c, i) => int.IsOddInteger(i)).ToList();
+        var filter = (char c, int i) => i % 2 != 0;
+        var chars = s.Order().Where(filter).ToArray();
         var result = new List<string>();
-        var picked = new bool[chars.Count];
+        var picked = new bool[chars.Length];
         Search(string.Empty, string.Empty);
         return result;
 
         void Search(string head, string tail)
         {
-            if (head.Length == chars.Count)
+            if (head.Length == chars.Length)
             {
                 result.Add(head + mid + tail);
                 return;
             }
 
-            for (int prev = 0, i = 0; i < chars.Count; i++)
+            for (int prev = 0, i = 0; i < chars.Length; i++)
             {
                 if (prev != chars[i] && !picked[i])
                 {
