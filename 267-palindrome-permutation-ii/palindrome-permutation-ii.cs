@@ -10,10 +10,12 @@ public class Solution
             .Where((c, i) => int.IsOddInteger(i))
             .ToArray();
 
+        var picked = new bool[s.Length / 2];
         var buffer = new char[s.Length];
-        buffer[buffer.Length / 2] = mid.FirstOrDefault();
+        if (mid.Any())
+            buffer[s.Length / 2] = mid[0];
+
         var result = new List<string>();
-        var picked = new bool[chars.Length];
         Search(index: 0);
         return result;
 
@@ -38,11 +40,11 @@ public class Solution
             }
         }
 
-        string GetCharsWithOddFrequency(string s)
+        char[] GetCharsWithOddFrequency(string s)
         {
             var set = new HashSet<char>();
             s.All(c => set.Add(c) || set.Remove(c));
-            return string.Concat(set);
+            return set.ToArray();
         }
     }
 }
