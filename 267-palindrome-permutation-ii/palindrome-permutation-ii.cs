@@ -26,7 +26,7 @@ public class Solution
                 return;
             }
 
-            char? prev = null;
+            int prev = 0;
 
             for (var i = 0; i < chars.Length; i++)
             {
