@@ -2,7 +2,7 @@ public class Solution
 {
     public IList<string> GeneratePalindromes(string s)
     {
-        if (!CheckForPalindrome(s, out var mid))
+        if (!CheckForPalindrome(out var mid))
             return [];
 
         var chars = s.Order().ToList();
@@ -34,20 +34,25 @@ public class Solution
             }
         }
 
-        bool CheckForPalindrome(string s, out string mid)
+        bool CheckForPalindrome(out string mid)
         {
             mid = "";
-            var odds = 0;
-            var freq = new int['z' + 1];
-
+            var freq = new Dictionary<char, int>();
             foreach (var c in s)
-                odds += int.IsOddInteger(++freq[c]) ? +1 : -1;
+                freq[c] = freq.GetValueOrDefault(c) + 1;
 
-            for (var i = 'a'; i <= 'z'; i++)
-                if (int.IsOddInteger(freq[i]))
-                    mid = $"{i}";
+            foreach (var (c, f) in freq)
+            {
+                if (int.IsOddInteger(f))
+                {
+                    if (mid != "")
+                        return false;
+                    else
+                        mid = c.ToString();
+                }
+            }
 
-            return odds <= 1;
+            return true;
         }
     }
 }
