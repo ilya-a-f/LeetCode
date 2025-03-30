@@ -4,8 +4,7 @@ public class Solution
     {
         var dict = new Dictionary<char, int>();
         foreach (var c in s)
-            if (!dict.TryAdd(c, 1))
-                dict[c] += 1;
+            dict[c] = dict.GetValueOrDefault(c) + 1;
 
         var length = 0;
         var result = new List<int>();
