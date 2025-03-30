@@ -2,26 +2,26 @@ public class Solution
 {
     public IList<int> PartitionLabels(string s)
     {
-        var dict = new Dictionary<char, int>();
+        Span<int> freq = stackalloc int['z' + 1];
         foreach (var c in s)
-            dict[c] = dict.GetValueOrDefault(c) + 1;
-        
-        var length = 0;
+            freq[c] += 1;
+
+        var letters = 0;
+        var current = 0;
         var result = new List<int>();
-        var letters = new HashSet<char>();
 
         foreach (var c in s)
         {
-            length += 1;
-            letters.Add(c);
+            current += 1;
+            letters |= 1 << c;
 
-            if (--dict[c] == 0)
-                letters.Remove(c);
+            if (--freq[c] == 0)
+                letters ^= 1 << c;
             
-            if (letters.Count == 0)
+            if (letters == 0)
             {
-                result.Add(length);
-                length = 0;
+                result.Add(current);
+                current = 0;
             }
         }
 
