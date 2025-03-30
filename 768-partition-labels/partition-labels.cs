@@ -8,7 +8,7 @@ public class Solution
 
         var letters = 0;
         var current = 0;
-        var result = new List<int>();
+        var result = new List<int>(s.Length);
 
         foreach (var c in s)
         {
