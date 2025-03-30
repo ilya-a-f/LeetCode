@@ -13,17 +13,16 @@ public class Solution
         foreach (var c in s)
         {
             length += 1;
-            letters.Add(c);
 
             if (--dict[c] == 0)
-            {
                 letters.Remove(c);
+            else
+                letters.Add(c);
 
-                if (letters.Count == 0)
-                {
-                    result.Add(length);
-                    length = 0;
-                }
+            if (letters.Count == 0)
+            {
+                result.Add(length);
+                length = 0;
             }
         }
 
