@@ -15,10 +15,7 @@ public class Solution
             length += 1;
             letters.Add(c);
 
-            if (--dict[c] == 0)
-                letters.Remove(c);
-
-            if (letters.Count == 0)
+            if (--dict[c] == 0 && letters.Remove(c) && letters.Count == 0)
             {
                 result.Add(length);
                 length = 0;
