@@ -2,8 +2,10 @@ public class Solution
 {
     public IList<int> PartitionLabels(string s)
     {
-        var dict = s.GroupBy(c => c)
-            .ToDictionary(gr => gr.Key, gr => gr.Count());
+        var dict = new Dictionary<char, int>();
+        foreach (var c in s)
+            if (!dict.TryAdd(c, 1))
+                dict[c] += 1;
 
         var length = 0;
         var result = new List<int>();
