@@ -19,9 +19,7 @@ public class Solution
                 letters.Add(c);
 
                 if (--freq[c] == 0)
-                {
                     letters.Remove(c);
-                }
 
                 if (letters.Count == 0)
                 {
