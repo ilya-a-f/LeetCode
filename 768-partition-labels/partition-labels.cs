@@ -2,26 +2,25 @@ public class Solution
 {
     public IList<int> PartitionLabels(string s)
     {
-        var freq = new int['z' + 1];
-        foreach (var c in s)
-            freq[c] += 1;
+        var dict = s.GroupBy(c => c)
+            .ToDictionary(gr => gr.Key, gr => gr.Count());
 
-        var letters = 0;
-        var current = 0;
-        var result = new List<int>(s.Length);
+        var length = 0;
+        var result = new List<int>();
+        var letters = new HashSet<char>();
 
         foreach (var c in s)
         {
-            current += 1;
-            letters |= 1 << c;
+            length += 1;
+            letters.Add(c);
 
-            if (--freq[c] == 0)
-                letters ^= 1 << c;
+            if (--dict[c] == 0)
+                letters.Remove(c);
 
-            if (letters == 0)
+            if (letters.Count == 0)
             {
-                result.Add(current);
-                current = 0;
+                result.Add(length);
+                length = 0;
             }
         }
 
