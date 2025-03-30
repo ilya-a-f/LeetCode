@@ -2,30 +2,33 @@ public class Solution
 {
     public IList<int> PartitionLabels(string s)
     {
-        var dict = new Dictionary<char, int>();
+        var freq = new Dictionary<char, int>();
         foreach (var c in s)
-            dict[c] = dict.GetValueOrDefault(c) + 1;
+            freq[c] = freq.GetValueOrDefault(c) + 1;
 
-        var length = 0;
-        var result = new List<int>();
-        var letters = new HashSet<char>();
+        return Partition().ToList();
 
-        foreach (var c in s)
+        IEnumerable<int> Partition()
         {
-            length += 1;
+            var length = 0;
+            var letters = new HashSet<char>();
 
-            if (--dict[c] == 0)
-                letters.Remove(c);
-            else
+            foreach (var c in s)
+            {
+                length += 1;
                 letters.Add(c);
 
-            if (letters.Count == 0)
-            {
-                result.Add(length);
-                length = 0;
+                if (--freq[c] == 0)
+                {
+                    letters.Remove(c);
+                }
+
+                if (letters.Count == 0)
+                {
+                    yield return length;
+                    length = 0;
+                }
             }
         }
-
-        return result;
     }
 }
