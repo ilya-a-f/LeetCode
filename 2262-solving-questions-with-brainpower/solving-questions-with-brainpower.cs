@@ -8,8 +8,8 @@ public class Solution
         {
             var points = questions[i][0];
             var brainpower = questions[i][1];
-            var skip = max.ElementAtOrDefault(i + 1);
-            var solve = max.ElementAtOrDefault(i + 1 + brainpower) + points;
+            var skip = i + 1 < max.Length ? max[i + 1] : 0;
+            var solve = (i + 1 + brainpower < max.Length ? max[i + 1 + brainpower] : 0) + points;
             max[i] = Math.Max(skip, solve);
         }
 
