@@ -5,7 +5,7 @@ public class Solution
         return Dfs(root).node;
     }
 
-    private record Result(TreeNode node, int h);
+    private record struct Result(TreeNode node, int h);
 
     private Result Dfs(TreeNode node)
     {
