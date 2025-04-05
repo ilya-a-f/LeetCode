@@ -9,7 +9,7 @@ public class Solution
             var xor = 0;
 
             for (var j = 0; j < nums.Length; j++)
-                if ((i & (1 << j)) != 0)
+                if ((i & 1 << j) != 0)
                     xor ^= nums[j];
 
             result += xor;
