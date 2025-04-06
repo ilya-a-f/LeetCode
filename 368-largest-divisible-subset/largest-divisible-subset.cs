@@ -2,12 +2,13 @@ public class Solution
 {
     public IList<int> LargestDivisibleSubset(int[] nums)
     {
+        var start = 0;
         var next = new int[nums.Length];
         var lens = new int[nums.Length];
-        Array.Fill(next, int.MinValue);
-        Array.Fill(lens, 1);
+
         Array.Sort(nums);
-        var start = 0;
+        Array.Fill(lens, 1);
+        Array.Fill(next, int.MinValue);
 
         for (var i = nums.Length - 1; i >= 0; i--)
         for (var j = nums.Length - 1; j >  i; j--)
