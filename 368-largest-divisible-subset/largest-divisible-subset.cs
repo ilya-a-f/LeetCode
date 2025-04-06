@@ -23,11 +23,14 @@ public class Solution
             }
         }
 
-        var result = new int[lens[startIndex]];
+        var length = lens[startIndex];
+        var result = new int[length];
+        var index = startIndex;
 
-        for (int i = 0, index = startIndex; index != int.MinValue; i++, index = next[index])
+        for (var i = 0; i < length; i++)
         {
             result[i] = nums[index];
+            index = next[index];
         }
 
         return result;
