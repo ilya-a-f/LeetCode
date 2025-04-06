@@ -2,6 +2,7 @@ public class Solution
 {
     public IList<int> LargestDivisibleSubset(int[] nums)
     {
+        var index = 0;
         var next = new int[nums.Length];
         var lens = new int[nums.Length];
 
@@ -16,22 +17,11 @@ public class Solution
             {
                 lens[i] = lens[j] + 1;
                 next[i] = j;
+
+                if (lens[index] < lens[i])
+                    index = i;
             }
         }
-
-/*
-        Console.WriteLine("nums="+string.Join(",", nums.Select(l => $"{l,3:d}")));
-        Console.WriteLine("     "+string.Join(",", Enumerable.Range(0, nums.Length).Select(l => $"{l,3:d}")));
-        Console.WriteLine("lens="+string.Join(",", lens.Select(l => $"{l,3:d}")));
-        Console.WriteLine("next="+string.Join(",", next.Select(l => $"{l,3:d}")));
-        */
-
-
-
-        var index = 0;
-        for (var i = 0; i < lens.Length; i++)
-            if (lens[index] < lens[i])
-                index = i;
 
         var result = new List<int>();
 
