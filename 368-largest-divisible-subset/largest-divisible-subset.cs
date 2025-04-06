@@ -2,7 +2,7 @@ public class Solution
 {
     public IList<int> LargestDivisibleSubset(int[] nums)
     {
-        var curr = 0;
+        var startIndex = 0;
         var next = new int[nums.Length];
         var lens = new int[nums.Length];
 
@@ -18,17 +18,16 @@ public class Solution
                 lens[i] = lens[j] + 1;
                 next[i] = j;
 
-                if (lens[curr] < lens[i])
-                    curr = i;
+                if (lens[startIndex] < lens[i])
+                    startIndex = i;
             }
         }
 
-        var result = new List<int>(lens[curr]);
+        var result = new int[lens[startIndex]];
 
-        while (curr != int.MinValue)
+        for (int i = 0, index = startIndex; index != int.MinValue; i++, index = next[index])
         {
-            result.Add(nums[curr]);
-            curr = next[curr];
+            result[i] = nums[index];
         }
 
         return result;
