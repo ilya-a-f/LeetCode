@@ -26,7 +26,13 @@ public class Solution
         Console.WriteLine("next="+string.Join(",", next.Select(l => $"{l,3:d}")));
         */
 
-        var index = Enumerable.Range(0, nums.Length).MaxBy(i => lens[i]);
+
+
+        var index = 0;
+        for (var i = 0; i < lens.Length; i++)
+            if (lens[index] < lens[i])
+                index = i;
+
         var result = new List<int>();
 
         while (index != int.MinValue)
