@@ -12,7 +12,7 @@ public class Solution
         for (var i = nums.Length - 1; i >= 0; i--)
         for (var j = nums.Length - 1; j >  i; j--)
         {
-            if (nums[j] % nums[i] == 0 && lens[j] >= lens[i])
+            if (nums[j] % nums[i] == 0 && lens[i] < lens[j] + 1)
             {
                 lens[i] = lens[j] + 1;
                 next[i] = j;
