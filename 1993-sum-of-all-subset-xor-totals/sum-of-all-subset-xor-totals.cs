@@ -8,7 +8,7 @@ public class Solution
         {
             var xor = 0;
 
-            for (var mask = subset; mask != 0; mask &= mask - 1)
+            for (var mask = subset; mask != 0; mask &= --mask)
                 xor ^= nums[int.TrailingZeroCount(mask)];
 
             result += xor;
