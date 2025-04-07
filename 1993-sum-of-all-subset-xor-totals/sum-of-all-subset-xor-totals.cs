@@ -1,8 +1,20 @@
 public class Solution
 {
-    public int SubsetXORSum(ReadOnlySpan<int> nums, int xor = 0) => nums switch
+    public int SubsetXORSum(int[] nums)
     {
-        [] => xor,
-        [var num, ..] => SubsetXORSum(nums[1..], xor ^ num) + SubsetXORSum(nums[1..], xor),
-    };
+        var result = 0;
+
+        for (var mask = 0; mask < (1 << nums.Length); mask++)
+        {
+            var xor = 0;
+
+            for (var i = 0; i < nums.Length; i++)
+                if ((mask >> i & 1) != 0)
+                    xor ^= nums[i];
+
+            result += xor;
+        }
+
+        return result;
+    }
 }
