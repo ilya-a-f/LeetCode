@@ -4,12 +4,12 @@ public class Solution
     {
         var result = 0;
 
-        for (var subset = 0; subset < 1 << nums.Length; subset++)
+        for (var mask = 0; mask < 1 << nums.Length; mask++)
         {
             var xor = 0;
 
-            for (var mask = subset; mask != 0; mask &= mask - 1)
-                xor ^= nums[int.TrailingZeroCount(mask)];
+            for (var pick = mask; pick != 0; pick &= pick - 1)
+                xor ^= nums[int.TrailingZeroCount(pick)];
 
             result += xor;
         }
