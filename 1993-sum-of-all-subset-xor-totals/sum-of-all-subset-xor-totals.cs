@@ -7,14 +7,9 @@ public class Solution
         for (var subset = 0; subset < (1 << nums.Length); subset++)
         {
             var xor = 0;
-            var mask = subset;
 
-            while (mask != 0)
-            {
-                var i = int.TrailingZeroCount(mask);
-                xor ^= nums[i];
-                mask &= mask - 1;
-            }
+            for (var mask = subset; mask != 0; mask &= mask - 1)
+                xor ^= nums[int.TrailingZeroCount(mask)];
 
             result += xor;
         }
