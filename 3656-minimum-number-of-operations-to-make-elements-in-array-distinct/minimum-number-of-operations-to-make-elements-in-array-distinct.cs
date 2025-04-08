@@ -2,8 +2,8 @@ public class Solution
 {
     public int MinimumOperations(int[] nums)
     {
-        var set = new HashSet<int>();
-        var distinct = nums.Reverse().TakeWhile(set.Add).Count();
-        return (nums.Length - distinct + 2) / 3;
+        var distinct = new HashSet<int>();
+        nums.Reverse().TakeWhile(distinct.Add).Count();
+        return (nums.Length - distinct.Count + 2) / 3;
     }
 }
