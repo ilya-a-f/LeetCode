@@ -1,15 +1,7 @@
 public class Solution
 {
-    public int MinimumOperations(int[] nums)
-    {
-        var set = new HashSet<int>();
+    HashSet<int> set = new();
 
-        for (var i = 1; i <= nums.Length; i++)
-        {
-            if (!set.Add(nums[^i]))
-                break;
-        }
-
-        return (nums.Length - set.Count + 2) / 3;
-    }
+    public int MinimumOperations(int[] nums) =>
+        (nums.Length - nums.Reverse().TakeWhile(set.Add).Count() + 2) / 3;
 }
