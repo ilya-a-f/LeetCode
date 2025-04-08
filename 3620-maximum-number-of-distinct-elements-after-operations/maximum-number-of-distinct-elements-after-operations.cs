@@ -2,11 +2,10 @@ public class Solution
 {
     public int MaxDistinctElements(int[] nums, int k)
     {
-        Array.Sort(nums);
-        var prev = int.MinValue;
         var result = 0;
+        var prev = int.MinValue;
 
-        foreach (var num in nums)
+        foreach (var num in nums.Order())
         {
             var next = Math.Max(prev + 1, num - k);
 
