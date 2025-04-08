@@ -2,41 +2,48 @@ public class Solution
 {
     public int CountComponents(int n, int[][] edges)
     {
-        var dict = new Dictionary<int, List<int>>();
-        var nodes = new HashSet<int>();
+        var result = 0;
+        var dict = BuildDict();
+        var visited = new bool[n];
 
         for (var i = 0; i < n; i++)
         {
-            dict[i] = new();
-            nodes.Add(i);
-        }
-
-        foreach (var edge in edges)
-        {
-            dict[edge[0]].Add(edge[1]);
-            dict[edge[1]].Add(edge[0]);
-        }
-
-        var result = 0;
-
-        while (nodes.Any())
-        {
-            result += 1;
-            var node = nodes.First();
-            Dfs(node, int.MinValue);
+            if (!visited[i])
+            {
+                result += 1;
+                Dfs(i);
+            }
         }
 
         return result;
 
-        void Dfs(int node, int parent)
+        void Dfs(int node)
         {
-            nodes.Remove(node);
+            visited[node] = true;
 
             foreach (var next in dict[node])
             {
-                if (next != parent && nodes.Contains(next))
-                    Dfs(next, node);
+                if (!visited[next])
+                    Dfs(next);
             }
+        }
+
+        Dictionary<int, List<int>> BuildDict()
+        {
+            var dict = new Dictionary<int, List<int>>();
+
+            for (var i = 0; i < n; i++)
+            {
+                dict[i] = new();
+            }
+
+            foreach (var edge in edges)
+            {
+                dict[edge[0]].Add(edge[1]);
+                dict[edge[1]].Add(edge[0]);
+            }
+
+            return dict;        
         }
     }
 }
