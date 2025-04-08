@@ -18,8 +18,8 @@ public class Solution
             }
         }
 
-        foreach (ref var num in nums.AsSpan())
-            num = Math.Abs(num);
+        //foreach (ref var num in nums.AsSpan())
+            //num = Math.Abs(num);
 
         return result;
 
