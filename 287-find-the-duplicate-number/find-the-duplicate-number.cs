@@ -9,9 +9,12 @@ public class Solution
             if (int.IsPositive(nums[num - 1]))
                 nums[num - 1] *= -1;
             else
-                return num;
+                result = num;
         }
 
-        return int.MinValue;
+        for (var i = 0; i < nums.Length; i++)
+            nums[i] = Math.Abs(nums[i]);
+
+        return result;
     }
 }
