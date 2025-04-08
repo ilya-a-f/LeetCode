@@ -3,8 +3,8 @@ public class Solution
     public int CountComponents(int n, int[][] edges)
     {
         var result = 0;
-        var dict = BuildDict();
         var visited = new bool[n];
+        var dict = BuildDict(n, edges);
 
         for (var i = 0; i < n; i++)
         {
@@ -27,23 +27,23 @@ public class Solution
                     Dfs(next);
             }
         }
+    }
 
-        Dictionary<int, List<int>> BuildDict()
+    public Dictionary<int, List<int>> BuildDict(int n, int[][] edges)
+    {
+        var dict = new Dictionary<int, List<int>>();
+
+        for (var i = 0; i < n; i++)
         {
-            var dict = new Dictionary<int, List<int>>();
-
-            for (var i = 0; i < n; i++)
-            {
-                dict[i] = new();
-            }
-
-            foreach (var edge in edges)
-            {
-                dict[edge[0]].Add(edge[1]);
-                dict[edge[1]].Add(edge[0]);
-            }
-
-            return dict;        
+            dict[i] = new();
         }
+
+        foreach (var edge in edges)
+        {
+            dict[edge[0]].Add(edge[1]);
+            dict[edge[1]].Add(edge[0]);
+        }
+
+        return dict;
     }
 }
