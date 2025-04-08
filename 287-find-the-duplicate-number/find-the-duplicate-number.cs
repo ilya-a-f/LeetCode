@@ -2,20 +2,16 @@ public class Solution
 {
     public int FindDuplicate(int[] nums)
     {
-        foreach (var num in nums.Select(Math.Abs))
+        for (var i = 0; i < nums.Length;)
         {
-            nums[num - 1] *= -1;
+            var j = nums[i];
 
-            if (int.IsPositive(nums[num - 1]))
-            {
-                for (var i = 0; i < nums.Length; i++)
-                    if (int.IsNegative(nums[i]))
-                        nums[i] *= -1;
-
-                return num;
-            }
+            if (nums[i] != nums[j])
+                (nums[i], nums[j]) = (nums[j], nums[i]);
+            else
+                i += 1;
         }
 
-        throw new Exception("Invalid input");
+        return nums[0];
     }
 }
