@@ -4,24 +4,14 @@ public class Solution
     {
         var result = int.MinValue;
 
-        foreach (var num in nums)
+        foreach (var num in nums.Select(Math.Abs))
         {
-            var i = Math.Abs(num) - 1;
-            if (int.IsNegative(nums[i]))
-            {
-                result = Math.Abs(num);
-                break;
-            }
+            if (int.IsPositive(nums[num - 1]))
+                nums[num - 1] *= -1;
             else
-            {
-                nums[i] *= -1;
-            }
+                return num;
         }
 
-        //foreach (ref var num in nums.AsSpan())
-            //num = Math.Abs(num);
-
-        return result;
-
+        return int.MinValue;
     }
 }
