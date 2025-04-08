@@ -2,24 +2,26 @@ public class Solution
 {
     public int FindDuplicate(int[] nums)
     {
-        var left = 1;
-        var right = nums.Length;
+        var result = int.MinValue;
 
-        while (left < right)
+        foreach (var num in nums)
         {
-            var mid = left + (right - left) / 2;
-            var count = nums.Count(num => num <= mid);
-
-            if (count <= mid)
+            var i = Math.Abs(num) - 1;
+            if (int.IsNegative(nums[i]))
             {
-                left = mid + 1;
+                result = Math.Abs(num);
+                break;
             }
             else
             {
-                right = mid;
+                nums[i] *= -1;
             }
         }
 
-        return left;
+        foreach (ref var num in nums.AsSpan())
+            num = Math.Abs(num);
+
+        return result;
+
     }
 }
