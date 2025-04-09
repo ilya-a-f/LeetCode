@@ -15,9 +15,6 @@ public class Solution
                 right = mid;
         }
 
-        var i = left - 1;
-        var missing = nums[i] - nums[0] - i;
-        var need = k - missing;
-        return nums[i] + need;
+        return nums[0] + k + left - 1;
     }
 }
