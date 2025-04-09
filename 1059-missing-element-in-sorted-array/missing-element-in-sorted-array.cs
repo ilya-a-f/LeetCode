@@ -9,16 +9,16 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (Missed(mid) < k)
+            if (MissingCount(mid) < k)
                 left = mid + 1;
             else
                 right = mid;
         }
 
-        var missed = Missed(left - 1);
-        var need = k - missed;
-        return nums[left - 1] + need;
+        var i = left - 1;
+        var need = k - MissingCount(i);
+        return nums[i] + need;
 
-        int Missed(int i) => nums[i] - nums[0] - i;
+        int MissingCount(int i) => nums[i] - nums[0] - i;
     }
 }
