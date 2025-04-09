@@ -2,19 +2,19 @@ public class Solution
 {
     public int FindKthPositive(int[] arr, int k)
     {
-        var lo = 0;
-        var hi = arr.Length;
+        var left = 0;
+        var right = arr.Length;
 
-        while (lo < hi)
+        while (left < right)
         {
-            var i = lo + (hi - lo) / 2;
+            var mid = left + (right - left) / 2;
 
-            if (arr[i] - i - 1 < k)
-                lo = i + 1;
+            if (arr[mid] - mid - 1 < k)
+                left = mid + 1;
             else
-                hi = i;
+                right = mid;
         }
 
-        return lo + k;
+        return left + k;
     }
 }
