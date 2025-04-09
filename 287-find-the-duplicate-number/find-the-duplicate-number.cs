@@ -2,16 +2,14 @@ public class Solution
 {
     public int FindDuplicate(int[] nums)
     {
-        for (var i = 0; i < nums.Length;)
+        while (true)
         {
-            var j = nums[i];
+            var i = nums[0];
 
-            if (nums[i] == nums[j])
-                return nums[i];
+            if (nums[0] != nums[i])
+                (nums[0], nums[i]) = (nums[i], nums[0]);
             else
-                (nums[i], nums[j]) = (nums[j], nums[i]);
+                return nums[0];
         }
-
-        throw new Exception("Invalid input");
     }
 }
