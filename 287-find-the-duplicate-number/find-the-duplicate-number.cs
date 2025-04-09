@@ -7,20 +7,20 @@ public class Solution
 
         while (lo < hi)
         {
-            var n = (lo + hi) / 2;
+            var k = lo + (hi - lo) / 2;
 
-            if (CheckDuplicate(n))
-                lo = n + 1;
+            if (CheckCandidate(k))
+                lo = k + 1;
             else
-                hi = n;
+                hi = k;
         }
 
         return lo;
 
-        bool CheckDuplicate(int n)
+        bool CheckCandidate(int k)
         {
             for (int i = 0, count = 0; i < nums.Length; i++)
-                if (nums[i] <= n && ++count > n)
+                if (nums[i] <= k && ++count > k)
                     return false;
 
             return true;
