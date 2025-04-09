@@ -2,28 +2,22 @@ public class Solution
 {
     public int FindKthPositive(int[] arr, int k)
     {
-        var i = 0;
-        var n = 0;
+        var lo = 0;
+        var hi = arr.Length;
 
-        while (k > 0)
+        while (lo < hi)
         {
-            n += 1;
+            var i = lo + (hi - lo) / 2;
 
-            if (i == arr.Length)
-            {
-                n += (k - 1);
-                break;
-            }
-            else if (arr[i] != n)
-            {
-                k -= 1;
-            }
+            if (arr[i] - i - 1 < k)
+                lo = i + 1;
             else
-            {
-                i += 1;
-            }
+                hi = i;
         }
 
-        return n;
+        var last = arr.ElementAtOrDefault(lo - 1);
+        var missing = last - (lo - 1) - 1;
+        var need = k - missing;       
+        return last + need;
     }
 }
