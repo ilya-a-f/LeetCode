@@ -9,17 +9,21 @@ public class Solution
         {
             var n = (lo + hi) / 2;
 
-            var count = 0;
-            for (var i = 0; i < nums.Length; i++)
-                if (nums[i] <= n)
-                    count += 1;
-
-            if (count <= n)
+            if (CheckDuplicate(n))
                 lo = n + 1;
             else
-                hi = n;            
+                hi = n;
         }
 
         return lo;
+
+        bool CheckDuplicate(int n)
+        {
+            for (int i = 0, count = 0; i < nums.Length; i++)
+                if (nums[i] <= n && ++count > n)
+                    return false;
+
+            return true;
+        }
     }
 }
