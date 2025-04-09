@@ -6,12 +6,12 @@ public class Solution
         {
             var j = nums[i];
 
-            if (nums[i] != nums[j])
-                (nums[i], nums[j]) = (nums[j], nums[i]);
+            if (nums[i] == nums[j])
+                return nums[i];
             else
-                i += 1;
+                (nums[i], nums[j]) = (nums[j], nums[i]);
         }
 
-        return nums[0];
+        throw new Exception("Invalid input");
     }
 }
