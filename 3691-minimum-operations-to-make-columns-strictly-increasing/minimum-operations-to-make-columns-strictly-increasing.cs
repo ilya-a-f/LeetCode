@@ -5,15 +5,15 @@ public class Solution
         var result = 0;
         var m = grid.Length;
         var n = grid[0].Length;
+        var prev = -1;
         
-        for (var i = 0; i < n; i++)
+        for (var c = 0; c < n; c++, prev = -1)
+        for (var r = 0; r < m; r++)
         {
-            var prev = int.MinValue;
-
-            foreach (var num in grid.Select(row => row[i]))
-            {
-                result += (prev = Math.Max(num, prev + 1)) - num;
-            }
+            var num = grid[r][c];
+            var next = Math.Max(num, prev + 1);
+            result += next - num;
+            prev = next;
         }
 
         return result;
