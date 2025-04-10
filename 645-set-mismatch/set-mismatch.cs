@@ -2,12 +2,20 @@ public class Solution
 {
     public int[] FindErrorNums(int[] nums)
     {
-        var sum = nums.Distinct().Sum();
+        for (var i = 0; i < nums.Length;)
+        {
+            var j = nums[i] - 1;
 
-        return
-        [
-            nums.Sum() - sum,
-            nums.Length * (nums.Length + 1) / 2 - sum
-        ];
+            if (nums[i] != nums[j])
+                (nums[i], nums[j]) = (nums[j], nums[i]);
+            else
+                i++;
+        }
+
+        for (var i = 0; i < nums.Length; i++)
+            if (nums[i] != i + 1)
+                return [nums[i], i + 1];
+        
+        return [];
     }
 }
