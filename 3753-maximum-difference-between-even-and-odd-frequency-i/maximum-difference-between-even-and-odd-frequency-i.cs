@@ -2,21 +2,20 @@ public class Solution
 {
     public int MaxDifference(string s)
     {
-        var maxOdd = int.MinValue;
-        var minEven = int.MaxValue;
-        var dict = new Dictionary<char, int>();
+        var dict = new int['z' + 1];
 
         foreach (var c in s)
-        {
-            dict[c] = dict.GetValueOrDefault(c) + 1;
-        }
+            dict[c] += 1;
 
-        foreach (var freq in dict.Values)
+        var maxOdd = int.MinValue;
+        var minEven = int.MaxValue;
+
+        foreach (var freq in dict)
         {
             if (int.IsOddInteger(freq))
                 maxOdd = Math.Max(maxOdd, freq);
             
-            if (int.IsEvenInteger(freq))
+            if (int.IsEvenInteger(freq) && freq != 0)
                 minEven = Math.Min(minEven, freq);
         }
 
