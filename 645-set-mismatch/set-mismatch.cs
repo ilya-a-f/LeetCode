@@ -13,9 +13,11 @@ public class Solution
         }
 
         for (var i = 0; i < nums.Length; i++)
+        {
             if (nums[i] != i + 1)
                 return [nums[i], i + 1];
-        
-        return [];
+        }
+
+        throw new Exception("Invalid input");
     }
 }
