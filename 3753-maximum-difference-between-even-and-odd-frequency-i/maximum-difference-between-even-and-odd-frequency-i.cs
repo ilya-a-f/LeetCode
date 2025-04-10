@@ -6,18 +6,17 @@ public class Solution
         foreach (var c in s)
             dict[c] = dict.GetValueOrDefault(c) + 1;
 
-        var maxOdd = int.MinValue;
-        var minEven = int.MaxValue;
+        var max = int.MinValue;
+        var min = int.MaxValue;
 
         foreach (var freq in dict.Values)
         {
             if (int.IsOddInteger(freq))
-                maxOdd = Math.Max(maxOdd, freq);
-
-            if (int.IsEvenInteger(freq))
-                minEven = Math.Min(minEven, freq);
+                max = Math.Max(max, freq);
+            else
+                min = Math.Min(min, freq);
         }
 
-        return maxOdd - minEven;
+        return max - min;
     }
 }
