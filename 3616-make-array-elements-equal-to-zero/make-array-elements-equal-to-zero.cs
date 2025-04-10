@@ -2,27 +2,25 @@ public class Solution
 {
     public int CountValidSelections(int[] nums)
     {
-        var left = 0;
-        var right = nums.Sum();
         var result = 0;
+        var prefix = 0;
+        var suffix = nums.Sum();
 
         foreach (var num in nums)
         {
-            if (num == 0)
+            if (num != 0)
             {
-                result += (left - right) switch
-                {
-                     0 => 2,
-                    +1 => 1,
-                    -1 => 1,
-                     _ => 0,
-                };
+                prefix += num;
+                suffix -= num;
+                continue;
             }
-            else
+
+            result += Math.Abs(prefix - suffix) switch
             {
-                left += num;
-                right -= num;
-            }
+                0 => 2,
+                1 => 1,
+                _ => 0,
+            };
         }
 
         return result;
