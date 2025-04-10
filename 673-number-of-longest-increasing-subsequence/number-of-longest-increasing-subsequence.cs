@@ -2,13 +2,13 @@ public class Solution
 {
     public int FindNumberOfLIS(int[] nums)
     {
-        var lens = Array.ConvertAll(nums, _ => 1);
-        var counts = Array.ConvertAll(nums, _ => 1);
-        CalculateLensAndCounts(nums, lens, counts);
-        return CalculateResult(nums, lens, counts);
+        var lengths = Array.ConvertAll(nums, _ => 1);
+        var numbers = Array.ConvertAll(nums, _ => 1);
+        CalculateDP(nums, lengths, numbers);
+        return FindResult(lengths, numbers);
     }
 
-    public void CalculateLensAndCounts(int[] nums, int[] lens, int[] counts)
+    public void CalculateDP(int[] nums, int[] lengths, int[] numbers)
     {
         var n = nums.Length;
         for (var i = 0; i < n; i++)
@@ -17,35 +17,35 @@ public class Solution
             if (nums[i] <= nums[j])
                 continue;
             
-            if (lens[i] < lens[j] + 1)
+            if (lengths[i] < lengths[j] + 1)
             {
-                lens[i] = lens[j] + 1;
-                counts[i] = 0;
+                lengths[i] = lengths[j] + 1;
+                numbers[i] = 0;
             }
 
-            if (lens[i] == lens[j] + 1)
+            if (lengths[i] == lengths[j] + 1)
             {
-                counts[i] += counts[j];
+                numbers[i] += numbers[j];
             }
         }
     }
 
-    public int CalculateResult(int[] nums, int[] lens, int[] counts)
+    public int FindResult(int[] lengths, int[] numbers)
     {
         var result = 0;
         var maxLen = 0;
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < lengths.Length; i++)
         {
-            if (maxLen < lens[i])
+            if (maxLen < lengths[i])
             {
-                maxLen = lens[i];
+                maxLen = lengths[i];
                 result = 0;
             }
 
-            if (maxLen == lens[i])
+            if (maxLen == lengths[i])
             {
-                result += counts[i];
+                result += numbers[i];
             }
         }
 
