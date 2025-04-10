@@ -12,8 +12,8 @@ public class Solution
             var curr = grid[row][col];
             var prev = grid[row - 1][col];
             var need = Math.Max(curr, prev + 1);
-            result += need - curr;
             grid[row][col] = need;
+            result += need - curr;
         }
 
         return result;
