@@ -2,7 +2,7 @@ public class Solution
 {
     public int MaxDifference(string s)
     {
-        var dict = new Dictionary<char, int>();
+        var dict = new Dictionary<char, int>(s.Length);
 
         foreach (var c in s)
         {
