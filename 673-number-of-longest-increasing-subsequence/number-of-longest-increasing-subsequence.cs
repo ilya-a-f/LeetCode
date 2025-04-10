@@ -5,6 +5,7 @@ public class Solution
         var n = nums.Length;
         var lens = new int[n];
         var counts = new int[n];
+
         Array.Fill(lens, 1);
         Array.Fill(counts, 1);
 
@@ -24,15 +25,23 @@ public class Solution
                 counts[i] += counts[j];
         }
 
-        var max = lens.Max();
-        //Console.WriteLine("max=" + max);
-        //Console.WriteLine("lens=" + string.Join(',', lens));
-        //Console.WriteLine("counts=" + string.Join(',', counts));
+        var result = 0;
+        var maxLen = 0;
 
+        for (var i = 0; i < n; i++)
+        {
+            if (maxLen < lens[i])
+            {
+                maxLen = lens[i];
+                result = 0;
+            }
 
-        return lens.Zip(counts).Where(p => p.First == max).Sum(p => p.Second);
+            if (maxLen == lens[i])
+            {
+                result += counts[i];
+            }
+        }
 
-
-        return 0;
+        return result;
     }
 }
