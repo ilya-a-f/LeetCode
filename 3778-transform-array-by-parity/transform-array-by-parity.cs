@@ -7,9 +7,9 @@ public class Solution
 
         while (i <= j)
         {
-            if (i <= j && int.IsEvenInteger(nums[i]))
+            if (int.IsEvenInteger(nums[i]))
                 nums[i++] = 0;
-            else if (i <= j && int.IsOddInteger(nums[j]))
+            else if (int.IsOddInteger(nums[j]))
                 nums[j--] = 1;
             else
             {
