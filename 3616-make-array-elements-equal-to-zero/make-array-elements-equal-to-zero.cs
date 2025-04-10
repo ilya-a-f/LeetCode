@@ -8,18 +8,20 @@ public class Solution
 
         foreach (var num in nums)
         {
-            prefix += num;
-            suffix -= num;
-
-            if (num != 0)
-                continue;
-
-            result += Math.Abs(prefix - suffix) switch
+            if (num == 0)
             {
-                0 => 2,
-                1 => 1,
-                _ => 0,
-            };
+                result += Math.Abs(prefix - suffix) switch
+                {
+                    0 => 2,
+                    1 => 1,
+                    _ => 0,
+                };
+            }
+            else
+            {
+                prefix += num;
+                suffix -= num;
+            }
         }
 
         return result;
