@@ -5,8 +5,13 @@ public class Solution
         var result = 0;
 
         for (var i = 1; i < nums.Length - 1; i++)
-            if (nums[i] == 2 * (nums[i - 1] + nums[i + 1]))
+        {
+            var left = 2 * nums[i - 1];
+            var right = 2 * nums[i + 1];
+
+            if (left + right == nums[i])
                 result += 1;
+        }
 
         return result;
     }
