@@ -2,9 +2,24 @@ public class Solution
 {
     public int[] TransformArray(int[] nums)
     {
-        var odd = nums.Sum(num => num % 2);
-        Array.Fill(nums, 0, 0, nums.Length - odd);
-        Array.Fill(nums, 1, nums.Length - odd, odd);
+        var i = 0;
+        var j = nums.Length - 1;
+
+        while (i <= j)
+        {
+            while (i <= j && int.IsEvenInteger(nums[i]))
+                nums[i++] = 0;
+            
+            while (i <= j && int.IsOddInteger(nums[j]))
+                nums[j--] = 1;
+            
+            if (i <= j)
+            {
+                nums[i] = 0;
+                nums[j] = 1;
+            }
+        }
+
         return nums;
     }
 }
