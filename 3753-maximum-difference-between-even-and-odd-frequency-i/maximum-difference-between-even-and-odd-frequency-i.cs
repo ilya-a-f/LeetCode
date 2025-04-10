@@ -4,7 +4,8 @@ public class Solution
     {
         var dict = new Dictionary<char, int>();
         foreach (var c in s)
-            dict[c] = dict.GetValueOrDefault(c) + 1;
+            if (!dict.TryAdd(c, 1))
+                dict[c] += 1;
 
         var max = int.MinValue;
         var min = int.MaxValue;
