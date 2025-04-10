@@ -4,8 +4,10 @@ public class Solution
     {
         var result = 0;
         var prev = nums[0];
+
         foreach (var num in nums)
-            result += Math.Sign(Math.Abs(prev - (prev = num)));
+            if (prev != (prev = num))
+                result += 1;
 
         return result;
     }
