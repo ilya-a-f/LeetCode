@@ -15,8 +15,8 @@ public class Solution
             
             if (i <= j)
             {
-                nums[i] = 0;
-                nums[j] = 1;
+                nums[i++] = 0;
+                nums[j--] = 1;
             }
         }
 
