@@ -1,5 +1,12 @@
 public class Solution
 {
-    public int MinOperations(int[] nums) =>
-        nums.Skip(1).Zip(nums).Sum(p => p.First != p.Second ? 1 : 0);
+    public int MinOperations(int[] nums)
+    {
+        var result = 0;
+        var prev = nums[0];
+        foreach (var num in nums)
+            result += Math.Sign(Math.Abs(prev - (prev = num)));
+
+        return result;
+    }
 }
