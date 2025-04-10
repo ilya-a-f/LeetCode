@@ -3,9 +3,12 @@ public class Solution
     public int MaxDifference(string s)
     {
         var dict = new Dictionary<char, int>();
+
         foreach (var c in s)
-            if (!dict.TryAdd(c, 1))
-                dict[c] += 1;
+        {
+            dict.TryAdd(c, 0);
+            dict[c] += 1;
+        }
 
         var max = int.MinValue;
         var min = int.MaxValue;
