@@ -6,13 +6,13 @@ public class Solution
         {
             var product = 1;
 
-            for (var i = 1; i <= n; i *= 10)
-                product *= n / i % 10;
+            for (var tmp = n; tmp > 0; tmp /= 10)
+                product *= tmp % 10;
 
             if (product % t == 0)
                 return n;
-            else
-                n += 1;
+
+            n += 1;
         }
     }
 }
