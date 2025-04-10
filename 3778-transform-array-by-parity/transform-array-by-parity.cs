@@ -11,7 +11,7 @@ public class Solution
                 nums[i++] = 0;
             else if (i <= j && int.IsOddInteger(nums[j]))
                 nums[j--] = 1;
-            else if (i <= j)
+            else
             {
                 nums[i++] = 0;
                 nums[j--] = 1;
