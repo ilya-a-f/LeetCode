@@ -1,10 +1,11 @@
 public class Solution
 {
+    const int Max = 10_000;
     public static List<int> cache = new();
 
     static Solution()
     {
-        for (var x = 1; x <= 10_000; x++)
+        for (var x = 1; x <= Max; x++)
         {
             var s = x.ToString();
 
@@ -24,8 +25,8 @@ public class Solution
     public int CountSymmetricIntegers(int low, int high)
     {
         var index = cache.BinarySearch(low);
-        var lowerBound = index < 0 ? ~index : index;
-        var upperBound = Math.Abs(cache.BinarySearch(high) + 1);
-        return upperBound - lowerBound;
+        var lower = index < 0 ? ~index : index;
+        var upper = Math.Abs(cache.BinarySearch(high) + 1);
+        return upper - lower;
     }
 }
