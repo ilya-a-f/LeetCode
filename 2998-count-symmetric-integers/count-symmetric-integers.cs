@@ -4,20 +4,18 @@ public class Solution
 
     static Solution()
     {
-        Span<char> buff = stackalloc char[5];
-
-        for (var x = 1; x <= 10_000; x++)
+        for (var i = 1; i < 10; i++)
         {
-            if (x < 100 && x % 11 == 0) {
-                cache.Add(x);
-            } else if (1000 <= x && x < 10000) {
-                int left = x / 1000 + (x % 1000) / 100;
-                int right = (x % 100) / 10 + x % 10;
-                if (left == right) {
-                    cache.Add(x);
-                }
-            }
+            cache.Add(i * 11);
+        }
 
+        for (var x = 1000; x < 10_000; x++)
+        {
+            var left = x / 1000 + (x % 1000) / 100;
+            var right = (x % 100) / 10 + x % 10;
+
+            if (left == right)
+                cache.Add(x);
         }
     }
 
