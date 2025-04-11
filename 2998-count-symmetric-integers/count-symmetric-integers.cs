@@ -1,20 +1,21 @@
 public class Solution
 {
-    const int Max = 10_000;
     public static List<int> cache = new();
 
     static Solution()
     {
-        for (var x = 1; x <= Max; x++)
-        {
-            var s = x.ToString();
+        Span<char> buf = stackalloc char[5];
 
-            if (int.IsEvenInteger(s.Length))
+        for (var x = 1; x <= 10_000; x++)
+        {
+            x.TryFormat(buf, out var len);
+
+            if (int.IsEvenInteger(len))
             {
                 var sum = 0;
 
-                for (var i = 0; i < s.Length; i++)
-                    sum += (i < s.Length / 2) ? s[i] : -s[i];
+                for (var i = 0; i < len; i++)
+                    sum += (i < len / 2) ? buf[i] : -buf[i];
 
                 if (sum == 0)
                     cache.Add(x);
