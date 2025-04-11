@@ -4,20 +4,21 @@ public class Solution
     {
         var result = 0;
         var freq = new int[10];
+
         foreach (var digit in digits)
             freq[digit] += 1;
 
-        Search(0);
+        Search(number: 0);
         return result;
 
         void Search(int number)
         {
             if (100 <= number && number <= 999)
             {
-                result += int.IsEvenInteger(number) ? 1 : 0;
+                result += 1 - number & 1;
                 return;
             }
-            
+
             int? prev = null;
 
             for (var i = 0; i < 10; i++)
@@ -33,6 +34,6 @@ public class Solution
                     freq[i] += 1;
                 }
             }
-        }                
+        }
     }
 }
