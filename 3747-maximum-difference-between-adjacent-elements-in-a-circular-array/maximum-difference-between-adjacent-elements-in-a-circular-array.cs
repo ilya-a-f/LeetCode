@@ -2,8 +2,8 @@ public class Solution
 {
     public int MaxAdjacentDistance(int[] nums)
     {
+        var result = 0;
         var prev = nums[^1];
-        var result = int.MinValue;
 
         foreach (var num in nums)
         {
