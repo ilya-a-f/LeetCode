@@ -13,13 +13,11 @@ public class Solution
 
         void Search(int number)
         {
-            if (number >= 100 && int.IsEvenInteger(number))
-                result += 1;
-
             if (number >= 100)
+            {
+                result += int.IsEvenInteger(number) ? 1 : 0;
                 return;
-
-            int? prev = null;
+            }
 
             for (var digit = 0; digit < 10; digit++)
             {
@@ -27,12 +25,11 @@ public class Solution
                 if (number == 0 && digit == 0)
                     continue;
 
-                if (prev != digit && freq[digit] > 0)
+                if (freq[digit] > 0)
                 {
                     freq[digit] -= 1;
                     Search(number * 10 + digit);
                     freq[digit] += 1;
-                    prev = digit;
                 }
             }
         }
