@@ -3,9 +3,8 @@ public class Solution
     public bool HasSameDigits(string s)
     {
         var buff = new int[s.Length];
-        var index = 0;
-        foreach (var c in s)
-            buff[index++] = c - '0';
+        for (var i = 0; i < s.Length; i++)
+            buff[i] = s[i] - '0';
 
         for (var len = buff.Length; len > 2; len--)
         {
