@@ -13,11 +13,11 @@ public class Solution
 
         void Search(int number)
         {
-            if (100 <= number && number <= 999)
-            {
-                result += 1 - number & 1;
+            if (number >= 100 && int.IsEvenInteger(number))
+                result += 1;
+
+            if (number >= 100)
                 return;
-            }
 
             int? prev = null;
 
