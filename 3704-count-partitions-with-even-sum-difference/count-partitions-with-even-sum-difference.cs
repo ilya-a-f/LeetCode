@@ -3,12 +3,6 @@ public class Solution
     public int CountPartitions(int[] nums)
     {
         var sum = nums.Sum();
-        var result = 0;
-
-        for (var i = 0; i < nums.Length - 1; i++)
-            if (int.IsEvenInteger(sum -= 2 * nums[i]))
-                result += 1;
-
-        return result;
+        return nums.Take(nums.Length - 1).Count(n => (sum -= 2 * n) % 2 == 0);
     }
 }
