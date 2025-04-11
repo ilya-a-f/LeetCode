@@ -19,12 +19,11 @@ public class Solution
                 return;
             }
 
-            for (var digit = 0; digit < 10; digit++)
-            {
-                // no leading zeros
-                if (number == 0 && digit == 0)
-                    continue;
+            // no leading zeros
+            var start = number == 0 ? 1 : 0;
 
+            for (var digit = start; digit < 10; digit++)
+            {
                 if (freq[digit] > 0)
                 {
                     freq[digit] -= 1;
