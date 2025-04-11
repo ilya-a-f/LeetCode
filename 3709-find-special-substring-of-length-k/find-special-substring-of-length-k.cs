@@ -9,10 +9,10 @@ public class Solution
         {
             if (c == prev)
                 length += 1;
-            else if (length != k)
-                length = 1;
-            else
+            else if (length == k)
                 return true;
+            else
+                length = 1;
 
             prev = c;
         }
