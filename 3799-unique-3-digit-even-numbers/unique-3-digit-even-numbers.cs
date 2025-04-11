@@ -20,7 +20,7 @@ public class Solution
             }
 
             // no leading zeros
-            var start = number == 0 ? 1 : 0;
+            var start = 1 - Math.Sign(number);
 
             for (var digit = start; digit < 10; digit++)
             {
