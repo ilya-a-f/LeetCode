@@ -1,10 +1,21 @@
 public class Solution
 {
-    public static SortedSet<int> cache =
-        new(Enumerable.Range(1, 10_000).Where(IsSymmetric));
+    public static List<int> cache = new();
 
-    public int CountSymmetricIntegers(int low, int high) =>
-        cache.GetViewBetween(low, high).Count;
+    static Solution()
+    {
+        for (var i = 1; i <= 10_000; i++)
+            if (IsSymmetric(i))
+                cache.Add(i);
+    }
+
+    public int CountSymmetricIntegers(int low, int high)
+    {
+        var lowerBound = cache.BinarySearch(low);
+        lowerBound = lowerBound < 0 ? ~lowerBound : lowerBound;
+        var upperBound = Math.Abs(cache.BinarySearch(high) + 1);
+        return upperBound - lowerBound;
+    }
 
     public static bool IsSymmetric(int x)
     {
