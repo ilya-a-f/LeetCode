@@ -4,8 +4,9 @@ public class Solution
 
     static Solution()
     {
-        for (var i = 1; i < 10; i++)
-            cache.Add(i * 11);
+        for (var x = 1; x < 100; x++)
+            if (x / 10 == x % 10)
+                cache.Add(x);
 
         for (var x = 1000; x < 10_000; x++)
             if (x / 1000 + x / 100 % 10 == x / 10 % 10 + x % 10)
