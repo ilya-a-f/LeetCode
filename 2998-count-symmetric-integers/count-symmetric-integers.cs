@@ -4,7 +4,7 @@ public class Solution
 
     static Solution()
     {
-        for (var x = 1; x < 100; x++)
+        for (var x = 10; x < 100; x++)
             if (x / 10 == x % 10)
                 cache.Add(x);
 
