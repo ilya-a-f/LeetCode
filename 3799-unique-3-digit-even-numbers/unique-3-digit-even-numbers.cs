@@ -21,17 +21,18 @@ public class Solution
 
             int? prev = null;
 
-            for (var i = 0; i < 10; i++)
+            for (var digit = 0; digit < 10; digit++)
             {
-                if (number == 0 && i == 0)
+                // no leading zeros
+                if (number == 0 && digit == 0)
                     continue;
 
-                if (prev != i && freq[i] > 0)
+                if (prev != digit && freq[digit] > 0)
                 {
-                    prev = i;
-                    freq[i] -= 1;
-                    Search(number * 10 + i);
-                    freq[i] += 1;
+                    freq[digit] -= 1;
+                    Search(number * 10 + digit);
+                    freq[digit] += 1;
+                    prev = digit;
                 }
             }
         }
