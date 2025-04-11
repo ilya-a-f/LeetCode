@@ -8,18 +8,16 @@ public class Solution
 
         for (var x = 1; x <= 10_000; x++)
         {
-            x.TryFormat(buff, out var len);
-
-            if (int.IsEvenInteger(len))
-            {
-                var sum = 0;
-
-                for (var i = 0; i < len; i++)
-                    sum += (i < len / 2) ? buff[i] : -buff[i];
-
-                if (sum == 0)
+            if (x < 100 && x % 11 == 0) {
+                cache.Add(x);
+            } else if (1000 <= x && x < 10000) {
+                int left = x / 1000 + (x % 1000) / 100;
+                int right = (x % 100) / 10 + x % 10;
+                if (left == right) {
                     cache.Add(x);
+                }
             }
+
         }
     }
 
