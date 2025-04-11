@@ -1,5 +1,5 @@
 public class Solution
 {
     public int ReverseDegree(string s) =>
-        s.Select((c, i) => ('z' - c + 1) * (i + 1)).Sum();
+        s.Select((c, i) => ('z' + 1 - c) * (i + 1)).Sum();
 }
