@@ -7,7 +7,7 @@ public class Solution
 
         foreach (var c in s)
         {
-            if (c == prev)
+            if (prev == c)
                 length += 1;
             else if (length == k)
                 return true;
