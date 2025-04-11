@@ -9,10 +9,11 @@ public class Solution
         foreach (var num in nums)
         {
             max = Math.Max(max, num);
-            if (num >= 0)
-                unique.Add(num);
+
+            if (num >= 0 && unique.Add(num))
+                sum += num;
         }
 
-        return unique.Any() ? unique.Sum() : max;
+        return int.IsNegative(max) ? max : sum;
     }
 }
