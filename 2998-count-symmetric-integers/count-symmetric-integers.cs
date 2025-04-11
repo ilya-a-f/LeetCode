@@ -8,7 +8,7 @@ public class Solution
             cache.Add(i * 11);
 
         for (var x = 1000; x < 10_000; x++)
-            if (x / 1000 + x / 100 % 10 - x / 10 % 10 - x % 10 == 0)
+            if (x / 1000 + x / 100 % 10 == x / 10 % 10 + x % 10)
                 cache.Add(x);
     }
 
