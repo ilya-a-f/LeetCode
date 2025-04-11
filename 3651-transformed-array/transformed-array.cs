@@ -7,7 +7,8 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            var j = ((i + nums[i]) % n + n) % n;
+            var j = i + nums[i];
+            j = (j % n + n) % n;
             result[i] = nums[j];
         }
 
