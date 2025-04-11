@@ -2,9 +2,9 @@ public class Solution
 {
     public bool HasSameDigits(string s)
     {
-        var buff = s.Select(c => c - '0').ToList();
+        var buff = s.Select(c => c - '0').ToArray();
 
-        for (var len = buff.Count; len > 2; len--)
+        for (var len = buff.Length; len > 2; len--)
         {
             for (var i = 0; i + 1 < len; i++)
             {
