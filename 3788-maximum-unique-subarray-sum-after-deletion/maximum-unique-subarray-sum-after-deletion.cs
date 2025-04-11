@@ -1,8 +1,5 @@
 public class Solution
 {
-    public int MaxSum(int[] nums) => nums.Max() switch
-    {
-        var max when max < 0 => max,
-        _ => nums.Distinct().Where(int.IsPositive).Sum(),
-    };        
+    public int MaxSum(int[] nums) =>
+        Math.Max(nums.Distinct().Where(num => num > 0).DefaultIfEmpty(int.MinValue).Sum(), nums.Max());
 }
