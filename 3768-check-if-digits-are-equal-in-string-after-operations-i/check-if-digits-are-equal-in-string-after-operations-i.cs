@@ -6,10 +6,10 @@ public class Solution
 
         for (var len = buff.Count; len > 2; len--)
         {
-            for (var i = 1; i < len; i++)
+            for (var i = 0; i < len - 1; i++)
             {
-                buff[i - 1] += buff[i];
-                buff[i - 1] %= 10;
+                buff[i] += buff[i + 1];
+                buff[i] %= 10;
             }
         }
 
