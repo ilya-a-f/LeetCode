@@ -1,6 +1,6 @@
 public class Solution
 {
-    public static List<int> cache = new(1000);
+    public static List<int> cache = new();
 
     static Solution()
     {
