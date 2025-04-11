@@ -1,5 +1,5 @@
 public class Solution
 {
-    public int[] MinCosts(int[] cost, int min = int.MaxValue) =>
-        Array.ConvertAll(cost, c => min = Math.Min(min, c));
+    public int[] MinCosts(int[] costs, int min = int.MaxValue) =>
+        Array.ConvertAll(costs, cost => min = Math.Min(cost, min));
 }
