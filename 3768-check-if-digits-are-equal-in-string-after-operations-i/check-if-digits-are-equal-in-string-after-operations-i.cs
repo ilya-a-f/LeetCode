@@ -2,11 +2,11 @@ public class Solution
 {
     public bool HasSameDigits(string s)
     {
-        var buff = new int[s.Length];
-        for (var i = 0; i < s.Length; i++)
-            buff[i] = s[i] - '0';
+        var buff = new List<int>(s.Length);
+        foreach (var c in s)
+            buff.Add(c - '0');
 
-        for (var len = buff.Length; len > 2; len--)
+        for (var len = buff.Count; len > 2; len--)
         {
             for (var i = 0; i + 1 < len; i++)
             {
