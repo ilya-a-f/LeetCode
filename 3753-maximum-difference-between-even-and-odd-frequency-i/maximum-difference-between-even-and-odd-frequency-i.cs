@@ -2,23 +2,19 @@ public class Solution
 {
     public int MaxDifference(string s)
     {
-        var dict = new Dictionary<char, int>(s.Length);
-
+        var freq = new Dictionary<char, int>();
         foreach (var c in s)
-        {
-            dict.TryAdd(c, 0);
-            dict[c] += 1;
-        }
+            freq[c] = freq.GetValueOrDefault(c) + 1;
 
         var max = int.MinValue;
         var min = int.MaxValue;
 
-        foreach (var freq in dict.Values)
+        foreach (var f in freq.Values)
         {
-            if (int.IsOddInteger(freq))
-                max = Math.Max(max, freq);
+            if (int.IsOddInteger(f))
+                max = Math.Max(max, f);
             else
-                min = Math.Min(min, freq);
+                min = Math.Min(min, f);
         }
 
         return max - min;
