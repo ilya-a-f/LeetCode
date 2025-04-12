@@ -7,16 +7,14 @@ public class Solution
         foreach (var num in nums)
             prefix.Add(num + prefix[^1]);
 
-        Console.WriteLine(string.Join(',', prefix));
-
+        //Console.WriteLine(string.Join(',', prefix));
 
         for (var i = 0; i < prefix.Count; i++)
-        for (var j = i + l; j < Math.Min(i + r + 1, prefix.Count); j++)
+        for (var len = l; len <= r && i + len < prefix.Count; len++)
         {
-            
-            var sum = prefix[j] - prefix[i];
+            var sum = prefix[i + len] - prefix[i];
 
-            Console.WriteLine($"i={i} j={j} sum={sum}");
+            //Console.WriteLine($"i={i} j={i + len} sum={sum}");
 
             if (result > sum && sum > 0)
                 result = sum;
