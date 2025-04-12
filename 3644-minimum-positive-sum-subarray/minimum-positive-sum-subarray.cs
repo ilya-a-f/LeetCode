@@ -10,8 +10,11 @@ public class Solution
         for (var i = 0; i + 1 < prefix.Count; i++)
         for (var j = l; i + j < prefix.Count; j++)
         {
+            if (j > r)
+                break;
+
             var sum = prefix[i + j] - prefix[i];
-            if (result > sum && sum > 0 && j <= r)
+            if (result > sum && sum > 0)
                 result = sum;
         }
 
