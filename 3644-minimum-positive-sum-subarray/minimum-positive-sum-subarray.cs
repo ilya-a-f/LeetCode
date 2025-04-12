@@ -4,6 +4,7 @@ public class Solution
     {
         var result = int.MaxValue;
         var prefix = new List<int>([0]);
+        prefix.EnsureCapacity(nums.Count);
         foreach (var num in nums)
             prefix.Add(prefix[^1] + num);
 
