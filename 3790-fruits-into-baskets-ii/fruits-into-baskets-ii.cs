@@ -2,19 +2,19 @@ public class Solution
 {
     public int NumOfUnplacedFruits(int[] fruits, int[] baskets)
     {
-        var result = 0;
-        var used = new HashSet<int>(baskets.Length);
+        var uplacedFruits = 0;
+        var used = new bool[baskets.Length];
 
         foreach (var fruit in fruits)
         {
             var placed = false;
 
             for (var i = 0; i < baskets.Length && !placed; i++)
-                placed = fruit <= baskets[i] && used.Add(i);
+                placed = fruit <= baskets[i] && !used[i] && (used[i] = true);
 
-            result += placed ? 0 : 1;
+            uplacedFruits += placed ? 0 : 1;
         }
 
-        return result;
+        return uplacedFruits;
     }
 }
