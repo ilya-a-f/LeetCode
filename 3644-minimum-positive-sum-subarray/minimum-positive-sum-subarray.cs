@@ -8,8 +8,8 @@ public class Solution
         for (var i = 0; i < nums.Count; i++)
             prefix[i + 1] = prefix[i] + nums[i];
 
-        for (var i = 0; i < prefix.Length; i++)
-        for (var size = l; size <= r && i + size < prefix.Length; size++)
+        for (var size = l; size <= r; size++)
+        for (var i = 0; i + size < prefix.Length; i++)
         {
             var sum = prefix[i + size] - prefix[i];
             if (result > sum && sum > 0)
