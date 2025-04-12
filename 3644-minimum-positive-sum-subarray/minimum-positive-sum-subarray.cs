@@ -3,7 +3,7 @@ public class Solution
     public int MinimumSumSubarray(IList<int> nums, int l, int r)
     {
         var sum = 0;
-        var prefix = new List<int>();
+        var prefix = new List<int>(nums.Count);
         foreach (var num in nums)
             prefix.Add(sum += num);
 
