@@ -5,9 +5,9 @@ public class Solution
         var result = int.MaxValue;
         var prefix = new List<int>([0]);
         foreach (var num in nums)
-            prefix.Add(num + prefix[^1]);
+            prefix.Add(prefix[^1] + num);
 
-        for (var i = 0; i < prefix.Count; i++)
+        for (var i = 0; i + 1 < prefix.Count; i++)
         for (var j = l; j <= r && i + j < prefix.Count; j++)
         {
             var sum = prefix[i + j] - prefix[i];
