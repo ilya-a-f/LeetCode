@@ -3,18 +3,14 @@ public class Solution
     public int MinimumSumSubarray(IList<int> nums, int l, int r)
     {
         var result = int.MaxValue;
-        var prefix = new List<int>([0]);
-        prefix.EnsureCapacity(nums.Count);
-        foreach (var num in nums)
-            prefix.Add(prefix[^1] + num);
+        var prefix = new int[nums.Count + 1];
+        for (var i = 0; i < nums.Count; i++)
+            prefix[i + 1] = prefix[i] + nums[i];
 
-        for (var i = 0; i < prefix.Count; i++)
-        for (var j = l; i + j < prefix.Count; j++)
+        for (var i = 0; i < prefix.Length; i++)
+        for (var size = l; size <= r && i + size < prefix.Length; size++)
         {
-            if (j > r)
-                break;
-
-            var sum = prefix[i + j] - prefix[i];
+            var sum = prefix[i + size] - prefix[i];
             if (result > sum && sum > 0)
                 result = sum;
         }
