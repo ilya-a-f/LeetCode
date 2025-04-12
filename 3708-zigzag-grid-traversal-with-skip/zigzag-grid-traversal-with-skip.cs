@@ -14,8 +14,8 @@ public class Solution
             if (++row >= m)
                 break;
             
-            for (var col = 1 + n % 2; col <= n; col += 2)
-                result.Add(grid[row][^col]);
+            for (var col = n - 1 - n % 2; col >= 0; col -= 2)
+                result.Add(grid[row][col]);
         }
 
         return result;
