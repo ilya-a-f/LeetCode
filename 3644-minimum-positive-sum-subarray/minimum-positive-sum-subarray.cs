@@ -2,19 +2,24 @@ public class Solution
 {
     public int MinimumSumSubarray(IList<int> nums, int l, int r)
     {
-        var sum = 0;
-        var prefix = new List<int>(nums.Count);
-        foreach (var num in nums)
-            prefix.Add(sum += num);
-
         var result = int.MaxValue;
+        var prefix = new List<int>([0]);
+        foreach (var num in nums)
+            prefix.Add(num + prefix[^1]);
+
+        Console.WriteLine(string.Join(',', prefix));
+
 
         for (var i = 0; i < prefix.Count; i++)
-        for (var j = i + l - 1; j < i + r && j < prefix.Count; j++)
+        for (var j = i + l; j < Math.Min(i + r + 1, prefix.Count); j++)
         {
-            var subSum = prefix[j] - prefix[i] + nums[i];
-            if (result > subSum && subSum > 0)
-                result = subSum;
+            
+            var sum = prefix[j] - prefix[i];
+
+            Console.WriteLine($"i={i} j={j} sum={sum}");
+
+            if (result > sum && sum > 0)
+                result = sum;
         }
 
         return result != int.MaxValue ? result : -1;
