@@ -8,10 +8,10 @@ public class Solution
             prefix.Add(prefix[^1] + num);
 
         for (var i = 0; i + 1 < prefix.Count; i++)
-        for (var j = l; j <= r && i + j < prefix.Count; j++)
+        for (var j = l; i + j < prefix.Count; j++)
         {
             var sum = prefix[i + j] - prefix[i];
-            if (result > sum && sum > 0)
+            if (result > sum && sum > 0 && j <= r)
                 result = sum;
         }
 
