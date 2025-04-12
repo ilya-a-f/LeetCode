@@ -4,6 +4,7 @@ public class Solution
     {
         var result = int.MaxValue;
         var prefix = new int[nums.Count + 1];
+
         for (var i = 0; i < nums.Count; i++)
             prefix[i + 1] = prefix[i] + nums[i];
 
