@@ -2,24 +2,24 @@ public class Solution
 {
     public int TotalFruit(int[] fruits)
     {
-        var left = 0;
-        var freq = new Dictionary<int, int>();
         var result = 0;
+        var count = 0;
+        var freq = new int[fruits.Length];
         
-        for (var right = 0; right < fruits.Length; right++)
+        for (int beg = 0, end = 0; end < fruits.Length; end++)
         {
-            var fruit =fruits[right];
-            freq.TryAdd(fruit, 0);
-            freq[fruit] += 1;
+            if (freq[fruits[end]]++ == 0)
+                count += 1;
 
-            while (freq.Count > 2)
+            while(count > 2)
             {
-                if (--freq[fruits[left]] == 0)
-                    freq.Remove(fruits[left]);
-                left += 1;
+                if (--freq[fruits[beg]] == 0)
+                    count -= 1;
+
+                beg += 1;
             }
 
-            result = Math.Max(result, right - left + 1);
+            result = Math.Max(result, end - beg + 1);
         }
 
         return result;
