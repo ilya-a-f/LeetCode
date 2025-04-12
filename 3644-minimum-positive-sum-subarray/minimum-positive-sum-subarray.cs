@@ -7,7 +7,7 @@ public class Solution
         foreach (var num in nums)
             prefix.Add(prefix[^1] + num);
 
-        for (var i = 0; i + 1 < prefix.Count; i++)
+        for (var i = 0; i < prefix.Count; i++)
         for (var j = l; i + j < prefix.Count; j++)
         {
             if (j > r)
