@@ -7,15 +7,12 @@ public class Solution
         var res = pow(20, n / 2, Modulo);
 
         if (long.IsOddInteger(n))
-        {
-            res *= 5;
-            res %= Modulo;
-        }
+            res = res * 5 % Modulo;
 
         return (int)res;
     }
 
-    long pow(long a, long b, long mod)
+    public long pow(long a, long b, long mod)
     {
         var res = 1L;
 
@@ -25,13 +22,9 @@ public class Solution
         while (b > 0)
         {
             if ((b & 1) != 0)
-            {
-                res *= a;
-                res %= mod;
-            }
+                res = res * a % mod;
 
-            a *= a;
-            a %= mod;
+            a = a * a % mod;
             b >>>= 1;
         }
 
