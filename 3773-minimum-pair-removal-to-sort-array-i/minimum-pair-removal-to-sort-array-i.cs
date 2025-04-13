@@ -20,9 +20,13 @@ public class Solution
 
         return result;
 
-        bool IsNonDecreasing(
-            List<int> list,
-            int prev = int.MinValue) =>
-            list.All(curr => prev <= (prev = curr));
+        bool IsNonDecreasing(List<int> list)
+        {
+            for (var i = 1; i < list.Count; i++)
+                if (list[i - 1] > list[i])
+                    return false;
+            
+            return true;
+        }
     }
 }
