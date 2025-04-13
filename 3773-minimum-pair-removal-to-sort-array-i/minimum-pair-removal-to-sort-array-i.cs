@@ -3,7 +3,7 @@ public class Solution
     public int MinimumPairRemoval(int[] nums)
     {
         var result = 0;
-        var list = nums.ToList();
+        var list = new List<int>(nums);
 
         while (!ScanList(list, out var i))
         {
