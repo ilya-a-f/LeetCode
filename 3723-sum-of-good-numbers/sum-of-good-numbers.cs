@@ -7,8 +7,8 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if ((i - k <  0 || nums[i] > nums[i - k]) &&
-                (i + k >= n || nums[i] > nums[i + k]))
+            if (nums[i] > nums.ElementAtOrDefault(i - k) &&
+                nums[i] > nums.ElementAtOrDefault(i + k))
                 result += nums[i];
         }
 
