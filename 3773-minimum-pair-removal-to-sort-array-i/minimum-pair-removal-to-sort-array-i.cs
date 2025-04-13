@@ -5,9 +5,9 @@ public class Solution
         var result = 0;
         var list = nums.ToList();
 
-        while (!IsNonDecreasing(list))
+        while (!ScanList(list, out var i))
         {
-            var i = FindMinSumIndex(list);
+            Console.WriteLine(string.Join(",", list) + $" i={i}");
             list[i + 1] += list[i];
             list.RemoveAt(i);
             result += 1;
@@ -16,30 +16,24 @@ public class Solution
         return result;
     }
 
-    public bool IsNonDecreasing(List<int> list)
+    public bool ScanList(List<int> list, out int minSumIndex)
     {
-        for (var i = 1; i < list.Count; i++)
-            if (list[i] < list[i - 1])
-                return false;
-
-        return true;
-    }
-
-    public int FindMinSumIndex(List<int> list)
-    {
-        var idx = int.MinValue;
+        minSumIndex = int.MinValue;
+        var isNonDecreasing = true;
         var min = int.MaxValue;
 
-        for (var i = 0; i < list.Count - 1; i++)
+        for (var i = 1; i < list.Count; i++)
         {
-            var sum = list[i] + list[i + 1];
+            isNonDecreasing &= list[i] >= list[i - 1];
+            var sum = list[i - 1] + list[i];
+
             if (sum < min)
             {
+                minSumIndex = i - 1;
                 min = sum;
-                idx = i;
             }
         }
 
-        return idx;
+        return isNonDecreasing;
     }
 }
