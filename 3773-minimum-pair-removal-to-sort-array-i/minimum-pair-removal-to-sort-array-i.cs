@@ -7,7 +7,6 @@ public class Solution
 
         while (!ScanList(list, out var i))
         {
-            Console.WriteLine(string.Join(",", list) + $" i={i}");
             list[i + 1] += list[i];
             list.RemoveAt(i);
             result += 1;
