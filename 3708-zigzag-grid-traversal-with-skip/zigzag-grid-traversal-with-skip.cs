@@ -1,7 +1,9 @@
-public class Solution
-{
-    public IList<int> ZigzagTraversal(int[][] grid) => grid
-        .SelectMany((row, i) => i % 2 == 0 ? row : row.Reverse())
-        .Where((num, i) => i % 2 == 0)
-        .ToList();
+public class Solution {
+    public IList<int> ZigzagTraversal(int[][] grid) {
+        for (var i = 1; i < grid.Length; i += 2)
+            Array.Reverse(grid[i]);
+        
+        return grid.SelectMany(row => row).Where((_, i) => i % 2 == 0).ToList();  
+
+    }
 }
