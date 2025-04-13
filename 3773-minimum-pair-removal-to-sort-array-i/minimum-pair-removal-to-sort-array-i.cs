@@ -7,12 +7,7 @@ public class Solution
 
         while (!IsNonDecreasing(list))
         {
-            var idx = 0;
-
-            for (var i = 0; i < list.Count - 1; i++)
-                if (list[i] + list[i + 1] < list[idx] + list[idx + 1])
-                    idx = i;
-
+            var idx = GetIndexOfMinPairSum(list);
             list[idx] += list[idx + 1];
             list.RemoveAt(idx + 1);
             result += 1;
@@ -27,6 +22,23 @@ public class Solution
                     return false;
             
             return true;
+        }
+
+        int GetIndexOfMinPairSum(List<int> list)
+        {
+            var idx = int.MinValue;
+            var sum = int.MaxValue;
+
+            for (var i = 0; i < list.Count - 1; i++)
+            {
+                if (sum > list[i] + list[i + 1])
+                {
+                    sum = list[i] + list[i + 1];
+                    idx = i;
+                }
+            }
+
+            return idx;
         }
     }
 }
