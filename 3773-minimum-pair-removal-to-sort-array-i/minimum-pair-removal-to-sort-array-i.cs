@@ -7,12 +7,14 @@ public class Solution
 
         while (!IsNonDecreasing(list))
         {
-            var i = Enumerable
-                .Range(0, list.Count - 1)
-                .MinBy(i => list[i] + list[i + 1]);
+            var idx = 0;
 
-            list[i] += list[i + 1];
-            list.RemoveAt(i + 1);
+            for (var i = 0; i < list.Count - 1; i++)
+                if (list[i] + list[i + 1] < list[idx] + list[idx + 1])
+                    idx = i;
+
+            list[idx] += list[idx + 1];
+            list.RemoveAt(idx + 1);
             result += 1;
         }
 
