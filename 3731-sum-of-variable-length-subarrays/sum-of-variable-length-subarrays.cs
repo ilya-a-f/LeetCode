@@ -3,17 +3,15 @@ public class Solution
     public int SubarraySum(int[] nums)
     {
         var result = 0;
-        var prefix = new int[nums.Length + 1];
-
-        for (var i = 0; i < nums.Length; i++)
-            prefix[i + 1] = prefix[i] + nums[i];
+        var sums = new int[nums.Length + 1];
 
         for (var i = 0; i < nums.Length; i++)
         {
             var j = Math.Max(0, i - nums[i]);
-            result += prefix[i + 1] - prefix[j];
+            sums[i + 1] = sums[i] + nums[i];
+            result += sums[i + 1] - sums[j];
         }
 
-        return result;        
+        return result;
     }
 }
