@@ -6,14 +6,14 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (nums[i] > GetAt(nums, i - k) &&
-                nums[i] > GetAt(nums, i + k))
+            if (nums[i] > NumberAtOrMinValue(i - k) &&
+                nums[i] > NumberAtOrMinValue(i + k))
                 result += nums[i];
         }
 
         return result;
-    }
 
-    int GetAt(int[] nums, int i) =>
-        i >= 0 && i < nums.Length ? nums[i] : int.MinValue;
+        int NumberAtOrMinValue(int i) =>
+            i >= 0 && i < nums.Length ? nums[i] : int.MinValue;
+    }
 }
