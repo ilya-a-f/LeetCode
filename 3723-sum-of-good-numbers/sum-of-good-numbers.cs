@@ -6,14 +6,14 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (nums[i] > NumberAtOrMinValue(i - k) &&
-                nums[i] > NumberAtOrMinValue(i + k))
+            if (nums[i] > GetOrDefault(i - k) &&
+                nums[i] > GetOrDefault(i + k))
                 result += nums[i];
         }
 
         return result;
 
-        int NumberAtOrMinValue(int i) =>
-            i >= 0 && i < nums.Length ? nums[i] : int.MinValue;
+        int GetOrDefault(int i, int @default = int.MinValue) =>
+            i >= 0 && i < nums.Length ? nums[i] : @default;
     }
 }
