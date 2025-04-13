@@ -2,15 +2,8 @@ public class Solution
 {
     const int Modulo = 1_000_000_007;
 
-    public int CountGoodNumbers(long n)
-    {
-        var res = pow(20, n / 2, Modulo);
-
-        if (long.IsOddInteger(n))
-            res = res * 5 % Modulo;
-
-        return (int)res;
-    }
+    public int CountGoodNumbers(long n) =>
+        (int)(pow(5, (n + 1) / 2, Modulo) * pow(4, n / 2, Modulo) % Modulo);
 
     public long pow(long a, long b, long mod)
     {
