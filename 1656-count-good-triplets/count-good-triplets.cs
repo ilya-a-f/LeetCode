@@ -7,10 +7,12 @@ public class Solution
         for (var i = 0; i < arr.Length; i++)
         for (var j = i + 1; j < arr.Length; j++)
         for (var k = j + 1; k < arr.Length; k++)
+        {
             if (Math.Abs(arr[i] - arr[j]) <= a &&
                 Math.Abs(arr[j] - arr[k]) <= b &&
                 Math.Abs(arr[i] - arr[k]) <= c)
                 result += 1;
+        }
 
         return result;
     }
