@@ -9,9 +9,6 @@ public class Solution
     {
         var res = 1L;
 
-        if (b == 0)
-            return res;
-
         while (b > 0)
         {
             if ((b & 1) != 0)
