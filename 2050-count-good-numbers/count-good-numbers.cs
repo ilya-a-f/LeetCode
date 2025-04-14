@@ -2,8 +2,13 @@ public class Solution
 {
     const int Modulo = 1_000_000_007;
 
-    public int CountGoodNumbers(long n) =>
-        (int)(pow(5, (n + 1) / 2, Modulo) * pow(4, n / 2, Modulo) % Modulo);
+    public int CountGoodNumbers(long n)
+    {
+        var result = 1L;
+        result *= pow(5, (n + 1) / 2, Modulo);
+        result *= pow(4, n / 2, Modulo);
+        return (int)(result % Modulo);
+    }
 
     public long pow(long a, long b, long mod)
     {
