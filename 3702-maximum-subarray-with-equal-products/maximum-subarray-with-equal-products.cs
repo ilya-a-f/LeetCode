@@ -1,5 +1,7 @@
 public class Solution
 {
+    static int[] primeDivisors = PrimeDivisors(10);
+
     public int MaxLength(int[] nums)
     {
         var result = 2;
@@ -18,29 +20,31 @@ public class Solution
         return result;
     }
 
-    static int[] primeDivisors = new int[11];
-
-    static Solution()
+    static int[] PrimeDivisors(int max)
     {
+        var divisors = new int[max + 1];
+
         for (var i = 0; i <= 10; i++)
-        foreach (var div in primeDivisorsDict[i])
-            primeDivisors[i] |= 1 << div;
-    }
+            foreach (var div in primeDivisorsDict(i))
+                divisors[i] |= 1 << div;
 
-    static Dictionary<int, int[]> primeDivisorsDict = new()
-    {
-        [0] =  [],
-        [1] =  [],
-        [2] =  [2],
-        [3] =  [3],
-        [4] =  [2, 2],
-        [5] =  [5],
-        [6] =  [2, 3],
-        [7] =  [7],
-        [8] =  [2, 2, 2],
-        [9] =  [3, 3, 3],
-        [10] = [2, 5],
-    };
+        return divisors;
+
+        int[] primeDivisorsDict(int n) => n switch
+        {
+            0 =>  [],
+            1 =>  [],
+            2 =>  [2],
+            3 =>  [3],
+            4 =>  [2, 2],
+            5 =>  [5],
+            6 =>  [2, 3],
+            7 =>  [7],
+            8 =>  [2, 2, 2],
+            9 =>  [3, 3, 3],
+            10 => [2, 5],
+        };
+    }
 
 
 }
