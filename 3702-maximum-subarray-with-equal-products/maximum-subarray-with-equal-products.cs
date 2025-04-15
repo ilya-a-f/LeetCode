@@ -1,32 +1,33 @@
 public class Solution
 {
-    static int[] divisors = GetDivisors(max: 10);
+    static int[] divisors = InitDivisors(max: 10);
 
     public int MaxLength(int[] nums)
     {
-        var divisorsInWindow = 0;
-        var result = Math.Min(2, nums.Length);
+        var result = Math.Min(nums.Length, 2);
+        var hasDivisors = 0;
 
-        for (int end = 0, beg = 0; end < nums.Length; end++)
+        for (int beg = 0, end = 0; end < nums.Length; end++)
         {
-            var divisorsToAdd = divisors[nums[end]];
+            var newDivisors = divisors[nums[end]];
 
-            while ((divisorsToAdd & divisorsInWindow) != 0)
-                divisorsInWindow ^= divisors[nums[beg++]];
+            while ((newDivisors & hasDivisors) != 0)
+                hasDivisors ^= divisors[nums[beg++]];
 
-            divisorsInWindow |= divisorsToAdd;
+            hasDivisors |= newDivisors;
             result = Math.Max(result, end - beg + 1);
         }
 
         return result;
     }
 
-    static int[] GetDivisors(int max)
+    static int[] InitDivisors(int max)
     {
         var divisors = new int[max + 1];
 
         for (var i = 2; i <= max; i += 1)
         for (var j = i; j <= max; j += i)
+            // 'j' is divisible by 'i'
             divisors[j] |= 1 << i;
 
         return divisors;
