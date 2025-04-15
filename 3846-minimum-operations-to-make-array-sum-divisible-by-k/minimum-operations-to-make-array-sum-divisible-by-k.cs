@@ -1,8 +1,4 @@
 public class Solution
 {
-    public int MinOperations(int[] nums, int k)
-    {
-        var sum = nums.Sum();
-        return sum - sum / k * k;
-    }
+    public int MinOperations(int[] nums, int k) => nums.Sum() % k;
 }
