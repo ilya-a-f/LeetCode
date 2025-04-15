@@ -6,13 +6,15 @@ public class Solution
         foreach (var num in nums)
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
-        if (k == nums.Length)
-            return nums.Max();
+        bool numIsUnique(int num) => freq[num] == 1;
 
-        int[] candidates = (k == 1) ? nums : [nums[0], nums[^1]];
-        return candidates
-            .Where(c => freq[c] == 1)
-            .DefaultIfEmpty(-1)
-            .Max();            
+        var candidates = k switch
+        {
+            1 => nums.Where(numIsUnique),
+            _ when k == nums.Length => nums,
+            _ => new int[] { nums[0], nums[^1] }.Where(numIsUnique),
+        };
+
+        return candidates.DefaultIfEmpty(-1).Max();
     }
 }
