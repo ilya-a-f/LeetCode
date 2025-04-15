@@ -3,7 +3,9 @@ public class Solution
     public int LargestInteger(int[] nums, int k)
     {
         var unique = new Dictionary<int, bool>();
-        Array.ForEach(nums, num => unique[num] = !unique.ContainsKey(num));
+
+        foreach (var num in nums)
+            unique[num] = !unique.ContainsKey(num);
 
         var candidates = k switch
         {
