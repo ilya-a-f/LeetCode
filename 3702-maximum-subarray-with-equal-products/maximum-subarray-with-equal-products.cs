@@ -1,6 +1,6 @@
 public class Solution
 {
-    static int[] primeDivisors = PrimeDivisors(10);
+    static IReadOnlyList<int> primeDivisors = GetPrimeDivisors(max: 10);
 
     public int MaxLength(int[] nums)
     {
@@ -21,7 +21,7 @@ public class Solution
         return result;
     }
 
-    static int[] PrimeDivisors(int max)
+    static int[] GetPrimeDivisors(int max)
     {
         var divisors = new int[max + 1];
 
