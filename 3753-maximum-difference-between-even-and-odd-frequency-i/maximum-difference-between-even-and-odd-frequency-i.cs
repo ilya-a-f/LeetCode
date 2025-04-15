@@ -3,6 +3,7 @@ public class Solution
     public int MaxDifference(string s)
     {
         var dict = new Dictionary<char, int>();
+
         foreach (var c in s)
             dict[c] = dict.GetValueOrDefault(c) + 1;
 
