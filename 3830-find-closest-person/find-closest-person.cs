@@ -4,6 +4,7 @@ public class Solution
     {
         var dist1 = Math.Abs(z - x);
         var dist2 = Math.Abs(z - y);
+
         return (dist1 - dist2) switch
         {
               0 => 0,
