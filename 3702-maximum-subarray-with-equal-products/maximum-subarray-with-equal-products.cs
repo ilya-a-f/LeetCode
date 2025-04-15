@@ -4,16 +4,17 @@ public class Solution
 
     public int MaxLength(int[] nums)
     {
-        var result = 2;
-        var divisors = 0;
+        var divisorsInWindow = 0;
+        var result = Math.Min(2, nums.Length);
 
         for (int end = 0, beg = 0; end < nums.Length; end++)
         {
-            var curr = primeDivisors[nums[end]];
-            while ((divisors & curr) != 0)
-                divisors ^= primeDivisors[nums[beg++]];
+            var newDivisors = primeDivisors[nums[end]];
 
-            divisors |= curr;
+            while ((newDivisors & divisorsInWindow) != 0)
+                divisorsInWindow ^= primeDivisors[nums[beg++]];
+
+            divisorsInWindow |= newDivisors;
             result = Math.Max(result, end - beg + 1);
         }
 
@@ -24,27 +25,15 @@ public class Solution
     {
         var divisors = new int[max + 1];
 
-        for (var i = 0; i <= 10; i++)
-            foreach (var div in primeDivisorsDict(i))
-                divisors[i] |= 1 << div;
+        for (var i = 2; i <= max; i++)
+        {
+            if (divisors[i] == 0)
+            {
+                for (var j = i; j <= max; j += i)
+                    divisors[j] |= 1 << i;
+            }
+        }
 
         return divisors;
-
-        int[] primeDivisorsDict(int n) => n switch
-        {
-            0 =>  [],
-            1 =>  [],
-            2 =>  [2],
-            3 =>  [3],
-            4 =>  [2, 2],
-            5 =>  [5],
-            6 =>  [2, 3],
-            7 =>  [7],
-            8 =>  [2, 2, 2],
-            9 =>  [3, 3, 3],
-            10 => [2, 5],
-        };
     }
-
-
 }
