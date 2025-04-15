@@ -1,6 +1,6 @@
 public class Solution
 {
-    static IReadOnlyList<int> primeDivisors = GetPrimeDivisors(max: 10);
+    static int[] divisors = GetDivisors(max: 10);
 
     public int MaxLength(int[] nums)
     {
@@ -9,30 +9,25 @@ public class Solution
 
         for (int end = 0, beg = 0; end < nums.Length; end++)
         {
-            var newDivisors = primeDivisors[nums[end]];
+            var divisorsToAdd = divisors[nums[end]];
 
-            while ((newDivisors & divisorsInWindow) != 0)
-                divisorsInWindow ^= primeDivisors[nums[beg++]];
+            while ((divisorsToAdd & divisorsInWindow) != 0)
+                divisorsInWindow ^= divisors[nums[beg++]];
 
-            divisorsInWindow |= newDivisors;
+            divisorsInWindow |= divisorsToAdd;
             result = Math.Max(result, end - beg + 1);
         }
 
         return result;
     }
 
-    static int[] GetPrimeDivisors(int max)
+    static int[] GetDivisors(int max)
     {
         var divisors = new int[max + 1];
 
-        for (var i = 2; i <= max; i++)
-        {
-            if (divisors[i] == 0)
-            {
-                for (var j = i; j <= max; j += i)
-                    divisors[j] |= 1 << i;
-            }
-        }
+        for (var i = 2; i <= max; i += 1)
+        for (var j = i; j <= max; j += i)
+            divisors[j] |= 1 << i;
 
         return divisors;
     }
