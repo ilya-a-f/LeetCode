@@ -2,7 +2,8 @@ public class Solution
 {
     public int MaxDifference(string s)
     {
-        var frq = s.GroupBy(c => c, (c, g) => g.Count()).ToList();
+        var groups = s.GroupBy(c => c);
+        var frq = groups.Select(g => g.Count());
         var max = frq.Where(int.IsOddInteger).Max();
         var min = frq.Where(int.IsEvenInteger).Min();
         return max - min;
