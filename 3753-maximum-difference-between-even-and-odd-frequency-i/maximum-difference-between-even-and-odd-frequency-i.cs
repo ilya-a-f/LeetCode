@@ -2,12 +2,12 @@ public class Solution
 {
     public int MaxDifference(string s)
     {
-        var freq = new Dictionary<char, int>();
-        foreach (var c in s)
-            freq[c] = freq.GetValueOrDefault(c) + 1;
-
         var max = int.MinValue;
         var min = int.MaxValue;
+
+        var freq = s.GroupBy(c => c)
+            .ToDictionary(g => g.Key, g => g.Count());
+
 
         foreach (var f in freq.Values)
         {
