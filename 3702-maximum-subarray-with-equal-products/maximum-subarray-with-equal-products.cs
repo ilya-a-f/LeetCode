@@ -4,18 +4,19 @@ public class Solution
 
     public int MaxLength(int[] nums)
     {
-        var result = Math.Min(nums.Length, 2);
+        var left = 0;
         var hasDivisors = 0;
+        var result = Math.Min(nums.Length, 2);
 
-        for (int beg = 0, end = 0; end < nums.Length; end++)
+        for (var right = 0; right < nums.Length; right++)
         {
-            var newDivisors = divisors[nums[end]];
+            var newDivisors = divisors[nums[right]];
 
             while ((newDivisors & hasDivisors) != 0)
-                hasDivisors ^= divisors[nums[beg++]];
+                hasDivisors ^= divisors[nums[left++]];
 
+            result = Math.Max(result, right - left + 1);
             hasDivisors |= newDivisors;
-            result = Math.Max(result, end - beg + 1);
         }
 
         return result;
@@ -27,8 +28,10 @@ public class Solution
 
         for (var i = 2; i <= max; i += 1)
         for (var j = i; j <= max; j += i)
+        {
             // 'j' is divisible by 'i'
             divisors[j] |= 1 << i;
+        }
 
         return divisors;
     }
