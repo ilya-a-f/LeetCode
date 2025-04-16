@@ -10,11 +10,10 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             sum += nums[i];
+            dict.TryAdd(sum, i);
 
             if (dict.TryGetValue(sum - k, out var j))
                 result = Math.Max(result, i - j);
-
-            dict.TryAdd(sum, i);
         }
 
         return result;
