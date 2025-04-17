@@ -3,23 +3,23 @@ public class Solution
     public int TotalFruit(int[] fruits)
     {
         var result = 0;
-        var count = 0;
-        var freq = new int[fruits.Length];
-        
-        for (int beg = 0, end = 0; end < fruits.Length; end++)
+        var dict = new Dictionary<int, int>();
+
+        for (int left = 0, right = 0; right < fruits.Length; right++)
         {
-            if (freq[fruits[end]]++ == 0)
-                count += 1;
+            dict.TryAdd(fruits[right], 0);
+            dict[fruits[right]] += 1;
 
-            while(count > 2)
+            while (dict.Count > 2)
             {
-                if (--freq[fruits[beg]] == 0)
-                    count -= 1;
+                dict[fruits[left]] -= 1;
+                if (dict[fruits[left]] == 0)
+                    dict.Remove(fruits[left]);
 
-                beg += 1;
+                left += 1;
             }
 
-            result = Math.Max(result, end - beg + 1);
+            result = Math.Max(result, right - left + 1);
         }
 
         return result;
