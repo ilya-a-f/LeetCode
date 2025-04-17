@@ -13,6 +13,7 @@ public class Solution
             while (dict.Count > 2)
             {
                 dict[fruits[left]] -= 1;
+
                 if (dict[fruits[left]] == 0)
                     dict.Remove(fruits[left]);
 
