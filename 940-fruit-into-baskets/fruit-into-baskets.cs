@@ -2,10 +2,11 @@ public class Solution
 {
     public int TotalFruit(int[] fruits)
     {
+        var left = 0;
         var result = 0;
         var dict = new Dictionary<int, int>();
 
-        for (int left = 0, right = 0; right < fruits.Length; right++)
+        for (var right = 0; right < fruits.Length; right++)
         {
             dict.TryAdd(fruits[right], 0);
             dict[fruits[right]] += 1;
