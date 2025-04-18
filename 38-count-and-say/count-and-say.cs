@@ -10,14 +10,10 @@ public class Solution
 
     static Solution()
     {
-        for (var i = 1; i <= MaxN; i++)
-        {
-            cache[i] = i switch
-            {
-                1 => "1",
-                _ => RLE(cache[i - 1]),
-            };
-        }
+        cache[1] = "1";
+
+        for (var i = 2; i <= MaxN; i++)
+            cache[i] = RLE(cache[i - 1]);
     }
 
     static string RLE(string str)
