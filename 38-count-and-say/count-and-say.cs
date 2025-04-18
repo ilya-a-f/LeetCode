@@ -1,25 +1,31 @@
 public class Solution
 {
-    static Dictionary<int, string> cache = new();
+    const int MaxN = 30;
+
+    static Dictionary<int, string> cache = new(MaxN);
 
     static Solution()
     {
-        var str = cache[1] = "1";
-
-        for (var i = 2; i <= 30; i++)
-            cache[i] = Rle(cache[i - 1]);
+        for (var i = 1; i <= MaxN; i++)
+        {
+            cache[i] = i switch
+            {
+                1 => "1",
+                _ => RLE(cache[i - 1]),
+            };
+        }
     }
 
-    static string Rle(string str)
+    static string RLE(string str)
     {
         var buf = new StringBuilder();
-        var start = 0;
 
-        for (var i = 1; i <= str.Length; i++)
+        for (int start = 0, i = 0; i <= str.Length; i++)
         {
             if (i == str.Length || str[start] != str[i])
             {
-                buf.Append($"{i - start}{str[start]}");
+                buf.Append(i - start);
+                buf.Append(str[start]);
                 start = i;
             }
         }
@@ -27,5 +33,7 @@ public class Solution
         return buf.ToString();
     }
 
-    public string CountAndSay(int n) => cache[n];
+    public string CountAndSay(int n) =>
+        cache.TryGetValue(n, out var result) ?
+            result : throw new("Invalid input");
 }
