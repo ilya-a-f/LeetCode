@@ -2,6 +2,10 @@ public class Solution
 {
     const int MaxN = 30;
 
+    public string CountAndSay(int n) =>
+        cache.TryGetValue(n, out var result) ?
+            result : throw new("Invalid input");
+
     static Dictionary<int, string> cache = new(MaxN);
 
     static Solution()
@@ -32,8 +36,4 @@ public class Solution
 
         return buf.ToString();
     }
-
-    public string CountAndSay(int n) =>
-        cache.TryGetValue(n, out var result) ?
-            result : throw new("Invalid input");
 }
