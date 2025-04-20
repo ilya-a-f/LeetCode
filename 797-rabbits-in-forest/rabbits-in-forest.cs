@@ -8,16 +8,14 @@ public class Solution
         foreach (var answer in answers)
         {
             var group = answer + 1;
-            dict.TryAdd(group, 0);
+
+            if (dict.TryAdd(group, 0))
+                result += group;
 
             if (++dict[group] == group)
-            {
-                dict[group] = 0;
-                result += group;
-            }
+                dict.Remove(group);
         }
 
-        result += dict.Sum(kv => kv.Value != 0 ? kv.Key : 0);
         return result;
     }
 }
