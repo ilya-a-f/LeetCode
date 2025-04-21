@@ -14,6 +14,6 @@ public class Solution
         }
 
         var result = (upper - lower) - (max - min) + 1;
-        return (int)Math.Max(0, result);
+        return (int)Math.Max(result, 0);
     }
 }
