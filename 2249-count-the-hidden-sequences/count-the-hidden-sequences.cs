@@ -13,7 +13,7 @@ public class Solution
             min = Math.Min(min, cur);
         }
 
-        var result = upper - lower - max + min + 1;
+        var result = (upper - lower) - (max - min) + 1;
         return (int)Math.Max(0, result);
     }
 }
