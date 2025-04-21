@@ -5,15 +5,13 @@ public class Solution
         var cur = 0;
         var max = 0;
         var min = 0;
+        var n = differences.Length;
 
-        foreach (var difference in differences)
+        for (var i = 0; i < n && max - min <= upper - lower; i++)
         {
-            cur += difference;
+            cur += differences[i];
             max = Math.Max(max, cur);
             min = Math.Min(min, cur);
-
-            if (max - min > upper - lower)
-                break;
         }
 
         var result = upper - lower - max + min + 1;
