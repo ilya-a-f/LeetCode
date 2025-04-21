@@ -2,17 +2,21 @@ public class Solution
 {
     public int NumberOfArrays(int[] differences, int lower, int upper)
     {
-        var cur = 0L;
-        var max = 0L;
-        var min = 0L;
+        var cur = 0;
+        var max = 0;
+        var min = 0;
 
         foreach (var difference in differences)
         {
             cur += difference;
             max = Math.Max(max, cur);
             min = Math.Min(min, cur);
+
+            if (max - min > upper - lower)
+                break;
         }
 
-        return (int)Math.Max(0, upper - lower - max + min + 1);
+        var result = upper - lower - max + min + 1;
+        return Math.Max(0, result);
     }
 }
