@@ -13,7 +13,8 @@ public class Solution
             }
             else
             {
-                (nums[i], nums[j]) = (nums[j--], 1);
+                nums[i] = nums[j];
+                nums[j--] = 1;
             }
         }
 
