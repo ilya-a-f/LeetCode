@@ -8,13 +8,12 @@ public class Solution
         while (i <= j)
         {
             if (int.IsEvenInteger(nums[i]))
-                nums[i++] = 0;
-            else if (int.IsOddInteger(nums[j]))
-                nums[j--] = 1;
-            else
             {
                 nums[i++] = 0;
-                nums[j--] = 1;
+            }
+            else
+            {
+                (nums[i], nums[j]) = (nums[j--], 1);
             }
         }
 
