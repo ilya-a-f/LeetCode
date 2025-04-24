@@ -4,7 +4,7 @@ public class Solution
     {
         var result = 0;
         var count = nums.ToHashSet().Count;
-        var freq = new Dictionary<int, int>();
+        var freq = new Dictionary<int, int>(count);
 
         for (int left = 0, right = 0; left < nums.Length; left++)
         {
