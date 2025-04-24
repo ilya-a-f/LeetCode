@@ -3,15 +3,15 @@ public class Solution
     public int CountCompleteSubarrays(int[] nums)
     {
         var result = 0;
-        var distinct = nums.ToHashSet().Count;
+        var count = nums.ToHashSet().Count;
         var freq = new Dictionary<int, int>();
 
-        for (int left = 0, right = 0; left < nums.Length; left += 1)
+        for (int left = 0, right = 0; left < nums.Length; left++)
         {
-            while (freq.Count < distinct && right < nums.Length)
-                freq[nums[right]] = freq.GetValueOrDefault(nums[right++]) + 1;
+            for (; freq.Count < count && right < nums.Length; right++)
+                freq[nums[right]] = freq.GetValueOrDefault(nums[right]) + 1;
 
-            if (freq.Count == distinct)
+            if (freq.Count == count)
                 result += nums.Length - right + 1;
 
             if (--freq[nums[left]] == 0)
