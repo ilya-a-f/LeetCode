@@ -21,9 +21,7 @@ public class Solution
         {
             if (nums.IsEmpty)
                 return;
-            
-            // Console.WriteLine(string.Join(", ", nums.ToArray()));
-            
+
             var min = 0;
             var max = 0;
 
@@ -35,7 +33,7 @@ public class Solution
                     max += nums[right] == maxK ? 1 : 0;
                 }
 
-                if (min != 0 && max != 0)
+                if (min > 0 && max > 0)
                     result += nums.Length - right + 1;
 
                 min -= nums[left] == minK ? 1 : 0;
