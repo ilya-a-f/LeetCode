@@ -11,7 +11,7 @@ public class Solution
         {
             _ when k == nums.Length => nums,
             _ when k == 1 => nums.Where(num => isUnique[num]),
-            _ => new int[] { nums[0], nums[^1] }.Where(num => isUnique[num]),
+            _ => new[] { nums[0], nums[^1] }.Where(num => isUnique[num]),
         };
 
         return almostMissing.DefaultIfEmpty(-1).Max();
