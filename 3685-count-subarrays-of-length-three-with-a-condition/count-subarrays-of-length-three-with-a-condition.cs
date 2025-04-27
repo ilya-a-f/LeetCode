@@ -6,10 +6,10 @@ public class Solution
 
         for (var i = 1; i < nums.Length - 1; i++)
         {
-            var left = 2 * nums[i - 1];
-            var right = 2 * nums[i + 1];
+            var first = 2 * nums[i - 1];
+            var third = 2 * nums[i + 1];
 
-            if (left + right == nums[i])
+            if (first + third == nums[i])
                 result += 1;
         }
 
