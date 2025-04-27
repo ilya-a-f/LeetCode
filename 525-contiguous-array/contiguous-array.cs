@@ -10,11 +10,9 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             balance += 2 * nums[i] - 1;
-
-            if (dict.TryGetValue(balance, out var start))
-                result = Math.Max(result, i - start);
-            else
-                dict[balance] = i;
+            var start = dict.GetValueOrDefault(balance, int.MaxValue);
+            result = Math.Max(result, i - start);
+            dict.TryAdd(balance, i);
         }
 
         return result;
