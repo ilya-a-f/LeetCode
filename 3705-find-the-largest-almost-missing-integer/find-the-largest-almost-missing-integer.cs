@@ -7,13 +7,13 @@ public class Solution
         foreach (var num in nums)
             isUnique[num] = !isUnique.ContainsKey(num);
 
-        var candidates = k switch
+        var almostMissing = k switch
         {
             _ when k == nums.Length => nums,
             _ when k == 1 => nums.Where(num => isUnique[num]),
             _ => new int[] { nums[0], nums[^1] }.Where(num => isUnique[num]),
         };
 
-        return candidates.DefaultIfEmpty(-1).Max();
+        return almostMissing.DefaultIfEmpty(-1).Max();
     }
 }
