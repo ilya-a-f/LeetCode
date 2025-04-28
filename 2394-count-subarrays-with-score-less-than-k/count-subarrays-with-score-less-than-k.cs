@@ -5,14 +5,13 @@ public class Solution
         var sum = 0L;
         var result = 0L;
 
-        for (int left = 0, right = 0; right < nums.Length; right++)
+        for (int left = 0, right = 0; left < nums.Length; left++)
         {
-            sum += nums[right];
+            while (right < nums.Length && (sum + nums[right]) * (right - left + 1) < k)
+                sum += nums[right++];
 
-            while (sum * (right - left + 1) >= k)
-                sum -= nums[left++];
-
-            result += right - left + 1;
+            result += right - left;
+            sum -= nums[left];
         }
 
         return result;
