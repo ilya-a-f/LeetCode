@@ -4,22 +4,16 @@ public class Solution
     {
         var result = 0L;
         var left = 0;
-        var length = 0;
         var sum = 0L;
 
         for (var right = 0; right < nums.Length; right++)
         {
             sum += nums[right];
-            length += 1;
 
-            while (sum * length >= k)
-            {
-                sum -= nums[left];
-                length -= 1;
-                left += 1;
-            }
+            while (sum * (right - left + 1) >= k)
+                sum -= nums[left++];
 
-            result += length;
+            result += right - left + 1;
         }
 
         return result;
