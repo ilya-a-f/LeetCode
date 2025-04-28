@@ -2,11 +2,10 @@ public class Solution
 {
     public long CountSubarrays(int[] nums, long k)
     {
-        var result = 0L;
-        var left = 0;
         var sum = 0L;
+        var result = 0L;
 
-        for (var right = 0; right < nums.Length; right++)
+        for (int left = 0, right = 0; right < nums.Length; right++)
         {
             sum += nums[right];
 
