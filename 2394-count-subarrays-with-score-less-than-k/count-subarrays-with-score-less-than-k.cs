@@ -7,7 +7,9 @@ public class Solution
 
         for (int left = 0, right = 0; left < nums.Length; left++)
         {
-            while (right < nums.Length && (sum + nums[right]) * (right - left + 1) < k)
+            long NextScore() => (sum + nums[right]) * (right - left + 1);
+
+            while (right < nums.Length && NextScore() < k)
                 sum += nums[right++];
 
             result += right - left;
