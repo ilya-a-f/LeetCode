@@ -13,9 +13,6 @@ public class Solution
 
             result += (count >= k) ? nums.Length - right + 1 : 0;
             count += (nums[left] == max) ? -1 : 0;
-
-            if (right == nums.Length && count < k)
-                break;
         }
 
         return result;
