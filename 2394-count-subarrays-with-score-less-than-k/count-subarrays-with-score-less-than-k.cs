@@ -7,12 +7,13 @@ public class Solution
 
         for (int left = 0, right = 0; left < nums.Length; left++)
         {
-            long NextScore() => (sum + nums[right]) * (right - left + 1);
+            int Length() => (right - left);
+            long NextScore() => (sum + nums[right]) * (Length() + 1);
 
             while (right < nums.Length && NextScore() < k)
                 sum += nums[right++];
 
-            result += right - left;
+            result += Length();
             sum -= nums[left];
         }
 
