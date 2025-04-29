@@ -11,8 +11,11 @@ public class Solution
             for (; count < k && right < nums.Length; right++)
                 count += (nums[right] == max) ? +1 : 0;
 
-            result += (count >= k) ? nums.Length - right + 1 : 0;
-            count += (nums[left] == max) ? -1 : 0;
+            if (count >= k)
+                result += nums.Length - right + 1;
+
+            if (nums[left] == max)
+                count -= 1;
         }
 
         return result;
