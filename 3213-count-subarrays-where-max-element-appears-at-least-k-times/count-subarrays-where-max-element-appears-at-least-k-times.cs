@@ -4,7 +4,9 @@ public class Solution
     {
         var count = 0;
         var result = 0L;
-        var max = nums.Max();
+        var max = 0;
+        foreach (var num in nums)
+            max = Math.Max(max, num);
 
         for (int left = 0, right = 0; left < nums.Length; left++)
         {
