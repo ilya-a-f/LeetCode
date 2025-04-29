@@ -9,7 +9,10 @@ public class Solution
         for (int left = 0, right = 0; left < nums.Length; left++)
         {
             for (; count < k && right < nums.Length; right++)
-                count += (nums[right] == max) ? +1 : 0;
+            {
+                if (nums[right] == max)
+                    count += 1;
+            }
 
             if (count >= k)
                 result += nums.Length - right + 1;
