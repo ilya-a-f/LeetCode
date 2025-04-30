@@ -1,10 +1,11 @@
 public class Solution
 {
-    public int FindNumbers(int[] nums) =>
-    (
-        from num in nums
-        let digits = (int)Math.Log10(num) + 1
-        where int.IsEvenInteger(digits)
-        select num
-    ).Count();
+    public int FindNumbers(int[] nums)
+    {
+        var result = 0;
+        foreach (var num in nums)
+            result += (int)Math.Log10(num) & 1;
+
+        return result;
+    }
 }
