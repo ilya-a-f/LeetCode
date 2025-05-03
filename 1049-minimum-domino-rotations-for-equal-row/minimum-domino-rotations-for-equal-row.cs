@@ -1,25 +1,21 @@
 public class Solution
 {
-    public int MinDominoRotations(int[] tops, int[] bottoms)
+    public int MinDominoRotations(int[] tops, int[] bots)
     {
-        var n = tops.Length;
-        var first = TryValue(tops[0]);
-        var second = TryValue(bottoms[0]);
-        var result = Math.Min(first ?? int.MaxValue, second ?? int.MaxValue);
-        return result != int.MaxValue ? result : -1;
+        return new[] { TryValue(tops[0]), TryValue(bots[0]) }.Min() ?? -1;
 
         int? TryValue(int val)
         {
             var top = tops.Length;
             var bot = tops.Length;
 
-            foreach (var (t, b) in tops.Zip(bottoms))
+            for (var i = 0; i < tops.Length; i++)
             {
-                if (t != val && b != val)
+                if (tops[i] != val && bots[i] != val)
                     return null;
 
-                top -= t == val ? 1 : 0;
-                bot -= b == val ? 1 : 0;
+                top -= tops[i] == val ? 1 : 0;
+                bot -= bots[i] == val ? 1 : 0;
             }
 
             return Math.Min(top, bot);
