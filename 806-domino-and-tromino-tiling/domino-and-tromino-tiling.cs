@@ -1,28 +1,27 @@
 public class Solution
 {
     const int Modulo = 1_000_000_007;
-    Dictionary<int, int> cacheFull = new() {{-1, 0}, {0, 1}};
-    Dictionary<int, int> cacheHalf = new() {{-1, 0}, {0, 0}, {1, 1}};
+    record struct Entry(int Full, int Half);
 
     public int NumTilings(int n)
     {
-        if (cacheFull.TryGetValue(n, out var result))
-            return result;
+        var dp = new Entry[n + 1];
+        dp[0] = new Entry(1, 0);
 
-        result += NumTilings(n - 1);
-        result += NumTilings(n - 2);
-        result %= Modulo;
-        result += NumTilingsHalf(n - 2) * 2 % Modulo;
-        return cacheFull[n] = result % Modulo;
-    }
+        for (var i = 1; i <= n; i++)
+        {
+            dp[i].Full += dp.ElementAtOrDefault(i - 1).Full;
+            dp[i].Full += dp.ElementAtOrDefault(i - 2).Full;
+            dp[i].Full %= Modulo;
+            dp[i].Full += dp.ElementAtOrDefault(i - 2).Half * 2 % Modulo;
+            dp[i].Full %= Modulo;
 
-    public int NumTilingsHalf(int n)
-    {
-        if (cacheHalf.TryGetValue(n, out var result))
-            return result;
+            dp[i].Half += dp.ElementAtOrDefault(i - 1).Full;
+            dp[i].Half %= Modulo;
+            dp[i].Half += dp.ElementAtOrDefault(i - 1).Half;
+            dp[i].Half %= Modulo;
+        }
 
-        result += NumTilings(n - 1);
-        result += NumTilingsHalf(n - 1);
-        return cacheHalf[n] = result % Modulo;
+        return dp[n].Full;
     }
 }
