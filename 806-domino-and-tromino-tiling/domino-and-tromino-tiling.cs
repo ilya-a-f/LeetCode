@@ -12,23 +12,14 @@ public class Solution
         if (cacheFull.TryGetValue(n, out var result))
             return result;
     
-        if (n >= 1)
-        {
-            result += NumTilings(n - 1);
-            result %= Modulo;
-        }
+        result += NumTilings(n - 1);
+        result %= Modulo;
 
-        if (n >= 2)
-        {
-            result += NumTilings(n - 2);
-            result %= Modulo;
-        }
+        result += NumTilings(n - 2);
+        result %= Modulo;
 
-        if (n >= 2)
-        {
-            result += NumTilingsHalf(n - 2) * 2 % Modulo;
-            result %= Modulo;
-        }
+        result += NumTilingsHalf(n - 2) * 2 % Modulo;
+        result %= Modulo;
 
         return cacheFull[n] = result;
     }
