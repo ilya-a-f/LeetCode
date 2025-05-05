@@ -8,7 +8,7 @@ public class Solution
     {
         if (cacheFull.TryGetValue(n, out var result))
             return result;
-    
+
         result += NumTilings(n - 1);
         result += NumTilings(n - 2);
         result %= Modulo;
@@ -16,7 +16,7 @@ public class Solution
         return cacheFull[n] = result % Modulo;
     }
 
-    private int NumTilingsHalf(int n)
+    public int NumTilingsHalf(int n)
     {
         if (cacheHalf.TryGetValue(n, out var result))
             return result;
