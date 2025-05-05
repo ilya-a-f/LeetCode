@@ -10,7 +10,6 @@ public class Solution
             return result;
     
         result += NumTilings(n - 1);
-        result %= Modulo;
         result += NumTilings(n - 2);
         result %= Modulo;
         result += NumTilingsHalf(n - 2) * 2 % Modulo;
@@ -19,9 +18,16 @@ public class Solution
 
     private int NumTilingsHalf(int n)
     {
-        if (cacheHalf.TryGetValue(n, out var result))
-            return result;
+        //if (cacheHalf.TryGetValue(n, out var result))
+          //  return result;
 
+        if (n == -1 || n == 0)
+            return 0;
+        
+        if (n == 1)
+            return 1;
+        
+        var result = 0;
         result += NumTilings(n - 1);
         result += NumTilingsHalf(n - 1);
         return cacheHalf[n] = result % Modulo;
