@@ -5,7 +5,10 @@ public class Solution
 
     record struct Entry(int Full, int Half);
     static Entry[] cache = new Entry[MaxN + 1];
-    static Entry Get(int i) => i >= 0 ? cache[i] : default;
+    static int Full(int i) => i >= 0 ? cache[i].Full : 0;
+    static int Half(int i) => i >= 0 ? cache[i].Half : 0;
+
+    public int NumTilings(int n) => Full(n);
 
     static Solution()
     {
@@ -13,19 +16,16 @@ public class Solution
 
         for (var i = 1; i <= MaxN; i++)
         {
-            cache[i].Full += Get(i - 1).Full;
-            cache[i].Full %= Modulo;
-            cache[i].Full += Get(i - 2).Full;
-            cache[i].Full %= Modulo;
-            cache[i].Full += Get(i - 2).Half * 2 % Modulo;
+            cache[i].Full += Full(i - 1);
+            cache[i].Full += Full(i - 2);
             cache[i].Full %= Modulo;
 
-            cache[i].Half += Get(i - 1).Full;
-            cache[i].Half %= Modulo;
-            cache[i].Half += Get(i - 1).Half;
+            cache[i].Full += Half(i - 2) * 2 % Modulo;
+            cache[i].Full %= Modulo;
+
+            cache[i].Half += Full(i - 1);
+            cache[i].Half += Half(i - 1);
             cache[i].Half %= Modulo;
         }
     }
-
-    public int NumTilings(int n) => Get(n).Full;
 }
