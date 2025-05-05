@@ -24,7 +24,7 @@ public class Solution
 
         return dp[n].Full;
 
-        int Full(int index) => index >= 0 ? dp[index].Full : 0;
-        int Half(int index) => index >= 0 ? dp[index].Half : 0;
+        int Full(int i) => i >= 0 ? dp[i].Full : 0;
+        int Half(int i) => i >= 0 ? dp[i].Half : 0;
     }
 }
