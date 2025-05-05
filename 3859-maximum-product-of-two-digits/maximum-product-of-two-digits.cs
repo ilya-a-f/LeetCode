@@ -7,8 +7,9 @@ public class Solution
 
         for (; n > 0; n /= 10)
         {
-            max2 = Math.Max(max2, Math.Min(max1, n % 10));
+            var min = Math.Min(max1, n % 10);
             max1 = Math.Max(max1, n % 10);
+            max2 = Math.Max(max2, min);
         }
 
         return max1 * max2;
