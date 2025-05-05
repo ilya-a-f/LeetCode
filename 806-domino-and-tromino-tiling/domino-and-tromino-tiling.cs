@@ -2,6 +2,7 @@ public class Solution
 {
     const int MaxN = 1000;
     const int Modulo = 1_000_000_007;
+
     record struct Entry(int Full, int Half);
     static Entry[] cache = new Entry[MaxN + 1];
     static Entry Get(int i) => i >= 0 ? cache[i] : default;
