@@ -1,30 +1,30 @@
 public class Solution
 {
+    const int MaxN = 1000;
     const int Modulo = 1_000_000_007;
+    record struct Entry(int Full, int Half);
+    static Entry[] cache = new Entry[MaxN + 1];
+    static Entry Get(int i) => i >= 0 ? cache[i] : default;
 
-    public int NumTilings(int n)
+    static Solution()
     {
-        var dp = new (int Full, int Half)[n + 1];
-        dp[0] = (Full: 1, Half: 0);
+        cache[0] = new Entry(1, 0);
 
-        for (var i = 1; i <= n; i++)
+        for (var i = 1; i <= MaxN; i++)
         {
-            dp[i].Full += Full(i - 1);
-            dp[i].Full %= Modulo;
-            dp[i].Full += Full(i - 2);
-            dp[i].Full %= Modulo;
-            dp[i].Full += Half(i - 2) * 2 % Modulo;
-            dp[i].Full %= Modulo;
+            cache[i].Full += Get(i - 1).Full;
+            cache[i].Full %= Modulo;
+            cache[i].Full += Get(i - 2).Full;
+            cache[i].Full %= Modulo;
+            cache[i].Full += Get(i - 2).Half * 2 % Modulo;
+            cache[i].Full %= Modulo;
 
-            dp[i].Half += Full(i - 1);
-            dp[i].Half %= Modulo;
-            dp[i].Half += Half(i - 1);
-            dp[i].Half %= Modulo;
+            cache[i].Half += Get(i - 1).Full;
+            cache[i].Half %= Modulo;
+            cache[i].Half += Get(i - 1).Half;
+            cache[i].Half %= Modulo;
         }
-
-        return dp[n].Full;
-
-        int Full(int i) => i >= 0 ? dp[i].Full : 0;
-        int Half(int i) => i >= 0 ? dp[i].Half : 0;
     }
+
+    public int NumTilings(int n) => Get(n).Full;
 }
