@@ -4,22 +4,19 @@ public class Solution
     {
         var n = boxes.Length;
         var result = new int[n];
-
-        var leftMoves = 0;
-        var leftBalls = 0;
-        var rightMoves = 0;
-        var rightBalls = 0;
+        var left = (Moves: 0, Balls: 0);
+        var right = (Moves: 0, Balls: 0);
 
         for (int i = 0; i < n; i++)
         {
-            leftMoves += leftBalls;
-            result[i] += leftMoves;
-            leftBalls += boxes[i] - '0';
+            result[i] += left.Moves;
+            left.Balls += boxes[i] - '0';
+            left.Moves += left.Balls;
 
             var j = n - i - 1;
-            rightMoves += rightBalls;
-            result[j] += rightMoves;
-            rightBalls += boxes[j] - '0';
+            result[j] += right.Moves;
+            right.Balls += boxes[j] - '0';
+            right.Moves += right.Balls;
         }
 
         return result;
