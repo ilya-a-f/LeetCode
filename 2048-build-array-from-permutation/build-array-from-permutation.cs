@@ -11,11 +11,11 @@ public class Solution
             var first = nums[i];
             var next = nums[i];
 
-            while (nums[j] != i)
+            while (next != i)
             {
-                next = nums[j];
-                nums[j] = Mark(nums[next]);
+                nums[j] = Mark(nums[nums[j]]);
                 j = next;
+                next = nums[j];
             }
 
             nums[j] = Mark(first);
