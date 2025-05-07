@@ -7,16 +7,17 @@ public class Solution
             if (nums[i] <= 0)
                 continue;
 
-            var curr = i;
+            var j = i;
             var first = nums[i];
 
-            for (var next = nums[i]; next != i; next = nums[curr])
+            while (nums[j] != i)
             {
-                nums[curr] = -nums[next];
-                curr = next;
+                var next = nums[j];
+                nums[j] = -nums[next];
+                j = next;
             }
 
-            nums[curr] = -first;
+            nums[j] = -first;
         }
 
         for (var i = 0; i < nums.Length; i++)
