@@ -13,7 +13,7 @@ public class Solution
 
             while (next != i)
             {
-                nums[j] = Mark(nums[nums[j]]);
+                nums[j] = Mark(nums[next]);
                 j = next;
                 next = nums[j];
             }
