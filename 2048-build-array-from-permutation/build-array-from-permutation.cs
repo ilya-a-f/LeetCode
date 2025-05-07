@@ -25,8 +25,8 @@ public class Solution
 
         return nums;
 
-        int Mark(int num) => num |= int.MinValue;
-        int Unmark(int num) => num &= ~int.MinValue; 
+        int Mark(int num) => num ^= int.MinValue;
+        int Unmark(int num) => num ^= int.MinValue;
         bool IsMarked(int num) => (num & int.MinValue) != 0;
     }
 }
