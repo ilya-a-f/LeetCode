@@ -13,12 +13,12 @@ public class Solution
         var queue = new PriorityQueue<Position, int>();
         queue.Enqueue(new (0, 0), 0);
 
-        while (queue.TryDequeue(out var position, out var time))
+        while (queue.TryDequeue(out var position, out var curTime))
         {
             var (row, col) = position;
 
             if (row == n - 1 && col == m - 1)
-                return time;
+                return curTime;
 
             foreach (var (drow, dcol) in nextMoves)
             {
@@ -26,17 +26,17 @@ public class Solution
                 var nextCol = col + dcol;
 
                 if (IsValid(nextRow, nextCol, m, n) &&
-                    visited[nextRow, nextCol] != true)
+                    visited[nextRow, nextCol] == false)
                 {
                     visited[nextRow, nextCol] = true;
                     var moveTime = moveTimes[nextRow][nextCol];
-                    var nextTime = Math.Max(time, moveTime) + 1;
+                    var nextTime = Math.Max(curTime, moveTime) + 1;
                     queue.Enqueue(new (nextRow, nextCol), nextTime);
                 }
-            }                    
+            }
         }
 
-        throw new("Unreachable code");
+        return int.MaxValue;
     }
 
     static bool IsValid(int row, int col, int m, int n) =>
