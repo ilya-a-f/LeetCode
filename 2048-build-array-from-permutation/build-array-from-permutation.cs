@@ -7,18 +7,18 @@ public class Solution
             if (IsMarked(nums[i]))
                 continue;
 
-            var j = i;
+            var curr = i;
             var first = nums[i];
             var next = nums[i];
 
             while (next != i)
             {
-                nums[j] = Mark(nums[next]);
-                j = next;
-                next = nums[j];
+                nums[curr] = Mark(nums[next]);
+                curr = next;
+                next = nums[curr];
             }
 
-            nums[j] = Mark(first);
+            nums[curr] = Mark(first);
         }
 
         for (var i = 0; i < nums.Length; i++)
