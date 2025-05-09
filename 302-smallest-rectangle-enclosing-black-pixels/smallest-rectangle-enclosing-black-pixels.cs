@@ -1,32 +1,35 @@
 public class Solution
 {
+    const char White = '0';
+    const char Black = '1';
+
     public int MinArea(char[][] image, int x, int y)
     {
         var m = image.Length;
-        var n = image[0].Length;        
+        var n = image[0].Length;
 
-        var top = BinarySearch(0, x, row => RowHas1(row));
-        var bottom = BinarySearch(x, m, row => !RowHas1(row));
-        var left = BinarySearch(0, y, col => ColHas1(col));
-        var right = BinarySearch(y, n, col => !ColHas1(col));
+        var x1 = BinarySearch(0, x, row =>  RowHasBlack(row));
+        var x2 = BinarySearch(x, m, row => !RowHasBlack(row));
+        var y1 = BinarySearch(0, y, col =>  ColHasBlack(col));
+        var y2 = BinarySearch(y, n, col => !ColHasBlack(col));
 
-        return (right - left) * (bottom - top);
+        return (x2 - x1) * (y2 - y1);
 
-        bool RowHas1(int row)
+        bool RowHasBlack(int row)
         {
             for (var col = 0; col < n; col++)
-                if (image[row][col] == '1')
+                if (image[row][col] == Black)
                     return true;
-            
+
             return false;
         }
 
-        bool ColHas1(int col)
+        bool ColHasBlack(int col)
         {
             for (var row = 0; row < m; row++)
-                if (image[row][col] == '1')
+                if (image[row][col] == Black)
                     return true;
-            
+
             return false;
         }
     }
