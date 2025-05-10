@@ -13,7 +13,7 @@ public class Solution
             _ => -1,
         };
 
-        (long sum, bool hasZero) Process(int[] nums, out long sum, out bool hasZero)
+        void Process(int[] nums, out long sum, out bool hasZero)
         {
             sum = 0L;
             hasZero = false;
@@ -30,8 +30,6 @@ public class Solution
                     sum += num;
                 }
             }
-
-            return (sum, hasZero);
         }
     }
 }
