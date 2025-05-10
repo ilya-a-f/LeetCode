@@ -2,8 +2,8 @@ public class Solution
 {
     public long MinSum(int[] nums1, int[] nums2)
     {
-        Process(nums1, out var sum1, out var zero1);
-        Process(nums2, out var sum2, out var zero2);
+        var (sum1, zero1) = Process(nums1);
+        var (sum2, zero2) = Process(nums2);
 
         return (sum1 - sum2) switch
         {
@@ -13,10 +13,10 @@ public class Solution
             _ => -1,
         };
 
-        void Process(int[] nums, out long sum, out bool hasZero)
+        (long sum, bool hasZero) Process(int[] nums)
         {
-            sum = 0L;
-            hasZero = false;
+            var sum = 0L;
+            var hasZero = false;
 
             foreach (var num in nums)
             {
@@ -30,6 +30,8 @@ public class Solution
                     sum += num;
                 }
             }
+
+            return (sum, hasZero);
         }
     }
 }
