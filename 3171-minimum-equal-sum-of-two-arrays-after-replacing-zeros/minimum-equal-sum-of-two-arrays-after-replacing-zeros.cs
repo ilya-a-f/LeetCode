@@ -5,13 +5,13 @@ public class Solution
         var (sum1, zero1) = Process(nums1);
         var (sum2, zero2) = Process(nums2);
 
-        if (sum1 < sum2)
-            return zero1 ? sum2 : -1;
-
-        if (sum1 > sum2)
-            return zero2 ? sum1 : -1;
-
-        return sum1;
+        return (sum1 - sum2) switch
+        {
+            < 0 when zero1 => sum2,
+            > 0 when zero2 => sum1,
+            0 => sum1,
+            _ => -1,
+        };
 
         (long sum, bool zero) Process(int[] nums)
         {
