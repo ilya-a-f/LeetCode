@@ -20,10 +20,11 @@ public class Solution
 
             foreach (var num in nums)
             {
+                hasZero |= num == 0;
+
                 if (num == 0)
                 {
                     sum += 1;
-                    hasZero = true;
                 }
                 else
                 {
