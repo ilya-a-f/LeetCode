@@ -2,15 +2,29 @@ public class Solution
 {
     public long MinSum(int[] nums1, int[] nums2)
     {
-        var sum1 = nums1.Sum(num => num == 0 ? 1L : num);
-        var sum2 = nums2.Sum(num => num == 0 ? 1L : num);
+        var (sum1, zero1) = Process(nums1);
+        var (sum2, zero2) = Process(nums2);
 
         if (sum1 < sum2)
-            return nums1.Contains(0) ? sum2 : -1;
+            return zero1 ? sum2 : -1;
 
-        if (sum2 < sum1)
-            return nums2.Contains(0) ? sum1 : -1;
+        if (sum1 > sum2)
+            return zero2 ? sum1 : -1;
 
         return sum1;
+
+        (long sum, bool zero) Process(int[] nums)
+        {
+            var sum = 0L;
+            var zero = false;
+
+            foreach (var num in nums)
+            {
+                sum += num == 0 ? 1 : num;
+                zero |= num == 0;
+            }
+
+            return (sum, zero);
+        }
     }
 }
