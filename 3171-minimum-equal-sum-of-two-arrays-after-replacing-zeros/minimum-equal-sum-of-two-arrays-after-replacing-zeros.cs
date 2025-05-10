@@ -7,10 +7,10 @@ public class Solution
 
         if (sum1 < sum2)
             return nums1.Contains(0) ? sum2 : -1;
-        
+
         if (sum2 < sum1)
             return nums2.Contains(0) ? sum1 : -1;
-        
+
         return sum1;
     }
 }
