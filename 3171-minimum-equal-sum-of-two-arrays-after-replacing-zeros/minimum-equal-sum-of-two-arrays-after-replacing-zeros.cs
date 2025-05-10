@@ -20,8 +20,15 @@ public class Solution
 
             foreach (var num in nums)
             {
-                sum += num == 0 ? 1 : num;
-                zero |= num == 0;
+                if (num == 0)
+                {
+                    sum += 1;
+                    zero = true;
+                }
+                else
+                {
+                    sum += num;
+                }
             }
 
             return (sum, zero);
