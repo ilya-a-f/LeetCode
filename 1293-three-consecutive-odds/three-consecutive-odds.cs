@@ -2,14 +2,13 @@ public class Solution
 {
     public bool ThreeConsecutiveOdds(int[] arr)
     {
-        var counter = 0;
-        var max = 0;
+        int odd = 0, max = 0;
 
         foreach (var num in arr)
         {
-            counter += num & 1;
-            counter *= num & 1;
-            max = Math.Max(max, counter);
+            odd += num & 1;
+            odd *= num & 1;
+            max = Math.Max(odd, max);
         }
 
         return max >= 3;
