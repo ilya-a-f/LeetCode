@@ -1,6 +1,18 @@
 public class Solution
 {
-    public bool ThreeConsecutiveOdds(int[] arr, int counter = 0) => arr
-        .Select(n => counter = int.IsOddInteger(n) ? counter + 1 : 0)
-        .Any(counter => counter >= 3);
+    public bool ThreeConsecutiveOdds(int[] arr)
+    {
+        var counter = 0;
+
+        foreach (var num in arr)
+        {
+            counter += num & 1;
+            counter *= num & 1;
+
+            if (counter == 3)
+                return true;
+        }
+
+        return false;
+    }
 }
