@@ -8,12 +8,12 @@ public class Solution
 
         foreach (var c in s)
         {
-            var f = freq[c] = freq.GetValueOrDefault(c) + 1;
-            
+            freq[c] = freq.GetValueOrDefault(c) + 1;
+
             if (IsVowel(c))
-                maxVowel = Math.Max(maxVowel, f);
+                maxVowel = Math.Max(maxVowel, freq[c]);
             else
-                maxConsonant = Math.Max(maxConsonant, f);
+                maxConsonant = Math.Max(maxConsonant, freq[c]);
         }
 
         return maxVowel + maxConsonant;
