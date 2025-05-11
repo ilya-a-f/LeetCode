@@ -3,15 +3,15 @@ public class Solution
     public bool ThreeConsecutiveOdds(int[] arr)
     {
         var counter = 0;
+        var max = 0;
 
         foreach (var num in arr)
         {
-            counter = int.IsOddInteger(num) ? counter + 1 : 0;
-
-            if (counter == 3)
-                return true;
+            counter += num & 1;
+            counter *= num & 1;
+            max = Math.Max(max, counter);
         }
 
-        return false;
+        return max >= 3;
     }
 }
