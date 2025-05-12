@@ -2,24 +2,36 @@ public class Solution
 {
     public int[] FindEvenNumbers(int[] digits)
     {
-        var result = new List<int>(1000);
-        Span<int> freq = stackalloc int[10];
-
+        var freq = new int[10];
         foreach (var digit in digits)
             freq[digit] += 1;
 
-        for (var n = 100; n < 1000; n += 2)
-        {
-            var good = true;
-            Span<int> nums = stackalloc int[10];
-
-            for (var div = n; div > 0; div /= 10)
-                good &= ++nums[div % 10] <= freq[div % 10];
-
-            if (good)
-                result.Add(n);
-        }
-
+        var result = new List<int>();
+        Search(number: 0);
         return result.ToArray();
+
+        void Search(int number)
+        {
+            if (number >= 100)
+            {
+                if (int.IsEvenInteger(number))
+                    result.Add(number);
+
+                return;
+            }
+
+            // no leading zeros
+            var first = number == 0 ? 1 : 0;
+
+            for (var digit = first; digit <= 9; digit++)
+            {
+                if (freq[digit] > 0)
+                {
+                    freq[digit] -= 1;
+                    Search(number * 10 + digit);
+                    freq[digit] += 1;
+                }
+            }
+        }
     }
 }
