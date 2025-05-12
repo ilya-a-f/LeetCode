@@ -2,11 +2,12 @@ public class Solution
 {
     public int[] FindEvenNumbers(int[] digits)
     {
+        var result = new List<int>();
         var freq = new int[10];
+
         foreach (var digit in digits)
             freq[digit] += 1;
 
-        var result = new List<int>();
         Search(number: 0);
         return result.ToArray();
 
