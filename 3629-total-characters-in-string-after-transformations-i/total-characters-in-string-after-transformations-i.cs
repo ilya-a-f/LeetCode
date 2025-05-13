@@ -11,17 +11,15 @@ public class Solution
 
         for (var i = 0; i < t; i++)
         {
-            var next = new int['z' + 1];
+            var z = freq['z'];
 
-            for (var c = 'a'; c < 'z'; c++)
-                next[c + 1] = freq[c];
+            for (var c = 'z'; c > 'a'; c--)
+                freq[c] = freq[c - 1];
 
-            next['a'] += freq['z'];
-            next['b'] += freq['z'];
-            next['a'] %= Modulo;
-            next['b'] %= Modulo;
-
-            freq = next;
+            freq['a'] = z;
+            freq['b'] += z;
+            freq['a'] %= Modulo;
+            freq['b'] %= Modulo;
         }
 
         var result = 0;
