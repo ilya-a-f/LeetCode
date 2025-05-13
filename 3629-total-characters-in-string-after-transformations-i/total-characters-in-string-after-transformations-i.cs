@@ -18,7 +18,6 @@ public class Solution
 
             freq['a'] = z;
             freq['b'] += z;
-            freq['a'] %= Modulo;
             freq['b'] %= Modulo;
         }
 
