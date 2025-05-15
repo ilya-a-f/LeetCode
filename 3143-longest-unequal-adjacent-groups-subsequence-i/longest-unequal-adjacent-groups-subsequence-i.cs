@@ -4,11 +4,11 @@ public class Solution
     {
         var result = new List<string>();
 
-        for (var i = 0; i < words.Length; i++)
+        foreach (var (word, group) in words.Zip(groups))
         {
-            if (groups[i] == (result.Count & 1 ^ groups[0]))
+            if (group == (result.Count & 1 ^ groups[0]))
             {
-                result.Add(words[i]);
+                result.Add(word);
             }
         }
 
