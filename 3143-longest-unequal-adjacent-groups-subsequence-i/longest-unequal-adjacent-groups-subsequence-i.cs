@@ -3,14 +3,11 @@ public class Solution
     public IList<string> GetLongestSubsequence(string[] words, int[] groups)
     {
         var result = new List<string>();
-        result.Add(words[0]);
-        var prev = groups[0];
 
-        for (var i = 1; i < words.Length; i++)
+        for (var i = 0; i < words.Length; i++)
         {
-            if (groups[i] != prev)
+            if (groups[i] == (result.Count & 1 ^ groups[0]))
             {
-                prev = groups[i];
                 result.Add(words[i]);
             }
         }
