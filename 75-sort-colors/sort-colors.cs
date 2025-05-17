@@ -1,21 +1,34 @@
 public class Solution
 {
+    const int Red = 0;
+    const int Blue = 2;
+    const int White = 1;
+
     public void SortColors(int[] nums)
     {
-        var low = 0;
-        var curr = 0;
-        var high = nums.Length;
-        var swap = (int i, int j) =>
-            (nums[i], nums[j]) = (nums[j], nums[i]);
+        var red = 0;
+        var blue = nums.Length;
+        var white = 0;
 
-        while (curr < high)
+        while (white < blue)
         {
-            _ = nums[curr] switch
+            switch (nums[white])
             {
-                0 => swap(curr++, low++),
-                1 => swap(curr, curr++),
-                2 => swap(curr, --high),
-            };
+                case Red:
+                    (nums[red], nums[white]) = (nums[white], nums[red]);
+                    white += 1;
+                    red += 1;
+                    break;
+
+                case White:
+                    white += 1;
+                    break;
+
+                case Blue:
+                    blue -= 1;
+                    (nums[white], nums[blue]) = (nums[blue], nums[white]);
+                    break;
+            }
         }
     }
 }
