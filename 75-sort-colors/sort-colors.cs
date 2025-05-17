@@ -15,9 +15,8 @@ public class Solution
             switch (nums[white])
             {
                 case Red:
-                    (nums[red], nums[white]) = (nums[white], nums[red]);
-                    white += 1;
-                    red += 1;
+                    nums[white++] = White;
+                    nums[red++] = Red;
                     break;
 
                 case White:
