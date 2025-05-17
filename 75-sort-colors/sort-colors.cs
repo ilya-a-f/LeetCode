@@ -14,18 +14,23 @@ public class Solution
         {
             switch (nums[white])
             {
-                case Red:
-                    nums[white++] = White;
+                case Red when white != red:
                     nums[red++] = Red;
+                    nums[white++] = White;
                     break;
-
-                case White:
+                
+                case Red when white == red:
+                    nums[red++] = Red;
                     white += 1;
                     break;
 
+                case White:
+                    nums[white++] = White;
+                    break;
+
                 case Blue:
-                    blue -= 1;
-                    (nums[white], nums[blue]) = (nums[blue], nums[white]);
+                    nums[white] = nums[--blue];
+                    nums[blue] = Blue;
                     break;
             }
         }
