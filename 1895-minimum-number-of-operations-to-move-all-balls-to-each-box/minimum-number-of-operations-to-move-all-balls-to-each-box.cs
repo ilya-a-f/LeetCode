@@ -2,30 +2,27 @@ public class Solution
 {
     public int[] MinOperations(string boxes)
     {
+        var l2r = (Balls: 0, Indxs: 0);
+        var r2l = (Balls: 0, Indxs: 0);
         var result = new int[boxes.Length];
-        var (leftBalls, leftIndexes) = (0, 0);
-        var (rightBalls, rightIndexes) = (0, 0);
-        
+
         for (var i = 0; i < boxes.Length; i++)
         {
+            var j = boxes.Length - i - 1;
+
+            result[i] += i * l2r.Balls - l2r.Indxs;
+            result[j] += i * r2l.Balls - r2l.Indxs;
+
             if (boxes[i] == '1')
             {
-                rightBalls += 1;
-                rightIndexes += i;
+                l2r.Balls += 1;
+                l2r.Indxs += i;
             }
-        }
 
-        for (var i = 0; i < boxes.Length; i++)
-        {
-            result[i] += i * leftBalls - leftIndexes;
-            result[i] += rightIndexes - i * rightBalls;
-
-            if (boxes[i] == '1')
+            if (boxes[j] == '1')
             {
-                leftBalls += 1;
-                rightBalls -= 1;
-                leftIndexes += i;
-                rightIndexes -= i;
+                r2l.Balls += 1;
+                r2l.Indxs += i;
             }
         }
 
