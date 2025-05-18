@@ -2,17 +2,31 @@ public class Solution
 {
     public int[] MinOperations(string boxes)
     {
-        var n = boxes.Length;
-        var indexes = boxes.Select((box, i) => (box - '0') * i).Sum();
-        var countOfOne = boxes.Select(box => box - '0').Sum();
-
-        var result = new int[n];
-
-        for (var i = 0; i < n; i++)
-        for (var j = 0; j < n; j++)
+        var result = new int[boxes.Length];
+        var (leftBalls, leftIndexes) = (0, 0);
+        var (rightBalls, rightIndexes) = (0, 0);
+        
+        for (var i = 0; i < boxes.Length; i++)
         {
-            var ball = boxes[j] - '0';
-            result[i] += ball * Math.Abs(i - j);
+            if (boxes[i] == '1')
+            {
+                rightBalls += 1;
+                rightIndexes += i;
+            }
+        }
+
+        for (var i = 0; i < boxes.Length; i++)
+        {
+            result[i] += i * leftBalls - leftIndexes;
+            result[i] += rightIndexes - i * rightBalls;
+
+            if (boxes[i] == '1')
+            {
+                leftBalls += 1;
+                rightBalls -= 1;
+                leftIndexes += i;
+                rightIndexes -= i;
+            }
         }
 
         return result;
