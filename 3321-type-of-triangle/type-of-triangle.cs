@@ -4,7 +4,8 @@ public class Solution
 
     public string TriangleType(int[] nums)
     {
-        if (nums.Sum() <= 2 * nums.Max())
+        if (nums[0] + nums[1] + nums[2] <=
+            2 * Math.Max(nums[0], Math.Max(nums[1], nums[2])))
             return nameof(Triangle.none);
 
         if (nums[0] == nums[1] && nums[1] == nums[2])
