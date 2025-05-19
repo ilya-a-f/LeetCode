@@ -4,16 +4,18 @@ public class Solution
 
     public string TriangleType(int[] nums)
     {
-        if (nums[0] + nums[1] + nums[2] <=
-            2 * Math.Max(nums[0], Math.Max(nums[1], nums[2])))
-            return nameof(Triangle.none);
+        var max = Math.Max(nums[0], Math.Max(nums[1], nums[2]));
+        var min = Math.Min(nums[0], Math.Min(nums[1], nums[2]));
+        var mid = nums[0] + nums[1] + nums[2] - max - min;
 
-        if (nums[0] == nums[1] && nums[1] == nums[2])
-            return nameof(Triangle.equilateral);
+        var type = nums switch
+        {
+            _ when (min + mid <= max)         => Triangle.none,
+            _ when (min == mid && mid == max) => Triangle.equilateral,
+            _ when (min == mid || mid == max) => Triangle.isosceles,
+            _                                 => Triangle.scalene,
+        };
 
-        if (nums[0] == nums[1] || nums[1] == nums[2] || nums[0] == nums[2])
-            return nameof(Triangle.isosceles);
-        
-        return nameof(Triangle.scalene);
+        return type.ToString();
     }
 }
