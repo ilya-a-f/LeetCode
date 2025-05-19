@@ -1,11 +1,18 @@
 public class Solution
 {
-    public string TriangleType(int[] nums) => nums.Order().ToArray() switch
+    enum Triangle { none, equilateral, isosceles, scalene };
+
+    public string TriangleType(int[] nums)
     {
-        [var a, var b, var c] when a + b <= c       => "none",
-        [var a, var b, var c] when a == b && b == c => "equilateral",
-        [var a, var b, var c] when a == b || b == c => "isosceles",
-        [var a, var b, var c]                       => "scalene",
-        _ => throw new InvalidOperationException(),
-    };
+        if (nums.Sum() <= 2 * nums.Max())
+            return nameof(Triangle.none);
+
+        if (nums[0] == nums[1] && nums[1] == nums[2])
+            return nameof(Triangle.equilateral);
+
+        if (nums[0] == nums[1] || nums[1] == nums[2] || nums[0] == nums[2])
+            return nameof(Triangle.isosceles);
+        
+        return nameof(Triangle.scalene);
+    }
 }
