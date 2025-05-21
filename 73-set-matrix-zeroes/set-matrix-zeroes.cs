@@ -29,7 +29,9 @@ public class Solution
             zero |= j == 0 && firstColHas0;
             zero |= i != 0 && matrix[i][0] == 0;
             zero |= j != 0 && matrix[0][j] == 0;
-            matrix[i][j] = zero ? 0 : matrix[i][j];
+
+            if (zero)
+                matrix[i][j] = 0;
         }
     }
 }
