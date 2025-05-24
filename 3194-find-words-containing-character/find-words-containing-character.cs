@@ -1,5 +1,5 @@
 public class Solution
 {
     public IList<int> FindWordsContaining(string[] words, char x) =>
-        [..words.SelectMany<string, int>((w, i) => w.Contains(x) ? [i] : [])];
+        [..words.SelectMany((w, i) => Enumerable.Repeat(i, w.Contains(x) ? 1 : 0))];
 }
