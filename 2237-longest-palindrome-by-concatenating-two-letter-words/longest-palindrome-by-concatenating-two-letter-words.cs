@@ -2,25 +2,35 @@ public class Solution
 {
     public int LongestPalindrome(string[] words)
     {
-        var freq = new Dictionary<string, int>();
         var pairs = 0;
-        
+        var hasMiddle = false;
+        var freq = new Dictionary<string, int>();
+
         foreach (var word in words)
         {
-            var reversed = "" + word[1] + word[0];
-            if (freq.GetValueOrDefault(reversed) > 0)
-            {
-                pairs += 1;
-                if (--freq[reversed] == 0)
-                    freq.Remove(reversed);
-            }
-            else
-            {
-                freq[word] = freq.GetValueOrDefault(word) + 1;
-            }            
+            freq.TryAdd(word, 0);
+            freq.TryAdd(word.Reversed(), 0);
+            freq[word] += 1;
         }
 
-        var hasMiddle = freq.Keys.Any(w => w[0] == w[1]);
+        foreach (var word in freq.Keys)
+        {
+            var reversed = word.Reversed();
+            var min = Math.Min(freq[word], freq[reversed]);
+            if (word == reversed)
+                min /= 2;
+
+            pairs += min;
+            freq[word] -= min;
+            freq[reversed] -= min;
+            hasMiddle |= freq[word] > 0 && word[0] == word[1];
+        }
+
         return pairs * 4 + (hasMiddle ? 2 : 0);
     }
+}
+
+public static class Extensions
+{
+    public static string Reversed(this string s) => $"{s[1]}{s[0]}";
 }
