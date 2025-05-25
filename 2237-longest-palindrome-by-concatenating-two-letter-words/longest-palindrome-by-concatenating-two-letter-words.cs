@@ -1,36 +1,34 @@
 public class Solution
 {
+    const int size = 'z' - 'a' + 1;
+
     public int LongestPalindrome(string[] words)
     {
         var pairs = 0;
-        var hasMiddle = false;
-        var freq = new Dictionary<string, int>();
+        var freq = new int[size, size];
 
         foreach (var word in words)
         {
-            freq.TryAdd(word, 0);
-            freq.TryAdd(word.Reversed(), 0);
-            freq[word] += 1;
+            var x = word[0] - 'a';
+            var y = word[1] - 'a';
+
+            if (freq[x, y] > 0)
+            {
+                pairs += 1;
+                freq[x, y] -= 1;
+            }
+            else
+            {
+                freq[y, x] += 1;
+            }
         }
 
-        foreach (var word in freq.Keys)
+        for (var i = 0; i < size; i++)
         {
-            var reversed = word.Reversed();
-            var min = Math.Min(freq[word], freq[reversed]);
-            if (word == reversed)
-                min /= 2;
-
-            pairs += min;
-            freq[word] -= min;
-            freq[reversed] -= min;
-            hasMiddle |= freq[word] > 0 && word[0] == word[1];
+            if (freq[i,i] > 0)
+                return pairs * 4 + 2;
         }
 
-        return pairs * 4 + (hasMiddle ? 2 : 0);
+        return pairs * 4;
     }
-}
-
-public static class Extensions
-{
-    public static string Reversed(this string s) => $"{s[1]}{s[0]}";
 }
