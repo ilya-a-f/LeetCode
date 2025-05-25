@@ -23,8 +23,10 @@ public class Solution
         }
 
         for (var i = 0; i < size; i++)
+        {
             if (freq[i, i] > 0)
                 return result + 2;
+        }
 
         return result;
     }
