@@ -1,10 +1,9 @@
 public class Solution
 {
-    const int size = 'z' - 'a' + 1;
-
     public int LongestPalindrome(string[] words)
     {
-        var pairs = 0;
+        var result = 0;
+        var size = 'z' - 'a' + 1;
         var freq = new int[size, size];
 
         foreach (var word in words)
@@ -14,21 +13,19 @@ public class Solution
 
             if (freq[x, y] > 0)
             {
-                pairs += 1;
-                freq[x, y] -= 1;
+                freq[x, y]--;
+                result += 4;
             }
             else
             {
-                freq[y, x] += 1;
+                freq[y, x]++;
             }
         }
 
         for (var i = 0; i < size; i++)
-        {
-            if (freq[i,i] > 0)
-                return pairs * 4 + 2;
-        }
+            if (freq[i, i] > 0)
+                return result + 2;
 
-        return pairs * 4;
+        return result;
     }
 }
