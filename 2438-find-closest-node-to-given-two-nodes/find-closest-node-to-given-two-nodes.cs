@@ -2,8 +2,8 @@ public class Solution
 {
     public int ClosestMeetingNode(int[] edges, int node1, int node2)
     {
-        var dict1 = new Dictionary<int, int>();
-        var dict2 = new Dictionary<int, int>();
+        var dict1 = new Dictionary<int, int>(edges.Length);
+        var dict2 = new Dictionary<int, int>(edges.Length);
 
         while (node1 != -1 && dict1.TryAdd(node1, dict1.Count))
             node1 = edges[node1];
