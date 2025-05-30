@@ -9,8 +9,7 @@ public class Solution
         for (var i = 0; i < edges.Length; i++)
         {
             var dist = Math.Max(dist1[i], dist2[i]);
-
-            if (dist < result.dist || dist == result.dist && i < result.node)
+            if ((dist, i).CompareTo(result) < 0)
                 result = (dist, i);
         }
 
