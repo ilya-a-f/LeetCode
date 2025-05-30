@@ -11,22 +11,19 @@ public class Solution
         while (node2 != -1 && dict2.TryAdd(node2, dict2.Count))
             node2 = edges[node2];
 
-        var result = -1;
-        var maxDist = int.MaxValue;
+        var result = (dist: int.MaxValue, node: -1);
 
         for (var i = 0; i < edges.Length; i++)
         {
-            if (!dict1.ContainsKey(i) || !dict2.ContainsKey(i))
+            if (!dict1.TryGetValue(i, out var dist1) ||
+                !dict2.TryGetValue(i, out var dist2))
                 continue;
-            
-            var dist = Math.Max(dict1[i], dict2[i]);
-            if (dist < maxDist || dist == maxDist && i < result)
-            {
-                result = i;
-                maxDist = dist;
-            }
+
+            var dist = Math.Max(dist1, dist2);
+            if ((dist, i).CompareTo(result) < 0)
+                result = (dist, i);
         }
 
-        return result;
+        return result.node;
     }
 }
