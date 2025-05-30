@@ -27,7 +27,7 @@ public class Solution
                 node = edges[node];
                 distance += 1;
             }
-            
+
             return dist;
         }
     }
