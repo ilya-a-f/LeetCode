@@ -2,25 +2,26 @@ public class Solution
 {
     public int SnakesAndLadders(int[][] board)
     {
-        var visited = new bool[board.Length * board.Length];
-        var queue = new Queue<(int cell, int step)>();
-        var linearBoard = GetLinearBoard(board);
+        var n = board.Length;
+        var visited = new bool[n * n];
+        var linear = GetLinearBoard(board);
+        var queue = new Queue<(int Cell, int Step)>();
+
         queue.Enqueue((0, 0));
         visited[0] = true;
 
-        while (queue.TryDequeue(out var next))
+        while (queue.TryDequeue(out var curr))
         {
-            var (cell, step) = next;
-            if (cell == linearBoard.Length - 1)
-                return step;
+            if (curr.Cell == linear.Length - 1)
+                return curr.Step;
 
-            for (var i = 6; i >= 1; i--)
+            var i = Math.Min(linear.Length - 1, curr.Cell + 6);
+            for (; i > curr.Cell; i--)
             {
-                if (cell + i < linearBoard.Length &&
-                    linearBoard[cell + i] is int nextCell &&
-                    !visited[nextCell])
+                var nextCell = linear[i];
+                if (!visited[nextCell])
                 {
-                    queue.Enqueue((nextCell, step + 1));
+                    queue.Enqueue((nextCell, curr.Step + 1));
                     visited[nextCell] = true;
                 }
             }
