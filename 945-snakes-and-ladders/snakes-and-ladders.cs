@@ -8,10 +8,9 @@ public class Solution
         queue.Enqueue((0, 0));
         visited[0] = true;
 
-        while (queue.Any())
+        while (queue.TryDequeue(out var next))
         {
-            var (cell, step) = queue.Dequeue();
-
+            var (cell, step) = next;
             if (cell == linearBoard.Length - 1)
                 return step;
 
@@ -21,8 +20,8 @@ public class Solution
                     linearBoard[cell + i] is int nextCell &&
                     !visited[nextCell])
                 {
-                    visited[nextCell] = true;
                     queue.Enqueue((nextCell, step + 1));
+                    visited[nextCell] = true;
                 }
             }
         }
