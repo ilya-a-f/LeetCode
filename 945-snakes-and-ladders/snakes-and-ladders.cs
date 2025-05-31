@@ -39,24 +39,28 @@ public class Solution
 
     public int[] GetLinearBoard(int[][] board)
     {
-        var n = board.Length;
-        var linearBoard = new int[n * n];
         var index = 0;
+        var n = board.Length;
+        var linear = new int[n * n];
 
         for (var row = n - 1; row >= 0; row--)
         {
             var direct = int.IsOddInteger(n + row);
             var start = direct ? 0 : n - 1;
-            var step = direct ? +1 : -1;
+            var step = direct ? 1 : -1;
             var end = direct ? n : -1;
 
             for (var col = start; col != end; col += step)
             {
-                linearBoard[index] = board[row][col] == -1 ? index : board[row][col] - 1;
+                if (board[row][col] != -1)
+                    linear[index] = board[row][col] - 1;
+                else
+                    linear[index] = index;
+
                 index += 1;
             }
         }
-        
-        return linearBoard;
+
+        return linear;
     }
 }
