@@ -2,12 +2,7 @@ public class Solution
 {
     public int SnakesAndLadders(int[][] board)
     {
-        var linearBoard = board
-            .Reverse()
-            .SelectMany((row, i) => i % 2 == 0 ? row : row.Reverse())
-            .Select((cell, i) => cell == -1 ? i : cell - 1)
-            .ToArray();
-
+        var linearBoard = GetLinearBoard(board);
         var n = board.Length;
         var steps = new int[n * n];
         var queue = new Queue<(int cell, int step)>();
@@ -40,5 +35,28 @@ public class Solution
         }
 
         return -1;
+    }
+
+    public int[] GetLinearBoard(int[][] board)
+    {
+        var n = board.Length;
+        var linearBoard = new int[n * n];
+        var index = 0;
+
+        for (var row = n - 1; row >= 0; row--)
+        {
+            var direct = int.IsOddInteger(n + row);
+            var start = direct ? 0 : n - 1;
+            var step = direct ? +1 : -1;
+            var end = direct ? n : -1;
+
+            for (var col = start; col != end; col += step)
+            {
+                linearBoard[index] = board[row][col] == -1 ? index : board[row][col] - 1;
+                index += 1;
+            }
+        }
+        
+        return linearBoard;
     }
 }
