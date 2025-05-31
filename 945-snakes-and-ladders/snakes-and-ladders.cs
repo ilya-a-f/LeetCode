@@ -15,7 +15,7 @@ public class Solution
             if (cell == linearBoard.Length - 1)
                 return step;
 
-            for (var i = 1; i <= 6; i++)
+            for (var i = 6; i >= 1; i--)
             {
                 if (cell + i < linearBoard.Length &&
                     linearBoard[cell + i] is int nextCell &&
