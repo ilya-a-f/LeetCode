@@ -39,6 +39,6 @@ public class Solution
             }
         }
 
-        return steps[^1] != int.MaxValue ? steps[^1] : -1;
+        return -1;
     }
 }
