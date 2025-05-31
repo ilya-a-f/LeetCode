@@ -22,7 +22,7 @@ public class Solution
                 continue;
 
             if (cell == steps.Length - 1)
-                break;
+                return step;
 
             for (var i = 1; i <= 6; i++)
             {
