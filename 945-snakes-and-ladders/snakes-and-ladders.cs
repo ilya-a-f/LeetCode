@@ -21,6 +21,9 @@ public class Solution
             if (steps[cell] < step)
                 continue;
 
+            if (cell == steps.Length - 1)
+                break;
+
             for (var i = 1; i <= 6; i++)
             {
                 if (cell + i >= linearBoard.Length)
