@@ -13,9 +13,6 @@ public class Solution
         {
             var (cell, step) = queue.Dequeue();
 
-            if (steps[cell] < step)
-                continue;
-
             if (cell == steps.Length - 1)
                 return step;
 
