@@ -8,22 +8,22 @@ public class Solution
 
         for (var i = 1; i < n; i++)
         {
-            if (ratings[i] > ratings[i - 1] &&
+            if (ratings[i] >  ratings[i - 1] &&
                 candies[i] <= candies[i - 1])
             {
-                var inc = candies[i - 1] - candies[i] + 1;
-                candies[i] += inc;
-                result += inc;
+                var add = candies[i - 1] - candies[i] + 1;
+                candies[i] += add;
+                result += add;
             }
 
             var j = n - i - 1;
 
-            if (ratings[j] > ratings[j + 1] &&
+            if (ratings[j] >  ratings[j + 1] &&
                 candies[j] <= candies[j + 1])
             {
-                var inc = candies[j + 1] - candies[j] + 1;
-                candies[j] += inc;
-                result += inc;
+                var add = candies[j + 1] - candies[j] + 1;
+                candies[j] += add;
+                result += add;
             }
         }
 
