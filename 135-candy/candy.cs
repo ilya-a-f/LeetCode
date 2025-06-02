@@ -9,13 +9,17 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if (i - 1 >= 0 && ratings[i] > ratings[i - 1])
-                candies[i] = Math.Max(candies[i], candies[i - 1] + 1);
+            if (i - 1 >= 0 &&
+                ratings[i] > ratings[i - 1] &&
+                candies[i] < candies[i - 1] + 1)
+                candies[i] = candies[i - 1] + 1;
 
             var j = n - i - 1;
 
-            if (j + 1 < n && ratings[j] > ratings[j + 1])
-                candies[j] = Math.Max(candies[j], candies[j + 1] + 1);
+            if (j + 1 < n &&
+                ratings[j] > ratings[j + 1] &&
+                candies[j] < candies[j + 1] + 1)
+                candies[j] = candies[j + 1] + 1;
         }
 
         return candies.Sum();
