@@ -5,7 +5,6 @@ public class Solution
         var result = 0;
         var n = ratings.Length;
         var candies = new int[n];
-        Array.Fill(candies, 1);
 
         for (var i = 0; i < n; i++)
         {
@@ -22,6 +21,6 @@ public class Solution
                 candies[j] = candies[j + 1] + 1;
         }
 
-        return candies.Sum();
+        return candies.Sum() + n;
     }
 }
