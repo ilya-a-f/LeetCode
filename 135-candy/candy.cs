@@ -10,18 +10,18 @@ public class Solution
         {
             if (i - 1 >= 0 &&
                 ratings[i] > ratings[i - 1] &&
-                candies[i] < candies[i - 1] + 1)
+                candies[i] <= candies[i - 1])
             {
-                var diff = candies[i - 1] + 1 - candies[i];
+                var diff = candies[i - 1] - candies[i] + 1;
                 result += diff;
                 candies[i] += diff;
             }
 
             if (j + 1 < n &&
                 ratings[j] > ratings[j + 1] &&
-                candies[j] < candies[j + 1] + 1)
+                candies[j] <= candies[j + 1])
             {
-                var diff = candies[j + 1] + 1 - candies[j];
+                var diff = candies[j + 1] - candies[j] + 1;
                 result += diff;
                 candies[j] += diff;
             }
