@@ -20,11 +20,11 @@ public class Solution
         {
             result += candies[box];
 
-            foreach (var newBox in containedBoxes[box])
-                GotBox(newBox);
-
             foreach (var key in keys[box])
                 GotKey(key);
+
+            foreach (var newBox in containedBoxes[box])
+                GotBox(newBox);
         }
 
         return result;
