@@ -9,14 +9,14 @@ public class Solution
         var n = status.Length;
         var foundBoxes = new bool[n];
         var openedBoxes = new bool[n];
-        var queue = new Queue<int>(n);
+        var lookInBoxes = new Queue<int>(n);
 
         foreach (var initialBox in initialBoxes)
         {
             GotBox(initialBox);
         }
 
-        while (queue.TryDequeue(out var box))
+        while (lookInBoxes.TryDequeue(out var box))
         {
             result += candies[box];
 
@@ -36,7 +36,7 @@ public class Solution
             if (status[box] == Opened && !openedBoxes[box])
             {
                 openedBoxes[box] = true;
-                queue.Enqueue(box);
+                lookInBoxes.Enqueue(box);
             }
         }
 
@@ -47,7 +47,7 @@ public class Solution
             if (foundBoxes[key] && !openedBoxes[key])
             {
                 openedBoxes[key] = true;
-                queue.Enqueue(key);
+                lookInBoxes.Enqueue(key);
             }
         }
     }
