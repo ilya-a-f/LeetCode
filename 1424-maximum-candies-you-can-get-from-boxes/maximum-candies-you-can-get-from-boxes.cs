@@ -40,14 +40,14 @@ public class Solution
             }
         }
 
-        void GotKey(int key)
+        void GotKey(int box)
         {
-            status[key] = Opened;
+            status[box] = Opened;
 
-            if (foundBoxes[key] && !openedBoxes[key])
+            if (foundBoxes[box] && !openedBoxes[box])
             {
-                openedBoxes[key] = true;
-                lookInBoxes.Enqueue(key);
+                openedBoxes[box] = true;
+                lookInBoxes.Enqueue(box);
             }
         }
     }
