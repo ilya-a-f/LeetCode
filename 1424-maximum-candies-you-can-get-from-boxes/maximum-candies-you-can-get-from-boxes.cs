@@ -7,17 +7,17 @@ public class Solution
     {
         var result = 0;
         var n = status.Length;
+        var hasBoxes = new bool[n];
+        var openedBoxes = new bool[n];
         var queue = new Queue<int>();
-        var hasBoxes = new HashSet<int>();
-        var openedBoxes = new HashSet<int>();
 
         foreach (var initialBox in initialBoxes)
         {
-            hasBoxes.Add(initialBox);
+            hasBoxes[initialBox] = true;
 
             if (status[initialBox] == Opened)
             {
-                openedBoxes.Add(initialBox);
+                openedBoxes[initialBox] = true;
                 queue.Enqueue(initialBox);
             }
         }
@@ -35,17 +35,22 @@ public class Solution
             {
                 status[key] = Opened;
 
-                if (hasBoxes.Contains(key) && openedBoxes.Add(key))
+                if (hasBoxes[key] && !openedBoxes[key])
+                {
+                    openedBoxes[key] = true;
                     queue.Enqueue(key);
+                }
             }
 
             foreach (var newBox in containedBoxes[box])
             {
-                hasBoxes.Add(newBox);
+                hasBoxes[newBox] = true;
 
-                if (status[newBox] == Opened &&
-                    openedBoxes.Add(newBox))
+                if (status[newBox] == Opened && !openedBoxes[newBox])
+                {
+                    openedBoxes[newBox] = true;
                     queue.Enqueue(newBox);
+                }
             }
         }
     }
