@@ -7,7 +7,7 @@ public class Solution
     {
         var result = 0;
         var n = status.Length;
-        var hasBoxes = new bool[n];
+        var foundBoxes = new bool[n];
         var openedBoxes = new bool[n];
         var queue = new Queue<int>(n);
 
@@ -31,7 +31,7 @@ public class Solution
 
         void GotBox(int box)
         {
-            hasBoxes[box] = true;
+            foundBoxes[box] = true;
 
             if (status[box] == Opened && !openedBoxes[box])
             {
@@ -44,7 +44,7 @@ public class Solution
         {
             status[key] = Opened;
 
-            if (hasBoxes[key] && !openedBoxes[key])
+            if (foundBoxes[key] && !openedBoxes[key])
             {
                 openedBoxes[key] = true;
                 queue.Enqueue(key);
