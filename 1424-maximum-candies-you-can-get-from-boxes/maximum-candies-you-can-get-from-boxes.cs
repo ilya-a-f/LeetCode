@@ -9,48 +9,45 @@ public class Solution
         var n = status.Length;
         var hasBoxes = new bool[n];
         var openedBoxes = new bool[n];
-        var queue = new Queue<int>();
+        var queue = new Queue<int>(n);
 
         foreach (var initialBox in initialBoxes)
         {
-            hasBoxes[initialBox] = true;
-
-            if (status[initialBox] == Opened)
-            {
-                openedBoxes[initialBox] = true;
-                queue.Enqueue(initialBox);
-            }
+            GotBox(initialBox);
         }
 
         while (queue.TryDequeue(out var box))
-            OpenBox(box);
-
-        return result;
-
-        void OpenBox(int box)
         {
             result += candies[box];
 
             foreach (var key in keys[box])
-            {
-                status[key] = Opened;
-
-                if (hasBoxes[key] && !openedBoxes[key])
-                {
-                    openedBoxes[key] = true;
-                    queue.Enqueue(key);
-                }
-            }
+                GotKey(key);
 
             foreach (var newBox in containedBoxes[box])
-            {
-                hasBoxes[newBox] = true;
+                GotBox(newBox);
+        }
 
-                if (status[newBox] == Opened && !openedBoxes[newBox])
-                {
-                    openedBoxes[newBox] = true;
-                    queue.Enqueue(newBox);
-                }
+        return result;
+
+        void GotBox(int box)
+        {
+            hasBoxes[box] = true;
+
+            if (status[box] == Opened && !openedBoxes[box])
+            {
+                openedBoxes[box] = true;
+                queue.Enqueue(box);
+            }
+        }
+
+        void GotKey(int key)
+        {
+            status[key] = Opened;
+
+            if (hasBoxes[key] && !openedBoxes[key])
+            {
+                openedBoxes[key] = true;
+                queue.Enqueue(key);
             }
         }
     }
