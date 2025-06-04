@@ -5,15 +5,16 @@ public class Solution
         if (numFriends == 1)
             return word;
 
-        var result = "";
+        var span = word.AsSpan();
+        var result = span.Slice(0, 0);
         var maxLen = word.Length - numFriends + 1;
 
         for (var i = 0; i < word.Length; i++)
         {
             var len = Math.Min(maxLen, word.Length - i);
-            var cur = word.Substring(i, len);
+            var cur = span.Slice(i, len);
 
-            if (string.Compare(result, cur, StringComparison.Ordinal) < 0)
+            if (result.CompareTo(cur, StringComparison.Ordinal) < 0)
                 result = cur;
         }
 
