@@ -5,26 +5,29 @@ public class Solution
         if (numFriends == 1)
             return word;
 
+        var resultStart = 0;
         var maxLen = word.Length - numFriends + 1;
-        var result = 0;
 
-        for (var i = 0; i < word.Length; i++)
-        for (var j = 0; j < maxLen && i + j < word.Length; j++)
+        for (var start = 1; start < word.Length; start++)
+        for (var offset = 0; offset < maxLen; offset++)
         {
-            //Console.WriteLine($"i={i} j={j} maxLen={maxLen}");
-            //Console.WriteLine($"result={string.Concat(word.Skip(result).Take(maxLen))}");
-            //Console.WriteLine($"current={word.Substring(i, j + 1)}");
-            if (word[i + j] > word[result + j])
+            if (start + offset == word.Length)
+                break;
+
+            var res = word[resultStart + offset];
+            var cur = word[start + offset];
+
+            if (cur > res)
             {
-                //Console.WriteLine("NEW RESULT");
-                result = i;
+                resultStart = start;
                 break;
             }
 
-            if (word[i + j] < word[result + j])
+            if (cur < res)
                 break;
         }
-
-        return string.Concat(word.Skip(result).Take(maxLen));
+        
+        var resultLen = Math.Min(maxLen, word.Length - resultStart);
+        return word.Substring(resultStart, resultLen);
     }
 }
