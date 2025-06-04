@@ -13,14 +13,12 @@ public class Solution
         {
             var resChar = word[resStart + i];
             var curChar = word[curStart + i];
+           
+            if (resChar < curChar)
+                resStart = curStart;
 
             if (resChar != curChar)
-            {
-                if (resChar < curChar)
-                    resStart = curStart;
-
                 break;
-            }
         }
         
         var resLen = Math.Min(maxLen, word.Length - resStart);
