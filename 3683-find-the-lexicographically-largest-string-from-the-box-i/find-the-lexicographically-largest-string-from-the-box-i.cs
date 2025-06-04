@@ -5,29 +5,25 @@ public class Solution
         if (numFriends == 1)
             return word;
 
-        var resultStart = 0;
+        var resStart = 0;
         var maxLen = word.Length - numFriends + 1;
 
-        for (var start = 1; start < word.Length; start++)
-        for (var offset = 0; offset < maxLen; offset++)
+        for (var curStart = 1; curStart < word.Length; curStart++)
+        for (var i = 0; i < maxLen && curStart + i < word.Length; i++)
         {
-            if (start + offset == word.Length)
-                break;
+            var resChar = word[resStart + i];
+            var curChar = word[curStart + i];
 
-            var res = word[resultStart + offset];
-            var cur = word[start + offset];
-
-            if (cur > res)
+            if (resChar != curChar)
             {
-                resultStart = start;
+                if (resChar < curChar)
+                    resStart = curStart;
+
                 break;
             }
-
-            if (cur < res)
-                break;
         }
         
-        var resultLen = Math.Min(maxLen, word.Length - resultStart);
-        return word.Substring(resultStart, resultLen);
+        var resLen = Math.Min(maxLen, word.Length - resStart);
+        return word.Substring(resStart, resLen);
     }
 }
