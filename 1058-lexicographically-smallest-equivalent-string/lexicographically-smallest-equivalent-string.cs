@@ -29,7 +29,7 @@ public class Solution
         {
             while (0 != letters[c])
                 c = letters[c];
-            
+
             return c;
         }
     }
