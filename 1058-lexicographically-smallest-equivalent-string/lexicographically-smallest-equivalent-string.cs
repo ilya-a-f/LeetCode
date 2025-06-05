@@ -8,6 +8,7 @@ public class Solution
             unionFind.Union(s1[i], s2[i]);
 
         var buffer = new StringBuilder(baseStr.Length);
+
         foreach (var chr in baseStr)
             buffer.Append(unionFind.Find(chr));
 
