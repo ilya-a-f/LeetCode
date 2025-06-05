@@ -27,10 +27,10 @@ public class Solution
 
         char Find(char c)
         {
-            while (0 != letters[c])
-                c = letters[c];
+            if (letters[c] == 0)
+                return c;
 
-            return c;
+            return letters[c] = Find(letters[c]);
         }
     }
 }
