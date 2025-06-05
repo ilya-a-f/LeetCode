@@ -3,13 +3,15 @@ public class Solution
     public string SmallestEquivalentString(string s1, string s2, string baseStr)
     {
         var unionFind = new UnionFind();
-        
+
         for (var i = 0; i < s1.Length; i++)
             unionFind.Union(s1[i], s2[i]);
-        
-        var buffer = baseStr.ToCharArray();
-        var result = Array.ConvertAll(buffer, unionFind.Find);
-        return new string(result);
+
+        var buffer = new char[baseStr.Length];
+        for (var i = 0; i < baseStr.Length; i++)
+            buffer[i] = unionFind.Find(baseStr[i]);
+
+        return new string(buffer);
     }
 }
 
