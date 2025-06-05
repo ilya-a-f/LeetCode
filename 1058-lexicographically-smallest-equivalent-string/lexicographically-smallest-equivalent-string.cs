@@ -9,7 +9,7 @@ public class Solution
         for (var i = 0; i < s1.Length; i++)
             Union(s1[i], s2[i]);
 
-        var buffer = new StringBuilder(baseStr.Length);
+        var buffer = new StringBuilder();
 
         foreach (var chr in baseStr)
             buffer.Append(Find(chr));
