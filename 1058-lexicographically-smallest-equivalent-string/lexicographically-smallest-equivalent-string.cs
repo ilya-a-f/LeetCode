@@ -27,15 +27,10 @@ public class Solution
 
         char Find(char c)
         {
-            var root = c;
-
-            while (0 != letters[root])
-                root = letters[root];
+            while (0 != letters[c])
+                c = letters[c];
             
-            while (c != root)
-                (letters[c], c) = (root, letters[c]);
-
-            return root;
+            return c;
         }
     }
 }
