@@ -2,14 +2,11 @@ public class Solution
 {
     public string SmallestEquivalentString(string s1, string s2, string baseStr)
     {
-        var letters = new char['z'+ 1];
-        for (var i = 'a'; i <= 'z'; i++)
-            letters[i] = i;
+        var letters = new char['z' + 1];
+        var buffer = new StringBuilder();
 
         for (var i = 0; i < s1.Length; i++)
             Union(s1[i], s2[i]);
-
-        var buffer = new StringBuilder();
 
         foreach (var chr in baseStr)
             buffer.Append(Find(chr));
@@ -21,17 +18,16 @@ public class Solution
             a = Find(a);
             b = Find(b);
 
-            if (a == b)
-                return;
-            else if (a < b)
+            if (a < b)
                 letters[b] = a;
-            else
+
+            if (a > b)
                 letters[a] = b;
         }
 
         char Find(char c)
         {
-            while (c != letters[c])
+            while (letters[c] != 0 && c != letters[c])
                 c = letters[c];
 
             return c;
