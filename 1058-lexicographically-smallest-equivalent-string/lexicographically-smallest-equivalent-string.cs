@@ -2,48 +2,39 @@ public class Solution
 {
     public string SmallestEquivalentString(string s1, string s2, string baseStr)
     {
-        var unionFind = new UnionFind();
+        var letters = new char['z'+ 1];
+        for (var i = 'a'; i <= 'z'; i++)
+            letters[i] = i;
 
         for (var i = 0; i < s1.Length; i++)
-            unionFind.Union(s1[i], s2[i]);
+            Union(s1[i], s2[i]);
 
         var buffer = new StringBuilder(baseStr.Length);
 
         foreach (var chr in baseStr)
-            buffer.Append(unionFind.Find(chr));
+            buffer.Append(Find(chr));
 
         return buffer.ToString();
-    }
-}
 
-public class UnionFind
-{    
-    char[] letters = new char['z'+ 1];
+        void Union(char a, char b)
+        {
+            a = Find(a);
+            b = Find(b);
 
-    public UnionFind()
-    {
-        for (var i = 'a'; i <= 'z'; i++)
-            letters[i] = i;
-    }
+            if (a == b)
+                return;
+            else if (a < b)
+                letters[b] = a;
+            else
+                letters[a] = b;
+        }
 
-    public void Union(char a, char b)
-    {
-        a = Find(a);
-        b = Find(b);
+        char Find(char c)
+        {
+            while (c != letters[c])
+                c = letters[c];
 
-        if (a == b)
-            return;
-        else if (a < b)
-            letters[b] = a;
-        else
-            letters[a] = b;
-    }
-
-    public char Find(char c)
-    {
-        while (c != letters[c])
-            c = letters[c];
-
-        return c;
+            return c;
+        }
     }
 }
