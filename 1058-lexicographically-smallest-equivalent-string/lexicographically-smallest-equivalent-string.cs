@@ -8,10 +8,8 @@ public class Solution
             unionFind.Union(s1[i], s2[i]);
         
         var buffer = baseStr.ToCharArray();
-        for (var i = 0; i < buffer.Length; i++)
-            buffer[i] = unionFind.Find(buffer[i]);
-
-        return new string(buffer);
+        var result = Array.ConvertAll(buffer, unionFind.Find);
+        return new string(result);
     }
 }
 
