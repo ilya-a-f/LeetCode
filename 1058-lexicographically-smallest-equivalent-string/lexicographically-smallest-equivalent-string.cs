@@ -7,11 +7,11 @@ public class Solution
         for (var i = 0; i < s1.Length; i++)
             unionFind.Union(s1[i], s2[i]);
 
-        var buffer = new char[baseStr.Length];
-        for (var i = 0; i < baseStr.Length; i++)
-            buffer[i] = unionFind.Find(baseStr[i]);
+        var buffer = new StringBuilder(baseStr.Length);
+        foreach (var chr in baseStr)
+            buffer.Append(unionFind.Find(chr));
 
-        return new string(buffer);
+        return buffer.ToString();
     }
 }
 
