@@ -27,7 +27,7 @@ public class Solution
 
         char Find(char c)
         {
-            while (letters[c] != 0 && c != letters[c])
+            while (letters[c] != 0)
                 c = letters[c];
 
             return c;
