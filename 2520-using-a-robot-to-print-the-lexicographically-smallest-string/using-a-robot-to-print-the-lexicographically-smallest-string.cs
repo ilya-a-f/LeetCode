@@ -1,7 +1,7 @@
 public class Solution
 {
     public string RobotWithString(string s)
-    {        
+    {
         var idx = 0;
         var freq = new int['z' + 1];
         var stack = new Stack<char>();
