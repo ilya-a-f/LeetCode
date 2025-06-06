@@ -30,8 +30,8 @@ public class Solution
             }
         }
 
-        while (stack.TryPop(out var cur))
-            result.Append(cur);
+        while (stack.TryPop(out var pop))
+            result.Append(pop);
 
         return result.ToString();
     }
