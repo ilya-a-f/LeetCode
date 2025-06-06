@@ -20,8 +20,9 @@ public class Solution
 
             while (freq[chr] > 0)
             {
-                var c = s[idx++];
+                var c = s[idx];
                 freq[c] -= 1;
+                idx += 1;
 
                 if (c == chr)
                     result.Append(c);
