@@ -1,37 +1,32 @@
 public class Solution
 {
     public string RobotWithString(string s)
-    {
-        const int size = 'z' + 1;
-        var right = new int[size];
+    {        
+        var idx = 0;
+        var freq = new int['z' + 1];
+        var stack = new Stack<char>();
+        var result = new StringBuilder(s.Length);
 
         foreach (var c in s)
-            right[c] += 1;
-        
-        var result = new StringBuilder(s.Length);
-        var stack = new Stack<char>();
-        var index = 0;
+            freq[c] += 1;
 
         for (var chr = 'a'; chr <= 'z'; chr++)
         {
-            if (right[chr] == 0)
+            if (freq[chr] == 0)
                 continue;
 
             while (stack.TryPeek(out var peek) && peek <= chr)
-            {
-                var cur = stack.Pop();
-                result.Append(cur);
-            }
-            
-            while (right[chr] > 0)
-            {
-                var cur = s[index++];
-                right[cur] -= 1;
+                result.Append(stack.Pop());
 
-                if (cur == chr)
-                    result.Append(cur);
+            while (freq[chr] > 0)
+            {
+                var c = s[idx++];
+                freq[c] -= 1;
+
+                if (c == chr)
+                    result.Append(c);
                 else
-                    stack.Push(cur);
+                    stack.Push(c);
             }
         }
 
