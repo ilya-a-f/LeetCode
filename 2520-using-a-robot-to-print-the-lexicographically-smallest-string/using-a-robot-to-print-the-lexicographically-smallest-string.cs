@@ -4,12 +4,11 @@ public class Solution
     {
         const int size = 'z' + 1;
         var right = new int[size];
-        var left = new int[size];
 
         foreach (var c in s)
             right[c] += 1;
         
-        var result = new StringBuilder();
+        var result = new StringBuilder(s.Length);
         var stack = new Stack<char>();
         var index = 0;
 
@@ -18,7 +17,6 @@ public class Solution
             while (stack.TryPeek(out var peek) && peek <= chr)
             {
                 var cur = stack.Pop();
-                left[cur] -= 1;
                 result.Append(cur);
             }
             
@@ -30,10 +28,7 @@ public class Solution
                 if (cur == chr)
                     result.Append(cur);
                 else
-                {
                     stack.Push(cur);
-                    left[cur] += 1;
-                }
             }
         }
 
