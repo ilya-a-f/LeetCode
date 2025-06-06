@@ -14,6 +14,9 @@ public class Solution
 
         for (var chr = 'a'; chr <= 'z'; chr++)
         {
+            if (right[chr] == 0)
+                continue;
+
             while (stack.TryPeek(out var peek) && peek <= chr)
             {
                 var cur = stack.Pop();
