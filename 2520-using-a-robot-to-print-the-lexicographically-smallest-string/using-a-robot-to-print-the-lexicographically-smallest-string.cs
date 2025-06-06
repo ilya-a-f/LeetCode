@@ -8,7 +8,9 @@ public class Solution
         var result = new StringBuilder(s.Length);
 
         foreach (var c in s)
+        {
             freq[c] += 1;
+        }
 
         foreach (var c in s)
         {
