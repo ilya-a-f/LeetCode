@@ -3,9 +3,19 @@ public class Solution
     public int SmallestIndex(int[] nums)
     {
         for (var i = 0; i < nums.Length; i++)
-            if (i == nums[i].ToString().Sum(c => c - '0'))
+            if (i == SumOfDigits(nums[i]))
                 return i;
         
         return -1;
+
+        int SumOfDigits(int num)
+        {
+            var sum = 0;
+
+            while (num > 0)
+                (num, sum) = (num / 10, sum + num % 10);
+            
+            return sum;
+        }
     }
 }
