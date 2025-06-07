@@ -6,9 +6,9 @@ public class Solution
         var stacks = new Stack<int>['z' + 1];
         var queue = new PriorityQueue<char, char>();
 
-        for (var i = 0; i < s.Length; i++)
+        for (var i = 0; i < buffer.Length; i++)
         {
-            if (s[i] == '*')
+            if (buffer[i] == '*')
             {
                 var c = queue.Peek();
                 var index = stacks[c].Pop();
@@ -19,7 +19,7 @@ public class Solution
             }
             else
             {
-                var c = s[i];
+                var c = buffer[i];
                 stacks[c] ??= new();
                 stacks[c].Push(i);
 
