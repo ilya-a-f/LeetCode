@@ -4,7 +4,7 @@ public class Solution
     {
         var buffer = s.ToCharArray();
         var stacks = new Stack<int>['z' + 1];
-        var queue = new PriorityQueue<char, char>();
+        var queue = new PriorityQueue<char, char>('z');
 
         for (var i = 0; i < s.Length; i++)
         {
