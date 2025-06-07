@@ -1,11 +1,5 @@
 public class Solution
 {
-    public long MinCuttingCost(int n, int m, int k)
-    {       
-        var log = Math.Max(n, m);
-        if (log <= k)
-            return 0;
-        
-        return 1L * (log - k) * k;
-    }
+    public long MinCuttingCost(int n, int m, int k) =>
+        Math.Max(n, m) <= k ? 0 : 1L * k * (Math.Max(n, m) - k);
 }
