@@ -7,10 +7,12 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            if (s[i] == '*')
-                buffer[queue.Dequeue()] = '*';
+            var c = buffer[i];
+
+            if (c == '*')
+                buffer[queue.Dequeue()] = '-';
             else
-                queue.Enqueue(i, (s[i], -i));
+                queue.Enqueue(i, (c, -i));
         }
 
         buffer = Array.FindAll(buffer, char.IsLetter);
