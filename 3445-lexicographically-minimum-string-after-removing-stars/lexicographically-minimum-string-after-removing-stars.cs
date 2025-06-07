@@ -4,7 +4,7 @@ public class Solution
     {
         var buffer = s.ToCharArray();
         var stacks = new Stack<int>['z' + 1];
-        var queue = new PriorityQueue<char, char>('z');
+        var queue = new PriorityQueue<char, char>();
 
         for (var i = 0; i < s.Length; i++)
         {
@@ -28,7 +28,6 @@ public class Solution
             }
         }
 
-        var result = Array.FindAll(buffer, char.IsLetter);
-        return new string(result);
+        return string.Concat(buffer.Where(char.IsLetter));
     }
 }
