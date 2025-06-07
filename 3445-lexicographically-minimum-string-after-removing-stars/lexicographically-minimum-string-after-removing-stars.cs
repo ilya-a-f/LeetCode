@@ -4,18 +4,18 @@ public class Solution
     {
         var buffer = s.ToCharArray();
         var stacks = new Stack<int>['z' + 1];
-        var queue = new PriorityQueue<char, char>();
+        var chrset = new SortedSet<char>();
 
         for (var i = 0; i < buffer.Length; i++)
         {
             if (buffer[i] == '*')
             {
-                var c = queue.Peek();
+                var c = chrset.Min;
                 var index = stacks[c].Pop();
                 buffer[index] = '-';
 
                 if (stacks[c].Count == 0)
-                    queue.Dequeue();
+                    chrset.Remove(c);
             }
             else
             {
@@ -24,7 +24,7 @@ public class Solution
                 stacks[c].Push(i);
 
                 if (stacks[c].Count == 1)
-                    queue.Enqueue(c, c);
+                    chrset.Add(c);
             }
         }
 
