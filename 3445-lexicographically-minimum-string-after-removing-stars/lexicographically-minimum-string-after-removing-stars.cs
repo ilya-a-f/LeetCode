@@ -13,7 +13,7 @@ public class Solution
                 queue.Enqueue(i, (s[i], -i));
         }
 
-        var result = new string(buffer);
-        return result.Replace("*", "");
+        buffer = Array.FindAll(buffer, char.IsLetter);
+        return new string(buffer);
     }
 }
