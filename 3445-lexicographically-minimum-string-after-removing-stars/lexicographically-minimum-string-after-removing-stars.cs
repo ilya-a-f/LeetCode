@@ -8,31 +8,27 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            var c = buffer[i];
-
-            if (c == '*')
+            if (s[i] == '*')
             {
-                var chr = queue.Peek();
-                var stack = stacks[chr];
-                var index = stack.Pop();
+                var c = queue.Peek();
+                var index = stacks[c].Pop();
                 buffer[index] = '-';
 
-                if (stack.Count == 0)
+                if (stacks[c].Count == 0)
                     queue.Dequeue();
             }
             else
             {
-                if (stacks[c] == null || stacks[c].Count == 0)
-                {
-                    stacks[c] = new();
-                    queue.Enqueue(c, c);
-                }
-
+                var c = s[i];
+                stacks[c] ??= new();
                 stacks[c].Push(i);
+
+                if (stacks[c].Count == 1)
+                    queue.Enqueue(c, c);
             }
         }
 
-        buffer = Array.FindAll(buffer, char.IsLetter);
-        return new string(buffer);
+        var result = Array.FindAll(buffer, char.IsLetter);
+        return new string(result);
     }
 }
