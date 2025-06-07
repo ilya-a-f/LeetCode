@@ -5,7 +5,7 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
             if (i == SumOfDigits(nums[i]))
                 return i;
-        
+
         return -1;
 
         int SumOfDigits(int num)
@@ -13,8 +13,11 @@ public class Solution
             var sum = 0;
 
             while (num > 0)
-                (num, sum) = (num / 10, sum + num % 10);
-            
+            {
+                sum += num % 10;
+                num /= 10;
+            }
+
             return sum;
         }
     }
