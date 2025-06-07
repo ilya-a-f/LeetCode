@@ -6,11 +6,6 @@ public class Solution
         if (log <= k)
             return 0;
         
-        var result = long.MaxValue;
-        for (var i = 1L; i < log; i++)
-            if (i <= k && (log - i) <= k)
-                result = Math.Min(result, i * (log - i));
-        
-        return result;
+        return 1L * (log - k) * k;
     }
 }
