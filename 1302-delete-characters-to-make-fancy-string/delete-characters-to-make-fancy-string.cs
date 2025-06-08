@@ -2,17 +2,17 @@ public class Solution
 {
     public string MakeFancyString(string s)
     {
-        var result = new StringBuilder(s.Length);
-        result.Append(s[0]);
-        var counter = 1;
+        var result = new StringBuilder();
+        var counter = 0;
+        var prev = '\0';
 
-        for (var i = 1; i < s.Length; i++)
+        foreach (var c in s)
         {
-            if (s[i] != s[i - 1])
+            if (prev != (prev = c))
                 counter = 0;
 
             if (++counter <= 2)
-                result.Append(s[i]);
+                result.Append(c);
         }
 
         return result.ToString();
