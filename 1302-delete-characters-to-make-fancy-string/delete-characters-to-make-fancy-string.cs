@@ -3,11 +3,17 @@ public class Solution
     public string MakeFancyString(string s)
     {
         var buf = new StringBuilder();
+        char? prev = null;
+        var counter = 0;
 
         foreach (var c in s)
         {
-            if (buf is not [.., var a, var b] || c != a || c != b)
+            counter = prev == c ? counter + 1 : 1;
+
+            if (counter <= 2)
                 buf.Append(c);
+
+            prev = c;
         }
 
         return buf.ToString();
