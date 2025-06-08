@@ -11,7 +11,7 @@ public class Solution
             if (s[(i + r) % s.Length] != goal[i])
                 break;
 
-            if (i + 1 == s.Length)
+            if (i + 1 == goal.Length)
                 return true;
         }
 
