@@ -15,7 +15,9 @@ public class Solution
                 var a = matrix[i - 1][j    ];
                 var b = matrix[i    ][j - 1];
                 var c = matrix[i - 1][j - 1];
-                matrix[i][j] *= Min(a, b, c) + 1;
+
+                if (matrix[i][j] == 1)
+                    matrix[i][j] = Min(a, b, c) + 1;
             }
 
             result += matrix[i][j];
@@ -23,6 +25,7 @@ public class Solution
 
         return result;
 
-        int Min(int a, int b, int c) => Math.Min(a, Math.Min(b, c));
+        static int Min(int a, int b, int c) =>
+            Math.Min(a, Math.Min(b, c));
     }
 }
