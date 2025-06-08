@@ -11,7 +11,8 @@ public class Solution
 
             if (i + 1 == word.Length || word[i + 1] != word[i] || length == 9)
             {
-                result.Append($"{length}{word[i]}");
+                result.Append(length);
+                result.Append(word[i]);
                 length = 0;
             }
         }
