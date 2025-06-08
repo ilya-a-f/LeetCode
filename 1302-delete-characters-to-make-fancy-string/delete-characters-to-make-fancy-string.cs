@@ -6,7 +6,7 @@ public class Solution
 
         foreach (var c in s)
         {
-            if (buf is not [.., var a, var b] || c != a || c != b)
+            if (buf.Length < 2 || buf[^2] != c || buf[^1] != c)
                 buf.Append(c);
         }
 
