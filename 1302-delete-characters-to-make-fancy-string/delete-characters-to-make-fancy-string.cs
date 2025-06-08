@@ -2,7 +2,7 @@ public class Solution
 {
     public string MakeFancyString(string s)
     {
-        var buf = new StringBuilder(s.Length);
+        var buf = new StringBuilder();
         var prev = null as char?;
         var counter = 0;
 
