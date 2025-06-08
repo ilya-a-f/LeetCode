@@ -10,7 +10,7 @@ public class Solution
             if (num <= n)
             {
                 result.Add(num);
-                
+
                 if (num * 10 <= n)
                 {
                     num *= 10;
@@ -19,7 +19,8 @@ public class Solution
             }
 
             num += 1;
-            for (; num % 10 == 0; num /= 10);
+            while (num % 10 == 0)
+                num /= 10;
         }
 
         return result;
