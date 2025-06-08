@@ -4,18 +4,18 @@ public class Solution
     {
         var prev = '\0';
         var prevprev = '\0';
-        var buf = new StringBuilder();
+        var result = new StringBuilder();
 
         foreach (var curr in s)
         {
             if (curr != prev || curr != prevprev)
             {
-                buf.Append(curr);
+                result.Append(curr);
                 prevprev = prev;
                 prev = curr;
             }
         }
 
-        return buf.ToString();
+        return result.ToString();
     }
 }
