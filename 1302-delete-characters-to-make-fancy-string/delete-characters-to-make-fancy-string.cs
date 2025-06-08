@@ -2,17 +2,16 @@ public class Solution
 {
     public string MakeFancyString(string s)
     {
-        var buf = new StringBuilder();
-        var prevprev = '\0';
         var prev = '\0';
+        var prevprev = '\0';
+        var buf = new StringBuilder();
 
         foreach (var curr in s)
         {
-            if (prevprev != curr || prev != curr)
+            if (curr != prevprev || curr != prev)
                 buf.Append(curr);
 
-            prevprev = prev;
-            prev = curr;
+            (prev, prevprev) = (curr, prev);
         }
 
         return buf.ToString();
