@@ -10,14 +10,12 @@ public class Solution
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            if (i > 0 && j > 0)
+            if (i > 0 && j > 0 && matrix[i][j] == 1)
             {
-                var a = matrix[i - 1][j    ];
-                var b = matrix[i    ][j - 1];
+                var a = matrix[i - 1][j - 0];
+                var b = matrix[i - 0][j - 1];
                 var c = matrix[i - 1][j - 1];
-
-                if (matrix[i][j] == 1)
-                    matrix[i][j] += Min(a, b, c);
+                matrix[i][j] += Min(a, b, c);
             }
 
             result += matrix[i][j];
