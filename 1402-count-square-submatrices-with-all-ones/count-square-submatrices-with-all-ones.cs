@@ -17,7 +17,7 @@ public class Solution
                 var c = matrix[i - 1][j - 1];
 
                 if (matrix[i][j] == 1)
-                    matrix[i][j] = Min(a, b, c) + 1;
+                    matrix[i][j] += Min(a, b, c);
             }
 
             result += matrix[i][j];
