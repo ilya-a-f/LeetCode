@@ -3,18 +3,16 @@ public class Solution
     public string MakeFancyString(string s)
     {
         var result = new StringBuilder();
-        var counter = 0;
-        var prev = '\0';
+        result.Append(s[0]);
+        var counter = 1;
 
-        foreach (var c in s)
+        for (var i = 1; i < s.Length; i++)
         {
-            if (c != prev)
+            if (s[i] != s[i - 1])
                 counter = 0;
 
             if (++counter <= 2)
-                result.Append(c);
-
-            prev = c;
+                result.Append(s[i]);
         }
 
         return result.ToString();
