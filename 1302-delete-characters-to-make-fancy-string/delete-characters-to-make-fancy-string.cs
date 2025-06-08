@@ -2,25 +2,21 @@ public class Solution
 {
     public string MakeFancyString(string s)
     {
-        var buf = new StringBuilder();
-        var prev = '\0';
+        var result = new StringBuilder();
         var counter = 0;
+        var prev = '\0';
 
         foreach (var c in s)
         {
-            if (c == prev)
-            {
-                if (++counter <= 2)
-                    buf.Append(c);
-            }
-            else
-            {
-                prev = c;
-                counter = 1;
-                buf.Append(c);
-            }
+            if (c != prev)
+                counter = 0;
+
+            if (++counter <= 2)
+                result.Append(c);
+
+            prev = c;
         }
 
-        return buf.ToString();
+        return result.ToString();
     }
 }
