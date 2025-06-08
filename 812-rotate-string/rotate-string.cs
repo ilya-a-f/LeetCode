@@ -5,13 +5,13 @@ public class Solution
         if (s.Length != goal.Length)
             return false;
 
+        for (var r = 0; r < s.Length; r++)
         for (var i = 0; i < s.Length; i++)
-        for (var j = 0; j < s.Length; j++)
         {
-            if (s[(i + j) % s.Length] != goal[j])
+            if (s[(i + r) % s.Length] != goal[i])
                 break;
-            
-            if (j + 1 == s.Length)
+
+            if (i + 1 == s.Length)
                 return true;
         }
 
