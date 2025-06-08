@@ -12,15 +12,17 @@ public class Solution
         {
             if (i > 0 && j > 0)
             {
-                buf[0] = matrix[i - 1][j    ];
-                buf[1] = matrix[i    ][j - 1];
-                buf[2] = matrix[i - 1][j - 1];
-                matrix[i][j] *= buf.Min() + 1;
+                var a = matrix[i - 1][j    ];
+                var b = matrix[i    ][j - 1];
+                var c = matrix[i - 1][j - 1];
+                matrix[i][j] *= Min(a, b, c) + 1;
             }
 
             result += matrix[i][j];
         }
 
         return result;
+
+        int Min(int a, int b, int c) => Math.Min(a, Math.Min(b, c));
     }
 }
