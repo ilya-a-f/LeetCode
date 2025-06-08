@@ -2,12 +2,23 @@ public class Solution
 {
     public string MakeFancyString(string s)
     {
-        var buf = new StringBuilder();
+        var buf = new StringBuilder(s.Length);
+        var prev = '\0';
+        var counter = 0;
 
         foreach (var c in s)
         {
-            if (buf is not [.., var a, var b] || c != a || c != b)
+            if (c == prev)
+            {
+                if (++counter <= 2)
+                    buf.Append(c);
+            }
+            else
+            {
+                prev = c;
+                counter = 1;
                 buf.Append(c);
+            }
         }
 
         return buf.ToString();
