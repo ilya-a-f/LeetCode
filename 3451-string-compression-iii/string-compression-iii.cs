@@ -2,21 +2,21 @@ public class Solution
 {
     public string CompressedString(string word)
     {
-        var length = 0;
-        var result = new StringBuilder();
+        var freq = 0;
+        var comp = new StringBuilder();
 
         for (var i = 0; i < word.Length; i++)
         {
-            length += 1;
+            freq += 1;
 
-            if (i + 1 == word.Length || word[i + 1] != word[i] || length == 9)
+            if (freq == 9 || i + 1 == word.Length || word[i + 1] != word[i])
             {
-                result.Append(length);
-                result.Append(word[i]);
-                length = 0;
+                comp.Append(freq);
+                comp.Append(word[i]);
+                freq = 0;
             }
         }
 
-        return result.ToString();
+        return comp.ToString();
     }
 }
