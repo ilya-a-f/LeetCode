@@ -3,7 +3,7 @@ public class Solution
     public string MakeFancyString(string s)
     {
         var buf = new StringBuilder(s.Length);
-        var prev = '\0';
+        var prev = null as char?;
         var counter = 0;
 
         foreach (var c in s)
