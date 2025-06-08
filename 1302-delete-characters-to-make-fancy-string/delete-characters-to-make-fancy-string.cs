@@ -8,8 +8,11 @@ public class Solution
 
         foreach (var c in s)
         {
-            if (prev != (prev = c))
+            if (prev != c)
+            {
                 counter = 0;
+                prev = c;
+            }
 
             if (++counter <= 2)
                 result.Append(c);
