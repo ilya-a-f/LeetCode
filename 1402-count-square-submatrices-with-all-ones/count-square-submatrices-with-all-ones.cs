@@ -3,14 +3,13 @@ public class Solution
     public int CountSquares(int[][] matrix)
     {
         var result = 0;
-        var buf = new int[3];
         var m = matrix.Length;
         var n = matrix[0].Length;
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            if (i > 0 && j > 0 && matrix[i][j] == 1)
+            if (matrix[i][j] == 1 && i * j != 0)
             {
                 var a = matrix[i - 1][j - 0];
                 var b = matrix[i - 0][j - 1];
