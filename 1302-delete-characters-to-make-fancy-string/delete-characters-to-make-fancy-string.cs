@@ -8,10 +8,12 @@ public class Solution
 
         foreach (var curr in s)
         {
-            if (curr != prevprev || curr != prev)
+            if (curr != prev || curr != prevprev)
+            {
                 buf.Append(curr);
-
-            (prev, prevprev) = (curr, prev);
+                prevprev = prev;
+                prev = curr;
+            }
         }
 
         return buf.ToString();
