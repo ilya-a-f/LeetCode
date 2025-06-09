@@ -9,9 +9,9 @@ public class Solution
         foreach (var num in nums)
         {
             if (int.IsPositive(num))
-                res[pos++ << 1 | 0] = num;
+                res[2 * pos++ + 0] = num;
             else
-                res[neg++ << 1 | 1] = num;
+                res[2 * neg++ + 1] = num;
         }
 
         return res;
