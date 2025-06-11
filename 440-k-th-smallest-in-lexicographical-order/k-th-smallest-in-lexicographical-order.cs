@@ -1,6 +1,5 @@
 public class Solution
 {
-    int index = 0;
     string s = "";
 
     public int FindKthNumber(int n, int k)
@@ -22,16 +21,17 @@ public class Solution
                 var foundLimit = string.CompareOrdinal(cur, s) > 0;
                 var skip = Skip(digits - (foundLimit ? 1 : 0));
 
-                if (k > index + skip)
+                if (k > skip)
                 {
-                    index += skip;
+                    k -= skip;
                     return false;
                 }
             }
             
-            index += 1;
+            k -= 1;
 
-            if (index == k)
+
+            if (k == 0)
             {
                 result = int.Parse(cur);
                 return true;
