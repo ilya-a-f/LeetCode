@@ -22,6 +22,9 @@ public class Solution
                 return;
             }
 
+            if (path.Length == path_n.Length)
+                return;
+
             for (var i = '0'; i <= '9' && result == null; i++)
                 Dfs(path + i);
         }
