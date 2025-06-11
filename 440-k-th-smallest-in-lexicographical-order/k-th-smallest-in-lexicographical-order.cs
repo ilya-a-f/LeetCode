@@ -35,7 +35,7 @@ public class Solution
                 return false;
 
             var height = path_n.Length - path.Length;
-            height += string.Compare(path, path_n) < 0 ? 1 : 0;
+            height += path.CompareTo(path_n) < 0 ? 1 : 0;
             var canSkip = ((int)Math.Pow(10, height) - 1) / 9;
 
             if (k <= canSkip)
