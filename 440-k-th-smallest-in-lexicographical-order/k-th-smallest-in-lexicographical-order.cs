@@ -38,10 +38,6 @@ public class Solution
                 return true;
             }
 
-
-            if (digits == 1)
-                return false;
-
             for (var i = 0; i <= 9; i++)
             {
                 if (TrySearch(cur + i, digits - 1))
