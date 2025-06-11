@@ -1,6 +1,6 @@
 public class Solution
 {
-    long index = 0L;
+    int index = 0;
     string s = "";
 
     public int FindKthNumber(int n, int k)
@@ -23,14 +23,13 @@ public class Solution
                 var skip = Skip(digits - (foundLimit ? 1 : 0));
 
                 if (k > index + skip)
-                {        
+                {
                     index += skip;
                     return false;
                 }
             }
             
             index += 1;
-            //Console.WriteLine($"index={index} cur={cur}");
 
             if (index == k)
             {
@@ -47,9 +46,9 @@ public class Solution
             return false;
         }
 
-        long Skip(int digits)
+        int Skip(int digits)
         {
-            return (long)((Math.Pow(10d, digits) - 1) / 9);
+            return (int)((Math.Pow(10d, digits) - 1) / 9);
         }
     }
 }
