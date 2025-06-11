@@ -4,49 +4,37 @@ public class Solution
     {
         var result = int.MinValue;
         var digits = (int)Math.Log10(n) + 1;
-        var s = n.ToString();
+        var nlimit = n.ToString();
+        var found = false;
 
-        for (var i = 1; i <= 9; i++)
-            if (TrySearch(i.ToString(), digits))
-                break;
+        for (var i = 1; i <= 9 && !found; i++)
+            Find(i.ToString(), digits);
 
         return result;
 
-        bool TrySearch(string cur, int digits)
+        void Find(string path, int digits)
         {
-            if (!s.StartsWith(cur))
+            if (!nlimit.StartsWith(path))
             {
-                var foundLimit = string.CompareOrdinal(cur, s) > 0;
-                var skip = Skip(digits - (foundLimit ? 1 : 0));
+                var greater = string.CompareOrdinal(path, nlimit) > 0;
+                var canSkip = (int)((Math.Pow(10, digits - (greater ? 1 : 0)) - 1) / 9);
 
-                if (k > skip)
+                if (k > canSkip)
                 {
-                    k -= skip;
-                    return false;
+                    k -= canSkip;
+                    return;
                 }
             }
             
-            k -= 1;
-
-
-            if (k == 0)
+            if (--k == 0)
             {
-                result = int.Parse(cur);
-                return true;
+                result = int.Parse(path);
+                found = true;
+                return;
             }
 
-            for (var i = 0; i <= 9; i++)
-            {
-                if (TrySearch(cur + i, digits - 1))
-                    return true;
-            }
-
-            return false;
-        }
-
-        int Skip(int digits)
-        {
-            return (int)((Math.Pow(10d, digits) - 1) / 9);
+            for (var i = 0; i <= 9 && !found; i++)
+                Find(path + i, digits - 1);
         }
     }
 }
