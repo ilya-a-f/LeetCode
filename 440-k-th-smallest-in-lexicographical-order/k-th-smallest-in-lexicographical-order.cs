@@ -16,8 +16,6 @@ public class Solution
             if (TrySkipSubtree(path))
                 return;
 
-            Console.WriteLine(path);
-
             if (--k == 0)
             {
                 result = path;
@@ -33,8 +31,8 @@ public class Solution
             if (path_n.StartsWith(path))
                 return false;
 
-            var height = path_n.Length - path.Length +
-                (string.CompareOrdinal(path, path_n) < 0 ? 1 : 0);
+            var height = path_n.Length - path.Length;
+            height += string.Compare(path, path_n) < 0 ? 1 : 0;
             var canSkip = ((int)Math.Pow(10, height) - 1) / 9;
 
             if (k <= canSkip)
