@@ -2,40 +2,40 @@ public class Solution
 {
     public int FindKthNumber(int n, int k)
     {
+        var path_n = n.ToString();
+        var result = null as string;
         var height = (int)Math.Log10(n) + 1;
-        var result = int.MinValue;
-        var limit = n.ToString();
-        var found = false;
 
-        for (var i = '1'; i <= '9' && !found; i++)
-            Search($"{i}");
+        for (var i = '1'; i <= '9' && result == null; i++)
+            Dfs(i.ToString());
 
-        return result;
+        return int.Parse(result);
 
-        void Search(string path)
+        void Dfs(string path)
         {
             if (TrySkipSubtree(path))
                 return;
 
+            Console.WriteLine(path);
+
             if (--k == 0)
             {
-                result = int.Parse(path);
-                found = true;
+                result = path;
                 return;
             }
 
-            for (var i = '0'; i <= '9' && !found; i++)
-                Search(path + i);
+            for (var i = '0'; i <= '9' && result == null; i++)
+                Dfs(path + i);
         }
 
         bool TrySkipSubtree(string path)
         {
-            if (limit.StartsWith(path))
+            if (path_n.StartsWith(path))
                 return false;
 
-            var height = limit.Length - path.Length;
-            height += string.CompareOrdinal(path, limit) < 0 ? 1 : 0;
-            var canSkip = (int)(((Math.Pow(10, height)) - 1) / 9);
+            var height = path_n.Length - path.Length +
+                (string.CompareOrdinal(path, path_n) < 0 ? 1 : 0);
+            var canSkip = ((int)Math.Pow(10, height) - 1) / 9;
 
             if (k <= canSkip)
                 return false;
