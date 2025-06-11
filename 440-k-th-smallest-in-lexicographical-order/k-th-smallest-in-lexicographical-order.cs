@@ -1,12 +1,10 @@
 public class Solution
 {
-    string s = "";
-
     public int FindKthNumber(int n, int k)
     {
         var result = int.MinValue;
         var digits = (int)Math.Log10(n) + 1;
-        s = n.ToString();
+        var s = n.ToString();
 
         for (var i = 1; i <= 9; i++)
             if (TrySearch(i.ToString(), digits))
