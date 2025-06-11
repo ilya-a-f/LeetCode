@@ -2,30 +2,21 @@ public class Solution
 {
     public int FindKthNumber(int n, int k)
     {
+        var height = (int)Math.Log10(n) + 1;
         var result = int.MinValue;
-        var digits = (int)Math.Log10(n) + 1;
-        var nlimit = n.ToString();
+        var limit = n.ToString();
         var found = false;
 
-        for (var i = 1; i <= 9 && !found; i++)
-            Find(i.ToString(), digits);
+        for (var i = '1'; i <= '9' && !found; i++)
+            Search($"{i}");
 
         return result;
 
-        void Find(string path, int digits)
+        void Search(string path)
         {
-            if (!nlimit.StartsWith(path))
-            {
-                var greater = string.CompareOrdinal(path, nlimit) > 0;
-                var canSkip = (int)((Math.Pow(10, digits - (greater ? 1 : 0)) - 1) / 9);
+            if (TrySkipSubtree(path))
+                return;
 
-                if (k > canSkip)
-                {
-                    k -= canSkip;
-                    return;
-                }
-            }
-            
             if (--k == 0)
             {
                 result = int.Parse(path);
@@ -33,8 +24,24 @@ public class Solution
                 return;
             }
 
-            for (var i = 0; i <= 9 && !found; i++)
-                Find(path + i, digits - 1);
+            for (var i = '0'; i <= '9' && !found; i++)
+                Search(path + i);
+        }
+
+        bool TrySkipSubtree(string path)
+        {
+            if (limit.StartsWith(path))
+                return false;
+
+            var height = limit.Length - path.Length;
+            height += string.CompareOrdinal(path, limit) < 0 ? 1 : 0;
+            var canSkip = (int)(((Math.Pow(10, height)) - 1) / 9);
+
+            if (k <= canSkip)
+                return false;
+
+            k -= canSkip;
+            return true;
         }
     }
 }
