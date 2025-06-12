@@ -2,6 +2,7 @@ public class Solution
 {
     public void ReverseWords(char[] s)
     {
+        Array.Reverse(s);
         var span = s.AsSpan();
 
         for (int start = 0, end = 0; end <= s.Length; end++)
@@ -12,7 +13,5 @@ public class Solution
                 start = end + 1;
             }
         }
-
-        span.Reverse();
     }
 }
