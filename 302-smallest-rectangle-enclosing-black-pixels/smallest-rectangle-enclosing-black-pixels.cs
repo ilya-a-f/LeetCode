@@ -15,11 +15,8 @@ public class Solution
 
         return (x2 - x1) * (y2 - y1);
 
-        bool RowContains(int row, char color) =>
-            image[row].Contains(color);
-
-        bool ColContains(int col, char color) =>
-            image.Any(row => row[col] == color);
+        bool RowContains(int r, char color) => Array.Exists(image[r], c => c == color);
+        bool ColContains(int c, char color) => Array.Exists(image, r => r[c] == color);
     }
 
     public int BinarySearch(int min, int max, Predicate<int> predicate)
