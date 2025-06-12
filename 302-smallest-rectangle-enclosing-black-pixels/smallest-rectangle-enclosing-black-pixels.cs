@@ -8,15 +8,15 @@ public class Solution
         var m = image.Length;
         var n = image[0].Length;
 
-        var x1 = BinarySearch(0, x, row =>  RowContains(row, Black));
-        var x2 = BinarySearch(x, m, row => !RowContains(row, Black));
-        var y1 = BinarySearch(0, y, col =>  ColContains(col, Black));
-        var y2 = BinarySearch(y, n, col => !ColContains(col, Black));
+        var x1 = BinarySearch(0, x, row =>  RowContainsBlack(row));
+        var x2 = BinarySearch(x, m, row => !RowContainsBlack(row));
+        var y1 = BinarySearch(0, y, col =>  ColContainsBlack(col));
+        var y2 = BinarySearch(y, n, col => !ColContainsBlack(col));
 
         return (x2 - x1) * (y2 - y1);
 
-        bool RowContains(int r, char color) => Array.Exists(image[r], c => c == color);
-        bool ColContains(int c, char color) => Array.Exists(image, r => r[c] == color);
+        bool RowContainsBlack(int r) => Array.Exists(image[r], c => c == Black);
+        bool ColContainsBlack(int c) => Array.Exists(image, r => r[c] == Black);
     }
 
     public int BinarySearch(int min, int max, Predicate<int> predicate)
