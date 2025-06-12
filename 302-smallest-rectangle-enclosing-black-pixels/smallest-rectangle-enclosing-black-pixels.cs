@@ -34,18 +34,18 @@ public class Solution
         }
     }
 
-    public int BinarySearch(int left, int right, Predicate<int> predicate)
+    public int BinarySearch(int min, int max, Predicate<int> predicate)
     {
-        while (left < right)
+        while (min < max)
         {
-            var mid = left + (right - left) / 2;
+            var mid = min + (max - min) / 2;
 
             if (predicate(mid))
-                right = mid;
+                max = mid;
             else
-                left = mid + 1;
+                min = mid + 1;
         }
 
-        return left;
+        return min;
     }
 }
