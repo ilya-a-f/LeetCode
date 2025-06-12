@@ -6,7 +6,7 @@ public class Solution
 
         for (int start = 0, end = 0; end <= s.Length; end++)
         {
-            if (end == s.Length || s[end] == ' ')
+            if (end == s.Length || char.IsWhiteSpace(s[end]))
             {
                 span[start..end].Reverse();
                 start = end + 1;
