@@ -8,10 +8,10 @@ public class Solution
         var m = image.Length;
         var n = image[0].Length;
 
-        var x1 = BinarySearch(0, x, row =>  RowHasBlack(row));
-        var x2 = BinarySearch(x, m, row => !RowHasBlack(row));
-        var y1 = BinarySearch(0, y, col =>  ColHasBlack(col));
-        var y2 = BinarySearch(y, n, col => !ColHasBlack(col));
+        var x1 = BinarySearch(0, x, row =>  image[row].Contains(Black));
+        var x2 = BinarySearch(x, m, row => !image[row].Contains(Black));
+        var y1 = BinarySearch(0, y, col =>  image.Any(row => row[col] == Black));
+        var y2 = BinarySearch(y, n, col =>  image.All(row => row[col] == White));
 
         return (x2 - x1) * (y2 - y1);
 
