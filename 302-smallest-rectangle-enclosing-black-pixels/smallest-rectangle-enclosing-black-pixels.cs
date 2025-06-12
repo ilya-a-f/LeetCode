@@ -17,7 +17,7 @@ public class Solution
 
         bool RowContains(int row, char color) =>
             image[row].Any(col => col == color);
-        
+
         bool ColContains(int col, char color) =>
             image.Any(row => row[col] == color);
     }
