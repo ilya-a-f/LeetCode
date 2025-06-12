@@ -18,7 +18,7 @@ public class Solution
         }
 
         var height = rMax - rMin + 1;
-        var length = cMax - cMin + 1;
-        return height * length;
+        var width = cMax - cMin + 1;
+        return height * width;
     }
 }
