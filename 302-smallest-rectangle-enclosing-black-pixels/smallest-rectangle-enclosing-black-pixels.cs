@@ -16,7 +16,7 @@ public class Solution
         return (x2 - x1) * (y2 - y1);
 
         bool RowContains(int row, char color) =>
-            image[row].Any(col => col == color);
+            image[row].Contains(color);
 
         bool ColContains(int col, char color) =>
             image.Any(row => row[col] == color);
