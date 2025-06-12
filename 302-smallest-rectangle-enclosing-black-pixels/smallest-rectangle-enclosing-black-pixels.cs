@@ -8,10 +8,15 @@ public class Solution
         var m = image.Length;
         var n = image[0].Length;
 
-        var x1 = BinarySearch(0, x, row =>  RowContains(row, Black));
-        var x2 = BinarySearch(x, m, row => !RowContains(row, Black));
-        var y1 = BinarySearch(0, y, col =>  ColContains(col, Black));
-        var y2 = BinarySearch(y, n, col => !ColContains(col, Black));
+        bool AnyBlackInRow(int row) =>  image[row].Contains(Black);
+        bool AllWhiteInRow(int row) => !image[row].Contains(Black);
+        bool AnyBlackInCol(int col) =>  image.Any(row => row[col] == Black);
+        bool AllWhiteInCol(int col) => !image.Any(row => row[col] == Black);
+
+        var x1 = BinarySearch(0, x, AnyBlackInRow);
+        var x2 = BinarySearch(x, m, AllWhiteInRow);
+        var y1 = BinarySearch(0, y, AnyBlackInCol);
+        var y2 = BinarySearch(y, n, AllWhiteInCol);
 
         return (x2 - x1) * (y2 - y1);
 
@@ -34,7 +39,7 @@ public class Solution
         }
     }
 
-    public int BinarySearch(int min, int max, Predicate<int> predicate)
+    public int BinarySearch(int min, int max, Func<int, bool> predicate)
     {
         while (min < max)
         {
