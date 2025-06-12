@@ -8,7 +8,7 @@ public class Solution
         {
             if (end == s.Length || s[end] == ' ')
             {
-                span.Slice(start, end - start).Reverse();
+                span[start..end].Reverse();
                 start = end + 1;
             }
         }
