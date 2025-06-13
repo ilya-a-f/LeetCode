@@ -1,8 +1,5 @@
 public class Solution
 {
-    const char White = '0';
-    const char Black = '1';
-
     public int MinArea(char[][] image, int x, int y)
     {
         var m = image.Length;
@@ -15,8 +12,8 @@ public class Solution
 
         return (x2 - x1) * (y2 - y1);
 
-        bool RowContainsBlack(int r) => image[r].Any(c => c == Black);
-        bool ColContainsBlack(int c) => image.Any(r => r[c] == Black);
+        bool RowContainsBlack(int r) => image[r].Any(c => c == '1');
+        bool ColContainsBlack(int c) => image.Any(r => r[c] == '1');
     }
 
     public int BinarySearch(int min, int max, Predicate<int> predicate)
