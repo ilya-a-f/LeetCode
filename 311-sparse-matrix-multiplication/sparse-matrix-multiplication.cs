@@ -14,7 +14,7 @@ public class Solution
             {
                 var vector = new SparseVector();
                 vectors.Add(vector);
-            
+
                 for (var c = 0; c < cols; c++)
                     vector.Add((c, selector(r, c)));
             }
@@ -32,12 +32,10 @@ public class Solution
 
         var result = new int[m][];
         for (var r = 0; r < m; r++)
+        for (var c = 0; c < n; c++)
         {
             result[r] ??= new int[n];
-            for (var c = 0; c < n; c++)
-            {
-                result[r][c] = DotProduct(matrix1[r], matrix2[c]);
-            }
+            result[r][c] = DotProduct(matrix1[r], matrix2[c]);
         }
 
         return result;
