@@ -32,10 +32,12 @@ public class Solution
 
         var result = new int[m][];
         for (var r = 0; r < m; r++)
-        for (var c = 0; c < n; c++)
         {
             result[r] ??= new int[n];
-            result[r][c] = DotProduct(matrix1[r], matrix2[c]);
+            for (var c = 0; c < n; c++)
+            {
+                result[r][c] = DotProduct(matrix1[r], matrix2[c]);
+            }
         }
 
         return result;
