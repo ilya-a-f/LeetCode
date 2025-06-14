@@ -4,21 +4,20 @@ public class Solution
 {
     public class SparseMatrix
     {
-        public List<SparseVector> vectors = new();
-
-        public SparseVector this[int r] => vectors[r];
+        public SparseVector[] Rows;
 
         public SparseMatrix(int[][] mat)
         {
             var rows = mat.Length;
             var cols = mat[0].Length;
+            Rows = new SparseVector[rows];
 
             for (var r = 0; r < rows; r++)
             {
-                vectors.Add(new());
+                Rows[r] = new();
 
                 for (var c = 0; c < cols; c++)
-                    vectors[^1].Add((c, mat[r][c]));
+                    Rows[r].Add((c, mat[r][c]));
             }
         }
     }
@@ -32,17 +31,15 @@ public class Solution
         var matrix1 = new SparseMatrix(mat1);
         var matrix2 = new SparseMatrix(mat2);
 
-        var result = matrix1.vectors.Select(vector =>        
+        return Array.ConvertAll(matrix1.Rows, row =>        
         {            
-            var row = new int[n];
+            var res = new int[n];
 
-            foreach (var (col1, val1) in vector)
-            foreach (var (col2, val2) in matrix2[col1])
-                row[col2] += val1 * val2;
+            foreach (var (col1, val1) in row)
+            foreach (var (col2, val2) in matrix2.Rows[col1])
+                res[col2] += val1 * val2;
 
-            return row;
+            return res;
         });
-
-        return result.ToArray();
     }
 }
