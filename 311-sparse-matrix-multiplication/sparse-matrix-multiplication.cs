@@ -33,20 +33,16 @@ public class Solution
         var matrix2 = new Matrix(mat2);
         var result = new int[matrix1.rows][];
 
-        for (var r = 0; r < matrix1.rows; r++)
+        for (var r = 0; r < matrix1.rows; r++)       
+        for (var i = 0; i < matrix1.cols; i++)
         {
-            result[r] = new int[matrix2.cols];
+            result[r] ??= new int[matrix2.cols];
 
-            for (var i = 0; i < matrix1.cols; i++)
-            {
-                if (matrix1[r, i] == 0)
-                    continue;
+            if (matrix1[r, i] == 0)
+                continue;
 
-                for (var c = 0; c < matrix2.cols; c++)
-                {
-                    result[r][c] += matrix1[r, i] * matrix2[i, c];
-                }
-            }
+            for (var c = 0; c < matrix2.cols; c++)
+                result[r][c] += matrix1[r, i] * matrix2[i, c];
         }
 
         return result;
