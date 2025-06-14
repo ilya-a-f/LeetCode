@@ -24,13 +24,12 @@ public class SparseMatrix
         Cols = mat[0].Length;
         Data = new SparseVector[Rows];
 
-        for (var row = 0; row < Rows; row++)
-        for (var col = 0; col < Cols; col++)
+        for (var r = 0; r < Rows; r++)
+        for (var c = 0; c < Cols; c++)
         {
-            Data[row] ??= new();
-            var val = mat[row][col];
-            if (val != 0)
-                Data[row].Add((col, val));
+            var row = Data[r] ??= new();
+            if (mat[r][c] != 0)
+                row.Add((c, mat[r][c]));
         }
     }
 
