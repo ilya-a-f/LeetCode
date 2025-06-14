@@ -28,18 +28,17 @@ public class Solution
         var m = mat1.Length;
         var k = mat1[0].Length;
         var n = mat2[0].Length;
-
+        var result = new int[m][];
         var matrix1 = new SparseMatrix(mat1);
         var matrix2 = new SparseMatrix(mat2);
 
-        var result = new int[m][];
         for (var r = 0; r < m; r++)
         {
             result[r] = new int[n];
 
             foreach (var (col1, val1) in matrix1[r])
             foreach (var (col2, val2) in matrix2[col1])
-                result[r][col2] += val1 * val2;            
+                result[r][col2] += val1 * val2;
         }
 
         return result;
