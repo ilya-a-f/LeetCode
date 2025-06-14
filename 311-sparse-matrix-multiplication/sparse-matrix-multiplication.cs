@@ -13,11 +13,10 @@ public class Solution
             Rows = new SparseVector[rows];
 
             for (var r = 0; r < rows; r++)
+            for (var c = 0; c < cols; c++)
             {
-                Rows[r] = new();
-
-                for (var c = 0; c < cols; c++)
-                    Rows[r].Add((c, mat[r][c]));
+                Rows[r] ??= new();
+                Rows[r].Add((c, mat[r][c]));
             }
         }
     }
@@ -31,15 +30,15 @@ public class Solution
         var matrix1 = new SparseMatrix(mat1);
         var matrix2 = new SparseMatrix(mat2);
 
-        return Array.ConvertAll(matrix1.Rows, row =>        
+        return Array.ConvertAll(matrix1.Rows, matrix1row =>        
         {            
-            var res = new int[n];
+            var resultRow = new int[n];
 
-            foreach (var (col1, val1) in row)
+            foreach (var (col1, val1) in matrix1row)
             foreach (var (col2, val2) in matrix2.Rows[col1])
-                res[col2] += val1 * val2;
+                resultRow[col2] += val1 * val2;
 
-            return res;
+            return resultRow;
         });
     }
 }
