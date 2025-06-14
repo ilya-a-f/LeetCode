@@ -2,7 +2,7 @@ public class Solution
 {
     class Matrix
     {
-        Dictionary<int, Dictionary<int, int>> rows = new();
+        Dictionary<(int, int), int> elems = new();
 
         public Matrix(int[][] mat)
         {
@@ -16,20 +16,8 @@ public class Solution
 
         public int this[int r, int c]
         {
-            get
-            {
-                if (rows.TryGetValue(r, out var row))
-                    return row.GetValueOrDefault(c);
-                
-                return 0;          
-            } 
-            set
-            {
-                if (!rows.TryGetValue(r, out var row))
-                    rows[r] = row = new();
-
-                row[c] = value;
-            }
+            get => elems.GetValueOrDefault((r, c));
+            set => elems[(r, c)] = value;
         }
     }
 
