@@ -1,13 +1,14 @@
 public class Solution
 {
-    class Matrix
+    public class Matrix
     {
-        public readonly int rows = 0;
-        public readonly int cols = 0;
-        Dictionary<int, int> elems = new();
+        readonly public int rows;
+        readonly public int cols;
+        readonly Dictionary<int, int> elems;
 
         public Matrix(int[][] mat)
         {
+            elems = new();
             rows = mat.Length;
             cols = mat[0].Length;
 
@@ -27,7 +28,7 @@ public class Solution
     }
 
     public int[][] Multiply(int[][] mat1, int[][] mat2)
-    {        
+    {
         var matrix1 = new Matrix(mat1);
         var matrix2 = new Matrix(mat2);
         var result = new int[matrix1.rows][];
