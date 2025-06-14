@@ -4,21 +4,19 @@ public class Solution
 {
     public class SparseMatrix
     {
-        Dictionary<int, SparseVector> vectors = new();
+        List<SparseVector> vectors = new();
 
-        public SparseVector this[int r] => vectors.GetValueOrDefault(r);
+        public SparseVector this[int r] => vectors[r];
 
         public SparseMatrix(int rows, int cols, Func<int, int, int> selector)
         {
             for (var r = 0; r < rows; r++)
             {
                 var vector = new SparseVector();
+                vectors.Add(vector);
             
                 for (var c = 0; c < cols; c++)
                     vector.Add((c, selector(r, c)));
-                
-                if (vector.Count > 0)
-                    vectors[r] = vector;
             }
         }
     }
