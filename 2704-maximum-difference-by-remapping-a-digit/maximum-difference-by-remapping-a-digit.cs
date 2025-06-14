@@ -8,12 +8,8 @@ public class Solution
         int GetMax()
         {
             foreach (var c in str)
-            {
                 if (c != '9')
-                {
                     return int.Parse(str.Replace(c, '9'));
-                }
-            }
 
             return num;
         }
@@ -21,7 +17,6 @@ public class Solution
         int GetMin()
         {
             return int.Parse(str.Replace(str[0], '0'));
-            
         }
     }
 }
