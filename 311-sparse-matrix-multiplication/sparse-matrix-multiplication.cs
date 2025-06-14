@@ -1,60 +1,51 @@
-using SparseVector = System.Collections.Generic.List<(int idx, int val)>;
-
 public class Solution
 {
-    public class SparseMatrix
+    public class Matrix
     {
-        List<SparseVector> vectors = new();
+        readonly public int rows;
+        readonly public int cols;
+        readonly Dictionary<int, int> elems;
 
-        public SparseVector this[int r] => vectors[r];
-
-        public SparseMatrix(int rows, int cols, Func<int, int, int> selector)
+        public Matrix(int[][] mat)
         {
-            for (var r = 0; r < rows; r++)
-            {
-                vectors.Add(new());
+            elems = new();
+            rows = mat.Length;
+            cols = mat[0].Length;
 
-                for (var c = 0; c < cols; c++)
-                    vectors[^1].Add((c, selector(r, c)));
+            for (var r = 0; r < rows; r++)
+            for (var c = 0; c < cols; c++)
+            {
+                if (mat[r][c] != 0)
+                    this[r, c] = mat[r][c];
             }
+        }
+
+        public int this[int r, int c]
+        {
+            get => elems.GetValueOrDefault(r * cols + c);
+            set => elems[r * cols + c] = value;
         }
     }
 
     public int[][] Multiply(int[][] mat1, int[][] mat2)
     {
-        var m = mat1.Length;
-        var k = mat1[0].Length;
-        var n = mat2[0].Length;
+        var matrix1 = new Matrix(mat1);
+        var matrix2 = new Matrix(mat2);
+        var result = new int[matrix1.rows][];
 
-        var matrix1 = new SparseMatrix(m, k, (r, c) => mat1[r][c]);
-        var matrix2 = new SparseMatrix(n, k, (r, c) => mat2[c][r]);
-
-        var result = new int[m][];
-        for (var r = 0; r < m; r++)
-        for (var c = 0; c < n; c++)
+        for (var r = 0; r < matrix1.rows; r++)
         {
-            result[r] ??= new int[n];
-            result[r][c] = DotProduct(matrix1[r], matrix2[c]);
-        }
+            result[r] = new int[matrix2.cols];
 
-        return result;
-    }
-
-    public static int DotProduct(SparseVector vec1, SparseVector vec2)
-    {
-        var result = 0;
-
-        if (vec1 == null || vec1.Count == 0 ||
-            vec2 == null || vec2.Count == 0)
-            return result;
-
-        for (int i = 0, j = 0; i < vec1.Count && j < vec2.Count;)
-        {
-            switch (vec1[i].idx - vec2[j].idx)
+            for (var i = 0; i < matrix1.cols; i++)
             {
-                case < 0: i++; break;
-                case > 0: j++; break;
-                case 0: result += vec1[i++].val * vec2[j++].val; break;
+                if (matrix1[r, i] == 0)
+                    continue;
+
+                for (var c = 0; c < matrix2.cols; c++)
+                {
+                    result[r][c] += matrix1[r, i] * matrix2[i, c];
+                }
             }
         }
 
