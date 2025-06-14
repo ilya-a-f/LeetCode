@@ -4,24 +4,16 @@ public class Solution
     {
         var digits = (int)Math.Log10(num) + 1;
         Span<char> buf = stackalloc char[digits];
-        var max = GetMax(buf);
-        var min = GetMin(buf);
-        return max - min;
+        return GetMax(buf) - GetMin(buf);
 
         int GetMax(Span<char> buf)
         {
             num.TryFormat(buf, out _);
+            var idx = buf.IndexOfAnyExcept('9');
+            if (idx >= 0)
+                buf.Replace(buf[idx], '9');
 
-            foreach (var c in buf)
-            {
-                if (c != '9')
-                {
-                    buf.Replace(c, '9');
-                    return int.Parse(buf);
-                }
-            }
-
-            return num;
+            return int.Parse(buf);
         }
 
         int GetMin(Span<char> buf)
