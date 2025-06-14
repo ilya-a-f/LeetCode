@@ -4,23 +4,18 @@ public class Solution
 {
     public class SparseMatrix
     {
-        public List<SparseVector> vectors = new();
+        List<SparseVector> vectors = new();
 
-        public SparseMatrix(int[][] mat, bool transpose)
+        public SparseVector this[int r] => vectors[r];
+
+        public SparseMatrix(int rows, int cols, Func<int, int, int> selector)
         {
-            var rows = mat.Length;
-            var cols = mat[0].Length;
-
-            if (transpose)
-                (rows, cols) = (cols, rows);
-
             for (var r = 0; r < rows; r++)
             {
-                var vector = new SparseVector();
-                vectors.Add(vector);
+                vectors.Add(new());
 
                 for (var c = 0; c < cols; c++)
-                    vector.Add((c, transpose ? mat[c][r] : mat[r][c]));
+                    vectors[^1].Add((c, selector(r, c)));
             }
         }
     }
@@ -30,16 +25,16 @@ public class Solution
         var m = mat1.Length;
         var k = mat1[0].Length;
         var n = mat2[0].Length;
+
+        var matrix1 = new SparseMatrix(m, k, (r, c) => mat1[r][c]);
+        var matrix2 = new SparseMatrix(n, k, (r, c) => mat2[c][r]);
+
         var result = new int[m][];
-
-        var matrix1 = new SparseMatrix(mat1, false);
-        var matrix2 = new SparseMatrix(mat2, true);
-
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
             result[r] ??= new int[n];
-            result[r][c] = DotProduct(matrix1.vectors[r], matrix2.vectors[c]);
+            result[r][c] = DotProduct(matrix1[r], matrix2[c]);
         }
 
         return result;
