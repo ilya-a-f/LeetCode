@@ -10,10 +10,7 @@ public class Solution
             if (arr1[i1] == arr2[i2] && arr2[i2] == arr3[i3])
                 result.Add(arr1[i1]);
 
-            var min = int.MaxValue;
-            min = Math.Min(min, arr1[i1]);
-            min = Math.Min(min, arr2[i2]);
-            min = Math.Min(min, arr3[i3]);
+            var min = Min(arr1[i1], arr2[i2], arr3[i3]);
 
             if (arr1[i1] == min)
                 i1 += 1;
@@ -26,5 +23,8 @@ public class Solution
         }
 
         return result;
+
+        int Min(int num1, int num2, int num3) =>
+            Math.Min(num1, Math.Min(num2, num3));
     }
 }
