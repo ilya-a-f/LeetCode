@@ -2,23 +2,24 @@ public class Solution
 {
     public int MinMaxDifference(int num)
     {
-        var digits = (int)Math.Log10(num) + 1;
-        Span<char> buf = stackalloc char[digits];
-        return GetMax(buf) - GetMin(buf);
+        var str = num.ToString();
+        return GetMax() - GetMin();
 
-        int GetMax(Span<char> buf)
+        int GetMax()
         {
-            num.TryFormat(buf, out _);
-            var idx = buf.IndexOfAnyExcept('9');
-            if (idx >= 0)
-                buf.Replace(buf[idx], '9');
+            foreach (var c in str)
+            {
+                if (c != '9')
+                {
+                    return int.Parse(str.Replace(c, '9'));
+                }
+            }
 
-            return int.Parse(buf);
+            return num;
         }
 
-        int GetMin(Span<char> buf)
+        int GetMin()
         {
-            var str = num.ToString();
             return int.Parse(str.Replace(str[0], '0'));
             
         }
