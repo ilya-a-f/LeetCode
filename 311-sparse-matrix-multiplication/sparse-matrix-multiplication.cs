@@ -8,15 +8,12 @@ public class Solution
     }
 }
 
-public class SparseVector : List<(int col, int val)>
-{
-}
-
 public class SparseMatrix
 {
     readonly public int Rows;
     readonly public int Cols;
     readonly SparseVector[] Data;
+    class SparseVector : List<(int col, int val)>;
 
     public SparseMatrix(int[][] mat)
     {
@@ -32,18 +29,17 @@ public class SparseMatrix
         }
     }
 
-    public SparseVector this[int r] => Data[r];
-
     public static int[][] operator * (SparseMatrix mat1, SparseMatrix mat2)
     {
         var product = new int[mat1.Rows][];
 
-        for (var row = 0; row < mat1.Rows; row++)
-        foreach (var (col1, val1) in mat1[row])
-        foreach (var (col2, val2) in mat2[col1])
+        for (var row1 = 0; row1 < mat1.Rows; row1++)
         {
-            product[row] ??= new int[mat2.Cols];
-            product[row][col2] += val1 * val2;
+            product[row1] = new int[mat2.Cols];
+
+            foreach (var (col1, val1) in mat1.Data[row1])
+            foreach (var (col2, val2) in mat2.Data[col1])
+                product[row1][col2] += val1 * val2;
         }
 
         return product;
