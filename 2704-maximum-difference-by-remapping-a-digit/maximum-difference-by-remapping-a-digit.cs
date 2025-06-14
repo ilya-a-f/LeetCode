@@ -18,9 +18,9 @@ public class Solution
 
         int GetMin(Span<char> buf)
         {
-            num.TryFormat(buf, out _);
-            buf.Replace(buf[0], '0');
-            return int.Parse(buf);
+            var str = num.ToString();
+            return int.Parse(str.Replace(str[0], '0'));
+            
         }
     }
 }
