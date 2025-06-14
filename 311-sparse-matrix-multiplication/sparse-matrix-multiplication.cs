@@ -4,12 +4,16 @@ public class Solution
 {
     public class SparseMatrix
     {
-        List<SparseVector> vectors = new();
+        public List<SparseVector> vectors = new();
 
-        public SparseVector this[int r] => vectors[r];
-
-        public SparseMatrix(int rows, int cols, int[][] mat, bool transpose)
+        public SparseMatrix(int[][] mat, bool transpose)
         {
+            var rows = mat.Length;
+            var cols = mat[0].Length;
+
+            if (transpose)
+                (rows, cols) = (cols, rows);
+
             for (var r = 0; r < rows; r++)
             {
                 var vector = new SparseVector();
@@ -28,14 +32,14 @@ public class Solution
         var n = mat2[0].Length;
         var result = new int[m][];
 
-        var matrix1 = new SparseMatrix(m, k, mat1, false);
-        var matrix2 = new SparseMatrix(n, k, mat2, true);
+        var matrix1 = new SparseMatrix(mat1, false);
+        var matrix2 = new SparseMatrix(mat2, true);
 
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
             result[r] ??= new int[n];
-            result[r][c] = DotProduct(matrix1[r], matrix2[c]);
+            result[r][c] = DotProduct(matrix1.vectors[r], matrix2.vectors[c]);
         }
 
         return result;
