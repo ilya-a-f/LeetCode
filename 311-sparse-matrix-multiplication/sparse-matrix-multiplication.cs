@@ -1,48 +1,45 @@
+using SparseVector = System.Collections.Generic.List<(int col, int val)>;
+
 public class Solution
 {
-    public class Matrix
+    public class SparseMatrix
     {
-        readonly public int rows;
-        readonly public int cols;
-        readonly Dictionary<int, int> elems;
+        List<SparseVector> vectors = new();
 
-        public Matrix(int[][] mat)
+        public SparseVector this[int r] => vectors[r];
+
+        public SparseMatrix(int[][] mat)
         {
-            elems = new();
-            rows = mat.Length;
-            cols = mat[0].Length;
+            var rows = mat.Length;
+            var cols = mat[0].Length;
 
             for (var r = 0; r < rows; r++)
-            for (var c = 0; c < cols; c++)
             {
-                if (mat[r][c] != 0)
-                    this[r, c] = mat[r][c];
-            }
-        }
+                vectors.Add(new());
 
-        public int this[int r, int c]
-        {
-            get => elems.GetValueOrDefault(r * cols + c);
-            set => elems[r * cols + c] = value;
+                for (var c = 0; c < cols; c++)
+                    vectors[^1].Add((c, mat[r][c]));
+            }
         }
     }
 
     public int[][] Multiply(int[][] mat1, int[][] mat2)
     {
-        var matrix1 = new Matrix(mat1);
-        var matrix2 = new Matrix(mat2);
-        var result = new int[matrix1.rows][];
+        var m = mat1.Length;
+        var k = mat1[0].Length;
+        var n = mat2[0].Length;
 
-        for (var r = 0; r < matrix1.rows; r++)       
-        for (var i = 0; i < matrix1.cols; i++)
+        var matrix1 = new SparseMatrix(mat1);
+        var matrix2 = new SparseMatrix(mat2);
+
+        var result = new int[m][];
+        for (var r = 0; r < m; r++)
         {
-            result[r] ??= new int[matrix2.cols];
+            result[r] = new int[n];
 
-            if (matrix1[r, i] == 0)
-                continue;
-
-            for (var c = 0; c < matrix2.cols; c++)
-                result[r][c] += matrix1[r, i] * matrix2[i, c];
+            foreach (var (col1, val1) in matrix1[r])
+            foreach (var (col2, val2) in matrix2[col1])
+                result[r][col2] += val1 * val2;            
         }
 
         return result;
