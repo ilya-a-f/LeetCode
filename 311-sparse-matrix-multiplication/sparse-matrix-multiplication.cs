@@ -2,12 +2,17 @@ public class Solution
 {
     class Matrix
     {
-        Dictionary<(int, int), int> elems = new();
+        int rows = 0;
+        int cols = 0;
+        Dictionary<int, int> elems = new();
 
         public Matrix(int[][] mat)
         {
-            for (var r = 0; r < mat.Length; r++)
-            for (var c = 0; c < mat[0].Length; c++)
+            rows = mat.Length;
+            cols = mat[0].Length;
+
+            for (var r = 0; r < rows; r++)
+            for (var c = 0; c < cols; c++)
             {
                 if (mat[r][c] != 0)
                     this[r, c] = mat[r][c];
@@ -16,8 +21,8 @@ public class Solution
 
         public int this[int r, int c]
         {
-            get => elems.GetValueOrDefault((r, c));
-            set => elems[(r, c)] = value;
+            get => elems.GetValueOrDefault(r * cols + c);
+            set => elems[r * cols + c] = value;
         }
     }
 
