@@ -8,7 +8,7 @@ public class Solution
 
         public SparseVector this[int r] => vectors[r];
 
-        public SparseMatrix(int rows, int cols, Func<int, int, int> selector)
+        public SparseMatrix(int rows, int cols, int[][] mat, bool transpose)
         {
             for (var r = 0; r < rows; r++)
             {
@@ -16,7 +16,7 @@ public class Solution
                 vectors.Add(vector);
 
                 for (var c = 0; c < cols; c++)
-                    vector.Add((c, selector(r, c)));
+                    vector.Add((c, transpose ? mat[c][r] : mat[r][c]));
             }
         }
     }
@@ -26,11 +26,11 @@ public class Solution
         var m = mat1.Length;
         var k = mat1[0].Length;
         var n = mat2[0].Length;
-
-        var matrix1 = new SparseMatrix(m, k, (r, c) => mat1[r][c]);
-        var matrix2 = new SparseMatrix(n, k, (r, c) => mat2[c][r]);
-
         var result = new int[m][];
+
+        var matrix1 = new SparseMatrix(m, k, mat1, false);
+        var matrix2 = new SparseMatrix(n, k, mat2, true);
+
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
