@@ -1,44 +1,51 @@
-using SparseVector = System.Collections.Generic.List<(int col, int val)>;
-
 public class Solution
 {
-    public class SparseMatrix
+    public int[][] Multiply(int[][] mat1, int[][] mat2)
     {
-        public SparseVector[] Rows;
+        var matrix1 = new SparseMatrix(mat1);
+        var matrix2 = new SparseMatrix(mat2);
+        return matrix1 * matrix2;
+    }
+}
 
-        public SparseMatrix(int[][] mat)
+public class SparseVector : List<(int col, int val)>
+{
+}
+
+public class SparseMatrix
+{
+    readonly public int Rows;
+    readonly public int Cols;
+    readonly SparseVector[] Data;
+
+    public SparseMatrix(int[][] mat)
+    {
+        Rows = mat.Length;
+        Cols = mat[0].Length;
+        Data = new SparseVector[Rows];
+
+        for (var row = 0; row < Rows; row++)
+        for (var col = 0; col < Cols; col++)
         {
-            var rows = mat.Length;
-            var cols = mat[0].Length;
-            Rows = new SparseVector[rows];
-
-            for (var r = 0; r < rows; r++)
-            for (var c = 0; c < cols; c++)
-            {
-                Rows[r] ??= new();
-                Rows[r].Add((c, mat[r][c]));
-            }
+            Data[row] ??= new();
+            Data[row].Add((col, mat[row][col]));
         }
     }
 
-    public int[][] Multiply(int[][] mat1, int[][] mat2)
+    public SparseVector this[int r] => Data[r];
+
+    public static int[][] operator * (SparseMatrix mat1, SparseMatrix mat2)
     {
-        var m = mat1.Length;
-        var k = mat1[0].Length;
-        var n = mat2[0].Length;
+        var product = new int[mat1.Rows][];
 
-        var matrix1 = new SparseMatrix(mat1);
-        var matrix2 = new SparseMatrix(mat2);
+        for (var row = 0; row < mat1.Rows; row++)
+        foreach (var (col1, val1) in mat1[row])
+        foreach (var (col2, val2) in mat2[col1])
+        {
+            product[row] ??= new int[mat2.Cols];
+            product[row][col2] += val1 * val2;
+        }
 
-        return Array.ConvertAll(matrix1.Rows, matrix1row =>        
-        {            
-            var resultRow = new int[n];
-
-            foreach (var (col1, val1) in matrix1row)
-            foreach (var (col2, val2) in matrix2.Rows[col1])
-                resultRow[col2] += val1 * val2;
-
-            return resultRow;
-        });
+        return product;
     }
 }
