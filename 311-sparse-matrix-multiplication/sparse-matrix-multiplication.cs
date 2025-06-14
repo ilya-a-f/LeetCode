@@ -33,10 +33,12 @@ public class Solution
         var matrix2 = new SparseMatrix(mat2);
 
         for (var r = 0; r < m; r++)
+        for (var i = 0; i < matrix1[r].Count; i++)
         {
-            result[r] = new int[n];
+            result[r] ??= new int[n];
+            var col1 = matrix1[r][i].col;
+            var val1 = matrix1[r][i].val;
 
-            foreach (var (col1, val1) in matrix1[r])
             foreach (var (col2, val2) in matrix2[col1])
                 result[r][col2] += val1 * val2;
         }
