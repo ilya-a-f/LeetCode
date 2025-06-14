@@ -28,9 +28,9 @@ public class SparseMatrix
         for (var col = 0; col < Cols; col++)
         {
             Data[row] ??= new();
-
-            if (mat[row][col] != 0)
-                Data[row].Add((col, mat[row][col]));
+            var val = mat[row][col];
+            if (val != 0)
+                Data[row].Add((col, val));
         }
     }
 
