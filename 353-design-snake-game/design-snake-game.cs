@@ -1,63 +1,82 @@
 public class SnakeGame
 {
-    int score = 0;
     readonly int width;
     readonly int height;
     readonly int[][] food;
-    readonly LinkedList<(int, int)> snake = new();
-    readonly HashSet<(int, int)> occupied = new();
+    readonly Snake snake = new();
 
     public SnakeGame(int width, int height, int[][] food)
     {
         this.food = food;
         this.width = width;
         this.height = height;
-        snake.AddFirst((0, 0));
-        occupied.Add((0, 0));
     }
-    
+
     public int Move(string direction)
     {
-        var (r, c) = snake.First.Value;
+        if (!GetNextCell(direction, out var next))
+            return -1;
 
-        var (nr, nc) = direction switch
+        var ateFood = snake.TryEatFood(next, food);
+
+        if (!snake.TryMakeMove(next))
+            return -1;
+
+        return snake.Score;
+    }
+
+    private bool GetNextCell(string direction, out Cell next)
+    {
+        var (r, c) = snake.Head;
+        next = direction switch
         {
-            "R" => (r, c + 1),
-            "L" => (r, c - 1),
-            "D" => (r + 1, c),
-            "U" => (r - 1, c),
+            "R" => new Cell(r, c + 1),
+            "L" => new Cell(r, c - 1),
+            "D" => new Cell(r + 1, c),
+            "U" => new Cell(r - 1, c),
         };
 
-        if (nr < 0 || nr >= height ||
-            nc < 0 || nc >= width)
-            return -1;
-        
-        var foundFood = false;
-        
-        if (score < food.Length)
-        {
-            var fr = food[score][0];
-            var fc = food[score][1];
+        return next.Row >= 0 && next.Row < height
+            && next.Col >= 0 && next.Col < width;
+    }
+}
 
-            if (nr == fr && nc == fc)
-            {
-                foundFood = true;
-                score += 1;
-            }
-        }
+public record struct Cell(int Row, int Col);
 
-        if (!foundFood)
-        {
-            var tail = snake.Last.Value;
-            occupied.Remove(tail);
-            snake.RemoveLast();
-        }
+public class Snake
+{
+    readonly LinkedList<Cell> snake = new();
+    readonly HashSet<Cell> occupied = new();
 
-        if (occupied.Contains((nr, nc)))
-            return -1;
+    public Cell Head => snake.First.Value;
+    public int Score => snake.Count - 1;
 
-        snake.AddFirst((nr, nc));
-        occupied.Add((nr, nc));
-        return score;
+    public Snake()
+    {
+        occupied.Add(new Cell(0, 0));
+        snake.AddFirst(new Cell(0, 0));
+    }
+
+    public bool TryMakeMove(Cell next)
+    {
+        if (occupied.Contains(next))
+            return false;
+
+        snake.AddFirst(next);
+        occupied.Add(next);
+        return true;
+    }
+
+    public bool TryEatFood(Cell next, int[][] food)
+    {
+        if (Score is int score && score < food.Length &&
+            food[score][0] == next.Row &&
+            food[score][1] == next.Col)
+            return true;
+
+        var tail = snake.Last.Value;
+        occupied.Remove(tail);
+        snake.RemoveLast();
+        return false;
     }
 }
