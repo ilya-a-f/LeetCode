@@ -9,14 +9,13 @@ public class Solution
             && i2 < arr2.Length
             && i3 < arr3.Length)
         {
-            if (arr1[i1] == arr2[i2] &&
-                arr1[i1] == arr3[i3])
-                result.Add(arr1[i1]);
+            var min = int.Min(arr1[i1],
+                int.Min(arr2[i2], arr3[i3]));
 
-            var min = int.MaxValue;
-            min = int.Min(arr1[i1], min);
-            min = int.Min(arr2[i2], min);
-            min = int.Min(arr3[i3], min);
+            if (arr1[i1] == min &&
+                arr2[i2] == min &&
+                arr3[i3] == min)
+                result.Add(min);
 
             i1 += arr1[i1] == min ? 1 : 0;
             i2 += arr2[i2] == min ? 1 : 0;
