@@ -28,13 +28,13 @@ public class SnakeGame
 
     public bool GetNextCell(string direction, out Cell next)
     {
-        var (r, c) = snake.Head;
+        var (row, col) = snake.Head;
         next = direction switch
         {
-            "R" => new Cell(r, c + 1),
-            "L" => new Cell(r, c - 1),
-            "D" => new Cell(r + 1, c),
-            "U" => new Cell(r - 1, c),
+            "R" => new Cell(row, col + 1),
+            "L" => new Cell(row, col - 1),
+            "D" => new Cell(row + 1, col),
+            "U" => new Cell(row - 1, col),
         };
 
         return next.Row >= 0 && next.Row < height
@@ -52,23 +52,19 @@ public class SnakeGame
 
 public class Snake
 {
-    readonly Queue<Cell> snake = new();
+    readonly Queue<Cell> queue = new();
     readonly HashSet<Cell> occupied = new();
-    public Cell Head { get; private set; }
-    public int Score => snake.Count - 1;
 
-    public Snake()
-    {
-        occupied.Add(new Cell(0, 0));
-        snake.Enqueue(new Cell(0, 0));
-    }
+    public Snake() => MoveHead(new Cell(0, 0));
+    public Cell Head { get; private set; }
+    public int Score => queue.Count - 1;
 
     public bool MoveHead(Cell next)
     {
         if (occupied.Contains(next))
             return false;
 
-        snake.Enqueue(next);
+        queue.Enqueue(next);
         occupied.Add(next);
         Head = next;
         return true;
@@ -76,7 +72,7 @@ public class Snake
 
     public void MoveTail()
     {
-        var tail = snake.Dequeue();
+        var tail = queue.Dequeue();
         occupied.Remove(tail);
     }
 }
