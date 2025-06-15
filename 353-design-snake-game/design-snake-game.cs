@@ -52,16 +52,15 @@ public class SnakeGame
 
 public class Snake
 {
-    readonly LinkedList<Cell> snake = new();
+    readonly Queue<Cell> snake = new();
     readonly HashSet<Cell> occupied = new();
-
-    public Cell Head => snake.First.Value;
+    public Cell Head { get; private set; }
     public int Score => snake.Count - 1;
 
     public Snake()
     {
         occupied.Add(new Cell(0, 0));
-        snake.AddFirst(new Cell(0, 0));
+        snake.Enqueue(new Cell(0, 0));
     }
 
     public bool MoveHead(Cell next)
@@ -69,16 +68,16 @@ public class Snake
         if (occupied.Contains(next))
             return false;
 
-        snake.AddFirst(next);
+        snake.Enqueue(next);
         occupied.Add(next);
+        Head = next;
         return true;
     }
 
     public void MoveTail()
     {
-        var tail = snake.Last.Value;
+        var tail = snake.Dequeue();
         occupied.Remove(tail);
-        snake.RemoveLast();
     }
 }
 
