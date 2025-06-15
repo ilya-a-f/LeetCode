@@ -17,15 +17,16 @@ public class SnakeGame
         if (!GetNextCell(direction, out var next))
             return -1;
 
-        var ateFood = snake.TryEatFood(next, food);
+        if (!FoundFood(next))
+            snake.MoveTail();
 
-        if (!snake.TryMakeMove(next))
+        if (!snake.MoveHead(next))
             return -1;
 
         return snake.Score;
     }
 
-    private bool GetNextCell(string direction, out Cell next)
+    public bool GetNextCell(string direction, out Cell next)
     {
         var (r, c) = snake.Head;
         next = direction switch
@@ -39,9 +40,15 @@ public class SnakeGame
         return next.Row >= 0 && next.Row < height
             && next.Col >= 0 && next.Col < width;
     }
-}
 
-public record struct Cell(int Row, int Col);
+    public bool FoundFood(Cell next)
+    {
+        var score = snake.Score;
+        return score < food.Length
+            && food[score][0] == next.Row
+            && food[score][1] == next.Col;
+    }
+}
 
 public class Snake
 {
@@ -57,7 +64,7 @@ public class Snake
         snake.AddFirst(new Cell(0, 0));
     }
 
-    public bool TryMakeMove(Cell next)
+    public bool MoveHead(Cell next)
     {
         if (occupied.Contains(next))
             return false;
@@ -67,16 +74,12 @@ public class Snake
         return true;
     }
 
-    public bool TryEatFood(Cell next, int[][] food)
+    public void MoveTail()
     {
-        if (Score is int score && score < food.Length &&
-            food[score][0] == next.Row &&
-            food[score][1] == next.Col)
-            return true;
-
         var tail = snake.Last.Value;
         occupied.Remove(tail);
         snake.RemoveLast();
-        return false;
     }
 }
+
+public record struct Cell(int Row, int Col);
