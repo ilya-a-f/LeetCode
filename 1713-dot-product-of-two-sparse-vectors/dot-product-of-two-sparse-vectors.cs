@@ -13,18 +13,18 @@ public class SparseVector
 
     public int DotProduct(SparseVector that)
     {
-        int i = 0, j = 0, p = 0;
+        int i = 0, j = 0, res = 0;
 
         while (i < this.elems.Count && j < that.elems.Count)
         {
-            if (this.elems[i].Idx == that.elems[j].Idx)
-                p += this.elems[i++].Num * that.elems[j++].Num;
-            else if (this.elems[i].Idx < that.elems[j].Idx)
-                i += 1;
-            else if (this.elems[i].Idx > that.elems[j].Idx)
-                j += 1;
+            _ = (this.elems[i].Idx - that.elems[j].Idx) switch
+            {
+                0 => res += this.elems[i++].Num * that.elems[j++].Num,
+                < 0 => i += 1,
+                > 0 => j += 1,
+            };
         }
 
-        return p;
+        return res;
     }
 }
