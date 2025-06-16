@@ -61,7 +61,7 @@ public class Snake
 
     public bool MoveHead(Cell next)
     {
-        if (queue.Contains(next))
+        if (occupied.Contains(next))
             return false;
 
         queue.Enqueue(next);
