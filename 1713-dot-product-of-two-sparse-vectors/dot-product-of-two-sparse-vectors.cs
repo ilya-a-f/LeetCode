@@ -1,6 +1,6 @@
 public class SparseVector
 {
-    List<(int Idx, int Num)> elems = new();
+    readonly List<(int Idx, int Num)> elems = new();
 
     public SparseVector(int[] nums)
     {
@@ -13,18 +13,18 @@ public class SparseVector
 
     public int DotProduct(SparseVector that)
     {
-        int i = 0, j = 0, res = 0;
+        var (i, j, r) = (0, 0, 0);
 
         while (i < this.elems.Count && j < that.elems.Count)
         {
-            _ = (this.elems[i].Idx - that.elems[j].Idx) switch
+            var _ = (this.elems[i].Idx - that.elems[j].Idx) switch
             {
-                0 => res += this.elems[i++].Num * that.elems[j++].Num,
+                  0 => r += this.elems[i++].Num * that.elems[j++].Num,
                 < 0 => i += 1,
                 > 0 => j += 1,
             };
         }
 
-        return res;
+        return r;
     }
 }
