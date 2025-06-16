@@ -2,12 +2,12 @@ public class SnakeGame
 {
     readonly int width;
     readonly int height;
-    readonly int[][] food;
+    Memory<int[]> food;
     readonly Snake snake = new();
 
     public SnakeGame(int width, int height, int[][] food)
     {
-        this.food = food;
+        this.food = new Memory<int[]>(food);
         this.width = width;
         this.height = height;
         snake.MoveHead(default);
@@ -44,10 +44,14 @@ public class SnakeGame
 
     public bool FoundFood(Cell next)
     {
-        var score = snake.Score;
-        return score < food.Length
-            && food[score][0] == next.Row
-            && food[score][1] == next.Col;
+        var found = false;
+        if (!food.IsEmpty)
+            found = food.Span[0][0] == next.Row && food.Span[0][1] == next.Col;
+        
+        if (found)
+            food = food.Slice(1);
+        
+        return found;
     }
 }
 
