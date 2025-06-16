@@ -10,6 +10,7 @@ public class SnakeGame
         this.food = food;
         this.width = width;
         this.height = height;
+        snake.MoveHead(default);
     }
 
     public int Move(string direction)
@@ -31,10 +32,10 @@ public class SnakeGame
         var (row, col) = snake.Head;
         next = direction switch
         {
-            "R" => new Cell(row, col + 1),
-            "L" => new Cell(row, col - 1),
-            "D" => new Cell(row + 1, col),
-            "U" => new Cell(row - 1, col),
+            "R" => new(row, col + 1),
+            "L" => new(row, col - 1),
+            "D" => new(row + 1, col),
+            "U" => new(row - 1, col),
         };
 
         return next.Row >= 0 && next.Row < height
@@ -55,13 +56,12 @@ public class Snake
     readonly Queue<Cell> queue = new();
     readonly HashSet<Cell> occupied = new();
 
-    public Snake() => MoveHead(new Cell(0, 0));
     public Cell Head { get; private set; }
     public int Score => queue.Count - 1;
 
     public bool MoveHead(Cell next)
     {
-        if (occupied.Contains(next))
+        if (queue.Contains(next))
             return false;
 
         queue.Enqueue(next);
