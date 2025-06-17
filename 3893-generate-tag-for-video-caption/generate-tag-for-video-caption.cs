@@ -5,8 +5,7 @@ public class Solution
         .SelectMany((w, i) => i == 0 ? ToCamelCase(w) : ToTitleCase(w))
         .Prepend('#')
         .Take(100)
-        .Aggregate(new StringBuilder(), (sb, c) => sb.Append(c))
-        .ToString();
+        .Aggregate("", (sb, c) => sb + c);
 
     public string ToCamelCase(string w) =>
         char.ToLower(w[0]) + w[1..].ToLower();
