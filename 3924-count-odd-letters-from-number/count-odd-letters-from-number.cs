@@ -1,7 +1,7 @@
 public class Solution
 {
     public int CountOddLetters(int n) =>
-        n.ToString().SelectMany(Map).GroupBy(c => c).Count(gr => gr.Count() % 2 == 1);
+        n.ToString().SelectMany(Map).GroupBy(c => c, (_, g) => g.Count()).Count(int.IsOddInteger);
 
     public IEnumerable<char> Map(char n) => (n - '0') switch
     {
