@@ -6,7 +6,7 @@ public class Solution
         .GroupBy(chr => chr)
         .Sum(gr => gr.Count() & 1);
 
-    public IEnumerable<char> Map(char c) => c switch
+    public string Map(char c) => c switch
     {
         '0' => "zero",
         '1' => "one",
