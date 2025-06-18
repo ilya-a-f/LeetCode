@@ -2,9 +2,7 @@ public class Solution
 {
     public string ShortestSuperstring(string s1, string s2)
     {
-        var res1 = Combine(s1, s2);
-        var res2 = Combine(s2, s1);
-        return res1.Length > res2.Length ? res2 : res1;
+        return new[] { Combine(s1, s2), Combine(s2, s1) }.MinBy(s => s.Length);
     }
 
     public string Combine(string s1, string s2)
