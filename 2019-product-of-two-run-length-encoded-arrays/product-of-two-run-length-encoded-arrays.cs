@@ -29,15 +29,13 @@ public class Solution
             }
                 
             var freq = Math.Min(freq1, freq2);
-            var val = val1 * val2;
-
-            if (result.Count > 0 && result[^1][0] == val)
-                result[^1][1] += freq;
-            else
-                result.Add(new[] { val, freq });
-
             freq1 -= freq;
             freq2 -= freq;
+
+            if (result.Count == 0 || result[^1][0] != val1 * val2)
+                result.Add(new[] { val1 * val2, freq });
+            else
+                result[^1][1] += freq;
         }
 
         return result;
