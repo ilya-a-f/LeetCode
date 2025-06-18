@@ -12,10 +12,12 @@ public class Solution
         if (s1.Contains(s2))
             return s1;
 
+        var span1 = s1.AsSpan();
+        var span2 = s2.AsSpan();
         var min = Math.Min(s1.Length, s2.Length);
 
         for (var len = min; len > 0; len--)
-            if (s1[^len..] == s2[..len])
+            if (span1[^len..].SequenceEqual(span2[..len]))
                 return s1 + s2.Substring(len);
 
         return s1 + s2;
