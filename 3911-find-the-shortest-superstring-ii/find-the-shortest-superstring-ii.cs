@@ -2,29 +2,24 @@ public class Solution
 {
     public string ShortestSuperstring(string s1, string s2)
     {
-        var suffix1 = MaxSuffix(s1, s2);
-        var suffix2 = MaxSuffix(s2, s1);
-
-        if (s1.Contains(s2))
-            return s1;
-        
-        if (s2.Contains(s1))
-            return s2;
-        
-        if (suffix1 > suffix2)
-            return s1 + s2.Substring(suffix1);
-        else
-            return s2 + s1.Substring(suffix2);
+        var res1 = Combine(s1, s2);
+        var res2 = Combine(s2, s1);
+        return res1.Length > res2.Length ? res2 : res1;
     }
 
-    public int MaxSuffix(ReadOnlySpan<char> s1, ReadOnlySpan<char> s2)
+    public string Combine(string s1, string s2)
     {
+        if (s1.Contains(s2))
+            return s1;
+
+        var span1 = s1.AsSpan();
+        var span2 = s2.AsSpan();
         var min = Math.Min(s1.Length, s2.Length);
 
         for (var length = min; length > 0; length--)
-            if (s1[^length..].SequenceEqual(s2[..length]))
-                return length;
+            if (span1[^length..].SequenceEqual(span2[..length]))
+                return s1 + s2.Substring(length);
 
-        return 0;
+        return s1 + s2;
     }
 }
