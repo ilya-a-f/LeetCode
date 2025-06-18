@@ -24,7 +24,7 @@ public class Solution
                 freq2 -= min;
 
                 if (result.Count == 0 || result[^1][0] != val)
-                    result.Add([val, min]);
+                    result.Add(new[] { val, min });
                 else
                     result[^1][1] += min;
             }
