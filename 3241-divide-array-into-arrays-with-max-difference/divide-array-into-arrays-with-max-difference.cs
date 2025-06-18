@@ -4,7 +4,7 @@ public class Solution
     {
         var result = nums.Order().Chunk(3).ToArray();
 
-        if (Array.TrueForAll(result, r => r[^1] - r[0] <= k))
+        if (result.All(r => r[^1] - r[0] <= k))
             return result;
         else
             return [];
