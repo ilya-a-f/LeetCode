@@ -2,40 +2,32 @@ public class Solution
 {
     public IList<IList<int>> FindRLEArray(int[][] encoded1, int[][] encoded2)
     {        
-        var (i1, val1, freq1) = (-1, 0, 0);
-        var (i2, val2, freq2) = (-1, 0, 0);
+        var (i1, freq1) = (-1, 0);
+        var (i2, freq2) = (-1, 0);
         var result = new List<IList<int>>();
 
         while (i1 < encoded1.Length && i2 < encoded2.Length)
         {
-            if (freq1 == 0)
+            if (freq1 == 0 && ++i1 < encoded1.Length)
             {
-                if (++i1 < encoded1.Length)
-                {
-                    val1  = encoded1[i1][0];
-                    freq1 = encoded1[i1][1];
-                    continue;
-                }
+                freq1 = encoded1[i1][1];
             }
-
-            if (freq2 == 0)
+            else if (freq2 == 0 && ++i2 < encoded2.Length)
             {
-                if (++i2 < encoded2.Length)
-                {
-                    val2  = encoded2[i2][0];
-                    freq2 = encoded2[i2][1];
-                    continue;
-                }
+                freq2 = encoded2[i2][1];
             }
-                
-            var freq = Math.Min(freq1, freq2);
-            freq1 -= freq;
-            freq2 -= freq;
+            else if (freq1 > 0 && freq2 > 0)
+            {
+                var val = encoded1[i1][0] * encoded2[i2][0];
+                var min = Math.Min(freq1, freq2);
+                freq1 -= min;
+                freq2 -= min;
 
-            if (result.Count == 0 || result[^1][0] != val1 * val2)
-                result.Add(new[] { val1 * val2, freq });
-            else
-                result[^1][1] += freq;
+                if (result.Count == 0 || result[^1][0] != val)
+                    result.Add([val, min]);
+                else
+                    result[^1][1] += min;
+            }
         }
 
         return result;
