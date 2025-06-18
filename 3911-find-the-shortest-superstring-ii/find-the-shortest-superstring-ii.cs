@@ -15,7 +15,7 @@ public class Solution
         var min = Math.Min(s1.Length, s2.Length);
 
         for (var len = min; len > 0; len--)
-            if (s1[^len..].SequenceEqual(s2[..len]))
+            if (s1[^len..] == s2[..len])
                 return s1 + s2.Substring(len);
 
         return s1 + s2;
