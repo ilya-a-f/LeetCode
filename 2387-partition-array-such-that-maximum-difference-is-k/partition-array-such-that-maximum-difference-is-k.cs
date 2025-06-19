@@ -3,14 +3,15 @@ public class Solution
     public int PartitionArray(int[] nums, int k)
     {
         Array.Sort(nums);
+        var min = nums[0];
         var result = 1;
 
-        for (int i = 0, j = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
-            if (nums[i] - nums[j] > k)
+            if (num - min > k)
             {
-                j = i;
-                result += 1;
+                min = num;
+                result++;
             }
         }
 
