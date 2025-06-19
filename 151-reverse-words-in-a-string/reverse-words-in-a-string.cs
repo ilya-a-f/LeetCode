@@ -2,25 +2,25 @@ public class Solution
 {
     public string ReverseWords(string s)
     {
-        var buf = s.Reverse().ToArray();
         var result = new StringBuilder(s.Length);
+        var n = s.Length;
 
-        for (int i = 0, start = 0; i <= buf.Length; i++)
+        for (int i = n - 1, end = n; i >= -1; i--)
         {
-            if ((i == buf.Length || buf[i] == ' '))
+            if (i == -1 || s[i] == ' ')
             {
-                if (i - start > 0)
+                if (end - i > 1)
                 {
-                    for (var j = i - 1; j >= start; j--)
-                        result.Append(buf[j]);
+                    for (var j = i + 1; j < end; j++)
+                        result.Append(s[j]);
 
                     result.Append(' ');
                 }
 
-                start = i + 1;
+                end = i;
             }
         }
-        
+
         result.Length -= 1;
         return result.ToString();
     }
