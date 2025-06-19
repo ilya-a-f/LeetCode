@@ -3,7 +3,7 @@ public class Solution
     public string ReverseWords(string s)
     {
         var n = s.Length;
-        var result = new StringBuilder();
+        var result = new StringBuilder(n);
 
         for (int beg = n, end = n; beg >= 0; beg--)
         {
