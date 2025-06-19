@@ -2,8 +2,8 @@ public class Solution
 {
     public string ReverseWords(string s)
     {
-        var result = new StringBuilder(s.Length);
         var n = s.Length;
+        var result = new StringBuilder();
 
         for (int i = n - 1, end = n; i >= -1; i--)
         {
