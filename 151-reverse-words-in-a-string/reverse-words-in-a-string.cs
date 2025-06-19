@@ -9,16 +9,16 @@ public class Solution
         {
             if (beg == 0 || s[beg - 1] == ' ')
             {
-                result.Append(s, beg, end - beg);
-
-                if (end != beg)
+                if (result.Length > 0 && end > beg)
                     result.Append(' ');
+
+                if (end > beg)
+                    result.Append(s, beg, end - beg);
 
                 end = beg - 1;
             }
         }
 
-        result.Length -= 1;
         return result.ToString();
     }
 }
