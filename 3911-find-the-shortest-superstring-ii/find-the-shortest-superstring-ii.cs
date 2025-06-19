@@ -4,7 +4,7 @@ public class Solution
     {
         var len1 = CommonLen(s1, s2);
         var len2 = CommonLen(s2, s1);
-        return len1 > len2 ?
+        return len1 >= len2 ?
             s1 + s2[len1..] :
             s2 + s1[len2..] ;
     }
