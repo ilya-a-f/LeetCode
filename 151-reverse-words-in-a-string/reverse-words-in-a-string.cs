@@ -9,9 +9,10 @@ public class Solution
         {
             if (beg == -1 || s[beg] == ' ')
             {
+                result.Append(s, beg + 1, end - beg - 1);
+
                 if (end - beg - 1 > 0)
                 {
-                    result.Append(s, beg + 1, end - beg - 1);
                     result.Append(' ');
                 }
 
