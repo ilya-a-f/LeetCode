@@ -2,7 +2,6 @@ public class Solution
 {
     public int PartitionArray(int[] nums, int k)
     {
-        Array.Sort(nums);
         var first = - k - 1;
         var result = 0;
 
