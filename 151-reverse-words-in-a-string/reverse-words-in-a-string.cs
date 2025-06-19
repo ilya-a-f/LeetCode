@@ -5,18 +5,16 @@ public class Solution
         var n = s.Length;
         var result = new StringBuilder();
 
-        for (int beg = n - 1, end = n; beg >= -1; beg--)
+        for (int beg = n, end = n; beg >= 0; beg--)
         {
-            if (beg == -1 || s[beg] == ' ')
+            if (beg == 0 || s[beg - 1] == ' ')
             {
-                result.Append(s, beg + 1, end - beg - 1);
+                result.Append(s, beg, end - beg);
 
-                if (end - beg - 1 > 0)
-                {
+                if (end != beg)
                     result.Append(' ');
-                }
 
-                end = beg;
+                end = beg - 1;
             }
         }
 
