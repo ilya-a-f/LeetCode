@@ -5,19 +5,17 @@ public class Solution
         var n = s.Length;
         var result = new StringBuilder();
 
-        for (int i = n - 1, end = n; i >= -1; i--)
+        for (int beg = n - 1, end = n; beg >= -1; beg--)
         {
-            if (i == -1 || s[i] == ' ')
+            if (beg == -1 || s[beg] == ' ')
             {
-                if (end - i > 1)
+                if (end - beg - 1 > 0)
                 {
-                    for (var j = i + 1; j < end; j++)
-                        result.Append(s[j]);
-
+                    result.Append(s, beg + 1, end - beg - 1);
                     result.Append(' ');
                 }
 
-                end = i;
+                end = beg;
             }
         }
 
