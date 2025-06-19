@@ -3,7 +3,7 @@ public class Solution
     public string ReverseWords(string s)
     {
         var buf = s.Reverse().ToArray();
-        var result = new StringBuilder();
+        var result = new StringBuilder(s.Length);
 
         for (int i = 0, start = 0; i <= buf.Length; i++)
         {
