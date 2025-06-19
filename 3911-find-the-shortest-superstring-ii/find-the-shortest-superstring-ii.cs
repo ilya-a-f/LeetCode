@@ -2,24 +2,22 @@ public class Solution
 {
     public string ShortestSuperstring(string s1, string s2)
     {
-        var res1 = Combine(s1, s2);
-        var res2 = Combine(s2, s1);
-        return res1.Length < res2.Length ? res1 : res2;
+        var len1 = Combine(s1, s2);
+        var len2 = Combine(s2, s1);
+        return len1 < len2 ? s2 + s1[len2..] : s1 + s2[len1..];
     }
 
-    public string Combine(string s1, string s2)
+    public int Combine(ReadOnlySpan<char> s1, ReadOnlySpan<char> s2)
     {
-        if (s1.Contains(s2))
-            return s1;
+        if (s1.Contains(s2, StringComparison.Ordinal))
+            return s2.Length;
 
-        var sp1 = s1.AsSpan();
-        var sp2 = s2.AsSpan();
         var min = Math.Min(s1.Length, s2.Length);
 
         for (var len = min; len > 0; len--)
-            if (sp1[^len..].SequenceEqual(sp2[..len]))
-                return s1 + s2[len..];
+            if (s1[^len..].SequenceEqual(s2[..len]))
+                return len;
 
-        return s1 + s2;
+        return 0;
     }
 }
