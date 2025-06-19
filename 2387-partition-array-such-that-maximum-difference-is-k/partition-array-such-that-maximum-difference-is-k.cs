@@ -3,10 +3,10 @@ public class Solution
     public int PartitionArray(int[] nums, int k)
     {
         Array.Sort(nums);
-        var first = nums[0];
-        var result = 1;
+        var first = - k - 1;
+        var result = 0;
 
-        foreach (var num in nums)
+        foreach (var num in nums.Order())
         {
             if (num - first > k)
             {
