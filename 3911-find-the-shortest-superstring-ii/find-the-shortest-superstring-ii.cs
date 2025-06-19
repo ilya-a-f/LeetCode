@@ -11,13 +11,12 @@ public class Solution
 
     public int CommonLen(ReadOnlySpan<char> s1, ReadOnlySpan<char> s2)
     {
-        if (s1.Length >= s2.Length &&
-            s1.Contains(s2, StringComparison.Ordinal))
+        if (s1.Contains(s2, StringComparison.Ordinal))
             return s2.Length;
 
         var min = Math.Min(s1.Length, s2.Length);
 
-        for (var len = min; len > 0; len--)
+        for (var len = min - 1; len > 0; len--)
             if (s1[^len..].SequenceEqual(s2[..len]))
                 return len;
 
