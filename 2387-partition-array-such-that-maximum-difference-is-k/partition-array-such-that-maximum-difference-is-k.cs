@@ -2,16 +2,17 @@ public class Solution
 {
     public int PartitionArray(int[] nums, int k)
     {
-        var first = - k - 1;
+        Array.Sort(nums);
+        var first = null as int?;
         var result = 0;
 
-        foreach (var num in nums.Order())
+        foreach (var num in nums)
         {
-            if (num - first > k)
-            {
-                first = num;
-                result += 1;
-            }
+            if (num - first <= k)
+                continue;
+            
+            first = num;
+            result += 1;
         }
 
         return result;
