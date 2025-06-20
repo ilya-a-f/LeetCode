@@ -2,18 +2,18 @@ public class Solution
 {
     public int[] ProductExceptSelf(int[] nums)
     {
-        var result = new int[nums.Length];
+        var prefix = 1;
+        var suffix = 1;
+        var n = nums.Length;
+        var result = new int[n];
+        Array.Fill(result, 1);
 
-        for (int prefix = 1, i = 0; i < nums.Length; i++)
+        for (int i = 0, j = n - 1; i < n; i++, j--)
         {
-            result[i] = prefix;
+            result[i] *= prefix;
+            result[j] *= suffix;
             prefix *= nums[i];
-        }
-
-        for (int suffix = 1, j = 1; j <= nums.Length; j++)
-        {
-            result[^j] *= suffix;
-            suffix *= nums[^j];
+            suffix *= nums[j];
         }
 
         return result;
