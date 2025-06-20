@@ -8,8 +8,9 @@ public class Solution
         var result = new int[n];
         Array.Fill(result, 1);
 
-        for (int i = 0, j = n - 1; i < n; i++, j--)
+        for (var i = 0; i < n; i++)
         {
+            var j = n - i - 1;
             result[i] *= prefix;
             result[j] *= suffix;
             prefix *= nums[i];
