@@ -2,10 +2,9 @@ public class Solution
 {
     public int MaxDistance(string s, int k)
     {
-        var result = 0;
         var (x, y, dist) = (0, 0, 0);
         var wasted = 0;
-        var maxDist = 0;
+        var result = 0;
 
         foreach (var c in s)
         {
@@ -18,13 +17,12 @@ public class Solution
             };
 
             var curr = Math.Abs(x) + Math.Abs(y);
-            if (curr < dist)
-                wasted += 1;
-            
+            wasted += Math.Max(0, dist - curr);
+            var max = curr + Math.Min(k, wasted) * 2;
+            result = Math.Max(result, max);
             dist = curr;
-            maxDist = Math.Max(maxDist, dist + Math.Min(k, wasted) * 2);
         }
         
-        return maxDist;
+        return result;
     }
 }
