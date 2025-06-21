@@ -2,18 +2,18 @@ public class Solution
 {
     public int LongestNiceSubarray(int[] nums)
     {
-        var result = 0;
-        var setBits = 0;
+        int beg = 0, end = 0;
+        int mask = 0, res = 0;
 
-        for (int left = 0, right = 0; right < nums.Length; right++)
+        while (end < nums.Length)
         {
-            while ((setBits & nums[right]) != 0)
-                setBits ^= nums[left++];
+            while ((mask & nums[end]) != 0)
+                mask ^= nums[beg++];
 
-            result = Math.Max(result, right - left + 1);
-            setBits |= nums[right];
+            mask |= nums[end++];
+            res = Math.Max(res, end - beg);
         }
 
-        return result;
+        return res;
     }
 }
