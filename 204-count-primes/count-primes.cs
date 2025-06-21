@@ -5,10 +5,10 @@ public class Solution
 
     static Solution()
     {
-        var array = new BitArray(MaxN + 1);
+        var array = new BitArray(MaxN);
         var limit = (int)Math.Sqrt(MaxN);
 
-        for (var i = 2; i <= MaxN; i++)
+        for (var i = 2; i < MaxN; i++)
         {
             if (array[i] == false)
             {
