@@ -2,37 +2,21 @@ public class Solution
 {
     public int MinSubArrayLen(int target, int[] nums)
     {
-        var left = 0;
-        var right = nums.Length;
+        var sum = 0;
+        var result = int.MaxValue;
 
-        while (left < right)
+        for (int left = 0, right = 0; left < nums.Length; left++)
         {
-            var mid = left + (right - left) / 2;
+            while (sum < target && right < nums.Length)
+                sum += nums[right++];
+            
+            if (sum >= target)
+                result = Math.Min(result, right - left);
 
-            if (CheckLength(mid))
-                right = mid;
-            else
-                left = mid + 1;
+            sum -= nums[left];
+
         }
 
-        return CheckLength(left) ? left : 0;
-
-        bool CheckLength(int len)
-        {
-            var sum = 0;
-
-            for (var i = 0; i < nums.Length; i++)
-            {
-                sum += nums[i];
-
-                if (i >= len)
-                    sum -= nums[i - len];
-
-                if (sum >= target)
-                    return true;
-            }
-
-            return false;
-        }
+        return result == int.MaxValue ? 0 : result;
     }
 }
