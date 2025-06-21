@@ -5,16 +5,15 @@ public class Solution
         var sum = 0;
         var result = int.MaxValue;
 
-        for (int left = 0, right = 0; left < nums.Length; left++)
+        for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            while (sum < target && right < nums.Length)
-                sum += nums[right++];
-            
-            if (sum >= target)
-                result = Math.Min(result, right - left);
+            sum += nums[right];
 
-            sum -= nums[left];
-
+            while (sum >= target)
+            {
+                result = Math.Min(result, right - left + 1);
+                sum -= nums[left++];
+            }
         }
 
         return result == int.MaxValue ? 0 : result;
