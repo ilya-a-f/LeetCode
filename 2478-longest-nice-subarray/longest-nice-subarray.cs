@@ -5,14 +5,13 @@ public class Solution
         var result = 0;
         var setBits = 0;
 
-        for (var i = 0; i < nums.Length; i++, setBits = 0)
-        for (var j = i; j < nums.Length; j++)
+        for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            if ((setBits & nums[j]) != 0)
-                break;
+            while ((setBits & nums[right]) != 0)
+                setBits ^= nums[left++];
 
-            setBits |= nums[j];
-            result = Math.Max(result, j - i + 1);
+            result = Math.Max(result, right - left + 1);
+            setBits |= nums[right];
         }
 
         return result;
