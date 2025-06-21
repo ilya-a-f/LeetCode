@@ -5,14 +5,14 @@ public class Solution
         var sum = 0;
         var result = int.MaxValue;
 
-        for (int left = 0, right = 0; right < nums.Length; right++)
+        for (int i = 0, j = 0; i < nums.Length;)
         {
-            sum += nums[right];
+            sum += nums[i++];
 
             while (sum >= target)
             {
-                result = Math.Min(result, right - left + 1);
-                sum -= nums[left++];
+                result = Math.Min(result, i - j);
+                sum -= nums[j++];
             }
         }
 
