@@ -2,10 +2,8 @@ public class Solution
 {
     public int MinimumDeletions(string word, int k)
     {
-        var dict = new Dictionary<char, int>();
-
-        foreach (var c in word)
-            dict[c] = dict.GetValueOrDefault(c) + 1;
+        var dict = word.GroupBy(c => c)
+            .ToDictionary(g => g.Key, g => g.Count());
         
         var freqs = dict.Values.Order().ToArray();
         var result = int.MaxValue;
