@@ -5,7 +5,7 @@ public class Solution
         var dict = new Dictionary<char, int>();
         foreach (var c in word)
             dict[c] = dict.GetValueOrDefault(c) + 1;
-        
+
         var freqs = dict.Values.Order().ToArray();
         var result = int.MaxValue;
         var deleted = 0;
