@@ -1,25 +1,34 @@
 public class Solution
 {
-    public int CountPrimes(int n)
-    {
-        var count = 0;
-        var array = new BitArray(n);
-        var limit = (int)Math.Sqrt(n);
+    const int MaxN = 5 * 1_000_000;
+    static List<int> primes = new();
 
-        for (var i = 2; i < n; i++)
+    static Solution()
+    {
+        var array = new BitArray(MaxN + 1);
+        var limit = (int)Math.Sqrt(MaxN);
+
+        for (var i = 2; i <= MaxN; i++)
         {
             if (array[i] == false)
             {
-                count += 1;
+                primes.Add(i);
 
                 if (i <= limit)
                 {
-                    for (var j = i * i; j < n; j += i)
+                    for (var j = i * i; j < MaxN; j += i)
                         array[j] = true;
                 }
             }
         }
 
-        return count;
+        //Console.WriteLine(primes.Count);
+        //Console.WriteLine(string.Join(",", primes.Take(100)));
     }
+
+    public int CountPrimes(int n) => primes.BinarySearch(n) switch
+    {
+        var i when i < 0 => ~i,
+        var i => i,
+    };
 }
