@@ -2,12 +2,11 @@ public class Solution
 {
     public int MinimumDeletions(string word, int k)
     {
-        var freqs = new int['z' + 1];
-
+        var dict = new Dictionary<char, int>();
         foreach (var c in word)
-            freqs[c] += 1;
+            dict[c] = dict.GetValueOrDefault(c) + 1;
         
-        Array.Sort(freqs);
+        var freqs = dict.Values.Order().ToArray();
         var result = int.MaxValue;
         var deleted = 0;
 
@@ -15,7 +14,7 @@ public class Solution
         {
             var curr = 0;
 
-            for (var j = i; j < freqs.Length; j++)
+            for (var j = i + 1; j < freqs.Length; j++)
                 curr += Math.Max(0, freqs[j] - freqs[i] - k);
 
             result = Math.Min(result, deleted + curr);
