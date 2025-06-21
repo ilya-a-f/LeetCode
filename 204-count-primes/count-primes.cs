@@ -5,10 +5,10 @@ public class Solution
 
     static Solution()
     {
-        var array = new BitArray(MaxN);
+        var array = new BitArray(MaxN + 1);
         var limit = (int)Math.Sqrt(MaxN);
 
-        for (var i = 2; i < MaxN; i++)
+        for (var i = 2; i <= MaxN; i++)
         {
             if (array[i] == false)
             {
@@ -28,7 +28,7 @@ public class Solution
 
     public int CountPrimes(int n) => primes.BinarySearch(n) switch
     {
+        var i when i >= 0 => i,
         var i when i < 0 => ~i,
-        var i => i,
     };
 }
