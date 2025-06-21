@@ -5,10 +5,10 @@ class Solution
         var left = 0;
         var right = 1;
 
-        while (reader.Get(right) < target)
+        while (reader.Get(right) <= target)
         {
             left = right;
-            right <<= 1;
+            right *= 2;
         }
 
         while (left < right)
