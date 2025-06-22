@@ -3,7 +3,7 @@ public class Solution
     public bool CheckPrimeFrequency(int[] nums) =>
         nums.GroupBy(n => n, (_, g) => g.Count()).Any(primes.Contains);
 
-    static HashSet<int> primes =
+    private static HashSet<int> primes =
     [
         2, 3, 5, 7, 11, 13, 17, 19, 23,
         29, 31, 37, 41, 43, 47, 53, 59,
