@@ -2,36 +2,23 @@ public class Solution
 {
     public int KEmptySlots(int[] bulbs, int k)
     {
-        var n = bulbs.Length;
-        var starts = new SortedSet<int>();
-        var ends = new Dictionary<int, int>();
-        starts.Add(0);
-        ends.Add(0, n);
+        var set = new SortedSet<int>();
+        set.Add(int.MinValue);
+        set.Add(int.MaxValue);
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < bulbs.Length; i++)
         {
             var bulb = bulbs[i];
-            var start = starts.GetViewBetween(0, bulb).Max;
-            var end = ends.GetValueOrDefault(start);
+            var prev = set.GetViewBetween(int.MinValue, bulb).Max;
+            var next = set.GetViewBetween(bulb, int.MaxValue).Min;
 
-            if (TryCreateSlot(start, bulb - 1))
+            if (prev + k + 1 == bulb ||
+                bulb + k + 1 == next)
                 return i + 1;
 
-            if (TryCreateSlot(bulb, end))
-                return i + 1;
+            set.Add(bulb);
         }
 
         return -1;
-
-        bool TryCreateSlot(int start, int end)
-        {
-            if (start > end)
-                return false;
-
-            starts.Add(start);
-            ends[start] = end;
-            
-            return end - start == k && start != 0 && end != n;
-        }
     }
 }
