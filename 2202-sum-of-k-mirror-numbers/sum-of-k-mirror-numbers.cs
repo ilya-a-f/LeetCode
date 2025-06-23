@@ -3,22 +3,24 @@ public class Solution
     public long KMirror(int k, int n)
     {
         var result = 0L;
-        var enum1 = Palindrome(k).GetEnumerator();
-        var enum2 = Palindrome(10).GetEnumerator();
+        var e1 = Palindrome( k).GetEnumerator();
+        var e2 = Palindrome(10).GetEnumerator();
 
         while (n >= 0)
         {
-            if (enum1.Current == enum2.Current)
+            if (e1.Current == e2.Current)
             {
-                result += enum1.Current;
-                enum1.MoveNext();
-                enum2.MoveNext();
+                result += e1.Current;
+                e1.MoveNext();
+                e2.MoveNext();
                 n -= 1;
             }
-            else if (enum1.Current < enum2.Current)
-                enum1.MoveNext();
-            else if (enum1.Current > enum2.Current)
-                enum2.MoveNext();
+
+            if (e1.Current < e2.Current)
+                e1.MoveNext();
+
+            if (e1.Current > e2.Current)
+                e2.MoveNext();
         }
 
         return result;
