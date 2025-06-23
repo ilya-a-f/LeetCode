@@ -76,17 +76,16 @@ public class Solution
         buf[^1] = 1;
         yield return buf;
 
-        for (var i = 0; i < len;)
+        for (var i = 0; i < len; i = 0)
         {
             while (i < len && buf[i] == k - 1)
                 buf[i++] = 0;
 
-            if (i < len && buf[i] != k - 1)
-            {
-                buf[i] += 1;
-                i = 0;
-                yield return buf;
-            }
+            if (i == len)
+                break;
+
+            buf[i] += 1;
+            yield return buf;
         }
     }
 }
