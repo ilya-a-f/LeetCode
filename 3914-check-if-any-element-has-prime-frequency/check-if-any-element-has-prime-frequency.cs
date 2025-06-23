@@ -1,12 +1,11 @@
 public class Solution
 {
+    const int MaxN = 100;
+
     public bool CheckPrimeFrequency(int[] nums)
     {
-        Span<int> test = stackalloc int[1];
-        for (var i = 1; i <= 10; i++)
-            test = stackalloc int[i];
+        Span<int> freq = stackalloc int[MaxN + 1];
 
-        var freq = new int[MaxN + 1];
         foreach (var num in nums)
             freq[num] += 1;
 
@@ -17,7 +16,6 @@ public class Solution
         return false;
     }
 
-    const int MaxN = 100;
     static bool[] prime = CalcPrime(MaxN);
 
     static bool[] CalcPrime(int n)
