@@ -1,12 +1,25 @@
 public class Solution
 {
+    const int MaxN = 100;
+
     public bool CheckPrimeFrequency(int[] nums) =>
         nums.GroupBy(n => n, (_, g) => g.Count()).Any(primes.Contains);
 
-    private static HashSet<int> primes =
-    [
-        2, 3, 5, 7, 11, 13, 17, 19, 23,
-        29, 31, 37, 41, 43, 47, 53, 59,
-        61, 67, 71, 73, 79, 83, 89, 97,
-    ];
+    private static HashSet<int> primes = new();
+
+    static Solution()
+    {
+        primes.Add(2);
+
+        for (var i = 3; i <= MaxN; i += 2)
+        {
+            var isPrime = true;
+
+            for (var j = 3; isPrime && j * j <= i; j += 2)
+                isPrime = i % j != 0;
+            
+            if (isPrime)
+                primes.Add(i);
+        }
+    }
 }
