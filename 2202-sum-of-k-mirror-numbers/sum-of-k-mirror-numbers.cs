@@ -5,8 +5,10 @@ public class Solution
         var result = 0L;
         var e1 = Palindrome( k).GetEnumerator();
         var e2 = Palindrome(10).GetEnumerator();
+        e1.MoveNext();
+        e2.MoveNext();
 
-        while (n >= 0)
+        while (n > 0)
         {
             if (e1.Current == e2.Current)
             {
