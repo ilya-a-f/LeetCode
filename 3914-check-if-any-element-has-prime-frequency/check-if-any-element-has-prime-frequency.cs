@@ -14,10 +14,11 @@ public class Solution
     }
 
     const int MaxN = 100;
-    static BitArray primes = new(MaxN + 1, true);
+    static bool[] primes = new bool[MaxN + 1];
 
     static Solution()
     {
+        Array.Fill(primes, true);
         primes[0] = primes[1] = false;
 
         for (var i = 2; i <= MaxN; i++)
