@@ -2,6 +2,10 @@ public class Solution
 {
     public bool CheckPrimeFrequency(int[] nums)
     {
+        Span<int> test = stackalloc int[1];
+        for (var i = 1; i <= 10; i++)
+            test = stackalloc int[i];
+
         var freq = new int[MaxN + 1];
         foreach (var num in nums)
             freq[num] += 1;
