@@ -26,12 +26,12 @@ public class Solution
 
         for (var i = 2;; i += 1)
         {
-            if (!prime[i])
-                continue;
-            
             var j = i * i;
             if (j >= n)
                 break;
+
+            if (!prime[i])
+                continue;
 
             for (; j <= n; j += i)
                 prime[j] = false;
