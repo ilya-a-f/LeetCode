@@ -29,17 +29,6 @@ public class Solution
         return result;
     }
 
-    bool IsPalindrome10(long num)
-    {
-        var str = num.ToString();
-
-        for (var i = 0; i < str.Length / 2; i++)
-            if (str[i] != str[^(i + 1)])
-                return false;
-
-        return true;
-    }
-
     public IEnumerable<long> Palindrome(int k)
     {
         for (var i = 1L; i < k; i++)
