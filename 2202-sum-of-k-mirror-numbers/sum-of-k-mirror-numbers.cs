@@ -77,22 +77,14 @@ public class Solution
         buf[^1] = 1;
         yield return buf;
 
-        while (true)
+        while (i < len)
         {
+            while (i < len && buf[i] == k - 1)
+                buf[i++] = 0;
+
             if (i < len && buf[i] != k - 1)
             {
                 buf[i] += 1;
-            }
-            else
-            {
-                while (i < len && buf[i] == k - 1)
-                    buf[i++] = 0;
-
-                if (i < len)
-                    buf[i] += 1;
-                else
-                    break;
-
                 i = 0;
             }
 
