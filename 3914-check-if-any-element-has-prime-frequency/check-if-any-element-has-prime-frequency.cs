@@ -1,11 +1,20 @@
 public class Solution
 {
+    public bool CheckPrimeFrequency(int[] nums)
+    {
+        var freq = new int[MaxN + 1];
+        foreach (var num in nums)
+            freq[num] += 1;
+
+        foreach (var f in freq)
+            if (primes[f])
+                return true;
+
+        return false;
+    }
+
     const int MaxN = 100;
-
-    public bool CheckPrimeFrequency(int[] nums) =>
-        nums.GroupBy(n => n, (_, g) => g.Count()).Any(f => primes[f]);
-
-    private static BitArray primes = new(MaxN + 1, true);
+    static BitArray primes = new(MaxN + 1, true);
 
     static Solution()
     {
