@@ -23,8 +23,11 @@ public class Solution
         prime[0] = prime[1] = false;
 
         for (var i = 2;     i <= n; i += 1)
-        for (var j = i * i; j <= n; j += i)
-            prime[j] = false;
+        {
+            if (prime[i])
+                for (var j = i * i; j <= n; j += i)
+                    prime[j] = false;
+        }
 
         return prime;
     }
