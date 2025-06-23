@@ -1,7 +1,33 @@
 public class Solution
 {
-    public long KMirror(int k, int n) =>
-        Palindrome(k).Where(IsPalindrome10).Take(n).Sum();
+    public long KMirror(int k, int n)
+    {
+        var result = 0L;
+        var enum1 = Palindrome(k).GetEnumerator();
+        var enum2 = Palindrome(10).GetEnumerator();
+
+        while (n >= 0)
+        {
+            if (enum1.Current < enum2.Current)
+            {
+                enum1.MoveNext();
+                continue;
+            }
+
+            if (enum1.Current > enum2.Current)
+            {
+                enum2.MoveNext();
+                continue;
+            }
+
+            result += enum1.Current;
+            enum1.MoveNext();
+            enum2.MoveNext();
+            n -= 1;
+        }
+
+        return result;
+    }
 
     bool IsPalindrome10(long num)
     {
@@ -46,7 +72,6 @@ public class Solution
                 for (var i = 0; i < rang; i++)
                     result = result * k + half[i];
                 
-                //yield return result;
                 for (var i = 0; i < k; i++)
                     yield return result + i * (int)Math.Pow(k, rang);
             }
@@ -57,8 +82,11 @@ public class Solution
     {
         var i = 0;
         var buf = new int[len];
-        buf[^1] = 1;
 
+        if (len == 0)
+            yield break;
+
+        buf[^1] = 1;
         yield return buf;
 
         while (true)
