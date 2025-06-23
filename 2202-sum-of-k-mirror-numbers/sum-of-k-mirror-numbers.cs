@@ -8,22 +8,19 @@ public class Solution
 
         while (n >= 0)
         {
-            if (enum1.Current < enum2.Current)
-            {
+            while (enum1.Current < enum2.Current)
                 enum1.MoveNext();
-                continue;
-            }
 
-            if (enum1.Current > enum2.Current)
-            {
+            while (enum1.Current > enum2.Current)
                 enum2.MoveNext();
-                continue;
-            }
 
-            result += enum1.Current;
-            enum1.MoveNext();
-            enum2.MoveNext();
-            n -= 1;
+            if (enum1.Current == enum2.Current)
+            {
+                result += enum1.Current;
+                enum1.MoveNext();
+                enum2.MoveNext();
+                n -= 1;
+            }
         }
 
         return result;
