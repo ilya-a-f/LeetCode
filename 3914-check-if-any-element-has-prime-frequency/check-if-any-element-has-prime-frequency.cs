@@ -7,22 +7,25 @@ public class Solution
             freq[num] += 1;
 
         foreach (var f in freq)
-            if (primes[f])
+            if (prime[f])
                 return true;
 
         return false;
     }
 
     const int MaxN = 100;
-    static bool[] primes = new bool[MaxN + 1];
+    static bool[] prime = CalcPrime(MaxN);
 
-    static Solution()
+    static bool[] CalcPrime(int n)
     {
-        Array.Fill(primes, true);
-        primes[0] = primes[1] = false;
+        var prime = new bool[n + 1];
+        Array.Fill(prime, true);
+        prime[0] = prime[1] = false;
 
-        for (var i = 2; i <= MaxN; i++)
-        for (var j = i * i; j <= MaxN; j += i)
-            primes[j] = false;
+        for (var i = 2;     i <= n; i += 1)
+        for (var j = i * i; j <= n; j += i)
+            prime[j] = false;
+
+        return prime;
     }
 }
