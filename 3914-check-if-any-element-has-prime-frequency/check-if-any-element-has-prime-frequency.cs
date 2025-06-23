@@ -22,7 +22,7 @@ public class Solution
         Array.Fill(prime, true);
         prime[0] = prime[1] = false;
 
-        for (var i = 2; i <= n; i += 1)
+        for (var i = 2; i * i <= n; i += 1)
         {
             if (!prime[i])
                 continue;
