@@ -24,12 +24,16 @@ public class Solution
         Array.Fill(prime, true);
         prime[0] = prime[1] = false;
 
-        for (var i = 2; i * i <= n; i += 1)
+        for (var i = 2;; i += 1)
         {
             if (!prime[i])
                 continue;
+            
+            var j = i * i;
+            if (j >= n)
+                break;
 
-            for (var j = i * i; j <= n; j += i)
+            for (; j <= n; j += i)
                 prime[j] = false;
         }
 
