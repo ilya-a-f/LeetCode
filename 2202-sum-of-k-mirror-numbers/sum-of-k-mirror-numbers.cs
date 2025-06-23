@@ -1,22 +1,20 @@
 public class Solution
 {
-    public long KMirror(int k, int n)
+    public long KMirror(int k, int n) =>
+        Palindrome(k).Where(IsPalindrome10).Take(n).Sum();
+
+    bool IsPalindrome10(long num)
     {
-        return Palindrome(k).Where(IsPalindrome10).Take(n).Sum();
+        var str = num.ToString();
 
-        bool IsPalindrome10(long num)
+        for (var i = 0; i < str.Length / 2; i++)
         {
-            var str = num.ToString();
-
-            for (var i = 0; i < str.Length; i++)
-            {
-                var j = str.Length - i - 1;
-                if (str[i] != str[j])
-                    return false;
-            }
-
-            return true;
+            var j = str.Length - i - 1;
+            if (str[i] != str[j])
+                return false;
         }
+
+        return true;
     }
 
     public IEnumerable<long> Palindrome(int k)
