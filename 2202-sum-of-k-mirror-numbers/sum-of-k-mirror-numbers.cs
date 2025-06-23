@@ -8,11 +8,8 @@ public class Solution
         var str = num.ToString();
 
         for (var i = 0; i < str.Length / 2; i++)
-        {
-            var j = str.Length - i - 1;
-            if (str[i] != str[j])
+            if (str[i] != str[^(i + 1)])
                 return false;
-        }
 
         return true;
     }
