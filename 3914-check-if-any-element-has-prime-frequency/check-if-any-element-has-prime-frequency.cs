@@ -22,7 +22,8 @@ public class Solution
     {
         var prime = new bool[n + 1];
         Array.Fill(prime, true);
-        prime[0] = prime[1] = false;
+        prime[0] = false;
+        prime[1] = false;
 
         for (var i = 2; i * i <= n; i += 1)
         {
