@@ -68,7 +68,6 @@ public class Solution
 
     public IEnumerable<int[]> HalfPalindrome(long k, long len)
     {
-        var i = 0;
         var buf = new int[len];
 
         if (len == 0)
@@ -77,7 +76,7 @@ public class Solution
         buf[^1] = 1;
         yield return buf;
 
-        while (i < len)
+        for (var i = 0; i < len;)
         {
             while (i < len && buf[i] == k - 1)
                 buf[i++] = 0;
@@ -86,9 +85,8 @@ public class Solution
             {
                 buf[i] += 1;
                 i = 0;
+                yield return buf;
             }
-
-            yield return buf;
         }
     }
 }
