@@ -12,13 +12,13 @@ public class Solution
             {
                 if (Math.Abs(arr[j] - arr[k]) <= b)
                 {
-                    var numLo = Math.Max(arr[j] - a, arr[k] - c);
-                    var numHi = Math.Min(arr[j] + a, arr[k] + c);
+                    var lo = Math.Max(arr[j] - a, arr[k] - c);
+                    var hi = Math.Min(arr[j] + a, arr[k] + c);
 
-                    if (numHi >= numLo)
+                    if (hi >= lo)
                     {
-                        var beg = nums.LowerBound(numLo);
-                        var end = nums.UpperBound(numHi);
+                        var beg = nums.LowerBound(lo);
+                        var end = nums.UpperBound(hi);
                         result += end - beg;
                     }
                 }
@@ -62,7 +62,7 @@ public static class Extensions
             if (nums[mid] <= num)
                 left = mid + 1;
             else
-                right = mid;                
+                right = mid;
         }
 
         return left;
