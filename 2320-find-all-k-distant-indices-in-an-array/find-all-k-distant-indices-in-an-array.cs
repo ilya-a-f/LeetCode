@@ -4,16 +4,15 @@ public class Solution
     {
         var result = new List<int>();
 
-        for (int curr = 0, prev = 0; curr < nums.Length; curr++)
+        for (int i = 0, j = 0; i < nums.Length; i++)
         {
-            if (nums[curr] == key)
-            {
-                prev = Math.Max(prev, curr - k);
-                var end = Math.Min(nums.Length, curr + k + 1);
+            if (nums[i] != key)
+                continue;
 
-                while (prev < end)
-                    result.Add(prev++);
-            }
+            j = Math.Max(j, i - k);
+
+            while (j < i + k + 1 && j < nums.Length)
+                result.Add(j++);
         }
 
         return result;
