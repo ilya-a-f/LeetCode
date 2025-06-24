@@ -3,7 +3,7 @@ public class Solution
     public int CountGoodTriplets(int[] arr, int a, int b, int c)
     {
         var result = 0;
-        var nums = new List<int>();
+        var nums = new List<int>(arr.Length);
 
         for (var j = 0; j < arr.Length; j++)
         {
@@ -12,55 +12,54 @@ public class Solution
                 if (Math.Abs(arr[j] - arr[k]) > b)
                     continue;
 
-                var (jLo, jHi) = (arr[j] - a, arr[j] + a);
-                var (kLo, kHi) = (arr[k] - c, arr[k] + c);
-
-                var lo = Math.Max(jLo, kLo);
-                var hi = Math.Min(jHi, kHi);
-
-                var lowerBound = LowerBound(lo);
-                var upperBound = UpperBound(hi);
-                result += Math.Max(0, upperBound - lowerBound);
+                var numLo = Math.Max(arr[j] - a, arr[k] - c);
+                var numHi = Math.Min(arr[j] + a, arr[k] + c);
+                var beg = nums.LowerBound(numLo);
+                var end = nums.UpperBound(numHi);
+                result += Math.Max(0, end - beg);
             }
 
-            var insert = UpperBound(arr[j]);
-            nums.Insert(insert, arr[j]);
+            var insertAt = nums.UpperBound(arr[j]);
+            nums.Insert(insertAt, arr[j]);
         }
 
         return result;
+    }
+}
 
-        int LowerBound(int num)
+public static class Extensions
+{
+    public static int LowerBound(this IList<int> nums, int num)
+    {
+        var left = 0;
+        var right = nums.Count;
+
+        while (left < right)
         {
-            var left = 0;
-            var right = nums.Count;
-
-            while (left < right)
-            {
-                var mid = left + (right - left) / 2;
-                if (nums[mid] >= num)
-                    right = mid;
-                else
-                    left = mid + 1;
-            }
-
-            return left;
+            var mid = left + (right - left) / 2;
+            if (nums[mid] >= num)
+                right = mid;
+            else
+                left = mid + 1;
         }
 
-        int UpperBound(int num)
+        return left;
+    }
+
+    public static int UpperBound(this IList<int> nums, int num)
+    {
+        var left = 0;
+        var right = nums.Count;
+
+        while (left < right)
         {
-            var left = 0;
-            var right = nums.Count;
-
-            while (left < right)
-            {
-                var mid = left + (right - left) / 2;
-                if (nums[mid] > num)
-                    right = mid;
-                else
-                    left = mid + 1;
-            }
-
-            return left;
+            var mid = left + (right - left) / 2;
+            if (nums[mid] > num)
+                right = mid;
+            else
+                left = mid + 1;
         }
+
+        return left;
     }
 }
