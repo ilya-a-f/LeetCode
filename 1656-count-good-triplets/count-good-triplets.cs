@@ -3,24 +3,28 @@ public class Solution
     public int CountGoodTriplets(int[] arr, int a, int b, int c)
     {
         var result = 0;
-        var nums = new List<int>(arr.Length);
+        var n = arr.Length;
+        var nums = new List<int>(n);
 
-        for (var j = 0; j < arr.Length; j++)
+        for (var j = 0; j < n - 1; j++)
         {
-            for (var k = j + 1; k < arr.Length; k++)
+            for (var k = j + 1; k < n; k++)
             {
-                if (Math.Abs(arr[j] - arr[k]) > b)
-                    continue;
-
-                var numLo = Math.Max(arr[j] - a, arr[k] - c);
-                var numHi = Math.Min(arr[j] + a, arr[k] + c);
-                var beg = nums.LowerBound(numLo);
-                var end = nums.UpperBound(numHi);
-                result += Math.Max(0, end - beg);
+                if (Math.Abs(arr[j] - arr[k]) <= b)
+                {
+                    var numLo = Math.Max(arr[j] - a, arr[k] - c);
+                    var numHi = Math.Min(arr[j] + a, arr[k] + c);
+                    if (numHi >= numLo)
+                    {
+                        var beg = nums.LowerBound(numLo);
+                        var end = nums.UpperBound(numHi);
+                        result += end - beg;
+                    }
+                }
             }
 
-            var insertAt = nums.UpperBound(arr[j]);
-            nums.Insert(insertAt, arr[j]);
+            var at = nums.UpperBound(arr[j]);
+            nums.Insert(at, arr[j]);
         }
 
         return result;
@@ -37,10 +41,10 @@ public static class Extensions
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            if (nums[mid] >= num)
-                right = mid;
-            else
+            if (nums[mid] < num)
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
@@ -54,10 +58,10 @@ public static class Extensions
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            if (nums[mid] > num)
-                right = mid;
-            else
+            if (nums[mid] <= num)
                 left = mid + 1;
+            else
+                right = mid;                
         }
 
         return left;
