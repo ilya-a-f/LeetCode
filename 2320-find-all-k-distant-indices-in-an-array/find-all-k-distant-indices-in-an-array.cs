@@ -2,21 +2,20 @@ public class Solution
 {
     public IList<int> FindKDistantIndices(int[] nums, int key, int k)
     {
-        int? distL = null;
-        int? distR = null;
-        var result = new HashSet<int>();
+        var result = new List<int>();
 
-        for (var l = 0; l < nums.Length; l++)
+        for (int curr = 0, prev = 0; curr < nums.Length; curr++)
         {
-            var r = nums.Length - l - 1;
+            if (nums[curr] == key)
+            {
+                prev = Math.Max(prev, curr - k);
+                var end = Math.Min(nums.Length, curr + k + 1);
 
-            distL = nums[l] == key ? 0 : distL + 1;
-            distR = nums[r] == key ? 0 : distR + 1;
-
-            if (distL <= k) result.Add(l);
-            if (distR <= k) result.Add(r);
+                while (prev < end)
+                    result.Add(prev++);
+            }
         }
 
-        return result.Order().ToList();
+        return result;
     }
 }
