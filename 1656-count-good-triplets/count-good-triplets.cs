@@ -41,7 +41,7 @@ public static class Extensions
 
         while (left < right)
         {
-            var mid = left + (right - left) / 2;
+            var mid = (left + right) / 2;
             if (nums[mid] < num)
                 left = mid + 1;
             else
@@ -58,7 +58,7 @@ public static class Extensions
 
         while (left < right)
         {
-            var mid = left + (right - left) / 2;
+            var mid = (left + right) / 2;
             if (nums[mid] <= num)
                 left = mid + 1;
             else
