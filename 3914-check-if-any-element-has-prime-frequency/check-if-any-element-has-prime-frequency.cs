@@ -1,25 +1,18 @@
-using System.Buffers;
-
 public class Solution
 {
     const int MaxN = 100;
 
     public bool CheckPrimeFrequency(int[] nums)
     {
-        var freq = ArrayPool<int>.Shared.Rent(MaxN + 1);
-        Array.Clear(freq);
+        Span<int> freq = stackalloc int[MaxN + 1];
 
         foreach (var num in nums)
             freq[num] += 1;
 
         foreach (var f in freq)
             if (prime[f])
-            {
-                ArrayPool<int>.Shared.Return(freq);
                 return true;
-            }
 
-        ArrayPool<int>.Shared.Return(freq);
         return false;
     }
 
