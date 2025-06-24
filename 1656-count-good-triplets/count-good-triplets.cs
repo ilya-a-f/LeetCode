@@ -23,7 +23,7 @@ public class Solution
                 result += Math.Max(0, upperBound - lowerBound);
             }
 
-            var insert = LowerBound(arr[j]);
+            var insert = UpperBound(arr[j]);
             nums.Insert(insert, arr[j]);
         }
 
