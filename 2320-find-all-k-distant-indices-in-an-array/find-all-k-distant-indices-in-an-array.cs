@@ -4,7 +4,7 @@ public class Solution
     {
         int? distL = null;
         int? distR = null;
-        var result = new SortedSet<int>();
+        var result = new HashSet<int>();
 
         for (var l = 0; l < nums.Length; l++)
         {
@@ -17,6 +17,6 @@ public class Solution
             if (distR <= k) result.Add(r);
         }
 
-        return [..result];
+        return result.Order().ToList();
     }
 }
