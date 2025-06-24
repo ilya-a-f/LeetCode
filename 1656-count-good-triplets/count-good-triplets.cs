@@ -3,20 +3,48 @@ public class Solution
     public int CountGoodTriplets(int[] arr, int a, int b, int c)
     {
         var result = 0;
-        for (var i = 0;     i < arr.Length; i++)
-        for (var j = i + 1; j < arr.Length; j++)
-        {
-            if (Math.Abs(arr[i] - arr[j]) > a)
-                continue;
+        var nums = new List<int>();
 
+        for (var j = 0; j < arr.Length; j++)
+        {
             for (var k = j + 1; k < arr.Length; k++)
             {
-                if (Math.Abs(arr[j] - arr[k]) <= b &&
-                    Math.Abs(arr[i] - arr[k]) <= c)
-                    result += 1;
+                if (Math.Abs(arr[j] - arr[k]) > b)
+                    continue;
+
+                var (jLo, jHi) = (arr[j] - a, arr[j] + a);
+                var (kLo, kHi) = (arr[k] - c, arr[k] + c);
+
+                var lo = Math.Max(jLo, kLo);
+                var hi = Math.Min(jHi, kHi);
+
+                var lowerBound = LowerBound(lo);
+                var upperBound = UpperBound(hi);
+                result += Math.Max(0, upperBound - lowerBound);
             }
+
+            var insert = LowerBound(arr[j]);
+            nums.Insert(insert, arr[j]);
         }
 
         return result;
+
+        int LowerBound(int num)
+        {
+            for (var i = 0; i < nums.Count; i++)
+                if (nums[i] >= num)
+                    return i;
+
+            return nums.Count;
+        }
+
+        int UpperBound(int num)
+        {
+            for (var i = 0; i < nums.Count; i++)
+                if (nums[i] > num)
+                    return i;
+
+            return nums.Count;
+        }
     }
 }
