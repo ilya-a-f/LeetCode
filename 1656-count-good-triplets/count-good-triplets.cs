@@ -14,6 +14,7 @@ public class Solution
                 {
                     var numLo = Math.Max(arr[j] - a, arr[k] - c);
                     var numHi = Math.Min(arr[j] + a, arr[k] + c);
+
                     if (numHi >= numLo)
                     {
                         var beg = nums.LowerBound(numLo);
