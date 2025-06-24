@@ -31,20 +31,36 @@ public class Solution
 
         int LowerBound(int num)
         {
-            for (var i = 0; i < nums.Count; i++)
-                if (nums[i] >= num)
-                    return i;
+            var left = 0;
+            var right = nums.Count;
 
-            return nums.Count;
+            while (left < right)
+            {
+                var mid = left + (right - left) / 2;
+                if (nums[mid] >= num)
+                    right = mid;
+                else
+                    left = mid + 1;
+            }
+
+            return left;
         }
 
         int UpperBound(int num)
         {
-            for (var i = 0; i < nums.Count; i++)
-                if (nums[i] > num)
-                    return i;
+            var left = 0;
+            var right = nums.Count;
 
-            return nums.Count;
+            while (left < right)
+            {
+                var mid = left + (right - left) / 2;
+                if (nums[mid] > num)
+                    right = mid;
+                else
+                    left = mid + 1;
+            }
+
+            return left;
         }
     }
 }
