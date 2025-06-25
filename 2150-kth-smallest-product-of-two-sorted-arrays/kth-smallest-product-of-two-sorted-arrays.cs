@@ -10,7 +10,7 @@ public class Solution
             1L * nums1[^1] * nums2[^1],
         };
 
-        var left = nums.Min();
+        var left  = nums.Min();
         var right = nums.Max();
 
         var (nums1Neg, nums1Pos) = SplitArray(nums1);
@@ -24,42 +24,40 @@ public class Solution
 
         bool CheckNumber(long num)
         {
-            var bad = num switch
-            {
-                < 0 => CountInNegative(num),
-                > 0 => CountInPositive(num) + nonPositive,
-                _ => nonPositive,
-            };
-
-            return bad >= k;
-        }
-
-        long CountInNegative(long num)
-        {
             var count = 0L;
-            foreach (var num1 in nums1Neg)
-                count += nums2Pos.Count - nums2Pos.BinarySearch(num2 => 1L * num1 * num2 <= num);
             
-            foreach (var num2 in nums2Neg)
-                count += nums1Pos.Count - nums1Pos.BinarySearch(num1 => 1L * num1 * num2 <= num);
-;
-            return count;            
-        }
+            switch (num)
+            {
+                case < 0:
+                    foreach (var num1 in nums1Neg)
+                        count += nums2Pos.Count - nums2Pos.BinarySearch(num2 => 1L * num1 * num2 <= num);
+            
+                    foreach (var num2 in nums2Neg)
+                        count += nums1Pos.Count - nums1Pos.BinarySearch(num1 => 1L * num1 * num2 <= num);
 
-        long CountInPositive(long num)
-        {
-            var count = 0L;
-            foreach (var num1 in nums1Pos)
-                count += nums2Pos.BinarySearch(num2 => 1L * num1 * num2 > num);;
+                    break;
 
-            foreach (var num1 in nums1Neg)
-                count += nums2Neg.Count - nums2Neg.BinarySearch(num2 => 1L * num1 * num2 <= num);
+                case > 0:
+                    count = nonPositive;
 
-            return count;
+                    foreach (var num1 in nums1Pos)
+                        count += nums2Pos.BinarySearch(num2 => 1L * num1 * num2 > num);;
+
+                    foreach (var num1 in nums1Neg)
+                        count += nums2Neg.Count - nums2Neg.BinarySearch(num2 => 1L * num1 * num2 <= num);
+
+                    break;
+
+                default:
+                    count = nonPositive;
+                    break;
+            }
+
+            return count >= k;
         }
 
         (ArraySegment<int>, ArraySegment<int>) SplitArray(int[] nums)
-        {            
+        {
             var i = nums.BinarySearch(num => num >= 0);
             var j = nums.BinarySearch(num => num > 0);
 
