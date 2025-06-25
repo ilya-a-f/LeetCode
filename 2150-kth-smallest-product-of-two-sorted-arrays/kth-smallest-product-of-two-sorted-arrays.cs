@@ -42,8 +42,12 @@ public class Solution
         long CountInNegative(long num)
         {
             var count = 0L;
-            count += nums1Neg.Sum(num1 => nums2Pos.Length - nums2Pos.BinarySearch(num2 => 1L * num1 * num2 <= num));
-            count += nums2Neg.Sum(num1 => nums1Pos.Length - nums1Pos.BinarySearch(num2 => 1L * num1 * num2 <= num));
+            foreach (var num1 in nums1Neg)
+                count += nums2Pos.Length - nums2Pos.BinarySearch(num2 => 1L * num1 * num2 <= num);
+            
+            foreach (var num2 in nums2Neg)
+                count += nums1Pos.Length - nums1Pos.BinarySearch(num1 => 1L * num1 * num2 <= num);
+;
             return count;            
         }
 
@@ -51,16 +55,10 @@ public class Solution
         {
             var count = 0L;
             foreach (var num1 in nums1Pos)
-            {
-                var i = nums2Pos.BinarySearch(num2 => 1L * num1 * num2 > num);
-                count += i;
-            }
+                count += nums2Pos.BinarySearch(num2 => 1L * num1 * num2 > num);;
 
             foreach (var num1 in nums1Neg)
-            {
-                var i = nums2Neg.BinarySearch(num2 => 1L * num1 * num2 <= num);
-                count += nums2Neg.Length - i;
-            }
+                count += nums2Neg.Length - nums2Neg.BinarySearch(num2 => 1L * num1 * num2 <= num);
 
             return count;
         }
