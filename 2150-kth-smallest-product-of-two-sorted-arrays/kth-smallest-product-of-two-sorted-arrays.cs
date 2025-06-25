@@ -38,10 +38,10 @@ public class Solution
             {
                 case < 0:
                     foreach (var num1 in nums1Neg)
-                        count += nums2Pos.Count - nums2Pos.BinarySearch(num2 => 1L * num1 * num2 <= num);
+                        count += nums2Pos.Count - nums2Pos.LowerBound(num / num1);
 
                     foreach (var num2 in nums2Neg)
-                        count += nums1Pos.Count - nums1Pos.BinarySearch(num1 => 1L * num1 * num2 <= num);
+                        count += nums1Pos.Count - nums1Pos.LowerBound(num / num2);
 
                     break;
 
@@ -52,7 +52,7 @@ public class Solution
                         count += nums2Pos.UpperBound(num / num1);
 
                     foreach (var num1 in nums1Neg)
-                        count += nums2Neg.Count - nums2Neg.BinarySearch(num2 => 1L * num1 * num2 <= num);
+                        count += nums2Neg.Count - nums2Neg.LowerBound(num / num1);
 
                     break;
 
@@ -78,24 +78,6 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch(this IList<int> nums, Predicate<int> predicate)
-    {
-        var left = 0;
-        var right = nums.Count;
-
-        while (left < right)
-        {
-            var mid = left + (right - left) / 2;
-
-            if (predicate(nums[mid]))
-                right = mid;
-            else
-                left = mid + 1;
-        }
-
-        return left;
-    }
-
     public static int LowerBound(this IList<int> nums, double target)
     {
         var left = 0;
