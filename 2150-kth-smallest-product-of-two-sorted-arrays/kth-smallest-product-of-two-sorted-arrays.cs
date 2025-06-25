@@ -2,7 +2,7 @@ public class Solution
 {
     public long KthSmallestProduct(int[] nums1, int[] nums2, long k)
     {
-        var nums = new long[]
+        var nums = new[]
         {
             1L * nums1[ 0] * nums2[ 0],
             1L * nums1[ 0] * nums2[^1],
@@ -20,12 +20,12 @@ public class Solution
 
         while (left < right)
         {
-            var mid = left + ((right - left) >> 1);
+            var mid = left + (right - left) / 2;
 
             if (CheckNumber(mid))
                 right = mid;
             else
-                left = ++mid;
+                left = mid + 1;
         }
 
         return left;
@@ -33,7 +33,7 @@ public class Solution
         bool CheckNumber(double num)
         {
             var count = 0L;
-            
+
             switch (num)
             {
                 case < 0:
