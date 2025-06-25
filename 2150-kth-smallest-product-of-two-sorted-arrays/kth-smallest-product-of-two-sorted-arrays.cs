@@ -12,30 +12,9 @@ public class Solution
 
         var left = nums.Min();
         var right = nums.Max();
-/*
-        var q =
-            from num1 in nums1
-            from num2 in nums2
-            let num = 1L * num1 * num2
-            orderby num
-            select num;
-        
-        var all = q.ToArray();
-        */
-
-        //Console.WriteLine(string.Join(",", all));
-        //Console.WriteLine($"min={left} max={right} len1={nums1.Length} len2={nums2.Length}");
 
         var (nums1Neg, nums1Pos, nums1zero) = SplitArray(nums1);
         var (nums2Neg, nums2Pos, nums2zero) = SplitArray(nums2);
-
-/*
-        void Print(int[] nums) => Console.WriteLine("<<" + string.Join(",", nums) + ">>");
-        Print(nums1Neg);
-        Print(nums1Pos);
-        Print(nums2Neg);
-        Print(nums2Pos);
-        */
 
         var totalNeg =
             nums1Neg.Length * nums2Pos.Length +
@@ -46,13 +25,10 @@ public class Solution
             nums2zero * nums1.Length -
             nums1zero * nums2zero;
 
-        //Console.WriteLine($"totalNeg={totalNeg} totalZero={totalZero}");
-        //Console.WriteLine($"totalNeg={all.Count(num => num < 0)} totalZero={all.Count(num => num == 0)}");
-        return BinarySearch(left, right, CheckNumber);
+        return Extensions.BinarySearch(left, right, CheckNumber);
 
         bool CheckNumber(long num)
         {
-            //var good = all.Count(n => n <= num);
             var bad = num switch
             {
                 < 0 => CountInNegative(num),
@@ -60,12 +36,7 @@ public class Solution
                 _ => totalNeg + totalZero,
             };
 
-
-            //Console.WriteLine($"good={good} bad={bad} num={num} cnt={CountInPositive(num)} diff={good - bad}");
-
             return bad >= k;
-
-            //return all.Count(n => n <= num) >= k;
         }
 
         long CountInNegative(long num)
@@ -92,7 +63,6 @@ public class Solution
             }
 
             return count;
-            //return all.Count(n => n > 0 && n <= num);
         }
 
         (int[], int[], int z) SplitArray(int[] nums)
@@ -102,19 +72,14 @@ public class Solution
 
             var numsNeg = nums[..i];
             var numsPos = nums[j..];
-            //Console.WriteLine($"split array i={i}, j={j} z={j - i}");
             return (numsNeg, numsPos, j - i);
         }
     }
+}
 
-    public static T BinarySearch<T>(T left, T right, Predicate<T> predicate)
-        where T :
-            IComparisonOperators<T, T, bool>,
-            ISubtractionOperators<T, T, T>,
-            IAdditionOperators<T, T, T>,
-            IDivisionOperators<T, T, T>,
-            IShiftOperators<T, int, T>,
-            IIncrementOperators<T>
+public static class Extensions
+{
+    public static long BinarySearch(long left, long right, Predicate<long> predicate)
     {
         while (left < right)
         {
@@ -128,10 +93,7 @@ public class Solution
 
         return left;
     }
-}
 
-public static class Extensions
-{
     public static int BinarySearch(this IList<int> nums, Predicate<int> predicate)
     {
         var left = 0;
