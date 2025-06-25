@@ -10,17 +10,25 @@ public class Solution
             1L * nums1[^1] * nums2[^1],
         };
 
-        var left  = nums.Min();
+        var left = nums.Min();
         var right = nums.Max();
-
         var (nums1Neg, nums1Pos) = SplitArray(nums1);
         var (nums2Neg, nums2Pos) = SplitArray(nums2);
-
         var nonPositive = nums1.Length * nums2.Length
             - nums1Neg.Count * nums2Neg.Count
             - nums1Pos.Count * nums2Pos.Count;
 
-        return Extensions.BinarySearch(left, right, CheckNumber);
+        while (left < right)
+        {
+            var mid = left + ((right - left) >> 1);
+
+            if (CheckNumber(mid))
+                right = mid;
+            else
+                left = ++mid;
+        }
+
+        return left;
 
         bool CheckNumber(long num)
         {
@@ -31,7 +39,7 @@ public class Solution
                 case < 0:
                     foreach (var num1 in nums1Neg)
                         count += nums2Pos.Count - nums2Pos.BinarySearch(num2 => 1L * num1 * num2 <= num);
-            
+
                     foreach (var num2 in nums2Neg)
                         count += nums1Pos.Count - nums1Pos.BinarySearch(num1 => 1L * num1 * num2 <= num);
 
@@ -61,8 +69,8 @@ public class Solution
             var i = nums.BinarySearch(num => num >= 0);
             var j = nums.BinarySearch(num => num > 0);
 
-            var numsNeg = new ArraySegment<int>(nums)[..i];
-            var numsPos = new ArraySegment<int>(nums)[j..];
+            var numsNeg = new ArraySegment<int>(nums, 0, i);
+            var numsPos = new ArraySegment<int>(nums, j, nums.Length - j);
             return (numsNeg, numsPos);
         }
     }
@@ -70,21 +78,6 @@ public class Solution
 
 public static class Extensions
 {
-    public static long BinarySearch(long left, long right, Predicate<long> predicate)
-    {
-        while (left < right)
-        {
-            var mid = left + ((right - left) >> 1);
-
-            if (predicate(mid))
-                right = mid;
-            else
-                left = ++mid;
-        }
-
-        return left;
-    }
-
     public static int BinarySearch(this IList<int> nums, Predicate<int> predicate)
     {
         var left = 0;
@@ -92,7 +85,7 @@ public static class Extensions
 
         while (left < right)
         {
-            var mid = left + ((right - left) >> 1);
+            var mid = left + (right - left) / 2;
 
             if (predicate(nums[mid]))
                 right = mid;
