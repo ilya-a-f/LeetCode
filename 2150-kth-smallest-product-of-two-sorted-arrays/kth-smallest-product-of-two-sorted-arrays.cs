@@ -13,17 +13,12 @@ public class Solution
         var left = nums.Min();
         var right = nums.Max();
 
-        var (nums1Neg, nums1Pos, nums1zero) = SplitArray(nums1);
-        var (nums2Neg, nums2Pos, nums2zero) = SplitArray(nums2);
+        var (nums1Neg, nums1Pos) = SplitArray(nums1);
+        var (nums2Neg, nums2Pos) = SplitArray(nums2);
 
-        var totalNeg =
-            nums1Neg.Length * nums2Pos.Length +
-            nums1Pos.Length * nums2Neg.Length;
-        
-        var totalZero =
-            nums1zero * nums2.Length +
-            nums2zero * nums1.Length -
-            nums1zero * nums2zero;
+        var nonPositive = nums1.Length * nums2.Length
+            - nums1Neg.Count * nums2Neg.Count
+            - nums1Pos.Count * nums2Pos.Count;
 
         return Extensions.BinarySearch(left, right, CheckNumber);
 
@@ -32,8 +27,8 @@ public class Solution
             var bad = num switch
             {
                 < 0 => CountInNegative(num),
-                > 0 => CountInPositive(num) + totalNeg + totalZero,
-                _ => totalNeg + totalZero,
+                > 0 => CountInPositive(num) + nonPositive,
+                _ => nonPositive,
             };
 
             return bad >= k;
@@ -43,10 +38,10 @@ public class Solution
         {
             var count = 0L;
             foreach (var num1 in nums1Neg)
-                count += nums2Pos.Length - nums2Pos.BinarySearch(num2 => 1L * num1 * num2 <= num);
+                count += nums2Pos.Count - nums2Pos.BinarySearch(num2 => 1L * num1 * num2 <= num);
             
             foreach (var num2 in nums2Neg)
-                count += nums1Pos.Length - nums1Pos.BinarySearch(num1 => 1L * num1 * num2 <= num);
+                count += nums1Pos.Count - nums1Pos.BinarySearch(num1 => 1L * num1 * num2 <= num);
 ;
             return count;            
         }
@@ -58,19 +53,19 @@ public class Solution
                 count += nums2Pos.BinarySearch(num2 => 1L * num1 * num2 > num);;
 
             foreach (var num1 in nums1Neg)
-                count += nums2Neg.Length - nums2Neg.BinarySearch(num2 => 1L * num1 * num2 <= num);
+                count += nums2Neg.Count - nums2Neg.BinarySearch(num2 => 1L * num1 * num2 <= num);
 
             return count;
         }
 
-        (int[], int[], int z) SplitArray(int[] nums)
+        (ArraySegment<int>, ArraySegment<int>) SplitArray(int[] nums)
         {            
             var i = nums.BinarySearch(num => num >= 0);
             var j = nums.BinarySearch(num => num > 0);
 
-            var numsNeg = nums[..i];
-            var numsPos = nums[j..];
-            return (numsNeg, numsPos, j - i);
+            var numsNeg = new ArraySegment<int>(nums)[..i];
+            var numsPos = new ArraySegment<int>(nums)[j..];
+            return (numsNeg, numsPos);
         }
     }
 }
