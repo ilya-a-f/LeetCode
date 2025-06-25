@@ -30,7 +30,7 @@ public class Solution
 
         return left;
 
-        bool CheckNumber(long num)
+        bool CheckNumber(double num)
         {
             var count = 0L;
             
@@ -49,7 +49,7 @@ public class Solution
                     count = nonPositive;
 
                     foreach (var num1 in nums1Pos)
-                        count += nums2Pos.BinarySearch(num2 => 1L * num1 * num2 > num);;
+                        count += nums2Pos.UpperBound(num / num1);
 
                     foreach (var num1 in nums1Neg)
                         count += nums2Neg.Count - nums2Neg.BinarySearch(num2 => 1L * num1 * num2 <= num);
@@ -66,8 +66,8 @@ public class Solution
 
         (ArraySegment<int>, ArraySegment<int>) SplitArray(int[] nums)
         {
-            var i = nums.BinarySearch(num => num >= 0);
-            var j = nums.BinarySearch(num => num > 0);
+            var i = nums.LowerBound(0);
+            var j = nums.UpperBound(0);
 
             var numsNeg = new ArraySegment<int>(nums, 0, i);
             var numsPos = new ArraySegment<int>(nums, j, nums.Length - j);
@@ -88,6 +88,42 @@ public static class Extensions
             var mid = left + (right - left) / 2;
 
             if (predicate(nums[mid]))
+                right = mid;
+            else
+                left = mid + 1;
+        }
+
+        return left;
+    }
+
+    public static int LowerBound(this IList<int> nums, double target)
+    {
+        var left = 0;
+        var right = nums.Count;
+
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (nums[mid] >= target)
+                right = mid;
+            else
+                left = mid + 1;
+        }
+
+        return left;
+    }
+
+    public static int UpperBound(this IList<int> nums, double target)
+    {
+        var left = 0;
+        var right = nums.Count;
+
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (nums[mid] > target)
                 right = mid;
             else
                 left = mid + 1;
