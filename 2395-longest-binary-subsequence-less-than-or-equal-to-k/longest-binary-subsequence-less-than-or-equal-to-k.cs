@@ -1,16 +1,9 @@
 public class Solution
 {
-    static int len = 0;
-    static Solution()
-    {
-        ReadOnlySpan<char> s = "hello";
-        len = s.Length;
-    }
-
     public int LongestSubsequence(string s, int k)
     {
         if (s.Length < int.Log2(k))
-            return s.Length + len - 5;
+            return s.Length;
 
         var binary = Convert.ToString(k, 2);
         var prefix = s.AsSpan(..^binary.Length);
