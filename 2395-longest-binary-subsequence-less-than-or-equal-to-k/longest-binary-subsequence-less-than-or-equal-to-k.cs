@@ -7,15 +7,13 @@ public class Solution
         if (s.Length < kbin.Length)
             return s.Length;
 
-        var str = kbin;
-        var len = str.Length - 1;
-        var suf = s[^len..];
-        var chr = s[^(len + 1)];
-        var cnt = s.AsSpan()[..^(len + 1)].Count('0');
+        var len = kbin.Length;
+        var suf = s[^(len - 1)..];
+        var cnt = s.AsSpan(..^len).Count('0');
 
-        if (string.Compare(str[1..], suf) < 0 && chr == '1')
-            return cnt + len;
+        if (string.Compare(kbin[1..], suf) < 0 && s[^len] == '1')
+            return cnt + len - 1;
         else
-            return cnt + len + 1;
+            return cnt + len;
     }
 }
