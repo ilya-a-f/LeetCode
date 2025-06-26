@@ -14,7 +14,7 @@ public class Solution
         var suffix = s.AsSpan(^len..);
         var result = prefix.Count('0') + len;
 
-        if (suffix[0] == '1' && bin.CompareTo(suffix, Ordinal) < 0)
+        if (bin.CompareTo(suffix, Ordinal) < 0)
             result -= 1;
 
         return result;
