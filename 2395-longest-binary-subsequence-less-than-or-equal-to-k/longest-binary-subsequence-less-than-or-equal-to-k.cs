@@ -1,19 +1,21 @@
+using static System.StringComparison;
 public class Solution
 {
     public int LongestSubsequence(string s, int k)
     {
-        var kbin = Convert.ToString(k, 2);
+        var kbin = Convert.ToString(k, 2).AsSpan();
+        var klen = kbin.Length;
 
-        if (s.Length < kbin.Length)
+        if (s.Length < klen)
             return s.Length;
+        
+        var prefix = s.AsSpan(..^klen);
+        var suffix = s.AsSpan(^klen..);
+        var result = prefix.Count('0') + klen;
 
-        var len = kbin.Length;
-        var suf = s[^len..];
-        var cnt = s.AsSpan(..^len).Count('0');
+        if (suffix[0] == '1' && kbin.CompareTo(suffix, Ordinal) < 0)
+            result -= 1;
 
-        if (string.Compare(kbin, suf) < 0 && s[^len] == '1')
-            return cnt + len - 1;
-        else
-            return cnt + len;
+        return result;
     }
 }
