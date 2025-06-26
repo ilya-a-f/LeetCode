@@ -11,27 +11,9 @@ public class Solution
         var chr = s[^(len + 1)];
         var cnt = s.AsSpan()[..^(len + 1)].Count('0');
 
-        switch (string.Compare(str, suf))
-        {
-            case > 0 when chr == '0':
-                return cnt + 1 + len;
-
-            case > 0 when chr == '1':
-                return cnt + 1 + len;
-            
-            case < 0 when chr == '0':
-                return cnt + 1 + len;
-
-            case < 0 when chr == '1':
-                return cnt + len;
-            
-            case 0 when chr == '0':
-                return cnt + 1 + len;
-            
-            case 0 when chr == '1':
-                return cnt + 1 + len;
-        }
-
-        return 0;        
+        if (string.Compare(str, suf) < 0 && chr == '1')
+            return cnt + len;
+        else
+            return cnt + len + 1;
     }
 }
