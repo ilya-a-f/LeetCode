@@ -8,10 +8,10 @@ public class Solution
             return s.Length;
 
         var len = kbin.Length;
-        var suf = s[^(len - 1)..];
+        var suf = s[^len..];
         var cnt = s.AsSpan(..^len).Count('0');
 
-        if (string.Compare(kbin[1..], suf) < 0 && s[^len] == '1')
+        if (string.Compare(kbin, suf) < 0 && s[^len] == '1')
             return cnt + len - 1;
         else
             return cnt + len;
