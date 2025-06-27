@@ -5,10 +5,10 @@ public class Solution
         var res = int.MinValue;
         var max = int.MinValue;
 
-        for (var i = 0; i < values.Length; i++, max--)
+        foreach (var value in values)
         {
-            res = Math.Max(res, values[i] + max);
-            max = Math.Max(max, values[i]);
+            res = Math.Max(res, value + max);
+            max = Math.Max(max, value) - 1;
         }
 
         return res;
