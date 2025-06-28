@@ -21,7 +21,7 @@ public class Solution
                 left = mid + 1;
 
             if (count == mid)
-                return count;
+                return mid;
         }
 
         return -1;
