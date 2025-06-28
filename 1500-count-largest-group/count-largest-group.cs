@@ -1,12 +1,9 @@
-using System.Buffers;
 public class Solution
 {
     public int CountLargestGroup(int n)
     {
-        var digits = (int)Math.Log10(n) + 1;
-        var length = digits * 9 + 1;
-        var sizes = ArrayPool<int>.Shared.Rent(length);
-        Array.Clear(sizes);
+        var length = (int)(Math.Log10(n) + 1) * 9 + 1;
+        var sizes = new int[length];
         var maxSize = 0;
         var groups = 0;
 
@@ -25,7 +22,6 @@ public class Solution
                 groups += 1;
         }
 
-        ArrayPool<int>.Shared.Return(sizes);
         return groups;
 
         int SumOfDigits(int d)
