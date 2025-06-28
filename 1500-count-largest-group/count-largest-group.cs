@@ -8,7 +8,10 @@ public class Solution
 
         for (var i = 1; i <= n; i++)
         {
-            var sum = i.ToString().Sum(d => d - '0');
+            var sum = 0;
+            for (var d = i; d > 0; d /= 10)
+                sum += d % 10;
+
             freq[sum] += 1;
             if (freq[sum] > maxFreq)
             {
