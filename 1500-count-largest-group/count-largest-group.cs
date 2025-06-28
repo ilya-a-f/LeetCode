@@ -2,7 +2,9 @@ public class Solution
 {
     public int CountLargestGroup(int n)
     {
-        var freq = new int[100];
+        var digits = (int)Math.Log10(n) + 1;
+        var len = digits * 9 + 1;
+        Span<int> freq = stackalloc int[len];
         var result = 0;
         var maxFreq = 0;
 
@@ -17,7 +19,7 @@ public class Solution
             {
                 maxFreq = freq[sum];
                 result = 1;
-            }       
+            }
             else if (freq[sum] == maxFreq)
             {
                 result += 1;
