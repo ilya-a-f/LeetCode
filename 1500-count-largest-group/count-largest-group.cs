@@ -4,8 +4,7 @@ public class Solution
     {
         var length = (int)Math.Log10(n) * 9 + 10;
         Span<int> sizes = stackalloc int[length];
-        var maxSize = 0;
-        var groups = 0;
+        var (maxSize, groups) = (0, 0);
 
         for (var i = 1; i <= n; i++)
         {
