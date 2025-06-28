@@ -3,10 +3,10 @@ public class Solution
     public int CountLargestGroup(int n)
     {
         var digits = (int)Math.Log10(n) + 1;
-        var len = digits * 9 + 1;
-        Span<int> freq = stackalloc int[len];
+        var length = digits * 9 + 1;
+        Span<int> sizes = stackalloc int[length];
+        var maxSize = 0;
         var result = 0;
-        var maxFreq = 0;
 
         for (var i = 1; i <= n; i++)
         {
@@ -14,16 +14,15 @@ public class Solution
             for (var d = i; d > 0; d /= 10)
                 sum += d % 10;
 
-            freq[sum] += 1;
-            if (freq[sum] > maxFreq)
+            var size = sizes[sum] += 1;
+            if (sizes[sum] > maxSize)
             {
-                maxFreq = freq[sum];
-                result = 1;
+                maxSize = size;
+                result = 0;
             }
-            else if (freq[sum] == maxFreq)
-            {
+
+            if (size == maxSize)
                 result += 1;
-            }
         }
 
         return result;
