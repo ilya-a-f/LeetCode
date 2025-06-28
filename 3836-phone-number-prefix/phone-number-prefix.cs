@@ -6,16 +6,17 @@ public class Solution
         public Dictionary<char, Node> children = new();
 
         public Node GetChild(char c) =>
-            children[c] = children.GetValueOrDefault(c) ?? new();
+            children.TryGetValue(c, out var child) ?
+                child : children[c] = new();
     }
 
     public bool PhonePrefix(string[] numbers)
     {
-        var trie = new Node();
+        var root = new Node();
 
         foreach (var number in numbers)
         {
-            var node = trie;
+            var node = root;
 
             foreach (var c in number)
             {
@@ -25,10 +26,10 @@ public class Solution
                     node = node.GetChild(c);
             }
 
-            if (node.children.Any() || node.IsEnd)
+            if (node.IsEnd || node.children.Any())
                 return false;
-
-            node.IsEnd = true;
+            else
+                node.IsEnd = true;
         }
 
         return true;
