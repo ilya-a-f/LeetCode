@@ -10,12 +10,10 @@ public class Solution
 
         for (var i = 1; i <= n; i++)
         {
-            var sum = 0;
-            for (var d = i; d > 0; d /= 10)
-                sum += d % 10;
+            var sum = SumOfDigits(i);
+            var size = ++sizes[sum];
 
-            var size = sizes[sum] += 1;
-            if (sizes[sum] > maxSize)
+            if (size > maxSize)
             {
                 maxSize = size;
                 result = 0;
@@ -26,5 +24,18 @@ public class Solution
         }
 
         return result;
+
+        int SumOfDigits(int d)
+        {
+            var sum = 0;
+
+            while (d > 0)
+            {
+                (d, var rem) = int.DivRem(d, 10);
+                sum += rem;
+            }
+
+            return sum;
+        }
     }
 }
