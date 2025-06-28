@@ -2,9 +2,24 @@ public class Solution
 {
     public int SpecialArray(int[] nums)
     {
-        Array.Sort(nums);
-        Array.Reverse(nums);
-        var x = nums.TakeWhile((num, i) => num > i).Count();
-        return nums.ElementAtOrDefault(x) == x ? -1 : x;
+        var left = 0;
+        var right = nums.Length;
+
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (CheckNumber(mid) > mid)
+                left = mid + 1;
+            else
+                right = mid;
+        }
+
+        return CheckNumber(left) == left ? left : -1;
+
+        int CheckNumber(int num)
+        {
+            return nums.Count(n => n >= num);
+        }
     }
 }
