@@ -1,13 +1,10 @@
 public class Solution
 {
-    public int[] MaxSubsequence(int[] nums, int k)
-    {
-        var list = nums.ToList();
-        Array.Sort(nums);
-
-        for (var i = 0; i < nums.Length - k; i++)
-            list.Remove(nums[i]);
-
-        return list.ToArray();
-    }
+    public int[] MaxSubsequence(int[] nums, int k) => nums
+        .Select((num, i) => (num, i))
+        .OrderByDescending(a => a.num)
+        .Take(k)
+        .OrderBy(a => a.i)
+        .Select(a => a.num)
+        .ToArray();
 }
