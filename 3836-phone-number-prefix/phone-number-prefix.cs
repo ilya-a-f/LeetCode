@@ -2,12 +2,11 @@ public class Solution
 {
     public class Node
     {
-        Dictionary<char, Node> children = new();
-
         public bool IsEnd = false;
-        public bool HasChild => children.Any();
+        public Dictionary<char, Node> children = new();
+
         public Node GetChild(char c) =>
-            children.TryGetValue(c, out var value) ? value : children[c] = new();
+            children[c] = children.GetValueOrDefault(c) ?? new();
     }
 
     public bool PhonePrefix(string[] numbers)
@@ -26,7 +25,7 @@ public class Solution
                     node = node.GetChild(c);
             }
 
-            if (node.HasChild || node.IsEnd)
+            if (node.children.Any() || node.IsEnd)
                 return false;
 
             node.IsEnd = true;
