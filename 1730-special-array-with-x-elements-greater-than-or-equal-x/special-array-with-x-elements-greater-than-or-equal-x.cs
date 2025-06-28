@@ -7,21 +7,21 @@ public class Solution
 
         while (left <= right)
         {
-            var mid = left + (right - left) / 2;
             var count = 0;
+            var mid = (left + right) / 2;
 
             foreach (var num in nums)
                 if (num >= mid)
                     count += 1;
-
-            if (count == mid)
-                return count;
 
             if (count < mid)
                 right = mid - 1;
 
             if (count > mid)
                 left = mid + 1;
+
+            if (count == mid)
+                return count;
         }
 
         return -1;
