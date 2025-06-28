@@ -2,9 +2,10 @@ public class Solution
 {
     public class Node
     {
+        Dictionary<char, Node> children = new();
+
         public bool IsEnd = false;
         public bool HasChild => children.Any();
-        public Dictionary<char, Node> children = new();
         public Node GetChild(char c) =>
             children.TryGetValue(c, out var value) ? value : children[c] = new();
     }
