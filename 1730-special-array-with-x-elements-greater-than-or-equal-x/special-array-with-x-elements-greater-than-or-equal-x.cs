@@ -5,7 +5,7 @@ public class Solution
         var left = 0;
         var right = nums.Length;
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
             var count = CountGreaterOrEqual(mid);
@@ -16,10 +16,10 @@ public class Solution
             if (count > mid)
                 left = mid + 1;
             else
-                right = mid;
+                right = mid - 1;
         }
 
-        return CountGreaterOrEqual(left) == left ? left : -1;
+        return -1;
 
         int CountGreaterOrEqual(int k)
         {
