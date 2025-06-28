@@ -1,8 +1,26 @@
 public class Solution
 {
-    public int CountLargestGroup(int n) => Enumerable.Range(1, n)
-        .GroupBy(i => i.ToString().Sum(d => d - '0'))
-        .GroupBy(c => c.Count())
-        .MaxBy(c => c.Key)
-        .Count();
+    public int CountLargestGroup(int n)
+    {
+        var freq = new int[100];
+        var result = 0;
+        var maxFreq = 0;
+
+        for (var i = 1; i <= n; i++)
+        {
+            var sum = i.ToString().Sum(d => d - '0');
+            freq[sum] += 1;
+            if (freq[sum] > maxFreq)
+            {
+                maxFreq = freq[sum];
+                result = 1;
+            }       
+            else if (freq[sum] == maxFreq)
+            {
+                result += 1;
+            }
+        }
+
+        return result;
+    }
 }
