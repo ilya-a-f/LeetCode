@@ -2,8 +2,8 @@ public class Solution
 {
     public int CountLargestGroup(int n)
     {
-        var length = (int)(Math.Log10(n) + 1) * 9 + 1;
-        var sizes = new int[length];
+        var length = (int)Math.Log10(n) * 9 + 10;
+        Span<int> sizes = stackalloc int[length];
         var maxSize = 0;
         var groups = 0;
 
