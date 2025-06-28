@@ -16,9 +16,11 @@ public class Solution
 
             if (count == mid)
                 return count;
-            else if (count < mid)
+
+            if (count < mid)
                 right = mid - 1;
-            else
+
+            if (count > mid)
                 left = mid + 1;
         }
 
