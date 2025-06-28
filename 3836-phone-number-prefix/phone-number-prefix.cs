@@ -1,17 +1,36 @@
+public class Node
+{
+    public bool End = false;
+    public Node[] children = new Node[10];
+}
+
 public class Solution
 {
     public bool PhonePrefix(string[] numbers)
     {
-        var prefixes = new List<string>();
+        var trie = new Node();
 
-        foreach (var number in numbers.Order())
-        {
-            if (prefixes.Any(number.StartsWith))
+        foreach (var number in numbers)
+            if (!Add(trie, number))
                 return false;
 
-            prefixes.Add(number);
+        return true;
+    }
+
+    public bool Add(Node node, ReadOnlySpan<char> path)
+    {
+        if (node.End)
+            return false;
+
+        if (path.Length == 0)
+        {
+            node.End = true;
+            return node.children.All(c => c == null);
         }
 
-        return true;
+        var digit = path[0] - '0';
+        node.children[digit] ??= new();
+        var next = node.children[digit];
+        return Add(next, path[1..]);
     }
 }
