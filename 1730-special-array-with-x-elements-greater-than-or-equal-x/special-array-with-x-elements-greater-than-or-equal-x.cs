@@ -17,9 +17,15 @@ public class Solution
 
         return CheckNumber(left) == left ? left : -1;
 
-        int CheckNumber(int num)
+        int CheckNumber(int k)
         {
-            return nums.Count(n => n >= num);
+            var count = 0;
+
+            foreach (var num in nums)
+                if (num >= k)
+                    count += 1;
+
+            return count;
         }
     }
 }
