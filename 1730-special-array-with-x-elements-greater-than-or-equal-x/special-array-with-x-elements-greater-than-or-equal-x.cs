@@ -9,15 +9,15 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckNumber(mid) > mid)
-                left = mid + 1;
-            else
+            if (mid >= CountGreaterOrEqual(mid))
                 right = mid;
+            else
+                left = mid + 1;                
         }
 
-        return CheckNumber(left) == left ? left : -1;
+        return CountGreaterOrEqual(left) == left ? left : -1;
 
-        int CheckNumber(int k)
+        int CountGreaterOrEqual(int k)
         {
             var count = 0;
 
