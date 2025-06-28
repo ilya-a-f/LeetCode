@@ -1,6 +1,6 @@
 public class Node
 {
-    public bool End = false;
+    public bool IsEnd = false;
     public bool HasChild = false;
     public Node[] children = new Node[10];
 }
@@ -12,27 +12,24 @@ public class Solution
         var trie = new Node();
 
         foreach (var number in numbers)
-            if (!Add(trie, number))
+        {
+            ref var node = ref trie;
+
+            foreach (var c in number)
+            {
+                node.HasChild = true;
+                node = ref node.children[c - '0'];
+                node ??= new();
+                if (node.IsEnd)
+                    break;
+            }
+
+            if (node.HasChild || node.IsEnd)
                 return false;
 
-        return true;
-    }
-
-    public bool Add(Node node, ReadOnlySpan<char> path)
-    {
-        if (node.End)
-            return false;
-
-        if (path.Length == 0)
-        {
-            node.End = true;
-            return !node.HasChild;
+            node.IsEnd = true;
         }
 
-        var digit = path[0] - '0';
-        node.children[digit] ??= new();
-        node.HasChild = true;
-        var next = node.children[digit];
-        return Add(next, path[1..]);
+        return true;
     }
 }
