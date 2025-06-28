@@ -8,24 +8,28 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
+            var count = CountGreaterOrEqual(mid);
 
-            if (mid >= CountGreaterOrEqual(mid))
-                right = mid;
+            if (count == mid)
+                return count;
+
+            if (count > mid)
+                left = mid + 1;
             else
-                left = mid + 1;                
+                right = mid;
         }
 
         return CountGreaterOrEqual(left) == left ? left : -1;
 
         int CountGreaterOrEqual(int k)
         {
-            var count = 0;
+            var n = 0;
 
             foreach (var num in nums)
                 if (num >= k)
-                    count += 1;
+                    n += 1;
 
-            return count;
+            return n;
         }
     }
 }
