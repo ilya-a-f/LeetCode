@@ -4,7 +4,7 @@ public class Solution
     {
         var digits = (int)Math.Log10(n) + 1;
         var length = digits * 9 + 1;
-        Span<int> sizes = stackalloc int[length];
+        var sizes = new int[length];
         var maxSize = 0;
         var result = 0;
 
@@ -13,13 +13,13 @@ public class Solution
             var sum = SumOfDigits(i);
             var size = ++sizes[sum];
 
-            if (size > maxSize)
+            if (maxSize < size)
             {
                 maxSize = size;
                 result = 0;
             }
 
-            if (size == maxSize)
+            if (maxSize == size)
                 result += 1;
         }
 
