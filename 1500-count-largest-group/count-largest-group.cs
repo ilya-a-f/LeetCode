@@ -6,7 +6,7 @@ public class Solution
         var length = digits * 9 + 1;
         var sizes = new int[length];
         var maxSize = 0;
-        var result = 0;
+        var groups = 0;
 
         for (var i = 1; i <= n; i++)
         {
@@ -16,24 +16,21 @@ public class Solution
             if (maxSize < size)
             {
                 maxSize = size;
-                result = 0;
+                groups = 0;
             }
 
             if (maxSize == size)
-                result += 1;
+                groups += 1;
         }
 
-        return result;
+        return groups;
 
         int SumOfDigits(int d)
         {
             var sum = 0;
 
-            while (d > 0)
-            {
-                (d, var rem) = int.DivRem(d, 10);
-                sum += rem;
-            }
+            for (; d > 0; d /= 10)
+                sum += d % 10;
 
             return sum;
         }
