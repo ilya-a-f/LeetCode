@@ -2,9 +2,7 @@ public class Solution
 {
     public int CountLargestGroup(int n)
     {
-        var digits = (int)Math.Log10(n) + 1;
-        var length = digits * 9 + 1;
-        var sizes = new int[length];
+        var sizes = new int[100];
         var maxSize = 0;
         var groups = 0;
 
