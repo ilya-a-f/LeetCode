@@ -1,6 +1,7 @@
 public class Node
 {
     public bool End = false;
+    public bool HasChild = false;
     public Node[] children = new Node[10];
 }
 
@@ -25,11 +26,12 @@ public class Solution
         if (path.Length == 0)
         {
             node.End = true;
-            return node.children.All(c => c == null);
+            return !node.HasChild;
         }
 
         var digit = path[0] - '0';
         node.children[digit] ??= new();
+        node.HasChild = true;
         var next = node.children[digit];
         return Add(next, path[1..]);
     }
