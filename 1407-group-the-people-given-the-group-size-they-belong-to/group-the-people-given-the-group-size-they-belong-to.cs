@@ -1,8 +1,10 @@
 public class Solution
 {
-    public IList<IList<int>> GroupThePeople(int[] groupSizes) => Enumerable
-        .Range(0, groupSizes.Length)
-        .GroupBy(i => groupSizes[i])
-        .SelectMany(g => g.Chunk(g.Key))
-        .ToList<IList<int>>();
+    public IList<IList<int>> GroupThePeople(int[] groupSizes) =>
+    [..
+        from i in Enumerable.Range(0, groupSizes.Length)
+        group i by groupSizes[i] into g
+        from c in g.Chunk(g.Key)
+        select c
+    ];
 }
