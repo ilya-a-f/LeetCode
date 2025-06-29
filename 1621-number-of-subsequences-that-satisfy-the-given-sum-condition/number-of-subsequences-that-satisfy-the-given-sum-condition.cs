@@ -14,7 +14,6 @@ public class Solution
             powers[i] = (powers[i - 1] * 2) % modulo;
         }
 
-
         var result = 0;
 
         for (var i = 0; i < nums.Length; i++)
