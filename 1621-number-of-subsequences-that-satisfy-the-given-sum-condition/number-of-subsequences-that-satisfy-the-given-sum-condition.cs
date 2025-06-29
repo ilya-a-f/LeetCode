@@ -2,8 +2,6 @@ public class Solution
 {
     const int modulo = 1_000_000_007;
 
-    Dictionary<int, int> memo = new();
-
     public int NumSubseq(int[] nums, int target)
     {
         Array.Sort(nums);
@@ -28,14 +26,6 @@ public class Solution
 
         return result;
     }
-
-    int Power2(int n) => n switch
-    {
-          0 => 1,
-        < 0 => 0,
-        _ when memo.ContainsKey(n) => memo[n],
-        _ => memo[n] = Power2(n - 1) * 2 % modulo,
-    };
 
     int BinarySearch<T>(IList<T> list, Predicate<T> predicate)
     {
