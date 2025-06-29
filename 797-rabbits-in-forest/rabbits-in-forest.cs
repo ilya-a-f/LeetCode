@@ -1,9 +1,5 @@
 public class Solution
 {
-    public int NumRabbits(int[] answers) 
-    {
-        return answers
-        .GroupBy(a => a)
-        .Sum(g => g.Chunk(g.Key + 1).Count() * (g.Key + 1));
-    }
+    public int NumRabbits(int[] answers) =>
+        answers.GroupBy(a => a + 1).Sum(g => (g.Count() + g.Key - 1) / g.Key * g.Key);
 }
