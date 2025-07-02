@@ -1,5 +1,3 @@
-using static System.Diagnostics.Debug;
-
 public class Codec
 {
     public string encode(IList<string> strs)
@@ -33,9 +31,10 @@ public class Codec
 
             while (s[i] != '\0')
             {
-                ReadOnlySpan<char> span = s.AsSpan(i + 1, s[i]);
+                var len = s[i++];
+                ReadOnlySpan<char> span = s.AsSpan(i, len);
                 buffer.Append(span);
-                i += s[i] + 1;
+                i += len;
             }
 
             decoded.Add(buffer.ToString());
