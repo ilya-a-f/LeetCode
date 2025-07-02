@@ -9,7 +9,8 @@ public class Codec
             for (var i = 0; i < str.Length;)
             {
                 var len = Math.Min(byte.MaxValue, str.Length - i);
-                encoded.Append((char)len).Append(str, i, len);
+                encoded.Append((char)len);
+                encoded.Append(str, i, len);
                 i += len;
             }
 
