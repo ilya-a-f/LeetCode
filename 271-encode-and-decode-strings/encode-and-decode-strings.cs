@@ -6,15 +6,9 @@ public class Codec
 
         foreach (var str in strs)
         {
-            for (var i = 0; i < str.Length;)
-            {
-                var len = Math.Min(byte.MaxValue, str.Length - i);
-                encoded.Append((char)len);
-                encoded.Append(str, i, len);
-                i += len;
-            }
-
-            encoded.Append('\0');
+            encoded.Append(str.Length);
+            encoded.Append('\n');
+            encoded.Append(str);
         }
 
         return encoded.ToString();
@@ -24,18 +18,15 @@ public class Codec
     {
         var decoded = new List<string>();
 
-        for (var i = 0; i < s.Length; i++)
+        for (var i = 0; i < s.Length;)
         {
-            var buffer = new StringBuilder();
-
-            while (s[i] != '\0')
-            {
-                var len = s[i++];
-                buffer.Append(s, i, len);
-                i += len;
-            }
-
-            decoded.Add(buffer.ToString());
+            var len = 0;
+            while (s[i] != '\n')
+                len = len * 10 + s[i++] - '0';
+            
+            var str = s.Substring(++i, len);
+            decoded.Add(str);
+            i += len;
         }
 
         return decoded;
