@@ -1,15 +1,35 @@
 using static System.StringSplitOptions;
+using static System.Diagnostics.Debug;
 
 public class Codec
 {
 
     public string encode(IList<string> strs)
     {
-        var s = string.Join('\n', strs.Select(s => string.Join(',', s.Select(c => (int)c))));
-        Console.WriteLine(s);
-        return s;
+        var encoded = new StringBuilder();
+
+        foreach (var str in strs)
+        {
+            Assert(str.Length <= byte.MaxValue);
+            encoded.Append((char)str.Length);
+            encoded.Append(str);
+        }
+
+        return encoded.ToString();
     }
 
-    public IList<string> decode(string s) =>
-        Array.ConvertAll(s.Split('\n'), s => string.Concat(s.Split(',', RemoveEmptyEntries).Select(c => (char)int.Parse(c))));
+    public IList<string> decode(string s)
+    {
+        var decoded = new List<string>();
+
+        for (var i = 0; i < s.Length; i++)
+        {
+            Assert(s[i] <= byte.MaxValue);
+            var str = s.Substring(i + 1, s[i]);
+            decoded.Add(str);
+            i += s[i];
+        }
+
+        return decoded;
+    }
 }
