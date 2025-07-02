@@ -16,16 +16,16 @@ public class Solution
             cache[i] = RLE(cache[i - 1]);
     }
 
-    static string RLE(string str)
+    static string RLE(string s)
     {
         var buf = new StringBuilder();
 
-        for (int start = 0, i = 0; i <= str.Length; i++)
+        for (int start = 0, i = 0; i <= s.Length; i++)
         {
-            if (i == str.Length || str[start] != str[i])
+            if (i == s.Length || s[start] != s[i])
             {
                 buf.Append(i - start);
-                buf.Append(str[start]);
+                buf.Append(s[start]);
                 start = i;
             }
         }
