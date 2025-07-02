@@ -38,7 +38,7 @@ public class Codec
     {
         var hex = 0;
 
-        while (i < s.Length && char.IsAsciiHexDigit(s[i]))
+        for (; i < s.Length && char.IsAsciiHexDigit(s[i]); i++)
         {
             hex = hex * 16 + s[i] switch
             {
@@ -46,8 +46,6 @@ public class Codec
                 >= 'a' and <= 'z' => s[i] - 'a' + 10,
                 >= 'A' and <= 'Z' => s[i] - 'A' + 10,
             };
-
-            i += 1;
         }
 
         return hex;
