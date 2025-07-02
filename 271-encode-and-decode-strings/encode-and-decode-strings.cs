@@ -9,9 +9,7 @@ public class Codec
             for (var i = 0; i < str.Length;)
             {
                 var len = Math.Min(byte.MaxValue, str.Length - i);
-                ReadOnlySpan<char> span = str.AsSpan(i, len);
-                encoded.Append((char)len);
-                encoded.Append(span);
+                encoded.Append((char)len).Append(str, i, len);
                 i += len;
             }
 
@@ -32,8 +30,7 @@ public class Codec
             while (s[i] != '\0')
             {
                 var len = s[i++];
-                ReadOnlySpan<char> span = s.AsSpan(i, len);
-                buffer.Append(span);
+                buffer.Append(s, i, len);
                 i += len;
             }
 
