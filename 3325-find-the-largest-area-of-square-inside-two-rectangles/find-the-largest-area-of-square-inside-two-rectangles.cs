@@ -4,7 +4,7 @@ public class Solution
     {
         public int Width => c - a;
         public int Height => d - b;
-        public bool IsValid => a <= c && b <= d;
+        public bool IsValid => Width > 0 && Height > 0;
         public override string ToString() => $"[{a},{b}]-[{c},{d}]";
 
         public static Rect operator& (Rect thiz, Rect that) => new
@@ -24,8 +24,8 @@ public class Solution
         for (var i = 0; i < n - 1; i++)
         for (var j = i + 1; j < n; j++)
         {
-            var iRect = GetRect(i);
-            var jRect = GetRect(j);
+            var iRect = CreateRect(i);
+            var jRect = CreateRect(j);
             var inter = iRect & jRect;
 
             if (inter.IsValid)
@@ -37,7 +37,7 @@ public class Solution
 
         return result;
 
-        Rect GetRect(int index)
+        Rect CreateRect(int index)
         {
             var a = bottomLeft[index][0];
             var b = bottomLeft[index][1];
