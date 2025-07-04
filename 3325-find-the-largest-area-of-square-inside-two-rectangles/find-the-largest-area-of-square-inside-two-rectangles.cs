@@ -1,6 +1,6 @@
 public class Solution
 {
-    public record Rect(int a, int b, int c, int d)
+    public record struct Rect(int a, int b, int c, int d)
     {
         public int Width => c - a;
         public int Height => d - b;
