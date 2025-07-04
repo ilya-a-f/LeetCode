@@ -1,21 +1,28 @@
 public class Solution
 {
+    public record struct Rect(int x1, int y1, int x2, int y2)
+    {
+        public int Width => x2 - x1;
+        public int Height => y2 - y1;
+        public bool IsValid => Width > 0 && Height > 0;
+        public int Area => IsValid ? Width * Height : 0;
+
+        public static Rect operator& (Rect thiz, Rect that) => new
+        (
+            Math.Max(thiz.x1, that.x1),
+            Math.Max(thiz.y1, that.y1),
+            Math.Min(thiz.x2, that.x2),
+            Math.Min(thiz.y2, that.y2)
+        );
+    }
+
     public int ComputeArea(
         int ax1, int ay1, int ax2, int ay2,
         int bx1, int by1, int bx2, int by2)
     {
-        var cx1 = Math.Max(ax1, bx1);
-        var cx2 = Math.Min(ax2, bx2);
-        var cy1 = Math.Max(ay1, by1);
-        var cy2 = Math.Min(ay2, by2);
-
-        var areaA = Area(ax1, ay1, ax2, ay2);
-        var areaB = Area(bx1, by1, bx2, by2);
-        var areaC = Area(cx1, cy1, cx2, cy2);
-
-        return areaA + areaB - areaC;
-
-        int Area(int x1, int y1, int x2, int y2) =>
-            Math.Max(0, x2 - x1) * Math.Max(0, y2 - y1);
+        var aRect = new Rect(ax1, ay1, ax2, ay2);
+        var bRect = new Rect(bx1, by1, bx2, by2);
+        var cRect = aRect & bRect;
+        return aRect.Area + bRect.Area - cRect.Area;
     }
 }
