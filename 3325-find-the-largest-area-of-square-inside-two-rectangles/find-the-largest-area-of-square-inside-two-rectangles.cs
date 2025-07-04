@@ -1,18 +1,18 @@
 public class Solution
 {
-    public record struct Rect(int a, int b, int c, int d)
+    public record Rect(int a, int b, int c, int d)
     {
         public int Width => c - a;
         public int Height => d - b;
         public bool IsValid => a <= c && b <= d;
         public override string ToString() => $"[{a},{b}]-[{c},{d}]";
 
-        public Rect Intersect(Rect that) => new Rect
+        public static Rect operator& (Rect thiz, Rect that) => new
         (
-            Math.Max(this.a, that.a),
-            Math.Max(this.b, that.b),
-            Math.Min(this.c, that.c),
-            Math.Min(this.d, that.d)
+            Math.Max(thiz.a, that.a),
+            Math.Max(thiz.b, that.b),
+            Math.Min(thiz.c, that.c),
+            Math.Min(thiz.d, that.d)
         );
     }
 
@@ -26,10 +26,11 @@ public class Solution
         {
             var iRect = GetRect(i);
             var jRect = GetRect(j);
-            var intersect = iRect.Intersect(jRect);
-            if (intersect.IsValid)
+            var inter = iRect & jRect;
+
+            if (inter.IsValid)
             {
-                var square = Math.Min(intersect.Width, intersect.Height);
+                var square = Math.Min(inter.Width, inter.Height);
                 result = Math.Max(result, 1L * square * square);
             }
         }
@@ -42,8 +43,7 @@ public class Solution
             var b = bottomLeft[index][1];
             var c = topRight[index][0];
             var d = topRight[index][1];
-            var rect = new Rect(a, b, c, d);
-            return rect;
+            return new(a, b, c, d);
         }
     }
 }
