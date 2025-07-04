@@ -3,12 +3,8 @@ public class Solution
     public record struct Rect(int a, int b, int c, int d)
     {
         public int Width => c - a;
-
         public int Height => d - b;
-
         public bool IsValid => Width > 0 && Height > 0;
-
-        public override string ToString() => $"[{a},{b}]-[{c},{d}]";
 
         public static Rect operator& (Rect thiz, Rect that) => new
         (
