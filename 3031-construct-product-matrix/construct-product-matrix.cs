@@ -8,12 +8,12 @@ public class Solution
         var m = grid[0].Length;
         var (prefix, suffix) = (1, 1);
 
-        var result = Array.ConvertAll(grid, _ =>
+        var result = new int[n][];
+        foreach (ref var row in result.AsSpan())
         {
-            var row = new int[m];
+            row = new int[m];
             Array.Fill(row, 1);
-            return row;
-        });
+        }
 
         for (var i = 0; i < m * n; i++)
         {
