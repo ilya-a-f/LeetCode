@@ -1,6 +1,6 @@
 public class Solution
 {
-    public const int Modulo = 12345;
+    const int Modulo = 12345;
 
     public int[][] ConstructProductMatrix(int[][] grid)
     {
