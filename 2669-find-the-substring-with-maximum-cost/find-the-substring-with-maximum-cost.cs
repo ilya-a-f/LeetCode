@@ -4,13 +4,7 @@ public class Solution
     {
         var current = 0;
         var result = int.MinValue;
-        var costs = new int['z' + 1];
-
-        for (var i = 'a'; i <= 'z'; i++)
-            costs[i] = i - 'a' + 1;
-
-        for (var i = 0; i < chars.Length; i++)
-            costs[chars[i]] = vals[i];
+        var costs = GetCosts();
 
         foreach (var c in s)
         {
@@ -20,5 +14,18 @@ public class Solution
         }
 
         return result;
+
+        int[] GetCosts()
+        {
+            var costs = new int['z' + 1];
+
+            for (var i = 'a'; i <= 'z'; i++)
+                costs[i] = i - 'a' + 1;
+
+            for (var i = 0; i < chars.Length; i++)
+                costs[chars[i]] = vals[i];
+
+            return costs;
+        }
     }
 }
