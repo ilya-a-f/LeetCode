@@ -4,17 +4,17 @@ public class Solution
     {
         var current = 0;
         var result = int.MinValue;
-        var costs = new int['z' + 1];
+        var costs = new int['z' - 'a' + 1];
 
         for (var i = 'a'; i <= 'z'; i++)
-            costs[i] = i - 'a' + 1;
+            costs[i - 'a'] = i - 'a' + 1;
 
         for (var i = 0; i < chars.Length; i++)
-            costs[chars[i]] = vals[i];
+            costs[chars[i] - 'a'] = vals[i];
 
         foreach (var c in s)
         {
-            var cost = costs[c];
+            var cost = costs[c - 'a'];
             current = Math.Max(current + cost, 0);
             result = Math.Max(current, result);
         }
