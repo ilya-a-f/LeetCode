@@ -1,36 +1,32 @@
 public class Solution
 {
-    public record struct Event(int Start, int End, int Value) : IComparable<Event>
-    {
-        public static Event FromArray(int[] arr) => new(arr[0], arr[1], arr[2]);
-
-        public override string ToString() => $"[{Start}-{End} : {Value}]";
-
-        public int CompareTo(Event that) =>
-            this.Start != that.Start ?
-            this.Start - that.Start :
-            this.End - that.End;
-    }
-
     public int MaxTwoEvents(int[][] events)
     {
         var result = 0;
         var maxPrev = 0;
-        var queue = new PriorityQueue<Event, int>();
-        var ordered = events.Select(Event.FromArray).Order();
+        var queue = new PriorityQueue<int[], int>();
+        Array.Sort(events, Comparer);
 
-        foreach (var curr in ordered)
+        foreach (var curr in events)
         {
-            while (queue.TryPeek(out var peek, out _) && peek.End < curr.Start)
+            while (queue.TryPeek(out var peek, out _) && EndOf(peek) < StartOf(curr))
             {
-                maxPrev = Math.Max(maxPrev, peek.Value);
+                maxPrev = Math.Max(maxPrev, ValueOf(peek));
                 queue.Dequeue();
             }
 
-            result = Math.Max(result, curr.Value + maxPrev);
-            queue.Enqueue(curr, curr.End);
+            result = Math.Max(result, ValueOf(curr) + maxPrev);
+            queue.Enqueue(curr, EndOf(curr));
         }
 
         return result;
     }
+
+    static IComparer<int[]> Comparer =
+        Comparer<int[]>.Create((a, b) =>
+            a[0] != b[0] ? a[0] - b[0] : a[1] - b[1]);
+    
+    static int StartOf(int[] ev) => ev[0];
+    static int EndOf  (int[] ev) => ev[1];
+    static int ValueOf(int[] ev) => ev[2];
 }
