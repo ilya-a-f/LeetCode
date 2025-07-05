@@ -5,19 +5,19 @@ public class Solution
 
     static Solution()
     {
-        var array = new BitArray(MaxN + 1);
-        var limit = (int)Math.Sqrt(MaxN);
+        var prime = new BitArray(MaxN + 1, true);
+        var limit = (long)Math.Sqrt(MaxN);
 
         for (var i = 2; i <= MaxN; i++)
         {
-            if (array[i] == false)
-            {
+            if (prime[i])
                 primes.Add(i);
-            
-                if (i <= limit)
-                    for (var j = i * i; j < MaxN; j += i)
-                        array[j] = true;
-            }
+
+            if (!prime[i] || i > limit)
+                continue;
+
+            for (var j = i * i; j < MaxN; j += i)
+                prime[j] = false;
         }
     }
 
