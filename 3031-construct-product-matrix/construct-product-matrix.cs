@@ -4,6 +4,8 @@ public class Solution
 
     public int[][] ConstructProductMatrix(int[][] grid)
     {
+        var prefix = 1;
+        var suffix = 1;
         var n = grid.Length;
         var m = grid[0].Length;
         var product = new int[n][];
@@ -14,15 +16,14 @@ public class Solution
             Array.Fill(product[i], 1);
         }
 
-        var prefix = 1;
         for (var i = 0; i < n; i++)
         for (var j = 0; j < m; j++)
+        {
+            var r = n - i - 1;
+            var c = m - j - 1;
             Process(i, j, ref prefix);
-
-        var suffix = 1;
-        for (var i = n - 1; i >= 0; i--)
-        for (var j = m - 1; j >= 0; j--)
-            Process(i, j, ref suffix);
+            Process(r, c, ref suffix);
+        }
 
         return product;
 
