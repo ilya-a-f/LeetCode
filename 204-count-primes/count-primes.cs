@@ -21,9 +21,6 @@ public class Solution
                 }
             }
         }
-
-        //Console.WriteLine(primes.Count);
-        //Console.WriteLine(string.Join(",", primes.Take(100)));
     }
 
     public int CountPrimes(int n) => primes.BinarySearch(n) switch
