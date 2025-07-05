@@ -9,31 +9,34 @@ public class Solution
         var n = grid.Length;
         var m = grid[0].Length;
 
-        var result = new int[n][];
+        var product = new int[n][];
         for (var i = 0; i < n; i++)
         {
-            result[i] = new int[m];
-            Array.Fill(result[i], 1);
+            product[i] = new int[m];
+            Array.Fill(product[i], 1);
         }
 
         for (var i = 0; i < n; i++)
         for (var j = 0; j < m; j++)
         {
-            result[i][j] *= prefix;
-            result[i][j] %= Modulo;
-            prefix *= grid[i][j] % Modulo;
-            prefix %= Modulo;
+            prefix = Process(i, j, prefix);
         }
 
-        for (var i = 1; i <= n; i++)
-        for (var j = 1; j <= m; j++)
+        for (var i = n - 1; i >= 0; i--)
+        for (var j = m - 1; j >= 0; j--)
         {
-            result[^i][^j] *= suffix;
-            result[^i][^j] %= Modulo;
-            suffix *= grid[^i][^j] % Modulo;
-            suffix %= Modulo;
+            suffix = Process(i, j, suffix);
         }
 
-        return result;
+        return product;
+
+        int Process(int row, int col, int affix)
+        {
+            product[row][col] *= affix;
+            product[row][col] %= Modulo;
+            affix *= grid[row][col] % Modulo;
+            affix %= Modulo;
+            return affix;
+        }
     }
 }
