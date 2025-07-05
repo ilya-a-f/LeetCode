@@ -3,8 +3,7 @@ using Event = int[];
 public class Solution
 {
     IComparer<Event> EventComparer =
-        Comparer<Event>.Create((a, b) =>
-            a[0] != b[0] ? a[0] - b[0] : a[1] - b[1]);
+        Comparer<Event>.Create((a, b) => a[0] - b[0]);
 
     int Start(Event e) => e[0];
     int End  (Event e) => e[1];
