@@ -15,9 +15,9 @@ public class Solution
 
         return result;
 
-        int[] GetCosts()
+        Dictionary<char, int> GetCosts()
         {
-            var costs = new int['z' + 1];
+            var costs = new Dictionary<char, int>();
 
             for (var i = 'a'; i <= 'z'; i++)
                 costs[i] = i - 'a' + 1;
