@@ -6,19 +6,22 @@ public class Solution
     {
         var n = grid.Length;
         var m = grid[0].Length;
-        var size = m * n;
-        var prefix = 1;
-        var suffix = 1;
-        var result = new int[size];
-        Array.Fill(result, 1);
+        var (prefix, suffix) = (1, 1);
 
-        for (var i = 0; i < size; i++)
+        var result = Array.ConvertAll(grid, _ =>
         {
-            var j = size - i - 1;
-            result[i] *= prefix;
-            result[i] %= Modulo;
-            result[j] *= suffix;
-            result[j] %= Modulo;
+            var row = new int[m];
+            Array.Fill(row, 1);
+            return row;
+        });
+
+        for (var i = 0; i < m * n; i++)
+        {
+            var j = m * n - i - 1;
+            result[i / m][i % m] *= prefix;
+            result[i / m][i % m] %= Modulo;
+            result[j / m][j % m] *= suffix;
+            result[j / m][j % m] %= Modulo;
 
             prefix *= grid[i / m][i % m] % Modulo;
             suffix *= grid[j / m][j % m] % Modulo;
@@ -26,6 +29,6 @@ public class Solution
             prefix %= Modulo;
         }
 
-        return result.Chunk(m).ToArray();
+        return result;
     }
 }
