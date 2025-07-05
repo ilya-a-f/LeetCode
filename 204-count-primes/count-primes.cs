@@ -6,7 +6,7 @@ public class Solution
     static Solution()
     {
         var prime = new BitArray(MaxN + 1, true);
-        var limit = (long)Math.Sqrt(MaxN);
+        var limit = (int)Math.Sqrt(MaxN);
 
         for (var i = 2; i <= MaxN; i++)
         {
