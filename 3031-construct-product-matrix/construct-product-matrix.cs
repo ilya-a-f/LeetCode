@@ -16,22 +16,24 @@ public class Solution
             Array.Fill(result[i], 1);
         }
 
-        for (var i = 0; i < m * n; i++)
+        for (var i = 0; i < n; i++)
+        for (var j = 0; j < m; j++)
         {
-            var j = m * n - i - 1;
-            Do(i, ref prefix);
-            Do(j, ref suffix);
+            result[i][j] *= prefix;
+            result[i][j] %= Modulo;
+            prefix *= grid[i][j] % Modulo;
+            prefix %= Modulo;
+        }
+
+        for (var i = 1; i <= n; i++)
+        for (var j = 1; j <= m; j++)
+        {
+            result[^i][^j] *= suffix;
+            result[^i][^j] %= Modulo;
+            suffix *= grid[^i][^j] % Modulo;
+            suffix %= Modulo;
         }
 
         return result;
-
-        void Do(int index, ref int affex)
-        {
-            var value = grid[index / m][index % m];
-            result[index / m][index % m] *= affex;
-            result[index / m][index % m] %= Modulo;
-            affex *= value % Modulo;
-            affex %= Modulo;
-        }
     }
 }
