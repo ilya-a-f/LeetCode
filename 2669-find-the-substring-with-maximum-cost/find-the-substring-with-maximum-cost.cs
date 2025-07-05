@@ -4,28 +4,15 @@ public class Solution
     {
         var current = 0;
         var result = int.MinValue;
-        var costs = GetCosts();
+        var costs = chars.Zip(vals).ToDictionary();
 
         foreach (var c in s)
         {
-            var cost = costs[c];
+            var cost = costs.GetValueOrDefault(c, c - '`');
             current = Math.Max(current + cost, 0);
             result = Math.Max(current, result);
         }
 
         return result;
-
-        Dictionary<char, int> GetCosts()
-        {
-            var costs = new Dictionary<char, int>();
-
-            for (var i = 'a'; i <= 'z'; i++)
-                costs[i] = i - 'a' + 1;
-
-            for (var i = 0; i < chars.Length; i++)
-                costs[chars[i]] = vals[i];
-
-            return costs;
-        }
     }
 }
