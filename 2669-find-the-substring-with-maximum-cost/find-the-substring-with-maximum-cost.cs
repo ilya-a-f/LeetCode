@@ -8,7 +8,8 @@ public class Solution
 
         foreach (var c in s)
         {
-            var cost = costs.GetValueOrDefault(c, c - 'a' + 1);
+            var index = c - 'a' + 1;
+            var cost = costs.GetValueOrDefault(c, index);
             current = Math.Max(current + cost, 0);
             result = Math.Max(current, result);
         }
