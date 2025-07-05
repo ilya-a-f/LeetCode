@@ -2,16 +2,13 @@ using Event = int[];
 
 public class Solution
 {
-    IComparer<Event> EventComparer =
-        Comparer<Event>.Create((a, b) => a[0] - b[0]);
-
     int Start(Event e) => e[0];
     int End  (Event e) => e[1];
     int Value(Event e) => e[2];
 
     public int MaxTwoEvents(int[][] events)
     {
-        Array.Sort(events, EventComparer);
+        Array.Sort(events, (a, b) => Start(a) - Start(b));
 
         var result = 0;
         var maxEnded = 0;
