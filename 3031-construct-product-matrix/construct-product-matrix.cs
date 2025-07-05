@@ -4,39 +4,34 @@ public class Solution
 
     public int[][] ConstructProductMatrix(int[][] grid)
     {
-        var prefix = 1;
-        var suffix = 1;
         var n = grid.Length;
         var m = grid[0].Length;
-
         var product = new int[n][];
+
         for (var i = 0; i < n; i++)
         {
             product[i] = new int[m];
             Array.Fill(product[i], 1);
         }
 
+        var prefix = 1;
         for (var i = 0; i < n; i++)
         for (var j = 0; j < m; j++)
-        {
-            prefix = Process(i, j, prefix);
-        }
+            Process(i, j, ref prefix);
 
+        var suffix = 1;
         for (var i = n - 1; i >= 0; i--)
         for (var j = m - 1; j >= 0; j--)
-        {
-            suffix = Process(i, j, suffix);
-        }
+            Process(i, j, ref suffix);
 
         return product;
 
-        int Process(int row, int col, int affix)
+        void Process(int row, int col, ref int affix)
         {
             product[row][col] *= affix;
             product[row][col] %= Modulo;
             affix *= grid[row][col] % Modulo;
             affix %= Modulo;
-            return affix;
         }
     }
 }
