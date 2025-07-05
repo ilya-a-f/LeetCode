@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 public class Solution
 {
     public const int Modulo = 12345;
@@ -32,7 +30,6 @@ public class Solution
 
         return product;
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         int Process(int row, int col, int affix)
         {
             product[row][col] *= affix;
