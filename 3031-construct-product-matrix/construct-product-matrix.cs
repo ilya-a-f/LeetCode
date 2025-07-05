@@ -19,17 +19,19 @@ public class Solution
         for (var i = 0; i < m * n; i++)
         {
             var j = m * n - i - 1;
-            result[i / m][i % m] *= prefix;
-            result[i / m][i % m] %= Modulo;
-            result[j / m][j % m] *= suffix;
-            result[j / m][j % m] %= Modulo;
-
-            prefix *= grid[i / m][i % m] % Modulo;
-            suffix *= grid[j / m][j % m] % Modulo;
-            suffix %= Modulo;
-            prefix %= Modulo;
+            Do(i, ref prefix);
+            Do(j, ref suffix);
         }
 
         return result;
+
+        void Do(int index, ref int affex)
+        {
+            var value = grid[index / m][index % m];
+            result[index / m][index % m] *= affex;
+            result[index / m][index % m] %= Modulo;
+            affex *= value % Modulo;
+            affex %= Modulo;
+        }
     }
 }
