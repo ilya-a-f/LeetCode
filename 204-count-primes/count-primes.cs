@@ -13,12 +13,10 @@ public class Solution
             if (array[i] == false)
             {
                 primes.Add(i);
-
+            
                 if (i <= limit)
-                {
                     for (var j = i * i; j < MaxN; j += i)
                         array[j] = true;
-                }
             }
         }
     }
