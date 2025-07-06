@@ -12,7 +12,8 @@ public class Solution
     [..
         from i in Enumerable.Range(0, code.Length)
         where
-            code[i] != string.Empty && isActive[i] &&
+            isActive[i] &&
+            code[i] != string.Empty &&
             categories.ContainsKey(businessLine[i]) &&
             code[i].All(c => char.IsLetterOrDigit(c) || c == '_')
         orderby categories[businessLine[i]], new ByOrdinal(code[i])
