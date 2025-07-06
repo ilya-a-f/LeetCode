@@ -14,7 +14,7 @@ public class Solution
             if (prime[i])
                 primes.Add(i);
 
-            if (!prime[i] || i > sqrt)
+            if (i > sqrt || !prime[i])
                 continue;
 
             for (var j = i * i; j < MaxN; j += i)
