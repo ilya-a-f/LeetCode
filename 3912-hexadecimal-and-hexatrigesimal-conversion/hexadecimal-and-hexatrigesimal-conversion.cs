@@ -16,20 +16,20 @@ public class Solution
 
     public string ConvertToBase(int num, int @base)
     {
-        var buf = new List<char>();
+        if (num == 0)
+            return $"{alphabet[0]}";
 
-        while (num > 0)
+        var digits = (int)Math.Log(num, @base) + 1;
+        Span<char> buffer = stackalloc char[digits];
+
+        for (var i = 1; i <= digits; i++)
         {
             var rem = num % @base;
             var digit = alphabet[rem];
-            buf.Add(digit);
+            buffer[^i] = digit;
             num /= @base;
         }
 
-        if (buf.Count == 0)
-            buf.Add(alphabet[0]);
-
-        buf.Reverse();
-        return string.Concat(buf);
+        return new string(buffer);
     }
 }
