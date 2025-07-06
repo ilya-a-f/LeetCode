@@ -1,14 +1,18 @@
 public class Solution
 {
-    static List<char> alphabet = new();
+    static char[] alphabet = CreateAlphabet();
 
-    static Solution()
+    static char[] CreateAlphabet()
     {
+        var chars = new List<char>();
+
         for (var i = '0'; i <= '9'; i++)
-            alphabet.Add(i);
-        
+            chars.Add(i);
+
         for (var j = 'A'; j <= 'Z'; j++)
-            alphabet.Add(j);
+            chars.Add(j);
+
+        return chars.ToArray();
     }
 
     public string ConcatHex36(int n) =>
@@ -17,6 +21,7 @@ public class Solution
 
     public string ConvertToBase(int num, int @base)
     {
+        System.Diagnostics.Debug.Assert(num > 0);
         var digits = (int)Math.Log(num, @base) + 1;
         Span<char> buf = stackalloc char[digits];
 
