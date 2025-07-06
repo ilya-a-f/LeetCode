@@ -8,8 +8,9 @@ public class Solution
         var prime = new BitArray(MaxN + 1);
         var sqrt = Math.Sqrt(MaxN);
         prime.SetAll(true);
+        primes.Add(2);
 
-        for (var i = 2; i <= MaxN; i++)
+        for (var i = 3; i <= MaxN; i += 2)
         {
             if (prime[i])
                 primes.Add(i);
