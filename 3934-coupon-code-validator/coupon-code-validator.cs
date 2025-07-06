@@ -3,19 +3,27 @@ public class Solution
     static Dictionary<string, int> categories = new()
     {
         ["electronics"] = 1,
-        ["grocery"]     = 2,
-        ["pharmacy"]    = 3,
-        ["restaurant"]  = 4,
+        ["grocery"    ] = 2,
+        ["pharmacy"   ] = 3,
+        ["restaurant" ] = 4,
     };
 
-    public IList<string> ValidateCoupons(string[] code, string[] businessLine, bool[] isActive) =>
-        Enumerable.Range(0, code.Length)
-            .Where(i => !string.IsNullOrEmpty(code[i]))
-            .Where(i => code[i].All(c => char.IsAsciiLetterOrDigit(c) || c == '_'))
-            .Where(i => categories.ContainsKey(businessLine[i]))
-            .Where(i => isActive[i])
-            .OrderBy(i => categories[businessLine[i]])
-            .ThenBy(i => code[i], StringComparer.Ordinal)
-            .Select(i => code[i])
-            .ToList();
+    public IList<string> ValidateCoupons(string[] codes, string[] businessLines, bool[] isActives) =>
+    [..
+        from i in Enumerable.Range(0, codes.Length)
+        let code = codes[i]
+        let businessLine = businessLines[i]
+        let isActive = isActives[i]
+        where !string.IsNullOrEmpty(code)
+        where code.All(c => char.IsAsciiLetterOrDigit(c) || c == '_')
+        where categories.ContainsKey(businessLine)
+        where isActive
+        orderby categories[businessLine], new OrdinalString(code)
+        select code
+    ];
+
+    record struct OrdinalString(string s) : IComparable<OrdinalString>
+    {
+        public int CompareTo(OrdinalString other) => string.CompareOrdinal(s, other.s);
+    }
 }
