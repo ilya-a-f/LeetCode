@@ -14,11 +14,8 @@ public class Solution
             .Where(i => code[i].All(c => char.IsAsciiLetterOrDigit(c) || c == '_'))
             .Where(i => categories.ContainsKey(businessLine[i]))
             .Where(i => isActive[i])
-            .OrderBy(i => (categories[businessLine[i]]))
-            .ThenBy(i => code[i], comparer)
+            .OrderBy(i => categories[businessLine[i]])
+            .ThenBy(i => code[i], StringComparer.Ordinal)
             .Select(i => code[i])
             .ToList();
-    
-    static IComparer<string> comparer =
-        Comparer<string>.Create((a, b) => string.CompareOrdinal(a, b));
 }
