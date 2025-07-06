@@ -1,12 +1,14 @@
 public class FindSumPairs
 {
-    int[] nums1;
+    Dictionary<int, int> nums1Value;
     Dictionary<int, int> nums2Index;
     Dictionary<int, int> nums2Value;
 
     public FindSumPairs(int[] nums1, int[] nums2)
     {
-        this.nums1 = nums1;
+        this.nums1Value = nums1.GroupBy(num => num)
+            .ToDictionary(g => g.Key, g => g.Count());
+
         this.nums2Index = nums2.Index().ToDictionary();
         this.nums2Value = nums2.GroupBy(num => num)
             .ToDictionary(g => g.Key, g => g.Count());
@@ -24,5 +26,5 @@ public class FindSumPairs
     }
     
     public int Count(int tot) =>
-        nums1.Sum(num1 => nums2Value.GetValueOrDefault(tot - num1));
+        nums1Value.Sum(kv => kv.Value * nums2Value.GetValueOrDefault(tot - kv.Key));
 }
