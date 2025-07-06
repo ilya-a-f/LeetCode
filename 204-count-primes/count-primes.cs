@@ -5,14 +5,16 @@ public class Solution
 
     static Solution()
     {
-        var prime = new BitArray(MaxN + 1, true);
+        var prime = new BitArray(MaxN + 1);
+        var sqrt = Math.Sqrt(MaxN);
+        prime.SetAll(true);
 
         for (var i = 2; i <= MaxN; i++)
         {
             if (prime[i])
                 primes.Add(i);
 
-            if (!prime[i] || 1L * i * i > MaxN)
+            if (!prime[i] || i > sqrt)
                 continue;
 
             for (var j = i * i; j < MaxN; j += i)
