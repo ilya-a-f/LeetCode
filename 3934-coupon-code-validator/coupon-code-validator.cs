@@ -1,6 +1,6 @@
 public class Solution
 {
-    static Dictionary<string, int> Categories = new()
+    static Dictionary<string, int> categories = new()
     {
         ["electronics"] = 1,
         ["grocery"    ] = 2,
@@ -12,10 +12,10 @@ public class Solution
     [..
         from i in Enumerable.Range(0, code.Length)
         where
-            isActive[i] && code[i] != string.Empty &&
-            Categories.ContainsKey(businessLine[i]) &&
-            code[i].All(c => char.IsAsciiLetterOrDigit(c) || c == '_')
-        orderby Categories[businessLine[i]], new ByOrdinal(code[i])
+            code[i] != string.Empty && isActive[i] &&
+            categories.ContainsKey(businessLine[i]) &&
+            code[i].All(c => char.IsLetterOrDigit(c) || c == '_')
+        orderby categories[businessLine[i]], new ByOrdinal(code[i])
         select code[i]
     ];
 
