@@ -17,19 +17,19 @@ public class Solution
     public string ConvertToBase(int num, int @base)
     {
         if (num == 0)
-            return $"{alphabet[0]}";
+            return alphabet[0].ToString();
 
         var digits = (int)Math.Log(num, @base) + 1;
-        Span<char> buffer = stackalloc char[digits];
+        Span<char> buf = stackalloc char[digits];
 
         for (var i = 1; i <= digits; i++)
         {
             var rem = num % @base;
             var digit = alphabet[rem];
-            buffer[^i] = digit;
+            buf[^i] = digit;
             num /= @base;
         }
 
-        return new string(buffer);
+        return new string(buf);
     }
 }
