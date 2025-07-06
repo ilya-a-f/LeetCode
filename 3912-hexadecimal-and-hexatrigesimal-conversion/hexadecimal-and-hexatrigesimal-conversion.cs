@@ -12,13 +12,11 @@ public class Solution
     }
 
     public string ConcatHex36(int n) =>
-        ConvertToBase(n * n, 16) + ConvertToBase(n * n * n, 36);
+        ConvertToBase(n * n, 16) +
+        ConvertToBase(n * n * n, 36);
 
     public string ConvertToBase(int num, int @base)
     {
-        if (num == 0)
-            return alphabet[0].ToString();
-
         var digits = (int)Math.Log(num, @base) + 1;
         Span<char> buf = stackalloc char[digits];
 
