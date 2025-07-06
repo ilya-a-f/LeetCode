@@ -21,7 +21,9 @@ public class Solution
 
     public string ConvertToBase(int num, int @base)
     {
-        if (!int.IsPositive(num))
+        if (num == 0)
+            return alphabet[0].ToString();
+        else if (num < 0)
             throw new Exception("Invalid input");
 
         var digits = (int)Math.Log(num, @base) + 1;
