@@ -8,18 +8,15 @@ public class Solution
         ["restaurant" ] = 4,
     };
 
-    public IList<string> ValidateCoupons(string[] codes, string[] businessLines, bool[] isActives) =>
+    public IList<string> ValidateCoupons(string[] code, string[] businessLine, bool[] isActive) =>
     [..
-        from i in Enumerable.Range(0, codes.Length)
-        let code = codes[i]
-        let businessLine = businessLines[i]
-        let isActive = isActives[i]
-        where !string.IsNullOrEmpty(code)
-        where code.All(c => char.IsAsciiLetterOrDigit(c) || c == '_')
-        where categories.ContainsKey(businessLine)
-        where isActive
-        orderby categories[businessLine], new OrdinalString(code)
-        select code
+        from i in Enumerable.Range(0, code.Length)
+        where !string.IsNullOrEmpty(code[i])
+        where code[i].All(c => char.IsAsciiLetterOrDigit(c) || c == '_')
+        where categories.ContainsKey(businessLine[i])
+        where isActive[i]
+        orderby categories[businessLine[i]], new OrdinalString(code[i])
+        select code[i]
     ];
 
     record struct OrdinalString(string s) : IComparable<OrdinalString>
