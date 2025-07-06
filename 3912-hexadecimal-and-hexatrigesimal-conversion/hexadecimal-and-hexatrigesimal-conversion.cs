@@ -21,7 +21,9 @@ public class Solution
 
     public string ConvertToBase(int num, int @base)
     {
-        System.Diagnostics.Debug.Assert(num > 0);
+        if (!int.IsPositive(num))
+            throw new Exception("Invalid input");
+
         var digits = (int)Math.Log(num, @base) + 1;
         Span<char> buf = stackalloc char[digits];
 
