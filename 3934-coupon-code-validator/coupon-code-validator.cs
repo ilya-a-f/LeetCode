@@ -1,6 +1,6 @@
 public class Solution
 {
-    static Dictionary<string, int> Categories => new()
+    static Dictionary<string, int> Categories = new()
     {
         ["electronics"] = 1,
         ["grocery"    ] = 2,
