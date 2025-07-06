@@ -9,19 +9,14 @@ public class Solution
     };
 
     public IList<string> ValidateCoupons(string[] code, string[] businessLine, bool[] isActive) =>
-    [..
-        from i in Enumerable.Range(0, code.Length)
-        where
-            isActive[i] &&
-            code[i] != string.Empty &&
-            categories.ContainsKey(businessLine[i]) &&
-            code[i].All(c => char.IsLetterOrDigit(c) || c == '_')
-        orderby categories[businessLine[i]], new ByOrdinal(code[i])
-        select code[i]
-    ];
-
-    record struct ByOrdinal(string s) : IComparable<ByOrdinal>
-    {
-        public int CompareTo(ByOrdinal other) => string.CompareOrdinal(s, other.s);
-    }
+        Enumerable.Range(0, code.Length)
+            .Where(i =>
+                isActive[i] &&
+                code[i] != string.Empty &&
+                categories.ContainsKey(businessLine[i]) &&
+                code[i].All(c => char.IsLetterOrDigit(c) || c == '_'))
+            .OrderBy(i => categories[businessLine[i]])
+            .ThenBy(i => code[i], StringComparer.Ordinal)
+            .Select(i => code[i])
+            .ToList();
 }
