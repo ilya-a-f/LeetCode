@@ -12,7 +12,7 @@ public class Solution
         Enumerable.Range(0, code.Length)
             .Where(i =>
                 isActive[i] &&
-                code[i] != string.Empty &&
+                code[i] != "" &&
                 categories.ContainsKey(businessLine[i]) &&
                 code[i].All(c => char.IsLetterOrDigit(c) || c == '_'))
             .OrderBy(i => categories[businessLine[i]])
