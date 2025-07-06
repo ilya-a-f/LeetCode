@@ -6,14 +6,13 @@ public class Solution
     static Solution()
     {
         var prime = new BitArray(MaxN + 1, true);
-        var limit = Math.Sqrt(MaxN);
 
         for (var i = 2; i <= MaxN; i++)
         {
             if (prime[i])
                 primes.Add(i);
 
-            if (!prime[i] || i > limit)
+            if (!prime[i] || i > Math.Sqrt(MaxN))
                 continue;
 
             for (var j = i * i; j < MaxN; j += i)
