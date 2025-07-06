@@ -1,6 +1,6 @@
 public class Solution
 {
-    static Dictionary<string, int> categories = new()
+    static Dictionary<string, int> Categories => new()
     {
         ["electronics"] = 1,
         ["grocery"    ] = 2,
@@ -13,14 +13,14 @@ public class Solution
         from i in Enumerable.Range(0, code.Length)
         where !string.IsNullOrEmpty(code[i])
         where code[i].All(c => char.IsAsciiLetterOrDigit(c) || c == '_')
-        where categories.ContainsKey(businessLine[i])
+        where Categories.ContainsKey(businessLine[i])
         where isActive[i]
-        orderby categories[businessLine[i]], new OrdinalString(code[i])
+        orderby Categories[businessLine[i]], new ByOrdinal(code[i])
         select code[i]
     ];
 
-    record struct OrdinalString(string s) : IComparable<OrdinalString>
+    record struct ByOrdinal(string s) : IComparable<ByOrdinal>
     {
-        public int CompareTo(OrdinalString other) => string.CompareOrdinal(s, other.s);
+        public int CompareTo(ByOrdinal other) => string.CompareOrdinal(s, other.s);
     }
 }
