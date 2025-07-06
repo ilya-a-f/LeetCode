@@ -12,10 +12,10 @@ public class Solution
     [..
         from i in Enumerable.Range(0, code.Length)
         where
+            isActive[i] &&
             !string.IsNullOrEmpty(code[i]) &&
-            code[i].All(c => char.IsAsciiLetterOrDigit(c) || c == '_') &&
             Categories.ContainsKey(businessLine[i]) &&
-            isActive[i]
+            code[i].All(c => char.IsAsciiLetterOrDigit(c) || c == '_')            
         orderby Categories[businessLine[i]], new ByOrdinal(code[i])
         select code[i]
     ];
