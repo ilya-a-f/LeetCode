@@ -12,7 +12,7 @@ public class Solution
             if (prime[i])
                 primes.Add(i);
 
-            if (!prime[i] || i > Math.Sqrt(MaxN))
+            if (!prime[i] || 1L * i * i > MaxN)
                 continue;
 
             for (var j = i * i; j < MaxN; j += i)
