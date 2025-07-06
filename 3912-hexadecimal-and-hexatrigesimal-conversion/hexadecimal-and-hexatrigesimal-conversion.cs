@@ -1,8 +1,7 @@
 public class Solution
 {
     public string ConcatHex36(int n) =>
-            (n * n).ToBase(16) +
-        (n * n * n).ToBase(36);
+        (n * n).ToBase(16) + (n * n * n).ToBase(36);
 }
 
 public static class Extensions
@@ -17,10 +16,10 @@ public static class Extensions
         var digits = (int)Math.Log(num, @base) + 1;
         Span<char> buffer = stackalloc char[digits];
 
-        for (var i = 1; i <= digits; i++)
+        for (var i = digits - 1; i >= 0; i--)
         {
             (num, var rem) = int.DivRem(num, @base);
-            buffer[^i] = alphabet[rem];
+            buffer[i] = alphabet[rem];
         }
 
         return new string(buffer);
