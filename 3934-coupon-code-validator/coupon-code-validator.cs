@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+
 public class Solution
 {
     static Dictionary<string, int> categories = new()
