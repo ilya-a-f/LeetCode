@@ -11,11 +11,11 @@ public class Solution
 
         for (var i = 0; i <= 100_000; i++)
         {
-            foreach (var e in lookup[i])
-                active.Enqueue(Start(e), End(e));
-
             while (active.TryPeek(out var _, out var end1) && end1 < i)
                 active.Dequeue();
+
+            foreach (var e in lookup[i])
+                active.Enqueue(Start(e), End(e));
 
             if (active.TryPeek(out var _, out var end2) && end2 >= i)
             {
