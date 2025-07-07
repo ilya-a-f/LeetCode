@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 public class Solution
 {
     static Dictionary<string, int> categories = new()
@@ -11,9 +12,9 @@ public class Solution
     public IList<string> ValidateCoupons(string[] code, string[] businessLine, bool[] isActive) =>
         Enumerable.Range(0, code.Length)
             .Where(i =>
-                isActive[i] && code[i] != string.Empty &&
+                isActive[i] &&
                 categories.ContainsKey(businessLine[i]) &&
-                code[i].All(c => char.IsLetterOrDigit(c) || c == '_'))
+                Regex.IsMatch(code[i], "^[_\\w\\d]+$"))
             .OrderBy(i => categories[businessLine[i]])
             .ThenBy(i => code[i], StringComparer.Ordinal)
             .Select(i => code[i])
