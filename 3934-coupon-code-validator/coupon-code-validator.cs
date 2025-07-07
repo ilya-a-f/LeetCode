@@ -14,8 +14,8 @@ public class Solution
         Enumerable.Range(0, code.Length)
             .Where(i =>
                 isActive[i] &&
-                Regex.IsMatch(code[i], @"^\w+$") &&
-                categories.ContainsKey(businessLine[i]))
+                categories.ContainsKey(businessLine[i]) &&
+                Regex.IsMatch(code[i], "^[_A-Za-z0-9]+$"))
             .OrderBy(i => categories[businessLine[i]])
             .ThenBy(i => code[i], StringComparer.Ordinal)
             .Select(i => code[i])
