@@ -11,10 +11,9 @@ public class Solution
 
     public IList<string> ValidateCoupons(string[] code, string[] businessLine, bool[] isActive) =>
         Enumerable.Range(0, code.Length)
-            .Where(i =>
-                isActive[i] &&
-                categories.ContainsKey(businessLine[i]) &&
-                Regex.IsMatch(code[i], "^\\w+$"))
+            .Where(i => Regex.IsMatch(code[i], @"^\w+$") &&
+                isActive[i] &&                
+                categories.ContainsKey(businessLine[i]))
             .OrderBy(i => categories[businessLine[i]])
             .ThenBy(i => code[i], StringComparer.Ordinal)
             .Select(i => code[i])
