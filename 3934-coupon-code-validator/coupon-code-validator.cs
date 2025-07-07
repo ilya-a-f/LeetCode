@@ -14,7 +14,7 @@ public class Solution
             .Where(i =>
                 isActive[i] &&
                 categories.ContainsKey(businessLine[i]) &&
-                Regex.IsMatch(code[i], "^[_\\w\\d]+$"))
+                Regex.IsMatch(code[i], "^\\w+$"))
             .OrderBy(i => categories[businessLine[i]])
             .ThenBy(i => code[i], StringComparer.Ordinal)
             .Select(i => code[i])
