@@ -18,7 +18,7 @@ public class Solution
             if (!prime[i] || i > sqrt)
                 continue;
 
-            for (var j = i * i; j < MaxN; j += i)
+            for (var j = i * i; j < MaxN; j += 2 * i)
                 prime[j] = false;
         }
     }
