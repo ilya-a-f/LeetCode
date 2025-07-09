@@ -2,14 +2,16 @@ public class Solution
 {
     public int CountUnguarded(int m, int n, int[][] guards, int[][] walls)
     {
+        var result = m * n;
         var guarded = new char[m, n];
-        var guardedFromLeft = false;
-        var guardedFromRight = false;
-        var guardedFromTop = false;
+        var guardedFromLeft   = false;
+        var guardedFromRight  = false;
+        var guardedFromTop    = false;
         var guardedFromBottom = false;
 
         foreach (var guard in guards)
         {
+            result -= 1;
             var row = guard[0];
             var col = guard[1];
             guarded[row, col] = 'G';
@@ -17,6 +19,7 @@ public class Solution
 
         foreach (var wall in walls)
         {
+            result -= 1;
             var row = wall[0];
             var col = wall[1];
             guarded[row, col] = 'W';
@@ -25,78 +28,30 @@ public class Solution
         for (var i = 0; i < m; i++, guardedFromLeft = false, guardedFromRight = false)
         for (var j = 0; j < n; j++)
         {
-            switch (guarded[i, j])
-            {
-                case 'G':
-                    guardedFromLeft = true;
-                    break;
-                
-                case 'W':
-                    guardedFromLeft = false;
-                    break;
-
-                case var _ when guardedFromLeft:
-                    guarded[i, j] = '+';
-                    break;
-            }
-
-            var k = n - j - 1;
-            switch (guarded[i, k])
-            {
-                case 'G':
-                    guardedFromRight = true;
-                    break;
-                
-                case 'W':
-                    guardedFromRight = false;
-                    break;
-                
-                case var _ when guardedFromRight:
-                    guarded[i, k] |= '+';
-                    break;
-            }
+            MarkVisible(i,         j, ref guardedFromLeft);
+            MarkVisible(i, n - j - 1, ref guardedFromRight);
         }
 
         for (var j = 0; j < n; j++, guardedFromTop = false, guardedFromBottom = false)
         for (var i = 0; i < m; i++)
         {
-            switch (guarded[i, j])
-            {
-                case 'G':
-                    guardedFromTop = true;
-                    break;
-                
-                case 'W':
-                    guardedFromTop = false;
-                    break;
-
-                case var _ when guardedFromTop:
-                    guarded[i, j] = '+';
-                    break;
-            }
-
-            var k = m - i - 1;
-            switch (guarded[k, j])
-            {
-                case 'G':
-                    guardedFromBottom = true;
-                    break;
-                
-                case 'W':
-                    guardedFromBottom = false;
-                    break;
-                
-                case var _ when guardedFromBottom:
-                    guarded[k, j] |= '+';
-                    break;
-            }
+            MarkVisible(i,         j, ref guardedFromTop);
+            MarkVisible(m - i - 1, j, ref guardedFromBottom);
         }
 
-        var result = 0;
-        for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
-            result += guarded[i, j] == '\0' ? 1 : 0;
-
         return result;
+
+        void MarkVisible(int row, int col, ref bool visible)
+        {
+            if (guarded[row, col] == 'G')
+                visible = true;
+            else if (guarded[row, col] == 'W')
+                visible = false;
+            else if (visible && guarded[row, col] != '+')
+            {
+                guarded[row, col] = '+';
+                result -= 1;
+            }
+        }
     }
 }
