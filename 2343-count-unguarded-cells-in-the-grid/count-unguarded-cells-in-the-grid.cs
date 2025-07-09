@@ -3,7 +3,9 @@ public class Solution
     public int CountUnguarded(int m, int n, int[][] guards, int[][] walls)
     {
         var guarded = 0;
-        var grid = InitGrid();
+        var grid = new char[m, n];
+        Array.ForEach(walls, w => grid[w[0], w[1]] = 'W');
+        Array.ForEach(guards, g => grid[g[0], g[1]] = 'G');
 
         for (var i = 0; i < m; i++)
         {
@@ -35,38 +37,23 @@ public class Solution
 
         int CheckGuarded(int row, int col, ref bool visible)
         {
-            if (grid[row, col] == 'G')
-                visible = true;
-            else if (grid[row, col] == 'W')
-                visible = false;
-            else if (visible && grid[row, col] != '+')
+            switch (grid[row, col])
             {
-                grid[row, col] = '+';
-                return 1;
+                case 'G':
+                    visible = true;
+                    return 0;
+
+                case 'W':
+                    visible = false;
+                    return 0;
+
+                case '\0' when visible:
+                    grid[row, col] = '+';
+                    return 1;
+
+                default:
+                    return 0;
             }
-
-            return 0;
-        }
-
-        char[,] InitGrid()
-        {
-            var grid = new char[m, n];
-
-            foreach (var guard in guards)
-            {
-                var row = guard[0];
-                var col = guard[1];
-                grid[row, col] = 'G';
-            }
-
-            foreach (var wall in walls)
-            {
-                var row = wall[0];
-                var col = wall[1];
-                grid[row, col] = 'W';
-            }
-
-            return grid;
         }
     }
 }
