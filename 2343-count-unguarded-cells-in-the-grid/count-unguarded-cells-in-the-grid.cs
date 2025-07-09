@@ -15,8 +15,8 @@ public class Solution
             for (var j = 0; j < n; j++)
             {
                 var k = n - j - 1;
-                guarded += CheckGuarded(i, j, ref visibleFromLeft);
-                guarded += CheckGuarded(i, k, ref visibleFromRight);
+                guarded += MarkGuarded(i, j, ref visibleFromLeft);
+                guarded += MarkGuarded(i, k, ref visibleFromRight);
             }
         }
 
@@ -28,14 +28,14 @@ public class Solution
             for (var i = 0; i < m; i++)
             {
                 var k = m - i - 1;
-                guarded += CheckGuarded(i, j, ref visibleFromTop);
-                guarded += CheckGuarded(k, j, ref visibleFromBottom);
+                guarded += MarkGuarded(i, j, ref visibleFromTop);
+                guarded += MarkGuarded(k, j, ref visibleFromBottom);
             }
         }
 
         return m * n - guards.Length - walls.Length - guarded;
 
-        int CheckGuarded(int row, int col, ref bool visible)
+        int MarkGuarded(int row, int col, ref bool visible)
         {
             if (grid[row, col] == '\0' && visible)
             {
