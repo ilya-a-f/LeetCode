@@ -2,62 +2,57 @@ public class Solution
 {
     public int CountUnguarded(int m, int n, int[][] guards, int[][] walls)
     {
-        var guarded = new bool[m, n];
+        var guarded = new char[m, n];
         var guardedFromLeft = false;
         var guardedFromRight = false;
         var guardedFromTop = false;
         var guardedFromBottom = false;
-        var dict = new Dictionary<(int, int), char>();
 
         foreach (var guard in guards)
         {
             var row = guard[0];
             var col = guard[1];
-            dict[(row, col)] = 'G';
+            guarded[row, col] = 'G';
         }
 
         foreach (var wall in walls)
         {
             var row = wall[0];
             var col = wall[1];
-            dict[(row, col)] = 'W';
+            guarded[row, col] = 'W';
         }
 
         for (var i = 0; i < m; i++, guardedFromLeft = false, guardedFromRight = false)
         for (var j = 0; j < n; j++)
         {
-            switch (dict.GetValueOrDefault((i, j)))
+            switch (guarded[i, j])
             {
                 case 'G':
                     guardedFromLeft = true;
-                    guarded[i, j] = true;
                     break;
                 
                 case 'W':
                     guardedFromLeft = false;
-                    guarded[i, j] = true;
                     break;
 
-                default:
-                    guarded[i, j] |= guardedFromLeft;
+                case var _ when guardedFromLeft:
+                    guarded[i, j] = '+';
                     break;
             }
 
             var k = n - j - 1;
-            switch (dict.GetValueOrDefault((i, k)))
+            switch (guarded[i, k])
             {
                 case 'G':
                     guardedFromRight = true;
-                    guarded[i, k] = true;
                     break;
                 
                 case 'W':
                     guardedFromRight = false;
-                    guarded[i, k] = true;
                     break;
                 
-                default:
-                    guarded[i, k] |= guardedFromRight;
+                case var _ when guardedFromRight:
+                    guarded[i, k] |= '+';
                     break;
             }
         }
@@ -65,38 +60,34 @@ public class Solution
         for (var j = 0; j < n; j++, guardedFromTop = false, guardedFromBottom = false)
         for (var i = 0; i < m; i++)
         {
-            switch (dict.GetValueOrDefault((i, j)))
+            switch (guarded[i, j])
             {
                 case 'G':
                     guardedFromTop = true;
-                    guarded[i, j] = true;
                     break;
                 
                 case 'W':
                     guardedFromTop = false;
-                    guarded[i, j] = true;
                     break;
 
-                default:
-                    guarded[i, j] |= guardedFromTop;
+                case var _ when guardedFromTop:
+                    guarded[i, j] = '+';
                     break;
             }
 
             var k = m - i - 1;
-            switch (dict.GetValueOrDefault((k, j)))
+            switch (guarded[k, j])
             {
                 case 'G':
                     guardedFromBottom = true;
-                    guarded[k, j] = true;
                     break;
                 
                 case 'W':
                     guardedFromBottom = false;
-                    guarded[k, j] = true;
                     break;
                 
-                default:
-                    guarded[k, j] |= guardedFromBottom;
+                case var _ when guardedFromBottom:
+                    guarded[k, j] |= '+';
                     break;
             }
         }
@@ -104,7 +95,7 @@ public class Solution
         var result = 0;
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
-            result += guarded[i, j] == false ? 1 : 0;
+            result += guarded[i, j] == '\0' ? 1 : 0;
 
         return result;
     }
