@@ -37,23 +37,19 @@ public class Solution
 
         int CheckGuarded(int row, int col, ref bool visible)
         {
-            switch (grid[row, col])
+            if (grid[row, col] == '\0' && visible)
             {
-                case 'G':
-                    visible = true;
-                    return 0;
-
-                case 'W':
-                    visible = false;
-                    return 0;
-
-                case '\0' when visible:
-                    grid[row, col] = '+';
-                    return 1;
-
-                default:
-                    return 0;
+                grid[row, col] = '+';
+                return 1;
             }
+
+            if (grid[row, col] == 'W')
+                visible = false;
+
+            if (grid[row, col] == 'G')
+                visible = true;
+
+            return 0;
         }
     }
 }
