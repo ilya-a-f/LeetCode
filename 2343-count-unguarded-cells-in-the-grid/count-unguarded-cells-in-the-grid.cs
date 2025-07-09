@@ -4,10 +4,10 @@ public class Solution
     {
         var result = m * n;
         var guarded = new char[m, n];
-        var guardedFromLeft   = false;
-        var guardedFromRight  = false;
-        var guardedFromTop    = false;
-        var guardedFromBottom = false;
+        var visibleFromLeft   = false;
+        var visibleFromRight  = false;
+        var visibleFromTop    = false;
+        var visibleFromBottom = false;
 
         foreach (var guard in guards)
         {
@@ -25,18 +25,18 @@ public class Solution
             guarded[row, col] = 'W';
         }
 
-        for (var i = 0; i < m; i++, guardedFromLeft = false, guardedFromRight = false)
+        for (var i = 0; i < m; i++, visibleFromLeft = false, visibleFromRight = false)
         for (var j = 0; j < n; j++)
         {
-            MarkVisible(i,         j, ref guardedFromLeft);
-            MarkVisible(i, n - j - 1, ref guardedFromRight);
+            MarkVisible(i,         j, ref visibleFromLeft);
+            MarkVisible(i, n - j - 1, ref visibleFromRight);
         }
 
-        for (var j = 0; j < n; j++, guardedFromTop = false, guardedFromBottom = false)
+        for (var j = 0; j < n; j++, visibleFromTop = false, visibleFromBottom = false)
         for (var i = 0; i < m; i++)
         {
-            MarkVisible(i,         j, ref guardedFromTop);
-            MarkVisible(m - i - 1, j, ref guardedFromBottom);
+            MarkVisible(i,         j, ref visibleFromTop);
+            MarkVisible(m - i - 1, j, ref visibleFromBottom);
         }
 
         return result;
