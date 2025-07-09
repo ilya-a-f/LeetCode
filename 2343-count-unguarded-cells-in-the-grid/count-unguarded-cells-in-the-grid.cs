@@ -4,7 +4,7 @@ public class Solution
     {
         var guarded = 0;
         var grid = new char[m, n];
-        Array.ForEach(walls, w => grid[w[0], w[1]] = 'W');
+        Array.ForEach(walls,  w => grid[w[0], w[1]] = 'W');
         Array.ForEach(guards, g => grid[g[0], g[1]] = 'G');
 
         for (var i = 0; i < m; i++)
