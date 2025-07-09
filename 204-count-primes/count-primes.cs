@@ -5,21 +5,21 @@ public class Solution
 
     static Solution()
     {
-        var prime = new BitArray(MaxN + 1);
+        var prime = new BitArray((MaxN + 1) / 2);
         var sqrt = Math.Sqrt(MaxN);
         prime.SetAll(true);
         primes.Add(2);
 
         for (var i = 3; i <= MaxN; i += 2)
         {
-            if (prime[i])
+            if (prime[i / 2])
                 primes.Add(i);
 
-            if (!prime[i] || i > sqrt)
+            if (!prime[i / 2] || i > sqrt)
                 continue;
 
             for (var j = i * i; j < MaxN; j += 2 * i)
-                prime[j] = false;
+                prime[j / 2] = false;
         }
     }
 
