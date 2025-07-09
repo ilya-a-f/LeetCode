@@ -1,11 +1,13 @@
 public class Solution
 {
+    enum Cell { Unguarded = 0, Guarded, Wall, Guard }
+
     public int CountUnguarded(int m, int n, int[][] guards, int[][] walls)
     {
         var guarded = 0;
-        var grid = new char[m, n];
-        Array.ForEach(walls,  w => grid[w[0], w[1]] = 'W');
-        Array.ForEach(guards, g => grid[g[0], g[1]] = 'G');
+        var grid = new Cell[m, n];
+        Array.ForEach(walls,  w => grid[w[0], w[1]] = Cell.Wall);
+        Array.ForEach(guards, g => grid[g[0], g[1]] = Cell.Guard);
 
         for (var i = 0; i < m; i++)
         {
@@ -37,17 +39,17 @@ public class Solution
 
         int MarkGuarded(int row, int col, ref bool visible)
         {
-            if (grid[row, col] == '\0' && visible)
+            if (grid[row, col] == Cell.Unguarded && visible)
             {
-                grid[row, col] = '+';
+                grid[row, col] = Cell.Guarded;
                 return 1;
             }
 
-            if (grid[row, col] == 'W')
-                visible = false;
-
-            if (grid[row, col] == 'G')
+            if (grid[row, col] == Cell.Guard)
                 visible = true;
+
+            if (grid[row, col] == Cell.Wall)
+                visible = false;
 
             return 0;
         }
