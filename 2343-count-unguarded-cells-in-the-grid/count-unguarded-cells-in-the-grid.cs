@@ -2,8 +2,8 @@ public class Solution
 {
     public int CountUnguarded(int m, int n, int[][] guards, int[][] walls)
     {
-        var result = 0;
-        var guarded = Init();
+        var guarded = 0;
+        var grid = InitGrid();
 
         for (var i = 0; i < m; i++)
         {
@@ -13,8 +13,8 @@ public class Solution
             for (var j = 0; j < n; j++)
             {
                 var k = n - j - 1;
-                MarkVisible(i, j, ref visibleFromLeft);
-                MarkVisible(i, k, ref visibleFromRight);
+                guarded += CheckGuarded(i, j, ref visibleFromLeft);
+                guarded += CheckGuarded(i, k, ref visibleFromRight);
             }
         }
 
@@ -26,45 +26,47 @@ public class Solution
             for (var i = 0; i < m; i++)
             {
                 var k = m - i - 1;
-                MarkVisible(i, j, ref visibleFromTop);
-                MarkVisible(k, j, ref visibleFromBottom);
+                guarded += CheckGuarded(i, j, ref visibleFromTop);
+                guarded += CheckGuarded(k, j, ref visibleFromBottom);
             }
         }
 
-        return m * n - guards.Length - walls.Length - result;
+        return m * n - guards.Length - walls.Length - guarded;
 
-        void MarkVisible(int row, int col, ref bool visible)
+        int CheckGuarded(int row, int col, ref bool visible)
         {
-            if (guarded[row, col] == 'G')
+            if (grid[row, col] == 'G')
                 visible = true;
-            else if (guarded[row, col] == 'W')
+            else if (grid[row, col] == 'W')
                 visible = false;
-            else if (visible && guarded[row, col] != '+')
+            else if (visible && grid[row, col] != '+')
             {
-                guarded[row, col] = '+';
-                result += 1;
+                grid[row, col] = '+';
+                return 1;
             }
+
+            return 0;
         }
 
-        char[,] Init()
+        char[,] InitGrid()
         {
-            var guarded = new char[m, n];
+            var grid = new char[m, n];
 
             foreach (var guard in guards)
             {
                 var row = guard[0];
                 var col = guard[1];
-                guarded[row, col] = 'G';
+                grid[row, col] = 'G';
             }
 
             foreach (var wall in walls)
             {
                 var row = wall[0];
                 var col = wall[1];
-                guarded[row, col] = 'W';
+                grid[row, col] = 'W';
             }
 
-            return guarded;
+            return grid;
         }
     }
 }
