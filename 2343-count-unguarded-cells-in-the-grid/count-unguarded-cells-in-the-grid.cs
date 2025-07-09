@@ -1,6 +1,6 @@
 public class Solution
 {
-    enum Cell { Unguarded = 0, Guarded, Wall, Guard }
+    enum Cell { Unguarded = 0, Wall, Guard, Guarded }
 
     public int CountUnguarded(int m, int n, int[][] guards, int[][] walls)
     {
