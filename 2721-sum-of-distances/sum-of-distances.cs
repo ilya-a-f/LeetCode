@@ -12,8 +12,10 @@ public class Solution
             var (sumL, cntL) = dictL.GetValueOrDefault(nums[i]);
             result[i] += i * cntL - sumL;
             dictL[nums[i]] = (sumL + i, cntL + 1);
+        }
 
-            var j = n - i - 1;
+        for (var j = n - 1; j >= 0; j--)
+        {
             var (sumR, cntR) = dictR.GetValueOrDefault(nums[j]);
             result[j] += sumR - j * cntR;
             dictR[nums[j]] = (sumR + j, cntR + 1);
