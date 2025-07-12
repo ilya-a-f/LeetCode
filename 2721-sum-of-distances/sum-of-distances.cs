@@ -1,24 +1,38 @@
 public class Solution
 {
+    record Item
+    {
+        public long Sum { get; set; }
+        public long Cnt { get; set; }
+    }
+
     public long[] Distance(int[] nums)
     {
         var n = nums.Length;
         var result = new long[n];
-        var dictL = new Dictionary<int, (long, long)>();
-        var dictR = new Dictionary<int, (long, long)>();
+        var dict = new Dictionary<int, Item>();
+        var dictR = new Dictionary<int, Item>();
 
         for (var i = 0; i < n; i++)
         {
-            var (sumL, cntL) = dictL.GetValueOrDefault(nums[i]);
-            result[i] += i * cntL - sumL;
-            dictL[nums[i]] = (sumL + i, cntL + 1);
+            if (!dict.TryGetValue(nums[i], out var itemL))
+                dict[nums[i]] = itemL = new();
+
+            result[i] += i * itemL.Cnt - itemL.Sum;
+            itemL.Sum += i;
+            itemL.Cnt += 1;
         }
+
+        dict.Clear();
 
         for (var j = n - 1; j >= 0; j--)
         {
-            var (sumR, cntR) = dictR.GetValueOrDefault(nums[j]);
-            result[j] += sumR - j * cntR;
-            dictR[nums[j]] = (sumR + j, cntR + 1);
+            if (!dict.TryGetValue(nums[j], out var itemR))
+                dict[nums[j]] = itemR = new();
+
+            result[j] += itemR.Sum - j * itemR.Cnt;
+            itemR.Sum += j;
+            itemR.Cnt += 1;
         }
 
         return result;
