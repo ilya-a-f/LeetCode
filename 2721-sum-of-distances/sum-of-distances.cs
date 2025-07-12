@@ -2,8 +2,8 @@ public class Solution
 {
     record Item
     {
-        public long IndexSum { get; set; }
         public long Count { get; set; }
+        public long Total { get; set; }
     }
 
     public long[] Distance(int[] nums)
@@ -27,9 +27,9 @@ public class Solution
             if (!dict.TryGetValue(nums[index], out var item))
                 dict[nums[index]] = item = new();
 
-            var val = index * item.Count - item.IndexSum;
+            var val = index * item.Count - item.Total;
             result[index] += Math.Abs(val);
-            item.IndexSum += index;
+            item.Total += index;
             item.Count += 1;
         }
     }
