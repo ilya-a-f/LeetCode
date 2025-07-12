@@ -16,13 +16,13 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var j = n - i - 1;
-            DistanceToIndex(i, dictL);
-            DistanceToIndex(j, dictR);
+            CalcDistToIndex(i, dictL);
+            CalcDistToIndex(j, dictR);
         }
 
         return result;
 
-        void DistanceToIndex(int index, Dictionary<int, Item> dict)
+        void CalcDistToIndex(int index, Dictionary<int, Item> dict)
         {
             if (!dict.TryGetValue(nums[index], out var item))
                 dict[nums[index]] = item = new();
