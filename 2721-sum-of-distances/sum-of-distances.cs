@@ -2,8 +2,8 @@ public class Solution
 {
     record Item
     {
-        public long Sum { get; set; }
-        public long Cnt { get; set; }
+        public long IndexSum { get; set; }
+        public long Count { get; set; }
     }
 
     public long[] Distance(int[] nums)
@@ -16,20 +16,21 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var j = n - i - 1;
-            AddIndex(dictL, i);
-            AddIndex(dictR, j);
+            DistanceToIndex(i, dictL);
+            DistanceToIndex(j, dictR);
         }
 
         return result;
 
-        void AddIndex(Dictionary<int, Item> dict, int index)
+        void DistanceToIndex(int index, Dictionary<int, Item> dict)
         {
             if (!dict.TryGetValue(nums[index], out var item))
                 dict[nums[index]] = item = new();
 
-            result[index] += Math.Abs(item.Sum - index * item.Cnt);
-            item.Sum += index;
-            item.Cnt += 1;
+            var val = index * item.Count - item.IndexSum;
+            result[index] += Math.Abs(val);
+            item.IndexSum += index;
+            item.Count += 1;
         }
     }
 }
