@@ -16,22 +16,20 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var j = n - i - 1;
-
-            if (!dictL.TryGetValue(nums[i], out var itemL))
-                dictL[nums[i]] = itemL = new();
-
-            result[i] += i * itemL.Cnt - itemL.Sum;
-            itemL.Sum += i;
-            itemL.Cnt += 1;
-
-            if (!dictR.TryGetValue(nums[j], out var itemR))
-                dictR[nums[j]] = itemR = new();
-
-            result[j] += itemR.Sum - j * itemR.Cnt;
-            itemR.Sum += j;
-            itemR.Cnt += 1;
+            AddIndex(dictL, i);
+            AddIndex(dictR, j);
         }
 
         return result;
+
+        void AddIndex(Dictionary<int, Item> dict, int index)
+        {
+            if (!dict.TryGetValue(nums[index], out var item))
+                dict[nums[index]] = item = new();
+
+            result[index] += Math.Abs(item.Sum - index * item.Cnt);
+            item.Sum += index;
+            item.Cnt += 1;
+        }
     }
 }
