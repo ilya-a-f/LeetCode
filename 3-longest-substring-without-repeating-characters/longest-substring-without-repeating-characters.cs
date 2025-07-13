@@ -2,18 +2,16 @@ public class Solution
 {
     public int LengthOfLongestSubstring(string s)
     {
-        var left = 0;
-        var right = 0;
         var result = 0;
         var current = new HashSet<char>();
 
-        while (right < s.Length)
+        for (int beg = 0, end = 0; end < s.Length; end++)
         {
-            while (current.Contains(s[right]))
-                current.Remove(s[left++]);
+            while (current.Contains(s[end]))
+                current.Remove(s[beg++]);
 
-            current.Add(s[right++]);
-            result = Math.Max(result, right - left);
+            result = Math.Max(result, end - beg + 1);
+            current.Add(s[end]);
         }
 
         return result;
