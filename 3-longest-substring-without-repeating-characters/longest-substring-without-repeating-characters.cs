@@ -7,11 +7,10 @@ public class Solution
 
         for (int beg = 0, end = 0; end < s.Length; end++)
         {
-            while (current.Contains(s[end]))
+            while (!current.Add(s[end]))
                 current.Remove(s[beg++]);
 
             result = Math.Max(result, end - beg + 1);
-            current.Add(s[end]);
         }
 
         return result;
