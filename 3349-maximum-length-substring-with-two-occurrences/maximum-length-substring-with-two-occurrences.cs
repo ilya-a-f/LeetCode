@@ -7,10 +7,10 @@ public class Solution
 
         for (int beg = 0, end = 0; end < s.Length; end++)
         {
-            chars[s[end]] += 1;
+            chars[s[end]]++;
 
             while (chars[s[end]] > 2)
-                chars[s[beg++]] -= 1;
+                chars[s[beg++]]--;
 
             result = Math.Max(result, end - beg + 1);
         }
