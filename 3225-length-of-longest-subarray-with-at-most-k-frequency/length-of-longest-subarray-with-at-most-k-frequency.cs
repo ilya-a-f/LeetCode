@@ -11,7 +11,10 @@ public class Solution
             freq[num] = freq.GetValueOrDefault(num) + 1;
 
             for (; freq[num] > k; beg++)
-                freq[nums[beg]] -= 1;
+            {
+                if (--freq[nums[beg]] == 0)
+                    freq.Remove(nums[beg]);
+            }
 
             result = Math.Max(result, end - beg + 1);
         }
