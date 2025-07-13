@@ -8,11 +8,11 @@ public class Solution
 
         foreach (var trainer in trainers)
         {
-            if (players[p] <= trainer)
-                p += 1;
-
             if (p == players.Length)
                 break;
+
+            if (players[p] <= trainer)
+                p += 1;
         }
 
         return p;
