@@ -6,13 +6,11 @@ public class Solution
         Array.Sort(players);
         Array.Sort(trainers);
 
-        for (int p = 0, t = 0; p < players.Length && t < trainers.Length; t++)
+        foreach (var trainer in trainers)
         {
-            if (players[p] <= trainers[t])
-            {
+            if (result < players.Length &&
+                players[result] <= trainer)
                 result += 1;
-                p += 1;
-            }
         }
 
         return result;
