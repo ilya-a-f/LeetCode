@@ -2,7 +2,7 @@ public class Solution
 {
     public int MinCostToMoveChips(int[] position)
     {
-        var cnt = position.Count(int.IsEvenInteger);
-        return Math.Min(cnt, position.Length - cnt);
+        var even = position.Count(int.IsEvenInteger);
+        return Math.Min(even, position.Length - even);
     }
 }
