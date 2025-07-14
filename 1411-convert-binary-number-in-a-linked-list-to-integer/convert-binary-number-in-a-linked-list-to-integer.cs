@@ -4,11 +4,8 @@ public class Solution
     {
         var result = 0;
 
-        while (head is not null)
-        {
-            result = result << 1 | head.val;
-            head = head.next;
-        }
+        for (var n = head; n != null; n = n.next)
+            result = result << 1 | n.val;
 
         return result;
     }
