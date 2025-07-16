@@ -2,19 +2,17 @@ public class Solution
 {
     public int SubarraysWithKDistinct(int[] nums, int k)
     {
-        var result = 0;
-        var freq1 = new Dictionary<int, int>();
-        var freq2 = new Dictionary<int, int>();
         var beg1 = 0;
         var beg2 = 0;
+        var freq1 = new Dictionary<int, int>();
+        var freq2 = new Dictionary<int, int>();
+        var result = 0;
 
         for (var end = 0; end < nums.Length; end++)
         {
             var num = nums[end];
-            freq1.TryAdd(num, 0);
-            freq2.TryAdd(num, 0);
-            freq1[num] += 1;
-            freq2[num] += 1;
+            freq1[num] = freq1.GetValueOrDefault(num) + 1;
+            freq2[num] = freq2.GetValueOrDefault(num) + 1;
 
             while (freq1.Count > k)
             {
