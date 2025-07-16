@@ -2,13 +2,18 @@ public class Solution
 {
     public int MaximumLength(int[] nums)
     {
-        var (odd, even, alternating) = (0, 0, 0);
+        var odd = 0;
+        var even = 0;
+        var alternating = 0;
         var prevIsOdd = null as bool?;
 
         foreach (var num in nums)
         {
-            odd += int.IsOddInteger(num) ? 1 : 0;
-            even += int.IsEvenInteger(num) ? 1 : 0;
+            if (int.IsOddInteger(num))
+                odd += 1;
+            
+            if (int.IsEvenInteger(num))
+                even += 1;
 
             if (int.IsOddInteger(num) != prevIsOdd)
             {
