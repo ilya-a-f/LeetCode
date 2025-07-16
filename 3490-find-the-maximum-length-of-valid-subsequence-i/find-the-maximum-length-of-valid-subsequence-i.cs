@@ -3,7 +3,7 @@ public class Solution
     public int MaximumLength(int[] nums)
     {
         var (odd, even, alternating) = (0, 0, 0);
-        var prevIsOdd = !int.IsOddInteger(nums[0]);
+        var prevIsOdd = null as bool?;
 
         foreach (var num in nums)
         {
