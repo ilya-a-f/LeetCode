@@ -2,22 +2,21 @@ public class Solution
 {
     public int MaximumLength(int[] nums)
     {
-        var result = 0;
-        result = Math.Max(result, nums.Count(int.IsOddInteger));
-        result = Math.Max(result, nums.Count(int.IsEvenInteger));
-
-        var alter = 0;
-        int? prev = null;
+        var prevIsOdd = !int.IsOddInteger(nums[0]);
+        var (odd, even, alter) = (0, 0, 0);
 
         foreach (var num in nums)
         {
-            if (((num ^ prev) & 1) != 0)
+            odd += int.IsOddInteger(num) ? 1 : 0;
+            even += int.IsEvenInteger(num) ? 1 : 0;
+
+            if (int.IsOddInteger(num) != prevIsOdd)
             {
-                result = Math.Max(result, ++alter);
-                prev = num;
+                alter += 1;
+                prevIsOdd = int.IsOddInteger(num);
             }
         }
 
-        return result;
+        return new[] { odd, even, alter }.Max();
     }
 }
