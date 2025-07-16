@@ -2,8 +2,8 @@ public class Solution
 {
     public int MaximumLength(int[] nums)
     {
+        var (odd, even, alternating) = (0, 0, 0);
         var prevIsOdd = !int.IsOddInteger(nums[0]);
-        var (odd, even, alter) = (0, 0, 0);
 
         foreach (var num in nums)
         {
@@ -12,11 +12,11 @@ public class Solution
 
             if (int.IsOddInteger(num) != prevIsOdd)
             {
-                alter += 1;
                 prevIsOdd = int.IsOddInteger(num);
+                alternating += 1;
             }
         }
 
-        return new[] { odd, even, alter }.Max();
+        return new[] { odd, even, alternating }.Max();
     }
 }
