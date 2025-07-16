@@ -10,7 +10,7 @@ public class Solution
             while (!chars.Add(s[end]))
                 chars.Remove(s[beg++]);
 
-            result = Math.Max(result, end - beg + 1);
+            result = Math.Max(result, chars.Count);
         }
 
         return result;
