@@ -11,12 +11,10 @@ public class Solution
         {
             chars[s[end]] = chars.GetValueOrDefault(s[end]) + 1;
 
-            while (chars.Count > K)
+            for (; chars.Count > K; beg++)
             {
                 if (--chars[s[beg]] == 0)
                     chars.Remove(s[beg]);
-
-                beg += 1;
             }
 
             result = Math.Max(result, end - beg + 1);
