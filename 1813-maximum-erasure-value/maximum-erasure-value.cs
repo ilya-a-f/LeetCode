@@ -2,8 +2,7 @@ public class Solution
 {
     public int MaximumUniqueSubarray(int[] nums)
     {
-        var result = 0;
-        var current = 0;
+        var (result, current) = (0, 0);
         var unique = new HashSet<int>();
 
         for (int beg = 0, end = 0; end < nums.Length; end++)
