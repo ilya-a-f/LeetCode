@@ -18,7 +18,7 @@ public class Solution
             current += nums[end];
             result = Math.Max(result, current);
         }
-        
+
         return result;
     }
 }
