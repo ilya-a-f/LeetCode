@@ -6,23 +6,14 @@ public class Solution
 
         for (var start = 0; start < prices.Length; start++)
         {
-            var end = start + 1;
-            //Console.WriteLine($"start={start} end={end}");
+            var end = start;
 
-            for (; end < prices.Length; end++)
+            while (end + 1 < prices.Length && prices[end] - prices[end + 1] == 1)
             {
-                if (prices[start] - prices[end] == end - start)
-                {
-                    result += end - start;
-                    //Console.WriteLine(string.Join(",", prices[start..(end + 1)]));
-                }
-                else
-                {
-                    end -= 1;
-                    break;
-                }
+                result += end - start + 1;
+                end += 1;
             }
-            
+
             start = end;
         }
 
