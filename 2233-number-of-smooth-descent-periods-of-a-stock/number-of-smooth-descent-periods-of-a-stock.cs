@@ -2,19 +2,16 @@ public class Solution
 {
     public long GetDescentPeriods(int[] prices)
     {
-        var start = 0;
         var result = 0L;
 
-        while (start < prices.Length)
+        for (int beg = 0, end = 0; beg < prices.Length; beg = end)
         {
-            var len = 1;
+            while (end < prices.Length &&
+                prices[beg] - prices[end] == end - beg)
+                end++;
 
-            while (start + len < prices.Length &&
-                prices[start] - prices[start + len] == len)
-                len++;
-
+            var len = end - beg;
             result += 1L * len * (len + 1) / 2;
-            start += len;
         }
 
         return result;
