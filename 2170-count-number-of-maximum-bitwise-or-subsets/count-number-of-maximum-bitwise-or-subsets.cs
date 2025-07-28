@@ -18,8 +18,8 @@ public class Solution
             }
             else if (index != nums.Length)
             {
-                Search(index + 1, current | nums[index]);
                 Search(index + 1, current);
+                Search(index + 1, current | nums[index]);
             }
         }
     }
