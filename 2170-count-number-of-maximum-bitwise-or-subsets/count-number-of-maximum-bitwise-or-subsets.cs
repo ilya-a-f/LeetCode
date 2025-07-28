@@ -16,7 +16,7 @@ public class Solution
             if (current == maximum)
                 result += 1 << (nums.Length - index);
 
-            if (index == nums.Length || current == maximum)
+            if (current == maximum || index == nums.Length)
                 return;
 
             Search(index + 1, current | nums[index]);
