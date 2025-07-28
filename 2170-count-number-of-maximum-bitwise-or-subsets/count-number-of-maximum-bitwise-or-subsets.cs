@@ -8,18 +8,25 @@ public class Solution
         foreach (var num in nums)
             maximum |= num;
 
-        for (var i = 0; i < 1 << nums.Length; i++)
-        {
-            var or = 0;
-
-            for (var j = 0; j < nums.Length; j++)
-                if ((i & 1 << j) != 0)
-                    or |= nums[j];
-
-            if (or == maximum)
-                result += 1;
-        }
+        for (var i = 0; i < nums.Length; i++)
+            Search(i, current: 0);
 
         return result;
+
+        void Search(int index, int current)
+        {
+            if (index == nums.Length)
+            {
+                if (current == maximum)
+                    result += 1;
+
+                return;
+            }
+
+            current |= nums[index];
+
+            for (var i = index; i < nums.Length; i++)
+                Search(i + 1, current);
+        }
     }
 }
