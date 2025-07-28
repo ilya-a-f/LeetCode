@@ -2,12 +2,11 @@ public class Solution
 {
     public int CountMaxOrSubsets(int[] nums)
     {
-        var result = 0;
         var maximum = 0;
-
         foreach (var num in nums)
             maximum |= num;
 
+        var result = 0;
         Search(index: 0, current: 0);
         return result;
 
