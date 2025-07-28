@@ -13,11 +13,12 @@ public class Solution
 
         void Search(int index, int current)
         {
-            if (index == nums.Length)
-            {
-                if (current == maximum)
-                    result += 1;
+            if (index == nums.Length && current != maximum)
+                return;
 
+            if (current == maximum)
+            {
+                result += 1 << (nums.Length - index);
                 return;
             }
 
