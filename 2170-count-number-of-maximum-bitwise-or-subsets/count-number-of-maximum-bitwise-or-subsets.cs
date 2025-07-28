@@ -8,9 +8,7 @@ public class Solution
         foreach (var num in nums)
             maximum |= num;
 
-        for (var i = 0; i < nums.Length; i++)
-            Search(i, current: 0);
-
+        Search(index: 0, current: 0);
         return result;
 
         void Search(int index, int current)
@@ -23,10 +21,8 @@ public class Solution
                 return;
             }
 
-            current |= nums[index];
-
-            for (var i = index; i < nums.Length; i++)
-                Search(i + 1, current);
+            Search(index + 1, current | nums[index]);
+            Search(index + 1, current);
         }
     }
 }
