@@ -13,6 +13,6 @@ public class Solution
             dict[cards[i]] = i;
         }
 
-        return result != int.MaxValue ? result : -1;
+        return result == int.MaxValue ? -1 : result;
     }
 }
