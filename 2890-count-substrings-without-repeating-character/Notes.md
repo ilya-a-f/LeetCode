@@ -1,1 +1,1 @@
-<h2>count-substrings-without-repeating-character Notes</h2><hr>[ Time taken: 16 hrs 51 m 45 s ]
+<h2>count-substrings-without-repeating-character Notes</h2><hr>[ Time taken: 1 hr 13 m 27 s ]
