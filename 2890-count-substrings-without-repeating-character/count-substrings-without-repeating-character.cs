@@ -8,8 +8,8 @@ public class Solution
         for (int beg = 0, end = 0; end < s.Length; end++)
         {
             beg = Math.Max(beg, chars[s[end]]);
-            chars[s[end]] = end + 1;
             result += end - beg + 1;
+            chars[s[end]] = end + 1;
         }
 
         return result;
