@@ -2,25 +2,25 @@ public class Solution
 {
     public int[] CountServers(int n, int[][] logs, int x, int[] queries)
     {
-        Array.Sort(logs, (a, b) => a[1].CompareTo(b[1]));
+        var requests = logs.OrderBy(l => l[1]).ToArray();
         var activeServers = new Dictionary<int, int>();
         var result = new int[queries.Length];
-        var (begLog, endLog) = (0, 0);
+        var (start, end) = (0, 0);
 
-        foreach (var (i, time) in queries.Index().OrderBy(i => i.Item))
+        foreach (var (i, query) in queries.Index().OrderBy(i => i.Item))
         {
             // add new requests
-            while (endLog < logs.Length && logs[endLog][1] <= time)
+            while (start < requests.Length && requests[start][1] <= query)
             {
-                var server = logs[endLog++][0];
+                var server = requests[start++][0];
                 activeServers.TryAdd(server, 0);
                 activeServers[server] += 1;
             }
 
             // remove old requests
-            while (begLog < logs.Length && logs[begLog][1] < time - x)
+            while (end < requests.Length && requests[end][1] < query - x)
             {
-                var server = logs[begLog++][0];
+                var server = requests[end++][0];
                 if (--activeServers[server] == 0)
                     activeServers.Remove(server);
             }
