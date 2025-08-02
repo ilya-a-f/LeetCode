@@ -3,36 +3,32 @@ public class Solution
     public int[] CountServers(int n, int[][] logs, int x, int[] queries)
     {
         var keys = Enumerable.Range(0, queries.Length).ToArray();
-        var requests = new PriorityQueue<int, int>();
-        var active = new PriorityQueue<int, int>();
         var servers = new Dictionary<int, int>();
-        var result = new int[queries.Length];
+        var (begLog, endLog) = (0, 0);
 
-        requests.EnqueueRange(logs.Select(l => (l[0], l[1])));
+        Array.Sort(logs, (a, b) => a[1] - b[1]);
         Array.Sort(queries, keys);
 
-        for (var i = 0; i < queries.Length; i++)
+        var result = Array.ConvertAll(queries, time =>
         {
-            var begTime = queries[i] - x;
-            var endTime = queries[i];
-
-            while (requests.TryPeek(out _, out var time) && time <= endTime)
+            // add new requests
+            while (endLog < logs.Length && logs[endLog][1] <= time)
             {
-                var server = requests.Dequeue();
+                var server = logs[endLog++][0];
                 servers.TryAdd(server, 0);
                 servers[server] += 1;
-                active.Enqueue(server, time);
             }
 
-            while (active.TryPeek(out _, out var time) && time < begTime)
+            // remove old requests
+            while (begLog < logs.Length && logs[begLog][1] < time - x)
             {
-                var server = active.Dequeue();
+                var server = logs[begLog++][0];
                 if (--servers[server] == 0)
                     servers.Remove(server);
             }
 
-            result[i] = n - servers.Count;
-        }
+            return n - servers.Count;
+        });
 
         Array.Sort(keys, result);
         return result;
