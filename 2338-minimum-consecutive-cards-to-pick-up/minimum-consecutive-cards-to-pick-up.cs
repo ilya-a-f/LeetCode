@@ -3,19 +3,16 @@ public class Solution
     public int MinimumCardPickup(int[] cards)
     {
         var result = int.MaxValue;
-        var dict = new HashSet<int>();
+        var dict = new Dictionary<int, int>();
 
-        for (int beg = 0, end = 0; end < cards.Length; end++)
+        for (var i = 0; i < cards.Length; i++)
         {
-            if (!dict.Add(cards[end]))
-            {
-                while (!dict.Add(cards[end]))
-                    dict.Remove(cards[beg++]);
+            if (dict.TryGetValue(cards[i], out var j))
+                result = Math.Min(result, i - j + 1);
 
-                result = Math.Min(result, dict.Count + 1);
-            }
+            dict[cards[i]] = i;
         }
 
-        return result > cards.Length ? -1 : result;
+        return result != int.MaxValue ? result : -1;
     }
 }
