@@ -10,7 +10,7 @@ public class Solution
             while (!chars.Add(s[end]))
                 chars.Remove(s[beg++]);
 
-            result += end - beg + 1;
+            result += chars.Count;
         }
 
         return result;
