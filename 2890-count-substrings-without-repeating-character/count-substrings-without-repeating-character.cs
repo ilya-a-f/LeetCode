@@ -7,8 +7,9 @@ public class Solution
 
         for (int beg = 0, end = 0; end < s.Length; end++)
         {
-            var pre = chars.GetValueOrDefault(s[end]);
-            beg = Math.Max(beg, pre);
+            if (chars.TryGetValue(s[end], out var pre) && pre > beg)
+                beg = pre;
+
             result += end - beg + 1;
             chars[s[end]] = end + 1;
         }
