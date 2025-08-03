@@ -10,7 +10,7 @@ public class Solution
         {
             // expand window
             top.Add(nums[i]);
-            if (top.Count > k / 2)
+            if (top.Total > k / 2)
             {
                 var min = top.Min;
                 top.Remove(min);
@@ -44,39 +44,48 @@ public class Solution
 
         public int Min { get; private set; }
         public int Max { get; private set; }
-        public int Count { get; private set; }
+        public int Total { get; private set; }
 
-        public void Add(int val)
+        public bool Add(int val)
         {
-            if (!dict.TryAdd(val, 1))
-                dict[val] += 1;
+            if (dict.TryGetValue(val, out var count))
+            {
+                Total += 1;
+                dict[val] = ++count;
+                return false;
+            }
             else
+            {
+                Total += 1;
+                dict[val] = 1;
                 set.Add(val);
-
-            Count += 1;
-            Max = set.Max;
-            Min = set.Min;
+                Max = set.Max;
+                Min = set.Min;
+                return true;
+            }
         }
 
         public bool Remove(int val)
         {
             if (!dict.TryGetValue(val, out var count))
-                return false;
-
-            if (--count != 0)
             {
+                return false;
+            }
+            else if (--count != 0)
+            {
+                Total -= 1;
                 dict[val] = count;
+                return true;
             }
             else
             {
+                Total -= 1;
                 dict.Remove(val);
                 set.Remove(val);
+                Max = set.Max;
+                Min = set.Min;
+                return true;
             }
-
-            Count -= 1;
-            Max = set.Max;
-            Min = set.Min;
-            return true;
         }
     }
 }
