@@ -2,41 +2,25 @@ public class Solution
 {
     public bool IsTrionic(int[] nums)
     {
-        var index = 1;
-        return
-            EatIncreasing(ref index) &&
-            EatDecreasing(ref index) &&
-            EatIncreasing(ref index) &&
-            index == nums.Length;
+        var p = EatIncreasing(0);
+        var q = EatDecreasing(p);
+        var n = EatIncreasing(q);
+        return 0 < p && p < q && q < n && n + 1 == nums.Length;
 
-        bool EatIncreasing(ref int index)
+        int EatIncreasing(int i)
         {
-            var ate = false;
-
-            for (; index < nums.Length; index++)
-            {
-                if (nums[index] > nums[index - 1])
-                    ate = true;
-                else
-                    break;
-            }
-
-            return ate;
+            while (i + 1 < nums.Length && nums[i + 1] > nums[i])
+                i += 1;
+            
+            return i;
         }
 
-        bool EatDecreasing(ref int index)
+        int EatDecreasing(int i)
         {
-            var ate = false;
+            while (i + 1 < nums.Length && nums[i + 1] < nums[i])
+                i += 1;
 
-            for (; index < nums.Length; index++)
-            {
-                if (nums[index] < nums[index - 1])
-                    ate = true;
-                else
-                    break;
-            }
-
-            return ate;
+            return i;
         }
     }
 }
