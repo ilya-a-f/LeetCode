@@ -3,8 +3,8 @@ public class Solution
     public double[] MedianSlidingWindow(int[] nums, int k)
     {
         var result = new double[nums.Length - k + 1];
-        var top = new Reservoir();
-        var bot = new Reservoir();
+        var top = new MultiSet();
+        var bot = new MultiSet();
 
         for (var i = 0; i < nums.Length; i++)
         {
@@ -36,55 +36,55 @@ public class Solution
 
         return result;
     }
+}
 
-    public class Reservoir
+public class MultiSet
+{
+    int? min, max;
+    SortedSet<int> set = new();
+    Dictionary<int, int> dict = new();
+
+    public int Min => min ??= (Total > 0 ? set.Min : throw new Exception("Error"));
+    public int Max => max ??= (Total > 0 ? set.Max : throw new Exception("Error"));
+    public int Total { get; private set; }
+
+    public bool Add(int val)
     {
-        int? min, max;
-        SortedSet<int> set = new();
-        Dictionary<int, int> dict = new();
-
-        public int Min => min ??= set.Min;
-        public int Max => max ??= set.Max;
-        public int Total { get; private set; }
-
-        public bool Add(int val)
+        if (dict.TryGetValue(val, out var count))
         {
-            if (dict.TryGetValue(val, out var count))
-            {
-                Total += 1;
-                dict[val] = ++count;
-                return false;
-            }
-            else
-            {
-                Total += 1;
-                set.Add(val);
-                dict[val] = 1;
-                max = min = null;
-                return true;
-            }
+            Total += 1;
+            dict[val] = ++count;
+            return false;
         }
-
-        public bool Remove(int val)
+        else
         {
-            if (!dict.TryGetValue(val, out var count))
-            {
-                return false;
-            }
-            else if (count > 1)
-            {
-                Total -= 1;
-                dict[val] = --count;
-                return true;
-            }
-            else
-            {
-                Total -= 1;
-                set.Remove(val);
-                dict.Remove(val);
-                max = min = null;
-                return true;
-            }
+            Total += 1;
+            set.Add(val);
+            dict[val] = 1;
+            max = min = null;
+            return true;
+        }
+    }
+
+    public bool Remove(int val)
+    {
+        if (!dict.TryGetValue(val, out var count))
+        {
+            return false;
+        }
+        else if (count > 1)
+        {
+            Total -= 1;
+            dict[val] = --count;
+            return true;
+        }
+        else
+        {
+            Total -= 1;
+            set.Remove(val);
+            dict.Remove(val);
+            max = min = null;
+            return true;
         }
     }
 }
