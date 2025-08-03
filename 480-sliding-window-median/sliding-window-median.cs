@@ -42,6 +42,7 @@ public class Solution
         int? min, max;
         SortedSet<int> set = new();
         Dictionary<int, int> dict = new();
+
         public int Min => min ??= set.Min;
         public int Max => max ??= set.Max;
         public int Total { get; private set; }
