@@ -17,7 +17,7 @@ public class MedianFinder
         if (top.Count > bot.Count)
             return top.Min;
         else
-            return bot.Max / 2d + top.Min / 2d;        
+            return bot.Max / 2d + top.Min / 2d;
     }
 }
 
