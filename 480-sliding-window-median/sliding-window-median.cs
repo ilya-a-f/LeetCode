@@ -16,20 +16,12 @@ public class Solution
                 bot.Add(min);
             }
 
-/*
-            Console.WriteLine($"i={i}");
-            Console.WriteLine($"top={top}");
-            Console.WriteLine($"bot={bot}");
-            */
-
             if (i - k + 1 >= 0)
             {
-                var med = GetMedian();
+                var med = int.IsEvenInteger(k) ? (top.Min + bot.Max) / 2 : bot.Max;
                 result.Add(med);
 
                 var remove = nums[i - k + 1];
-
-                //Console.WriteLine($"median={med} remove={remove}");
 
                 if (remove <= med)
                     bot.Remove(remove);
@@ -41,13 +33,9 @@ public class Solution
                     top.Add(max);
                 }
             }
-
-            //Console.WriteLine();
         }
 
         return result.ToArray();
-
-        double GetMedian() => int.IsEvenInteger(k) ? (top.Min + bot.Max) / 2 : bot.Max;
     }
 
     public class Reservoir
@@ -56,11 +44,8 @@ public class Solution
         Dictionary<double, int> dict = new();
 
         public int Count { get; private set; }
-        public double Max => set.Count > 0 ? set.Max : double.MaxValue;
-        public double Min => set.Count > 0 ? set.Min : double.MinValue;
-
-        //public override string ToString() =>
-          //  string.Join(", ", set.SelectMany(v => Enumerable.Repeat(v, dict[v])));
+        public double Max => set.Max;
+        public double Min => set.Min;
 
         public void Add(double val)
         {
