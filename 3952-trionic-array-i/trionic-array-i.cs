@@ -9,32 +9,34 @@ public class Solution
             EatIncreasing(ref index) &&
             index == nums.Length;
 
-        bool EatIncreasing(ref int start)
+        bool EatIncreasing(ref int index)
         {
-            var len = 0;
+            var ate = false;
 
-            for (; start + len < nums.Length; len++)
+            for (; index < nums.Length; index++)
             {
-                if (nums[start + len] <= nums[start + len - 1])
+                if (nums[index] > nums[index - 1])
+                    ate = true;
+                else
                     break;
             }
 
-            index += len;
-            return len != 0;
+            return ate;
         }
 
-        bool EatDecreasing(ref int start)
+        bool EatDecreasing(ref int index)
         {
-            var len = 0;
+            var ate = false;
 
-            for (; start + len < nums.Length; len++)
+            for (; index < nums.Length; index++)
             {
-                if (nums[start + len] >= nums[start + len - 1])
+                if (nums[index] < nums[index - 1])
+                    ate = true;
+                else
                     break;
             }
 
-            index += len;
-            return len != 0;
+            return ate;
         }
     }
 }
