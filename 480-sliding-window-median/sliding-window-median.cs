@@ -42,8 +42,8 @@ public class Solution
         SortedSet<int> set = new();
         Dictionary<int, int> dict = new();
 
-        public int Max { get; private set; }
         public int Min { get; private set; }
+        public int Max { get; private set; }
         public int Count { get; private set; }
 
         public void Add(int val)
@@ -60,10 +60,14 @@ public class Solution
 
         public bool Remove(int val)
         {
-            if (!dict.ContainsKey(val))
+            if (!dict.TryGetValue(val, out var count))
                 return false;
 
-            if (--dict[val] == 0)
+            if (--count != 0)
+            {
+                dict[val] = count;
+            }
+            else
             {
                 dict.Remove(val);
                 set.Remove(val);
