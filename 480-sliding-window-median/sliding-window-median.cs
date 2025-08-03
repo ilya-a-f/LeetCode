@@ -39,10 +39,9 @@ public class Solution
 
     public class Reservoir
     {
+        int? min, max;
         SortedSet<int> set = new();
         Dictionary<int, int> dict = new();
-        int? min, max;
-
         public int Min => min ??= set.Min;
         public int Max => max ??= set.Max;
         public int Total { get; private set; }
@@ -58,8 +57,8 @@ public class Solution
             else
             {
                 Total += 1;
-                dict[val] = 1;
                 set.Add(val);
+                dict[val] = 1;
                 max = min = null;
                 return true;
             }
@@ -71,10 +70,10 @@ public class Solution
             {
                 return false;
             }
-            else if (--count != 0)
+            else if (count > 1)
             {
                 Total -= 1;
-                dict[val] = count;
+                dict[val] = --count;
                 return true;
             }
             else
