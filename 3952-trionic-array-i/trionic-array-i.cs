@@ -2,10 +2,12 @@ public class Solution
 {
     public bool IsTrionic(int[] nums)
     {
+        var n = nums.Length;
         var p = EatIncreasing(0);
         var q = EatDecreasing(p);
-        var n = EatIncreasing(q);
-        return 0 < p && p < q && q < n && n + 1 == nums.Length;
+        var r = EatIncreasing(q);
+
+        return 0 < p && p < q && q < n - 1 && r == nums.Length - 1;
 
         int EatIncreasing(int i)
         {
