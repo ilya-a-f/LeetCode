@@ -18,7 +18,7 @@ public class Solution
 
             if (i - k + 1 >= 0)
             {
-                var med = int.IsEvenInteger(k) ? (top.Min + bot.Max) / 2 : bot.Max;
+                var med = int.IsEvenInteger(k) ? (1d * top.Min + bot.Max) / 2 : bot.Max;
                 res.Add(med);
 
                 var remove = nums[i - k + 1];
@@ -40,14 +40,14 @@ public class Solution
 
     public class Reservoir
     {
-        SortedSet<double> set = new();
-        Dictionary<double, int> dict = new();
+        SortedSet<int> set = new();
+        Dictionary<int, int> dict = new();
 
-        public int  Count { get; private set; }
-        public double Max { get; private set; }
-        public double Min { get; private set; }
+        public int Count { get; private set; }
+        public int Max { get; private set; }
+        public int Min { get; private set; }
 
-        public void Add(double val)
+        public void Add(int val)
         {
             if (!dict.TryAdd(val, 1))
                 dict[val] += 1;
@@ -59,7 +59,7 @@ public class Solution
             Count += 1;
         }
 
-        public void Remove(double val)
+        public void Remove(int val)
         {
             if (--dict[val] == 0)
             {
