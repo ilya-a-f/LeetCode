@@ -44,8 +44,8 @@ public class MultiSet
     SortedSet<int> set = new();
     Dictionary<int, int> dict = new();
 
-    public int Min => min ??= (Total > 0 ? set.Min : throw new Exception("Error"));
-    public int Max => max ??= (Total > 0 ? set.Max : throw new Exception("Error"));
+    public int Min => min ??= set.Min;
+    public int Max => max ??= set.Max;
     public int Total { get; private set; }
 
     public bool Add(int val)
