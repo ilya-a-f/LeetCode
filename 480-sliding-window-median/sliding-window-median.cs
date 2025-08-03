@@ -41,9 +41,10 @@ public class Solution
     {
         SortedSet<int> set = new();
         Dictionary<int, int> dict = new();
+        int? min, max;
 
-        public int Min { get; private set; }
-        public int Max { get; private set; }
+        public int Min => min ??= set.Min;
+        public int Max => max ??= set.Max;
         public int Total { get; private set; }
 
         public bool Add(int val)
@@ -59,8 +60,7 @@ public class Solution
                 Total += 1;
                 dict[val] = 1;
                 set.Add(val);
-                Max = set.Max;
-                Min = set.Min;
+                max = min = null;
                 return true;
             }
         }
@@ -80,10 +80,9 @@ public class Solution
             else
             {
                 Total -= 1;
-                dict.Remove(val);
                 set.Remove(val);
-                Max = set.Max;
-                Min = set.Min;
+                dict.Remove(val);
+                max = min = null;
                 return true;
             }
         }
