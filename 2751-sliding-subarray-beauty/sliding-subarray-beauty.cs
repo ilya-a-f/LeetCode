@@ -8,7 +8,10 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             if (int.IsNegative(nums[i]))
-                window[nums[i]] = window.GetValueOrDefault(nums[i]) + 1;
+            {
+                window.TryAdd(nums[i], 0);
+                window[nums[i]] += 1;
+            }
 
             if (i >= k && int.IsNegative(nums[i - k]))
                 window[nums[i - k]] -= 1;
