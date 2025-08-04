@@ -10,10 +10,10 @@ public class Solution
             if (int.IsNegative(nums[i]))
                 ExpandWindow(nums[i]);
 
-            if (i >= k && int.IsNegative(nums[i - k]))
+            if (i - k >= 0 && int.IsNegative(nums[i - k]))
                 ShrinkWindow(nums[i - k]);
 
-            if (i >= k - 1)
+            if (i - k + 1 >= 0)
                 result[i - k + 1] = GetResult();
         }
 
