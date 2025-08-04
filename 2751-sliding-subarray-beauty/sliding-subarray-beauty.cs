@@ -2,51 +2,63 @@ public class Solution
 {
     public int[] GetSubarrayBeauty(int[] nums, int k, int x)
     {
+        var window = new Window(x);
         var result = new int[nums.Length - k + 1];
-        var window = new SortedList<int, int>();
-        var windowTotal = 0;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (int.IsNegative(nums[i]))
-                ExpandWindow(nums[i]);
+            window.Expand(nums[i]);
 
-            if (i - k >= 0 && int.IsNegative(nums[i - k]))
-                ShrinkWindow(nums[i - k]);
+            if (i - k >= 0)
+                window.Shrink(nums[i - k]);
 
-            if (i - k + 1 >= 0 && windowTotal >= x)
-                result[i - k + 1] = GetResult();
+            if (i - k + 1 >= 0)
+                result[i - k + 1] = window.GetBeauty();
         }
 
         return result;
+    }
+}
 
-        void ExpandWindow(int num)
+public class Window(int x)
+{
+    int windowCount = 0;
+    SortedList<int, int> sorted = new();
+
+    public void Expand(int num)
+    {
+        if (int.IsNegative(num))
         {
-            windowTotal += 1;
-            var index = window.IndexOfKey(num);
+            windowCount += 1;
+            var index = sorted.IndexOfKey(num);
             if (index >= 0)
-                window[num] += 1;
+                sorted[num] += 1;
             else
-                window[num] = 1;
+                sorted[num] = 1;
         }
+    }
 
-        void ShrinkWindow(int num)
+    public void Shrink(int num)
+    {
+        if (int.IsNegative(num))
         {
-            windowTotal -= 1;
-            window[num] -= 1;
+            windowCount -= 1;
+            sorted[num] -= 1;
         }
+    }
 
-        int GetResult()
+    public int GetBeauty()
+    {
+        if (windowCount < x)
+            return 0;
+
+        for (int i = 0, count = 0; i < sorted.Count; i++)
         {
-            var count = 0;
-            for (var index = 0; index < window.Count; index++)
-            {
-                count += window.GetValueAtIndex(index);
-                if (count >= x)
-                    return window.GetKeyAtIndex(index);
-            }
-
-            throw new Exception();
+            count += sorted.GetValueAtIndex(i);
+            if (count >= x)
+                return sorted.GetKeyAtIndex(i);
         }
+
+        throw new Exception("Unreachable code");
     }
 }
