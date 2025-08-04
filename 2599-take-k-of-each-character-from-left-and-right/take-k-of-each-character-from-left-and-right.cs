@@ -9,19 +9,21 @@ public class Solution
         foreach (var c in s)
             chars[c - 'a'] += 1;
         
-        if (chars.Any(int.IsNegative))
+        if (AnyNegative())
             return -1;
 
         for (int beg = 0, end = 0; end < s.Length; end++)
         {
             chars[s[end] - 'a'] -= 1;
 
-            while (chars.Any(int.IsNegative))
+            while (AnyNegative())
                 chars[s[beg++] - 'a'] += 1;
 
             maxLength = Math.Max(maxLength, end - beg + 1);
         }
 
         return s.Length - maxLength;
+
+        bool AnyNegative() => chars[0] < 0 || chars[1] < 0 || chars[2] < 0;
     }
 }
