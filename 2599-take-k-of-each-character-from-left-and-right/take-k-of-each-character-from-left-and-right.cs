@@ -8,7 +8,9 @@ public class Solution
         foreach (var c in s)
             freq[c - 'a'] += 1;
 
-        if (freq.Any(int.IsNegative))
+        if (freq[0] < 0 ||
+            freq[1] < 0 ||
+            freq[2] < 0)
             return -1;
 
         var maxLength = 0;
