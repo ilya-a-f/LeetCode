@@ -2,23 +2,23 @@ public class Solution
 {
     public int TakeCharacters(string s, int k)
     {
-        var freq = new int[3];
+        var freq = new int['z' + 1];
         Array.Fill(freq, -k);
 
         foreach (var c in s)
-            freq[c - 'a'] += 1;
+            freq[c] += 1;
 
-        if (freq.Any(int.IsNegative))
+        if (freq['a'] < 0 || freq['b'] < 0 || freq['c'] < 0)
             return -1;
 
         var maxLength = 0;
 
         for (int i = 0, j = 0; i < s.Length; i++)
         {
-            freq[s[i] - 'a'] -= 1;
+            freq[s[i]] -= 1;
 
-            while (freq[s[i] - 'a'] < 0)
-                freq[s[j++] - 'a'] += 1;
+            while (freq[s[i]] < 0)
+                freq[s[j++]] += 1;
 
             maxLength = Math.Max(maxLength, i - j + 1);
         }
