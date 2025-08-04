@@ -14,18 +14,7 @@ public class Solution
                 ShrinkWindow(nums[i - k]);
 
             if (i >= k - 1)
-            {
-                var count = 0;
-                for (var index = 0; index < window.Count; index++)
-                {
-                    count += window.GetValueAtIndex(index);
-                    if (count >= x)
-                    {
-                        result[i - k + 1] = window.GetKeyAtIndex(index);
-                        break;
-                    }
-                }
-            }
+                GetResult(i);
         }
 
         return result;
@@ -42,6 +31,20 @@ public class Solution
         void ShrinkWindow(int num)
         {
             window[num] -= 1;
+        }
+
+        void GetResult(int i)
+        {
+            var count = 0;
+            for (var index = 0; index < window.Count; index++)
+            {
+                count += window.GetValueAtIndex(index);
+                if (count >= x)
+                {
+                    result[i - k + 1] = window.GetKeyAtIndex(index);
+                    break;
+                }
+            }
         }
     }
 }
