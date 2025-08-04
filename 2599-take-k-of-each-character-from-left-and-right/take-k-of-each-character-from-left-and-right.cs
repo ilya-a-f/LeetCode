@@ -16,12 +16,18 @@ public class Solution
         var maxLength = 0;
         for (int beg = 0, end = 0; end < s.Length; end++)
         {
-            freq[s[end] - 'a'] -= 1;
+            var endChr = s[end] - 'a';
+            freq[endChr] -= 1;
 
-            while (freq[s[end] - 'a'] < 0)
-                freq[s[beg++] - 'a'] += 1;
+            while (freq[endChr] < 0)
+            {
+                var begChr = s[beg] - 'a';
+                freq[begChr] += 1;
+                beg += 1;
+            }
 
-            maxLength = Math.Max(maxLength, end - beg + 1);
+            var length = end - beg + 1;
+            maxLength = Math.Max(maxLength, length);
         }
 
         return s.Length - maxLength;
