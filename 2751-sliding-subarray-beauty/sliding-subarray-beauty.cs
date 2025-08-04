@@ -24,7 +24,7 @@ public class Solution
                 var count = 0;
                 for (var index = 0; index < window.Count; index++)
                 {
-                    count += window.GetValueAtIndex(index);
+                    count += window.Values[index];
                     if (count >= x)
                     {
                         result[i - k + 1] = window.GetKeyAtIndex(index);
