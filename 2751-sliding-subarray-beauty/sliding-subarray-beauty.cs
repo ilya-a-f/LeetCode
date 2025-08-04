@@ -11,7 +11,7 @@ public class Solution
                 ExpandWindow(nums[i]);
 
             if (i >= k && int.IsNegative(nums[i - k]))
-                window[nums[i - k]] -= 1;
+                ShrinkWindow(nums[i - k]);
 
             if (i >= k - 1)
             {
@@ -37,6 +37,11 @@ public class Solution
                 window[num] += 1;
             else
                 window[num] = 1;
+        }
+
+        void ShrinkWindow(int num)
+        {
+            window[num] -= 1;
         }
     }
 }
