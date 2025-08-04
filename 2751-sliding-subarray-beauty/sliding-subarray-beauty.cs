@@ -18,18 +18,26 @@ public class Solution
 
             if (i >= k - 1)
             {
-                var count = 0;
-                foreach (var (num, f) in window)
-                {
-                    if ((count += f) >= x)
-                    {
-                        result[i - k + 1] = num;
-                        break;
-                    }
-                }
+                result[i - k + 1] = GetResult(window, x);
             }
         }
 
         return result;
+    }
+
+    static int GetResult(SortedList<int, int> window, int x)
+    {
+        var count = 0;
+
+        foreach (var (num, f) in window)
+        {
+            if ((count += f) >= x)
+            {
+                return num;
+                break;
+            }
+        }
+
+        return 0;
     }
 }
