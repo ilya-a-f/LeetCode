@@ -46,7 +46,7 @@ public class Solution
                     return window.GetKeyAtIndex(index);
             }
 
-            return 0;
+            throw new Exception();
         }
     }
 }
