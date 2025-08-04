@@ -8,13 +8,7 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             if (int.IsNegative(nums[i]))
-            {
-                var index = window.IndexOfKey(nums[i]);
-                if (index >= 0)
-                    window[nums[i]] += 1;
-                else
-                    window[nums[i]] = 1;
-            }
+                ExpandWindow(nums[i]);
 
             if (i >= k && int.IsNegative(nums[i - k]))
                 window[nums[i - k]] -= 1;
@@ -35,5 +29,14 @@ public class Solution
         }
 
         return result;
+
+        void ExpandWindow(int num)
+        {
+            var index = window.IndexOfKey(num);
+            if (index >= 0)
+                window[num] += 1;
+            else
+                window[num] = 1;
+        }
     }
 }
