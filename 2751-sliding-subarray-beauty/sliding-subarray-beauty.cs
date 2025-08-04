@@ -4,6 +4,7 @@ public class Solution
     {
         var result = new int[nums.Length - k + 1];
         var window = new SortedList<int, int>();
+        var windowTotal = 0;
 
         for (var i = 0; i < nums.Length; i++)
         {
@@ -13,7 +14,7 @@ public class Solution
             if (i - k >= 0 && int.IsNegative(nums[i - k]))
                 ShrinkWindow(nums[i - k]);
 
-            if (i - k + 1 >= 0)
+            if (i - k + 1 >= 0 && windowTotal >= x)
                 result[i - k + 1] = GetResult();
         }
 
@@ -21,6 +22,7 @@ public class Solution
 
         void ExpandWindow(int num)
         {
+            windowTotal += 1;
             var index = window.IndexOfKey(num);
             if (index >= 0)
                 window[num] += 1;
@@ -30,6 +32,7 @@ public class Solution
 
         void ShrinkWindow(int num)
         {
+            windowTotal -= 1;
             window[num] -= 1;
         }
 
