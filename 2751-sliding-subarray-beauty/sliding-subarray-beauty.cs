@@ -9,8 +9,11 @@ public class Solution
         {
             if (int.IsNegative(nums[i]))
             {
-                window.TryAdd(nums[i], 0);
-                window[nums[i]] += 1;
+                var index = window.IndexOfKey(nums[i]);
+                if (index >= 0)
+                    window[nums[i]] += 1;
+                else
+                    window[nums[i]] = 1;
             }
 
             if (i >= k && int.IsNegative(nums[i - k]))
