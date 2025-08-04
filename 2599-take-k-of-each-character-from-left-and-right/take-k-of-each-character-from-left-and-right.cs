@@ -8,9 +8,8 @@ public class Solution
         foreach (var c in s)
             freq[c - 'a'] += 1;
 
-        foreach (var f in freq)
-            if (int.IsNegative(f))
-                return -1;
+        if (freq.Any(int.IsNegative))
+            return -1;
 
         var begIdx = 0;
         var endIdx = 0;
