@@ -11,24 +11,16 @@ public class Solution
         if (freq.Any(int.IsNegative))
             return -1;
 
-        var begIdx = 0;
-        var endIdx = 0;
         var maxLength = 0;
 
-        for (; endIdx < s.Length; endIdx++)
+        for (int i = 0, j = 0; i < s.Length; i++)
         {
-            var endChr = s[endIdx] - 'a';
-            freq[endChr] -= 1;
+            freq[s[i] - 'a'] -= 1;
 
-            while (freq[endChr] < 0)
-            {
-                var begChr = s[begIdx] - 'a';
-                freq[begChr] += 1;
-                begIdx += 1;
-            }
+            while (freq[s[i] - 'a'] < 0)
+                freq[s[j++] - 'a'] += 1;
 
-            var length = endIdx - begIdx + 1;
-            maxLength = Math.Max(maxLength, length);
+            maxLength = Math.Max(maxLength, i - j + 1);
         }
 
         return s.Length - maxLength;
