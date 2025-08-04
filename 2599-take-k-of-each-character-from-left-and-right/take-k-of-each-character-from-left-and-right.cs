@@ -8,25 +8,27 @@ public class Solution
         foreach (var c in s)
             freq[c - 'a'] += 1;
 
-        if (freq[0] < 0 ||
-            freq[1] < 0 ||
-            freq[2] < 0)
-            return -1;
+        foreach (var f in freq)
+            if (int.IsNegative(f))
+                return -1;
 
+        var begIdx = 0;
+        var endIdx = 0;
         var maxLength = 0;
-        for (int beg = 0, end = 0; end < s.Length; end++)
+
+        for (; endIdx < s.Length; endIdx++)
         {
-            var endChr = s[end] - 'a';
+            var endChr = s[endIdx] - 'a';
             freq[endChr] -= 1;
 
             while (freq[endChr] < 0)
             {
-                var begChr = s[beg] - 'a';
+                var begChr = s[begIdx] - 'a';
                 freq[begChr] += 1;
-                beg += 1;
+                begIdx += 1;
             }
 
-            var length = end - beg + 1;
+            var length = endIdx - begIdx + 1;
             maxLength = Math.Max(maxLength, length);
         }
 
