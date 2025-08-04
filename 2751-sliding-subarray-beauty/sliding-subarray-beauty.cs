@@ -3,22 +3,28 @@ public class Solution
     public int[] GetSubarrayBeauty(int[] nums, int k, int x)
     {
         var result = new int[nums.Length - k + 1];
-        var freq = new List<int>();
+        var freq = new SortedList<int, int>();
 
         for (var i = 0; i < nums.Length; i++)
         {
             if (int.IsNegative(nums[i]))
-            {
-                var index = freq.BinarySearch(nums[i]);
-                index = index < 0 ? ~index : index;
-                freq.Insert(index, nums[i]);
-            }
+                freq[nums[i]] = freq.GetValueOrDefault(nums[i]) + 1;
 
             if (i >= k && int.IsNegative(nums[i - k]))
-                freq.Remove(nums[i - k]);
+                freq[nums[i - k]] -= 1;
 
-            if (i >= k - 1 && freq.Count >= x)
-                result[i - k + 1] = freq[x - 1];
+            if (i >= k - 1)
+            {
+                var count = 0;
+                foreach (var (num, f) in freq)
+                {
+                    if ((count += f) >= x)
+                    {
+                        result[i - k + 1] = num;
+                        break;
+                    }
+                }
+            }
         }
 
         return result;
