@@ -19,11 +19,12 @@ public class Solution
             if (i >= k - 1)
             {
                 var count = 0;
-                foreach (var (num, f) in window)
+                for (var index = 0; index < window.Count; index++)
                 {
-                    if ((count += f) >= x)
+                    count += window.GetValueAtIndex(index);
+                    if (count >= x)
                     {
-                        result[i - k + 1] = num;
+                        result[i - k + 1] = window.GetKeyAtIndex(index);
                         break;
                     }
                 }
