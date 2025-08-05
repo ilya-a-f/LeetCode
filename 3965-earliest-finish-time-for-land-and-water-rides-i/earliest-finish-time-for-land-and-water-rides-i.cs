@@ -7,20 +7,21 @@ public class Solution
         return Math.Min(option1, option2);
     }
 
-    int Option(int[] firstStartTime, int[] firstDuration, int[] secondStartTime, int[] secondDuration)
+    int Option(int[] firstStart, int[] firstDuration, int[] secondStart, int[] secondDuration)
     {
-        var minFirstEnd = int.MaxValue;        
-        for (var i = 0; i < firstStartTime.Length; i++)
+        var minFirstEnd = int.MaxValue;
+        var minSecondEnd = int.MaxValue;
+
+        for (var i = 0; i < firstStart.Length; i++)
         {
-            var firstEnd = firstStartTime[i] + firstDuration[i];
+            var firstEnd = firstStart[i] + firstDuration[i];
             minFirstEnd = Math.Min(minFirstEnd, firstEnd);
         }
 
-        var minSecondEnd = int.MaxValue;
-        for (var j = 0; j < secondStartTime.Length; j++)
+        for (var j = 0; j < secondStart.Length; j++)
         {
-            var secondStart = Math.Max(secondStartTime[j], minFirstEnd);
-            var secondEnd = secondStart + secondDuration[j];
+            var actualSecondStart = Math.Max(secondStart[j], minFirstEnd);
+            var secondEnd = actualSecondStart + secondDuration[j];
             minSecondEnd = Math.Min(minSecondEnd, secondEnd);
         }
 
