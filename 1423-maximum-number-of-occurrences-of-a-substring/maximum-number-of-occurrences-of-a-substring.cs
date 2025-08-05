@@ -3,7 +3,7 @@ public class Solution
     public int MaxFreq(string s, int maxLetters, int minSize, int maxSize)
     {
         var maxFreq = 0;
-        var chars = new Dictionary<int, int>();
+        var chars = new Dictionary<char, int>();
         var freqs = new Dictionary<string, int>();
 
         for (var i = 0; i < s.Length; i++)
