@@ -15,14 +15,14 @@ public class Solution
         for (var i = 0; i < firstStart.Length; i++)
         {
             var firstEnd = firstStart[i] + firstDuration[i];
-            minFirstEnd = Math.Min(minFirstEnd, firstEnd);
+            minFirstEnd = Math.Min(firstEnd, minFirstEnd);
         }
 
         for (var j = 0; j < secondStart.Length; j++)
         {
             var actualSecondStart = Math.Max(secondStart[j], minFirstEnd);
             var secondEnd = actualSecondStart + secondDuration[j];
-            minSecondEnd = Math.Min(minSecondEnd, secondEnd);
+            minSecondEnd = Math.Min(secondEnd, minSecondEnd);
         }
 
         return minSecondEnd;
