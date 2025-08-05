@@ -9,10 +9,21 @@ public class Solution
 
     int Option(int[] firstStartTime, int[] firstDuration, int[] secondStartTime, int[] secondDuration)
     {
-        var minFirstEnd = firstStartTime.Zip(firstDuration, (a, b) => a + b).Min();
+        var minFirstEnd = int.MaxValue;        
+        for (var i = 0; i < firstStartTime.Length; i++)
+        {
+            var firstEnd = firstStartTime[i] + firstDuration[i];
+            minFirstEnd = Math.Min(minFirstEnd, firstEnd);
+        }
 
-        return secondStartTime.Zip(secondDuration)
-            .Select(p => Math.Max(p.Item1, minFirstEnd) + p.Item2)
-            .Min();
+        var minSecondEnd = int.MaxValue;
+        for (var j = 0; j < secondStartTime.Length; j++)
+        {
+            var secondStart = Math.Max(secondStartTime[j], minFirstEnd);
+            var secondEnd = secondStart + secondDuration[j];
+            minSecondEnd = Math.Min(minSecondEnd, secondEnd);
+        }
+
+        return minSecondEnd;
     }
 }
