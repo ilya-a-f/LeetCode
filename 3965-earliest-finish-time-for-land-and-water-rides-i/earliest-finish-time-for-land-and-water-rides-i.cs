@@ -7,7 +7,7 @@ public class Solution
         return Math.Min(option1, option2);
     }
 
-    int Option(int[] firstStart, int[] firstDuration, int[] secondStart, int[] secondDuration)
+    public int Option(int[] firstStart, int[] firstDuration, int[] secondStart, int[] secondDuration)
     {
         var minFirstEnd = int.MaxValue;
         var minSecondEnd = int.MaxValue;
