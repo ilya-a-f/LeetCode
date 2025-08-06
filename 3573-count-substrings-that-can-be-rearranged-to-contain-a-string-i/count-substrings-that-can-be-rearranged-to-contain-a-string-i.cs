@@ -3,9 +3,8 @@ public class Solution
     public long ValidSubstringCount(string word1, string word2)
     {
         var result = 0L;
-        var haveChars = 0;
-        var needChars = 0;
-        var chars = new int['z' + 1];
+        var (haveChars, needChars) = (0, 0);
+        Span<int> chars = stackalloc int['z' + 1];
 
         foreach (var c in word2)
             if (chars[c]++ == 0)
@@ -28,7 +27,7 @@ public class Solution
 
             // shrink window
             {
-                if (++chars[word1[beg]] > 0)
+                if (chars[word1[beg]]++ == 0)
                     haveChars -= 1;
             }
         }
