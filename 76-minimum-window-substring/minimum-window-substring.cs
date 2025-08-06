@@ -15,14 +15,13 @@ public class Solution
 
         for (int beg = 0, end = 0; beg < s.Length; beg++)
         {
+            // expand window
             for (; needChars > 0 && end < s.Length; end++)
-            {
-                // expand window
                 if (--chars[s[end]] == 0)
                     needChars -= 1;
-            }
 
-            if (needChars == 0 && end - beg < resultEnd - resultBeg)
+            // build result
+            if (needChars == 0 && resultEnd - resultBeg > end - beg)
                 (resultEnd, resultBeg) = (end, beg);
 
             // shrink window
