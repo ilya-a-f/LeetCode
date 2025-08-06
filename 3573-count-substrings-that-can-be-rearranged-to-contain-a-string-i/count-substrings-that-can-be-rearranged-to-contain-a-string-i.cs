@@ -2,13 +2,15 @@ public class Solution
 {
     public long ValidSubstringCount(string word1, string word2)
     {
-        var result = 0L;
-        var (haveChars, needChars) = (0, 0);
+        long result = 0;
+        int haveChars = 0, needChars = 0;
         Span<int> chars = stackalloc int['z' + 1];
 
         foreach (var c in word2)
+        {
             if (chars[c]++ == 0)
                 needChars += 1;
+        }
 
         for (int beg = 0, end = 0; beg < word1.Length; beg++)
         {
@@ -21,15 +23,11 @@ public class Solution
 
             // build result
             if (haveChars == needChars)
-            {
                 result += word1.Length - end + 1;
-            }
 
             // shrink window
-            {
-                if (chars[word1[beg]]++ == 0)
-                    haveChars -= 1;
-            }
+            if (chars[word1[beg]]++ == 0)
+                haveChars -= 1;
         }
 
         return result;
