@@ -8,26 +8,21 @@ public class Solution
 
         foreach (var c in word2)
         {
-            if (chars[c]++ == 0)
+            if (chars[c]-- == 0)
                 needChars += 1;
         }
 
-        for (int beg = 0, end = 0; beg < word1.Length; beg++)
+        for (int beg = 0, end = 0; end < word1.Length; end++)
         {
-            // expand window
-            for (; haveChars < needChars && end < word1.Length; end++)
+            if (++chars[word1[end]] == 0)
+                haveChars += 1;
+
+            for (; haveChars == needChars; beg++)
             {
-                if (--chars[word1[end]] == 0)
-                    haveChars += 1;
+                result += word1.Length - end;
+                if (chars[word1[beg]]-- == 0)
+                    haveChars -= 1;
             }
-
-            // build result
-            if (haveChars == needChars)
-                result += word1.Length - end + 1;
-
-            // shrink window
-            if (chars[word1[beg]]++ == 0)
-                haveChars -= 1;
         }
 
         return result;
