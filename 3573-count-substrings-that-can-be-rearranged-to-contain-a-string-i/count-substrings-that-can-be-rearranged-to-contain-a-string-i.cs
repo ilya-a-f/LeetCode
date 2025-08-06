@@ -2,37 +2,35 @@ public class Solution
 {
     public long ValidSubstringCount(string word1, string word2)
     {
-        var needMatch = 0;
-        var freq = new int['z' + 1];
-        foreach (var c in word2)
-        {
-            if (freq[c]++ == 0)
-                needMatch += 1;
-        }
-        
-        var matched = 0;
         var result = 0L;
+        var haveChars = 0;
+        var needChars = 0;
         var chars = new int['z' + 1];
+
+        foreach (var c in word2)
+            if (chars[c]++ == 0)
+                needChars += 1;
 
         for (int beg = 0, end = 0; beg < word1.Length; beg++)
         {
-            while (matched < needMatch && end < word1.Length)
+            // expand window
+            for (; haveChars < needChars && end < word1.Length; end++)
             {
-                var c = word1[end];
-                if (++chars[c] == freq[c])
-                    matched += 1;
-
-                end += 1;
+                if (--chars[word1[end]] == 0)
+                    haveChars += 1;
             }
 
-            if (matched == needMatch)
+            // build result
+            if (haveChars == needChars)
             {
                 result += word1.Length - end + 1;
             }
 
-            var d = word1[beg];
-            if (chars[d]-- == freq[d])
-                matched -= 1;
+            // shrink window
+            {
+                if (++chars[word1[beg]] > 0)
+                    haveChars -= 1;
+            }
         }
 
         return result;
