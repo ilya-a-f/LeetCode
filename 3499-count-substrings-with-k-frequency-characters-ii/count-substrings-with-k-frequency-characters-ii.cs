@@ -9,14 +9,14 @@ public class Solution
         for (int beg = 0, end = 0; beg < s.Length; beg++)
         {
             for (; !haveAtLeastK && end < s.Length; end++)
-                if (++chars[s[end]] == k)
-                    haveAtLeastK = true;
+                haveAtLeastK = ++chars[s[end]] == k;
 
             if (haveAtLeastK)
                 result += s.Length - end + 1;
 
             if (chars[s[beg]]-- == k)
                 haveAtLeastK = false;
+
         }
 
         return result;        
