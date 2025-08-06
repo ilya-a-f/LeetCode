@@ -16,7 +16,6 @@ public class Solution
 
             if (chars[s[beg]]-- == k)
                 haveAtLeastK = false;
-
         }
 
         return result;
