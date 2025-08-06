@@ -2,8 +2,8 @@ public class Solution
 {
     public long ValidSubstringCount(string word1, string word2)
     {
-        long result = 0;
-        int haveChars = 0, needChars = 0;
+        var result = 0L;
+        var needChars = 0;
         Span<int> chars = stackalloc int['z' + 1];
 
         foreach (var c in word2)
@@ -14,14 +14,17 @@ public class Solution
 
         for (int beg = 0, end = 0; end < word1.Length; end++)
         {
+            // expand window
             if (++chars[word1[end]] == 0)
-                haveChars += 1;
+                needChars -= 1;
 
-            for (; haveChars == needChars; beg++)
+            for (; needChars == 0; beg++)
             {
                 result += word1.Length - end;
+
+                // shrink window
                 if (chars[word1[beg]]-- == 0)
-                    haveChars -= 1;
+                    needChars += 1;
             }
         }
 
