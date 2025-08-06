@@ -3,7 +3,8 @@ public class Solution
     public string MinWindow(string s, string t)
     {
         var needChars = 0;
-        string result = null;
+        var resultStart = 0;
+        var resultLength = int.MaxValue;
         Span<int> chars = stackalloc int['z' + 1];
 
         foreach (var c in t)
@@ -20,8 +21,11 @@ public class Solution
 
             for (; needChars == 0; beg++)
             {
-                if (result == null || result.Length > end - beg)
-                    result = s[beg..(end + 1)];
+                if (resultLength > end - beg + 1)
+                {
+                    resultLength = end - beg + 1;
+                    resultStart = beg;
+                }
 
                 // shrink window
                 if (chars[s[beg]]++ == 0)
@@ -29,6 +33,6 @@ public class Solution
             }
         }
 
-        return result ?? string.Empty;
+        return resultLength == int.MaxValue ? string.Empty : s.Substring(resultStart, resultLength);
     }
 }
