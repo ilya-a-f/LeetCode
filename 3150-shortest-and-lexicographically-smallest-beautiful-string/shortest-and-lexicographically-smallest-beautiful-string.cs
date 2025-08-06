@@ -6,11 +6,12 @@ public class Solution
         ReadOnlySpan<char> result = s.AsSpan();
         int beg = 0, end = 0, sum = 0;
 
-        while (end < s.Length)
+        while (beg < s.Length)
         {
-            sum += s[end++] - '0';
-
-            for (; sum == k; beg++)
+            while (sum < k && end < s.Length && end - beg < result.Length)
+                sum += s[end++] - '0';
+            
+            if (sum == k)
             {
                 foundBeatifulSubstring = true;
                 var sub = s.AsSpan(beg..end);
@@ -18,9 +19,9 @@ public class Solution
                     sub.Length == result.Length &&
                     sub.CompareTo(result, StringComparison.Ordinal) < 0)
                     result = sub;
-
-                sum -= s[beg] - '0';
             }
+
+            sum -= s[beg++] - '0';
         }
 
         return foundBeatifulSubstring ? new string(result) : string.Empty;
