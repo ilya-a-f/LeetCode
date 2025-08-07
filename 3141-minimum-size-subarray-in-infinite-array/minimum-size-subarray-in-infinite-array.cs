@@ -6,25 +6,25 @@ public class Solution
         foreach (var num in nums)
             totalSum += num;
 
-        var sum = 0L;
+        var div = (int)(target / totalSum);
+        var mod = (int)(target % totalSum);
+        int sum = 0, beg = 0, end = 0;
         var result = int.MaxValue;
-        var k = (int)(target / totalSum);
-        target -= (int)(k * totalSum);
 
-        for (int beg = 0, end = 0; beg < nums.Length || end < nums.Length; end++)
+        for (; beg < nums.Length; end++)
         {
             sum += nums[end % nums.Length];
 
-            for (; sum > target; beg++)
+            for (; sum > mod; beg++)
                 sum -= nums[beg % nums.Length];
 
-            if (sum == target)
+            if (sum == mod)
                 result = Math.Min(result, end - beg + 1);
         }
 
         if (result == int.MaxValue)
             return -1;
         else
-            return result + k * nums.Length;
+            return result + div * nums.Length;
     }
 }
