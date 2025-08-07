@@ -2,6 +2,9 @@ public class Solution
 {
     public bool CanReach(string s, int minJump, int maxJump)
     {
+        if (s[^1] != '0')
+            return false;
+
         var counter = 0;
         var dp = new int[s.Length];
         dp[0] = 1;
@@ -21,6 +24,6 @@ public class Solution
                 dp[i + maxJump + 1] -= 1;
         }
 
-        return counter > 0 && s[^1] == '0';
+        return counter > 0;
     }
 }
