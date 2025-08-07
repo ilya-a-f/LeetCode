@@ -24,7 +24,7 @@ public class Solution
 
         if (result == int.MaxValue)
             return -1;
-        else
-            return result + div * nums.Length;
+
+        return result + div * nums.Length;
     }
 }
