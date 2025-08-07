@@ -6,10 +6,10 @@ public class Solution
         foreach (var num in nums)
             totalSum += num;
 
+        var result = int.MaxValue;
+        int beg = 0, end = 0, sum = 0;
         var div = (int)(target / totalSum);
         var mod = (int)(target % totalSum);
-        int sum = 0, beg = 0, end = 0;
-        var result = int.MaxValue;
 
         for (; beg < nums.Length; end++)
         {
