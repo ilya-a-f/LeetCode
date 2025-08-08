@@ -10,15 +10,16 @@ public class Solution
         {
             var count = 1;
 
-            for (var row = 1; row < mat.Length; row++)
-            for (; cols[row] < n; cols[row]++)
+            for (var r = 1; r < mat.Length; r++)
+            for (var c = cols[r]; c < n; c++)
             {
-                if (mat[row][cols[row]] < num)
+                if (mat[r][c] < num)
                     continue;
 
-                if (mat[row][cols[row]] == num)
+                if (mat[r][c] == num)
                     count += 1;
 
+                cols[r] = c;
                 break;
             }
 
