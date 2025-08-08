@@ -16,16 +16,16 @@ public class Solution
             {
                 rightSum += nums[i];
 
-                if (i >= rightLen)
+                if (i - rightLen >= 0)
                 {
-                    leftSum += nums[i - rightLen];
                     rightSum -= nums[i - rightLen];
+                    leftSum += nums[i - rightLen];
                 }
 
-                if (i >= bothLen - 1)
+                if (i - bothLen + 1 >= 0)
                 {
                     leftMax = Math.Max(leftSum, leftMax);
-                    result = Math.Max(result, leftMax + rightSum);
+                    result = Math.Max(rightSum + leftMax, result);
                     leftSum -= nums[i - bothLen + 1];
                 }
             }
