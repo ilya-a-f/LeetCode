@@ -15,13 +15,11 @@ public class Solution
             {
                 var col = cols[row];
 
-                if (mat[row][col] < num)
-                    continue;
-
                 if (mat[row][col] == num)
                     count += 1;
 
-                break;
+                if (mat[row][col] > num)
+                    break;
             }
 
             if (count == m)
