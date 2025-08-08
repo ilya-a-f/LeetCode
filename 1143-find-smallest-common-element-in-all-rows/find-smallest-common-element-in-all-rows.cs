@@ -4,29 +4,25 @@ public class Solution
     {
         var m = mat.Length;
         var n = mat[0].Length;
-        var indexes = new int[m];
+        var cols = new int[m];
 
         foreach (var num in mat[0])
         {
             var count = 1;
 
-            for (var r = 1; r < mat.Length; r++)
+            for (var row = 1; row < mat.Length; row++)
+            for (; cols[row] < n; cols[row]++)
             {
-                for (; indexes[r] < n; indexes[r]++)
-                {
-                    var c = indexes[r];
+                if (mat[row][cols[row]] < num)
+                    continue;
 
-                    if (mat[r][c] < num)
-                        continue;
+                if (mat[row][cols[row]] == num)
+                    count += 1;
 
-                    if (mat[r][c] == num)
-                        count += 1;
-
-                    break;
-                }
+                break;
             }
 
-            if (count == mat.Length)
+            if (count == m)
                 return num;
         }
 
