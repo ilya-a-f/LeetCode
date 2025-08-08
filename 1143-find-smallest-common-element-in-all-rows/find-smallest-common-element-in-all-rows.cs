@@ -18,7 +18,7 @@ public class Solution
                 if (mat[row][col] == num)
                     count += 1;
 
-                if (mat[row][col] > num)
+                if (mat[row][col] >= num)
                     break;
             }
 
