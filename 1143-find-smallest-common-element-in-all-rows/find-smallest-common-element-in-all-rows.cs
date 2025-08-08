@@ -8,7 +8,7 @@ public class Solution
 
         foreach (var num in mat[0])
         {
-            var count = 0;
+            var found = 0;
 
             for (var row = 0; row < m; row++)
             for (; cols[row] < n; cols[row]++)
@@ -16,13 +16,13 @@ public class Solution
                 var col = cols[row];
 
                 if (mat[row][col] == num)
-                    count += 1;
+                    found += 1;
 
                 if (mat[row][col] >= num)
                     break;
             }
 
-            if (count == m)
+            if (found == m)
                 return num;
         }
 
