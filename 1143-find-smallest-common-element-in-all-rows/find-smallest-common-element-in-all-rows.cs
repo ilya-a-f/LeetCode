@@ -8,18 +8,19 @@ public class Solution
 
         foreach (var num in mat[0])
         {
-            var count = 1;
+            var count = 0;
 
-            for (var r = 1; r < mat.Length; r++)
-            for (var c = cols[r]; c < n; c++)
+            for (var row = 0; row < m; row++)
+            for (; cols[row] < n; cols[row]++)
             {
-                if (mat[r][c] < num)
+                var col = cols[row];
+
+                if (mat[row][col] < num)
                     continue;
 
-                if (mat[r][c] == num)
+                if (mat[row][col] == num)
                     count += 1;
 
-                cols[r] = c;
                 break;
             }
 
