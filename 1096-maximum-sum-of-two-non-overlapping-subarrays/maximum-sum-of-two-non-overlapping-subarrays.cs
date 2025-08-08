@@ -2,39 +2,35 @@ public class Solution
 {
     public int MaxSumTwoNoOverlap(int[] nums, int firstLen, int secondLen)
     {
-        var option1 = Option(nums, firstLen, secondLen);
-        var option2 = Option(nums, secondLen, firstLen);
+        var option1 = Option(firstLen, secondLen);
+        var option2 = Option(secondLen, firstLen);
         return Math.Max(option1, option2);
-    }
 
-    public int Option(int[] nums, int firstLen, int secondLen)
-    {
-        int firstSum = 0, firstMax = 0;
-        int secondSum = 0, totalMax = 0;
-        int totalLen = firstLen + secondLen;
-
-        for (var i = 0; i < nums.Length; i++)
+        int Option(int leftLen, int rightLen)
         {
-            secondSum += nums[i];
+            int leftMax = 0, result = 0;
+            int leftSum = 0, rightSum = 0;
+            int bothLen = leftLen + rightLen;
 
-            if (i - secondLen >= 0)
+            for (var i = 0; i < nums.Length; i++)
             {
-                firstSum  += nums[i - secondLen];
-                secondSum -= nums[i - secondLen];
+                rightSum += nums[i];
+
+                if (i >= rightLen)
+                {
+                    leftSum += nums[i - rightLen];
+                    rightSum -= nums[i - rightLen];
+                }
+
+                if (i >= bothLen - 1)
+                {
+                    leftMax = Math.Max(leftSum, leftMax);
+                    result = Math.Max(result, leftMax + rightSum);
+                    leftSum -= nums[i - bothLen + 1];
+                }
             }
 
-            if (i - totalLen >= 0)
-            {
-                firstSum -= nums[i - totalLen];
-            }
-
-            if (i - totalLen + 1 >= 0)
-            {
-                firstMax = Math.Max(firstMax, firstSum);
-                totalMax = Math.Max(totalMax, firstMax + secondSum);
-            }
+            return result;
         }
-
-        return totalMax;
     }
 }
