@@ -19,7 +19,6 @@ public class Solution
                 if (i - s.Length >= 0)
                 {
                     flips -= s[i - s.Length] == next ? s.Length & 1 : 0;
-                    //flips -= s[i - s.Length] == next ? 0 : 1 - s.Length & 1;
                 }
 
                 if (i - s.Length + 1 >= 0)
