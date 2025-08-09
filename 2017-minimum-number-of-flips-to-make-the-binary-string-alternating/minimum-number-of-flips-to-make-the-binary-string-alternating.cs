@@ -2,55 +2,33 @@ public class Solution
 {
     public int MinFlips(string s)
     {
-        var result = int.MaxValue;
-        var window1 = new Window(s, '0');
-        var window2 = new Window(s, '1');
+        var flips1 = GetFlips(next: 0);
+        var flips2 = GetFlips(next: 1);
+        return Math.Min(flips1, flips2);
 
-        for (var i = 0; i < s.Length * 2; i++)
+        int GetFlips(int next)
         {
-            window1.Expand(i);
-            window2.Expand(i);
+            var flips = 0;
+            var result = int.MaxValue;
 
-            if (i - s.Length >= 0)
+            for (var i = 0; i < s.Length * 2; i++)
             {
-                window1.Shrink(i - s.Length);
-                window2.Shrink(i - s.Length);
+                if (s[i % s.Length] != next + '0')
+                    flips += 1;
+
+                if (i - s.Length >= 0)
+                {
+                    if (int.IsOddInteger(s.Length))
+                        flips -= s[i - s.Length] == next + '0' ? 1 : 0;
+                }
+
+                if (i - s.Length + 1 >= 0)
+                    result = Math.Min(result, flips);
+
+                next = 1 - next;
             }
 
-            if (i - s.Length + 1 >= 0)
-            {
-                result = Math.Min(result, window1.Result);
-                result = Math.Min(result, window2.Result);
-            }
-
-            window1.Next();
-            window2.Next();
+            return result;
         }
-
-        return result;
     }
-}
-
-public class Window(string s, char next)
-{
-    int flips;
-
-    public void Expand(int i)
-    {
-        if (s[i % s.Length] != next)
-            flips += 1;
-    }
-
-    public void Shrink(int i)
-    {
-        if (int.IsOddInteger(s.Length) && s[i] == next)
-            flips -= 1;
-                    
-        if (int.IsEvenInteger(s.Length) && s[i] != next)
-            flips -= 1;
-    }
-
-    public int Result => flips;
-
-    public void Next() => next = next == '0' ? '1' : '0';
 }
