@@ -5,20 +5,21 @@ public class Solution
         if (k == 0)
             return nums;
 
-        var sum = 0L;
-        var prefix = Array.ConvertAll(nums, num => sum += num);
         var result = new int[nums.Length];
-
-        //Console.WriteLine(string.Join(",", prefix));
+        Array.Fill(result, -1);
+        var sum = 0L;
+        var size = 2L * k + 1;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (i >= k && i < nums.Length - k)
-                result[i] = (int)((prefix[i + k] - prefix[i - k] + nums[i - k])/(2* k + 1));
-            else
-                result[i] = -1;
-        }
+            sum += nums[i];
 
+            if (i - size >= 0)
+                sum -= nums[i - size];
+
+            if (i - size + 1 >= 0)
+                result[i - k] = (int)(sum / size);
+        }
 
         return result;
     }
