@@ -21,8 +21,8 @@ public class Solution
 
             while (n > 0)
             {
-                (n, var digit) = int.DivRem(n, 10);
-                digits[digit] += 1;
+                (n, var d) = int.DivRem(n, 10);
+                digits[d] += 1;
             }
         }
     }
