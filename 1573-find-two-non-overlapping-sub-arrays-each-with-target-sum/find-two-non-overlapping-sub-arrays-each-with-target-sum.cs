@@ -10,8 +10,8 @@ public class Solution
         {
             while (left.MoveOneStep(limit: right.Beg));
 
-            if (right.Sum == target && left.MinLen.HasValue)
-                result = Math.Min(result, left.MinLen.Value + right.Len);
+            if (right.Sum == target && left.MinLen != int.MaxValue)
+                result = Math.Min(result, left.MinLen + right.Len);
         }
 
         return result == int.MaxValue ? -1 : result;
@@ -19,11 +19,9 @@ public class Solution
 
     public record Window(int[] arr, int target)
     {
-        public int Beg;
-        public int End;
-        public int Sum;
-        public int? MinLen;
+        public int Beg, End, Sum;
         public int Len => End - Beg;
+        public int MinLen = int.MaxValue;
 
         public bool MoveOneStep(int limit)
         {
@@ -35,9 +33,8 @@ public class Solution
             while (Sum > target && Beg < End)
                 Sum -= arr[Beg++];
 
-            if (Sum == target && MinLen == null ||
-                Sum == target && MinLen >= Len)
-                MinLen = Len;
+            if (Sum == target)
+                MinLen = Math.Min(Len, MinLen);
 
             return true;
         }
