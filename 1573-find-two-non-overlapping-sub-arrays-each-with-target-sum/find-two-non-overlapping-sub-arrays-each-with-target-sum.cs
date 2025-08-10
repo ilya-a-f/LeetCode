@@ -6,38 +6,39 @@ public class Solution
         var right = new Window(arr, target);
         var result = int.MaxValue;
 
-        while (right.Move(limit: arr.Length))
+        while (right.MoveOneStep(limit: arr.Length))
         {
-            while (left.Move(limit: right.beg));
+            while (left.MoveOneStep(limit: right.Beg));
 
-            if (right.Sum == target && left.MinLen != int.MaxValue)
-                result = Math.Min(result, left.MinLen + right.Len);
+            if (right.Sum == target && left.MinLen.HasValue)
+                result = Math.Min(result, left.MinLen.Value + right.Len);
         }
 
         return result == int.MaxValue ? -1 : result;
     }
 
-    public class Window(int[] arr, int target)
+    public record Window(int[] arr, int target)
     {
-        public int beg, end;
+        public int Beg { get; private set; }
+        public int End { get; private set; }
         public int Sum { get; private set; }
-        public int MinLen { get; private set; } = int.MaxValue;
-        public int Len => end - beg;
+        public int? MinLen { get; private set; }
+        public int Len => End - Beg;
 
-        public bool Move(int limit)
+        public bool MoveOneStep(int limit)
         {
-            if (end >= limit)
+            if (End >= limit)
                 return false;
-            
-            Sum += arr[end];
-            end += 1;
 
-            while (Sum > target && beg < end)
-                Sum -= arr[beg++];
-            
-            if (Sum == target)
-                MinLen = Math.Min(MinLen, Len);
-            
+            Sum += arr[End++];
+
+            while (Sum > target && Beg < End)
+                Sum -= arr[Beg++];
+
+            if (Sum == target && MinLen == null ||
+                Sum == target && MinLen >= Len)
+                MinLen = Len;
+
             return true;
         }
     }
