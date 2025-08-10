@@ -3,13 +3,12 @@ public class Solution
     public bool ReorderedPowerOf2(int n)
     {
         Span<int> target = stackalloc int[10];
+        Span<int> source = stackalloc int[10];
         CountDigits(target, n);
 
-        for (var i = 1; i > 0; i <<= 1)
+        for (var i = 0; i < sizeof(int) * 8; i++)
         {
-            Span<int> source = stackalloc int[10];
-            CountDigits(source, i);
-
+            CountDigits(source, 1 << i);
             if (target.SequenceEqual(source))
                 return true;
         }
@@ -18,6 +17,8 @@ public class Solution
 
         void CountDigits(Span<int> digits, int n)
         {
+            digits.Clear();
+
             for (; n > 0; n /= 10)
                 digits[n % 10] += 1;
         }
