@@ -19,8 +19,11 @@ public class Solution
         {
             digits.Clear();
 
-            for (; n > 0; n /= 10)
-                digits[n % 10] += 1;
+            while (n > 0)
+            {
+                (n, var digit) = int.DivRem(n, 10);
+                digits[digit] += 1;
+            }
         }
     }
 }
