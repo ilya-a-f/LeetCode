@@ -6,7 +6,7 @@ public class Solution
         Span<int> source = stackalloc int[10];
         CountDigits(target, n);
 
-        for (var i = 0; i < sizeof(int) * 8; i++)
+        for (var i = 0; i < sizeof(int) * 8 - 1; i++)
         {
             CountDigits(source, 1 << i);
             if (target.SequenceEqual(source))
