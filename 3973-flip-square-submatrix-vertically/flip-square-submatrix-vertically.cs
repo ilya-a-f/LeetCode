@@ -5,7 +5,7 @@ public class Solution
         for (var i = 0; i < k / 2; i++)
         for (var c = y; c < k + y; c++)
         {
-            var j = k - 1 - i;
+            var j = k - i - 1;
             ref var val1 = ref grid[x + i][c];
             ref var val2 = ref grid[x + j][c];
             (val1, val2) = (val2, val1);
