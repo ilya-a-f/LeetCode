@@ -19,10 +19,10 @@ public class Solution
 
     public record Window(int[] arr, int target)
     {
-        public int Beg { get; private set; }
-        public int End { get; private set; }
-        public int Sum { get; private set; }
-        public int? MinLen { get; private set; }
+        public int Beg;
+        public int End;
+        public int Sum;
+        public int? MinLen;
         public int Len => End - Beg;
 
         public bool MoveOneStep(int limit)
