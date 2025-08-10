@@ -1,47 +1,43 @@
 public class Solution
 {
-    public class Window
-    {
-        public int beg;
-        public int end;
-        public int sum;
-        public int len = int.MaxValue;
-
-        public override string ToString() => $"{{beg={beg} end={end} sum={sum} len={len}}}";
-    }
-
     public int MinSumOfLengths(int[] arr, int target)
     {
-        var left = new Window();
-        var right = new Window();
+        var left = new Window(arr, target);
+        var right = new Window(arr, target);
         var result = int.MaxValue;
 
-        while (MoveWindow(right, arr.Length))
+        while (right.Move(limit: arr.Length))
         {
-            while (MoveWindow(left, right.beg));
+            while (left.Move(limit: right.beg));
 
-            //Console.WriteLine($"left={left} right={right}");
-
-            if (right.sum == target && left.len != int.MaxValue)
-                result = Math.Min(result, left.len + right.end - right.beg + 1);
+            if (right.Sum == target && left.MinLen != int.MaxValue)
+                result = Math.Min(result, left.MinLen + right.Len);
         }
 
         return result == int.MaxValue ? -1 : result;
+    }
 
-        bool MoveWindow(Window win, int length)
+    public class Window(int[] arr, int target)
+    {
+        public int beg, end;
+        public int Sum { get; private set; }
+        public int MinLen { get; private set; } = int.MaxValue;
+        public int Len => end - beg;
+
+        public bool Move(int limit)
         {
-            if (win.end >= length)
+            if (end >= limit)
                 return false;
             
-            win.sum += arr[win.end];
+            Sum += arr[end];
+            end += 1;
 
-            while (win.sum > target && win.beg < win.end)
-                win.sum -= arr[win.beg++];
+            while (Sum > target && beg < end)
+                Sum -= arr[beg++];
             
-            if (win.sum == target)
-                win.len = Math.Min(win.len, win.end - win.beg);
+            if (Sum == target)
+                MinLen = Math.Min(MinLen, Len);
             
-            win.end += 1;
             return true;
         }
     }
