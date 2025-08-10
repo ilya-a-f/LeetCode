@@ -4,11 +4,11 @@ public class Solution
     {
         Span<int> target = stackalloc int[10];
         Span<int> source = stackalloc int[10];
-        CountDigits(target, n);
+        CountDigits(source, n);
 
         for (var i = 0; i < sizeof(int) * 8 - 1; i++)
         {
-            CountDigits(source, 1 << i);
+            CountDigits(target, 1 << i);
             if (target.SequenceEqual(source))
                 return true;
         }
