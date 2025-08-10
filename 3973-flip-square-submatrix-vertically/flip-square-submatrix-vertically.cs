@@ -5,10 +5,10 @@ public class Solution
         for (var i = 0; i < k / 2; i++)
         for (var c = y; c < k + y; c++)
         {
-            var j = x + k - 1 - i;
-            var tmp = grid[x + i][c];
-            grid[x + i][c] = grid[j][c];
-            grid[j][c] = tmp;
+            var j = k - 1 - i;
+            ref var val1 = ref grid[x + i][c];
+            ref var val2 = ref grid[x + j][c];
+            (val1, val2) = (val2, val1);
         }
 
         return grid;
