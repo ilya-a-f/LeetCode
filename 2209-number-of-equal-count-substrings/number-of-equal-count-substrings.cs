@@ -1,18 +1,13 @@
 public class Solution
 {
-    const int maxChars = 'z' - 'a' + 1;
-
     public int EqualCountSubstrings(string s, int count)
     {
-        var result = 0;
+        var alpabetSize = 'z' - 'a' + 1;
+        return Enumerable.Range(1, alpabetSize).Sum(FixedSize);
 
-        for (var chars = 1; chars <= maxChars; chars++)
-            AddResult(chars);
-
-        return result;
-
-        void AddResult(int chars)
+        int FixedSize(int chars)
         {
+            var result = 0;
             var length = chars * count;
             var freq = new int['z' + 1];
 
@@ -23,10 +18,12 @@ public class Solution
 
                 if (i >= length && freq[s[i - length]]-- == count)
                     chars += 1;
-                
+
                 if (i >= length - 1 && chars == 0)
                     result += 1;
             }
+
+            return result;
         }
     }
 }
