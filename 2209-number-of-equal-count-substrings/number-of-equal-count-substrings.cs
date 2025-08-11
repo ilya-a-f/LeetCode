@@ -2,10 +2,10 @@ public class Solution
 {
     public int EqualCountSubstrings(string s, int count)
     {
-        var alpabetSize = 'z' - 'a' + 1;
-        return Enumerable.Range(1, alpabetSize).Sum(FixedSize);
+        var alphabetSize = 'z' - 'a' + 1;
+        return Enumerable.Range(1, alphabetSize).Sum(FixedLength);
 
-        int FixedSize(int chars)
+        int FixedLength(int chars)
         {
             var result = 0;
             var length = chars * count;
