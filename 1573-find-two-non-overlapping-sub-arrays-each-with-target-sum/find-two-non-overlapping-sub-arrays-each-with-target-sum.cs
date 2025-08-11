@@ -2,16 +2,16 @@ public class Solution
 {
     public int MinSumOfLengths(int[] arr, int target)
     {
-        var left = new Window(arr, target);
-        var right = new Window(arr, target);
         var result = int.MaxValue;
+        var first  = new Window(arr, target);
+        var second = new Window(arr, target);
 
-        while (right.MoveOneStep(limit: arr.Length))
+        while (first.SlideOneStepRight(limit: arr.Length))
         {
-            while (left.MoveOneStep(limit: right.Beg));
+            while (second.SlideOneStepRight(limit: first.Beg));
 
-            if (right.Sum == target && left.MinLen != int.MaxValue)
-                result = Math.Min(result, left.MinLen + right.Len);
+            if (first.Sum == target && int.MaxValue != second.MinLen)
+                result = Math.Min(result, first.Len + second.MinLen);
         }
 
         return result == int.MaxValue ? -1 : result;
@@ -23,7 +23,7 @@ public class Solution
         public int Len => End - Beg;
         public int MinLen = int.MaxValue;
 
-        public bool MoveOneStep(int limit)
+        public bool SlideOneStepRight(int limit)
         {
             if (End >= limit)
                 return false;
