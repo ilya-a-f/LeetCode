@@ -2,16 +2,14 @@ public class Solution
 {
     public int[] ProductQueries(int n, int[][] queries)
     {
-        var list = new List<int>();
+        var powers = new List<int>();
+        var result = new int[queries.Length];
 
         for (var i = 0; i < sizeof(int) * 8; i++)
         {
             if ((n & 1 << i) != 0)
-                list.Add(1 << i);
+                powers.Add(1 << i);
         }
-
-        var powers = list.ToArray();
-        var result = new int[queries.Length];
 
         for (var i = 0; i < queries.Length; i++)
         {
