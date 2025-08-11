@@ -11,20 +11,23 @@ public class Solution
         }
 
         var powers = list.ToArray();
+        var result = new int[queries.Length];
 
-        return Array.ConvertAll(queries, q => 
+        for (var i = 0; i < queries.Length; i++)
         {
-            var left  = q[0];
-            var right = q[1];
+            var left  = queries[i][0];
+            var right = queries[i][1];
             var answer = 1L;
 
-            for (var i = left; i <= right; i++)
+            for (var j = left; j <= right; j++)
             {
-                answer *= powers[i];
+                answer *= powers[j];
                 answer %= 1_000_000_007;
             }
 
-            return (int)answer;
-        });
+            result[i] = (int)answer;
+        }
+
+        return result;
     }
 }
