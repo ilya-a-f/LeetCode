@@ -25,15 +25,12 @@ public class Solution
 
         foreach (var interval in intervals)
         {
-            if (merged.Count == 0 ||
-                merged[^1][1] < interval[0] ||
-                merged[^1][0] > interval[1])
+            if (merged.Count == 0 || interval[0] > merged[^1][1])
             {
                 merged.Add([..interval]);
             }
             else
             {
-                merged[^1][0] = Math.Min(merged[^1][0], interval[0]);
                 merged[^1][1] = Math.Max(merged[^1][1], interval[1]);
             }
         }
