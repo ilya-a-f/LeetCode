@@ -2,50 +2,45 @@ public class Solution
 {
     public int MinConnectedGroups(int[][] intervals, int k)
     {
-        int maxGroups = 0, curGroups = 0;
-        var merged = GetMergedIntervals();
+        var merged = MergeIntervals(intervals);
+        var result = merged.Count;
+        var groups = 0;
 
         for (int left = 0, right = 0; right < merged.Count; right++)
         {
-            curGroups += 1;
             var maxEnd = merged[right].Start - k;
+            groups += 1;
 
-            while (merged[left].End < maxEnd)
-            {
-                curGroups -= 1;
-                left++;
-            }
+            for (; merged[left].End < maxEnd; left++)
+                groups -= 1;
 
-            maxGroups = Math.Max(curGroups, maxGroups);
+            result = Math.Min(result, merged.Count - groups + 1);
         }
 
-        return merged.Count - maxGroups + 1;
+        return result;
+    }
 
-        List<Interval> GetMergedIntervals()
+    public List<Interval> MergeIntervals(int[][] intervals)
+    {
+        var merged = new List<Interval>();
+
+        foreach (var interval in intervals.OrderBy(i => i[0]))
         {
-            Array.Sort(intervals, (a, b) => a[0].CompareTo(b[0]));
-            var merged = new List<Interval>();
+            var current = new Interval(interval);
 
-            foreach (var interval in intervals)
-            {
-                var current = new Interval(interval);
-
-                if (merged.Count == 0 || !current.IsOverlapping(merged[^1]))
-                    merged.Add(current);
-                else
-                    merged[^1] = merged[^1].Merge(current);
-            }
-
-            return merged;
+            if (merged.Count == 0 || !current.IsOverlapping(merged[^1]))
+                merged.Add(current);
+            else
+                merged[^1] = merged[^1].Merge(current);
         }
+
+        return merged;
     }
 }
 
 public readonly record struct Interval(int Start, int End)
 {
     public Interval(int[] point) : this(point[0], point[1]) { }
-
-    public bool IsEmpty => this.Start > this.End;
 
     public bool IsOverlapping(Interval other) =>
         this.Start <= other.End && other.Start <= this.End;
