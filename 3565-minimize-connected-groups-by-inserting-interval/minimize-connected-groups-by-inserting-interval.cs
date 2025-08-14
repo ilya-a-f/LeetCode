@@ -22,9 +22,10 @@ public class Solution
 
     public List<Interval> MergeIntervals(int[][] intervals)
     {
+        Array.Sort(intervals, (a, b) => a[0].CompareTo(b[0]));
         var merged = new List<Interval>();
 
-        foreach (var interval in intervals.OrderBy(i => i[0]))
+        foreach (var interval in intervals)
         {
             var current = new Interval(interval);
 
