@@ -4,17 +4,15 @@ public class Solution
     {
         var merged = MergeIntervals(intervals);
         var result = merged.Count;
-        var groups = 0;
 
         for (int left = 0, right = 0; right < merged.Count; right++)
         {
             var maxEnd = merged[right][0] - k;
-            groups += 1;
 
-            for (; merged[left][1] < maxEnd; left++)
-                groups -= 1;
+            while (merged[left][1] < maxEnd)
+                left += 1;
 
-            result = Math.Min(result, merged.Count - groups + 1);
+            result = Math.Min(result, merged.Count - right + left);
         }
 
         return result;
