@@ -8,8 +8,7 @@ public class Solution
         for (int left = 0, right = 0; right < merged.Count; right++)
         {
             var maxEnd = merged[right][0] - k;
-
-            while (merged[left][1] < maxEnd)
+            while (maxEnd > merged[left][1])
                 left += 1;
 
             result = Math.Min(result, merged.Count - right + left);
@@ -26,7 +25,7 @@ public class Solution
         foreach (var interval in intervals)
         {
             if (merged.Count > 0 && interval[0] <= merged[^1][1])
-                merged[^1][1] = Math.Max(merged[^1][1], interval[1]);
+                merged[^1][1] = Math.Max(interval[1], merged[^1][1]);
             else
                 merged.Add([..interval]);
         }
