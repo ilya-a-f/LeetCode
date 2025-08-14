@@ -7,7 +7,7 @@ public class Solution
 
         for (int left = 0, right = 0; right < merged.Count; right++)
         {
-            while (merged[right][0] - merged[left][1] > k)
+            while (merged[left][1] + k < merged[right][0])
                 left += 1;
 
             result = Math.Min(result, merged.Count - right + left);
