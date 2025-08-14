@@ -22,15 +22,15 @@ public class Solution
 
     public List<int[]> MergeIntervals(int[][] intervals)
     {
-        Array.Sort(intervals, (a, b) => a[0].CompareTo(b[0]));
+        //Array.Sort(intervals, (a, b) => a[0].CompareTo(b[0]));
         var merged = new List<int[]>();
 
-        foreach (var interval in intervals)
+        foreach (var interval in intervals.OrderBy(i => i[0]))
         {
             if (merged.Count == 0 ||
                 interval[0] > merged[^1][1] ||
                 interval[1] < merged[^1][0])
-                merged.Add(interval);
+                merged.Add([..interval]);
             else
             {
                 merged[^1][0] = Math.Min(merged[^1][0], interval[0]);
