@@ -20,19 +20,15 @@ public class Solution
 
     public List<int[]> MergeIntervals(int[][] intervals)
     {
-        Array.Sort(intervals, (a, b) => a[0].CompareTo(b[0]));
+        Array.Sort(intervals, (a, b) => a[0] - b[0]);
         var merged = new List<int[]>();
 
         foreach (var interval in intervals)
         {
-            if (merged.Count == 0 || interval[0] > merged[^1][1])
-            {
-                merged.Add([..interval]);
-            }
-            else
-            {
+            if (merged.Count > 0 && interval[0] <= merged[^1][1])
                 merged[^1][1] = Math.Max(merged[^1][1], interval[1]);
-            }
+            else
+                merged.Add([..interval]);
         }
 
         return merged;
