@@ -24,7 +24,6 @@ public class Solution
             {
                 var span1 = nums1.AsSpan(i, len);
                 var span2 = nums2.AsSpan(j, len);
-
                 if (span1.SequenceEqual(span2))
                     return true;
             }
