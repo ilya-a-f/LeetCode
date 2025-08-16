@@ -2,9 +2,9 @@ public class Solution
 {
     public int MinSensors(int n, int m, int k)
     {
-        var r = 2 * k + 1;
-        var x = (n + r - 1) / r;
-        var y = (m + r - 1) / r;
-        return x * y;                
+        var d = 2 * k + 1;
+        var rows = (n + d - 1) / d;
+        var cols = (m + d - 1) / d;
+        return rows * cols;
     }
 }
