@@ -3,7 +3,6 @@ public class Solution
     public int MinRemoval(int[] nums, int k)
     {
         Array.Sort(nums);
-
         var result = int.MaxValue;
 
         for (int beg = 0, end = 0; end < nums.Length; end++)
@@ -15,7 +14,6 @@ public class Solution
             var removal = nums.Length - length;
             result = Math.Min(result, removal);
         }
-
 
         return result;
     }
