@@ -1,34 +1,38 @@
-public class Solution
+public class Solution 
 {
-    public int MinOperations(string initial, string target)
+    public int MinOperations(string initial, string target) 
     {
-        var left = 0;
-        var right = Math.Min(initial.Length, target.Length);
+        var cache = new int[initial.Length, target.Length];
+        var max = 0;
 
-        while (left <= right)
+        for (var r = 0; r < initial.Length; r++)
+        for (var c = 0; c < target.Length; c++)
+            cache[r, c] = -1;
+
+        Impl(0, 0);
+
+        return initial.Length + target.Length - max - max;
+
+        int Impl(int i, int j)
         {
-            var mid = (left + right) / 2;
+            if (i >= initial.Length || j >= target.Length) return 0;
+            
+            if (cache[i, j] >= 0) return cache[i, j];
 
-            if (CheckLength(mid))
-                left = mid + 1;
-            else
-                right = mid - 1;
-        }
-
-        return initial.Length - right + target.Length - right;
-
-        bool CheckLength(int len)
-        {
-            for (var i = 0; i <= initial.Length - len; i++)
-            for (var j = 0; j <= target.Length - len; j++)
+            var result = 0;
+            
+            if (initial[i] == target[j]) 
             {
-                var span1 = initial.AsSpan(i, len);
-                var span2 = target.AsSpan(j, len);
-                if (span1.SequenceEqual(span2))
-                    return true;
+                result = Impl(i + 1, j + 1) + 1;
+                max = Math.Max(result, max);
             }
 
-            return false;
+            cache[i, j] = result;
+            
+            Impl(i + 1, j);
+            Impl(i, j + 1);
+
+            return result;
         }
     }
 }
