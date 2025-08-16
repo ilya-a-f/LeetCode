@@ -7,15 +7,13 @@ public class Solution
 
         for (int beg = 0, end = 0; end < s.Length; end++)
         {
-            if (end > 0 && s[end - 1] == s[end])
+            if (end > 0 && s[end] == s[end - 1])
                 adjacent += 1;
 
-            while (adjacent > 1)
+            for (; adjacent > 1; beg++)
             {
                 if (s[beg] == s[beg + 1])
                     adjacent -= 1;
-
-                beg += 1;
             }
 
             result = Math.Max(result, end - beg + 1);
