@@ -20,22 +20,17 @@ public class Solution
 public class Window(int[] prizePositions, int k)
 {
     public int beg, end;
-    public int curSum, maxSum;
+    public int maxSum;
+    public int curSum => end - beg;
 
     public bool ShiftRight(int limit)
     {
         if (end >= limit)
             return false;
 
-        var maxBeg = prizePositions[end];
-        curSum += 1;
-        end += 1;
-
-        while (prizePositions[beg] + k < maxBeg)
-        {
+        var maxBeg = prizePositions[end++];
+        while (maxBeg > prizePositions[beg] + k)
             beg += 1;
-            curSum -= 1;
-        }
 
         maxSum = Math.Max(maxSum, curSum);
         return true;
