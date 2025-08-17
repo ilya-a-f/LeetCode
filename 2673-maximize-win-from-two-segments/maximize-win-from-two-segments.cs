@@ -3,14 +3,14 @@ public class Solution
     public int MaximizeWin(int[] prizePositions, int k)
     {
         var result = 0;
-        var windowFirst = new Window(prizePositions, k);
-        var windowSecond = new Window(prizePositions, k);
+        var first = new Window(prizePositions, k);
+        var second = new Window(prizePositions, k);
 
-        while (windowFirst.Shift(limit: prizePositions.Length))
+        while (first.Shift(limit: prizePositions.Length))
         {
-            while (windowSecond.Shift(limit: windowFirst.Left));
+            while (second.Shift(limit: first.Left));
 
-            result = Math.Max(result, windowFirst.CurPrize + windowSecond.MaxPrize);
+            result = Math.Max(result, first.CurPrize + second.MaxPrize);
         }
 
         return result;
