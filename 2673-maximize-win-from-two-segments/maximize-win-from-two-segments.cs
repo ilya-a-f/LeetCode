@@ -6,34 +6,34 @@ public class Solution
         var windowFirst = new Window(prizePositions, k);
         var windowSecond = new Window(prizePositions, k);
 
-        while (windowFirst.ShiftRight(limit: prizePositions.Length))
+        while (windowFirst.Shift(limit: prizePositions.Length))
         {
-            while (windowSecond.ShiftRight(limit: windowFirst.Beg));
+            while (windowSecond.Shift(limit: windowFirst.Left));
 
             result = Math.Max(result, windowFirst.CurPrize + windowSecond.MaxPrize);
         }
 
-        return result;        
+        return result;
     }
-}
 
-public class Window(int[] prizePositions, int k)
-{
-    public int Beg { get; private set; }
-    public int End { get; private set; }
-    public int MaxPrize { get; private set; }
-    public int CurPrize => End - Beg;
-
-    public bool ShiftRight(int limit)
+    record Window(int[] prizePositions, int k)
     {
-        if (End >= limit)
-            return false;
+        public int Left { get; private set; }
+        public int Right { get; private set; }
+        public int MaxPrize { get; private set; }
+        public int CurPrize => Right - Left;
 
-        var maxBeg = prizePositions[End++];
-        while (maxBeg > prizePositions[Beg] + k)
-            Beg += 1;
+        public bool Shift(int limit)
+        {
+            if (Right >= limit)
+                return false;
 
-        MaxPrize = Math.Max(CurPrize, MaxPrize);
-        return true;
+            while (prizePositions[Left] + k < prizePositions[Right])
+                Left += 1;
+
+            Right += 1;
+            MaxPrize = Math.Max(CurPrize, MaxPrize);
+            return true;
+        }
     }
 }
