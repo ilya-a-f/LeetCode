@@ -3,7 +3,7 @@ public class Solution
     public int MaximizeWin(int[] prizePositions, int k)
     {
         var result = 0;
-        var first = new Window(prizePositions, k);
+        var first  = new Window(prizePositions, k);
         var second = new Window(prizePositions, k);
 
         while (first.Shift(limit: prizePositions.Length))
@@ -28,7 +28,7 @@ public class Solution
             if (Right >= limit)
                 return false;
 
-            while (prizePositions[Left] + k < prizePositions[Right])
+            while (prizePositions[Right] - prizePositions[Left] > k)
                 Left += 1;
 
             Right += 1;
