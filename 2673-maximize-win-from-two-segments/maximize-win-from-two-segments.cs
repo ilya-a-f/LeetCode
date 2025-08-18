@@ -6,9 +6,9 @@ public class Solution
         var first  = new Window(prizePositions, k);
         var second = new Window(prizePositions, k);
 
-        while (first.Shift(limit: prizePositions.Length))
+        while (first.Slide(limit: prizePositions.Length))
         {
-            while (second.Shift(limit: first.Left));
+            while (second.Slide(limit: first.Left));
 
             result = Math.Max(result, first.CurPrize + second.MaxPrize);
         }
@@ -23,7 +23,7 @@ public class Solution
         public int MaxPrize { get; private set; }
         public int CurPrize => Right - Left;
 
-        public bool Shift(int limit)
+        public bool Slide(int limit)
         {
             if (Right >= limit)
                 return false;
