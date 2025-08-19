@@ -33,14 +33,14 @@ public class Solution
 
     public IEnumerable<Record> RLE(string text)
     {
-        var start = -1;
+        var start = 0;
 
         for (var i = 0; i < text.Length; i++)
         {
             if (i + 1 == text.Length || text[i] != text[i + 1])
             {
-                yield return new Record(text[i], i - start);
-                start = i;
+                yield return new Record(text[i], i - start + 1);
+                start = i + 1;
             }
         }
     }
