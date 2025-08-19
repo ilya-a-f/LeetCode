@@ -9,25 +9,25 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CountSubarraySum(mid) < k)
-                left = mid + 1;
-            else
+            if (CountSubarraysWithSumLessOrEqual(mid) >= k)
                 right = mid;
+            else
+                left = mid + 1;                
         }
 
         return left;
 
-        int CountSubarraySum(int sum)
+        int CountSubarraysWithSumLessOrEqual(int max)
         {
-            var cur = 0;
+            var sum = 0;
             var count = 0;
 
             for (int beg = 0, end = 0; end < nums.Length; end++)
             {
-                cur += nums[end];
+                sum += nums[end];
 
-                for (; cur > sum; beg++)
-                    cur -= nums[beg];
+                for (; sum > max; beg++)
+                    sum -= nums[beg];
 
                 count += end - beg + 1;
             }
