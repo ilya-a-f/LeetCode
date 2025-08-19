@@ -2,33 +2,24 @@ public class Solution
 {
     public int MaxRepOpt1(string text)
     {
+        var result = 0;
         var freq = new int['z' + 1];
         foreach (var c in text)
             freq[c] += 1;
-        
-        var result = 0;
-        var prev = (chr: '\0', cnt: 0);
+
+        var prev     = (chr: '\0', cnt: 0);
         var prevprev = (chr: '\0', cnt: 0);
 
         foreach (var curr in RLE(text))
         {
-            {
-                var count = curr.cnt;
-                if (freq[curr.chr] > count)
-                    count += 1;
+            var count = curr.cnt;
+            if (prev.cnt == 1 && prevprev.chr == curr.chr)
+                count += prevprev.cnt;
 
-                result = Math.Max(result, count);
-            }
+            if (freq[curr.chr] > count)
+                count += 1;
 
-            if (prevprev.chr != '\0' && prev.cnt == 1 && prevprev.chr == curr.chr)
-            {
-                var count = prevprev.cnt + curr.cnt;
-                if (freq[curr.chr] > count)
-                    count += 1;
-
-                result = Math.Max(result, count);
-            }
-
+            result = Math.Max(result, count);
             (prevprev, prev) = (prev, curr);
         }
 
