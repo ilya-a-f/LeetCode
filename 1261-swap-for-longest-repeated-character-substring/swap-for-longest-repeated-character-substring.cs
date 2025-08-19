@@ -3,7 +3,7 @@ public class Solution
     public int MaxRepOpt1(string text)
     {
         var result = 0;
-        var freq = new int['z' + 1];
+        Span<int> freq = stackalloc int['z' + 1];
         foreach (var c in text)
             freq[c] += 1;
 
