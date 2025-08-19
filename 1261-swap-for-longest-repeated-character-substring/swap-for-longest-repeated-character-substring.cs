@@ -1,22 +1,24 @@
 public class Solution
 {
+    record struct Record(char Char, int Count);
+
     public int MaxRepOpt1(string text)
     {
-        var result = 0;
-        Span<int> freq = stackalloc int['z' + 1];
+        var freq = new int['z' + 1];
         foreach (var c in text)
             freq[c] += 1;
 
-        var prev     = (chr: '\0', cnt: 0);
-        var prevprev = (chr: '\0', cnt: 0);
+        var result = 0;
+        var prev = new Record();
+        var prevprev = new Record();
 
         foreach (var curr in RLE(text))
         {
-            var count = curr.cnt;
-            if (prev.cnt == 1 && prevprev.chr == curr.chr)
-                count += prevprev.cnt;
+            var count = curr.Count;
+            if (curr.Char == prevprev.Char && prev.Count == 1)
+                count += prevprev.Count;
 
-            if (freq[curr.chr] > count)
+            if (count < freq[curr.Char])
                 count += 1;
 
             result = Math.Max(result, count);
@@ -25,7 +27,7 @@ public class Solution
 
         return result;
 
-        IEnumerable<(char chr, int cnt)> RLE(string text)
+        IEnumerable<Record> RLE(string text)
         {
             var start = 0;
 
@@ -33,7 +35,7 @@ public class Solution
             {
                 if (i + 1 == text.Length || text[i] != text[i + 1])
                 {
-                    yield return (text[i], i - start + 1);
+                    yield return new Record(text[i], i - start + 1);
                     start = i + 1;
                 }
             }
