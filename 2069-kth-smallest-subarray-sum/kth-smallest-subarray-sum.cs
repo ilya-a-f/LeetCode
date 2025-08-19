@@ -17,10 +17,10 @@ public class Solution
 
         return left;
 
-        long CountSubarraySum(int sum)
+        int CountSubarraySum(int sum)
         {
             var cur = 0;
-            var count = 0L;
+            var count = 0;
 
             for (int beg = 0, end = 0; end < nums.Length; end++)
             {
