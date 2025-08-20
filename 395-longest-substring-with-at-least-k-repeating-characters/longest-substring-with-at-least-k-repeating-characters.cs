@@ -22,15 +22,16 @@ public class Solution
             for (int beg = 0, end = 0; end < s.Length; end++)
             {
                 freq.TryAdd(s[end], 0);
+
                 if (++freq[s[end]] == k)
                     goodChars += 1;
 
                 for (; freq.Count > chars; beg++)
                 {
-                    if (freq[s[beg]]-- == k)
+                    if (freq[s[beg]] == k)
                         goodChars -= 1;
 
-                    if (freq[s[beg]] == 0)
+                    if (--freq[s[beg]] == 0)
                         freq.Remove(s[beg]);
                 }
 
