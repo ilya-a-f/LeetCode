@@ -33,7 +33,7 @@ public class Solution
                     freq[s[beg]] -= 1;
                 }
 
-                if (goodChars == chars && diffChars == chars)
+                if (goodChars == chars)
                     maxLength = Math.Max(maxLength, end - beg + 1);
             }
 
