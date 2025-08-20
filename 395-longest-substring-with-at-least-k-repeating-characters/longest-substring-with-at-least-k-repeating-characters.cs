@@ -7,13 +7,13 @@ public class Solution
 
         for (var chars = 1; chars <= size; chars++)
         {
-            var length = LongestSubstringWithChars(chars);
+            var length = LongestSubstringOfChars(chars);
             result = Math.Max(result, length);
         }
 
         return result;
 
-        int LongestSubstringWithChars(int chars)
+        int LongestSubstringOfChars(int chars)
         {
             var maxLength = 0;
             var goodChars = 0;
