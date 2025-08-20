@@ -18,7 +18,7 @@ public class Solution
             var maxLength = 0;
             var goodChars = 0;
             var diffChars = 0;
-            var freq = new int['z' + 1];
+            Span<int> freq = stackalloc int['z' + 1];
 
             for (int beg = 0, end = 0; end < s.Length; end++)
             {
