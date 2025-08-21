@@ -2,23 +2,25 @@ public class Solution
 {
     public int MaximumWhiteTiles(int[][] tiles, int carpetLen)
     {
-        Array.Sort(tiles, (a, b) => a[0] - b[0]);
         var result = 0;
         var covered = 0;
+        Array.Sort(tiles, (a, b) => a[0] - b[0]);
 
-        for (int i = 0, j = 0; i < tiles.Length; i++)
+        for (int left = 0, right = 0; right < tiles.Length; right++)
         {
-            var left = tiles[i][0];
-            var right = tiles[i][1];
-            covered += right - left + 1;
+            covered += EndOf(right) - StartOf(right) + 1;
 
-            for (; tiles[j][1] <= right - carpetLen; j++)
-                covered -= tiles[j][1] - tiles[j][0] + 1;
+            for (; EndOf(left) < EndOf(right) - carpetLen; left++)
+                covered -= EndOf(left) - StartOf(left) + 1;
 
-            var uncovered = Math.Max(0, right - carpetLen - tiles[j][0] + 1);
+            var uncovered = EndOf(right) - carpetLen - StartOf(left) + 1;
+            uncovered = Math.Max(uncovered, 0);
             result = Math.Max(result, covered - uncovered);
         }
 
         return result;
+
+        int StartOf(int i) => tiles[i][0];
+        int EndOf(int i) => tiles[i][1];
     }
 }
