@@ -13,7 +13,7 @@ public class Solution
             for (; EndOf(left) < EndOf(right) - carpetLen; left++)
                 covered -= EndOf(left) - StartOf(left) + 1;
 
-            var uncovered = EndOf(right) - carpetLen - StartOf(left) + 1;
+            var uncovered = EndOf(right) - StartOf(left) - carpetLen + 1;
             uncovered = Math.Max(uncovered, 0);
             result = Math.Max(result, covered - uncovered);
         }
@@ -21,6 +21,7 @@ public class Solution
         return result;
 
         int StartOf(int i) => tiles[i][0];
+
         int EndOf(int i) => tiles[i][1];
     }
 }
