@@ -14,8 +14,7 @@ public class Solution
                 covered -= EndOf(left) - StartOf(left) + 1;
 
             var uncovered = EndOf(right) - StartOf(left) - carpetLen + 1;
-            uncovered = Math.Max(uncovered, 0);
-            result = Math.Max(result, covered - uncovered);
+            result = Math.Max(result, covered - Math.Max(uncovered, 0));
         }
 
         return result;
