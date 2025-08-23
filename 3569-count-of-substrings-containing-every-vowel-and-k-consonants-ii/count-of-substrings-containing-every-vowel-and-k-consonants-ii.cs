@@ -12,10 +12,10 @@ public class Solution
             CounterOf(freq1, word[end]) += 1;
             CounterOf(freq2, word[end]) += 1;
 
-            for (; Valid(freq1, k); beg1++)
+            for (; Valid(freq1, k + 1); beg1++)
                 CounterOf(freq1, word[beg1]) -= 1;
 
-            for (; Valid(freq2, k - 1); beg2++)
+            for (; Valid(freq2, k + 0); beg2++)
                 CounterOf(freq2, word[beg2]) -= 1;
 
             result += beg2 - beg1;
@@ -32,7 +32,7 @@ public class Solution
                 'i' => 2,
                 'o' => 3,
                 'u' => 4,
-                    _ => 5,
+                  _ => 5,
             };
 
             return ref freq[i];
@@ -44,6 +44,6 @@ public class Solution
             freq[2] > 0 &&
             freq[3] > 0 &&
             freq[4] > 0 &&
-            freq[5] > n;
+            freq[5] >= n;
     }
 }
