@@ -12,7 +12,7 @@ public class Solution
             CounterOf(freq1, word[end]) += 1;
             CounterOf(freq2, word[end]) += 1;
 
-            for (; Valid(freq1, k - 0); beg1++)
+            for (; Valid(freq1, k); beg1++)
                 CounterOf(freq1, word[beg1]) -= 1;
 
             for (; Valid(freq2, k - 1); beg2++)
