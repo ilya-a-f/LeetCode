@@ -38,12 +38,12 @@ public class Solution
             return ref freq[i];
         }
 
-        bool Valid(Span<int> freq, int n) =>
+        bool Valid(Span<int> freq, int cons) =>
             freq[0] > 0 &&
             freq[1] > 0 &&
             freq[2] > 0 &&
             freq[3] > 0 &&
             freq[4] > 0 &&
-            freq[5] >= n;
+            freq[5] >= cons;
     }
 }
