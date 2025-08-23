@@ -42,9 +42,6 @@ public class Solution
 
         int MinimumArea(int[][] grid, int rowBeg, int rowEnd, int colBeg, int colEnd)
         {
-            if (rowBeg == rowEnd || colBeg == colEnd)
-                return 0;
-
             var (rowMin, colMin) = (rowEnd, colEnd);
             var (rowMax, colMax) = (rowBeg, colBeg);
 
