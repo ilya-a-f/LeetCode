@@ -16,10 +16,10 @@ public class Solution
 
         int CheckValue(int candidate)
         {
-            var lowerBoundCandidate = nums.BinarySearch(num => num >= candidate);
-            var upperBoundCandidate = nums.BinarySearch(num => num >  candidate);
-            var lowerBoundMinimum = nums.BinarySearch(num => num >= candidate - k);
-            var upperBoundMaximum = nums.BinarySearch(num => num >  candidate + k);
+            var lowerBoundCandidate = nums.LowerBound(candidate);
+            var upperBoundCandidate = nums.UpperBound(candidate);
+            var lowerBoundMinimum = nums.LowerBound(candidate - k);
+            var upperBoundMaximum = nums.UpperBound(candidate + k);
             var candidateFrequency = upperBoundCandidate - lowerBoundCandidate;
             var additionalFrequence = upperBoundMaximum - lowerBoundMinimum - candidateFrequency;
             additionalFrequence = Math.Min(additionalFrequence, numOperations);
@@ -30,7 +30,7 @@ public class Solution
 
 public static class Extensions
 {
-    public static int BinarySearch(this int[] nums, Predicate<int> predicate)
+    public static int LowerBound(this int[] nums, int target)
     {
         var left = 0;
         var right = nums.Length;
@@ -39,10 +39,28 @@ public static class Extensions
         {
             var mid = left + (right - left) / 2;
 
-            if (predicate(nums[mid]))
-                right = mid;
-            else
+            if (nums[mid] < target)
                 left = mid + 1;
+            else
+                right = mid;
+        }
+
+        return left;
+    }
+
+    public static int UpperBound(this int[] nums, int target)
+    {
+        var left = 0;
+        var right = nums.Length;
+
+        while (left < right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (nums[mid] <= target)
+                left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
