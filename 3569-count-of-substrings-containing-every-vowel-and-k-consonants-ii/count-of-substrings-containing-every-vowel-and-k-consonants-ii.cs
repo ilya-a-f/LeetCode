@@ -9,14 +9,14 @@ public class Solution
 
         for (var end = 0; end < word.Length; end++)
         {
-            CounterOf(freq1, word[end]) += 1;
-            CounterOf(freq2, word[end]) += 1;
+            CounterOf(freq1, word[end])++;
+            CounterOf(freq2, word[end])++;
 
             for (; Valid(freq1, k + 1); beg1++)
-                CounterOf(freq1, word[beg1]) -= 1;
+                CounterOf(freq1, word[beg1])--;
 
             for (; Valid(freq2, k + 0); beg2++)
-                CounterOf(freq2, word[beg2]) -= 1;
+                CounterOf(freq2, word[beg2])--;
 
             result += beg2 - beg1;
         }
