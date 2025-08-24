@@ -3,15 +3,18 @@ public class Solution
     public int LongestSubarray(int[] nums)
     {
         var result = 0;
+        var start = 0;
+        var zero = -1;
 
-        for (int beg = 0, end = 0, sum = 0; end < nums.Length; end++)
+        for (var i = 0; i < nums.Length; i++)
         {
-            sum += nums[end];
+            if (nums[i] == 0)
+            {
+                start = zero + 1;
+                zero = i;
+            }
 
-            for (; sum < end - beg; beg++)
-                sum -= nums[beg];
-
-            result = Math.Max(result, end - beg);
+            result = Math.Max(result, i - start);
         }
 
         return result;
