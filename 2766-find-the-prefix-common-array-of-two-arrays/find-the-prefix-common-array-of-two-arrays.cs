@@ -4,13 +4,13 @@ public class Solution
     {
         var n = A.Length;
         var result = new int[n];
-        long numsA = 0, numsB = 0;
+        var nums = new HashSet<int>();
 
         for (var i = 0; i < n; i++)
         {
-            numsA |= 1L << A[i];
-            numsB |= 1L << B[i];
-            result[i] = (int)long.PopCount(numsA & numsB);
+            result[i] += nums.Add(A[i]) ? 0 : 1;
+            result[i] += nums.Add(B[i]) ? 0 : 1;
+            result[i] += i > 0 ? result[i - 1] : 0;
         }
 
         return result;
