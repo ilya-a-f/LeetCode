@@ -10,7 +10,7 @@ public class Solution
         {
             result[i] += nums.Add(A[i]) ? 0 : 1;
             result[i] += nums.Add(B[i]) ? 0 : 1;
-            result[i] += i > 0 ? result[i - 1] : 0;
+            result[i] += result.ElementAtOrDefault(i - 1);
         }
 
         return result;
