@@ -7,9 +7,8 @@ public class Solution
         return GCD(sumOdd, sumEven);
     }
 
-    int Sum(int first, int count, int diff = -1) =>
-	    (2 * first + diff * (count - 1)) * count / 2;
+    int Sum(int first, int count, int diff) =>
+        (2 * first + diff * (count - 1)) * count / 2;
 
     int GCD(int a, int b) => b == 0 ? a : GCD(b, a % b);
-
 }
