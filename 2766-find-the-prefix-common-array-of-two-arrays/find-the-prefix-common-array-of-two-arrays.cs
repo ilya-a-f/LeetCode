@@ -4,7 +4,7 @@ public class Solution
     {
         var n = A.Length;
         var res = new int[n];
-        var nums = new HashSet<int>();
+        var nums = new HashSet<int>(n);
 
         for (var i = 0; i < n; i++)
         {
