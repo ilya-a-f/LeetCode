@@ -2,37 +2,19 @@ public class Solution
 {
     public int LongestSubarray(int[] nums)
     {
-        var left = 0;
-        var right = nums.Length;
+        var result = 0;
+        var sum = 0;
 
-        while (left <= right)
+        for (int beg = 0, end = 0; end < nums.Length; end++)
         {
-            var mid = left + (right - left) / 2;
+            sum += nums[end];
 
-            if (CheckLength(mid))
-                left = mid + 1;
-            else
-                right = mid - 1;
+            for (; sum < end - beg; beg++)
+                sum -= nums[beg];
+
+            result = Math.Max(result, end - beg);
         }
 
-        return right;
-
-        bool CheckLength(int length)
-        {
-            var sum = 0;
-
-            for (var i = 0; i < nums.Length; i++)
-            {
-                sum += nums[i];
-
-                if (i - length - 1 >= 0)
-                    sum -= nums[i - length - 1];
-
-                if (i >= length && sum >= length)
-                    return true;
-            }
-
-            return false;
-        }
+        return result;
     }
 }
