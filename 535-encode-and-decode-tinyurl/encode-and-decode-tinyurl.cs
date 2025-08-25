@@ -3,7 +3,7 @@ public class Codec
     const string alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
     const string prefix = "http://tinyurl.com/";
     const int retry = 10;
-    const int size = 3;
+    const int size = 2;
 
     static readonly Dictionary<string, string> database = new();
 
