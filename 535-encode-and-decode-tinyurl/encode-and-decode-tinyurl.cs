@@ -3,8 +3,8 @@ public class Codec
     const string alphabet = "01234567890abcdefghijklmnopqrstuvwxyz";
     const string prefix = "http://tinyurl.com/";
     const int retry = 10;
-    const int size = 6;
 
+    static int size = int.Log2(int.MaxValue) / int.Log2(alphabet.Length) + 1;
     static readonly Dictionary<string, string> database = new();
 
     public static string GenerateId()
