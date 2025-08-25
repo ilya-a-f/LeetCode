@@ -14,14 +14,13 @@ public class Solution
 
         return true;
 
-        int ToBase(int n, int @base, Span<int> buffer)
+        int ToBase(int n, int b, Span<int> buffer)
         {
-            buffer.Clear();
-            var digits = (int)(Math.Log2(n) / Math.Log2(@base)) + 1;
+            var digits = (int)(Math.Log2(n) / Math.Log2(b)) + 1;
             buffer = buffer[..digits];
 
             for (var i = 1; i <= digits; i++)
-                (buffer[^i], n) = int.DivRem(n, @base);
+                (buffer[^i], n) = int.DivRem(n, b);
 
             return digits;
         }
