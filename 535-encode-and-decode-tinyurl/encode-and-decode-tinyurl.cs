@@ -4,7 +4,7 @@ public class Codec
     const string prefix = "http://tinyurl.com/";
     const int size = 6;
 
-    static Dictionary<string, string> db = new();
+    static Dictionary<string, string> database = new();
 
     // Encodes a URL to a shortened URL
     public string encode(string longUrl)
@@ -20,7 +20,7 @@ public class Codec
         }
 
         var id = new string(buffer);
-        db[id] = longUrl;
+        database[id] = longUrl;
         return prefix + id;
     }
 
@@ -28,6 +28,6 @@ public class Codec
     {
         var i = shortUrl.LastIndexOf('/');
         var id = shortUrl[(i + 1)..];
-        return db[id];
+        return database[id];
     }
 }
