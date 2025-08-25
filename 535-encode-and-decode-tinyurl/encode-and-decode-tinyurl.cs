@@ -1,21 +1,16 @@
 public class Codec
 {
-    const string alphabet = "01234567890abcdefghijklmnopqrstuvwxyz";
+    const string alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
     const string prefix = "http://tinyurl.com/";
     const int retry = 10;
-    static int size = 6;
+    const int size = 5;
 
     static readonly Dictionary<string, string> database = new();
 
-    static Codec()
-    {
-        Console.WriteLine(size);
-    }
-
     public static string GenerateId()
     {
-        var maxRandom = (int)Math.Pow(alphabet.Length, size);
-        var n = Random.Shared.Next(maxRandom);
+        var maxRandom = Math.Pow(alphabet.Length, size);
+        var n = Random.Shared.Next((int)maxRandom);
         Span<char> buffer = stackalloc char[size];
 
         for (var i = 0; i < buffer.Length; i++)
