@@ -2,13 +2,13 @@ public class Solution
 {
     public bool IsStrictlyPalindromic(int n)
     {
-        var maxDigits = (int)Math.Log2(n) + 1;
+        var maxDigits = int.Log2(n) + 1;
         Span<int> buffer = stackalloc int[maxDigits];
 
         for (var b = 2; b <= n - 2; b++)
         {
-            var inBase = ToBase(n, b, buffer);
-            if (!IsPalindromic(inBase))
+            var number = ToBase(n, b, buffer);
+            if (!IsPalindromic(number))
                 return false;
         }
 
@@ -17,12 +17,18 @@ public class Solution
 
     public Span<int> ToBase(int n, int b, Span<int> buffer)
     {
-        var digits = (int)(Math.Log2(n) / Math.Log2(b)) + 1;
+        var digits = 0;
 
-        for (var i = digits - 1; i >= 0; i--)
-            (n, buffer[i]) = int.DivRem(n, b);
+        while (n > 0)
+        {
+            buffer[digits] = n % b;
+            digits += 1;
+            n /= b;
+        }
 
-        return buffer[..digits];
+        buffer = buffer[..digits];
+        buffer.Reverse();
+        return buffer;
     }
 
     public bool IsPalindromic(Span<int> buffer)
