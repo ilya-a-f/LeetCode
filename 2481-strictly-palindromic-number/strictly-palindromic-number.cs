@@ -7,31 +7,32 @@ public class Solution
 
         for (var b = 2; b <= n - 2; b++)
         {
-            var digits = ToBase(n, b, buffer);
-            if (!IsPalindromic(buffer, digits))
+            var inBase = ToBase(n, b, buffer);
+            if (!IsPalindromic(inBase))
                 return false;
         }
 
         return true;
+    }
 
-        int ToBase(int n, int b, Span<int> buffer)
-        {
-            var digits = (int)(Math.Log2(n) / Math.Log2(b)) + 1;
-            buffer = buffer[..digits];
+    public Span<int> ToBase(int n, int b, Span<int> buffer)
+    {
+        var digits = (int)(Math.Log2(n) / Math.Log2(b)) + 1;
 
-            for (var i = 1; i <= digits; i++)
-                (buffer[^i], n) = int.DivRem(n, b);
+        for (var i = digits - 1; i >= 0; i--)
+            (n, buffer[i]) = int.DivRem(n, b);
 
-            return digits;
-        }
+        return buffer[..digits];
+    }
 
-        bool IsPalindromic(Span<int> buffer, int digits)
-        {
-            for (var i = 0; i < digits / 2; i++)
-                if (buffer[i] != buffer[digits - i - 1])
-                    return false;
-            
-            return true;
-        }
+    public bool IsPalindromic(Span<int> buffer)
+    {
+        var len = buffer.Length;
+
+        for (var i = 0; i < len / 2; i++)
+            if (buffer[i] != buffer[len - i - 1])
+                return false;
+
+        return true;
     }
 }
