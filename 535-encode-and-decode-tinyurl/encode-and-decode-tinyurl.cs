@@ -1,13 +1,13 @@
 public class Codec
 {
-    const string alphabet = "01234567890abcdefghijklmnopqrstuvwxyx";
+    const string alphabet = "01234567890abcdefghijklmnopqrstuvwxyz";
     const string prefix = "http://tinyurl.com/";
+    const int retry_count = 10;
     const int size = 6;
 
     static readonly Dictionary<string, string> database = new();
 
-    // Encodes a URL to a shortened URL
-    public string encode(string longUrl)
+    public static string GenerateId()
     {
         var n = Random.Shared.Next(int.MaxValue);
         Span<char> buffer = stackalloc char[size];
@@ -19,15 +19,26 @@ public class Codec
             n /= alphabet.Length;
         }
 
-        var id = new string(buffer);
-        database[id] = longUrl;
-        return prefix + id;
+        return new string(buffer);
+    }
+
+    // Encodes a URL to a shortened URL
+    public string encode(string longUrl)
+    {
+        for (var i = 0; i < retry_count; i++)
+        {
+            var id = GenerateId();
+            if (database.TryAdd(id, longUrl))
+                return prefix + id;
+        }
+
+        throw new Exception("Could not generate unique id");
     }
 
     public string decode(string shortUrl)
     {
         var i = shortUrl.LastIndexOf('/');
-        var id = shortUrl[(i + 1)..];
+        var id = shortUrl.Substring(i + 1);
         return database[id];
     }
 }
