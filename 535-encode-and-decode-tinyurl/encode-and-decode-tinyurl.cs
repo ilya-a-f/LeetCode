@@ -4,7 +4,7 @@ public class Codec
     const string prefix = "http://tinyurl.com/";
     const int size = 6;
 
-    static Dictionary<string, string> database = new();
+    static readonly Dictionary<string, string> database = new();
 
     // Encodes a URL to a shortened URL
     public string encode(string longUrl)
