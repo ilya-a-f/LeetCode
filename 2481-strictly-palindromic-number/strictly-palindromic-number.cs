@@ -35,9 +35,11 @@ public class Solution
     {
         var len = buffer.Length;
 
-        for (var i = 0; i < len; i++)
-            if (buffer[i] != buffer[len - i - 1])
+        for (var i = 0; i < len / 2; i++)
+        {
+            if (buffer[i] != buffer[len - 1 - i])
                 return false;
+        }
 
         return true;
     }
