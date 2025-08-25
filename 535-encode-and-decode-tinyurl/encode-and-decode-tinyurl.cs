@@ -39,6 +39,9 @@ public class Codec
     {
         var i = shortUrl.LastIndexOf('/');
         var id = shortUrl.Substring(i + 1);
-        return database[id];
+        if (database.TryGetValue(id, out var longUrl))
+            return longUrl;
+
+        throw new Exception("Url not found in database");
     }
 }
