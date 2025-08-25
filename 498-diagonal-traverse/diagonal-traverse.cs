@@ -8,9 +8,7 @@ public class Solution
         var query =
             from i in Enumerable.Range(0, m)
             from j in Enumerable.Range(0, n)
-            let isEven = int.IsEvenInteger(i + j)
-            let direct = isEven ? -i : i
-            orderby i + j, direct
+            orderby i + j, (i + j) % 2 == 0 ? -i : i
             select mat[i][j];
 
         return query.ToArray();
