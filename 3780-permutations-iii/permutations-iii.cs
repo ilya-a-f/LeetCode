@@ -3,31 +3,31 @@ public class Solution
     public int[][] Permute(int n)
     {
         var current = new int[n];
-        var visited = new bool[n];
+        var picked = new bool[n];
         var result = new List<int[]>();
-        Search(index: 0);
+        BacktrackingSearch();
         return result.ToArray();
 
-        void Search(int index)
+        void BacktrackingSearch(int i = 0)
         {
-            if (index == n)
+            if (i == n)
             {
                 result.Add([..current]);
                 return;
             }
 
-            for (var i = 1; i <= n; i++)
+            for (var num = 1; num <= n; num++)
             {
-                if (visited[i - 1])
+                if (picked[num - 1])
                     continue;
 
-                if (index > 0 && current[index - 1] % 2 == i % 2)
+                if (i > 0 && current[i - 1] % 2 == num % 2)
                     continue;
 
-                visited[i - 1] = true;
-                current[index] = i;
-                Search(index + 1);
-                visited[i - 1] = false;
+                current[i] = num;
+                picked[num - 1] = true;
+                BacktrackingSearch(i + 1);
+                picked[num - 1] = false;
             }
         }
     }
