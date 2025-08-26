@@ -4,8 +4,8 @@ public class Solution
     {
         var result = 0;
         var n = grid.Length;
-        var rowMax = new int[n];
-        var colMax = new int[n];
+        Span<int> rowMax = stackalloc int[n];
+        Span<int> colMax = stackalloc int[n];
 
         for (var r = 0; r < n; r++)
         for (var c = 0; c < n; c++)
