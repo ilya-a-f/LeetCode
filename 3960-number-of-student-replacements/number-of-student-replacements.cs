@@ -3,17 +3,17 @@ public class Solution
     public int TotalReplacements(int[] ranks)
     {
         var result = 0;
-        var selected = int.MaxValue;
+        var selected = ranks[0];
 
-        foreach (var rank in ranks)
+        for (var i = 1; i < ranks.Length; i++)
         {
-            if (rank < selected)
+            if (selected > ranks[i])
             {
-                selected = rank;
+                selected = ranks[i];
                 result += 1;
             }
         }
 
-        return result - 1;
+        return result;
     }
 }
