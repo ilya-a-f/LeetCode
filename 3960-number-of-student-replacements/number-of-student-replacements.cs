@@ -3,7 +3,7 @@ public class Solution
     public int TotalReplacements(int[] ranks)
     {
         var result = 0;
-        var selected = ranks[0];
+        var selected = ranks.FirstOrDefault(0);
 
         for (var i = 1; i < ranks.Length; i++)
         {
