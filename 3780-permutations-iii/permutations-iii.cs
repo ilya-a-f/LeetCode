@@ -6,7 +6,7 @@ public class Solution
         var picked = new bool[n];
         var result = new List<int[]>();
         BacktrackingSearch();
-        return result.ToArray();
+        return [..result];
 
         void BacktrackingSearch(int i = 0)
         {
