@@ -17,9 +17,9 @@ public class Solution
         for (var r = 0; r < n; r++)
         for (var c = 0; c < n; c++)
         {
-            var incRow = Math.Max(rowMax[r], grid[r][c]) - grid[r][c];
-            var incCol = Math.Max(colMax[c], grid[r][c]) - grid[r][c];
-            result += Math.Min(incRow, incCol);
+            var height = Math.Min(rowMax[r], colMax[c]);
+            var increase = height - grid[r][c];
+            result += increase;
         }
 
         return result;
