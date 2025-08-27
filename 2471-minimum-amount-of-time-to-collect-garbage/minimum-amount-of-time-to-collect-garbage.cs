@@ -4,18 +4,19 @@ public class Solution
     {
         var time = 0;
         var result = 0;
-        var trucks = new int['Z' + 1];
+        var trucks = new Dictionary<char, int>();
 
         for (var i = 0; i < garbage.Length; i++)
         {
             result += garbage[i].Length;
 
-            foreach (var type in garbage[i])                
+            foreach (var type in garbage[i])
                 trucks[type] = time;
 
-            time += travel.ElementAtOrDefault(i);
+            if (i < travel.Length)
+                time += travel[i];
         }
 
-        return result + trucks.Sum();
+        return result + trucks.Values.Sum();
     }
 }
