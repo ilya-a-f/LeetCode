@@ -9,9 +9,11 @@ public class Solution
             .ToLookup(i => nums1[i]);
 
         for (var i = 0; i < length; i++)
-        foreach (var j in lookup[nums2[i]])
         {
-            shifts[(i - j + length) % length] += 1;
+            foreach (var j in lookup[nums2[i]])
+            {
+                shifts[(i - j + length) % length] += 1;
+            }
         }
 
         return shifts.Max();
