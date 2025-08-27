@@ -4,11 +4,10 @@ public class Solution
     {
         var coins = 0;
         Array.Sort(piles);
-        Array.Reverse(piles);
-        var n = piles.Length * 2 / 3;
+        var max = piles.Length * 2 / 3;
 
-        for (var i = 1; i <= n; i += 2)
-            coins += piles[i];
+        for (var i = 2; i <= max; i += 2)
+            coins += piles[^i];
 
         return coins;
     }
