@@ -2,23 +2,20 @@ public class Solution
 {
     public int GarbageCollection(string[] garbage, int[] travel)
     {
-        return Pick('M') + Pick('P') + Pick('G');
+        var time = 0;
+        var result = 0;
+        var travels = new Dictionary<char, int>();
 
-        int Pick(char type)
+        for (var i = 0; i < garbage.Length; i++)
         {
-            var result = 0;
-            var lastHouse = 0;
+            result += garbage[i].Length;
 
-            for (var i = 0; i < garbage.Length; i++)
-            {
-                var count = garbage[i].AsSpan().Count(type);
-                result += count;
-                if (count > 0)
-                    lastHouse = i;
-            }
+            foreach (var type in garbage[i])                
+                travels[type] = time;
 
-            result += travel.Take(lastHouse).Sum();
-            return result;
+            time += travel.ElementAtOrDefault(i);
         }
+
+        return result + travels.Values.Sum();
     }
 }
