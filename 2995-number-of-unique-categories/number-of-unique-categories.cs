@@ -1,22 +1,24 @@
-/**
- * Definition for a category handler.
- * class CategoryHandler {
- *     public CategoryHandler(int[] categories);
- *     public bool HaveSameCategory(int a, int b);
- * }
- */
 public class Solution
 {
     public int NumberOfCategories(int n, CategoryHandler categoryHandler)
     {
-        var categories = new HashSet<int>();
+        var categories = 0;
 
         for (var i = 0; i < n; i++)
         {
-            if (categories.All(c => !categoryHandler.HaveSameCategory(c, i)))
-                categories.Add(i);
+            var found = false;
+            for (var j = 0; j < i; j++)
+            {
+                if (categoryHandler.HaveSameCategory(i, j))
+                {
+                    found = true;
+                    break;
+                }
+            }
+
+            categories += found ? 0 : 1;
         }
 
-        return categories.Count;
+        return categories;
     }
 }
