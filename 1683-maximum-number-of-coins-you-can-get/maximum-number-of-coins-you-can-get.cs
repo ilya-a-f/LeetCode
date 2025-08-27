@@ -5,8 +5,9 @@ public class Solution
         var coins = 0;
         Array.Sort(piles);
         Array.Reverse(piles);
+        var n = piles.Length * 2 / 3;
 
-        for (var i = 1; i < piles.Length * 2 / 3; i += 2)
+        for (var i = 1; i <= n; i += 2)
             coins += piles[i];
 
         return coins;
