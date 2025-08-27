@@ -1,24 +1,7 @@
 public class Solution
 {
-    public int NumberOfBeams(string[] bank)
-    {
-        var prev = 0;
-        var result = 0;
-
-        foreach (var row in bank)
-        {
-            var devices = 0;
-
-            foreach (var cell in row)
-                devices += cell - '0';
-
-            if (devices != 0)
-            {
-                result += prev * devices;
-                prev = devices;
-            }
-        }
-
-        return result;
-    }
+    public int NumberOfBeams(string[] bank, int prev = 0) => bank
+        .Select(r => r.Sum(c => c - '0'))
+        .Where(s => s != 0)
+        .Sum(s => prev * (prev = s));
 }
