@@ -2,21 +2,15 @@ public class Solution
 {
     public int NumberOfCategories(int n, CategoryHandler categoryHandler)
     {
+        var same = false;
         var categories = 0;
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < n; i++, same = false)
         {
-            var found = false;
-            for (var j = 0; j < i; j++)
-            {
-                if (categoryHandler.HaveSameCategory(i, j))
-                {
-                    found = true;
-                    break;
-                }
-            }
+            for (var j = 0; j < i && !same; j++)
+                same = categoryHandler.HaveSameCategory(i, j);
 
-            categories += found ? 0 : 1;
+            categories += same ? 0 : 1;
         }
 
         return categories;
