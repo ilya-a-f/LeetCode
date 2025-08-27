@@ -4,33 +4,24 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
+        var diff = new int[m][];
         var onesRow = new int[m];
         var onesCol = new int[n];
-        var zerosRow = new int[m];
-        var zerosCol = new int[n];
 
-        for (var r = 0; r < m; r++)
-        for (var c = 0; c < n; c++)
+        for (var i = 0; i < m; i++)
+        for (var j = 0; j < n; j++)
         {
-            if (grid[r][c] == 1)
-            {
-                onesRow[r] += 1; 
-                onesCol[c] += 1;
-            }
-            else
-            {
-                zerosRow[r] += 1;
-                zerosCol[c] += 1;
-            }
+            onesRow[i] += grid[i][j]; 
+            onesCol[j] += grid[i][j];
         }
 
-        var diff = new int[m][];
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
             diff[i] ??= new int[n];
-            diff[i][j] += onesRow[i] + onesCol[j];
-            diff[i][j] -= zerosRow[i] + zerosCol[j];
+            diff[i][j] += 2 * onesRow[i];
+            diff[i][j] += 2 * onesCol[j];
+            diff[i][j] -= n + m;
         }
 
         return diff;
