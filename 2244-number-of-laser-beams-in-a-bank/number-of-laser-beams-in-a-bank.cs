@@ -7,11 +7,14 @@ public class Solution
 
         foreach (var row in bank)
         {
-            var cur = row.Sum(c => c - '0');
-            if (cur != 0)
+            var devices = 0;
+            foreach (var cell in row)
+                devices += cell - '0';
+
+            if (devices != 0)
             {
-                result += prev * cur;
-                prev = cur;
+                result += prev * devices;
+                prev = devices;
             }
         }
 
