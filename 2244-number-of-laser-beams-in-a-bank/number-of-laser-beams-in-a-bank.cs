@@ -8,6 +8,7 @@ public class Solution
         foreach (var row in bank)
         {
             var devices = 0;
+
             foreach (var cell in row)
                 devices += cell - '0';
 
