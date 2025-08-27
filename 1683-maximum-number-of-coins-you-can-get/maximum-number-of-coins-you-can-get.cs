@@ -2,13 +2,13 @@ public class Solution
 {
     public int MaxCoins(int[] piles)
     {
-        var coins = 0;
         Array.Sort(piles);
-        var max = piles.Length * 2 / 3;
+        var totalCoins = 0;
+        var end = piles.Length * 2 / 3;
 
-        for (var i = 2; i <= max; i += 2)
-            coins += piles[^i];
+        for (var i = 2; i <= end; i += 2)
+            totalCoins += piles[^i];
 
-        return coins;
+        return totalCoins;
     }
 }
