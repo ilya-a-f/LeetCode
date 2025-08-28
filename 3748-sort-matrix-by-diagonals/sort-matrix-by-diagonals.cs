@@ -6,14 +6,14 @@ public class Solution
         var buffer = new List<int>();
 
         for (var row = 0; row < n; row++)
-            SortDiagonal(row, 0, Comparer<int>.Create((a, b) => b - a));
+            SortDiagonal(row, 0, (a, b) => b - a);
 
         for (var col = 1; col < n; col++)
-            SortDiagonal(0, col, Comparer<int>.Create((a, b) => a - b));
+            SortDiagonal(0, col, (a, b) => a - b);
 
         return grid;
 
-        void SortDiagonal(int row, int col, IComparer<int> comparer)
+        void SortDiagonal(int row, int col, Comparison<int> comp)
         {
             buffer.Clear();
 
@@ -21,7 +21,7 @@ public class Solution
             while (r < n && c < n)
                 buffer.Add(grid[r++][c++]);
 
-            buffer.Sort(comparer);
+            buffer.Sort(comp);
 
             r = row; c = col;
             for (var i = 0; i < buffer.Count; i++)
