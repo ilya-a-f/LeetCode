@@ -3,8 +3,8 @@ public class Solution
     public IList<IList<int>> AllPathsSourceTarget(int[][] graph)
     {
         var n = graph.Length;
-        var current = new List<int>([0]);
-        var result  = new List<IList<int>>();
+        var path = new List<int>([0]);
+        var result = new List<IList<int>>();
         Dfs(0);
         return result;
 
@@ -12,15 +12,15 @@ public class Solution
         {
             if (node == n - 1)
             {
-                result.Add([..current]);
+                result.Add([..path]);
                 return;
             }
-            
+
             foreach (var next in graph[node])
             {
-                current.Add(next);
+                path.Add(next);
                 Dfs(next);
-                current.RemoveAt(current.Count - 1);
+                path.RemoveAt(path.Count - 1);
             }
         }
     }
