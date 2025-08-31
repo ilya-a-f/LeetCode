@@ -6,7 +6,11 @@ public class Solution
         Array.Sort(nums);
 
         for (var i = 0; i < nums.Length / 2; i++)
-            result = Math.Max(result, nums[i] + nums[nums.Length - 1 - i]);
+        {
+            var j = nums.Length - i - 1;
+            var sum = nums[i] + nums[j];
+            result = Math.Max(result, sum);
+        }
 
         return result;
     }
