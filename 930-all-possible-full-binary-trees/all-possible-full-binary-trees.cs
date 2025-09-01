@@ -1,16 +1,3 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     public int val;
- *     public TreeNode left;
- *     public TreeNode right;
- *     public TreeNode(int val=0, TreeNode left=null, TreeNode right=null) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
 public class Solution
 {
     public IList<TreeNode> AllPossibleFBT(int n)    
@@ -20,7 +7,7 @@ public class Solution
             tree = new();
 
         trees[1] = [new()];
-        
+
         for (var nodes = 3; nodes <= n; nodes += 2)
         for (var left = 1; left < nodes; left += 2)
         {
