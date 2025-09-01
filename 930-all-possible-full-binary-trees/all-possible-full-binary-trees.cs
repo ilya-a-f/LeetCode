@@ -11,27 +11,35 @@
  *     }
  * }
  */
-public class Solution
-{
-    public IList<TreeNode> AllPossibleFBT(int n)    
-    {
-        if (n <= 0)
-            return [];
+public class Solution {
 
-        if (n == 1)
-            return [new()];
+    Dictionary<int, List<TreeNode>>  map = new();
 
+    public IList<TreeNode> AllPossibleFBT(int n) {
+      
         var result = new List<TreeNode>();
 
-        for (var i = 1; i < n; i++)
+        if(n==1)
         {
-            var j = n - i - 1;
-            var lefts = AllPossibleFBT(i);
-            var rights = AllPossibleFBT(j);
+           return new List<TreeNode>(){new TreeNode()};
+        }
 
-            foreach (var left in lefts)
-            foreach (var right in rights)
-                result.Add(new(0, left, right));
+        // i nodes on the left , 1 root node so n-i-1 right nodes
+        // i goes till <n since all the nodes cannot be on the left
+        // we need at least 1 node on the right and 1 for the root
+        // so max left nodes can be n-2 hence i <n-1
+        for(int i = 1; i <=n-2; i += 2)
+        {
+            var left = AllPossibleFBT(i);
+            var right = AllPossibleFBT(n-i-1);
+
+            foreach(var l in left)
+            {
+                foreach(var r in right)
+                {
+                    result.Add(new TreeNode(0,l,r));
+                }
+            }
         }
 
         return result;
