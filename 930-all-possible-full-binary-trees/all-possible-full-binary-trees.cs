@@ -1,6 +1,6 @@
 public class Solution
 {
-    public IList<TreeNode> AllPossibleFBT(int n)    
+    public IList<TreeNode> AllPossibleFBT(int n)
     {
         if (int.IsEvenInteger(n))
             return [];
@@ -15,6 +15,7 @@ public class Solution
         for (var left = 1; left < nodes; left += 2)
         {
             var right = nodes - left - 1;
+
             foreach (var l in trees[left])
             foreach (var r in trees[right])
             {
@@ -30,6 +31,11 @@ public class Solution
 
 public static class Extensions
 {
-    public static TreeNode Clone(this TreeNode node) => node == null ? null :
-        new TreeNode(node.val, node.left.Clone(), node.right.Clone());
+    public static TreeNode Clone(this TreeNode node) =>
+        node == null
+            ? null
+            : new TreeNode(
+                node.val,
+                node.left.Clone(),
+                node.right.Clone());
 }
