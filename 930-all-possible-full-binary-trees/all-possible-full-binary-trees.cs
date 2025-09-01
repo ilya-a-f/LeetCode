@@ -15,9 +15,9 @@ public class Solution
 {
     public IList<TreeNode> AllPossibleFBT(int n)    
     {
-        var trees = new List<TreeNode>[n + 1];
+        var trees = Array.ConvertAll(new int[n + 1], _ => new List<TreeNode>());
         trees[1] = [new()];
-        
+
         for (var nodes = 3; nodes <= n; nodes += 2)
         {
             trees[nodes] = new();
@@ -25,7 +25,6 @@ public class Solution
             for (var left = 1; left < nodes; left += 2)
             {
                 var right = nodes - left - 1;
-
                 foreach (var l in trees[left])
                 foreach (var r in trees[right])
                 {
