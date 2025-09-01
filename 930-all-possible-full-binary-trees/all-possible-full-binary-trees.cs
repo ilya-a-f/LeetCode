@@ -15,25 +15,31 @@ public class Solution
 {
     public IList<TreeNode> AllPossibleFBT(int n)    
     {
-        if (n <= 0)
-            return [];
-
-        if (n == 1)
-            return [new()];
-
-        var result = new List<TreeNode>();
-
-        for (var i = 1; i < n; i += 2)
+        var trees = new List<TreeNode>[n + 1];
+        trees[1] = [new()];
+        
+        for (var nodes = 3; nodes <= n; nodes += 2)
         {
-            var j = n - i - 1;
-            var lefts = AllPossibleFBT(i);
-            var rights = AllPossibleFBT(j);
+            trees[nodes] = new();
 
-            foreach (var left in lefts)
-            foreach (var right in rights)
-                result.Add(new(0, left, right));
-        }
+            for (var left = 1; left < nodes; left += 2)
+            {
+                var right = nodes - left - 1;
 
-        return result;
+                foreach (var l in trees[left])
+                foreach (var r in trees[right])
+                {
+                    trees[nodes].Add(new (0, l.Clone(), r.Clone()));
+                }
+            }
+        }    
+
+        return trees[n] ?? new();
     }
+}
+
+public static class Extensions
+{
+    public static TreeNode Clone(this TreeNode node) => node == null ? null :
+        new TreeNode(node.val, node.left.Clone(), node.right.Clone());
 }
