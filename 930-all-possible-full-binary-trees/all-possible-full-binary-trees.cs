@@ -18,8 +18,9 @@ public class Solution
             foreach (var l in trees[left])
             foreach (var r in trees[right])
             {
-                var root = new TreeNode(0, l, r);
-                trees[nodes].Add(root.Clone());
+                var (lClone, rClone) = (l.Clone(), r.Clone());
+                var root = new TreeNode(0, lClone, rClone);
+                trees[nodes].Add(root);
             }
         }
 
