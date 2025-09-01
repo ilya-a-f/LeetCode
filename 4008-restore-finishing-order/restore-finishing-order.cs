@@ -1,8 +1,5 @@
 public class Solution
 {
-    public int[] RecoverOrder(int[] order, int[] friends)
-    {
-        var dict = order.Index().ToDictionary(o => o.Item, o => o.Index);
-        return friends.OrderBy(dict.GetValueOrDefault).ToArray();
-    }
+    public int[] RecoverOrder(int[] order, int[] friends) =>
+        order.Where(o => Array.BinarySearch(friends, o) >= 0).ToArray();
 }
