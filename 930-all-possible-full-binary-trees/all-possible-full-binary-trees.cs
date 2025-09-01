@@ -17,7 +17,7 @@ public class Solution
     {
         if (n <= 0)
             return [];
-        
+
         if (n == 1)
             return [new()];
 
@@ -26,15 +26,12 @@ public class Solution
         for (var i = 1; i < n; i++)
         {
             var j = n - i - 1;
+            var lefts = AllPossibleFBT(i);
+            var rights = AllPossibleFBT(j);
 
-            foreach (var left in AllPossibleFBT(i))
-            foreach (var right in AllPossibleFBT(j))
-            {
-                var root = new TreeNode();
-                root.left = left;
-                root.right = right;
-                result.Add(root);
-            }
+            foreach (var left in lefts)
+            foreach (var right in rights)
+                result.Add(new(0, left, right));
         }
 
         return result;
