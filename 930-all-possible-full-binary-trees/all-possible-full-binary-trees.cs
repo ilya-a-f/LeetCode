@@ -1,31 +1,29 @@
-public class Solution
-{
-    public IList<TreeNode> AllPossibleFBT(int n)    
-    {
-        var trees = new List<TreeNode>[n + 1];
-        foreach (ref var tree in trees.AsSpan())
-            tree = new();
+public class Solution {
+    public IList<TreeNode> AllPossibleFBT(int n) {
+        if ((n & 1) == 0) return new List<TreeNode>();
 
-        trees[1] = [new()];
-
-        for (var nodes = 3; nodes <= n; nodes += 2)
-        for (var left = 1; left < nodes; left += 2)
-        {
-            var right = nodes - left - 1;
-            foreach (var l in trees[left])
-            foreach (var r in trees[right])
-            {
-                var root = new TreeNode(0, l, r);
-                trees[nodes].Add(root.Clone());
+        var dp = new List<TreeNode>[n + 1];
+        for (var i = 0; i <= n; ++i) dp[i] = new List<TreeNode>();
+        dp[1].Add(new TreeNode(0));
+        for (var count = 3; count <= n; count += 2) {
+            for (var left = 1; left < count; left += 2) {
+                var right = count - 1 - left;
+                foreach (var l in dp[left]) {
+                    foreach (var r in dp[right]) {
+                        var root = new TreeNode(0, Clone(l), Clone(r));
+                        dp[count].Add(root);
+                    }
+                }
             }
         }
-
-        return trees[n];
+        return dp[n];
     }
-}
 
-public static class Extensions
-{
-    public static TreeNode Clone(this TreeNode node) => node == null ? null :
-        new TreeNode(node.val, node.left.Clone(), node.right.Clone());
+    TreeNode Clone(TreeNode node) {
+        if (node == null) return null;
+        var root = new TreeNode(0);
+        root.left = Clone(node.left);
+        root.right = Clone(node.right);
+        return root;
+    }
 }
