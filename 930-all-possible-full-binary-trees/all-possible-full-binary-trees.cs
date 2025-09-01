@@ -9,7 +9,7 @@ public class Solution
         foreach (ref var tree in trees.AsSpan())
             tree = new();
 
-        trees[1] = [new()];
+        trees[1].Add(new());
 
         for (var nodes = 3; nodes <= n; nodes += 2)
         for (var left = 1; left < nodes; left += 2)
