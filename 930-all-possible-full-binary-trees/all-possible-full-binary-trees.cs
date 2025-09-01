@@ -1,31 +1,41 @@
 public class Solution
 {
+    private Dictionary<int, IList<TreeNode>> memo = new(); // Memoization for tree structures
+
     public IList<TreeNode> AllPossibleFBT(int n)
     {
         if (int.IsEvenInteger(n))
-            return [];
+            return new List<TreeNode>();
 
-        var trees = new List<TreeNode>[n + 1];
-        foreach (ref var tree in trees.AsSpan())
-            tree = new();
+        if (memo.ContainsKey(n)) // Return cached templates and clone them
+            return memo[n].Select(tree => tree.Clone()).ToList();
 
-        trees[1].Add(new());
+        var result = new List<TreeNode>();
 
-        for (var nodes = 3; nodes <= n; nodes += 2)
-        for (var left = 1; left < nodes; left += 2)
+        if (n == 1)
         {
-            var right = nodes - left - 1;
-
-            foreach (var l in trees[left])
-            foreach (var r in trees[right])
+            result.Add(new TreeNode(0));
+        }
+        else
+        {
+            for (var left = 1; left < n; left += 2)
             {
-                var (lClone, rClone) = (l.Clone(), r.Clone());
-                var root = new TreeNode(0, lClone, rClone);
-                trees[nodes].Add(root);
+                var right = n - left - 1;
+                
+                var leftTrees = AllPossibleFBT(left);   // Recursive call with memoization
+                var rightTrees = AllPossibleFBT(right); // Recursive call with memoization
+
+                foreach (var l in leftTrees)
+                foreach (var r in rightTrees)
+                {
+                    var root = new TreeNode(0, l.Clone(), r.Clone()); // Clone to avoid shared references
+                    result.Add(root);
+                }
             }
         }
 
-        return trees[n];
+        memo[n] = result.Select(tree => tree.Clone()).ToList(); // Store templates in cache
+        return result;
     }
 }
 
