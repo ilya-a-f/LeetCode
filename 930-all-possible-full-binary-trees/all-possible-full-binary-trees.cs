@@ -6,14 +6,12 @@ public class Solution
             return [];
 
         var trees = new List<TreeNode>[n + 1];
-        foreach (ref var tree in trees.AsSpan())
-            tree = new();
-
-        trees[1].Add(new());
+        trees[1] = [new()];
 
         for (var nodes = 3; nodes <= n; nodes += 2)
         for (var left = 1; left < nodes; left += 2)
         {
+            trees[nodes] ??= new();
             var right = nodes - left - 1;
 
             foreach (var l in trees[left])
