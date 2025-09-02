@@ -13,13 +13,13 @@ public class Solution
                 points[a][x] <= points[b][x] &&
                 points[a][y] >= points[b][y];
 
-            for (var i = 0; valid && i < points.Length; i++)
+            for (var c = 0; valid && c < points.Length; c++)
             {
-                valid = i == a || i == b ||
-                    points[a][x] > points[i][x] ||
-                    points[i][x] > points[b][x] ||
-                    points[b][y] > points[i][y] ||
-                    points[i][y] > points[a][y];
+                valid = c == a || c == b ||
+                    points[a][x] > points[c][x] ||
+                    points[c][x] > points[b][x] ||
+                    points[b][y] > points[c][y] ||
+                    points[c][y] > points[a][y];
             }
 
             result += valid ? 1 : 0;
