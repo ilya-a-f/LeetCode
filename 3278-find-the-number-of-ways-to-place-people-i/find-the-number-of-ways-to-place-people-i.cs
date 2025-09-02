@@ -3,29 +3,28 @@ public class Solution
     public int NumberOfPairs(int[][] points)
     {
         var result = 0;
-        for (var i = 0; i < points.Length; i++)
-        for (var j = 0; j < points.Length; j++)
+        for (var a = 0; a < points.Length; a++)
+        for (var b = 0; b < points.Length; b++)
         {
-            if (i == j)
+            if (a == b)
                 continue;
 
-            if (points[i][0] > points[j][0] ||
-                points[i][1] < points[j][1])
+            if (points[a][0] > points[b][0] ||
+                points[a][1] < points[b][1])
                 continue;
 
-            var found = false;
-            for (var k = 0; k < points.Length; k++)
+            var inside = false;
+            for (var i = 0; i < points.Length && !inside; i++)
             {
-                if (k == i || k == j)
+                if (i == a || i == b)
                     continue;
 
-                if (points[i][0] <= points[k][0] && points[k][0] <= points[j][0] &&
-                    points[j][1] <= points[k][1] && points[k][1] <= points[i][1])
-                    found = true;
+                if (points[a][0] <= points[i][0] && points[i][0] <= points[b][0] &&
+                    points[b][1] <= points[i][1] && points[i][1] <= points[a][1])
+                    inside = true;
             }
 
-            if (!found)
-                result += 1;
+            result += inside ? 0 : 1;
         }
 
         return result;
