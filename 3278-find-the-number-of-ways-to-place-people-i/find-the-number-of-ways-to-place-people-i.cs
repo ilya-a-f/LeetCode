@@ -6,25 +6,20 @@ public class Solution
         for (var a = 0; a < points.Length; a++)
         for (var b = 0; b < points.Length; b++)
         {
-            if (a == b)
-                continue;
+            var invalid = a == b ||
+                points[a][0] > points[b][0] ||
+                points[a][1] < points[b][1];
 
-            if (points[a][0] > points[b][0] ||
-                points[a][1] < points[b][1])
-                continue;
-
-            var inside = false;
-            for (var i = 0; i < points.Length && !inside; i++)
+            for (var i = 0; i < points.Length && !invalid; i++)
             {
-                if (i == a || i == b)
-                    continue;
-
-                if (points[a][0] <= points[i][0] && points[i][0] <= points[b][0] &&
-                    points[b][1] <= points[i][1] && points[i][1] <= points[a][1])
-                    inside = true;
+                invalid = i != a && i != b &&
+                    points[a][0] <= points[i][0] &&
+                    points[i][0] <= points[b][0] &&
+                    points[b][1] <= points[i][1] &&
+                    points[i][1] <= points[a][1];
             }
 
-            result += inside ? 0 : 1;
+            result += invalid ? 0 : 1;
         }
 
         return result;
