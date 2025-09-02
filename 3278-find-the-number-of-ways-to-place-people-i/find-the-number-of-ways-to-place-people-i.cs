@@ -12,11 +12,11 @@ public class Solution
 
             for (var i = 0; i < points.Length && valid; i++)
             {
-                valid = !(i != a && i != b &&
-                    points[a][0] <= points[i][0] &&
-                    points[i][0] <= points[b][0] &&
-                    points[b][1] <= points[i][1] &&
-                    points[i][1] <= points[a][1]);
+                valid = i == a || i == b ||
+                    points[a][0] > points[i][0] ||
+                    points[i][0] > points[b][0] ||
+                    points[b][1] > points[i][1] ||
+                    points[i][1] > points[a][1];
             }
 
             result += valid ? 1 : 0;
