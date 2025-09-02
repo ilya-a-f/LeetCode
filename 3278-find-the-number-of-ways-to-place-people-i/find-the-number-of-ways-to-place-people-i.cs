@@ -16,10 +16,10 @@ public class Solution
             for (var c = 0; valid && c < points.Length; c++)
             {
                 valid = c == a || c == b ||
-                    points[a][x] > points[c][x] ||
+                    points[c][x] < points[a][x] ||
                     points[c][x] > points[b][x] ||
-                    points[b][y] > points[c][y] ||
-                    points[c][y] > points[a][y];
+                    points[c][y] > points[a][y] ||
+                    points[c][y] < points[b][y];
             }
 
             result += valid ? 1 : 0;
