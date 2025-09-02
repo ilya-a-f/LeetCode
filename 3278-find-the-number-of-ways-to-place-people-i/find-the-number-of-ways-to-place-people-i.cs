@@ -1,5 +1,8 @@
 public class Solution
 {
+    const int x = 0;
+    const int y = 1;
+
     public int NumberOfPairs(int[][] points)
     {
         var result = 0;
@@ -7,16 +10,16 @@ public class Solution
         for (var b = 0; b < points.Length; b++)
         {
             var valid = a != b &&
-                points[a][0] <= points[b][0] &&
-                points[a][1] >= points[b][1];
+                points[a][x] <= points[b][x] &&
+                points[a][y] >= points[b][y];
 
-            for (var i = 0; i < points.Length && valid; i++)
+            for (var i = 0; valid && i < points.Length; i++)
             {
                 valid = i == a || i == b ||
-                    points[a][0] > points[i][0] ||
-                    points[i][0] > points[b][0] ||
-                    points[b][1] > points[i][1] ||
-                    points[i][1] > points[a][1];
+                    points[a][x] > points[i][x] ||
+                    points[i][x] > points[b][x] ||
+                    points[b][y] > points[i][y] ||
+                    points[i][y] > points[a][y];
             }
 
             result += valid ? 1 : 0;
