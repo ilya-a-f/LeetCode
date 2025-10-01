@@ -2,20 +2,13 @@ public class Solution
 {
     public int MaxBottlesDrunk(int numBottles, int numExchange)
     {
-        var empty = 0;
-        var result = 0;
+        var empty = numBottles;
+        var result = numBottles;
 
-        while (numBottles > 0)
+        while (empty >= numExchange)
         {
-            empty += numBottles;
-            result += numBottles;
-
-            numBottles = 0;
-            while (empty >= numExchange)
-            {
-                numBottles += 1;
-                empty -= numExchange++;
-            }
+            result += 1;
+            empty -= numExchange++ - 1;
         }
 
         return result;
