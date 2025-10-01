@@ -7,8 +7,10 @@ public class Solution
 
         while (empty >= numExchange)
         {
+            empty -= numExchange;
+            numExchange += 1;
             result += 1;
-            empty -= numExchange++ - 1;
+            empty += 1;
         }
 
         return result;
