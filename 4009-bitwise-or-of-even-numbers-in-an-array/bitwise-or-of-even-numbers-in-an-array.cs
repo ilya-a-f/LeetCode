@@ -1,5 +1,5 @@
 public class Solution
 {
     public int EvenNumberBitwiseORs(int[] nums) =>
-        nums.Aggregate(0, (a, n) => int.IsEvenInteger(n) ? a | n : a);
+        nums.Where(int.IsEvenInteger).Aggregate(0, (a, n) => a | n);
 }
