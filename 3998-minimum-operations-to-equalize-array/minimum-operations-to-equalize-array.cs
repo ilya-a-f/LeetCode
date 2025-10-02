@@ -1,5 +1,5 @@
 public class Solution
 {
     public int MinOperations(ReadOnlySpan<int> nums) =>
-        nums.ContainsAnyExcept(nums[0]) ? 1 : 0;
+        !nums.IsEmpty && nums.ContainsAnyExcept(nums[0]) ? 1 : 0;
 }
