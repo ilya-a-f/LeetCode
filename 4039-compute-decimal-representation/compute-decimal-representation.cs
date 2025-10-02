@@ -7,7 +7,6 @@ public class Solution
         for (var power = 1; power <= n; power *= 10)
         {
             var component = n / power % 10;
-
             if (component != 0)
                 result.Push(component * power);
         }
