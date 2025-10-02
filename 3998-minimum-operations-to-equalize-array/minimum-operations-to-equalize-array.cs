@@ -1,5 +1,5 @@
 public class Solution
 {
-    public int MinOperations(int[] nums) =>
-        nums.AsSpan().LastIndexOfAnyExcept(nums[0]) == -1 ? 0 : 1;
+    public int MinOperations(ReadOnlySpan<int> nums) =>
+        nums.IndexOfAnyExcept(nums[0]) == -1 ? 0 : 1;
 }
