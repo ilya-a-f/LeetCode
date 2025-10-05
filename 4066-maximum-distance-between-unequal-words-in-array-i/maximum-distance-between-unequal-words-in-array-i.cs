@@ -8,7 +8,7 @@ public class Solution
         {
             if (words[i] != words[0])
                 result = Math.Max(result, i + 1);
-            
+
             if (words[i] != words[^1])
                 result = Math.Max(result, words.Length - i);
         } 
