@@ -2,17 +2,17 @@ public class Solution
 {
     public IList<int> FindMissingElements(int[] nums)
     {
+        var res = new List<int>();
+        var set = nums.ToHashSet();
         var min = nums.Min();
         var max = nums.Max();
-        var set = nums.ToHashSet();
-        var result = new List<int>();
 
         for (var i = min; i <= max; i++)
         {
             if (!set.Contains(i))
-                result.Add(i);
+                res.Add(i);
         }
 
-        return result;
+        return res;
     }
 }
