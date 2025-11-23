@@ -1,0 +1,15 @@
+public class Solution
+{
+    public int MissingMultiple(int[] nums, int k)
+    {
+        var set = nums.ToHashSet();
+
+        for (var mult = k;; mult += k)
+        {
+            if (!set.Contains(mult))
+                return mult;
+        }
+
+        throw new Exception("Unreachable code");
+    }
+}
