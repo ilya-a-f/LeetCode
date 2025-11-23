@@ -5,15 +5,16 @@ public class Solution
     public bool ScoreBalance(string s)
     {
         var score = s.Sum(Score);
-        var left = 0;
-        var right = score;
 
         foreach (var c in s)
         {
-            left += Score(c);
+            score -= 2 * Score(c);
 
-            if (left == score - left)
+            if (score == 0)
                 return true;
+
+            if (score < 0)
+                return false;
         }
 
         return false;
