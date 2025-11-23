@@ -1,13 +1,18 @@
 public class Solution
 {
+    static int Score(char c) => c - 'a' + 1;
+
     public bool ScoreBalance(string s)
     {
-        var score = s.Sum(c => c - 'a' + 1);
+        var score = s.Sum(Score);
+        var left = 0;
+        var right = score;
 
-        for (var i = 0; i < s.Length; i++)
+        foreach (var c in s)
         {
-            score -= 2 * (s[i] - 'a' + 1);
-            if (score == 0)
+            left += Score(c);
+
+            if (left == score - left)
                 return true;
         }
 
