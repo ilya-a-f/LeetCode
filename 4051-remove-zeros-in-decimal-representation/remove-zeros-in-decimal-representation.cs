@@ -5,11 +5,12 @@ public class Solution
         var result = 0L;
         var digit = 1L;
 
-        for (; n > 0; n /= 10)
+        while (n > 0)
         {
-            if (n % 10 != 0)
+            (n, var r) = long.DivRem(n, 10);
+            if (r != 0)
             {
-                result += n % 10 * digit;
+                result += r * digit;
                 digit *= 10;
             }
         }
