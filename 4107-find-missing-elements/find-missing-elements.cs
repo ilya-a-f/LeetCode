@@ -7,10 +7,10 @@ public class Solution
         var min = nums.Min();
         var max = nums.Max();
 
-        for (var i = min; i <= max; i++)
+        for (var num = min; num <= max; num++)
         {
-            if (!set.Contains(i))
-                res.Add(i);
+            if (!set.Contains(num))
+                res.Add(num);
         }
 
         return res;
