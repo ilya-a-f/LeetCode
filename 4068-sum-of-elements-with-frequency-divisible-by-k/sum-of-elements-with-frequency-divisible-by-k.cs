@@ -2,6 +2,6 @@ public class Solution
 {
     public int SumDivisibleByK(int[] nums, int k) => nums
         .GroupBy(num => num)
-        .Where(gr => gr.Count() % k == 0)
-        .Sum(gr => gr.Count() * gr.Key);
+        .Where(g => g.Count() % k == 0)
+        .Sum(g => g.Count() * g.Key);
 }
