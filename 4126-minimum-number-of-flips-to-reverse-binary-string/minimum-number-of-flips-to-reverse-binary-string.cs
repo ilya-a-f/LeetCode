@@ -2,16 +2,12 @@ public class Solution
 {
     public int MinimumFlips(int n)
     {
-        var result = 0;
-        var length = int.Log2(n) + 1;
-
-        for (var i = 0; i < length; i++)
+        var reversed = 0;
+        for (var temp = n; temp > 0; temp /= 2)
         {
-            var left = n >> (length - i - 1) & 1;
-            var right = n >> i & 1;
-            result += left ^ right;
+            reversed = reversed << 1 | temp & 1;
         }
-
-        return result;
+        
+        return int.PopCount(n ^ reversed);
     }
 }
