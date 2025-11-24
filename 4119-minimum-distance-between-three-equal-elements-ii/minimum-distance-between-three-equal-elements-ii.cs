@@ -8,11 +8,11 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (dict1.TryGetValue(nums[i], out var i1))
-                result = Math.Min(result, 2 * (i - i1));
+            if (dict1.TryGetValue(nums[i], out var j))
+                result = Math.Min(result, 2 * (i - j));
 
-            if (dict2.TryGetValue(nums[i], out var i2))
-                dict1[nums[i]] = i2;
+            if (dict2.TryGetValue(nums[i], out var k))
+                dict1[nums[i]] = k;
 
             dict2[nums[i]] = i;
         }
