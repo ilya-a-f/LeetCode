@@ -7,9 +7,9 @@ public class Solution
 
         for (var i = 0; i < digits; i++)
         {
-            var left = n >> (digits - i - 1);
-            var right = n >> i;
-            result += (left ^ right) & 1;
+            var left = n >> (digits - i - 1) & 1;
+            var right = n >> i & 1;
+            result += left ^ right;
         }
 
         return result;
