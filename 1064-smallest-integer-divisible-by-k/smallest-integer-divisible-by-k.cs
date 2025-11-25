@@ -3,13 +3,16 @@ public class Solution
     public int SmallestRepunitDivByK(int k)
     {
         var n = 0;
+        var length = 0;
+        var set = new int[k];
 
-        for (var i = 1; i <= k; i++)
+        while (set[n]++ == 0)
         {
             n = (n * 10 + 1) % k;
+            length += 1;
 
             if (n == 0)
-                return i;
+                return length;
         }
 
         return -1;
