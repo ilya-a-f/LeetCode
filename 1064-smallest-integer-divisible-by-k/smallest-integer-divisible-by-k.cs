@@ -4,12 +4,13 @@ public class Solution
     {
         var mod = 0;
         var len = 0;
-        var set = new BitArray(k);
+        var arr = new BitArray(k);
 
-        while (set[mod] = !set[mod])
+        while (arr[mod] ^= true)
         {
             len += 1;
             mod = (mod * 10 + 1) % k;
+
             if (mod == 0)
                 return len;
         }
