@@ -4,9 +4,9 @@ public class Solution
     {
         var n = 0;
         var length = 0;
-        var set = new int[k];
+        var set = new BitArray(k);
 
-        while (set[n]++ == 0)
+        while (set[n] = !set[n])
         {
             n = (n * 10 + 1) % k;
             length += 1;
