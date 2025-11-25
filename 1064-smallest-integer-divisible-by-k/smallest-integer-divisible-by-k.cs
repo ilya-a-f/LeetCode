@@ -2,14 +2,15 @@ public class Solution
 {
     public int SmallestRepunitDivByK(int k)
     {
-        var n = 0;
+        var mod = 0;
+        var len = 0;
         var set = new BitArray(k);
 
-        for (var len = 1; set[n] = !set[n]; len++)
+        while (set[mod] = !set[mod])
         {
-            n = (n * 10 + 1) % k;
-
-            if (n == 0)
+            len += 1;
+            mod = (mod * 10 + 1) % k;
+            if (mod == 0)
                 return len;
         }
 
