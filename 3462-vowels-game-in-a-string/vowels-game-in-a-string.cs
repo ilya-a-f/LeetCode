@@ -1,8 +1,4 @@
 public class Solution
 {
-    public bool DoesAliceWin(string s)
-    {
-        var count = s.Count("aeiou".Contains);
-        return count > 0;
-    }
+    public bool DoesAliceWin(string s) => s.Any("aeiou".Contains);
 }
