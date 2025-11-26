@@ -3,21 +3,20 @@ public class Solution
     public int MinimumDistance(int[] nums)
     {
         var result = int.MaxValue;
-        var dict1 = new Dictionary<int, int>();
-        var dict2 = new Dictionary<int, int>();
+        var dictBeg = new Dictionary<int, int>();
+        var dictMid = new Dictionary<int, int>();
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var end = 0; end < nums.Length; end++)
         {
-            if (dict1.TryGetValue(nums[i], out var i1))
-            {
-                result = Math.Min(result, 2 * (i - i1));
-            }
-            if (dict2.TryGetValue(nums[i], out var i2))
-            {
-                dict1[nums[i]] = i2;
-            }
+            var num = nums[end];
 
-            dict2[nums[i]] = i;
+            if (dictBeg.TryGetValue(num, out var beg))
+                result = Math.Min(result, 2 * (end - beg));
+
+            if (dictMid.TryGetValue(num, out var mid))
+                dictBeg[num] = mid;
+
+            dictMid[num] = end;
         }
 
         return result == int.MaxValue ? -1 : result;
