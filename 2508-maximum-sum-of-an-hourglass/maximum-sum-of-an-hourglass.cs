@@ -5,19 +5,21 @@ public class Solution
         var result = 0;
         var m = grid.Length;
         var n = grid[0].Length;
-        var (width, height) = (3, 3);
-        var hourglass = new (int, int)[]
+        var pattern = new (int Row, int Col)[]
         {
-            (-1, -1), (-1, 0), (-1, +1),
-                      ( 0, 0),
-            (+1, -1), (+1, 0), (+1, +1),
+            (0, 0), (0, 1), (0, 2),
+                    (1, 1),
+            (2, 0), (2, 1), (2, 2),
         };
 
-        for (var r = height / 2; r < m - height / 2; r++)
-        for (var c = width  / 2; c < n - width  / 2; c++)
+        var maxCol = pattern.Max(p => p.Col);
+        var maxRow = pattern.Max(p => p.Row);
+
+        for (var r = 0; r < m - maxRow; r++)
+        for (var c = 0; c < n - maxCol; c++)
         {
             var sum = 0;
-            foreach (var (dr, dc) in hourglass)
+            foreach (var (dr, dc) in pattern)
                 sum += grid[r + dr][c + dc];
 
             result = Math.Max(result, sum);
