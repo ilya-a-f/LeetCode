@@ -1,6 +1,8 @@
 public class Solution
 {
-    static readonly (int, int)[] pattern =
+    readonly int Width = 3;
+    readonly int Height = 3;
+    readonly (int, int)[] Hourglass =
     [
         (-1, -1), (-1, 0), (-1, +1),
                   ( 0, 0),
@@ -13,12 +15,12 @@ public class Solution
         var m = grid.Length;
         var n = grid[0].Length;
 
-        for (var i = 1; i < m - 1; i++)
-        for (var j = 1; j < n - 1; j++)
+        for (var r = Height / 2; r < m - Height / 2; r++)
+        for (var c = Width  / 2; c < n - Width  / 2; c++)
         {
             var sum = 0;
-            foreach (var (dr, dc) in pattern)
-                sum += grid[i + dr][j + dc];
+            foreach (var (dr, dc) in Hourglass)
+                sum += grid[r + dr][c + dc];
 
             result = Math.Max(result, sum);
         }
