@@ -5,6 +5,7 @@ public class Solution
         var result = 0;
         var m = grid.Length;
         var n = grid[0].Length;
+
         var pattern = new (int Row, int Col)[]
         {
             (0, 0), (0, 1), (0, 2),
