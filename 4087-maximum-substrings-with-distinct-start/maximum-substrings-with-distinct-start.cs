@@ -1,5 +1,11 @@
 public class Solution
 {
-    public int MaxDistinct(string s) =>
-        int.PopCount(s.Aggregate(0, (a, c) => a | 1 << c));
+    public int MaxDistinct(string s)
+    {
+        var letters = 0;
+        foreach (var c in s)
+            letters |= 1 << c;
+
+        return int.PopCount(letters);
+    }
 }
