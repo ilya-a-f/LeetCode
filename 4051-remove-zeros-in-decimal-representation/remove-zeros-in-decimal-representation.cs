@@ -8,6 +8,7 @@ public class Solution
         while (n > 0)
         {
             (n, var r) = long.DivRem(n, 10);
+
             if (r != 0)
             {
                 res += r * pos;
