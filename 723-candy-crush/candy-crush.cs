@@ -61,19 +61,21 @@ public class Solution
         {
             var bottom = m - 1;
 
+            while (bottom >= 0 && board[bottom][col] != 0)
+            {
+                bottom -= 1;
+            }
+
             for (var row = bottom; row >= 0; row--)
             {
-                if (board[row][col] != 0 &&
-                    board[bottom][col] == 0)
+                if (board[row][col] != 0)
                 {
                     ref var bot = ref board[bottom][col];
                     ref var top = ref board[row][col];
                     (top, bot) = (bot, top);
                     modified |= true;
-                }
-
-                if (board[bottom][col] != 0)
                     bottom -= 1;
+                }
             }
         }
 
