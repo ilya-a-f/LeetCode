@@ -40,8 +40,8 @@ public class Solution
                 left1 && left2 || right1 && right2 ||
                 top1 && bot1 || left1 && right1;
 
-            modified |= cur != 0 && crushed;
             empty[row, col] = cur == 0 || crushed;
+            modified |= cur != 0 && crushed;
         }
 
         return modified;
