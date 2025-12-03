@@ -4,54 +4,48 @@ public class Solution
     {
         var m = board.Length;
         var n = board[0].Length;
-        var crush = new bool[m, n];
+        var empty = new bool[m, n];
 
         do
         {
-            board = Crush(board);
+            Array.Clear(empty);
+            Crush(board, empty);
         }
-        while(Gravity(board));
+        while(Gravity(board, empty));
 
         return board;
     }
 
-    public int[][] Crush(int[][] oldBoard)
+    public void Crush(int[][] board, bool[,] empty)
     {
-        var m = oldBoard.Length;
-        var n = oldBoard[0].Length;
-        var newBoard = new int[m][];
+        var m = board.Length;
+        var n = board[0].Length;
 
         for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
         {
-            newBoard[row] = new int[n];
+            var curr = board[row][col];
 
-            for (var col = 0; col < n; col++)
-            {
-                var curr = oldBoard[row][col];
+            var top1 = row - 1 >= 0 && board[row - 1][col] == curr;
+            var top2 = row - 2 >= 0 && board[row - 2][col] == curr;
 
-                var top1 = row - 1 >= 0 && oldBoard[row - 1][col] == curr;
-                var top2 = row - 2 >= 0 && oldBoard[row - 2][col] == curr;
+            var bot1 = row + 1 < m  && board[row + 1][col] == curr;
+            var bot2 = row + 2 < m  && board[row + 2][col] == curr;
 
-                var bot1 = row + 1 < m  && oldBoard[row + 1][col] == curr;
-                var bot2 = row + 2 < m  && oldBoard[row + 2][col] == curr;
+            var left1 = col - 1 >= 0 && board[row][col - 1] == curr;
+            var left2 = col - 2 >= 0 && board[row][col - 2] == curr;
 
-                var left1 = col - 1 >= 0 && oldBoard[row][col - 1] == curr;
-                var left2 = col - 2 >= 0 && oldBoard[row][col - 2] == curr;
+            var right1 = col + 1 < n && board[row][col + 1] == curr;
+            var right2 = col + 2 < n && board[row][col + 2] == curr;
 
-                var right1 = col + 1 < n && oldBoard[row][col + 1] == curr;
-                var right2 = col + 2 < n && oldBoard[row][col + 2] == curr;
+            var crushed = top1 && top2 || top1 && bot1 || bot1 && bot2 ||
+                left1 && left2 || left1 && right1 || right1 && right2;
 
-                var crush = top1 && top2 || top1 && bot1 || bot1 && bot2 ||
-                    left1 && left2 || left1 && right1 || right1 && right2;
-
-                newBoard[row][col] = crush ? 0 : oldBoard[row][col];
-            }
+            empty[row, col] = curr == 0 || crushed;
         }
-
-        return newBoard;
     }
 
-    public bool Gravity(int[][] board)
+    public bool Gravity(int[][] board, bool[,] empty)
     {
         var modified = false;
         var m = board.Length;
@@ -61,21 +55,19 @@ public class Solution
         {
             var bottom = m - 1;
 
-            while (bottom >= 0 && board[bottom][col] != 0)
+            for (var row = bottom; row >= 0; row--)
             {
+                if (empty[row, col])
+                    continue;
+
+                board[bottom][col] = board[row][col];
+                modified |= bottom != row;
                 bottom -= 1;
             }
 
             for (var row = bottom; row >= 0; row--)
             {
-                if (board[row][col] != 0)
-                {
-                    ref var bot = ref board[bottom][col];
-                    ref var top = ref board[row][col];
-                    (top, bot) = (bot, top);
-                    modified |= true;
-                    bottom -= 1;
-                }
+                board[row][col] = 0;
             }
         }
 
