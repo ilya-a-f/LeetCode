@@ -22,28 +22,34 @@ public class Solution
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            var curr = board[row][col];
+            var cur = board[row][col];
 
-            var top1 = row - 1 >= 0 && board[row - 1][col] == curr;
-            var top2 = row - 2 >= 0 && board[row - 2][col] == curr;
+            var top1 = Check(row - 1, col, cur);
+            var top2 = Check(row - 2, col, cur);
 
-            var bot1 = row + 1 < m  && board[row + 1][col] == curr;
-            var bot2 = row + 2 < m  && board[row + 2][col] == curr;
+            var bot1 = Check(row + 1, col, cur);
+            var bot2 = Check(row + 2, col, cur);
 
-            var left1 = col - 1 >= 0 && board[row][col - 1] == curr;
-            var left2 = col - 2 >= 0 && board[row][col - 2] == curr;
+            var left1 = Check(row, col - 1, cur);
+            var left2 = Check(row, col - 2, cur);
 
-            var right1 = col + 1 < n && board[row][col + 1] == curr;
-            var right2 = col + 2 < n && board[row][col + 2] == curr;
+            var right1 = Check(row, col + 1, cur);
+            var right2 = Check(row, col + 2, cur);
 
-            var crushed = top1 && top2 || top1 && bot1 || bot1 && bot2 ||
-                left1 && left2 || left1 && right1 || right1 && right2;
+            var crushed = top1 && top2 || bot1 && bot2 ||
+                left1 && left2 || right1 && right2 ||
+                top1 && bot1 || left1 && right1;
 
-            modified |= curr != 0 && crushed;
-            empty[row, col] = curr == 0 || crushed;
+            modified |= cur != 0 && crushed;
+            empty[row, col] = cur == 0 || crushed;
         }
 
         return modified;
+
+        bool Check(int row, int col, int cur) =>
+            row >= 0 && row < m &&
+            col >= 0 && col < n &&
+            board[row][col] == cur;
     }
 
     public bool DoGravity(int[][] board, bool[,] empty)
