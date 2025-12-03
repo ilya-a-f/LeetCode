@@ -8,7 +8,6 @@ public class Solution
 
         do
         {
-            Array.Clear(empty);
             Crush(board, empty);
         }
         while(Gravity(board, empty));
@@ -18,6 +17,7 @@ public class Solution
 
     public void Crush(int[][] board, bool[,] empty)
     {
+        Array.Clear(empty);
         var m = board.Length;
         var n = board[0].Length;
 
