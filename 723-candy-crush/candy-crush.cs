@@ -6,18 +6,16 @@ public class Solution
         var n = board[0].Length;
         var empty = new bool[m, n];
 
-        do
-        {
-            Crush(board, empty);
-        }
-        while(Gravity(board, empty));
+        while (DoCrush(board, empty))
+            DoGravity(board, empty);
 
         return board;
     }
 
-    public void Crush(int[][] board, bool[,] empty)
+    public bool DoCrush(int[][] board, bool[,] empty)
     {
         Array.Clear(empty);
+        var modified = false;
         var m = board.Length;
         var n = board[0].Length;
 
@@ -41,11 +39,14 @@ public class Solution
             var crushed = top1 && top2 || top1 && bot1 || bot1 && bot2 ||
                 left1 && left2 || left1 && right1 || right1 && right2;
 
+            modified |= curr != 0 && crushed;
             empty[row, col] = curr == 0 || crushed;
         }
+
+        return modified;
     }
 
-    public bool Gravity(int[][] board, bool[,] empty)
+    public bool DoGravity(int[][] board, bool[,] empty)
     {
         var modified = false;
         var m = board.Length;
