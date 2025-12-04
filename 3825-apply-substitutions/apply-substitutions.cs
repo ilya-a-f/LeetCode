@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 public class Solution
 {
-    private static readonly Regex pattern = new(@"%(?<key>[A-Z])%");
+    private static readonly Regex pattern = new(@"%(?<key>\w)%");
 
     public string ApplySubstitutions(IList<IList<string>> replacements, string text)
     {
