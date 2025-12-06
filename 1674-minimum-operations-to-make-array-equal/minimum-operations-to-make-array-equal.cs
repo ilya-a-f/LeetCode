@@ -5,8 +5,8 @@ public class Solution
         var result = 0;
 
         for (var i = 0; i < n; i++)
-            result += Math.Abs(2 * i - n);
+            result += Math.Abs(i - n / 2);
 
-        return result / 2;
+        return result;
     }
 }
