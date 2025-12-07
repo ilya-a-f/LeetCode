@@ -1,7 +1,7 @@
 public class Solution
 {
     public int[] SortByReflection(int[] nums) =>
-        [..nums.Order().OrderBy(BinaryReflection)];
+        [..nums.OrderBy(num => (BinaryReflection(num), num))];
 
     public int BinaryReflection(int num)
     {
