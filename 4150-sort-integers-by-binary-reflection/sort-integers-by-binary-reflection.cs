@@ -1,15 +1,15 @@
 public class Solution
 {
     public int[] SortByReflection(int[] nums) =>
-        nums.OrderBy(num => (BinaryReflection(num), num)).ToArray();
+        [..nums.OrderBy(BinaryReflection)];
 
-    public int BinaryReflection(int num)
+    public (int, int) BinaryReflection(int num)
     {
         var binRef = 0;
 
-        for (; num > 0; num >>= 1)
-            binRef = (binRef << 1) | (num & 1);
-        
-        return binRef;
+        for (var tmp = num; tmp > 0; tmp >>= 1)
+            binRef = (binRef << 1) | (tmp & 1);
+
+        return (binRef, num);
     }
 }
