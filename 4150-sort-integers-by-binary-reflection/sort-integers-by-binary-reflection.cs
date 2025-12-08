@@ -1,12 +1,14 @@
 public class Solution
 {
-    public int[] SortByReflection(int[] nums) =>
-        nums.OrderBy(GetKey).ToArray();
+    public int[] SortByReflection(int[] nums)
+    {
+        var getKey = static (int num) =>
+            (BinaryReflection(num), num);
 
-    public (int, int) GetKey(int num) =>
-        (BinaryReflection(num), num);
+        return nums.OrderBy(getKey).ToArray();
+    }
 
-    public int BinaryReflection(int num)
+    public static int BinaryReflection(int num)
     {
         var binRef = 0;
 
