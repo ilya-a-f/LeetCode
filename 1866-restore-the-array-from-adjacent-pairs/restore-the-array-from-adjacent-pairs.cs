@@ -17,18 +17,18 @@ public class Solution
             adjacent1.Add(pair[0]);
         }
 
-        var first = dict.First(kv => kv.Value.Count == 1);
         var result = new int[n];
+        var first = dict.First(kv => kv.Value.Count == 1);
         result[0] = first.Key;
-        result[1] = first.Value[0];
 
-        for (var i = 2; i < n; i++)
+        for (var i = 1; i < n; i++)
         {
             var adjacent = dict[result[i - 1]];
-            result[i] = adjacent[0] == result[i - 2] ?
-                adjacent[1] : adjacent[0];
+            result[i] = adjacent.Count == 1 ||
+                adjacent[1] == result[i - 2] ?
+                adjacent[0] : adjacent[1];
         }
 
-        return result.ToArray();
+        return result;
     }
 }
