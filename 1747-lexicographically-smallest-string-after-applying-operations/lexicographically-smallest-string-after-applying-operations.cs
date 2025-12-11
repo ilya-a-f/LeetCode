@@ -4,43 +4,59 @@ public class Solution
     {
         var result = s;
         var visited = new HashSet<string>();
-        ApplyOperations(s);
+        var buffer = s.ToCharArray();
+        ApplyOperations();
         return result;
 
-        void ApplyOperations(string s)
+        void ApplyOperations()
         {
-            if (!visited.Add(s))
+            var cur = new string(buffer);
+
+            if (!visited.Add(cur))
                 return;
 
-            if (string.Compare(result, s) > 0)
-                result = s;
+            if (string.Compare(result, cur) > 0)
+                result = cur;
 
-            ApplyOperation1(s);
-            ApplyOperation2(s);
+            ApplyOperation1();
+            ApplyOperations();
+            CeaseOperation1();
+
+            ApplyOperation2();
+            ApplyOperations();
+            CeaseOperation2();
         }
 
-        void ApplyOperation1(string s)
+        void ApplyOperation1()
         {
-            var buffer = s.ToCharArray();
-
             for (var i = 1; i < buffer.Length; i += 2)
             {
                 var next = (buffer[i] + a - '0') % 10;
                 buffer[i] = (char)(next + '0');
             }
-
-            var n = new string(buffer);
-            ApplyOperations(n);
         }
 
-        void ApplyOperation2(string s)
+        void CeaseOperation1()
         {
-            var buffer = s.ToCharArray();
+            for (var i = 1; i < buffer.Length; i += 2)
+            {
+                var next = (buffer[i] - a - '0' + 10) % 10;
+                buffer[i] = (char)(next + '0');
+            }
+        }
+
+        void ApplyOperation2()
+        {
             buffer.AsSpan(   ).Reverse();
             buffer.AsSpan(..b).Reverse();
             buffer.AsSpan(b..).Reverse();
-            var n = new string(buffer);
-            ApplyOperations(n);
+        }
+
+        void CeaseOperation2()
+        {
+            buffer.AsSpan(    ).Reverse();
+            buffer.AsSpan(^b..).Reverse();
+            buffer.AsSpan(..^b).Reverse();
         }
     }
 }
