@@ -4,9 +4,16 @@ public class Solution
     {
         var n = adjacentPairs.Length + 1;
         var dict = new Dictionary<int, List<int>>(n);
+        var unique = new HashSet<int>();
 
         foreach (var pair in adjacentPairs)
         {
+            if (!unique.Add(pair[0]))
+                unique.Remove(pair[0]);
+
+            if (!unique.Add(pair[1]))
+                unique.Remove(pair[1]);
+
             if (!dict.TryGetValue(pair[0], out var adjacent0))
                 dict[pair[0]] = adjacent0 = new();
 
@@ -17,10 +24,10 @@ public class Solution
             adjacent1.Add(pair[0]);
         }
 
-        var first = dict.First(kv => kv.Value.Count == 1);
+        var first = unique.First();
         var result = new List<int>(n);
-        result.Add(first.Key);
-        result.Add(first.Value[0]);
+        result.Add(first);
+        result.Add(dict[first][0]);
 
         while (result.Count < n)
         {
