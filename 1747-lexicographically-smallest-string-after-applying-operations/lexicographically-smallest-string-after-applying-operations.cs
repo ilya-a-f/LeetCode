@@ -3,18 +3,14 @@ public class Solution
     public string FindLexSmallestString(string s, int a, int b)
     {
         var result = s;
-        var visited = new HashSet<int>();
+        var visited = new HashSet<string>();
         var buffer = s.ToCharArray().AsSpan();
         ApplyOperations(buffer);
         return result;
 
         void ApplyOperations(Span<char> buffer)
         {
-            var hashCode = new HashCode();
-            foreach (var c in buffer)
-                hashCode.Add(c);
-
-            if (!visited.Add(hashCode.ToHashCode()))
+            if (!visited.Add(new string(buffer)))
                 return;
 
             if (MemoryExtensions.CompareTo(buffer, result, StringComparison.Ordinal) < 0)
