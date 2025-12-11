@@ -3,31 +3,33 @@ public class Solution
     public string FindLexSmallestString(string s, int a, int b)
     {
         var result = s;
-        var visited = new HashSet<string>();
-        var buffer = s.ToCharArray();
-        ApplyOperations();
+        var visited = new HashSet<int>();
+        var buffer = s.ToCharArray().AsSpan();
+        ApplyOperations(buffer);
         return result;
 
-        void ApplyOperations()
+        void ApplyOperations(Span<char> buffer)
         {
-            var cur = new string(buffer);
+            var hashCode = new HashCode();
+            foreach (var c in buffer)
+                hashCode.Add(c);
 
-            if (!visited.Add(cur))
+            if (!visited.Add(hashCode.ToHashCode()))
                 return;
 
-            if (string.Compare(result, cur) > 0)
-                result = cur;
+            if (MemoryExtensions.CompareTo(buffer, result, StringComparison.Ordinal) < 0)
+                result = new string(buffer);
 
-            ApplyOperation1();
-            ApplyOperations();
-            CeaseOperation1();
+            ApplyOperation1(buffer);
+            ApplyOperations(buffer);
+            CeaseOperation1(buffer);
 
-            ApplyOperation2();
-            ApplyOperations();
-            CeaseOperation2();
+            ApplyOperation2(buffer);
+            ApplyOperations(buffer);
+            CeaseOperation2(buffer);
         }
 
-        void ApplyOperation1()
+        void ApplyOperation1(Span<char> buffer)
         {
             for (var i = 1; i < buffer.Length; i += 2)
             {
@@ -36,7 +38,7 @@ public class Solution
             }
         }
 
-        void CeaseOperation1()
+        void CeaseOperation1(Span<char> buffer)
         {
             for (var i = 1; i < buffer.Length; i += 2)
             {
@@ -45,18 +47,18 @@ public class Solution
             }
         }
 
-        void ApplyOperation2()
+        void ApplyOperation2(Span<char> buffer)
         {
-            buffer.AsSpan(   ).Reverse();
-            buffer.AsSpan(..b).Reverse();
-            buffer.AsSpan(b..).Reverse();
+            buffer[.. ].Reverse();
+            buffer[..b].Reverse();
+            buffer[b..].Reverse();
         }
 
-        void CeaseOperation2()
+        void CeaseOperation2(Span<char> buffer)
         {
-            buffer.AsSpan(    ).Reverse();
-            buffer.AsSpan(^b..).Reverse();
-            buffer.AsSpan(..^b).Reverse();
+            buffer[..  ].Reverse();
+            buffer[^b..].Reverse();
+            buffer[..^b].Reverse();
         }
     }
 }
