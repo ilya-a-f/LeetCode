@@ -24,23 +24,23 @@ public class Solution
         }
 
         return !dict.Any();
-        
-        IEnumerable<Node> EnumerateNodes(Node root)
+    }
+
+    public IEnumerable<Node> EnumerateNodes(Node root)
+    {
+        var stack = new Stack<Node>();
+        stack.Push(root);
+
+        while (stack.Any())
         {
-            var stack = new Stack<Node>();
-            stack.Push(root);
+            var node = stack.Pop();
+            yield return node;
 
-            while (stack.Any())
-            {
-                var node = stack.Pop();
-                yield return node;
+            if (node.left != null)
+                stack.Push(node.left);
 
-                if (node.left != null)
-                    stack.Push(node.left);
-                
-                if (node.right != null)
-                    stack.Push(node.right);
-            }
+            if (node.right != null)
+                stack.Push(node.right);
         }
     }
 }
