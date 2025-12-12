@@ -5,7 +5,7 @@ public class Solution
         var dict = new Dictionary<char, int>();
         ForEachNode(root1, ProcessNode(+1));
         ForEachNode(root2, ProcessNode(-1));
-        return !dict.Any();
+        return dict.Count == 0;
 
         Action<Node> ProcessNode(int delta) => node =>
         {
