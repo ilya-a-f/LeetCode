@@ -4,37 +4,38 @@ public class Solution
     {
         var dict = new Dictionary<char, int>();
 
-        foreach (var node in EnumerateNodes(root1))
+        Action<Node> ProcessNode(int delta)
         {
-            if (char.IsLetter(node.val))
+            return (Node node) =>
             {
-                dict.TryAdd(node.val, 0);
-                dict[node.val] += 1;
-            }
+                if (char.IsLetter(node.val))
+                {
+                    dict.TryAdd(node.val, 0);
+                    dict[node.val] += delta;
+
+                    if (dict[node.val] == 0)
+                        dict.Remove(node.val);
+                }
+            };
         }
 
-        foreach (var node in EnumerateNodes(root2))
-        {
-            if (char.IsLetter(node.val))
-            {
-                dict.TryAdd(node.val, 0);
-                if (--dict[node.val] == 0)
-                    dict.Remove(node.val);
-            }
-        }
-
+        ForEachNode(root1, ProcessNode(+1));
+        ForEachNode(root2, ProcessNode(-1));
         return !dict.Any();
     }
 
-    public IEnumerable<Node> EnumerateNodes(Node root)
+    public void ForEachNode(Node root, Action<Node> action)
     {
+        if (root == null)
+            return;
+
         var stack = new Stack<Node>();
         stack.Push(root);
 
         while (stack.Any())
         {
             var node = stack.Pop();
-            yield return node;
+            action(node);
 
             if (node.left != null)
                 stack.Push(node.left);
