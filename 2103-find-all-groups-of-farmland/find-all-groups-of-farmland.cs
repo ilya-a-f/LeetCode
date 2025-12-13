@@ -9,9 +9,9 @@ public class Solution
         for (var r1 = 0; r1 < m; r1++)
         for (var c1 = 0; c1 < n; c1++)
         {
-            if (IsFarmland(r1, c1)
-                && IsForest(r1 - 1, c1)
-                && IsForest(r1, c1 - 1))
+            if (IsFarmland(r1, c1) &&
+                IsForest(r1 - 1, c1) &&
+                IsForest(r1, c1 - 1))
             {
                 var (r2, c2) = (r1, c1);
                 for (; r2 + 1 < m && land[r2 + 1][c2] == 1; r2++);
