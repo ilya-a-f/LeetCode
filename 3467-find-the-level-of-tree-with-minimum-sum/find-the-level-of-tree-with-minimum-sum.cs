@@ -19,13 +19,16 @@ public class Solution
 
                 if (node.left != null)
                     queue.Enqueue(node.left);
-                
+
                 if (node.right != null)
                     queue.Enqueue(node.right);
             }
 
             if (resSum > curSum)
-                (resLevel, resSum) = (curLevel, curSum);
+            {
+                resSum = curSum;
+                resLevel = curLevel;
+            }
         }
 
         return resLevel;
