@@ -2,12 +2,14 @@ public class Solution
 {
     public int AbsDifference(int[] nums, int k)
     {
-        Span<int> freq = stackalloc int[101];
+        const int Min = 1;
+        const int Max = 100;
+        Span<int> freq = stackalloc int[Max + 1];
         foreach (var num in nums)
             freq[num]++;
 
-        return TakeSum(freq, 100..1) -
-               TakeSum(freq, 1..100);
+        return TakeSum(freq, Max..Min) -
+               TakeSum(freq, Min..Max);
 
         int TakeSum(Span<int> freq, Range range)
         {
