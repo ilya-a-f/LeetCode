@@ -10,7 +10,7 @@ public class Solution
         int minCount = k, minSum = 0;
         int maxCount = k, maxSum = 0;
 
-        for (var i = 0; i < max + 1; i++)
+        for (var i = 0; i < max + 1 && (minCount > 0 || maxCount > 0); i++)
         {
             var j = freq.Length - i - 1;
             {
