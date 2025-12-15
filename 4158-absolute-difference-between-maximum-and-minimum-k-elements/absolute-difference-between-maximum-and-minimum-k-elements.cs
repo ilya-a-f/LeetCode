@@ -2,7 +2,7 @@ public class Solution
 {
     public int AbsDifference(int[] nums, int k)
     {
-        var freq = new int[101];
+        Span<int> freq = stackalloc int[101];
         foreach (var num in nums)
             freq[num] += 1;
 
