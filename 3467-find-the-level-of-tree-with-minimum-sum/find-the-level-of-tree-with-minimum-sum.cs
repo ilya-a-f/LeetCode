@@ -2,17 +2,19 @@ public class Solution
 {
     public int MinimumLevel(TreeNode root)
     {
-        var (resLevel, resSum) = (0, long.MaxValue);
-        var (curLevel, curSum) = (0, 0L);
+        var (resLvl, resSum) = (0, long.MaxValue);
+        var (curLvl, curSum) = (0, 0L);
+
         var queue = new Queue<TreeNode>();
         queue.Enqueue(root);
 
-        while (queue.Any())
+        while (queue.Count > 0)
         {
-            curSum = 0L;
-            curLevel += 1;
+            curSum = 0;
+            curLvl += 1;
+            var count = queue.Count;
 
-            for (int i = 0, count = queue.Count; i < count; i++)
+            for (var i = 0; i < count; i++)
             {
                 var node = queue.Dequeue();
                 curSum += node.val;
@@ -27,10 +29,10 @@ public class Solution
             if (resSum > curSum)
             {
                 resSum = curSum;
-                resLevel = curLevel;
+                resLvl = curLvl;
             }
         }
 
-        return resLevel;
+        return resLvl;
     }
 }
