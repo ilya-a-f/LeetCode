@@ -6,8 +6,8 @@ public class Solution
         foreach (var num in nums)
             freq[num]++;
 
-        return TakeSum(freq, from: 100, to: 0) -
-               TakeSum(freq, from: 0, to: 100);
+        return TakeSum(freq, from: 100, to: 1) -
+               TakeSum(freq, from: 1, to: 100);
 
         int TakeSum(Span<int> freq, int from, int to)
         {
