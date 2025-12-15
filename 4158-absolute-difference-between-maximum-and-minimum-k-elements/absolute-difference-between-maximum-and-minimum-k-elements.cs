@@ -5,22 +5,24 @@ public class Solution
         Span<int> freq = stackalloc int[101];
         foreach (var num in nums)
             freq[num] += 1;
+        
+        return TakeSum(freq, 100, 0) -
+               TakeSum(freq, 0, 100);
 
-        int minCount = k, minSum = 0;
-        int maxCount = k, maxSum = 0;
-
-        for (var i = 0; minCount > 0 || maxCount > 0; i++)
+        int TakeSum(Span<int> freq, int start, int end)
         {
-            var counti = Math.Min(minCount, freq[i]);;
-            minSum += counti * i;
-            minCount -= counti;
+            var sum = 0;
+            var take = k;
+            var delta = Math.Sign(end - start);
 
-            var j = freq.Length - i - 1;
-            var countj = Math.Min(maxCount, freq[j]);
-            maxSum += countj * j;
-            maxCount -= countj;
+            for (var i = start; take > 0; i += delta)
+            {
+                var count = Math.Min(take, freq[i]);
+                sum += count * i;
+                take -= count;
+            }
+
+            return sum;
         }
-
-        return maxSum - minSum;
     }
 }
