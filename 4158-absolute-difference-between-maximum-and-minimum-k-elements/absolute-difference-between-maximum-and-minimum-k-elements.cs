@@ -6,16 +6,18 @@ public class Solution
         foreach (var num in nums)
             freq[num]++;
 
-        return TakeSum(freq, from: 100, to: 1) -
-               TakeSum(freq, from: 1, to: 100);
+        return TakeSum(freq, 100..1) -
+               TakeSum(freq, 1..100);
 
-        int TakeSum(Span<int> freq, int from, int to)
+        int TakeSum(Span<int> freq, Range range)
         {
             var sum = 0;
             var take = k;
-            var delta = Math.Sign(to - from);
+            var end = range.End.Value;
+            var beg = range.Start.Value;
+            var delta = Math.Sign(end - beg);
 
-            for (var i = from; take > 0; i += delta)
+            for (var i = beg; take > 0; i += delta)
             {
                 var count = Math.Min(take, freq[i]);
                 sum += count * i;
