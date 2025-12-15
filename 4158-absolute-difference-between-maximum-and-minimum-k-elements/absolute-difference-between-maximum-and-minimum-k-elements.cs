@@ -14,10 +14,10 @@ public class Solution
             var sum = 0;
             var take = k;
             var end = range.End.Value;
-            var beg = range.Start.Value;
-            var delta = Math.Sign(end - beg);
+            var start = range.Start.Value;
+            var delta = Math.Sign(end - start);
 
-            for (var i = beg; take > 0; i += delta)
+            for (var i = start; take > 0; i += delta)
             {
                 var count = Math.Min(take, freq[i]);
                 sum += count * i;
