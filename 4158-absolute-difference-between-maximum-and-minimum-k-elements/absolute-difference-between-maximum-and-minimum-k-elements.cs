@@ -11,20 +11,18 @@ public class Solution
         foreach (var num in nums)
             freq[num]++;
 
-        return TakeSum(freq, Max, Min) -
-               TakeSum(freq, Min, Max);
+        return SumOfKElements(freq, k, Max, -1) -
+               SumOfKElements(freq, k, Min, +1);
 
-        int TakeSum(Span<int> freq, int start, int end)
+        int SumOfKElements(Span<int> freq, int k, int i, int step)
         {
             var sum = 0;
-            var take = k;
-            var delta = Math.Sign(end - start);
 
-            for (var i = start; take > 0; i += delta)
+            for (; k > 0; i += step)
             {
-                var count = Math.Min(take, freq[i]);
+                var count = Math.Min(k, freq[i]);
                 sum += count * i;
-                take -= count;
+                k -= count;
             }
 
             return sum;
