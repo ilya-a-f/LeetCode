@@ -1,7 +1,7 @@
 public class Solution
 {
-    const int Min = 1;
-    const int Max = 100;
+    private const int Min = 1;
+    private const int Max = 100;
 
     public int AbsDifference(int[] nums, int k)
     {
