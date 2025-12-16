@@ -2,10 +2,9 @@ public class Solution
 {
     public int TreeDiameter(int[][] edges)
     {
-        var dict = GetAdjacencyDictionary(edges);
-        dict.TryAdd(0, new());
         var maxDiameter = 0;
-        MaxHeight(0, -1);
+        var dict = GetAdjacencyDictionary(edges);
+        MaxHeight(0, int.MinValue);
         return maxDiameter;
 
         int MaxHeight(int node, int parent)
@@ -19,19 +18,18 @@ public class Solution
                     continue;
 
                 var height = MaxHeight(child, node);
-                var minHeight = Math.Min(maxHeight1, height);
-                maxHeight2 = Math.Max(maxHeight2, minHeight);
+                maxHeight2 = Math.Max(maxHeight2, Math.Min(maxHeight1, height));
                 maxHeight1 = Math.Max(maxHeight1, height);
             }
 
-            var diameter = maxHeight1 + maxHeight2;
-            maxDiameter = Math.Max(diameter, maxDiameter);
+            maxDiameter = Math.Max(maxHeight1 + maxHeight2, maxDiameter);
             return maxHeight1 + 1;
         }
 
         Dictionary<int, List<int>> GetAdjacencyDictionary(int[][] edges)
         {
             var dict = new Dictionary<int, List<int>>();
+            dict[0] = new List<int>();
 
             foreach (var edge in edges)
             {
