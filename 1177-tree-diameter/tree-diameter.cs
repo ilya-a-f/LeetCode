@@ -22,11 +22,10 @@ public class Solution
                 var height = MaxHeight(child, node);
                 maxHeight2 = Math.Max(maxHeight2, Math.Min(maxHeight1, height));
                 maxHeight1 = Math.Max(maxHeight1, height);
-                var diameter = maxHeight1 + maxHeight2;
-                maxDiameter = Math.Max(diameter, maxDiameter);
             }
 
-
+            var diameter = maxHeight1 + maxHeight2;
+            maxDiameter = Math.Max(diameter, maxDiameter);
             return maxHeight1 + 1;
         }
 
