@@ -19,14 +19,14 @@ public class Solution
                 if (child == parent)
                     continue;
 
-                var height = MaxHeight(child, node) + 1;
+                var height = MaxHeight(child, node);
                 maxHeight2 = Math.Max(maxHeight2, Math.Min(maxHeight1, height));
                 maxHeight1 = Math.Max(maxHeight1, height);
             }
 
             var diameter = maxHeight1 + maxHeight2;
             maxDiameter = Math.Max(diameter, maxDiameter);
-            return maxHeight1;
+            return maxHeight1 + 1;
         }
 
         Dictionary<int, List<int>> GetAdjacencyDictionary(int n, int[][] edges)
