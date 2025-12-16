@@ -6,6 +6,7 @@ public class Solution
     public int AbsDifference(int[] nums, int k)
     {
         Span<int> freq = stackalloc int[Max + 1];
+        k = Math.Min(nums.Length - k, k);
 
         foreach (var num in nums)
             freq[num]++;
