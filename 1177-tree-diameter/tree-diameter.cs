@@ -31,7 +31,7 @@ public class Solution
             var n = edges.Length + 1;
             var list = new List<List<int>>(n);
 
-            for (var i = 0; i < n; i++)
+            while (n --> 0)
                 list.Add(new());
 
             foreach (var edge in edges)
