@@ -11,15 +11,13 @@ public class Solution
         foreach (var num in nums)
             freq[num]++;
 
-        return TakeSum(freq, Max..Min) -
-               TakeSum(freq, Min..Max);
+        return TakeSum(freq, Max, Min) -
+               TakeSum(freq, Min, Max);
 
-        int TakeSum(Span<int> freq, Range range)
+        int TakeSum(Span<int> freq, int start, int end)
         {
             var sum = 0;
             var take = k;
-            var end = range.End.Value;
-            var start = range.Start.Value;
             var delta = Math.Sign(end - start);
 
             for (var i = start; take > 0; i += delta)
