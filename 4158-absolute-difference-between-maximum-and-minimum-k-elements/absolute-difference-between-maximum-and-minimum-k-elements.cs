@@ -1,9 +1,10 @@
 public class Solution
 {
+    const int Min = 1;
+    const int Max = 100;
+
     public int AbsDifference(int[] nums, int k)
     {
-        const int Min = 1;
-        const int Max = 100;
         Span<int> freq = stackalloc int[Max + 1];
 
         foreach (var num in nums)
