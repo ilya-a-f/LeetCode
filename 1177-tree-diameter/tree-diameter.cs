@@ -32,18 +32,18 @@ public class Solution
         Dictionary<int, List<int>> GetAdjacencyDictionary(int n, int[][] edges)
         {
             var dict = new Dictionary<int, List<int>>();
-
-            foreach (var i in Enumerable.Range(0, n))
-            {
-                dict.Add(i, new List<int>());
-            }
+            dict[0] = new();
 
             foreach (var edge in edges)
             {
-                var a = edge[0];
-                var b = edge[1];
-                dict[a].Add(b);
-                dict[b].Add(a);
+                if (!dict.TryGetValue(edge[0], out var list0))
+                    dict[edge[0]] = list0 = new();
+                
+                if (!dict.TryGetValue(edge[1], out var list1))
+                    dict[edge[1]] = list1 = new();
+                
+                list0.Add(edge[1]);
+                list1.Add(edge[0]);
             }
 
             return dict;
