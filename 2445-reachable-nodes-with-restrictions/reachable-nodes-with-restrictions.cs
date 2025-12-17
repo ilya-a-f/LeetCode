@@ -11,9 +11,15 @@ public class Solution
             if (set.Contains(node))
                 return 0;
 
-            return 1 + list[node]
-                .Where(c => c != parent)
-                .Sum(c => Dfs(c, node));
+            var nodes = 1;
+
+            foreach (var child in list[node])
+            {
+                if (child != parent)
+                    nodes += Dfs(child, node);
+            }
+
+            return nodes;
         }
 
         List<List<int>> GetAdjacencyList()
