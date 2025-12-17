@@ -2,36 +2,27 @@ public class Solution
 {
     public int ReachableNodes(int n, int[][] edges, int[] restricted)
     {
-        var result = 0;
         var list = GetAdjacencyList();
         var set = restricted.ToHashSet();
-        Dfs(0, int.MinValue);
-        return result;
+        return Dfs(0, int.MinValue);
 
-        void Dfs(int node, int parent)
+        int Dfs(int node, int parent)
         {
             if (set.Contains(node))
-                return;
+                return 0;
 
-            result += 1;
-
-            foreach (var child in list[node])
-            {
-                if (child == parent)
-                    continue;
-                
-                Dfs(child, node);
-            }
+            return 1 + list[node]
+                .Where(c => c != parent)
+                .Sum(c => Dfs(c, node));
         }
 
         List<List<int>> GetAdjacencyList()
         {
-            var n = edges.Length + 1;
             var list = new List<List<int>>();
 
-            while (n --> 0)
+            for (var i = 0; i < n; i++)
             {
-                list.Add(new());
+                list.Add(new List<int>());
             }
 
             foreach (var edge in edges)
