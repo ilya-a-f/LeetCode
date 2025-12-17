@@ -12,7 +12,7 @@ public class Solution
         {
             if (set.Contains(node))
                 return;
-            
+
             result += 1;
 
             foreach (var child in list[node])
