@@ -24,7 +24,7 @@ public class Solution
 
         List<List<int>> GetAdjacencyList()
         {
-            var list = new List<List<int>>();
+            var list = new List<List<int>>(n);
 
             for (var i = 0; i < n; i++)
             {
