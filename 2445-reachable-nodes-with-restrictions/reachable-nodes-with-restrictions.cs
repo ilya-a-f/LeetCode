@@ -11,15 +11,15 @@ public class Solution
             if (set.Contains(node))
                 return 0;
 
-            var nodes = 1;
+            var reachable = 1;
 
             foreach (var child in list[node])
             {
                 if (child != parent)
-                    nodes += Dfs(child, node);
+                    reachable += Dfs(child, node);
             }
 
-            return nodes;
+            return reachable;
         }
 
         List<List<int>> GetAdjacencyList()
