@@ -1,5 +1,7 @@
 public class Solution
 {
+    public const int Modulo = 1_000_000_007;
+
     public int[] BaseUnitConversions(int[][] conversions)
     {
         var dict = conversions.ToLookup(c => c[0]);
@@ -15,9 +17,9 @@ public class Solution
             {
                 var targetUnit = conversion[1];
                 var conversionFactor = conversion[2];
-                var sourceUnits = result[sourceUnit];
-                var targetUnits = 1L * sourceUnits * conversionFactor;
-                result[targetUnit] = (int)(targetUnits % 1_000_000_007);
+                var sourceNumber = result[sourceUnit];
+                var targetNumber = 1L * sourceNumber * conversionFactor;
+                result[targetUnit] = (int)(targetNumber % Modulo);
                 queue.Enqueue(targetUnit);
             }
         }
