@@ -7,6 +7,7 @@ public class Solution
         bool CanWin(TreeNode node, out int count)
         {
             count = 0;
+
             if (node == null)
                 return false;
 
@@ -15,11 +16,12 @@ public class Solution
                 return true;
 
             count = left + right + 1;
+
             return node.val == x &&
             (
                 left > n / 2 ||
                 right > n / 2 ||
-                n - left - right - 1 > n / 2
+                n - count > n / 2
             );
         }
     }
