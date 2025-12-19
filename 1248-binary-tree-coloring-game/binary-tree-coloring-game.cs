@@ -2,15 +2,9 @@ public class Solution
 {
     public bool BtreeGameWinningMove(TreeNode root, int n, int x)
     {
-        var leftSubtreeCount = 0;
-        var rightSubtreeCount = 0;
+        var result = false;
         CountNodes(root);
-        var xSubtreeCount = leftSubtreeCount + rightSubtreeCount + 1;
-
-        return
-            leftSubtreeCount > n / 2 ||
-            rightSubtreeCount > n / 2 ||
-            xSubtreeCount <= n / 2;
+        return result;
 
         int CountNodes(TreeNode node)
         {
@@ -22,8 +16,10 @@ public class Solution
 
             if (node.val == x)
             {
-                leftSubtreeCount = left;
-                rightSubtreeCount = right;
+                result |=
+                    left > n / 2 ||
+                    right > n / 2 ||
+                    left + right + 1 <= n / 2;
             }
 
             return left + right + 1;
