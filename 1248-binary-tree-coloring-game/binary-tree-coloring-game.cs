@@ -2,9 +2,9 @@ public class Solution
 {
     public bool BtreeGameWinningMove(TreeNode root, int n, int x)
     {
-        var result = false;
+        var canWin = false;
         CountNodes(root);
-        return result;
+        return canWin;
 
         int CountNodes(TreeNode node)
         {
@@ -16,10 +16,9 @@ public class Solution
 
             if (node.val == x)
             {
-                result |=
-                    left > n / 2 ||
-                    right > n / 2 ||
-                    left + right + 1 <= n / 2;
+                canWin |= left > n / 2;
+                canWin |= right > n / 2;
+                canWin |= n - left - right - 1 > n / 2;
             }
 
             return left + right + 1;
