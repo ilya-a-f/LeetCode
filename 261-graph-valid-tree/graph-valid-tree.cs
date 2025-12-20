@@ -11,7 +11,7 @@ public class Solution
         stack.Push((0, -1));
         visited.Add(0);
 
-        while (stack.Any())
+        while (stack.Count > 0)
         {
             var (node, parent) = stack.Pop();
 
