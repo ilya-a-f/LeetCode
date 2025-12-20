@@ -2,9 +2,12 @@ public class Solution
 {
     public bool ValidTree(int n, int[][] edges)
     {
+        if (edges.Length != n - 1)
+            return false;
+
+        var stack = new Stack<(int node, int parent)>();
         var visited = new HashSet<int>();
         var list = GetAdjacencyList();
-        var stack = new Stack<(int, int)>();
         stack.Push((0, -1));
         visited.Add(0);
 
