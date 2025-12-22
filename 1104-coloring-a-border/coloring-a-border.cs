@@ -6,7 +6,6 @@ public class Solution
         var n = grid[0].Length;
         var visited = new bool[m, n];
         var original = grid[row][col];
-
         var result = Array.ConvertAll(grid,
             row => row.ToArray());
 
