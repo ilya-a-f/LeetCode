@@ -15,22 +15,18 @@ public class Solution
 
         bool Fill(int r, int c)
         {
-            var isValid =
-                r >= 0 && r < m &&
-                c >= 0 && c < n;
-            
-            var isBorder = !isValid || grid[r][c] != original;
-            if (!isValid || visited[r, c] || grid[r][c] != original)
-                return isBorder;
-            
+            var isValid = r >= 0 && r < m && c >= 0 && c < n;
+            var foundBorder = !isValid || grid[r][c] != original;
+            if (foundBorder || visited[r, c])
+                return foundBorder;
+
             visited[r, c] = true;
-            if (Fill(r + 1, c) |
-                Fill(r - 1, c) |
-                Fill(r, c + 1) |
-                Fill(r, c - 1))
+
+            if (Fill(r + 1, c) | Fill(r - 1, c) |
+                Fill(r, c + 1) | Fill(r, c - 1))
                 result[r][c] = color;
-            
-            return isBorder;
+
+            return foundBorder;
         }
     }
 }
