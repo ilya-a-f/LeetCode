@@ -11,13 +11,17 @@ public class Solution
 
         bool Fill(int r, int c)
         {
-            var isValid = r >= 0 && r < m && c >= 0 && c < n;
-            if (isValid && visited[r, c])
+            // Out of bounds - border
+            if (r < 0 || r >= m || c < 0 || c >= n)
+                return true;
+
+            // Already in component, not a border
+            if (visited[r, c])
                 return false;
 
-            var foundBorder = !isValid || grid[r][c] != original;
-            if (foundBorder || visited[r, c])
-                return foundBorder;
+            // Different color - border
+            if (grid[r][c] != original)
+                return true;
 
             visited[r, c] = true;
 
@@ -25,7 +29,7 @@ public class Solution
                 Fill(r - 1, c) | Fill(r, c - 1))
                 grid[r][c] = color;
 
-            return foundBorder;
-        }
+            return false;
+}
     }
 }
