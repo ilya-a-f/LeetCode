@@ -21,8 +21,8 @@ public class Solution
 
             visited[r, c] = true;
 
-            if (Fill(r + 1, c) | Fill(r - 1, c) |
-                Fill(r, c + 1) | Fill(r, c - 1))
+            if (Fill(r + 1, c) | Fill(r, c + 1) |
+                Fill(r - 1, c) | Fill(r, c - 1))
                 result[r][c] = color;
 
             return foundBorder;
