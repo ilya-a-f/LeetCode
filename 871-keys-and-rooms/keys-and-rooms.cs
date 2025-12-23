@@ -5,7 +5,8 @@ public class Solution
         var queue = new Queue<int>([0]);
         var visited = new HashSet<int>([0]);
 
-        while (queue.TryDequeue(out var room))
+        while (visited.Count != rooms.Count &&
+            queue.TryDequeue(out var room))
         {
             foreach (var next in rooms[room])
             {
