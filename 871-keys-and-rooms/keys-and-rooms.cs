@@ -3,16 +3,16 @@ public class Solution
     public bool CanVisitAllRooms(IList<IList<int>> rooms)
     {
         var visited = new HashSet<int>();
-        var stack = new Stack<int>();
+        var queue = new Queue<int>();
+        queue.Enqueue(0);
         visited.Add(0);
-        stack.Push(0);
 
-        while(stack.TryPop(out var room))
+        while (queue.TryDequeue(out var room))
         {
             foreach (var next in rooms[room])
             {
                 if (visited.Add(next))
-                    stack.Push(next);
+                    queue.Enqueue(next);
             }
         }
 
