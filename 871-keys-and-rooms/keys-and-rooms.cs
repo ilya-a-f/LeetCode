@@ -5,13 +5,13 @@ public class Solution
         var visited = new HashSet<int>();
         var queue = new Queue<int>();
         queue.Enqueue(0);
-        visited.Add(0);
 
         while (queue.TryDequeue(out var room))
         {
+            visited.Add(room);
             foreach (var next in rooms[room])
             {
-                if (visited.Add(next))
+                if (!visited.Contains(next))
                     queue.Enqueue(next);
             }
         }
