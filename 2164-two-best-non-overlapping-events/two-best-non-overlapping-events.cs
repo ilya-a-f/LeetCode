@@ -2,9 +2,9 @@ using Event = int[];
 
 public class Solution
 {
-    int Start(Event e) => e[0];
-    int End  (Event e) => e[1];
-    int Value(Event e) => e[2];
+    static int Start(Event e) => e[0];
+    static int End  (Event e) => e[1];
+    static int Value(Event e) => e[2];
 
     public int MaxTwoEvents(int[][] events)
     {
