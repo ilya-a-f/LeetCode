@@ -3,18 +3,28 @@ public class Solution
     public int LongestZigZag(TreeNode root)
     {
         var result = 0;
-        Dfs(root.left, 0, true);
-        Dfs(root.right, 0, false);
+        CheckLeft(root.left, 1);
+        CheckRight(root.right, 1);
         return result;
 
-        void Dfs(TreeNode node, int length, bool isLeft)
+        void CheckLeft(TreeNode node, int length)
         {
-            if (node == null)
-                return;
-            
-            result = Math.Max(result, ++length);
-            Dfs(node.left, isLeft ? 0 : length, true);
-            Dfs(node.right, isLeft ? length : 0, false);
+            if (node != null)
+            {
+                result = Math.Max(result, length);
+                CheckRight(node.right, length + 1);
+                CheckLeft(node.left, 1);
+            }
+        }
+
+        void CheckRight(TreeNode node, int length)
+        {
+            if (node != null)
+            {
+                result = Math.Max(result, length);
+                CheckLeft(node.left, length + 1);
+                CheckRight(node.right, 1);
+            }
         }
     }
 }
