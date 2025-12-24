@@ -3,8 +3,8 @@ public class Solution
     public int LongestZigZag(TreeNode root)
     {
         var result = 0;
-        CheckLeft(root.left, 1);
-        CheckRight(root.right, 1);
+        CheckLeft(root, 0);
+        CheckRight(root, 0);
         return result;
 
         void CheckLeft(TreeNode node, int length)
