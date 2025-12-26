@@ -1,6 +1,6 @@
 public class Solution
 {
-    public static List<(int, int)> neighbors =
+    static (int, int)[] Neighbors =
     [
         (-1, -1), (-1, 0), (-1, +1),
         ( 0, -1),          ( 0, +1),
@@ -26,22 +26,22 @@ public class Solution
             {
                 case 'M':
                     board[row][col] = 'X';
-                    return;
+                    break;
 
                 case 'B' or 'X' or >= '1' and <= '8':
-                    return;
-                
-                case 'E' when mines == 0:
-                    board[row][col] = 'B';
-
-                    foreach (var (dr, dc) in neighbors)
-                        Reveal(row + dr, col + dc);
-                    
-                    return;
+                    break;
 
                 case 'E' when mines != 0:
                     board[row][col] = (char)(mines + '0');
-                    return;
+                    break;
+
+                case 'E' when mines == 0:
+                    board[row][col] = 'B';
+
+                    foreach (var (dr, dc) in Neighbors)
+                        Reveal(row + dr, col + dc);
+
+                    break;
             }
         }
 
@@ -49,7 +49,7 @@ public class Solution
         {
             var mines = 0;
 
-            foreach (var (dr, dc) in neighbors)
+            foreach (var (dr, dc) in Neighbors)
             {
                 if (row + dr >= 0 && row + dr < m &&
                     col + dc >= 0 && col + dc < n &&
