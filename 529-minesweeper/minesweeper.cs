@@ -11,14 +11,14 @@ public class Solution
     {
         var m = board.Length;
         var n = board[0].Length;
-        var visited = new HashSet<(int, int)>();
-        var queue = new Queue<(int, int)>();
-        queue.Enqueue((click[0], click[1]));
-        visited.Add((click[0], click[1]));
+        Reveal(click[0], click[1]);
+        return board;
 
-        while (queue.Count > 0)
+        void Reveal(int row, int col)
         {
-            var (row, col) = queue.Dequeue();
+            if (row < 0 || row >= m ||
+                col < 0 || col >= n)
+                return;
 
             switch (board[row][col])
             {
@@ -37,18 +37,11 @@ public class Solution
                     board[row][col] = 'B';
 
                     foreach (var (dr, dc) in Neighbors)
-                    {
-                        if (row + dr >= 0 && row + dr < m &&
-                            col + dc >= 0 && col + dc < n &&
-                            visited.Add((row + dr, col + dc)))
-                            queue.Enqueue((row + dr, col + dc));
-                    }
+                        Reveal(row + dr, col + dc);
 
                     break;
             }
         }
-
-        return board;
 
         bool HaveNearMines(int row, int col, out int mines)
         {
