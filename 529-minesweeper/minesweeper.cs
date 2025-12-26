@@ -22,17 +22,22 @@ public class Solution
 
             switch (board[row][col])
             {
+                // revealed square
+                case 'B' or 'X':
+                case >= '1' and <= '8':
+                    break;
+
+                // unrevealed mine
                 case 'M':
                     board[row][col] = 'X';
                     break;
 
-                case 'B' or 'X' or >= '1' and <= '8':
-                    break;
-
+                // unrevealed empty square with adjacent mines
                 case 'E' when HaveNearMines(row, col, out var mines):
                     board[row][col] = (char)(mines + '0');
                     break;
 
+                // unrevealed empty square without adjacent mines
                 case 'E':
                     board[row][col] = 'B';
 
@@ -40,6 +45,9 @@ public class Solution
                         Reveal(row + dr, col + dc);
 
                     break;
+
+                default:
+                    throw new Exception("Invalid input");
             }
         }
 
