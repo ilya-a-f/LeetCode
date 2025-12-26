@@ -20,8 +20,6 @@ public class Solution
                 col < 0 || col >= n)
                 return;
 
-            var mines = GetMines(row, col);
-
             switch (board[row][col])
             {
                 case 'M':
@@ -31,11 +29,11 @@ public class Solution
                 case 'B' or 'X' or >= '1' and <= '8':
                     break;
 
-                case 'E' when mines != 0:
+                case 'E' when CountMines(row, col) is var mines && mines != 0:
                     board[row][col] = (char)(mines + '0');
                     break;
 
-                case 'E' when mines == 0:
+                case 'E':
                     board[row][col] = 'B';
 
                     foreach (var (dr, dc) in Neighbors)
@@ -45,7 +43,7 @@ public class Solution
             }
         }
 
-        int GetMines(int row, int col)
+        int CountMines(int row, int col)
         {
             var mines = 0;
 
