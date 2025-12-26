@@ -11,14 +11,12 @@ public class Solution
     {
         var m = board.Length;
         var n = board[0].Length;
-        Reveal(click[0], click[1]);
-        return board;
+        var queue = new Queue<(int, int)>();
+        queue.Enqueue((click[0], click[1]));
 
-        void Reveal(int row, int col)
+        while (queue.Count > 0)
         {
-            if (row < 0 || row >= m ||
-                col < 0 || col >= n)
-                return;
+            var (row, col) = queue.Dequeue();
 
             switch (board[row][col])
             {
@@ -29,7 +27,7 @@ public class Solution
                 case 'B' or 'X' or >= '1' and <= '8':
                     break;
 
-                case 'E' when CountMines(row, col) is var mines && mines != 0:
+                case 'E' when HaveNearMines(row, col, out var mines):
                     board[row][col] = (char)(mines + '0');
                     break;
 
@@ -37,15 +35,21 @@ public class Solution
                     board[row][col] = 'B';
 
                     foreach (var (dr, dc) in Neighbors)
-                        Reveal(row + dr, col + dc);
+                    {
+                        if (row + dr >= 0 && row + dr < m &&
+                            col + dc >= 0 && col + dc < n)
+                            queue.Enqueue((row + dr, col + dc));
+                    }
 
                     break;
             }
         }
 
-        int CountMines(int row, int col)
+        return board;
+
+        bool HaveNearMines(int row, int col, out int mines)
         {
-            var mines = 0;
+            mines = 0;
 
             foreach (var (dr, dc) in Neighbors)
             {
@@ -55,7 +59,7 @@ public class Solution
                     mines += 1;
             }
 
-            return mines;
+            return mines > 0;
         }
     }
 }
