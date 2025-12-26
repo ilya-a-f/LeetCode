@@ -11,8 +11,10 @@ public class Solution
     {
         var m = board.Length;
         var n = board[0].Length;
+        var visited = new HashSet<(int, int)>();
         var queue = new Queue<(int, int)>();
         queue.Enqueue((click[0], click[1]));
+        visited.Add((click[0], click[1]));
 
         while (queue.Count > 0)
         {
@@ -38,7 +40,7 @@ public class Solution
                     {
                         if (row + dr >= 0 && row + dr < m &&
                             col + dc >= 0 && col + dc < n &&
-                            board[row + dr][col + dc] == 'E')
+                            visited.Add((row + dr, col + dc)))
                             queue.Enqueue((row + dr, col + dc));
                     }
 
