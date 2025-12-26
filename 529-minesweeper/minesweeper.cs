@@ -37,7 +37,8 @@ public class Solution
                     foreach (var (dr, dc) in Neighbors)
                     {
                         if (row + dr >= 0 && row + dr < m &&
-                            col + dc >= 0 && col + dc < n)
+                            col + dc >= 0 && col + dc < n &&
+                            board[row + dr][col + dc] == 'E')
                             queue.Enqueue((row + dr, col + dc));
                     }
 
