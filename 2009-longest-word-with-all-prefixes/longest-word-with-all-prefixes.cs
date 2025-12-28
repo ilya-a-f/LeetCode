@@ -7,6 +7,8 @@ public class Solution
     {
         public bool IsEnd { get; set; }
 
+        public string Word { get; set; }
+
         public Node[] Children { get; } = new Node[To - From + 1];
 
         public void Add(string word)
@@ -20,13 +22,13 @@ public class Solution
             }
 
             node.IsEnd = true;
+            node.Word = word;
         }
     }
 
     public string LongestWord(string[] words)
     {
-        var root = new Node() { IsEnd = true };
-        var buffer = new StringBuilder();
+        var root = new Node() { IsEnd = true, Word = "" };
         var result = string.Empty;
 
         foreach (var word in words)
@@ -40,18 +42,14 @@ public class Solution
             if (!node.IsEnd)
                 return;
 
-            if (result.Length < buffer.Length)
-                result = buffer.ToString();
+            if (result.Length < node.Word.Length)
+                result = node.Word;
 
             for (var c = From; c <= To; c++)
             {
                 var child = node.Children[c - 'a'];
                 if (child != null)
-                {
-                    buffer.Append(c);
                     FindLongestWord(child);
-                    buffer.Length -= 1;
-                }
             }
         }
     }
