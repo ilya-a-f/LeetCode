@@ -42,7 +42,10 @@ public class Solution
                 result = node.Word;
 
             foreach (var child in node.Children)
-                FindLongestWord(child);
+            {
+                if (child != null)
+                    FindLongestWord(child);
+            }
         }
     }
 }
