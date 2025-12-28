@@ -4,7 +4,7 @@ public class Solution
     {
         public bool IsEnd { get; set; }
 
-        public Dictionary<char, Node> Children { get; } = new();
+        public SortedDictionary<char, Node> Children { get; } = new();
 
         public void Add(string word)
         {
