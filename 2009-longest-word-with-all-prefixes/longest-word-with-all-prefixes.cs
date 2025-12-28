@@ -6,16 +6,15 @@ public class Solution
 
         public Dictionary<char, Node> Children { get; } = new();
 
-        public void Add(ReadOnlySpan<char> word)
+        public void Add(string word)
         {
             var node = this;
 
-            while (!word.IsEmpty)
+            foreach (var c in word)
             {
-                if (!node.Children.TryGetValue(word[0], out var child))
-                    node.Children[word[0]] = child = new();
-                
-                word = word[1..];
+                if (!node.Children.TryGetValue(c, out var child))
+                    node.Children[c] = child = new();
+
                 node = child;
             }
 
@@ -30,11 +29,11 @@ public class Solution
 
         foreach (var word in words)
             root.Add(word);
-        
-        FindLongestWord(root, string.Empty);
+
+        FindLongestWord(string.Empty, root);
         return result;
 
-        void FindLongestWord(Node node, string current)
+        void FindLongestWord(string current, Node node)
         {
             if (!node.IsEnd)
                 return;
@@ -44,8 +43,8 @@ public class Solution
                 result.CompareTo(current) > 0)
                 result = current;
 
-            foreach (var (chr, child) in node.Children)
-                FindLongestWord(child, current + chr);
+            foreach (var (c, child) in node.Children)
+                FindLongestWord(current + c, child);
         }
     }
 }
