@@ -26,31 +26,26 @@ public class Solution
     public string LongestWord(string[] words)
     {
         var root = new Node() { IsEnd = true };
-        var buffer = new StringBuilder();
         var result = string.Empty;
 
         foreach (var word in words)
             root.Add(word);
         
-        FindLongestWord(root);        
+        FindLongestWord(root, string.Empty);
         return result;
 
-        void FindLongestWord(Node node)
+        void FindLongestWord(Node node, string current)
         {
             if (!node.IsEnd)
                 return;
 
-            if (result.Length < buffer.Length ||
-                result.Length == buffer.Length &&
-                result.CompareTo(buffer.ToString()) > 0)
-                result = buffer.ToString();
+            if (result.Length < current.Length ||
+                result.Length == current.Length &&
+                result.CompareTo(current) > 0)
+                result = current;
 
             foreach (var (chr, child) in node.Children)
-            {
-                buffer.Append(chr);
-                FindLongestWord(child);
-                buffer.Length -= 1;
-            }
+                FindLongestWord(child, current + chr);
         }
     }
 }
