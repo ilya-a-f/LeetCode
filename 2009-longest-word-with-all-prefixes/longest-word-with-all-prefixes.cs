@@ -5,8 +5,8 @@ public class Solution
     public class Node
     {
         public string Word { get; set; }
-
         public Node[] Children { get; } = new Node[Size];
+        public SortedSet<int> ActiveChildren { get; } = new SortedSet<int>(); // Track non-null children in sorted order
 
         public void Add(string word)
         {
@@ -14,8 +14,13 @@ public class Solution
 
             foreach (var c in word)
             {
-                node.Children[c - 'a'] ??= new();
-                node = node.Children[c - 'a'];
+                int idx = c - 'a';
+                if (node.Children[idx] == null)
+                {
+                    node.Children[idx] = new();
+                    node.ActiveChildren.Add(idx); // O(log k) insertion maintaining sorted order
+                }
+                node = node.Children[idx];
             }
 
             node.Word = word;
@@ -38,13 +43,15 @@ public class Solution
             if (node?.Word == null)
                 return;
 
-            if (result.Length < node.Word.Length)
+            // Update result: lexicographically smallest among longest due to sorted iteration
+            if (result.Length < node.Word.Length || 
+                (result.Length == node.Word.Length && string.Compare(node.Word, result, StringComparison.Ordinal) < 0))
                 result = node.Word;
 
-            foreach (var child in node.Children)
+            // Iterate only actual children (2-5 typical) instead of all 26 positions
+            foreach (var childIdx in node.ActiveChildren)
             {
-                if (child != null)
-                    FindLongestWord(child);
+                FindLongestWord(node.Children[childIdx]);
             }
         }
     }
