@@ -20,49 +20,39 @@ public class Solution
 
             node.IsEnd = true;
         }
+
+        // Check if all prefixes of a word exist in the trie
+        public bool HasAllPrefixes(string word)
+        {
+            var node = this;
+            foreach (var c in word)
+            {
+                if (!node.Children.TryGetValue(c, out node) || !node.IsEnd)
+                    return false;
+            }
+            return true;
+        }
     }
 
     public string LongestWord(string[] words)
     {
         var root = new Node() { IsEnd = true };
-        var buffer = new StringBuilder();
-        var result = string.Empty;
 
         foreach (var word in words)
             root.Add(word);
 
-        FindLongestWord(root);
-        return result;
+        // Sort by length (descending) then lexicographically (ascending)
+        // This allows us to return the first valid word we find
+        Array.Sort(words, (a, b) =>
+            a.Length != b.Length ? b.Length.CompareTo(a.Length) : string.CompareOrdinal(a, b));
 
-        void FindLongestWord(Node node)
+        // Check each word in sorted order - first valid word is the answer
+        foreach (var word in words)
         {
-            if (!node.IsEnd)
-                return;
-
-            if (IsLongerAndSmaller(buffer, result))
-                result = buffer.ToString();
-
-            foreach (var (c, child) in node.Children)
-            {
-                buffer.Append(c);
-                FindLongestWord(child);
-                buffer.Length -= 1;
-            }
+            if (root.HasAllPrefixes(word))
+                return word;
         }
-    }
 
-    static bool IsLongerAndSmaller(StringBuilder buffer, string result)
-    {
-        if (buffer.Length > result.Length)
-            return true;
-
-        if (buffer.Length < result.Length)
-            return false;
-
-        var i = 0;
-        while (i < result.Length && buffer[i] == result[i])
-            i++;
-
-        return i < result.Length && buffer[i] < result[i];
+        return string.Empty;
     }
 }
