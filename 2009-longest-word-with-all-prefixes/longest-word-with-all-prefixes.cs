@@ -30,10 +30,10 @@ public class Solution
         foreach (var word in words)
             root.Add(word);
 
-        FindLongestWord(string.Empty, root);
+        FindLongestWord(root, string.Empty);
         return result;
 
-        void FindLongestWord(string current, Node node)
+        void FindLongestWord(Node node, string current)
         {
             if (!node.IsEnd)
                 return;
@@ -44,7 +44,7 @@ public class Solution
                 result = current;
 
             foreach (var (c, child) in node.Children)
-                FindLongestWord(current + c, child);
+                FindLongestWord(child, current + c);
         }
     }
 }
