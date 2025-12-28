@@ -1,10 +1,12 @@
 public class Solution
 {
+    const int Size = 'z' - 'a' + 1;
+
     public class Node
     {
         public bool IsEnd { get; set; }
 
-        public Dictionary<char, Node> Children { get; } = new();
+        public Node[] Children { get; } = new Node[Size];
 
         public void Add(string word)
         {
@@ -12,47 +14,44 @@ public class Solution
 
             foreach (var c in word)
             {
-                if (!node.Children.TryGetValue(c, out var child))
-                    node.Children[c] = child = new();
-
-                node = child;
+                node.Children[c - 'a'] ??= new();
+                node = node.Children[c - 'a'];
             }
 
             node.IsEnd = true;
-        }
-
-        // Check if all prefixes of a word exist in the trie
-        public bool HasAllPrefixes(string word)
-        {
-            var node = this;
-            foreach (var c in word)
-            {
-                if (!node.Children.TryGetValue(c, out node) || !node.IsEnd)
-                    return false;
-            }
-            return true;
         }
     }
 
     public string LongestWord(string[] words)
     {
         var root = new Node() { IsEnd = true };
+        var buffer = new StringBuilder();
+        var result = string.Empty;
 
         foreach (var word in words)
             root.Add(word);
 
-        // Sort by length (descending) then lexicographically (ascending)
-        // This allows us to return the first valid word we find
-        Array.Sort(words, (a, b) =>
-            a.Length != b.Length ? b.Length.CompareTo(a.Length) : string.CompareOrdinal(a, b));
+        FindLongestWord(root);
+        return result;
 
-        // Check each word in sorted order - first valid word is the answer
-        foreach (var word in words)
+        void FindLongestWord(Node node)
         {
-            if (root.HasAllPrefixes(word))
-                return word;
-        }
+            if (!node.IsEnd)
+                return;
 
-        return string.Empty;
+            if (result.Length < buffer.Length)
+                result = buffer.ToString();
+
+            for (var c = 'a'; c <= 'z'; c++)
+            {
+                var child = node.Children[c - 'a'];
+                if (child != null)
+                {
+                    buffer.Append(c);
+                    FindLongestWord(child);
+                    buffer.Length -= 1;
+                }
+            }
+        }
     }
 }
