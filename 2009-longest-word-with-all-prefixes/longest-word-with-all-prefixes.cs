@@ -39,7 +39,7 @@ public class Solution
             if (!node.IsEnd)
                 return;
 
-            if (IsLongerAndSmaller(buffer, result))
+            if (buffer.Length > result.Length)
                 result = buffer.ToString();
 
             foreach (var (c, child) in node.Children)
