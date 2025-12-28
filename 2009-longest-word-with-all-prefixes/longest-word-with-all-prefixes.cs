@@ -4,7 +4,7 @@ public class Solution
     {
         public bool IsEnd { get; set; }
 
-        public SortedDictionary<char, Node> Children { get; } = new();
+        public Dictionary<char, Node> Children { get; } = new();
 
         public void Add(string word)
         {
@@ -39,7 +39,7 @@ public class Solution
             if (!node.IsEnd)
                 return;
 
-            if (buffer.Length > result.Length)
+            if (IsLongerAndSmaller(buffer, result))
                 result = buffer.ToString();
 
             foreach (var (c, child) in node.Children)
