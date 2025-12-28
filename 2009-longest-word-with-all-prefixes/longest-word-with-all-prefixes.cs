@@ -1,12 +1,13 @@
 public class Solution
 {
-    const int Size = 'z' - 'a' + 1;
+    const char From = 'a';
+    const char To   = 'z';
 
     public class Node
     {
         public bool IsEnd { get; set; }
 
-        public Node[] Children { get; } = new Node[Size];
+        public Node[] Children { get; } = new Node[To - From + 1];
 
         public void Add(string word)
         {
@@ -42,7 +43,7 @@ public class Solution
             if (result.Length < buffer.Length)
                 result = buffer.ToString();
 
-            for (var c = 'a'; c <= 'z'; c++)
+            for (var c = From; c <= To; c++)
             {
                 var child = node.Children[c - 'a'];
                 if (child != null)
