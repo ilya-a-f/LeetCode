@@ -2,9 +2,9 @@ public class Solution
 {
     const int Size = 'z' - 'a' + 1;
 
-    public class Node
+    private class Node
     {
-        public string Word { get; set; }
+        public string Word { get; private set; }
 
         public Node[] Children { get; } = new Node[Size];
 
@@ -24,28 +24,28 @@ public class Solution
 
     public string LongestWord(string[] words)
     {
-        var root = new Node() { Word = string.Empty };
-        var result = string.Empty;
+        var root = new Node();
+        root.Add(string.Empty);
 
         foreach (var word in words)
             root.Add(word);
 
-        FindLongestWord(root);
-        return result;
+        var stack = new Stack<Node>();
+        var result = string.Empty;
+        stack.Push(root);
 
-        void FindLongestWord(Node node)
+        while (stack.TryPop(out var node))
         {
-            if (node?.Word == null)
-                return;
-
-            if (result.Length < node.Word.Length)
+            if (result.Length <= node.Word.Length)
                 result = node.Word;
 
             foreach (var child in node.Children)
             {
-                if (child != null)
-                    FindLongestWord(child);
+                if (child?.Word != null)
+                    stack.Push(child);
             }
         }
+
+        return result;
     }
 }
