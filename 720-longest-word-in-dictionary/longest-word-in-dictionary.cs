@@ -9,7 +9,7 @@ public class Solution
         foreach (var word in words)
         {
             var prefix = word[..^1];
-            if (word.Length > 1 && !set.Contains(prefix))
+            if (prefix.Length > 0 && !set.Contains(prefix))
                 continue;
 
             set.Add(word);
