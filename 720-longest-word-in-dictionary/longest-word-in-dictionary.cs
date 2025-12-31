@@ -8,11 +8,11 @@ public class Solution
 
         foreach (var word in words)
         {
-            if (word.Length != 1 && !set.Contains(word[..^1]))
+            var prefix = word[..^1];
+            if (word.Length > 1 && !set.Contains(prefix))
                 continue;
 
             set.Add(word);
-
             if (result.Length < word.Length)
                 result = word;
         }
