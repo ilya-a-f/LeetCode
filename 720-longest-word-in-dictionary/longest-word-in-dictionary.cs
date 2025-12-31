@@ -2,9 +2,9 @@ public class Solution
 {
     public string LongestWord(string[] words)
     {
-        Array.Sort(words);
         var result = string.Empty;
         var set = new HashSet<string>();
+        Array.Sort(words, StringComparer.Ordinal);
 
         foreach (var word in words)
         {
