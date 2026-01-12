@@ -8,7 +8,9 @@ public class Solution
         for (var i = 0; i < s.Length; i++)
         {
             chars |= 1 << s[i];
-            result += (i + 1) % 3 == int.PopCount(chars) ? 1 : 0;
+
+            if ((i + 1) % 3 == int.PopCount(chars))
+                result += 1;
         }
 
         return result;
