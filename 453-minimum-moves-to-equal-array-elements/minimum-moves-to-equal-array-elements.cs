@@ -1,5 +1,5 @@
 public class Solution
 {
     public int MinMoves(int[] nums) =>
-        nums.Sum() - nums.Min() * nums.Length;
+        (int)(nums.Sum(n => 1L * n) - nums.Min() * nums.Length);
 }
