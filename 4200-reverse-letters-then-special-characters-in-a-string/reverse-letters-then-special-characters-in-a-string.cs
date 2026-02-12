@@ -5,20 +5,20 @@ public class Solution
         var buf = s.ToCharArray();
         Reverse(buf, static c => char.IsLetter(c));
         Reverse(buf, static c => !char.IsLetter(c));
-        return new(buf);
+        return new string(buf);
     }
 
-    public void Reverse(char[] buf, Predicate<char> select)
+    public void Reverse(char[] buf, Predicate<char> shouldReverse)
     {
         var left = 0;
         var right = buf.Length - 1;
 
         for (; left < right; left++, right--)
         {
-            while (left < right && !select(buf[left]))
+            while (left < right && !shouldReverse(buf[left]))
                 left += 1;
 
-            while (left < right && !select(buf[right]))
+            while (left < right && !shouldReverse(buf[right]))
                 right -= 1;
 
             if (left < right)
