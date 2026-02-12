@@ -22,11 +22,7 @@ public class Solution
                 right -= 1;
 
             if (left < right)
-            {
-                var tmp = buf[left];
-                buf[left] = buf[right];
-                buf[right] = tmp;
-            }
+                (buf[left], buf[right]) = (buf[right], buf[left]);
         }
     }
 }
