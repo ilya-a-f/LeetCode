@@ -1,9 +1,10 @@
 public class Solution
 {
-    public int DominantIndices(int[] nums, int sum = 0) =>
-        nums.Reverse().Index().Count(p => p.Item * ++p.Index > (sum += p.Item));
+    public int DominantIndices(int[] nums)
+    {
+        var sum = 0;
+        var result = 0;
 
-/*
         for (var i = 1; i <= nums.Length; i++)
         {
             sum += nums[^i];
@@ -14,5 +15,4 @@ public class Solution
 
         return result;
     }
-    */
 }
