@@ -8,9 +8,10 @@ public class Solution
 
         foreach (var chr in s)
         {
-            var isVowel = vowels.Contains(chr);
-            v += char.IsLetter(chr) && isVowel ? 1 : 0;
-            c += char.IsLetter(chr) && !isVowel ? 1 : 0;
+            if (vowels.Contains(chr))
+                v += 1;
+            else if (char.IsLetter(chr))
+                c += 1;
         }
 
         var score = c > 0 ? v / c : 0;
