@@ -8,17 +8,17 @@ public class Solution
         return new(buf);
     }
 
-    public void Reverse(char[] buf, Predicate<char> skip)
+    public void Reverse(char[] buf, Predicate<char> select)
     {
         var left = 0;
         var right = buf.Length - 1;
 
         for (; left < right; left++, right--)
         {
-            while (left < right && skip(buf[left]))
+            while (left < right && !select(buf[left]))
                 left += 1;
 
-            while (left < right && skip(buf[right]))
+            while (left < right && !select(buf[right]))
                 right -= 1;
 
             if (left < right)
