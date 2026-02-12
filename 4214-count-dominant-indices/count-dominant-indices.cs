@@ -1,7 +1,7 @@
 public class Solution
 {
     public int DominantIndices(int[] nums, int sum = 0) =>
-        nums.Reverse().Select((num, i) => num * (i + 1) > (sum += num)).Count(f => f);
+        nums.Reverse().Index().Count(p => p.Item * ++p.Index > (sum += p.Item));
 
 /*
         for (var i = 1; i <= nums.Length; i++)
