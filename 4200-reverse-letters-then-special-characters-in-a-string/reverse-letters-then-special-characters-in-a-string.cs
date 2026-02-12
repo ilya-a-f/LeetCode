@@ -13,14 +13,16 @@ public class Solution
         var left = 0;
         var right = buf.Length - 1;
 
-        while (left < right)
+        for (; left < right; left++, right--)
         {
-            if (shouldReverse(buf[left]) && shouldReverse(buf[right]))
-                (buf[left], buf[right]) = (buf[right--], buf[left++]);
-            else if (!shouldReverse(buf[left]))
+            while (left < right && !shouldReverse(buf[left]))
                 left += 1;
-            else if (!shouldReverse(buf[right]))
+
+            while (left < right && !shouldReverse(buf[right]))
                 right -= 1;
+
+            if (left < right)
+                (buf[left], buf[right]) = (buf[right], buf[left]);
         }
     }
 }
