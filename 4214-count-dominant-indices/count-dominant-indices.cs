@@ -8,6 +8,7 @@ public class Solution
         for (var i = 1; i <= nums.Length; i++)
         {
             sum += nums[^i];
+
             if (nums[^i] > sum / i)
                 result += 1;
         }
