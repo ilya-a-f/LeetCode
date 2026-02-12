@@ -3,8 +3,8 @@ public class Solution
     public string ReverseByType(string s)
     {
         var buf = s.ToCharArray();
-        Reverse(buf, static c => char.IsLetter(c));
-        Reverse(buf, static c => !char.IsLetter(c));
+        Reverse(buf, c => char.IsLetter(c));
+        Reverse(buf, c => !char.IsLetter(c));
         return new string(buf);
     }
 
