@@ -6,7 +6,12 @@ public class Solution
         var ranks = Enumerable.Repeat(1, n).ToArray();
 
         foreach (var edge in edges)
+        {
             Union(edge[0], edge[1]);
+
+            if (Find(source) == Find(destination))
+                return true;
+        }
 
         return Find(source) == Find(destination);
 
