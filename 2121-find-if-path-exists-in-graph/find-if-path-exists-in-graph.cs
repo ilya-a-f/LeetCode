@@ -6,12 +6,7 @@ public class Solution
         var ranks = Enumerable.Repeat(1, n).ToArray();
 
         foreach (var edge in edges)
-        {
             Union(edge[0], edge[1]);
-
-            if (Find(source) == Find(destination))
-                return true;
-        }
 
         return Find(source) == Find(destination);
 
@@ -23,13 +18,13 @@ public class Solution
             return roots[x] = Find(roots[x]);
         }
 
-        bool Union(int x1, int x2)
+        void Union(int x1, int x2)
         {
             var root1 = Find(x1);
             var root2 = Find(x2);
 
             if (root1 == root2)
-                return false;
+                return;
 
             if (ranks[root1] > ranks[root2])
                 roots[root2] = root1;
@@ -40,8 +35,6 @@ public class Solution
                 roots[root1] = root2;
                 ranks[root2] += 1;
             }
-
-            return true;
         }
     }
 }
