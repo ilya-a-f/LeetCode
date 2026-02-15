@@ -3,7 +3,7 @@ public class Solution
     public bool ValidPath(int n, int[][] edges, int source, int destination)
     {
         var roots = Enumerable.Range(0, n).ToArray();
-        var ranks = Enumerable.Repeat(1, n).ToArray();
+        var sizes = Enumerable.Repeat(1, n).ToArray();
 
         foreach (var edge in edges)
             Union(edge[0], edge[1]);
@@ -12,10 +12,10 @@ public class Solution
 
         int Find(int x)
         {
-            if (roots[x] == x)
-                return x;
+            if (roots[x] != x)
+                roots[x] = Find(roots[x]);
 
-            return roots[x] = Find(roots[x]);
+            return roots[x];
         }
 
         void Union(int x1, int x2)
@@ -26,14 +26,15 @@ public class Solution
             if (root1 == root2)
                 return;
 
-            if (ranks[root1] > ranks[root2])
+            if (sizes[root1] > sizes[root2])
+            {
                 roots[root2] = root1;
-            else if (ranks[root1] < ranks[root2])
-                roots[root1] = root2;
-            else
+                sizes[root1] += sizes[root2];
+            }
+            else 
             {
                 roots[root1] = root2;
-                ranks[root2] += 1;
+                sizes[root2] += sizes[root1];
             }
         }
     }
