@@ -9,17 +9,17 @@ public class Solution
         foreach (var edge in edges)
         {
             if (!uf.Union(edge[0], edge[1]))
-                result = edge;
+                return edge;
         }
 
-        return result;
+        throw new Exception("Invalid input");
     }
 }
 
 public class UnionFind(int n)
 {
-    int[] roots = Enumerable.Range(0, n).ToArray();
-    int[] sizes = Enumerable.Repeat(1, n).ToArray();
+    int[] roots = [..Enumerable.Range(0, n)];
+    int[] sizes = [..Enumerable.Repeat(1, n)];
 
     public int Find(int x)
     {
