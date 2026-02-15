@@ -4,7 +4,6 @@ public class Solution
     {
         var n = edges.Length;
         var uf = new UnionFind(n + 1);
-        var result = Array.Empty<int>();
 
         foreach (var edge in edges)
         {
