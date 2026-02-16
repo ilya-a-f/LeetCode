@@ -31,9 +31,8 @@ public class Solution
 
         for (var i = 0; i < n * n; i++)
         {
-            var root = Find(i);
-            if (sums[root] > 0)
-                result += total - sums[root];
+            if (sums[i] > 0)
+                result += total - sums[Find(i)];
         }
 
         return result;
