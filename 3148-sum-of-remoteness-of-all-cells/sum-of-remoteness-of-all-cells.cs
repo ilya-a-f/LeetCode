@@ -4,12 +4,11 @@ public class Solution
 
     public long SumRemoteness(int[][] grid)
     {
-        var total = 0L;
-        var result = 0L;
         var n = grid.Length;
         var sums = new long[n * n];
         var roots = new int[n * n];
         var sizes = new int[n * n];
+        long total = 0, result = 0;
 
         for (var row = 0; row < n; row++)
         for (var col = 0; col < n; col++)
@@ -23,10 +22,10 @@ public class Solution
             roots[index] = index;
             sizes[index] = 1;
 
-            if (row > 0 && grid[row - 1][col] > 0)
+            if (row > 0 && grid[row - 1][col] != Blocked)
                 Union(index, index - n);
 
-            if (col > 0 && grid[row][col - 1] > 0)
+            if (col > 0 && grid[row][col - 1] != Blocked)
                 Union(index, index - 1);
         }
 
