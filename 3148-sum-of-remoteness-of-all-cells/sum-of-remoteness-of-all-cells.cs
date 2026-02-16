@@ -1,5 +1,7 @@
 public class Solution
 {
+    const int Blocked = -1;
+
     public long SumRemoteness(int[][] grid)
     {
         var total = 0L;
@@ -12,7 +14,7 @@ public class Solution
         for (var row = 0; row < n; row++)
         for (var col = 0; col < n; col++)
         {
-            if (grid[row][col] < 0)
+            if (grid[row][col] == Blocked)
                 continue;
 
             total += grid[row][col];
@@ -28,10 +30,14 @@ public class Solution
                 Union(index, index - 1);
         }
 
-        for (var i = 0; i < n * n; i++)
+        for (var row = 0; row < n; row++)
+        for (var col = 0; col < n; col++)
         {
-            if (sums[i] > 0)
-                result += total - sums[Find(i)];
+            if (grid[row][col] == Blocked)
+                continue;
+
+            var index = row * n + col;
+            result += total - sums[Find(index)];
         }
 
         return result;
@@ -55,14 +61,14 @@ public class Solution
             if (sizes[root1] > sizes[root2])
             {
                 roots[root2] = root1;
-                sizes[root1] += sizes[root2];
                 sums[root1] += sums[root2];
+                sizes[root1] += sizes[root2];
             }
             else
             {
                 roots[root1] = root2;
-                sizes[root2] += sizes[root1];
                 sums[root2] += sums[root1];
+                sizes[root2] += sizes[root1];
             }
         }
     }
