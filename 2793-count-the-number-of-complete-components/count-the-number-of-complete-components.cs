@@ -21,11 +21,12 @@ public class Solution
         
         for (var i = 0; i < n; i++)
         {
-            if (i != Find(roots[i]))
-                continue;
-            
             var v = vertices[i];
             var c = connections[i];
+
+            if (i != roots[i])
+                continue;
+
             if (v * (v - 1) / 2 == c)
                 result += 1;
         }
@@ -36,7 +37,7 @@ public class Solution
         {
             if (roots[x] != x)
                 roots[x] = Find(roots[x]);
-            
+
             return roots[x];
         }
 
@@ -45,24 +46,17 @@ public class Solution
             var root1 = Find(x1);
             var root2 = Find(x2);
 
-            if (root1 == root2)
+            if (root1 != root2)
             {
-                connections[root1] += 1;
-                return;
-            }
+                if (vertices[root1] < vertices[root2])
+                    (root1, root2) = (root2, root1);
 
-            if (vertices[root1] > vertices[root2])
-            {
                 roots[root2] = root1;
                 vertices[root1] += vertices[root2];
-                connections[root1] += connections[root2] + 1;
+                connections[root1] += connections[root2];
             }
-            else
-            {
-                roots[root1] = root2;
-                vertices[root2] += vertices[root1];
-                connections[root2] += connections[root1] + 1;
-            }
+
+            connections[root1]++;
         }
     }
 }
