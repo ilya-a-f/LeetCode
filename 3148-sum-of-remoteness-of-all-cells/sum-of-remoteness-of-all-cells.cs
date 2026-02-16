@@ -12,15 +12,14 @@ public class Solution
         for (var row = 0; row < n; row++)
         for (var col = 0; col < n; col++)
         {
+            if (grid[row][col] < 0)
+                continue;
+
+            total += grid[row][col];
             var index = row * n + col;
             sums[index] = grid[row][col];
             roots[index] = index;
             sizes[index] = 1;
-
-            if (grid[row][col] > 0)
-                total += grid[row][col];
-            else
-                continue;
 
             if (row > 0 && grid[row - 1][col] > 0)
                 Union(index, index - n);
