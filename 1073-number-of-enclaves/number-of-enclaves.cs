@@ -24,14 +24,11 @@ public class Solution
             if (row == 0 || row == m - 1 ||
                 col == 0 || col == n - 1)
                 Union(index, 0);
-
-            if (grid[row][col] == Sea)
-                continue;
                 
-            if (row > 0 && grid[row - 1][col] == Land)
+            if (row > 0 && grid[row][col] == grid[row - 1][col])
                 Union(index, index - n);
             
-            if (col > 0 && grid[row][col - 1] == Land)
+            if (col > 0 && grid[row][col] == grid[row][col - 1])
                 Union(index, index - 1);
         }
 
@@ -41,11 +38,9 @@ public class Solution
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            var index = row * n + col;
-            if (index != ocean &&
-                index == roots[index] &&
-                grid[row][col] == Land)
-                result += sizes[index];
+            if (grid[row][col] == Land &&
+                Find(row * n + col) != ocean)
+                result += 1;
         }
 
         return result;
