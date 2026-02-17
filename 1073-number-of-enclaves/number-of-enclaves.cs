@@ -7,8 +7,14 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        int[] roots = [..Enumerable.Range(0, m * n)];
-        int[] sizes = [..Enumerable.Repeat(1, m * n)];
+        var roots = new int[m * n];
+        var sizes = new int[m * n];
+
+        for (var i = 0; i < m * n; i++)
+        {
+            roots[i] = i;
+            sizes[i] = 1;
+        }
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
