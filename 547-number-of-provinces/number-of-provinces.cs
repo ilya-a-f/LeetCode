@@ -23,10 +23,22 @@ public class Solution
     }
 }
 
-public class UnionFind(int n)
+public class UnionFind
 {
-    int[] roots = [..Enumerable.Range(0, n)];
-    int[] sizes = [..Enumerable.Repeat(1, n)];
+    int[] roots;
+    int[] sizes;
+
+    public UnionFind(int n)
+    {
+        roots = new int[n];
+        sizes = new int[n];
+
+        for (var i = 0; i < n; i++)
+        {
+            roots[i] = i;
+            sizes[i] = 1;
+        }
+    }
 
     public bool IsRoot(int x)
     {
