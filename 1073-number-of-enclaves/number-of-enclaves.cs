@@ -64,8 +64,8 @@ public class Solution
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
 
-            roots[root2] = root1;
             sizes[root1] += sizes[root2];
+            roots[root2] = root1;
         }
     }
 }
