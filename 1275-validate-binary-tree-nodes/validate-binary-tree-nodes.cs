@@ -7,12 +7,11 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var left = leftChild[i];
-            var right = rightChild[i];
-
             if (left != -1 && !uf.IsRoot(left) ||
                 left != -1 && !uf.Union(i, left))
                 return false;
 
+            var right = rightChild[i];
             if (right != -1 && !uf.IsRoot(right) ||
                 right != -1 && !uf.Union(i, right))
                 return false;
@@ -48,9 +47,6 @@ public class UnionFind(int n)
   
         if (root1 == root2)
             return false;
-  
-//        if (sizes[root1] < sizes[root2])
-  //          (root1, root2) = (root2, root1);
   
         sizes[root1] += sizes[root2];
         roots[root2] = root1;
