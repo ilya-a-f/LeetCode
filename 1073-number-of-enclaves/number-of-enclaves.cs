@@ -2,7 +2,6 @@ public class Solution
 {
     const int Sea = 0;
     const int Land = 1;
-    const int Boundary = 0;
 
     public int NumEnclaves(int[][] grid)
     {
@@ -10,6 +9,7 @@ public class Solution
         var n = grid[0].Length;
         var roots = new int[m * n];
         var sizes = new int[m * n];
+        const int Boundary = 0;
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
