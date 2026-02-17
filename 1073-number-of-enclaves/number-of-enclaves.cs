@@ -10,16 +10,12 @@ public class Solution
         var roots = new int[m * n];
         var sizes = new int[m * n];
 
-        for (var i = 0; i < m * n; i++)
-        {
-            roots[i] = i;
-            sizes[i] = 1;
-        }
-
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
             var index = row * n + col;
+            roots[index] = index;
+            sizes[index] = 1;
 
             if (row == 0 || row == m - 1 ||
                 col == 0 || col == n - 1)
