@@ -53,25 +53,18 @@ public class UnionFind
         return roots[x];
     }  
 
-    public bool Union(int x1, int x2)
+    public void Union(int x1, int x2)
     {
         var root1 = Find(x1);
         var root2 = Find(x2);
   
         if (root1 == root2)
-            return false;
+            return;
   
-        if (sizes[root1] > sizes[root2])
-        {
-            roots[root2] = root1;
-            sizes[root1] += sizes[root2];
-        }
-        else
-        {
-            roots[root1] = root2;
-            sizes[root2] += sizes[root1];
-        }
-  
-        return true;
+        if (sizes[root1] < sizes[root2])
+            (root1, root2) = (root2, root1);
+
+        roots[root2] = root1;
+        sizes[root1] += sizes[root2];  
     }
 }
