@@ -10,13 +10,11 @@ public class Solution
             var right = rightChild[i];
 
             if (left != -1 && !uf.IsRoot(left) ||
-                right != -1 && !uf.IsRoot(right))
-                return false;
-            
-            if (left != -1 && !uf.Union(i, left))
+                left != -1 && !uf.Union(i, left))
                 return false;
 
-            if (right != -1 && !uf.Union(i, right))
+            if (right != -1 && !uf.IsRoot(right) ||
+                right != -1 && !uf.Union(i, right))
                 return false;
         }
 
