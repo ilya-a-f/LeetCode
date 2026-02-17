@@ -33,13 +33,13 @@ public class Solution
         }
 
         var result = 0;
-        var ocean = Find(0);
+        var boundary = Find(0);
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            if (Find(row * n + col) != ocean &&
-                grid[row][col] == Land)
+            if (grid[row][col] == Land &&
+                Find(row * n + col) != boundary)
                 result += 1;
         }
 
