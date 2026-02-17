@@ -18,8 +18,6 @@ public class Solution
                 return false;
         }
 
-        Console.WriteLine(uf.Components);
-
         return uf.Components == 1;
     }
 }
