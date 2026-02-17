@@ -2,15 +2,16 @@ public class Solution
 {
     public int EarliestAcq(int[][] logs, int n)
     {
-        var uf = new UnionFind(n);
+        var ufind = new UnionFind(n);
+        var queue = new PriorityQueue<int[], int>();
         var items = logs.Select(log => (log, log[0]));
-        var queue = new PriorityQueue<int[], int>(items);
+        queue.EnqueueRange(items);
 
         while (queue.TryDequeue(out var log, out var time))
         {
-            uf.Union(log[1], log[2]);
+            ufind.Union(log[1], log[2]);
 
-            if (uf.Components == 1)
+            if (ufind.Components == 1)
                 return time;
         }
 
