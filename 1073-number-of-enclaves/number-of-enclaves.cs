@@ -38,8 +38,8 @@ public class Solution
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            if (grid[row][col] == Land &&
-                Find(row * n + col) != ocean)
+            if (Find(row * n + col) != ocean &&
+                grid[row][col] == Land)
                 result += 1;
         }
 
