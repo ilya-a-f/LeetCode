@@ -2,6 +2,7 @@ public class Solution
 {
     const int Sea = 0;
     const int Land = 1;
+    const int Boundary = 0;
 
     public int NumEnclaves(int[][] grid)
     {
@@ -13,23 +14,26 @@ public class Solution
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
+            if (grid[row][col] == Sea)
+                continue;
+
             var index = row * n + col;
             roots[index] = index;
             sizes[index] = 1;
 
             if (row == 0 || row == m - 1 ||
                 col == 0 || col == n - 1)
-                Union(index, 0);
+                Union(index, Boundary);
                 
-            if (row > 0 && grid[row][col] == grid[row - 1][col])
+            if (row > 0 && grid[row - 1][col] == Land)
                 Union(index, index - n);
             
-            if (col > 0 && grid[row][col] == grid[row][col - 1])
+            if (col > 0 && grid[row][col - 1] == Land)
                 Union(index, index - 1);
         }
 
         var result = 0;
-        var boundary = Find(0);
+        var boundary = Find(Boundary);
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
