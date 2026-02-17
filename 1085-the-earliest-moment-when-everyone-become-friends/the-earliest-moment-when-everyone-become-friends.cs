@@ -3,14 +3,15 @@ public class Solution
     public int EarliestAcq(int[][] logs, int n)
     {
         var uf = new UnionFind(n);
-        Array.Sort(logs, (a, b) => a[0].CompareTo(b[0]));
+        var items = logs.Select(log => (log, log[0]));
+        var queue = new PriorityQueue<int[], int>(items);
 
-        foreach (var log in logs)
+        while (queue.TryDequeue(out var log, out var time))
         {
             uf.Union(log[1], log[2]);
 
             if (uf.Components == 1)
-                return log[0];
+                return time;
         }
 
         return -1;
