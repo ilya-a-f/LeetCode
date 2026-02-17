@@ -24,7 +24,6 @@ public class Solution
 public class UnionFind(int n)
 {
     int[] roots = [..Enumerable.Range(0, n)];
-    int[] sizes = [..Enumerable.Repeat(1, n)];
     public int Components { get; private set; } = n;
 
     public bool IsRoot(int x)
@@ -48,7 +47,6 @@ public class UnionFind(int n)
         if (root1 == root2)
             return false;
   
-        sizes[root1] += sizes[root2];
         roots[root2] = root1;
         Components -= 1;
         return true;
