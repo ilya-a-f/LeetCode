@@ -27,7 +27,7 @@ public class Solution
         {
             if (roots[x] != x)
                 roots[x] = Find(roots[x]);
-            
+
             return roots[x];
         }
 
@@ -38,10 +38,10 @@ public class Solution
 
             if (root1 == root2)
                 return;
-            
+
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
-            
+
             sizes[root1] += sizes[root2];
             roots[root2] = root1;
         }
@@ -49,6 +49,6 @@ public class Solution
         static bool HasTop(int x) => x == 2 || x == 5 || x == 6;
         static bool HasLeft(int x) => x == 1 || x == 3 || x == 5;
         static bool HasRight(int x) => x == 1 || x == 4 || x == 6;
-        static bool HasBottom(int x) => x == 2 || x == 3 || x == 4;        
+        static bool HasBottom(int x) => x == 2 || x == 3 || x == 4;
     }
 }
