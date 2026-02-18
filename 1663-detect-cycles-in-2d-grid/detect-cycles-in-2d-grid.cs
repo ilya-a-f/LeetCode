@@ -13,7 +13,7 @@ public class Solution
             var val = grid[r][c];
             var i = r * n + c;
             roots[i] = i;
-            //sizes[i] = 1;
+            sizes[i] = 1;
 
             if (r > 0 && grid[r - 1][c] == val && !Union(i, i - n))
                 return true;
