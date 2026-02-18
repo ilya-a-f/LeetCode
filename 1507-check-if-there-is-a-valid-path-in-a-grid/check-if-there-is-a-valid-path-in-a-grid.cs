@@ -25,6 +25,11 @@ public class Solution
 
         return Find(0) == Find(m * n - 1);
 
+        bool HasBottom(int x) => x == 2 || x == 3 || x == 4;
+        bool HasRight(int x) => x == 1 || x == 4 || x == 6;
+        bool HasLeft(int x) => x == 1 || x == 3 || x == 5;
+        bool HasTop(int x) => x == 2 || x == 5 || x == 6;
+
         int Find(int x)
         {
             if (roots[x] != x)
@@ -47,10 +52,5 @@ public class Solution
             sizes[root1] += sizes[root2];
             roots[root2] = root1;
         }
-
-        static bool HasTop(int x) => x == 2 || x == 5 || x == 6;
-        static bool HasLeft(int x) => x == 1 || x == 3 || x == 5;
-        static bool HasRight(int x) => x == 1 || x == 4 || x == 6;
-        static bool HasBottom(int x) => x == 2 || x == 3 || x == 4;
     }
 }
