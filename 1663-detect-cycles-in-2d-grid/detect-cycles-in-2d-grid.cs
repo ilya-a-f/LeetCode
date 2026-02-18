@@ -15,12 +15,10 @@ public class Solution
             roots[i] = i;
             sizes[i] = 1;
 
-            if (r > 0 && grid[r - 1][c] == val
-                && !Union(i, i - n))
+            if (r > 0 && grid[r - 1][c] == val && !Union(i, i - n))
                 return true;
-            
-            if (c > 0 && grid[r][c - 1] == val
-                && !Union(i, i - 1))
+
+            if (c > 0 && grid[r][c - 1] == val && !Union(i, i - 1))
                 return true;
         }
 
@@ -30,7 +28,7 @@ public class Solution
         {
             if (roots[x] != x)
                 roots[x] = Find(roots[x]);
-            
+
             return roots[x];
         }
 
@@ -41,10 +39,10 @@ public class Solution
 
             if (root1 == root2)
                 return false;
-            
+
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
-            
+
             sizes[root1] += sizes[root2];
             roots[root2] = root1;
             return true;
