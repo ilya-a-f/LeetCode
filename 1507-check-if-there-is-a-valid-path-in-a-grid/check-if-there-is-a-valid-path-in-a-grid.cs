@@ -10,15 +10,17 @@ public class Solution
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
-            var index = r * n + c;
-            roots[index] = index;
-            sizes[index] = 1;
+            var i = r * n + c;
+            roots[i] = i;
+            sizes[i] = 1;
 
-            if (r > 0 && HasTop(grid[r][c]) && HasBottom(grid[r - 1][c]))
-                Union(index, index - n);
+            if (r > 0 && HasBottom(grid[r - 1][c])
+                && HasTop(grid[r][c]))
+                Union(i, i - n);
 
-            if (c > 0 && HasLeft(grid[r][c]) && HasRight(grid[r][c - 1]))
-                Union(index, index - 1);
+            if (c > 0 && HasRight(grid[r][c - 1])
+                && HasLeft(grid[r][c]))
+                Union(i, i - 1);
         }
 
         return Find(0) == Find(m * n - 1);
