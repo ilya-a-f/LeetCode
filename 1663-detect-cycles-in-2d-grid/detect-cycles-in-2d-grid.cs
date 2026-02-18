@@ -7,21 +7,20 @@ public class Solution
         var roots = new int[m * n];
         var sizes = new int[m * n];
 
-        for (var row = 0; row < m; row++)
-        for (var col = 0; col < n; col++)
+        for (var r = 0; r < m; r++)
+        for (var c = 0; c < n; c++)
         {
-            var index = row * n + col;
-            roots[index] = index;
-            sizes[index] = 1;
+            var val = grid[r][c];
+            var i = r * n + c;
+            roots[i] = i;
+            sizes[i] = 1;
 
-            if (row > 0 &&
-                grid[row][col] == grid[row - 1][col] &&
-                !Union(index, index - n))
+            if (r > 0 && grid[r - 1][c] == val
+                && !Union(i, i - n))
                 return true;
-
-            if (col > 0 &&
-                grid[row][col] == grid[row][col - 1] &&
-                !Union(index, index - 1))
+            
+            if (c > 0 && grid[r][c - 1] == val
+                && !Union(i, i - 1))
                 return true;
         }
 
