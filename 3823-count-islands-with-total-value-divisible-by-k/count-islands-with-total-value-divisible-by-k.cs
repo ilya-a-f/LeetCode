@@ -48,18 +48,18 @@ public class Solution
             if (root1 == root2)
                 return;
 
-            if (sizes[root1] < sizes[root2])
-                (root1, root2) = (root2, root1);
-            
             if (total[root1] % k == 0)
                 result -= 1;
-            
+
             if (total[root2] % k == 0)
                 result -= 1;
 
+            if (sizes[root1] < sizes[root2])
+                (root1, root2) = (root2, root1);
+
+            roots[root2] = root1;
             sizes[root1] += sizes[root2];
             total[root1] += total[root2];
-            roots[root2] = root1;
 
             if (total[root1] % k == 0)
                 result += 1;
