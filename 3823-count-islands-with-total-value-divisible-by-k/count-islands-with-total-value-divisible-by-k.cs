@@ -14,7 +14,7 @@ public class Solution
         {
             if (grid[row][col] <= 0)
                 continue;
-            
+
             var index = row * n + col;
             total[index] = grid[row][col];
             roots[index] = index;
@@ -22,7 +22,7 @@ public class Solution
 
             if (row > 0 && grid[row - 1][col] > 0)
                 Union(index, index - n);
-            
+
             if (col > 0 && grid[row][col - 1] > 0)
                 Union(index, index - 1);
         }
@@ -32,7 +32,7 @@ public class Solution
         {
             if (grid[row][col] <= 0)
                 continue;
-            
+
             var index = row * n + col;
             if (roots[index] == index &&
                 total[index] % k == 0)
@@ -45,7 +45,7 @@ public class Solution
         {
             if (roots[x] != x)
                 roots[x] = Find(roots[x]);
-            
+
             return roots[x];
         }
 
@@ -56,10 +56,10 @@ public class Solution
 
             if (root1 == root2)
                 return;
-            
+
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
-            
+
             sizes[root1] += sizes[root2];
             total[root1] += total[root2];
             roots[root2] = root1;
