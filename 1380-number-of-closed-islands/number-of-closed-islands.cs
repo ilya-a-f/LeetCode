@@ -15,17 +15,17 @@ public class Solution
         {
             if (grid[row][col] == Water)
                 continue;
-            
+
             var index = row * cols + col;
             roots[index] = index;
             sizes[index] = 1;
 
             if (row > 0 && grid[row - 1][col] == Land)
                 Union(index, index - cols);
-            
+
             if (col > 0 && grid[row][col - 1] == Land)
                 Union(index, index - 1);
-            
+
             if (IsBorder(row, col))
                 Union(index, 0);
         }
@@ -66,12 +66,12 @@ public class Solution
 
             if (root1 == root2)
                 return false;
-            
+
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
-            
-            roots[root2] = root1;
+
             sizes[root1] += sizes[root2];
+            roots[root2] = root1;
             return true;
         }
     }
