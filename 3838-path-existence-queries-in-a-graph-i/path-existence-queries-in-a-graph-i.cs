@@ -6,7 +6,7 @@ public class Solution
 
         for (var i = 1; i < nums.Length; i++)
         {
-            if (Math.Abs(nums[i] - nums[i - 1]) <= maxDiff)
+            if (nums[i] - nums[i - 1] <= maxDiff)
                 uf.Union(i, i - 1);
         }
 
