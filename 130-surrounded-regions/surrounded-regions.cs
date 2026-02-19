@@ -13,17 +13,15 @@ public class Solution
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
+            var letter = board[row][col];
             var index = row * n + col;
             roots[index] = index;
             sizes[index] = 1;
 
-            if (board[row][col] != O)
-                continue;
-
-            if (row > 0 && board[row - 1][col] == O)
+            if (row > 0 && board[row - 1][col] == letter)
                 Union(index, index - n);
             
-            if (col > 0 && board[row][col - 1] == O)
+            if (col > 0 && board[row][col - 1] == letter)
                 Union(index, index - 1);
             
             if (row == 0 || row == m - 1 ||
