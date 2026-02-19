@@ -10,23 +10,23 @@ public class Solution
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            var letter = board[row][col];
             var index = row * n + col;
             roots[index] = index;
             sizes[index] = 1;
 
+            var letter = board[row][col];
             if (letter != 'O')
                 continue;
+
+            if (row > 0 && board[row - 1][col] == letter)
+                Union(index, index - n);
+
+            if (col > 0 && board[row][col - 1] == letter)
+                Union(index, index - 1);
 
             if (row == 0 || row == m - 1 ||
                 col == 0 || col == n - 1)
                 Union(index, 0);
-
-            if (row > 0 && board[row - 1][col] == letter)
-                Union(index, index - n);
-            
-            if (col > 0 && board[row][col - 1] == letter)
-                Union(index, index - 1);
         }
 
         for (var row = 0; row < m; row++)
@@ -41,7 +41,7 @@ public class Solution
         {
             if (roots[x] != x)
                 roots[x] = Find(roots[x]);
-            
+
             return roots[x];
         }
 
@@ -52,10 +52,10 @@ public class Solution
 
             if (root1 == root2)
                 return;
-            
+
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
-            
+
             sizes[root1] += sizes[root2];
             roots[root2] = root1;
         }
