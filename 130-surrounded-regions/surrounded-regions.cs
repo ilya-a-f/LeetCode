@@ -13,12 +13,12 @@ public class Solution
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            if (board[row][col] != O)
-                continue;
-
             var index = row * n + col;
             roots[index] = index;
             sizes[index] = 1;
+
+            if (board[row][col] != O)
+                continue;
 
             if (row > 0 && board[row - 1][col] == O)
                 Union(index, index - n);
