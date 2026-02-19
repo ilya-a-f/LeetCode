@@ -15,6 +15,9 @@ public class Solution
             roots[index] = index;
             sizes[index] = 1;
 
+            if (letter != 'O')
+                continue;
+
             if (row == 0 || row == m - 1 ||
                 col == 0 || col == n - 1)
                 Union(index, 0);
