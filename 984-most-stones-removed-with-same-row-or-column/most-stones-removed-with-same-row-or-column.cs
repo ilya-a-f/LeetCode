@@ -16,10 +16,10 @@ public class Solution
             var x = stones[i][0];
             var y = stones[i][1];
 
-            if (!rows.TryAdd(y, i) && Union(i, rows[y]))
+            if (!rows.TryAdd(y, i) && Union(rows[y], i))
                 result += 1;
 
-            if (!cols.TryAdd(x, i) && Union(i, cols[x]))
+            if (!cols.TryAdd(x, i) && Union(cols[x], i))
                 result += 1;
         }
 
