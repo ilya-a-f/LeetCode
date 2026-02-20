@@ -13,16 +13,14 @@ public class Solution
         {
             roots[i] = i;
             sizes[i] = 1;
+            var x = stones[i][0];
+            var y = stones[i][1];
 
-            if (rows.TryGetValue(stones[i][0], out var row))
-                result += Union(i, row) ? 1 : 0;
-            else
-                rows.Add(stones[i][0], i);
+            if (!rows.TryAdd(y, i) && Union(i, rows[y]))
+                result += 1;
 
-            if (cols.TryGetValue(stones[i][1], out var col))
-                result += Union(i, col) ? 1 : 0;
-            else
-                cols.Add(stones[i][1], i);
+            if (!cols.TryAdd(x, i) && Union(i, cols[x]))
+                result += 1;
         }
 
         return result;
