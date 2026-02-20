@@ -2,10 +2,11 @@ public class Solution
 {
     public int MinTime(int n, int[][] edges, int k)
     {
-        var uf = new UnionFind(n);
-        var order = edges.OrderByDescending(e => e[2]);
+        Array.Sort(edges, (a, b) => b[2].CompareTo(a[2]));
 
-        foreach (var edge in order)
+        var uf = new UnionFind(n);
+
+        foreach (var edge in edges)
         {
             uf.Union(edge[0], edge[1]);
 
