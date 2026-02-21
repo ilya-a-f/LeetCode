@@ -1,6 +1,6 @@
 public class Solution
 {
-    static readonly IComparer<int[]> comparer =
+    private static readonly IComparer<int[]> comparer =
         Comparer<int[]>.Create((a, b) => a[2].CompareTo(b[2]));
 
     public int MinimumCost(int n, int[][] connections)
@@ -13,8 +13,8 @@ public class Solution
         {
             if (uf.Union(connection[0], connection[1]))
                 result += connection[2];
-            
-            if (uf.Components == 2)
+
+            if (uf.Components <= 2)
                 return result;
         }
 
