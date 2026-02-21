@@ -11,18 +11,14 @@ public class Solution
 
         foreach (var connection in connections)
         {
-            var x = connection[0];
-            var y = connection[1];
-            var c = connection[2];
-
-            if (uf.Find(x) != uf.Find(y))
-            {
-                uf.Union(x, y);
-                result += c;
-            }
+            if (uf.Union(connection[0], connection[1]))
+                result += connection[2];
+            
+            if (uf.Components == 2)
+                return result;
         }
 
-        return uf.Components == 2 ? result : -1;
+        return -1;
     }
 }
 
