@@ -7,9 +7,9 @@ public class Solution
     {
         var result = 0;
         var uf = new UnionFind(n + 1);
-        //Array.Sort(connections, comparer);
+        Array.Sort(connections, comparer);
 
-        foreach (var connection in connections.OrderBy(c => c[2]))
+        foreach (var connection in connections)
         {
             if (uf.Union(connection[0], connection[1]))
                 result += connection[2];
