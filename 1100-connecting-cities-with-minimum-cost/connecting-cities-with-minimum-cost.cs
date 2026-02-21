@@ -5,9 +5,6 @@ public class Solution
 
     public int MinimumCost(int n, int[][] connections)
     {
-        if (n <= 1)
-            return 0;
-
         var result = 0;
         var uf = new UnionFind(n);
         Array.Sort(connections, comparer);
@@ -21,10 +18,10 @@ public class Solution
                 result += cost;
 
             if (uf.Components == 1)
-                return result;
+                break;
         }
 
-        return -1;
+        return uf.Components == 1 ? result : -1;
     }
 }
 
