@@ -14,8 +14,11 @@ public class Solution
 
         foreach (var conn in connections)
         {
-            if (uf.Union(conn[0] - 1, conn[1] - 1))
-                result += conn[2];
+            if (conn is not [var x, var y, var cost])
+                throw new Exception("Invalid input");
+
+            if (uf.Union(x - 1, y - 1))
+                result += cost;
 
             if (uf.Components == 1)
                 return result;
