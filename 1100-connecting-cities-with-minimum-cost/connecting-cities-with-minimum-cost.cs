@@ -1,8 +1,11 @@
 public class Solution
 {
+    static readonly IComparer<int[]> comparer =
+        Comparer<int[]>.Create((a, b) => a[2].CompareTo(b[2]));
+
     public int MinimumCost(int n, int[][] connections)
     {
-        Array.Sort(connections, (a, b) => a[2].CompareTo(b[2]));
+        Array.Sort(connections, comparer);
         var uf = new UnionFind(n);
         var result = 0;
 
