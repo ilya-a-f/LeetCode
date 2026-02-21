@@ -10,12 +10,13 @@ public class Solution
 
         var result = 0;
         var uf = new UnionFind(n + 1);
-        Array.Sort(connections, comparer);
+        var items = connections.Select(c => (c, c[2]));
+        var queue = new PriorityQueue<int[], int>(items);
 
-        foreach (var connection in connections)
+        while (queue.TryDequeue(out var conn, out var cost))
         {
-            if (uf.Union(connection[0], connection[1]))
-                result += connection[2];
+            if (uf.Union(conn[0], conn[1]))
+                result += cost;
 
             if (uf.Components <= 2)
                 return result;
