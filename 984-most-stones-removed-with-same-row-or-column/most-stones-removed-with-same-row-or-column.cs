@@ -3,13 +3,12 @@ public class Solution
     public int RemoveStones(int[][] stones)
     {
         var result = 0;
-        var n = stones.Length;
-        var roots = new int[n];
-        var sizes = new int[n];
+        var roots = new int[stones.Length];
+        var sizes = new int[stones.Length];
         var rows = new Dictionary<int, int>();
         var cols = new Dictionary<int, int>();
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < stones.Length; i++)
         {
             roots[i] = i;
             sizes[i] = 1;
