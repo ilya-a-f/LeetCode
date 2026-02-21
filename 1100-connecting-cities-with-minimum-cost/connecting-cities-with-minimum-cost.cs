@@ -9,16 +9,15 @@ public class Solution
             return 0;
 
         var result = 0;
-        var uf = new UnionFind(n + 1);
-        var items = connections.Select(c => (c, c[2]));
-        var queue = new PriorityQueue<int[], int>(items);
+        var uf = new UnionFind(n);
+        Array.Sort(connections, comparer);
 
-        while (queue.TryDequeue(out var conn, out var cost))
+        foreach (var conn in connections)
         {
-            if (uf.Union(conn[0], conn[1]))
-                result += cost;
+            if (uf.Union(conn[0] - 1, conn[1] - 1))
+                result += conn[2];
 
-            if (uf.Components <= 2)
+            if (uf.Components == 1)
                 return result;
         }
 
