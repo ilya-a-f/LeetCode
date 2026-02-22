@@ -4,7 +4,7 @@ public class Solution
     {
         var n = graph.Length;
         var uf = new UnionFind(n);
-        var dict = new Dictionary<int, int>();
+        var dic = new Dictionary<int, int>();
 
         for (var u = 0; u < n; u++)
         foreach (var v in graph[u])
@@ -12,11 +12,8 @@ public class Solution
             if (uf.Find(u) == uf.Find(v))
                 return false;
 
-            if (!dict.TryAdd(u, v))
-                uf.Union(dict[u], v);
-
-            if (!dict.TryAdd(v, u))
-                uf.Union(dict[v], u);
+            if (!dic.TryAdd(u, v))
+                uf.Union(dic[u], v);
         }
 
         return true;
