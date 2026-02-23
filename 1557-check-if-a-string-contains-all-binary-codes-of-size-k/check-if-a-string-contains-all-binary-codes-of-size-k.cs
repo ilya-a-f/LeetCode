@@ -11,7 +11,7 @@ public class Solution
         {
             current <<= 1;
             current |= s[i] - '0';
-            current &= (1 << k) - 1;
+            current &= total - 1;
             
             if (i >= k - 1 &&
                 visited[current]++ == 0 &&
