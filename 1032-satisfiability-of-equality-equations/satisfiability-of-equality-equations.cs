@@ -4,20 +4,25 @@ public class Solution
     {
         var uf = new UnionFind('z' - 'a' + 1);
 
-        foreach (var equation in equations.Where(q => q[1] == '='))
+        foreach (var equation in equations)
         {
-            var x = equation[0] - 'a';
-            var y = equation[3] - 'a';
-            uf.Union(x, y);
+            if (equation[1] == '=')
+            {
+                var x = equation[0] - 'a';
+                var y = equation[3] - 'a';
+                uf.Union(x, y);
+            }
         }
 
-        foreach (var equation in equations.Where(q => q[1] == '!'))
+        foreach (var equation in equations)
         {
-            var x = equation[0] - 'a';
-            var y = equation[3] - 'a';
-
-            if (uf.Find(x) == uf.Find(y))
-                return false;
+            if (equation[1] == '!')
+            {
+                var x = equation[0] - 'a';
+                var y = equation[3] - 'a';
+                if (uf.Find(x) == uf.Find(y))
+                    return false;
+            }
         }
 
         return true;
