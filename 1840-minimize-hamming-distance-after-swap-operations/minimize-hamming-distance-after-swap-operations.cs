@@ -16,6 +16,7 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var root = uf.Find(i);
+
             ref var counter = ref GetValueRefOrAddDefault(dict, root, out bool _);
             counter ??= new();
 
