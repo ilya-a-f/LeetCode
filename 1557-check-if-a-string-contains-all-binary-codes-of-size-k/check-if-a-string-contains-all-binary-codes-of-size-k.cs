@@ -13,8 +13,8 @@ public class Solution
         for (var i = 0; i < s.Length; i++)
         {
             current <<= 1;
-            current |= s[i] - '0';
             current &= total - 1;
+            current |= s[i] - '0';
 
             if (i >= k - 1 && !visited[current]
                 && (visited[current] = true)
