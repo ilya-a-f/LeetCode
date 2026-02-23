@@ -16,16 +16,13 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var root = uf.Find(i);
+            ref var counter = ref GetValueRefOrAddDefault(dict, root, out bool _);
+            counter ??= new();
 
-            if (!dict.TryGetValue(root, out var counter))
-                dict[root] = counter = new();
-
-            // Get ref and process immediately - done with ref before next call
-            ref int counterSource = ref GetValueRefOrAddDefault(counter, source[i], out bool _);
+            ref var counterSource = ref GetValueRefOrAddDefault(counter, source[i], out bool _);
             result += ++counterSource > 0 ? +1 : -1;
 
-            // Safe: even if this resizes, counterSource ref is no longer used
-            ref int counterTarget = ref GetValueRefOrAddDefault(counter, target[i], out bool _);
+            ref var counterTarget = ref GetValueRefOrAddDefault(counter, target[i], out bool _);
             result += --counterTarget < 0 ? +1 : -1;
         }
 
