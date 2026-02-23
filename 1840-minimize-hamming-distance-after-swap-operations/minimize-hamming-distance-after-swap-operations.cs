@@ -8,6 +8,7 @@ public class Solution
         foreach (var swap in allowedSwaps)
             uf.Union(swap[0], swap[1]);
 
+        var result = 0;
         var dict = new Dictionary<int, Dictionary<int, int>>();
 
         for (var i = 0; i < n; i++)
@@ -17,11 +18,21 @@ public class Solution
             if (!dict.TryGetValue(root, out var counter))
                 dict[root] = counter = new();
 
-            counter[source[i]] = counter.GetValueOrDefault(source[i]) + 1;
-            counter[target[i]] = counter.GetValueOrDefault(target[i]) - 1;
+            counter.TryAdd(source[i], 0);
+            counter.TryAdd(target[i], 0);
+
+            if (++counter[source[i]] > 0)
+                result += 1;
+            else
+                result -= 1;
+
+            if (--counter[target[i]] < 0)
+                result += 1;
+            else
+                result -= 1;
         }
 
-        return dict.Sum(d => d.Value.Sum(kv => Math.Abs(kv.Value))) / 2;
+        return result / 2;
     }
 }
 
