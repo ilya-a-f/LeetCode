@@ -15,19 +15,20 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if (source[i] == target[i])
-                continue;
-
             var root = uf.Find(i);
 
             if (!dict.TryGetValue(root, out var counter))
                 dict[root] = counter = new();
 
+            // CRITICAL: Ensure both keys exist BEFORE getting refs to prevent invalidation
+            counter.TryAdd(source[i], 0);
+            counter.TryAdd(target[i], 0);
+
+            // Now safe to get refs - dictionary won't resize
             ref int counterSource = ref GetValueRefOrAddDefault(counter, source[i], out bool _);
-            result += ++counterSource > 0 ? +1 : -1;
             ref int counterTarget = ref GetValueRefOrAddDefault(counter, target[i], out bool _);
 
-            
+            result += ++counterSource > 0 ? +1 : -1;
             result += --counterTarget < 0 ? +1 : -1;
         }
 
