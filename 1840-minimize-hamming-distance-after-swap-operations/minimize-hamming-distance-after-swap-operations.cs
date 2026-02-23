@@ -21,15 +21,8 @@ public class Solution
             counter.TryAdd(source[i], 0);
             counter.TryAdd(target[i], 0);
 
-            if (++counter[source[i]] > 0)
-                result += 1;
-            else
-                result -= 1;
-
-            if (--counter[target[i]] < 0)
-                result += 1;
-            else
-                result -= 1;
+            result += ++counter[source[i]] > 0 ? +1 : -1;
+            result += --counter[target[i]] < 0 ? +1 : -1;
         }
 
         return result / 2;
