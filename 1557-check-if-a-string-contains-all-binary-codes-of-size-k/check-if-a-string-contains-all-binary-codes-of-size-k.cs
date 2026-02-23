@@ -16,9 +16,9 @@ public class Solution
             current |= s[i] - '0';
             current &= total - 1;
 
-            if (i >= k - 1 && !visited[current] &&
-                (visited[current] |= true) &&
-                ++counter == total)
+            if (i >= k - 1 && !visited[current]
+                && (visited[current] = true)
+                && (counter += 1) == total)
                 return true;
         }
 
