@@ -6,9 +6,9 @@ public class Solution
         if (s.Length < k + total - 1)
             return false;
 
-        var visited = new int[total];
+        var counter = 0;
         var current = 0;
-        var count = 0;
+        var visited = new int[total];
 
         for (var i = 0; i < s.Length; i++)
         {
@@ -18,7 +18,7 @@ public class Solution
 
             if (i >= k - 1 &&
                 visited[current]++ == 0 &&
-                ++count == total)
+                ++counter == total)
                 return true;
         }
 
