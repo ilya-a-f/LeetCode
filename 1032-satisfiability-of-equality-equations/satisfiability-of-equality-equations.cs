@@ -10,6 +10,7 @@ public class Solution
             {
                 var x = equation[0];
                 var y = equation[3];
+
                 uf.Union(x, y);
             }
         }
@@ -20,6 +21,7 @@ public class Solution
             {
                 var x = equation[0];
                 var y = equation[3];
+
                 if (uf.Find(x) == uf.Find(y))
                     return false;
             }
