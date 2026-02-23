@@ -2,14 +2,14 @@ public class Solution
 {
     public bool EquationsPossible(string[] equations)
     {
-        var uf = new UnionFind('z' - 'a' + 1);
+        var uf = new UnionFind('z' + 1);
 
         foreach (var equation in equations)
         {
             if (equation[1] == '=')
             {
-                var x = equation[0] - 'a';
-                var y = equation[3] - 'a';
+                var x = equation[0];
+                var y = equation[3];
                 uf.Union(x, y);
             }
         }
@@ -18,8 +18,8 @@ public class Solution
         {
             if (equation[1] == '!')
             {
-                var x = equation[0] - 'a';
-                var y = equation[3] - 'a';
+                var x = equation[0];
+                var y = equation[3];
                 if (uf.Find(x) == uf.Find(y))
                     return false;
             }
