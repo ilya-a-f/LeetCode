@@ -17,14 +17,13 @@ public class Solution
         {
             var root = uf.Find(i);
 
-            ref var counter = ref GetValueRefOrAddDefault(dict, root, out bool exists);
-            if (!exists)
-                counter = new();
+            if (!dict.TryGetValue(root, out var counter))
+                dict[root] = counter = new();
 
-            ref var counterSource = ref GetValueRefOrAddDefault(counter, source[i], out bool _);
+            ref int counterSource = ref GetValueRefOrAddDefault(counter, source[i], out bool _);
             result += ++counterSource > 0 ? +1 : -1;
 
-            ref var counterTarget = ref GetValueRefOrAddDefault(counter, target[i], out bool _);
+            ref int counterTarget = ref GetValueRefOrAddDefault(counter, target[i], out bool _);
             result += --counterTarget < 0 ? +1 : -1;
         }
 
