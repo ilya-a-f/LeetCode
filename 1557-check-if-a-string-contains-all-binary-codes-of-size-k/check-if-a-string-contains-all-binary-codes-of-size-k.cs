@@ -8,7 +8,7 @@ public class Solution
 
         var counter = 0;
         var current = 0;
-        var visited = new int[total];
+        var visited = new bool[total];
 
         for (var i = 0; i < s.Length; i++)
         {
@@ -16,8 +16,8 @@ public class Solution
             current |= s[i] - '0';
             current &= total - 1;
 
-            if (i >= k - 1 &&
-                visited[current]++ == 0 &&
+            if (i >= k - 1 && !visited[current] &&
+                (visited[current] |= true) &&
                 ++counter == total)
                 return true;
         }
