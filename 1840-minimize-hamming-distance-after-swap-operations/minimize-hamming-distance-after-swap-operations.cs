@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int MinimumHammingDistance(int[] source, int[] target, int[][] allowedSwaps)
@@ -21,11 +23,12 @@ public class Solution
             if (!dict.TryGetValue(root, out var counter))
                 dict[root] = counter = new();
 
-            counter.TryAdd(source[i], 0);
-            counter.TryAdd(target[i], 0);
+            ref int counterSource = ref GetValueRefOrAddDefault(counter, source[i], out bool _);
+            result += ++counterSource > 0 ? +1 : -1;
+            ref int counterTarget = ref GetValueRefOrAddDefault(counter, target[i], out bool _);
 
-            result += ++counter[source[i]] > 0 ? +1 : -1;
-            result += --counter[target[i]] < 0 ? +1 : -1;
+            
+            result += --counterTarget < 0 ? +1 : -1;
         }
 
         return result / 2;
