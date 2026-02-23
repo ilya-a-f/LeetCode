@@ -2,14 +2,15 @@ public class Solution
 {
     public int MinimumHammingDistance(int[] source, int[] target, int[][] allowedSwaps)
     {
+        var result = 0;
         var n = source.Length;
         var uf = new UnionFind(n);
+        var dic = new Dictionary<int, Dictionary<int, int>>();
 
         foreach (var swap in allowedSwaps)
+        {
             uf.Union(swap[0], swap[1]);
-
-        var result = 0;
-        var dict = new Dictionary<int, Dictionary<int, int>>();
+        }
 
         for (var i = 0; i < n; i++)
         {
@@ -18,8 +19,8 @@ public class Solution
 
             var root = uf.Find(i);
 
-            if (!dict.TryGetValue(root, out var counter))
-                dict[root] = counter = new();
+            if (!dic.TryGetValue(root, out var counter))
+                dic[root] = counter = new();
 
             counter.TryAdd(source[i], 0);
             counter.TryAdd(target[i], 0);
