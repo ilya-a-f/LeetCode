@@ -20,15 +20,12 @@ public class Solution
             if (!dict.TryGetValue(root, out var counter))
                 dict[root] = counter = new();
 
-            // CRITICAL: Ensure both keys exist BEFORE getting refs to prevent invalidation
-            counter.TryAdd(source[i], 0);
-            counter.TryAdd(target[i], 0);
-
-            // Now safe to get refs - dictionary won't resize
+            // Get ref and process immediately - done with ref before next call
             ref int counterSource = ref GetValueRefOrAddDefault(counter, source[i], out bool _);
-            ref int counterTarget = ref GetValueRefOrAddDefault(counter, target[i], out bool _);
-
             result += ++counterSource > 0 ? +1 : -1;
+
+            // Safe: even if this resizes, counterSource ref is no longer used
+            ref int counterTarget = ref GetValueRefOrAddDefault(counter, target[i], out bool _);
             result += --counterTarget < 0 ? +1 : -1;
         }
 
