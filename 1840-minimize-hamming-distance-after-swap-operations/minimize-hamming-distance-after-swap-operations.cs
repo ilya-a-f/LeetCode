@@ -17,8 +17,9 @@ public class Solution
         {
             var root = uf.Find(i);
 
-            ref var counter = ref GetValueRefOrAddDefault(dict, root, out bool _);
-            counter ??= new();
+            ref var counter = ref GetValueRefOrAddDefault(dict, root, out bool exists);
+            if (!exists)
+                counter = new();
 
             ref var counterSource = ref GetValueRefOrAddDefault(counter, source[i], out bool _);
             result += ++counterSource > 0 ? +1 : -1;
