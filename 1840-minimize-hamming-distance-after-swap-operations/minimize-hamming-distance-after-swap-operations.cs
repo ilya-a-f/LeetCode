@@ -13,6 +13,9 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
+            if (source[i] == target[i])
+                continue;
+
             var root = uf.Find(i);
 
             if (!dict.TryGetValue(root, out var counter))
@@ -31,8 +34,8 @@ public class Solution
 
 public class UnionFind
 {
-    int[] roots;
-    int[] sizes;
+    private int[] roots;
+    private int[] sizes;
 
     public UnionFind(int n)
     {
