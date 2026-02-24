@@ -4,7 +4,11 @@ public class Solution
     {
         var n = nums.Length;
         var result = new int[n];
-        var indices = Enumerable.Range(0, n).ToArray();
+        var indices = new int[n];
+
+        for (var i = 0; i < n; i++)
+            indices[i] = i;
+
         Array.Sort(nums, indices);
 
         for (int start = 0, end = 1; end <= n; end++)
