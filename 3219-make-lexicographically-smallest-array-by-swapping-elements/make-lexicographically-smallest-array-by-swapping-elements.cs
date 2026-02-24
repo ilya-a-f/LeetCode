@@ -5,7 +5,7 @@ public class Solution
         var n = nums.Length;
         var result = new int[n];
         var uf = new UnionFind(n);
-        var dict = new Dictionary<int, List<int>>();
+        var dict = new Dictionary<int, Stack<int>>();
         var indices = Enumerable.Range(0, n).ToArray();
         Array.Sort(nums, indices);
 
@@ -20,18 +20,17 @@ public class Solution
             var index = indices[i];
             var root = uf.Find(index);
 
-            if (!dict.TryGetValue(root, out var list))
-                dict[root] = list = new();
+            if (!dict.TryGetValue(root, out var stack))
+                dict[root] = stack = new();
 
-            list.Add(nums[i]);
+            stack.Push(nums[i]);
         }
 
         for (var i = 0; i < n; i++)
         {
             var root = uf.Find(i);
-            var list = dict[root];
-            result[i] = list[^1];
-            list.RemoveAt(list.Count - 1);
+            var stack = dict[root];
+            result[i] = stack.Pop();
         }
 
         return result;
