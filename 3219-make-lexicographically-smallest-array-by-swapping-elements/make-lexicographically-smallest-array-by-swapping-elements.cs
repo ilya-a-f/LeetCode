@@ -17,7 +17,8 @@ public class Solution
 
         for (var i = n - 1; i >= 0; i--)
         {
-            var root = uf.Find(indices[i]);
+            var index = indices[i];
+            var root = uf.Find(index);
 
             if (!dict.TryGetValue(root, out var list))
                 dict[root] = list = new();
@@ -39,41 +40,41 @@ public class Solution
 
 public class UnionFind
 {
-    private int[] roots;
-    private int[] sizes;
-  
-    public UnionFind(int n)
-    {
-        roots = new int[n];
-        sizes = new int[n];
-  
-        for (var i = 0; i < n; i++)
-        {
-            roots[i] = i;
-            sizes[i] = 1;
-        }
-    }
-  
-    public int Find(int x)
-    {
-        if (roots[x] != x)
-            roots[x] = Find(roots[x]);
-  
-        return roots[x];
-    }
-  
-    public void Union(int x1, int x2)
-    {
-        var root1 = Find(x1);
-        var root2 = Find(x2);
-  
-        if (root1 == root2)
-            return;
-  
-        if (sizes[root1] < sizes[root2])
-            (root1, root2) = (root2, root1);
-  
-        sizes[root1] += sizes[root2];
-        roots[root2] = root1;
-    }
+    private int[] roots;
+    private int[] sizes;
+
+    public UnionFind(int n)
+    {
+        roots = new int[n];
+        sizes = new int[n];
+
+        for (var i = 0; i < n; i++)
+        {
+            roots[i] = i;
+            sizes[i] = 1;
+        }
+    }
+
+    public int Find(int x)
+    {
+        if (roots[x] != x)
+            roots[x] = Find(roots[x]);
+
+        return roots[x];
+    }
+
+    public void Union(int x1, int x2)
+    {
+        var root1 = Find(x1);
+        var root2 = Find(x2);
+
+        if (root1 == root2)
+            return;
+
+        if (sizes[root1] < sizes[root2])
+            (root1, root2) = (root2, root1);
+
+        sizes[root1] += sizes[root2];
+        roots[root2] = root1;
+    }
 }
