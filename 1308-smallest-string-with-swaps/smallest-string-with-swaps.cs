@@ -2,8 +2,8 @@ public class Solution
 {
     public string SmallestStringWithSwaps(string s, IList<IList<int>> pairs)
     {
-        var result = new char[s.Length];
         var uf = new UnionFind(s.Length);
+        var result = new StringBuilder(s.Length);
         var dict = new Dictionary<int, List<char>>();
 
         foreach (var pair in pairs)
@@ -30,11 +30,11 @@ public class Solution
         {
             var root = uf.Find(i);
             var list = dict[root];
-            result[i] = list[^1];
+            result.Append(list[^1]);
             list.RemoveAt(list.Count - 1);
         }
 
-        return new string(result);
+        return result.ToString();
     }
 }
 
