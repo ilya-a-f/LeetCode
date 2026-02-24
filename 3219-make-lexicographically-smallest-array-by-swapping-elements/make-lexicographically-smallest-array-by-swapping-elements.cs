@@ -9,6 +9,9 @@ public class Solution
         var indices = Enumerable.Range(0, n).ToArray();
         Array.Sort(nums, indices);
 
+        if (uf.Components == 1)
+            return nums;
+
         for (var i = 1; i < n; i++)
         {
             if (nums[i] - nums[i - 1] <= limit)
@@ -41,9 +44,12 @@ public class UnionFind
 {
     private int[] roots;
     private int[] sizes;
+    
+    public int Components { get; private set; }
 
     public UnionFind(int n)
     {
+        Components = n;
         roots = new int[n];
         sizes = new int[n];
 
@@ -81,5 +87,6 @@ public class UnionFind
 
         sizes[root1] += sizes[root2];
         roots[root2] = root1;
+        Components -= 1;
     }
 }
