@@ -21,7 +21,7 @@ public class Solution
             var root = uf.Find(index);
 
             if (!dict.TryGetValue(root, out var stack))
-                dict[root] = stack = new();
+                dict[root] = stack = new(uf.SizeOf(root));
 
             stack.Push(nums[i]);
         }
@@ -52,6 +52,12 @@ public class UnionFind
             roots[i] = i;
             sizes[i] = 1;
         }
+    }
+
+    public int SizeOf(int x)
+    {
+        var root = Find(x);
+        return sizes[root];
     }
 
     public int Find(int x)
