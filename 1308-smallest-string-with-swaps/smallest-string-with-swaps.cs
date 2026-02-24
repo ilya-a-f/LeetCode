@@ -19,10 +19,7 @@ public class Solution
         }
 
         foreach (var list in dict.Values)
-        {
-            list.Sort();
-            list.Reverse();
-        }
+            list.Sort((a, b) => b.CompareTo(a));
 
         var result = new StringBuilder(s.Length);
 
