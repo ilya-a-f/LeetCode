@@ -57,18 +57,18 @@ public class UnionFind
         }
     }
 
-    public int SizeOf(int x)
-    {
-        var root = Find(x);
-        return sizes[root];
-    }
-
     public int Find(int x)
     {
         if (roots[x] != x)
             roots[x] = Find(roots[x]);
 
         return roots[x];
+    }
+
+    public int SizeOf(int x)
+    {
+        var root = Find(x);
+        return sizes[root];
     }
 
     public void Union(int x1, int x2)
