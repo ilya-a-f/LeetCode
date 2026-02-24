@@ -15,9 +15,10 @@ public class Solution
         {
             if (end == n || nums[end] - nums[end - 1] > limit)
             {
-                Array.Sort(indices, start, end - start);
+                var length = end - start;
+                Array.Sort(indices, start, length);
 
-                for (var i = 0; i < end - start; i++)
+                for (var i = 0; i < length; i++)
                 {
                     var index = indices[start + i];
                     result[index] = nums[start + i];
