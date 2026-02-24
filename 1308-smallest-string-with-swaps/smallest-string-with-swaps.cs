@@ -2,9 +2,9 @@ public class Solution
 {
     public string SmallestStringWithSwaps(string s, IList<IList<int>> pairs)
     {
+        var buffer = new char[s.Length];
         var uf = new UnionFind(s.Length);
-        var result = new StringBuilder(s.Length);
-        var dict = new Dictionary<int, List<char>>();
+        var dict = new Dictionary<int, List<int>>();
 
         foreach (var pair in pairs)
         {
@@ -15,26 +15,21 @@ public class Solution
         {
             var root = uf.Find(i);
 
-            if (!dict.TryGetValue(root, out var list))
-                dict[root] = list = new();
+            if (!dict.TryGetValue(root, out var indices))
+                dict[root] = indices = new();
 
-            list.Add(s[i]);
+            indices.Add(i);
         }
 
         foreach (var list in dict.Values)
         {
-            list.Sort((a, b) => b.CompareTo(a));
+            var order = list.OrderBy(i => s[i]);
+
+            foreach (var (source, target) in list.Zip(order))
+                buffer[source] = s[target];
         }
 
-        for (var i = 0; i < s.Length; i++)
-        {
-            var root = uf.Find(i);
-            var list = dict[root];
-            result.Append(list[^1]);
-            list.RemoveAt(list.Count - 1);
-        }
-
-        return result.ToString();
+        return new string(buffer);
     }
 }
 
