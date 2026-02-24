@@ -23,7 +23,7 @@ public class Solution
 
         foreach (var list in dict.Values)
         {
-            list.Sort((a, b) => b.CompareTo(a));
+            list.Sort((a, b) => b - a);
         }
 
         for (var i = 0; i < s.Length; i++)
