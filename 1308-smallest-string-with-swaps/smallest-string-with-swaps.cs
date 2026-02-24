@@ -23,10 +23,10 @@ public class Solution
 
         foreach (var list in dict.Values)
         {
-            var order = list.OrderBy(i => s[i]);
+            var order = list.OrderBy(i => s[i]).ToList();
 
-            foreach (var (source, target) in list.Zip(order))
-                buffer[source] = s[target];
+            for (var i = 0; i < list.Count; i++)
+                buffer[list[i]] = s[order[i]];
         }
 
         return new string(buffer);
