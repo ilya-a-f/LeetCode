@@ -13,13 +13,16 @@ public class Solution
 
         for (int start = 0, end = 1; end <= n; end++)
         {
-            if (end == nums.Length || nums[end] - nums[end - 1] > limit)
+            if (end == n || nums[end] - nums[end - 1] > limit)
             {
-                var span = indices.AsSpan(start..end);
-                span.Sort();
+                var length = end - start;
+                Array.Sort(indices, start, length);
 
-                for (var i = 0; i < span.Length; i++)
-                    result[span[i]] = nums[start + i];
+                for (var i = 0; i < length; i++)
+                {
+                    var index = indices[start + i];
+                    result[index] = nums[start + i];
+                }
 
                 start = end;
             } 
