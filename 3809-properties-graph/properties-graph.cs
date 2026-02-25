@@ -4,24 +4,26 @@ public class Solution
     {
         var n = properties.Length;
         var uf = new UnionFind(n);
-        var ints = new Int128[n];
+        var set = new Int128[n];
 
         for (var i = 0; i < n; i++)
         {
             foreach (var prop in properties[i])
-                ints[i] |= Int128.One << prop;
+            {
+                set[i] |= Int128.One << prop;
+            }
 
             for (var j = 0; j < i; j++)
             {
-                if (Intersect(i, j))
+                if (Intersect(i, j) >= k)
                     uf.Union(i, j);
             }
         }
 
         return uf.Components;
 
-        bool Intersect(int a, int b) =>
-            Int128.PopCount(ints[a] & ints[b]) >= k;
+        int Intersect(int a, int b) =>
+            (int)Int128.PopCount(set[a] & set[b]);
     }
 }
 
