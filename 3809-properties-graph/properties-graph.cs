@@ -26,12 +26,13 @@ public class Solution
         bool Intersect(int a, int b)
         {
             var common = 0;
+
             for (var i = 1; i <= Max; i++)
             {
                 if (arr[a][i] && arr[b][i] && ++common >= k)
                     return true;
             }
-            
+
             return false;
         }
     }
