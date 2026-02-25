@@ -17,8 +17,10 @@ public class Solution
 
         for (var i = 0; i < sentence1.Length; i++)
         {
-            if (sentence1[i] != sentence2[i] &&
-                uf.Find(sentence1[i]) !=
+            if (sentence1[i] == sentence2[i])
+                continue;
+
+            if (uf.Find(sentence1[i]) !=
                 uf.Find(sentence2[i]))
                 return false;
         }
