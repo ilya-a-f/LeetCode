@@ -1,17 +1,18 @@
 public class Solution
 {
+    const int Max = 100;
+
     public int NumberOfComponents(int[][] properties, int k)
     {
         var n = properties.Length;
         var uf = new UnionFind(n);
-        var arr = new BigInteger[n];
+        var arr = new BitArray[n];
 
         for (var i = 0; i < n; i++)
         {
+            arr[i] = new BitArray(Max + 1);
             foreach (var prop in properties[i])
-            {
-                arr[i] |= BigInteger.One << prop;
-            }
+                arr[i].Set(prop, true);
 
             for (var j = 0; j < i; j++)
             {
@@ -22,8 +23,17 @@ public class Solution
 
         return uf.Components;
 
-        bool Intersect(int a, int b) =>
-            BigInteger.PopCount(arr[a] & arr[b]) >= k;
+        bool Intersect(int a, int b)
+        {
+            var common = 0;
+            for (var i = 1; i <= Max; i++)
+            {
+                if (arr[a][i] && arr[b][i] && ++common >= k)
+                    return true;
+            }
+            
+            return false;
+        }
     }
 }
 
