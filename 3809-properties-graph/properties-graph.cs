@@ -1,12 +1,14 @@
 public class Solution
 {
-    record BitSet(long High, long Low)
+    record BitSet
     {
-        public BitSet(int[] props) : this(0, 0)
+        public long High, Low;
+
+        public BitSet(int[] props)
         {
             foreach (var prop in props)
             {
-                var (div, rem) = int.DivRem(prop, 64);
+                var (div, rem) = int.DivRem(prop, sizeof(long) * 8);
                 if (div > 0)
                     High |= 1L << rem;
                 else
