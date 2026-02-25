@@ -5,7 +5,6 @@ public class Solution
         var n = properties.Length;
         var uf = new UnionFind(n);
         var arr = new BigInteger[n];
-        var count = new int[n];
 
         for (var i = 0; i < n; i++)
         {
@@ -14,16 +13,8 @@ public class Solution
                 arr[i] |= BigInteger.One << prop;
             }
 
-            count[i] = (int)BigInteger.PopCount(arr[i]);
-
-            if (count[i] < k)
-                continue;
-
             for (var j = 0; j < i; j++)
             {
-                if (count[j] < k)
-                    continue;
-
                 if (Intersect(i, j))
                     uf.Union(i, j);
             }
