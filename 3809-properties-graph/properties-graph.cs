@@ -33,9 +33,9 @@ public class UnionFind
 
     public UnionFind(int n)
     {
-        Components = n;
         roots = new int[n];
         sizes = new int[n];
+        Components = n;
 
         for (var i = 0; i < n; i++)
         {
