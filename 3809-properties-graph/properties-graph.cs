@@ -24,15 +24,16 @@ public class Solution
 public struct BitSet
 {
     public long High, Low;
+    const int Size = sizeof(long) * 8;
 
     public BitSet(int[] props)
     {
         foreach (var prop in props)
         {
-            if (prop < 64)
+            if (prop < Size)
                 Low |= 1L << prop;
-            else if (prop < 128)
-                High |= 1L << (prop - 64);
+            else if (prop < Size * 2)
+                High |= 1L << (prop - Size);
             else
                 throw new Exception("Invalid input");
         }
