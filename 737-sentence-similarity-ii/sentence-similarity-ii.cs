@@ -7,7 +7,7 @@ public class Solution
     {
         if (sentence1.Length != sentence2.Length)
             return false;
-        
+
         var uf = new UnionFind();
         foreach (var pair in similarPairs)
             uf.Union(pair[0], pair[1]);
