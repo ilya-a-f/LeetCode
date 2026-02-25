@@ -24,18 +24,18 @@ public class Solution
 public struct BitSet
 {
     public long High, Low;
-    const int Size = sizeof(long) * 8;
+    const int BitSize = sizeof(long) * 8;
 
     public BitSet(int[] props)
     {
         foreach (var prop in props)
         {
-            if (prop < Size)
-                Low |= 1L << prop;
-            else if (prop < Size * 2)
-                High |= 1L << (prop - Size);
-            else
-                throw new Exception("Invalid input");
+            switch (prop)
+            {
+                case < BitSize: Low |= 1L << prop; break;
+                case < BitSize * 2: High |= 1L << prop - BitSize; break;
+                default: throw new Exception("Invalid input");
+            }                
         }
     }
 
