@@ -1,45 +1,45 @@
-using System.Numerics;
-
 public class Solution
 {
-    const int MaxP = 100;
+    record BitSet(long High, long Low)
+    {
+        public BitSet(int[] props) : this(0, 0)
+        {
+            foreach (var prop in props)
+            {
+                var (div, rem) = int.DivRem(prop, 64);
+                if (div > 0)
+                    High |= 1L << rem;
+                else
+                    Low |= 1L << rem;
+            }
+        }
+
+        public long Intersect(BitSet other) =>
+            long.PopCount(this.High & other.High) +
+            long.PopCount(this.Low & other.Low);
+    }
+
 
     public int NumberOfComponents(int[][] properties, int k)
     {
         var n = properties.Length;
         var uf = new UnionFind(n);
-        var bits = new long[n][];
+        var bits = new BitSet[n];
 
         for (var i = 0; i < n; i++)
         {
-            bits[i] = new long[2]; // 2 longs cover bits 0-127 (we need 1-100)
-
-            foreach (var prop in properties[i])
-            {
-                // Efficiently set bit: divide by 64 and mod 64 using bitwise ops
-                bits[i][prop >> 6] |= (1L << (prop & 63));
-            }
+            bits[i] = new BitSet(properties[i]);
 
             for (var j = 0; j < i; j++)
             {
-                if (Intersect(i, j))
+                if (bits[i].Intersect(bits[j]) >= k)
                     uf.Union(i, j);
             }
         }
 
         return uf.Components;
 
-        bool Intersect(int a, int b)
-        {
-            // Use hardware-accelerated POPCNT instruction for first 64 bits
-            var common = BitOperations.PopCount((ulong)(bits[a][0] & bits[b][0]));
-            if (common >= k)
-                return true; // Early exit
-            
-            // Check second 64 bits only if needed
-            common += BitOperations.PopCount((ulong)(bits[a][1] & bits[b][1]));
-            return common >= k;
-        }
+
     }
 }
 
