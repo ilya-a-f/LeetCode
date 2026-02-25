@@ -5,17 +5,26 @@ public class Solution
         var n = properties.Length;
         var uf = new UnionFind(n);
         
-        // Convert to HashSets for O(1) lookup, automatically handles duplicates
-        var propertySets = new HashSet<int>[n];
+        // Sort all arrays upfront and count distinct elements
+        var distinctCounts = new int[n];
         for (var i = 0; i < n; i++)
         {
-            propertySets[i] = new HashSet<int>(properties[i]);
+            Array.Sort(properties[i]);
+            distinctCounts[i] = CountDistinct(properties[i]);
         }
 
         for (var i = 0; i < n; i++)
         {
+            // Skip if this array can't possibly have k common elements
+            if (distinctCounts[i] < k)
+                continue;
+                
             for (var j = 0; j < i; j++)
             {
+                // Skip if either array has fewer than k distinct elements
+                if (distinctCounts[j] < k)
+                    continue;
+                    
                 if (Intersect(i, j))
                     uf.Union(i, j);
             }
@@ -23,24 +32,49 @@ public class Solution
 
         return uf.Components;
 
-        bool Intersect(int a, int b)
+        int CountDistinct(int[] arr)
         {
-            // Iterate through smaller set for optimal performance
-            var setA = propertySets[a];
-            var setB = propertySets[b];
-            var smaller = setA.Count < setB.Count ? setA : setB;
-            var larger = setA.Count < setB.Count ? setB : setA;
-            
-            var common = 0;
-            foreach (var item in smaller)
+            if (arr.Length == 0) return 0;
+            var count = 1;
+            var prev = arr[0];
+            for (var idx = 1; idx < arr.Length; idx++)
             {
-                if (larger.Contains(item)) // O(1) average lookup
+                if (arr[idx] != prev)
                 {
-                    common++;
-                    if (common >= k) // Early termination
-                        return true;
+                    count++;
+                    prev = arr[idx];
                 }
             }
+            return count;
+        }
+
+        bool Intersect(int a, int b)
+        {
+            // Always iterate through the smaller array for better performance
+            if (properties[a].Length > properties[b].Length)
+                (a, b) = (b, a);
+            
+            var prev = 0;
+            var index = 0;
+            var common = 0;
+
+            foreach (var num in properties[a])
+            {
+                if (prev == (prev = num))
+                    continue;
+
+                while (index < properties[b].Length &&
+                    properties[b][index] < num)
+                    index += 1;
+
+                if (index < properties[b].Length &&
+                    properties[b][index] == num)
+                    common += 1;
+
+                if (common >= k)
+                    return true;
+            }
+
             return false;
         }
     }
