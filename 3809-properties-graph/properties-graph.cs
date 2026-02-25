@@ -4,44 +4,25 @@ public class Solution
     {
         var n = properties.Length;
         var uf = new UnionFind(n);
-        var bits = new BitSet[n];
+        var ints = new Int128[n];
 
         for (var i = 0; i < n; i++)
         {
-            bits[i] = new BitSet(properties[i]);
+            foreach (var prop in properties[i])
+                ints[i] |= Int128.One << prop;
 
             for (var j = 0; j < i; j++)
             {
-                if (bits[i].Intersect(bits[j]) >= k)
+                if (Intersect(i, j))
                     uf.Union(i, j);
             }
         }
 
         return uf.Components;
+
+        bool Intersect(int a, int b) =>
+            Int128.PopCount(ints[a] & ints[b]) >= k;
     }
-}
-
-public struct BitSet
-{
-    public long High, Low;
-    const int BitSize = sizeof(long) * 8;
-
-    public BitSet(int[] props)
-    {
-        foreach (var prop in props)
-        {
-            switch (prop)
-            {
-                case < BitSize: Low |= 1L << prop; break;
-                case < BitSize * 2: High |= 1L << prop - BitSize; break;
-                default: throw new Exception("Invalid input");
-            }                
-        }
-    }
-
-    public long Intersect(BitSet other) =>
-        long.PopCount(this.High & other.High) +
-        long.PopCount(this.Low & other.Low);
 }
 
 public class UnionFind
