@@ -31,10 +31,12 @@ public struct BitSet
         {
             var (div, rem) = int.DivRem(prop, sizeof(long) * 8);
 
-            if (div > 0)
-                High |= 1L << rem;
-            else
-                Low |= 1L << rem;
+            switch (div)
+            {
+                case 0: Low |= 1L << rem; break;
+                case 1: High |= 1L << rem; break;
+                default: throw new Exception("Invalid input");
+            }
         }
     }
 
