@@ -29,8 +29,6 @@ public struct BitSet
     {
         foreach (var prop in props)
         {
-            var (div, rem) = int.DivRem(prop, sizeof(long) * 8);
-
             if (prop < 64)
                 Low |= 1L << prop;
             else if (prop < 128)
