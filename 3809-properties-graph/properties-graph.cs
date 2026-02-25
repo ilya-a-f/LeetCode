@@ -13,8 +13,14 @@ public class Solution
                 arr[i] |= BigInteger.One << prop;
             }
 
+            if (BigInteger.PopCount(arr[i]) < k)
+                continue;
+
             for (var j = 0; j < i; j++)
             {
+                if (BigInteger.PopCount(arr[j]) < k)
+                    continue;
+
                 if (Intersect(i, j))
                     uf.Union(i, j);
             }
