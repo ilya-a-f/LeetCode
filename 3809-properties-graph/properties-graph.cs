@@ -11,14 +11,14 @@ public class Solution
 
             for (var j = 0; j < i; j++)
             {
-                if (Intersect(i, j) >= k)
+                if (Intersect(i, j))
                     uf.Union(i, j);
             }
         }
 
         return uf.Components;
 
-        int Intersect(int a, int b)
+        bool Intersect(int a, int b)
         {
             var prev = 0;
             var index = 0;
@@ -36,11 +36,14 @@ public class Solution
                 if (index < properties[b].Length
                     && properties[b][index] == num)
                     count += 1;
+                
+                if (count >= k)
+                    return true;
 
                 prev = num;
             }
 
-            return count;
+            return false;
         }
     }
 }
