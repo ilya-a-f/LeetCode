@@ -5,23 +5,19 @@ public class Solution
         var n = properties.Length;
         var uf = new UnionFind(n);
         var arr = new BigInteger[n];
-        var zero = new byte[13];
 
         for (var i = 0; i < n; i++)
         {
-            arr[i] = new BigInteger(zero);
-
             foreach (var prop in properties[i])
             {
-                arr[i] |= new BigInteger(1) << prop;
+                arr[i] |= BigInteger.One << prop;
             }
-        }
 
-        for (var i = 0; i < n; i++)                
-        for (var j = 0; j < i; j++)
-        {                    
-            if (Intersect(i, j))
-                uf.Union(i, j);
+            for (var j = 0; j < i; j++)
+            {
+                if (Intersect(i, j))
+                    uf.Union(i, j);
+            }
         }
 
         return uf.Components;
