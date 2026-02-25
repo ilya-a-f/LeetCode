@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int Max = 100;
+    const int MaxP = 100;
 
     public int NumberOfComponents(int[][] properties, int k)
     {
@@ -10,9 +10,12 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            arr[i] = new BitArray(Max + 1);
+            arr[i] = new BitArray(MaxP + 1);
+
             foreach (var prop in properties[i])
+            {
                 arr[i].Set(prop, true);
+            }
 
             for (var j = 0; j < i; j++)
             {
@@ -27,7 +30,7 @@ public class Solution
         {
             var common = 0;
 
-            for (var i = 1; i <= Max; i++)
+            for (var i = 1; i <= MaxP; i++)
             {
                 if (arr[a][i] && arr[b][i] && ++common >= k)
                     return true;
