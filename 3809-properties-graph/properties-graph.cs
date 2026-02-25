@@ -1,15 +1,24 @@
+using System.Numerics;
+
 public class Solution
 {
+    const int MaxP = 100;
+
     public int NumberOfComponents(int[][] properties, int k)
     {
         var n = properties.Length;
         var uf = new UnionFind(n);
-        var sets = new HashSet<int>[n]; // Changed from BitArray to HashSet for sparse data efficiency
+        var bits = new long[n][];
 
         for (var i = 0; i < n; i++)
         {
-            // Store unique properties in HashSet (automatic deduplication)
-            sets[i] = new HashSet<int>(properties[i]);
+            bits[i] = new long[2]; // 2 longs cover bits 0-127 (we need 1-100)
+
+            foreach (var prop in properties[i])
+            {
+                // Efficiently set bit: divide by 64 and mod 64 using bitwise ops
+                bits[i][prop >> 6] |= (1L << (prop & 63));
+            }
 
             for (var j = 0; j < i; j++)
             {
@@ -22,20 +31,14 @@ public class Solution
 
         bool Intersect(int a, int b)
         {
-            // Always iterate through the smaller set for efficiency
-            var (smaller, larger) = sets[a].Count <= sets[b].Count 
-                ? (sets[a], sets[b]) 
-                : (sets[b], sets[a]);
+            // Use hardware-accelerated POPCNT instruction for first 64 bits
+            var common = BitOperations.PopCount((ulong)(bits[a][0] & bits[b][0]));
+            if (common >= k)
+                return true; // Early exit
             
-            var common = 0;
-            foreach (var val in smaller)
-            {
-                // O(1) lookup in HashSet with early termination
-                if (larger.Contains(val) && ++common >= k)
-                    return true;
-            }
-
-            return false;
+            // Check second 64 bits only if needed
+            common += BitOperations.PopCount((ulong)(bits[a][1] & bits[b][1]));
+            return common >= k;
         }
     }
 }
