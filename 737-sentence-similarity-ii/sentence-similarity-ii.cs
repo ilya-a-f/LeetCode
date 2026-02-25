@@ -9,18 +9,13 @@ public class Solution
             return false;
         
         var uf = new UnionFind();
-
         foreach (var pair in similarPairs)
-        {
             uf.Union(pair[0], pair[1]);
-        }
 
         for (var i = 0; i < sentence1.Length; i++)
         {
-            if (sentence1[i] == sentence2[i])
-                continue;
-
-            if (uf.Find(sentence1[i]) !=
+            if (sentence1[i] != sentence2[i] &&
+                uf.Find(sentence1[i]) !=
                 uf.Find(sentence2[i]))
                 return false;
         }
