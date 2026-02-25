@@ -34,8 +34,8 @@ public class UnionFind
 
     public string Find(string s)
     {
-        roots.TryAdd(s, s);
-        sizes.TryAdd(s, 1);
+        if (roots.TryAdd(s, s));
+            sizes.TryAdd(s, 1);
 
         if (roots[s] != s)
             roots[s] = Find(roots[s]);
