@@ -4,11 +4,16 @@ public class Solution
     {
         var n = properties.Length;
         var uf = new UnionFind(n);
+        
+        // Convert to HashSets for O(1) lookup, automatically handles duplicates
+        var propertySets = new HashSet<int>[n];
+        for (var i = 0; i < n; i++)
+        {
+            propertySets[i] = new HashSet<int>(properties[i]);
+        }
 
         for (var i = 0; i < n; i++)
         {
-            Array.Sort(properties[i]);
-
             for (var j = 0; j < i; j++)
             {
                 if (Intersect(i, j))
@@ -20,27 +25,22 @@ public class Solution
 
         bool Intersect(int a, int b)
         {
-            var prev = 0;
-            var index = 0;
+            // Iterate through smaller set for optimal performance
+            var setA = propertySets[a];
+            var setB = propertySets[b];
+            var smaller = setA.Count < setB.Count ? setA : setB;
+            var larger = setA.Count < setB.Count ? setB : setA;
+            
             var common = 0;
-
-            foreach (var num in properties[a])
+            foreach (var item in smaller)
             {
-                if (prev == (prev = num))
-                    continue;
-
-                while (index < properties[b].Length &&
-                    properties[b][index] < num)
-                    index += 1;
-
-                if (index < properties[b].Length &&
-                    properties[b][index] == num)
-                    common += 1;
-
-                if (common >= k)
-                    return true;
+                if (larger.Contains(item)) // O(1) average lookup
+                {
+                    common++;
+                    if (common >= k) // Early termination
+                        return true;
+                }
             }
-
             return false;
         }
     }
