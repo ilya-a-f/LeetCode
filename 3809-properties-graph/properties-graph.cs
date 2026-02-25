@@ -1,21 +1,15 @@
 public class Solution
 {
-    const int MaxP = 100;
-
     public int NumberOfComponents(int[][] properties, int k)
     {
         var n = properties.Length;
         var uf = new UnionFind(n);
-        var arr = new BitArray[n];
+        var sets = new HashSet<int>[n]; // Changed from BitArray to HashSet for sparse data efficiency
 
         for (var i = 0; i < n; i++)
         {
-            arr[i] = new BitArray(MaxP + 1);
-
-            foreach (var prop in properties[i])
-            {
-                arr[i].Set(prop, true);
-            }
+            // Store unique properties in HashSet (automatic deduplication)
+            sets[i] = new HashSet<int>(properties[i]);
 
             for (var j = 0; j < i; j++)
             {
@@ -28,11 +22,16 @@ public class Solution
 
         bool Intersect(int a, int b)
         {
+            // Always iterate through the smaller set for efficiency
+            var (smaller, larger) = sets[a].Count <= sets[b].Count 
+                ? (sets[a], sets[b]) 
+                : (sets[b], sets[a]);
+            
             var common = 0;
-
-            for (var i = 1; i <= MaxP; i++)
+            foreach (var val in smaller)
             {
-                if (arr[a][i] && arr[b][i] && ++common >= k)
+                // O(1) lookup in HashSet with early termination
+                if (larger.Contains(val) && ++common >= k)
                     return true;
             }
 
