@@ -3,12 +3,12 @@ public class Solution
     public int NumberOfComponents(int[][] properties, int k)
     {
         var n = properties.Length;
-        var m = properties[0].Length;
-        var uf = new UnionFind(n);            
+        var uf = new UnionFind(n);
 
         for (var i = 0; i < n; i++)
         {
-            //Array.Sort(properties[i]);
+            Array.Sort(properties[i]);
+
             for (var j = 0; j < i; j++)
             {
                 if (Intersect(i, j) >= k)
@@ -20,9 +20,27 @@ public class Solution
 
         int Intersect(int a, int b)
         {
-            return properties[a].ToHashSet()
-                .Intersect(properties[b])
-                .Count();
+            var prev = 0;
+            var index = 0;
+            var count = 0;
+
+            foreach (var num in properties[a])
+            {
+                if (num == prev)
+                    continue;
+                
+                while (index < properties[b].Length
+                    && properties[b][index] < num)
+                    index += 1;
+                
+                if (index < properties[b].Length
+                    && properties[b][index] == num)
+                    count += 1;
+
+                prev = num;
+            }
+
+            return count;
         }
     }
 }
