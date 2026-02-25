@@ -1,27 +1,5 @@
 public class Solution
 {
-    record BitSet
-    {
-        public long High, Low;
-
-        public BitSet(int[] props)
-        {
-            foreach (var prop in props)
-            {
-                var (div, rem) = int.DivRem(prop, sizeof(long) * 8);
-                if (div > 0)
-                    High |= 1L << rem;
-                else
-                    Low |= 1L << rem;
-            }
-        }
-
-        public long Intersect(BitSet other) =>
-            long.PopCount(this.High & other.High) +
-            long.PopCount(this.Low & other.Low);
-    }
-
-
     public int NumberOfComponents(int[][] properties, int k)
     {
         var n = properties.Length;
@@ -40,9 +18,29 @@ public class Solution
         }
 
         return uf.Components;
-
-
     }
+}
+
+public struct BitSet
+{
+    public long High, Low;
+
+    public BitSet(int[] props)
+    {
+        foreach (var prop in props)
+        {
+            var (div, rem) = int.DivRem(prop, sizeof(long) * 8);
+
+            if (div > 0)
+                High |= 1L << rem;
+            else
+                Low |= 1L << rem;
+        }
+    }
+
+    public long Intersect(BitSet other) =>
+        long.PopCount(this.High & other.High) +
+        long.PopCount(this.Low & other.Low);
 }
 
 public class UnionFind
