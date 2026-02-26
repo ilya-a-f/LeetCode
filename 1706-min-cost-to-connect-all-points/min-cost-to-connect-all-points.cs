@@ -1,13 +1,13 @@
 public class Solution
 {
-    record struct Edge(int Source, int Target, int Distance);
+    record Edge(int Source, int Target, int Distance);
 
     public int MinCostConnectPoints(int[][] points)
     {
         var result = 0;
         var n = points.Length;
         var uf = new UnionFind(n);
-        var edges = new List<Edge>(n * (n - 1) / 2);
+        var edges = new List<Edge>();
 
         for (var i = 0; i < n; i++)
         for (var j = 0; j < i; j++)
