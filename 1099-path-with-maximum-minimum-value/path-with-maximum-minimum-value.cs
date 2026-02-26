@@ -22,6 +22,10 @@ public class Solution
 
         bool CheckScore(int score)
         {
+            if (score > grid[m - 1][n - 1] ||
+                score > grid[0][0])
+                return false;
+
             var uf = new UnionFind(m * n);
 
             for (var i = 0; i < m; i++)
