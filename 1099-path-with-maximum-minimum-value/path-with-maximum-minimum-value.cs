@@ -2,45 +2,44 @@ public class Solution
 {
     public int MaximumMinimumPath(int[][] grid)
     {
-        var m = grid.Length;
-        var n = grid[0].Length;
-
         var left = 0;
-        var right = Math.Min(grid[0][0], grid[m - 1][n - 1]);
+        var right = Math.Min(grid[0][0], grid[^1][^1]);
 
         while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
-            if (!CheckScore(mid))
+            if (!CheckScore(grid, mid))
                 right = mid - 1;
             else
                 left = mid + 1;
         }
 
         return right;
+    }
 
-        bool CheckScore(int score)
+    public bool CheckScore(int[][] grid, int score)
+    {
+        var m = grid.Length;
+        var n = grid[0].Length;
+        var uf = new UnionFind(m * n);
+
+        for (var i = 0; i < m; i++)
+        for (var j = 0; j < n; j++)
         {
-            var uf = new UnionFind(m * n);
+            if (grid[i][j] < score)
+                continue;
 
-            for (var i = 0; i < m; i++)
-            for (var j = 0; j < n; j++)
-            {
-                if (grid[i][j] < score)
-                    continue;
+            var index = i * n + j;
 
-                var index = i * n + j;
+            if (i > 0 && grid[i - 1][j] >= score)
+                uf.Union(index, index - n);
 
-                if (i > 0 && grid[i - 1][j] >= score)
-                    uf.Union(index, index - n);
-
-                if (j > 0 && grid[i][j - 1] >= score)
-                    uf.Union(index, index - 1);
-            }
-
-            return uf.Find(0) == uf.Find(m * n - 1);
+            if (j > 0 && grid[i][j - 1] >= score)
+                uf.Union(index, index - 1);
         }
+
+        return uf.Find(0) == uf.Find(m * n - 1);
     }
 }
 
