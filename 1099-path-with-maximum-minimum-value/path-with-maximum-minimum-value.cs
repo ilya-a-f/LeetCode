@@ -1,45 +1,46 @@
-using Cell = (int Row, int Col, int Score);
-
 public class Solution
 {
     public int MaximumMinimumPath(int[][] grid)
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var cells = new Cell[m * n];
-        var uf = new UnionFind(m * n);
 
-        for (var row = 0; row < m; row++)
-        for (var col = 0; col < n; col++)
+        var left = 0;
+        var right = grid.Max(row => row.Max());
+
+        while (left <= right)
         {
-            var index = row * n + col;
-            var score = grid[row][col];
-            cells[index] = (row, col, score);
+            var mid = left + (right - left) / 2;
+
+            if (!CheckScore(mid))
+                right = mid - 1;
+            else
+                left = mid + 1;
         }
 
-        Array.Sort(cells, (a, b) => b.Score - a.Score);
+        return right;
 
-        foreach (var (row, col, score) in cells)
+        bool CheckScore(int score)
         {
-            var index = row * n + col;
+            var uf = new UnionFind(m * n);
 
-            if (row > 0 && grid[row - 1][col] >= score)
-                uf.Union(index, index - n);
+            for (var i = 0; i < m; i++)
+            for (var j = 0; j < n; j++)
+            {
+                if (grid[i][j] < score)
+                    continue;
 
-            if (col > 0 && grid[row][col - 1] >= score)
-                uf.Union(index, index - 1);
+                var index = i * n + j;
 
-            if (row + 1 < m && grid[row + 1][col] >= score)
-                uf.Union(index, index + n);
+                if (i > 0 && grid[i - 1][j] >= score)
+                    uf.Union(index, index - n);
 
-            if (col + 1 < n && grid[row][col + 1] >= score)
-                uf.Union(index, index + 1);
+                if (j > 0 && grid[i][j - 1] >= score)
+                    uf.Union(index, index - 1);
+            }
 
-            if (uf.Find(0) == uf.Find(m * n - 1))
-                return score;
+            return uf.Find(0) == uf.Find(m * n - 1);
         }
-
-        throw new Exception("Unreachable code");
     }
 }
 
