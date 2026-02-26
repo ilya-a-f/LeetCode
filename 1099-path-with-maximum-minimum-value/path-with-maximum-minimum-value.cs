@@ -6,19 +6,19 @@ public class Solution
         var n = grid[0].Length;
 
         var left = 0;
-        var right = int.MaxValue;
+        var right = grid.Max(row => row.Max());
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
-            if (CheckScore(mid))
-                left = mid + 1;
+            if (!CheckScore(mid))
+                right = mid - 1;
             else
-                right = mid;
+                left = mid + 1;
         }
 
-        return left - 1;
+        return right;
 
         bool CheckScore(int score)
         {
