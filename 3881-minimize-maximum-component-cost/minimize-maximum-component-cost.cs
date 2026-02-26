@@ -15,7 +15,7 @@ public class Solution
                 return edge[2];
         }
 
-        throw new Exception("Invalid input");
+        throw new Exception("The input graph must be connected");
     }
 }
 
