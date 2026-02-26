@@ -10,8 +10,9 @@ public class Solution
 
         foreach (var edge in edges)
         {
-            if (uf.Union(edge[0], edge[1]) &&
-                uf.Components == k)
+            uf.Union(edge[0], edge[1]);
+
+            if (uf.Components == k)
                 return edge[2];
         }
 
