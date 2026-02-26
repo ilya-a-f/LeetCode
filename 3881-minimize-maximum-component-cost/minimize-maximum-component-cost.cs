@@ -2,19 +2,20 @@ public class Solution
 {
     public int MinCost(int n, int[][] edges, int k)
     {
-        Array.Sort(edges, (a, b) => a[2] - b[2]);
+        if (n == k)
+            return 0;
+
         var uf = new UnionFind(n);
-        var result = 0;
-        var index = 0;
-        
-        while (uf.Components > k)
+
+        foreach (var edge in edges.OrderBy(e => e[2]))
         {
-            var edge = edges[index++];
             uf.Union(edge[0], edge[1]);
-            result = edge[2];
+            
+            if (uf.Components == k)
+                return edge[2];
         }
 
-        return result;
+        return int.MaxValue;
     }
 }
 
