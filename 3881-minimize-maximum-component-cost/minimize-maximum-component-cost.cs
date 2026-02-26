@@ -6,8 +6,9 @@ public class Solution
             return 0;
 
         var uf = new UnionFind(n);
+        Array.Sort(edges, (a, b) => a[2] - b[2]);
 
-        foreach (var edge in edges.OrderBy(e => e[2]))
+        foreach (var edge in edges)
         {
             uf.Union(edge[0], edge[1]);
             
