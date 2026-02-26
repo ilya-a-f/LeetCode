@@ -1,6 +1,6 @@
 public class Solution
 {
-    record Edge(int Source, int Target, int Distance);
+    record struct Edge(int Source, int Target, int Distance);
 
     public int MinCostConnectPoints(int[][] points)
     {
