@@ -4,18 +4,17 @@ public class Solution
     {
         Array.Sort(edges, (a, b) => a[2] - b[2]);
         var uf = new UnionFind(n);
-        if (n == k)
-            return 0;
-
-        foreach (var edge in edges)
+        var result = 0;
+        var index = 0;
+        
+        while (uf.Components > k)
         {
+            var edge = edges[index++];
             uf.Union(edge[0], edge[1]);
-
-            if (uf.Components == k)
-                return edge[2];
+            result = edge[2];
         }
 
-        return int.MaxValue;
+        return result;
     }
 }
 
