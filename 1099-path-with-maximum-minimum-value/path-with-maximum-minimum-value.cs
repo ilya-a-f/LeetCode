@@ -5,43 +5,85 @@ public class Solution
         var m = grid.Length;
         var n = grid[0].Length;
         
-        // Max heap using negative priorities
-        var pq = new PriorityQueue<(int row, int col), int>();
-        var visited = new bool[m, n];
-        var directions = new[] { (-1, 0), (1, 0), (0, -1), (0, 1) };
+        var left = 0;
+        var right = Math.Min(grid[0][0], grid[m - 1][n - 1]);
         
-        pq.Enqueue((0, 0), -grid[0][0]);
-        
-        while (pq.Count > 0)
+        while (left < right)
         {
-            pq.TryDequeue(out var cell, out var negScore);
-            var (row, col) = cell;
-            var score = -negScore;
+            var mid = left + (right - left + 1) / 2;
             
-            if (visited[row, col])
-                continue;
-                
-            visited[row, col] = true;
-            
-            // Early termination - critical optimization
-            if (row == m - 1 && col == n - 1)
-                return score;
-            
-            foreach (var (dr, dc) in directions)
-            {
-                var newRow = row + dr;
-                var newCol = col + dc;
-                
-                if (newRow >= 0 && newRow < m && 
-                    newCol >= 0 && newCol < n && 
-                    !visited[newRow, newCol])
-                {
-                    var newScore = Math.Min(score, grid[newRow][newCol]);
-                    pq.Enqueue((newRow, newCol), -newScore);
-                }
-            }
+            if (CanReach(mid))
+                left = mid;
+            else
+                right = mid - 1;
         }
         
-        return -1;
+        return left;
+        
+        bool CanReach(int threshold)
+        {
+            if (grid[0][0] < threshold || grid[m - 1][n - 1] < threshold)
+                return false;
+            
+            Span<bool> visited = stackalloc bool[m * n];
+            Span<int> queue = stackalloc int[m * n];
+            
+            int head = 0, tail = 0;
+            queue[tail++] = 0;
+            visited[0] = true;
+            
+            while (head < tail)
+            {
+                var idx = queue[head++];
+                var row = idx / n;
+                var col = idx % n;
+                
+                if (idx == m * n - 1)
+                    return true;
+                
+                // Check 4 directions
+                if (row > 0)
+                {
+                    var newIdx = idx - n;
+                    if (!visited[newIdx] && grid[row - 1][col] >= threshold)
+                    {
+                        visited[newIdx] = true;
+                        queue[tail++] = newIdx;
+                    }
+                }
+                
+                if (row < m - 1)
+                {
+                    var newIdx = idx + n;
+                    if (!visited[newIdx] && grid[row + 1][col] >= threshold)
+                    {
+                        visited[newIdx] = true;
+                        queue[tail++] = newIdx;
+                    }
+                }
+                
+                if (col > 0)
+                {
+                    var newIdx = idx - 1;
+                    if (!visited[newIdx] && grid[row][col - 1] >= threshold)
+                    {
+                        visited[newIdx] = true;
+                        queue[tail++] = newIdx;
+                    }
+                }
+                
+                if (col < n - 1)
+                {
+                    var newIdx = idx + 1;
+                    if (!visited[newIdx] && grid[row][col + 1] >= threshold)
+                    {
+                        visited[newIdx] = true;
+                        queue[tail++] = newIdx;
+                    }
+                }
+            }
+            
+            return false;
+        }
     }
 }
