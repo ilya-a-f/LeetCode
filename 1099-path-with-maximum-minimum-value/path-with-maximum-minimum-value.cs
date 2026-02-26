@@ -14,9 +14,9 @@ public class Solution
         {
             var index = row * n + col;
             var score = grid[row][col];
-            cells[index] = new Cell(row, col, score);
+            cells[index] = (row, col, score);
         }
-        
+
         Array.Sort(cells, (a, b) => b.Score - a.Score);
 
         foreach (var (row, col, score) in cells)
