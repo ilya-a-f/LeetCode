@@ -2,7 +2,7 @@ public class Solution
 {
     public int MinCost(int n, int[][] edges, int k)
     {
-        if (n == k)
+        if (k >= n)
             return 0;
 
         var uf = new UnionFind(n);
