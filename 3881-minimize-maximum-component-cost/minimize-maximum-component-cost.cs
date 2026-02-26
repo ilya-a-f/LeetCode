@@ -10,13 +10,12 @@ public class Solution
 
         foreach (var edge in edges)
         {
-            uf.Union(edge[0], edge[1]);
-            
-            if (uf.Components == k)
+            if (uf.Union(edge[0], edge[1]) &&
+                uf.Components == k)
                 return edge[2];
         }
 
-        return int.MaxValue;
+        throw new Exception("Invalid input");
     }
 }
 
