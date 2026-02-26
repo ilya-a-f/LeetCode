@@ -4,6 +4,8 @@ public class Solution
     {
         Array.Sort(edges, (a, b) => a[2] - b[2]);
         var uf = new UnionFind(n);
+        if (n == k)
+            return 0;
 
         foreach (var edge in edges)
         {
@@ -13,7 +15,7 @@ public class Solution
                 return edge[2];
         }
 
-        return 0;
+        return int.MaxValue;
     }
 }
 
