@@ -22,7 +22,7 @@ public class Solution
 public class UnionFind
 {
     int[] roots;
-    int[] sizes;
+    int[] sizes;
     public int Components { get; private set; }
 
     public UnionFind(int n)
