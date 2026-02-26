@@ -44,12 +44,23 @@ public class Solution
     }
 }
 
-public class UnionFind(int n)
+public class UnionFind
 {
-    int[] roots = [..Enumerable.Range(0, n)];
-    int[] sizes = [..Enumerable.Repeat(1, n)];
-    public int Components { get; private set; } = n;
-  
+    private int[] roots;
+    private int[] sizes;
+
+    public UnionFind(int n)
+    {
+        roots = new int[n];
+        sizes = new int[n];
+
+        for (var i = 0; i < n; i++)
+        {
+            roots[i] = i;
+            sizes[i] = 1;
+        }
+    }
+
     public int Find(int x)
     {
         if (roots[x] != x)
@@ -58,20 +69,18 @@ public class UnionFind(int n)
         return roots[x];
     }  
   
-    public bool Union(int x1, int x2)
+    public void Union(int x1, int x2)
     {
         var root1 = Find(x1);
         var root2 = Find(x2);
   
         if (root1 == root2)
-            return false;
+            return;
   
         if (sizes[root1] < sizes[root2])
             (root1, root2) = (root2, root1);
   
         sizes[root1] += sizes[root2];
         roots[root2] = root1;
-        Components -= 1;
-        return true;
     }
 }
