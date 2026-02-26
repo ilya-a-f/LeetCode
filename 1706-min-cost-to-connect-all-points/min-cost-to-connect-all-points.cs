@@ -12,11 +12,11 @@ public class Solution
         for (var i = 0; i < n; i++)
         for (var j = 0; j < i; j++)
         {
-            var dist =
+            var distance =
                 Math.Abs(points[i][0] - points[j][0]) +
                 Math.Abs(points[i][1] - points[j][1]);
 
-            edges.Add(new (i, j, dist));
+            edges.Add(new Edge(i, j, distance));
         }
 
         edges.Sort((a, b) => a.Distance - b.Distance);
