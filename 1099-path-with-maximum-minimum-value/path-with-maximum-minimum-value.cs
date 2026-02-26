@@ -6,7 +6,7 @@ public class Solution
         var n = grid[0].Length;
 
         var left = 0;
-        var right = FindMaxScore();
+        var right = grid.Max(row => row.Max());
 
         while (left <= right)
         {
@@ -19,19 +19,6 @@ public class Solution
         }
 
         return right;
-
-        int FindMaxScore()
-        {
-            var maxScore = 0;
-
-            foreach (var row in grid)
-            foreach (var score in row)
-            {
-                maxScore = Math.Max(score, maxScore);
-            }
-            
-            return maxScore;
-        }
 
         bool CheckScore(int score)
         {
