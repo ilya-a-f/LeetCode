@@ -4,83 +4,44 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-
-        var left = 0;
-        var right = grid.Max(row => row.Max());
-
-        while (left <= right)
+        
+        // Max heap using negative priorities
+        var pq = new PriorityQueue<(int row, int col), int>();
+        var visited = new bool[m, n];
+        var directions = new[] { (-1, 0), (1, 0), (0, -1), (0, 1) };
+        
+        pq.Enqueue((0, 0), -grid[0][0]);
+        
+        while (pq.Count > 0)
         {
-            var mid = left + (right - left) / 2;
-
-            if (!CheckScore(mid))
-                right = mid - 1;
-            else
-                left = mid + 1;
-        }
-
-        return right;
-
-        bool CheckScore(int score)
-        {
-            var uf = new UnionFind(m * n);
-
-            for (var i = 0; i < m; i++)
-            for (var j = 0; j < n; j++)
+            pq.TryDequeue(out var cell, out var negScore);
+            var (row, col) = cell;
+            var score = -negScore;
+            
+            if (visited[row, col])
+                continue;
+                
+            visited[row, col] = true;
+            
+            // Early termination - critical optimization
+            if (row == m - 1 && col == n - 1)
+                return score;
+            
+            foreach (var (dr, dc) in directions)
             {
-                if (grid[i][j] < score)
-                    continue;
-
-                var index = i * n + j;
-
-                if (i > 0 && grid[i - 1][j] >= score)
-                    uf.Union(index, index - n);
-
-                if (j > 0 && grid[i][j - 1] >= score)
-                    uf.Union(index, index - 1);
+                var newRow = row + dr;
+                var newCol = col + dc;
+                
+                if (newRow >= 0 && newRow < m && 
+                    newCol >= 0 && newCol < n && 
+                    !visited[newRow, newCol])
+                {
+                    var newScore = Math.Min(score, grid[newRow][newCol]);
+                    pq.Enqueue((newRow, newCol), -newScore);
+                }
             }
-
-            return uf.Find(0) == uf.Find(m * n - 1);
         }
-    }
-}
-
-public class UnionFind
-{
-    private int[] roots;
-    private int[] sizes;
-
-    public UnionFind(int n)
-    {
-        roots = new int[n];
-        sizes = new int[n];
-
-        for (var i = 0; i < n; i++)
-        {
-            roots[i] = i;
-            sizes[i] = 1;
-        }
-    }
-
-    public int Find(int x)
-    {
-        if (roots[x] != x)
-            roots[x] = Find(roots[x]);
-
-        return roots[x];
-    }
-
-    public void Union(int x1, int x2)
-    {
-        var root1 = Find(x1);
-        var root2 = Find(x2);
-
-        if (root1 == root2)
-            return;
-
-        if (sizes[root1] < sizes[root2])
-            (root1, root2) = (root2, root1);
-
-        sizes[root1] += sizes[root2];
-        roots[root2] = root1;
+        
+        return -1;
     }
 }
