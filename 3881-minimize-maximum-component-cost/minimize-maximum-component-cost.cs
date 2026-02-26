@@ -12,7 +12,7 @@ public class Solution
         {
             uf.Union(edge[0], edge[1]);
 
-            if (uf.Components == k)
+            if (uf.Components <= k)
                 return edge[2];
         }
 
