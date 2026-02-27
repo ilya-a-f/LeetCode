@@ -2,86 +2,82 @@ public class Solution
 {
     public IList<IList<string>> AccountsMerge(IList<IList<string>> accounts)
     {
-        var n = accounts.Count;
-        var uf = new UnionFind(n);
-        var mapping = new Dictionary<int, int>();
-        var emails = new Dictionary<string, int>();
+        var uf = new UnionFind(accounts.Count);
+        var dict = new Dictionary<string, int>();
+
+        for (var i = 0; i < accounts.Count; i++)
+        for (var j = 1; j < accounts[i].Count; j++)
+        {
+            var email = accounts[i][j];
+            if (!dict.TryAdd(email, i))
+                uf.Union(i, dict[email]);
+        }
+
         var result = new List<List<string>>();
+        var mapper = new Dictionary<int, int>();
+        var emails = new List<SortedSet<string>>();
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < accounts.Count; i++)
         {
-            var name = accounts[i][0];
+            var person = uf.Find(i);
+            var name = accounts[person][0];
 
-            for (var j = 1; j < accounts[i].Count; j++)
+            if (!mapper.TryGetValue(person, out var index))
             {
-                var email = accounts[i][j];
-                if (!emails.TryAdd(email, i))
-                    uf.Union(i, emails[email]);
-            }
-        }
-
-        for (var i = 0; i < n; i++)
-        {
-            var root = uf.Find(i);
-
-            if (!mapping.TryGetValue(root, out var index))
-            {
-                mapping[root] = index = result.Count;
-                result.Add(new());
-                result[^1].Add(accounts[i][0]);
+                mapper[person] = index = result.Count;
+                emails.Add(new(StringComparer.Ordinal));
+                result.Add(new([name]));
             }
 
-            result[index].AddRange(accounts[i].Skip(1));
+            emails[index].UnionWith(accounts[i].Skip(1));
         }
 
-        return result
-            .Select(r => r
-                .Skip(1)
-                .Distinct()
-                .Order(StringComparer.Ordinal)
-                .Prepend(r[0])
-                .ToList())
-            .ToList<IList<string>>();
+        for (var i = 0; i < result.Count; i++)
+        {
+            result[i].AddRange(emails[i]);
+        }
+
+        return result.ToList<IList<string>>();
     }
 }
 
 public class UnionFind
 {
-    private int[] roots;
-    private int[] sizes;
-  
-    public UnionFind(int n)
-    {
-        roots = new int[n];
-        sizes = new int[n];
-  
-        for (var i = 0; i < n; i++)
-        {
-            roots[i] = i;
-            sizes[i] = 1;
-        }
-    }
-  
-    public int Find(int x)
-    {
-        if (roots[x] != x)
-            roots[x] = Find(roots[x]);
-  
-        return roots[x];
-    }
-  
-    public void Union(int x1, int x2)
-    {
-        var root1 = Find(x1);
-        var root2 = Find(x2);
-  
-        if (root1 == root2)
-            return;
-  
-        if (sizes[root1] < sizes[root2])
-            (root1, root2) = (root2, root1);
-  
-        sizes[root1] += sizes[root2];
-        roots[root2] = root1;
-    }
+    private int[] roots;
+    private int[] sizes;
+
+    public UnionFind(int n)
+    {
+        roots = new int[n];
+        sizes = new int[n];
+
+        for (var i = 0; i < n; i++)
+        {
+            roots[i] = i;
+            sizes[i] = 1;
+        }
+    }
+
+    public int Find(int x)
+    {
+        if (roots[x] != x)
+            roots[x] = Find(roots[x]);
+
+        return roots[x];
+    }
+
+    public void Union(int x1, int x2)
+    {
+        var root1 = Find(x1);
+        var root2 = Find(x2);
+
+        if (root1 == root2)
+            return;
+
+        if (sizes[root1] < sizes[root2])
+            (root1, root2) = (root2, root1);
+
+        sizes[root1] += sizes[root2];
+        roots[root2] = root1;
+    }
 }
