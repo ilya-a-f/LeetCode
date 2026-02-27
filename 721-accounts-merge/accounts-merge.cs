@@ -4,6 +4,7 @@ public class Solution
     {
         var uf = new UnionFind(accounts.Count);
         var dict = new Dictionary<string, int>();
+        var result = new List<IList<string>>();
 
         for (var i = 0; i < accounts.Count; i++)
         for (var j = 1; j < accounts[i].Count; j++)
@@ -13,60 +14,19 @@ public class Solution
                 uf.Union(i, dict[email]);
         }
 
-        var merged = dict
-            .GroupBy(kv => uf.Find(kv.Value), kv => kv.Key)
-            .ToDictionary(g => g.Key);
-        
-        var result = new List<IList<string>>();
-        foreach (var account in merged)
+        var merged = dict.ToLookup(kv => uf.Find(kv.Value), kv => kv.Key);
+
+        foreach (var emails in merged)
         {
-            var index = account.Key;
-            var emails = account.Value;
+            var index = emails.Key;
             var name = accounts[index][0];
-            var person = new List<string>();
+            var person = new List<string>(emails.Count() + 1);
             person.Add(name);
             person.AddRange(emails.Order(StringComparer.Ordinal));
             result.Add(person);
         }
 
         return result;
-
-
-
-/*
-        foreach (var p in pp)
-            Console.WriteLine($"key={p.Key} value={string.Join(',', p.Value)}");
-
-        var result = new List<List<string>>();
-        var mapper = new Dictionary<int, int>();
-        var emails = new List<HashSet<string>>();
-
-        for (var i = 0; i < accounts.Count; i++)
-        {
-            var person = uf.Find(i);
-            var name = accounts[person][0];
-
-            if (!mapper.TryGetValue(person, out var index))
-            {
-                mapper[person] = index = result.Count;
-                result.Add(new([name]));
-                emails.Add(new());
-            }
-
-            for (var j = 1; j < accounts[i].Count; j++)
-            {
-                emails[index].Add(accounts[i][j]);
-            }
-        }
-
-        for (var i = 0; i < result.Count; i++)
-        {
-            var order = emails[i].Order(StringComparer.Ordinal);
-            result[i].AddRange(order);
-        }
-
-        return result.ToList<IList<string>>();
-    */
     }
 }
 
