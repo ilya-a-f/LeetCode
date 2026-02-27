@@ -13,6 +13,30 @@ public class Solution
                 uf.Union(i, dict[email]);
         }
 
+        var merged = dict
+            .GroupBy(kv => uf.Find(kv.Value), kv => kv.Key)
+            .ToDictionary(g => g.Key);
+        
+        var result = new List<IList<string>>();
+        foreach (var account in merged)
+        {
+            var index = account.Key;
+            var emails = account.Value;
+            var name = accounts[index][0];
+            var person = new List<string>();
+            person.Add(name);
+            person.AddRange(emails.Order(StringComparer.Ordinal));
+            result.Add(person);
+        }
+
+        return result;
+
+
+
+/*
+        foreach (var p in pp)
+            Console.WriteLine($"key={p.Key} value={string.Join(',', p.Value)}");
+
         var result = new List<List<string>>();
         var mapper = new Dictionary<int, int>();
         var emails = new List<HashSet<string>>();
@@ -42,6 +66,7 @@ public class Solution
         }
 
         return result.ToList<IList<string>>();
+    */
     }
 }
 
