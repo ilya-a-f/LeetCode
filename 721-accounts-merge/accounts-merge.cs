@@ -15,7 +15,7 @@ public class Solution
 
         var result = new List<List<string>>();
         var mapper = new Dictionary<int, int>();
-        var emails = new List<SortedSet<string>>();
+        var emails = new List<HashSet<string>>();
 
         for (var i = 0; i < accounts.Count; i++)
         {
@@ -25,8 +25,8 @@ public class Solution
             if (!mapper.TryGetValue(person, out var index))
             {
                 mapper[person] = index = result.Count;
-                emails.Add(new(StringComparer.Ordinal));
                 result.Add(new([name]));
+                emails.Add(new());
             }
 
             emails[index].UnionWith(accounts[i].Skip(1));
@@ -34,7 +34,8 @@ public class Solution
 
         for (var i = 0; i < result.Count; i++)
         {
-            result[i].AddRange(emails[i]);
+            var order = emails[i].Order(StringComparer.Ordinal);
+            result[i].AddRange(order);
         }
 
         return result.ToList<IList<string>>();
