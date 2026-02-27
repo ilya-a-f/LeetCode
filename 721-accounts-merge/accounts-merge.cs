@@ -20,11 +20,13 @@ public class Solution
 
         foreach (var emails in merged)
         {
-            var person = emails.Order(StringComparer.Ordinal)
-                .Prepend(accounts[emails.Key][0])
+            var name = accounts[emails.Key][0];
+            var account = emails
+                .Order(StringComparer.Ordinal)
+                .Prepend(name)
                 .ToList();
 
-            result.Add(person);
+            result.Add(account);
         }
 
         return result;
