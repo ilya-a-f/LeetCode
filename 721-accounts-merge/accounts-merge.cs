@@ -29,7 +29,10 @@ public class Solution
                 emails.Add(new());
             }
 
-            emails[index].UnionWith(accounts[i].Skip(1));
+            for (var j = 1; j < accounts[i].Count; j++)
+            {
+                emails[index].Add(accounts[i][j]);
+            }
         }
 
         for (var i = 0; i < result.Count; i++)
