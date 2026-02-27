@@ -20,9 +20,11 @@ public class Solution
         {
             var index = emails.Key;
             var name = accounts[index][0];
-            var person = new List<string>(emails.Count() + 1);
+            var count = emails.Count() + 1;
+            var order = emails.Order(StringComparer.Ordinal);
+            var person = new List<string>(count);
             person.Add(name);
-            person.AddRange(emails.Order(StringComparer.Ordinal));
+            person.AddRange(order);
             result.Add(person);
         }
 
