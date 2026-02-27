@@ -14,7 +14,9 @@ public class Solution
                 uf.Union(i, dict[email]);
         }
 
-        var merged = dict.ToLookup(kv => uf.Find(kv.Value), kv => kv.Key);
+        var merged = dict.ToLookup(
+            kv => uf.Find(kv.Value),
+            kv => kv.Key);
 
         foreach (var emails in merged)
         {
