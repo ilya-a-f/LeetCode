@@ -33,22 +33,10 @@ public class Solution
     }
 }
 
-public class UnionFind
+public class UnionFind(int n)
 {
-    private int[] roots;
-    private int[] sizes;
-
-    public UnionFind(int n)
-    {
-        roots = new int[n];
-        sizes = new int[n];
-
-        for (var i = 0; i < n; i++)
-        {
-            roots[i] = i;
-            sizes[i] = 1;
-        }
-    }
+    private int[] roots = [..Enumerable.Range(0, n)];
+    private int[] sizes = [..Enumerable.Repeat(1, n)];
 
     public int Find(int x)
     {
