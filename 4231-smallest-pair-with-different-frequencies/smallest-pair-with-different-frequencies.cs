@@ -2,32 +2,24 @@ public class Solution
 {
     public int[] MinDistinctFreqPair(int[] nums)
     {
+        var i = 0;
         Array.Sort(nums);
-        int? fmin = null;
-        var prevValue = nums[0];
-        var prevFreq = 0;
 
-        for (int i = 0; i < nums.Length; i++)
+        // find x
+        var (x, fx) = (nums[0], 0);
+        for (; i < nums.Length && nums[i] == x; i++)
+            fx += 1;
+
+        // find y
+        while (i < nums.Length)
         {
-            if (nums[i] == prevValue)
-            {
-                prevFreq++;
-            }
-            else
-            {
-                if (fmin == null)
-                    fmin = prevFreq;           // first group ends, lock in fmin
-                else if (prevFreq != fmin)
-                    return [nums[0], prevValue]; // valid pair found
+            var (y, fy) = (nums[i], 0);
+            for (; i < nums.Length && nums[i] == y; i++)
+                fy += 1;
 
-                prevValue = nums[i];
-                prevFreq = 1;
-            }
+            if (fx != fy)
+                return [x, y];
         }
-
-        // check the last group
-        if (fmin != null && prevFreq != fmin)
-            return [nums[0], prevValue];
 
         return [-1, -1];
     }
