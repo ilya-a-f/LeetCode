@@ -61,6 +61,7 @@ public class Solution
 
             words[root1].UnionWith(words[root2]);
             roots[root2] = root1;
+            words.Remove(root2);
             return true;
         }
     }
