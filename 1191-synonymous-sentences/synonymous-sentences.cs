@@ -1,5 +1,3 @@
-using static System.StringComparer;
-
 public class Solution
 {
     public IList<string> GenerateSentences(
@@ -9,23 +7,26 @@ public class Solution
         var uf = new UnionFind();
         var buffer = new List<string>();
         var result = new List<string>();
+        var groups = new List<List<string>>();
 
         foreach (var synonym in synonyms)
-            uf.Union(synonym[0], synonym[1]);
-
-        var groups = Array.ConvertAll(text.Split(), word =>
         {
-            var component = uf.GetComponent(word).ToList();
-            component.Sort(StringComparer.Ordinal);
-            return component;
-        });
+            uf.Union(synonym[0], synonym[1]);
+        }
+
+        foreach (var word in text.Split())
+        {
+            var group = uf.GetComponent(word).ToList();
+            group.Sort(StringComparer.Ordinal);
+            groups.Add(group);
+        }
 
         Generate(index: 0);
         return result;
 
         void Generate(int index)
         {
-            if (index == groups.Length)
+            if (index == groups.Count)
             {
                 result.Add(string.Join(' ', buffer));
                 return;
