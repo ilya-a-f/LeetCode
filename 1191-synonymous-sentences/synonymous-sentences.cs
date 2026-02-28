@@ -1,25 +1,24 @@
-using StringSet = System.Collections.Generic.SortedSet<string>;
-using static System.StringComparer;
-
 public class Solution
 {
     public IList<string> GenerateSentences(
         IList<IList<string>> synonyms,
         string text)
     {
-        Dictionary<string, StringSet> words = new();
-        Dictionary<string, string> roots = new();
+        var buffer = new List<string>();
+        var result = new List<string>();
+        var roots = new Dictionary<string, string>();
+        var words = new Dictionary<string, List<string>>();
 
         foreach (var synonym in synonyms)
             Union(synonym[0], synonym[1]);
 
-        var groups = Array.ConvertAll(text.Split(),
-            word => words[Find(word)].ToList());
+        var groups = Array.ConvertAll(text.Split(), GetSynonymGroup);
 
-        var buffer = new List<string>();
-        var result = new List<string>();
         Generate(index: 0);
         return result;
+
+        List<string> GetSynonymGroup(string synonym) =>
+            [..words[Find(synonym)].Order(StringComparer.Ordinal)];
 
         void Generate(int index)
         {
@@ -41,7 +40,7 @@ public class Solution
         {
             if (!roots.TryGetValue(x, out var root))
             {
-                words[x] = new(Ordinal) { x };
+                words[x] = new() { x };
                 roots[x] = root = x;
             }
 
@@ -59,7 +58,7 @@ public class Solution
             if (words[root1].Count < words[root2].Count)
                 (root1, root2) = (root2, root1);
 
-            words[root1].UnionWith(words[root2]);
+            words[root1].AddRange(words[root2]);
             roots[root2] = root1;
             words.Remove(root2);
             return true;
