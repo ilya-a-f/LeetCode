@@ -3,8 +3,7 @@ public class Solution
     public int[] MinDistinctFreqPair(int[] nums)
     {
         Array.Sort(nums);
-        var min = nums[0];
-        var fmin = -1;
+        int? fmin = null;
         var prevValue = nums[0];
         var prevFreq = 0;
 
@@ -16,10 +15,10 @@ public class Solution
             }
             else
             {
-                if (prevValue == min)
-                    fmin = prevFreq;          // lock in fmin on first group end
+                if (fmin == null)
+                    fmin = prevFreq;           // first group ends, lock in fmin
                 else if (prevFreq != fmin)
-                    return [min, prevValue];  // valid pair found
+                    return [nums[0], prevValue]; // valid pair found
 
                 prevValue = nums[i];
                 prevFreq = 1;
@@ -27,8 +26,8 @@ public class Solution
         }
 
         // check the last group
-        if (prevValue != min && prevFreq != fmin)
-            return [min, prevValue];
+        if (fmin != null && prevFreq != fmin)
+            return [nums[0], prevValue];
 
         return [-1, -1];
     }
