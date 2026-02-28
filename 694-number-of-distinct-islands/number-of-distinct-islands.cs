@@ -21,7 +21,7 @@ public class Solution
                 uf.Union(index, index - 1);   
         }
 
-        var dict = new Dictionary<int, HashCode>();
+        var dict = new Dictionary<int, string>();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -32,16 +32,19 @@ public class Solution
             var index = i * n + j;
             var root = uf.Find(index);
 
-            dict.TryGetValue(root, out var hash);
-            hash.Add(index / n - root / n);
-            hash.Add(index % n - root % n);
-            dict[root] = hash;
+            if (!dict.TryGetValue(root, out var hash))
+                dict[root] = hash = string.Empty;
+
+            var dx = index / n - root / n;
+            var dy = index % n - root % n;
+
+            dict[root] = hash + $"|{dx},{dy}|";
         }
 
-        var distinct = new HashSet<int>();
+        var distinct = new HashSet<string>();
 
         foreach (var kv in dict)
-            distinct.Add(kv.Value.ToHashCode());
+            distinct.Add(kv.Value);
 
         return distinct.Count;
     }
