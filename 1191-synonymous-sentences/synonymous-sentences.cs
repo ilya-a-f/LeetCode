@@ -16,7 +16,7 @@ public class Solution
 
         foreach (var word in text.Split())
         {
-            var group = uf.GetComponent(word).ToList();
+            var group = uf.GetComponent(word);
             group.Sort(StringComparer.Ordinal);
             groups.Add(group);
         }
@@ -48,10 +48,10 @@ public class UnionFind
 
     Dictionary<string, List<string>> words = new();
 
-    public IReadOnlyList<string> GetComponent(string x)
+    public List<string> GetComponent(string x)
     {
         var root = Find(x);
-        return words[root];
+        return new(words[root]);
     }
 
     public string Find(string x)
