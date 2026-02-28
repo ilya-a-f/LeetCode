@@ -22,9 +22,9 @@ public class Solution
                 return;
             }
 
-            var component = uf.GetComponent(split[index]);
+            var group = uf.GetGroup(split[index]);
 
-            foreach (var synonym in component)
+            foreach (var synonym in group)
             {
                 buffer.Add(synonym);
                 Generate(index + 1);
@@ -39,7 +39,7 @@ public class UnionFind
     Dictionary<string, string> roots = new();
     Dictionary<string, SortedSet<string>> words = new();
 
-    public IEnumerable<string> GetComponent(string x)
+    public IEnumerable<string> GetGroup(string x)
     {
         var root = Find(x);
         return words[root];
