@@ -8,24 +8,27 @@ public class Solution
         foreach (var synonym in synonyms)
             uf.Union(synonym[0], synonym[1]);
 
-        var split = text.Split();
-        var buffer = new string[split.Length];
+        var buffer = new List<string>();
         var result = new List<string>();
+        var split = text.Split();
         Generate(index: 0);
         return result;
 
         void Generate(int index)
         {
-            if (index == buffer.Length)
+            if (index == split.Length)
             {
                 result.Add(string.Join(' ', buffer));
                 return;
             }
 
-            foreach (var word in uf.GetComponent(split[index]))
+            var component = uf.GetComponent(split[index]);
+
+            foreach (var word in component)
             {
-                buffer[index] = word;
+                buffer.Add(word);
                 Generate(index + 1);
+                buffer.RemoveAt(buffer.Count - 1);
             }
         }
     }
