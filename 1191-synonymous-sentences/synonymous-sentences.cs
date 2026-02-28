@@ -9,7 +9,7 @@ public class Solution
         foreach (var synonym in synonyms)
             Union(synonym[0], synonym[1]);
         
-        var buffer = new StringBuilder();
+        var buffer = new List<string>();
         var result = new List<string>();
         var splitted = text.Split();
         Generate(index: 0);
@@ -21,23 +21,16 @@ public class Solution
         {
             if (index == splitted.Length)
             {
-                result.Add(buffer.ToString());
+                result.Add(string.Join(' ', buffer));
                 return;
             }
 
-            var length = buffer.Length;
-            var word = splitted[index];
-            var root = Find(word);
-            
+            var root = Find(splitted[index]);            
             foreach (var synonym in words[root])
             {
-                if (length != 0)
-                    buffer.Append(' ');
-
-                buffer.Append(synonym);
+                buffer.Add(synonym);
                 Generate(index + 1);
-                buffer.Length = length;
-
+                buffer.RemoveAt(buffer.Count - 1);
             }
         }
 
