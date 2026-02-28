@@ -9,13 +9,12 @@ public class Solution
         foreach (var synonym in synonyms)
             Union(synonym[0], synonym[1]);
         
-        foreach (var kv in words)
-            kv.Value.Sort(StringComparer.Ordinal);
-        
         var buffer = new StringBuilder();
         var result = new List<string>();
         var splitted = text.Split();
         Generate(index: 0);
+
+        result.Sort(StringComparer.Ordinal);
         return result;
 
         void Generate(int index)
