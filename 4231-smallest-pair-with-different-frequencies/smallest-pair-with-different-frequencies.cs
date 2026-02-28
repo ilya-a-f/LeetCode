@@ -2,20 +2,30 @@ public class Solution
 {
     public int[] MinDistinctFreqPair(int[] nums)
     {
-        var min = int.MaxValue;
-        var freq = new int[101];
+        Array.Sort(nums);
+        var min = nums[0];
+        var fmin = 0;
+        var index = 0;
 
-        foreach (var num in nums)
+        while (index < nums.Length && nums[index] == min)
         {
-            min = Math.Min(min, num);
-            freq[num] += 1;
+            index += 1;
+            fmin += 1;
         }
 
-        for (var i = min + 1; i <= 100; i++)
+        while (index < nums.Length)
         {
-            if (freq[i] != 0 &&
-                freq[i] != freq[min])
-                return [min, i];
+            var fcandidate = 0;
+            var candidate = nums[index];
+
+            while (index < nums.Length && nums[index] == candidate)
+            {
+                fcandidate += 1;
+                index += 1;
+            }
+
+            if (fcandidate != fmin)
+                return [min, candidate];
         }
 
         return [-1, -1];
