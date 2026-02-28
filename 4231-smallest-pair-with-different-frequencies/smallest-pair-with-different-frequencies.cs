@@ -4,29 +4,31 @@ public class Solution
     {
         Array.Sort(nums);
         var min = nums[0];
-        var fmin = 0;
-        var index = 0;
+        var fmin = -1;
+        var prevValue = nums[0];
+        var prevFreq = 0;
 
-        while (index < nums.Length && nums[index] == min)
+        for (int i = 0; i < nums.Length; i++)
         {
-            index += 1;
-            fmin += 1;
-        }
-
-        while (index < nums.Length)
-        {
-            var fcandidate = 0;
-            var candidate = nums[index];
-
-            while (index < nums.Length && nums[index] == candidate)
+            if (nums[i] == prevValue)
             {
-                fcandidate += 1;
-                index += 1;
+                prevFreq++;
             }
+            else
+            {
+                if (prevValue == min)
+                    fmin = prevFreq;          // lock in fmin on first group end
+                else if (prevFreq != fmin)
+                    return [min, prevValue];  // valid pair found
 
-            if (fcandidate != fmin)
-                return [min, candidate];
+                prevValue = nums[i];
+                prevFreq = 1;
+            }
         }
+
+        // check the last group
+        if (prevValue != min && prevFreq != fmin)
+            return [min, prevValue];
 
         return [-1, -1];
     }
