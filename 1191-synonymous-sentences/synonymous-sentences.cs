@@ -4,7 +4,7 @@ public class Solution
     {
         Dictionary<string, int> sizes = new();
         Dictionary<string, string> roots = new();
-        Dictionary<string, List<string>> words = new();
+        Dictionary<string, SortedSet<string>> words = new();
 
         foreach (var synonym in synonyms)
             Union(synonym[0], synonym[1]);
@@ -14,7 +14,7 @@ public class Solution
         var splitted = text.Split();
         Generate(index: 0);
 
-        result.Sort(StringComparer.Ordinal);
+        //result.Sort(StringComparer.Ordinal);
         return result;
 
         void Generate(int index)
@@ -53,7 +53,8 @@ public class Solution
             
             roots[x] = x;
             sizes[x] = 1;
-            words[x] = new([x]);
+            words[x] = new(StringComparer.Ordinal);
+            words[x].Add(x);
             return x;
         }
 
@@ -68,7 +69,7 @@ public class Solution
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
             
-            words[root1].AddRange(words[root2]);
+            words[root1].UnionWith(words[root2]);
             sizes[root1] += sizes[root2];
             roots[root2] = root1;            
             return true;
