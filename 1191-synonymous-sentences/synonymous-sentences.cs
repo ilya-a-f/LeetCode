@@ -4,31 +4,32 @@ public class Solution
         IList<IList<string>> synonyms,
         string text)
     {
-        var buffer = new List<string>();
-        var result = new List<string>();
-        var roots = new Dictionary<string, string>();
         var words = new Dictionary<string, List<string>>();
+        var roots = new Dictionary<string, string>();
 
         foreach (var synonym in synonyms)
             Union(synonym[0], synonym[1]);
 
-        var groups = Array.ConvertAll(text.Split(), GetSynonymGroup);
+        foreach (var kv in words)
+            kv.Value.Sort(StringComparer.Ordinal);
 
+        var buffer = new List<string>();
+        var result = new List<string>();
+        var split = text.Split();
         Generate(index: 0);
         return result;
 
-        List<string> GetSynonymGroup(string synonym) =>
-            [..words[Find(synonym)].Order(StringComparer.Ordinal)];
-
         void Generate(int index)
         {
-            if (index == groups.Length)
+            if (index == split.Length)
             {
                 result.Add(string.Join(' ', buffer));
                 return;
             }
 
-            foreach (var word in groups[index])
+            var root = Find(split[index]);
+
+            foreach (var word in words[root])
             {
                 buffer.Add(word);
                 Generate(index + 1);
