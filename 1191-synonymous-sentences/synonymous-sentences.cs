@@ -3,7 +3,9 @@ using static System.StringComparer;
 
 public class Solution
 {
-    public IList<string> GenerateSentences(IList<IList<string>> synonyms, string text)
+    public IList<string> GenerateSentences(
+        IList<IList<string>> synonyms,
+        string text)
     {
         Dictionary<string, StringSet> words = new();
         Dictionary<string, string> roots = new();
