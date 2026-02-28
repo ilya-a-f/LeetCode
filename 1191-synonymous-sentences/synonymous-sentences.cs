@@ -5,38 +5,34 @@ public class Solution
         string text)
     {
         var uf = new UnionFind();
-        var buffer = new List<string>();
-        var result = new List<string>();
-        var groups = new List<List<string>>();
+        var split = text.Split();
+        var count = split.Length;
 
         foreach (var synonym in synonyms)
-        {
             uf.Union(synonym[0], synonym[1]);
-        }
 
-        foreach (var word in text.Split())
-        {
-            var group = uf.GetComponent(word);
-            group.Sort(StringComparer.Ordinal);
-            groups.Add(group);
-        }
+        foreach (var w in uf.words)
+            w.Value.Sort(StringComparer.Ordinal);
 
+        var buffer = new string[count];
+        var result = new List<string>();
         Generate(index: 0);
         return result;
 
         void Generate(int index)
         {
-            if (index == groups.Count)
+            if (index == buffer.Length)
             {
                 result.Add(string.Join(' ', buffer));
                 return;
             }
 
-            foreach (var word in groups[index])
+            var root = uf.Find(split[index]);
+
+            foreach (var word in uf.words[root])
             {
-                buffer.Add(word);
+                buffer[index] = word;
                 Generate(index + 1);
-                buffer.RemoveAt(buffer.Count - 1);
             }
         }
     }
@@ -44,15 +40,9 @@ public class Solution
 
 public class UnionFind
 {
-    Dictionary<string, string> roots = new();
+    public Dictionary<string, string> roots = new();
 
-    Dictionary<string, List<string>> words = new();
-
-    public List<string> GetComponent(string x)
-    {
-        var root = Find(x);
-        return new(words[root]);
-    }
+    public Dictionary<string, List<string>> words = new();
 
     public string Find(string x)
     {
