@@ -7,30 +7,31 @@ public class Solution
         string text)
     {
         var uf = new UnionFind();
-        var split = text.Split();
         var buffer = new List<string>();
         var result = new List<string>();
 
         foreach (var synonym in synonyms)
             uf.Union(synonym[0], synonym[1]);
 
-        foreach (var word in split)
-            uf.GetComponent(word).Sort(Ordinal);
+        var groups = Array.ConvertAll(text.Split(), word =>
+        {
+            var component = uf.GetComponent(word).ToList();
+            component.Sort(StringComparer.Ordinal);
+            return component;
+        });
 
         Generate(index: 0);
         return result;
 
         void Generate(int index)
         {
-            if (index == split.Length)
+            if (index == groups.Length)
             {
                 result.Add(string.Join(' ', buffer));
                 return;
             }
 
-            var component = uf.GetComponent(split[index]);
-
-            foreach (var word in component)
+            foreach (var word in groups[index])
             {
                 buffer.Add(word);
                 Generate(index + 1);
@@ -46,10 +47,10 @@ public class UnionFind
 
     Dictionary<string, List<string>> words = new();
 
-    public List<string> GetComponent(string x)
+    public IReadOnlyList<string> GetComponent(string x)
     {
         var root = Find(x);
-        return words[root];
+        return words[root].AsReadOnly();
     }
 
     public string Find(string x)
