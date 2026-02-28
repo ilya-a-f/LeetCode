@@ -11,7 +11,7 @@ public class Solution
         
         var buffer = new List<string>();
         var result = new List<string>();
-        var splitted = text.Split();
+        var split = text.Split();
         Generate(index: 0);
 
         //result.Sort(StringComparer.Ordinal);
@@ -19,16 +19,17 @@ public class Solution
 
         void Generate(int index)
         {
-            if (index == splitted.Length)
+            if (index == split.Length)
             {
                 result.Add(string.Join(' ', buffer));
                 return;
             }
 
-            var root = Find(splitted[index]);            
-            foreach (var synonym in words[root])
+            var root = Find(split[index]);
+
+            foreach (var word in words[root])
             {
-                buffer.Add(synonym);
+                buffer.Add(word);
                 Generate(index + 1);
                 buffer.RemoveAt(buffer.Count - 1);
             }
