@@ -51,7 +51,7 @@ public class UnionFind
     public IReadOnlyList<string> GetComponent(string x)
     {
         var root = Find(x);
-        return words[root].AsReadOnly();
+        return words[root];
     }
 
     public string Find(string x)
