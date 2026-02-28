@@ -13,23 +13,23 @@ public class Solution
         foreach (var synonym in synonyms)
             Union(synonym[0], synonym[1]);
 
+        var groups = Array.ConvertAll(text.Split(),
+            word => words[Find(word)].ToList());
+
         var buffer = new List<string>();
         var result = new List<string>();
-        var split = text.Split();
         Generate(index: 0);
         return result;
 
         void Generate(int index)
         {
-            if (index == split.Length)
+            if (index == groups.Length)
             {
                 result.Add(string.Join(' ', buffer));
                 return;
             }
 
-            var root = Find(split[index]);
-
-            foreach (var word in words[root])
+            foreach (var word in groups[index])
             {
                 buffer.Add(word);
                 Generate(index + 1);
