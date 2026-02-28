@@ -37,17 +37,13 @@ public class Solution
 
         string Find(string x)
         {
-            if (roots.TryGetValue(x, out var root))
+            if (!roots.ContainsKey(x))
             {
-                if (root == x)
-                    return x;
-
-                return roots[x] = Find(root);
+                words[x] = new(Ordinal) { x };
+                roots[x] = x;
             }
 
-            words[x] = new(Ordinal) { x };
-            roots[x] = x;
-            return x;
+            return roots[x] == x ? x : roots[x] = Find(roots[x]);
         }
 
         bool Union(string x1, string x2)
