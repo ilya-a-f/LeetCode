@@ -13,7 +13,8 @@ public class Solution
 
         for (var i = min + 1; i <= 100; i++)
         {
-            if (freq[i] != 0 && freq[i] != freq[min])
+            if (freq[i] != 0 &&
+                freq[i] != freq[min])
                 return [min, i];
         }
 
