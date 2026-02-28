@@ -24,9 +24,9 @@ public class Solution
 
             var component = uf.GetComponent(split[index]);
 
-            foreach (var word in component)
+            foreach (var synonym in component)
             {
-                buffer.Add(word);
+                buffer.Add(synonym);
                 Generate(index + 1);
                 buffer.RemoveAt(buffer.Count - 1);
             }
@@ -37,7 +37,6 @@ public class Solution
 public class UnionFind
 {
     Dictionary<string, string> roots = new();
-
     Dictionary<string, SortedSet<string>> words = new();
 
     public IEnumerable<string> GetComponent(string x)
