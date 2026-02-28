@@ -5,16 +5,11 @@ public class Solution
         string text)
     {
         var uf = new UnionFind();
-        var split = text.Split();
-        var count = split.Length;
-
         foreach (var synonym in synonyms)
             uf.Union(synonym[0], synonym[1]);
 
-        foreach (var w in uf.words)
-            w.Value.Sort(StringComparer.Ordinal);
-
-        var buffer = new string[count];
+        var split = text.Split();
+        var buffer = new string[split.Length];
         var result = new List<string>();
         Generate(index: 0);
         return result;
@@ -27,9 +22,7 @@ public class Solution
                 return;
             }
 
-            var root = uf.Find(split[index]);
-
-            foreach (var word in uf.words[root])
+            foreach (var word in uf.GetComponent(split[index]))
             {
                 buffer[index] = word;
                 Generate(index + 1);
@@ -40,15 +33,21 @@ public class Solution
 
 public class UnionFind
 {
-    public Dictionary<string, string> roots = new();
+    Dictionary<string, string> roots = new();
 
-    public Dictionary<string, List<string>> words = new();
+    Dictionary<string, SortedSet<string>> words = new();
+
+    public IEnumerable<string> GetComponent(string x)
+    {
+        var root = Find(x);
+        return words[root];
+    }
 
     public string Find(string x)
     {
         if (!roots.TryGetValue(x, out var root))
         {
-            words[x] = new() { x };
+            words[x] = new(StringComparer.Ordinal) { x };
             roots[x] = root = x;
         }
 
@@ -66,7 +65,7 @@ public class UnionFind
         if (words[root1].Count < words[root2].Count)
             (root1, root2) = (root2, root1);
 
-        words[root1].AddRange(words[root2]);
+        words[root1].UnionWith(words[root2]);
         roots[root2] = root1;
         words.Remove(root2);
         return true;
