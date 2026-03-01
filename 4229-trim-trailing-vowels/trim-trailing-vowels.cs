@@ -7,11 +7,11 @@ public class Solution
 
     public unsafe string TrimTrailingVowels(string s)
     {
-        var length = s.Length;
-        while (length > 0 && IsVowel(s[length - 1]))
-            length -= 1;
+        var span = s.AsSpan();
 
-        var span = s.AsSpan(..length);
+        while (!span.IsEmpty && IsVowel(span[^1]))
+            span = span[..^1];
+
         return new string(span);
     }
 }
