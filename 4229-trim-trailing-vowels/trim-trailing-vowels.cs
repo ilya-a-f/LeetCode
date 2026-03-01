@@ -5,7 +5,7 @@ public class Solution
 
     static bool IsVowel(char c) => (1 << c & vowels) != 0;
 
-    public unsafe string TrimTrailingVowels(string s)
+    public string TrimTrailingVowels(string s)
     {
         var span = s.AsSpan();
 
