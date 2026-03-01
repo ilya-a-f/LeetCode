@@ -56,11 +56,17 @@ public class Solution
             for (var i = 0; i < equations.Count; i++)
             {
                 var value = values[i];
-                var equation = equations[i];
-                dict.TryAdd(equation[0], new());
-                dict.TryAdd(equation[1], new());
-                dict[equation[0]].Add((equation[1], value));
-                dict[equation[1]].Add((equation[0], 1 / value));
+                var a = equations[i][0];
+                var b = equations[i][1];
+
+                if (!dict.TryGetValue(a, out var listA))
+                    dict[a] = listA = new();
+
+                if (!dict.TryGetValue(b, out var listB))
+                    dict[b] = listB = new();
+
+                listA.Add((b, value));
+                listB.Add((a, 1 / value));
             }
 
             return dict;
