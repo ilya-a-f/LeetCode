@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 public class Solution
 {
     public int NumDistinctIslands(int[][] grid)
@@ -20,7 +22,7 @@ public class Solution
             sizes[index] = 1;
             codes[index] = 0;
 
-            unique[0] = unique.GetValueOrDefault(0) + 1;
+            CollectionsMarshal.GetValueRefOrAddDefault(unique, 0, out _)++;
 
             if (i > 0 && grid[i - 1][j] == 1)
                 Union(index - n, index);
@@ -70,7 +72,7 @@ public class Solution
                 root1 / n - root2 / n, code1,
                 root1 % n - root2 % n, code1);
 
-            unique[code] = unique.GetValueOrDefault(code) + 1;
+            CollectionsMarshal.GetValueRefOrAddDefault(unique, code, out _)++;
         }
     }
 }
