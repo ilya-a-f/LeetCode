@@ -1,16 +1,16 @@
 public class Solution
 {
+    static readonly int vowels =
+        1 << 'a' | 1 << 'e' | 1 << 'i' | 1 << 'o' | 1 << 'u';
+
     public unsafe string TrimTrailingVowels(string s)
     {
         var length = s.Length;
 
-        while (length > 0 && IsVowel(s[length - 1]))
+        while (length > 0 && (1 << (s[length - 1]) & vowels) != 0)
             length -= 1;
 
         var span = s.AsSpan(..length);
-        return new string(span);
-
-        static bool IsVowel(char c) =>
-            c == 'a' || c == 'e' || c == 'i' || c == 'o' || c =='u';
+        return new string(span);            
     }
 }
