@@ -69,8 +69,8 @@ public class Solution
                 islands.Remove(code2);
 
             var code = codes[root1] = HashCode.Combine(
-                root1 / n - root2 / n, code1,
-                root1 % n - root2 % n, code2);
+                root1 - root2, code1,
+                root1 - root2, code2);
 
             GetValueRefOrAddDefault(islands, code, out _)++;
         }
