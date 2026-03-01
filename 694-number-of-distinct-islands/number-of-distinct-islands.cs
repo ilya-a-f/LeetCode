@@ -20,8 +20,7 @@ public class Solution
             sizes[index] = 1;
             codes[index] = 0;
 
-            unique.TryAdd(0, 0);
-            unique[0] += 1;
+            unique[0] = unique.GetValueOrDefault(0) + 1;
 
             if (i > 0 && grid[i - 1][j] == 1)
                 Union(index - n, index);
@@ -63,7 +62,7 @@ public class Solution
 
             if (--unique[code1] == 0)
                 unique.Remove(code1);
-            
+
             if (--unique[code2] == 0)
                 unique.Remove(code2);
 
@@ -71,8 +70,7 @@ public class Solution
                 root1 / n - root2 / n, code1,
                 root1 % n - root2 % n, code1);
 
-            unique.TryAdd(code, 0);
-            unique[code] += 1;
+            unique[code] = unique.GetValueOrDefault(code) + 1;
         }
     }
 }
