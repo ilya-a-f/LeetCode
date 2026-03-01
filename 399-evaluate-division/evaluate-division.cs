@@ -8,9 +8,7 @@ public class Solution
         IList<IList<string>> queries)
     {
         var dict = BuildDict();
-        var result = new double[queries.Count];
-
-        return queries.Select(FindAnswer).ToArray();
+        return [..queries.Select(FindAnswer)];
 
         double FindAnswer(IList<string> query)
         {
