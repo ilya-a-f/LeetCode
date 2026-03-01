@@ -1,5 +1,4 @@
 public class Solution
 {
-    public int MinPartitions(string n) =>
-        (int)n.Max(char.GetNumericValue);
+    public int MinPartitions(string n) => n.Max() - '0';
 }
