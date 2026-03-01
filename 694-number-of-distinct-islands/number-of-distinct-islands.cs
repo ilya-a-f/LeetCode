@@ -47,7 +47,7 @@ public class Solution
             if (root1 == root2)
                 return;
 
-            if (sizes[root1] <= sizes[root2])
+            if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
 
             CalculateHashCodes(root1, root2);
