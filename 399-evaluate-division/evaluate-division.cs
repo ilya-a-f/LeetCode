@@ -27,6 +27,7 @@ public class Solution
             {
                 var (curr, answer) = queue.Dequeue();
                 dict[source].TryAdd(curr, answer);
+                dict[curr].TryAdd(source, 1 / answer);
 
                 if (curr == target)
                     return answer;
