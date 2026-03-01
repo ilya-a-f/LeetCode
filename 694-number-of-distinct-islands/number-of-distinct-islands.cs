@@ -1,5 +1,3 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class Solution
 {
     public int NumDistinctIslands(int[][] grid)
@@ -32,7 +30,7 @@ public class Solution
         }
 
         return islands.Count;
- 
+
         int Find(int x)
         {
             if (roots[x] != x)
@@ -48,8 +46,8 @@ public class Solution
 
             if (root1 == root2)
                 return;
-  
-            if (sizes[root1] < sizes[root2])
+
+            if (sizes[root1] <= sizes[root2])
                 (root1, root2) = (root2, root1);
 
             CalculateHashCodes(root1, root2);
