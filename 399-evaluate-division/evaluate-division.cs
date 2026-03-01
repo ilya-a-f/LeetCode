@@ -1,5 +1,7 @@
 public class Solution
 {
+    const double NotDetermined = -1.0;
+
     public double[] CalcEquation(
         IList<IList<string>> equations,
         double[] values,
@@ -22,30 +24,36 @@ public class Solution
         {
             var c = queries[i][0];
             var d = queries[i][1];
-            result[i] = FindAnswer(null, c, c, d, 1) ?? -1;
+
+            if (!dict.ContainsKey(c))
+                result[i] = NotDetermined;
+            else
+                result[i] = FindAnswer(c, d) ?? NotDetermined;
         }
 
         return result;
 
-        double? FindAnswer(string prev, string curr, string source, string target, double value)
+        double? FindAnswer(string source, string target)
         {
-            if (!dict.TryGetValue(curr, out var list))
-                return null;
+            var queue = new Queue<(string, double)>();
+            var visisted = new HashSet<string>();
+            queue.Enqueue((source, 1));
+            visisted.Add(source);
 
-            if (curr == target)
-                return value;
-
-            if (curr == source && prev != null)
-                return null;
-            
-            foreach (var next in list)
+            while (queue.Count > 0)
             {
-                if (next.Item1 == prev)
-                    continue;
-                
-                var answer = FindAnswer(curr, next.Item1, source, target, value * next.Item2);
-                if (answer != null)
+                var (curr, answer) = queue.Dequeue();
+                if (curr == target)
                     return answer;
+
+                if (!dict.TryGetValue(curr, out var list))
+                    return null;
+
+                foreach (var (next, value) in list)
+                {
+                    if (visisted.Add(next))
+                        queue.Enqueue((next, answer * value));
+                }
             }
 
             return null;
