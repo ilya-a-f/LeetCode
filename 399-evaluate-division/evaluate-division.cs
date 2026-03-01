@@ -18,12 +18,12 @@ public class Solution
             if (!dict.ContainsKey(c) || !dict.ContainsKey(d))
                 result[i] = NotDetermined;
             else
-                result[i] = FindAnswer(c, d) ?? NotDetermined;
+                result[i] = FindAnswer(c, d);
         }
 
         return result;
 
-        double? FindAnswer(string source, string target)
+        double FindAnswer(string source, string target)
         {
             var queue = new Queue<(string, double)>();
             var visisted = new HashSet<string>();
@@ -37,7 +37,7 @@ public class Solution
                     return answer;
 
                 if (!dict.TryGetValue(curr, out var list))
-                    return null;
+                    return NotDetermined;
 
                 foreach (var (next, value) in list)
                 {
@@ -46,7 +46,7 @@ public class Solution
                 }
             }
 
-            return null;
+            return NotDetermined;
         }
 
         Dictionary<string, List<(string, double)>> BuildDict()
