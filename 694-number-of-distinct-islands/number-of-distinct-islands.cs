@@ -70,7 +70,7 @@ public class Solution
 
             var code = codes[root1] = HashCode.Combine(
                 root1 / n - root2 / n, code1,
-                root1 % n - root2 % n, code1);
+                root1 % n - root2 % n, code2);
 
             CollectionsMarshal.GetValueRefOrAddDefault(unique, code, out _)++;
         }
