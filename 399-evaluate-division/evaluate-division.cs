@@ -31,8 +31,8 @@ public class Solution
             while (queue.Count > 0)
             {
                 var (curr, answer) = queue.Dequeue();
-                dict[source].TryAdd(curr, answer);
-                dict[curr].TryAdd(source, 1 / answer);
+                //dict[source].TryAdd(curr, answer);
+                //dict[curr].TryAdd(source, 1 / answer);
 
                 if (curr == target)
                     return answer;
