@@ -26,6 +26,8 @@ public class Solution
             while (queue.Count > 0)
             {
                 var (curr, answer) = queue.Dequeue();
+                dict[source].TryAdd(curr, answer);
+
                 if (curr == target)
                     return answer;
 
@@ -39,9 +41,9 @@ public class Solution
             return NotDetermined;
         }
 
-        Dictionary<string, List<(string, double)>> GetAdjacencyDictionary()
+        Dictionary<string, Dictionary<string, double>> GetAdjacencyDictionary()
         {
-            var dict = new Dictionary<string, List<(string, double)>>();
+            var dict = new Dictionary<string, Dictionary<string, double>>();
 
             for (var i = 0; i < equations.Count; i++)
             {
@@ -55,8 +57,8 @@ public class Solution
                 if (!dict.TryGetValue(b, out var listB))
                     dict[b] = listB = new();
 
-                listA.Add((b, value));
-                listB.Add((a, 1 / value));
+                listA.Add(b, value);
+                listB.Add(a, 1 / value);
             }
 
             return dict;
