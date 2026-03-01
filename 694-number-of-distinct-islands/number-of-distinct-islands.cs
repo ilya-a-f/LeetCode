@@ -7,7 +7,7 @@ public class Solution
         var roots = new int[m * n];
         var sizes = new int[m * n];
         var codes = new int[m * n];
-        //var unique = new Dictionary<int, int>();
+        var unique = new Dictionary<int, int>();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -20,6 +20,9 @@ public class Solution
             sizes[index] = 1;
             codes[index] = 0;
 
+            unique.TryAdd(0, 0);
+            unique[0] += 1;
+
             if (i > 0 && grid[i - 1][j] == 1)
                 Union(index - n, index);
 
@@ -27,19 +30,7 @@ public class Solution
                 Union(index - 1, index);
         }
 
-        var set = new HashSet<int>();
-        for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
-        {
-            if (grid[i][j] == 0)
-                continue;
-
-            var index = i * n + j;
-            if (Find(index) == index)
-                set.Add(codes[index]);
-        }
-
-        return set.Count;
+        return unique.Count;
  
         int Find(int x)
         {
@@ -60,14 +51,28 @@ public class Solution
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
 
+            AdjustHashCodes(root1, root2);
             sizes[root1] += sizes[root2];
             roots[root2] = root1;
+        }
 
-            codes[root1] = HashCode.Combine(
-                root1 / n - root2 / n,
-                root1 % n - root2 % n,
-                codes[root1],
-                codes[root2]);
+        void AdjustHashCodes(int root1, int root2)
+        {
+            var code1 = codes[root1];
+            var code2 = codes[root2];
+
+            if (--unique[code1] == 0)
+                unique.Remove(code1);
+            
+            if (--unique[code2] == 0)
+                unique.Remove(code2);
+
+            var code = codes[root1] = HashCode.Combine(
+                root1 / n - root2 / n, code1,
+                root1 % n - root2 % n, code1);
+
+            unique.TryAdd(code, 0);
+            unique[code] += 1;
         }
     }
 }
