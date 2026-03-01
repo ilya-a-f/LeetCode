@@ -22,7 +22,7 @@ public class Solution
             sizes[index] = 1;
             codes[index] = 0;
 
-            GetValueRefOrAddDefault(islands, 0, out _)++;
+            GetValueRefOrAddDefault(islands, 0, out _) += 1;
 
             if (i > 0 && grid[i - 1][j] == 1)
                 Union(index - n, index);
@@ -52,12 +52,12 @@ public class Solution
             if (sizes[root1] < sizes[root2])
                 (root1, root2) = (root2, root1);
 
-            AdjustHashCodes(root1, root2);
+            CalculateHashCodes(root1, root2);
             sizes[root1] += sizes[root2];
             roots[root2] = root1;
         }
 
-        void AdjustHashCodes(int root1, int root2)
+        void CalculateHashCodes(int root1, int root2)
         {
             var code1 = codes[root1];
             var code2 = codes[root2];
@@ -71,7 +71,7 @@ public class Solution
             var code = codes[root1] = HashCode.Combine(
                 code1, code2, root1 - root2);
 
-            GetValueRefOrAddDefault(islands, code, out _)++;
+            GetValueRefOrAddDefault(islands, code, out _) += 1;
         }
-    }
+    }
 }
