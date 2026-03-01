@@ -10,17 +10,13 @@ public class Solution
         var dict = BuildDict();
         var result = new double[queries.Count];
 
-        for (var i = 0; i < queries.Count; i++)
-        {
-            var c = queries[i][0];
-            var d = queries[i][1];
-            result[i] = FindAnswer(c, d);
-        }
+        return queries.Select(FindAnswer).ToArray();
 
-        return result;
-
-        double FindAnswer(string source, string target)
+        double FindAnswer(IList<string> query)
         {
+            var source = query[0];
+            var target = query[1];
+
             if (!dict.ContainsKey(source) ||
                 !dict.ContainsKey(target))
                 return NotDetermined;
