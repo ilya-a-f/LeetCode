@@ -14,17 +14,17 @@ public class Solution
         {
             var c = queries[i][0];
             var d = queries[i][1];
-
-            if (!dict.ContainsKey(c) || !dict.ContainsKey(d))
-                result[i] = NotDetermined;
-            else
-                result[i] = FindAnswer(c, d);
+            result[i] = FindAnswer(c, d);
         }
 
         return result;
 
         double FindAnswer(string source, string target)
         {
+            if (!dict.ContainsKey(source) ||
+                !dict.ContainsKey(target))
+                return NotDetermined;
+
             var queue = new Queue<(string, double)>();
             var visisted = new HashSet<string>();
             queue.Enqueue((source, 1));
