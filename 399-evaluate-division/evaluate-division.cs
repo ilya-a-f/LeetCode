@@ -7,12 +7,7 @@ public class Solution
         IList<IList<string>> queries)
     {
         var dict = GetAdjacencyDictionary();
-        var result = new double[queries.Count];
-
-        for (var i = 0; i < result.Length; i++)
-            result[i] = Evaluate(queries[i]);
-
-        return result;
+        return [..queries.Select(Evaluate)];
 
         double Evaluate(IList<string> query)
         {
@@ -31,9 +26,8 @@ public class Solution
             while (queue.Count > 0)
             {
                 var (curr, answer) = queue.Dequeue();
-
-                dict[source].TryAdd(curr, answer);
                 dict[curr].TryAdd(source, 1 / answer);
+                dict[source].TryAdd(curr, answer);
 
                 if (curr == target)
                     return answer;
