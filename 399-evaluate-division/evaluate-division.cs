@@ -7,10 +7,10 @@ public class Solution
         double[] values,
         IList<IList<string>> queries)
     {
-        var dict = BuildDict();
-        return [..queries.Select(FindAnswer)];
+        var dict = GetAdjacencyDictionary();
+        return [..queries.Select(Evaluate)];
 
-        double FindAnswer(IList<string> query)
+        double Evaluate(IList<string> query)
         {
             var source = query[0];
             var target = query[1];
@@ -43,7 +43,7 @@ public class Solution
             return NotDetermined;
         }
 
-        Dictionary<string, List<(string, double)>> BuildDict()
+        Dictionary<string, List<(string, double)>> GetAdjacencyDictionary()
         {
             var dict = new Dictionary<string, List<(string, double)>>();
 
