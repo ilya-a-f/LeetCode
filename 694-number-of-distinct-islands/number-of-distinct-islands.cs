@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+using static System.Runtime.InteropServices.CollectionsMarshal;
 
 public class Solution
 {
@@ -9,7 +9,7 @@ public class Solution
         var roots = new int[m * n];
         var sizes = new int[m * n];
         var codes = new int[m * n];
-        var unique = new Dictionary<int, int>();
+        var islands = new Dictionary<int, int>();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -22,7 +22,7 @@ public class Solution
             sizes[index] = 1;
             codes[index] = 0;
 
-            CollectionsMarshal.GetValueRefOrAddDefault(unique, 0, out _)++;
+            GetValueRefOrAddDefault(islands, 0, out _)++;
 
             if (i > 0 && grid[i - 1][j] == 1)
                 Union(index - n, index);
@@ -31,7 +31,7 @@ public class Solution
                 Union(index - 1, index);
         }
 
-        return unique.Count;
+        return islands.Count;
  
         int Find(int x)
         {
@@ -62,17 +62,17 @@ public class Solution
             var code1 = codes[root1];
             var code2 = codes[root2];
 
-            if (--unique[code1] == 0)
-                unique.Remove(code1);
+            if (--islands[code1] == 0)
+                islands.Remove(code1);
 
-            if (--unique[code2] == 0)
-                unique.Remove(code2);
+            if (--islands[code2] == 0)
+                islands.Remove(code2);
 
             var code = codes[root1] = HashCode.Combine(
                 root1 / n - root2 / n, code1,
                 root1 % n - root2 % n, code2);
 
-            CollectionsMarshal.GetValueRefOrAddDefault(unique, code, out _)++;
+            GetValueRefOrAddDefault(islands, code, out _)++;
         }
     }
 }
