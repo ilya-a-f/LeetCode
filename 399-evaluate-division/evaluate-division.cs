@@ -3,8 +3,7 @@ public class Solution
     const double NotDetermined = -1.0;
 
     public double[] CalcEquation(
-        IList<IList<string>> equations,
-        double[] values,
+        IList<IList<string>> equations, double[] values,
         IList<IList<string>> queries)
     {
         var dict = GetAdjacencyDictionary();
@@ -30,10 +29,7 @@ public class Solution
                 if (curr == target)
                     return answer;
 
-                if (!dict.TryGetValue(curr, out var list))
-                    return NotDetermined;
-
-                foreach (var (next, value) in list)
+                foreach (var (next, value) in dict[curr])
                 {
                     if (visisted.Add(next))
                         queue.Enqueue((next, answer * value));
