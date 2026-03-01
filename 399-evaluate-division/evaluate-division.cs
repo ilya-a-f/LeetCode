@@ -7,7 +7,12 @@ public class Solution
         IList<IList<string>> queries)
     {
         var dict = GetAdjacencyDictionary();
-        return [..queries.Select(Evaluate)];
+        var result = new double[queries.Count];
+
+        for (var i = 0; i < result.Length; i++)
+            result[i] = Evaluate(queries[i]);
+
+        return result;
 
         double Evaluate(IList<string> query)
         {
