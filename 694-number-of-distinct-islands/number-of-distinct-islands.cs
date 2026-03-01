@@ -21,7 +21,7 @@ public class Solution
             roots[index] = index;
             sizes[index] = 1;
 
-            var code = codes[index] = int.MinValue;
+            var code = codes[index] = 0;
             islands[code] = islands.GetValueOrDefault(code) + 1;
 
             if (i > 0 && grid[i - 1][j] == Land)
