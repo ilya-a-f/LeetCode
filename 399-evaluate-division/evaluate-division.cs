@@ -7,19 +7,9 @@ public class Solution
         double[] values,
         IList<IList<string>> queries)
     {
-        var dict = new Dictionary<string, List<(string, double)>>();
-
-        for (var i = 0; i < equations.Count; i++)
-        {
-            var value = values[i];
-            var equation = equations[i];
-            dict.TryAdd(equation[0], new());
-            dict.TryAdd(equation[1], new());
-            dict[equation[0]].Add((equation[1], value));
-            dict[equation[1]].Add((equation[0], 1 / value));
-        }
-
+        var dict = BuildDict();
         var result = new double[queries.Count];
+
         for (var i = 0; i < queries.Count; i++)
         {
             var c = queries[i][0];
@@ -57,6 +47,23 @@ public class Solution
             }
 
             return null;
+        }
+
+        Dictionary<string, List<(string, double)>> BuildDict()
+        {
+            var dict = new Dictionary<string, List<(string, double)>>();
+
+            for (var i = 0; i < equations.Count; i++)
+            {
+                var value = values[i];
+                var equation = equations[i];
+                dict.TryAdd(equation[0], new());
+                dict.TryAdd(equation[1], new());
+                dict[equation[0]].Add((equation[1], value));
+                dict[equation[1]].Add((equation[0], 1 / value));
+            }
+
+            return dict;
         }
     }
 }
