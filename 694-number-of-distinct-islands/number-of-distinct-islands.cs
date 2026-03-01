@@ -1,5 +1,7 @@
 public class Solution
 {
+    const int Land = 1;
+
     public int NumDistinctIslands(int[][] grid)
     {
         var m = grid.Length;
@@ -7,12 +9,12 @@ public class Solution
         var roots = new int[m * n];
         var sizes = new int[m * n];
         var codes = new int[m * n];
-        var islands = new Dictionary<int, int>();
+        var islands = new Dictionary<int, int>(); // hash -> count
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            if (grid[i][j] == 0)
+            if (grid[i][j] != Land)
                 continue;
 
             var index = i * n + j;
@@ -22,10 +24,10 @@ public class Solution
             var code = codes[index] = int.MinValue;
             islands[code] = islands.GetValueOrDefault(code) + 1;
 
-            if (i > 0 && grid[i - 1][j] == 1)
+            if (i > 0 && grid[i - 1][j] == Land)
                 Union(index - n, index);
 
-            if (j > 0 && grid[i][j - 1] == 1)
+            if (j > 0 && grid[i][j - 1] == Land)
                 Union(index - 1, index);
         }
 
