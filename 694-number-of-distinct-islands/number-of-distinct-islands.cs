@@ -5,6 +5,7 @@ public class Solution
         var m = grid.Length;
         var n = grid[0].Length;
         var uf = new UnionFind(m * n);
+        var dict = new Dictionary<int, HashCode>();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -21,8 +22,6 @@ public class Solution
                 uf.Union(index, index - 1);   
         }
 
-        var dict = new Dictionary<int, string>();
-
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
@@ -32,19 +31,15 @@ public class Solution
             var index = i * n + j;
             var root = uf.Find(index);
 
-            if (!dict.TryGetValue(root, out var hash))
-                dict[root] = hash = string.Empty;
-
-            var dx = index / n - root / n;
-            var dy = index % n - root % n;
-
-            dict[root] = hash + $"|{dx},{dy}|";
+            var hash = dict.GetValueOrDefault(root);
+            hash.Add(index / n - root / n);
+            hash.Add(index % n - root % n);
+            dict[root] = hash;
         }
 
-        var distinct = new HashSet<string>();
-
+        var distinct = new HashSet<int>();
         foreach (var kv in dict)
-            distinct.Add(kv.Value);
+            distinct.Add(kv.Value.ToHashCode());
 
         return distinct.Count;
     }
