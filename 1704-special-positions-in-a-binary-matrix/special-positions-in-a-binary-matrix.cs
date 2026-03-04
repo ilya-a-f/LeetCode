@@ -19,7 +19,7 @@ public class Solution
             if (mat[i][j] == 1 &&
                 rows[i] == 1 &&
                 cols[j] == 1)
-                result += 1;            
+                result += 1;
         }
 
         return result;
