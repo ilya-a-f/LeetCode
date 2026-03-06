@@ -2,21 +2,17 @@ public class Solution
 {
     public int LevelMedian(TreeNode root, int level)
     {
-        var queue = new Queue<TreeNode>();
-        queue.Enqueue(root);
+        var queue = new Queue<TreeNode>([root]);
 
         while (queue.Any())
         {
             if (level-- == 0)
             {
                 var nodes = queue.OrderBy(n => n.val).ToList();
-                var middle = nodes.Count / 2;
-                return nodes[middle].val;
+                return nodes[nodes.Count / 2].val;
             }
 
-            var count = queue.Count;
-
-            while (count --> 0)
+            for (var count = queue.Count; count > 0; count--)
             {
                 var node = queue.Dequeue();
 
