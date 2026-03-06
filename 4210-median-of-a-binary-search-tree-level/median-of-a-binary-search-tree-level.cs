@@ -4,15 +4,11 @@ public class Solution
     {
         var queue = new Queue<TreeNode>([root]);
 
-        while (queue.Any())
+        while (queue.Any() && level --> 0)
         {
-            if (level-- == 0)
-            {
-                var nodes = queue.OrderBy(n => n.val).ToList();
-                return nodes[nodes.Count / 2].val;
-            }
+            var count = queue.Count;
 
-            for (var count = queue.Count; count > 0; count--)
+            while (count --> 0)
             {
                 var node = queue.Dequeue();
 
@@ -24,6 +20,9 @@ public class Solution
             }
         }
 
-        return -1;
+        var index = queue.Count / 2;
+        var nodes = queue.OrderBy(n => n.val).ToList();
+        var median = nodes.ElementAtOrDefault(index);
+        return median?.val ?? -1;
     }
 }
