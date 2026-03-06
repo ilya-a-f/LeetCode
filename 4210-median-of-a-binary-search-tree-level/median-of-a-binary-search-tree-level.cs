@@ -20,9 +20,9 @@ public class Solution
             }
         }
 
-        var index = queue.Count / 2;
-        var nodes = queue.ToList();
-        var median = nodes.ElementAtOrDefault(index);
+        var half = queue.Count / 2;
+        var nodes = queue.ToArray();
+        var median = nodes.ElementAtOrDefault(half);
         return median?.val ?? -1;
     }
 }
