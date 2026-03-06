@@ -20,9 +20,12 @@ public class Solution
             }
         }
 
-        var half = queue.Count / 2;
-        var nodes = queue.ToArray();
-        var median = nodes.ElementAtOrDefault(half);
-        return median?.val ?? -1;
+        if (!queue.Any())
+            return -1;
+
+        for (var i = queue.Count / 2; i > 0; i--)
+            queue.Dequeue();
+
+        return queue.Peek().val;
     }
 }
