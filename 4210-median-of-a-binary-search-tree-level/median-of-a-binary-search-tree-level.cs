@@ -21,7 +21,7 @@ public class Solution
         }
 
         var index = queue.Count / 2;
-        var nodes = queue.OrderBy(n => n.val).ToList();
+        var nodes = queue.ToList();
         var median = nodes.ElementAtOrDefault(index);
         return median?.val ?? -1;
     }
