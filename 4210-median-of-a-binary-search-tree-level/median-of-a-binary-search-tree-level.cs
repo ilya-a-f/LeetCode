@@ -14,7 +14,7 @@ public class Solution
 
                 if (node.left != null)
                     queue.Enqueue(node.left);
-                
+
                 if (node.right != null)
                     queue.Enqueue(node.right);
             }
