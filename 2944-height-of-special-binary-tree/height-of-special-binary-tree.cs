@@ -14,17 +14,14 @@ public class Solution
             {
                 var node = queue.Dequeue();
 
-                if (node.left != null && !IsLeaf(node.left))
+                if (node.left != null && node.left.right != node)
                     queue.Enqueue(node.left);
 
-                if (node.right != null && !IsLeaf(node.right))
+                if (node.right != null && node.right.left != node)
                     queue.Enqueue(node.right);
             }
         }
 
-        return height;
+        return height - 1;
     }
-
-    private bool IsLeaf(TreeNode node) =>
-        node.left != null && node.left.right == node;
 }
