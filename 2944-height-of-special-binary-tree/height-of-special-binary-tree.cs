@@ -5,10 +5,8 @@ public class Solution
         var height = 0;
         var queue = new Queue<TreeNode>([root]);
 
-        while (queue.Any())
+        while (queue.Count > 0)
         {
-            height += 1;
-
             for (var i = queue.Count; i > 0; i--)
             {
                 var node = queue.Dequeue();
@@ -21,8 +19,10 @@ public class Solution
                     node.right.left != node)
                     queue.Enqueue(node.right);
             }
+
+            height += queue.Count > 0 ? 1 : 0;
         }
 
-        return height - 1;
+        return height;
     }
 }
