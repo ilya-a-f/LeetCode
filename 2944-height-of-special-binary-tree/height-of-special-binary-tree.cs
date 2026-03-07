@@ -8,16 +8,17 @@ public class Solution
         while (queue.Any())
         {
             height += 1;
-            var count = queue.Count;
 
-            while (count --> 0)
+            for (var i = queue.Count; i > 0; i--)
             {
                 var node = queue.Dequeue();
 
-                if (node.left != null && node.left.right != node)
+                if (node.left != null &&
+                    node.left.right != node)
                     queue.Enqueue(node.left);
 
-                if (node.right != null && node.right.left != node)
+                if (node.right != null &&
+                    node.right.left != node)
                     queue.Enqueue(node.right);
             }
         }
