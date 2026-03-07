@@ -2,9 +2,8 @@ public class Solution
 {
     public int HeightOfTree(TreeNode root)
     {
-        var leafs = FindLeafs(root);
-        var queue = new Queue<TreeNode>([root]);
         var height = 0;
+        var queue = new Queue<TreeNode>([root]);
 
         while (queue.Any())
         {
@@ -15,12 +14,12 @@ public class Solution
             {
                 var node = queue.Dequeue();
 
-                if (leafs.Contains(node))
+                if (IsLeaf(node))
                     continue;
 
-                if (node.left != null)    
+                if (node.left != null)
                     queue.Enqueue(node.left);
-                
+
                 if (node.right != null)
                     queue.Enqueue(node.right);
             }
@@ -29,24 +28,6 @@ public class Solution
         return height - 1;
     }
 
-    public HashSet<TreeNode> FindLeafs(TreeNode root)
-    {
-        var slow = root;
-        var fast = root;
-
-        do
-        {
-            slow = slow.left ?? slow.right;
-            fast = fast.left ?? fast.right;
-            fast = fast.left ?? fast.right;
-        }
-        while (fast != slow);
-
-        var leafs = new HashSet<TreeNode>();
-
-        while (leafs.Add(fast))
-            fast = fast.left;
-
-        return leafs;
-    }
+    private bool IsLeaf(TreeNode node) =>
+        node.left != null && node.left.right == node;
 }
