@@ -20,7 +20,7 @@ public class Solution
                     queue.Enqueue(node.right);
             }
 
-            height += queue.Count > 0 ? 1 : 0;
+            height += Math.Sign(queue.Count);
         }
 
         return height;
