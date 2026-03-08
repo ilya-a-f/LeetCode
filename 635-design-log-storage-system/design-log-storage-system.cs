@@ -1,8 +1,7 @@
 public class LogSystem
 {
-    static readonly string Format = "yyyy:MM:dd:HH:mm:ss";
-    static readonly string MinDate = DateTime.MinValue.ToString(Format);
-    static readonly string MaxDate = DateTime.MaxValue.ToString(Format);
+    static readonly string Min = "0000:00:00:00:00:00";
+    static readonly string Max = "9999:99:99:99:99:99";
 
     SortedSet<(string Timestamp, int Id)> logs = new();
 
@@ -25,8 +24,8 @@ public class LogSystem
         };
 
         var result = new List<int>();
-        var lower = (start[..i] + MinDate[i..], int.MinValue);
-        var upper = (  end[..i] + MaxDate[i..], int.MaxValue);
+        var lower = (start[..i] + Min[i..], int.MinValue);
+        var upper = (  end[..i] + Max[i..], int.MaxValue);
 
         foreach (var log in logs.GetViewBetween(lower, upper))
             result.Add(log.Id);
