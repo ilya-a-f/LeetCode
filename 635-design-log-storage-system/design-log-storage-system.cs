@@ -55,10 +55,14 @@ public class LogSystem
         return new DateTime(
             i >= 0 ? d.Year   : DateTime.MaxValue.Year,
             i >= 1 ? d.Month  : DateTime.MaxValue.Month,
-            i >= 2 ? d.Day    : DateTime.DaysInMonth(d.Year, d.Month),
+            i >= 2 ? d.Day    : GetMaxDaysInMonth(),
             i >= 3 ? d.Hour   : DateTime.MaxValue.Hour,
             i >= 4 ? d.Minute : DateTime.MaxValue.Minute,
             i >= 5 ? d.Second : DateTime.MaxValue.Second
         );
+
+        int GetMaxDaysInMonth() => i >= 1
+            ? DateTime.DaysInMonth(d.Year, d.Month)
+            : DateTime.MaxValue.Day;
     }
 }
