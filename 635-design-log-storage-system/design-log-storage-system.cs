@@ -1,9 +1,9 @@
 public class LogSystem
 {
-    static readonly string MinTime = "0000:00:00:00:00:00";
-    static readonly string MaxTime = "9999:99:99:99:99:99";
+    const string MinTime = "0000:00:00:00:00:00";
+    const string MaxTime = "9999:99:99:99:99:99";
 
-    SortedSet<(string Timestamp, int Id)> logs = new();
+    SortedSet<(string Time, int Id)> logs = new();
 
     public void Put(int id, string timestamp)
     {
