@@ -1,22 +1,30 @@
-using static System.Globalization.CultureInfo;
-
 public class LogSystem
 {
-    const string format = "yyyy:MM:dd:HH:mm:ss";
     static readonly string[] Granularities =
         ["Year", "Month", "Day", "Hour", "Minute", "Second"];
 
-    SortedSet<DateTime> timestamps = new();
-    Dictionary<DateTime, List<int>> logs = new();
+    // Character prefix lengths per granularity in "yyyy:MM:dd:HH:mm:ss"
+    static readonly int[] PrefixLen = [4, 7, 10, 13, 16, 19];
+
+    // Floor suffixes: set all sub-granularity components to their minimum values
+    static readonly string[] LowerSuffix =
+        [":01:01:00:00:00", ":01:00:00:00", ":00:00:00", ":00:00", ":00", ""];
+
+    // Ceil suffixes: set all sub-granularity components to their maximum values
+    // :31 is safe as the day ceiling — no valid stored timestamp can exceed a real calendar day
+    static readonly string[] UpperSuffix =
+        [":12:31:23:59:59", ":31:23:59:59", ":23:59:59", ":59:59", ":59", ""];
+
+    SortedSet<string> timestamps = new();        // raw strings; zero-padding makes lex order == chrono order
+    Dictionary<string, List<int>> logs = new();  // keyed by raw timestamp string
 
     public void Put(int id, string timestamp)
     {
-        var datetime = DateTime.ParseExact(timestamp, format, InvariantCulture);
+        // Store the raw string directly — the fixed zero-padded format needs no parsing
+        if (!logs.TryGetValue(timestamp, out var list))
+            logs[timestamp] = list = new();
 
-        if (!logs.TryGetValue(datetime, out var list))
-            logs[datetime] = list = new();
-
-        timestamps.Add(datetime);
+        timestamps.Add(timestamp);
         list.Add(id);
     }
 
@@ -32,37 +40,17 @@ public class LogSystem
         return result;
     }
 
-    public DateTime LowerDate(string date, string granularity)
+    public string LowerDate(string date, string granularity)
     {
-        var i = Granularities.IndexOf(granularity);
-        var d = DateTime.ParseExact(date, format, InvariantCulture);
-
-        return new DateTime(
-            i >= 0 ? d.Year   : DateTime.MinValue.Year,
-            i >= 1 ? d.Month  : DateTime.MinValue.Month,
-            i >= 2 ? d.Day    : DateTime.MinValue.Day,
-            i >= 3 ? d.Hour   : DateTime.MinValue.Hour,
-            i >= 4 ? d.Minute : DateTime.MinValue.Minute,
-            i >= 5 ? d.Second : DateTime.MinValue.Second
-        );
+        var i = Array.IndexOf(Granularities, granularity);
+        // Slice the granularity-level prefix, then pad with minimum sub-granularity values
+        return date[..PrefixLen[i]] + LowerSuffix[i];
     }
 
-    public DateTime UpperDate(string date, string granularity)
+    public string UpperDate(string date, string granularity)
     {
-        var i = Granularities.IndexOf(granularity);
-        var d = DateTime.ParseExact(date, format, InvariantCulture);
-
-        return new DateTime(
-            i >= 0 ? d.Year   : DateTime.MaxValue.Year,
-            i >= 1 ? d.Month  : DateTime.MaxValue.Month,
-            i >= 2 ? d.Day    : GetMaxDaysInMonth(i, d),
-            i >= 3 ? d.Hour   : DateTime.MaxValue.Hour,
-            i >= 4 ? d.Minute : DateTime.MaxValue.Minute,
-            i >= 5 ? d.Second : DateTime.MaxValue.Second
-        );
-
-        static int GetMaxDaysInMonth(int i, DateTime d) => i >= 1
-            ? DateTime.DaysInMonth(d.Year, d.Month)
-            : DateTime.MaxValue.Day;
+        var i = Array.IndexOf(Granularities, granularity);
+        // Slice the granularity-level prefix, then pad with maximum sub-granularity values
+        return date[..PrefixLen[i]] + UpperSuffix[i];
     }
 }
