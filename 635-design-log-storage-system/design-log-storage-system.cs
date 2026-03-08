@@ -2,12 +2,12 @@ using static System.Globalization.CultureInfo;
 
 public class LogSystem
 {
-    SortedSet<DateTime> timestamps = new();
-    Dictionary<DateTime, List<int>> logs = new(); 
-
     const string format = "yyyy:MM:dd:HH:mm:ss";
-    static readonly string[] Levels =
+    static readonly string[] Granularities =
         ["Year", "Month", "Day", "Hour", "Minute", "Second"];
+
+    SortedSet<DateTime> timestamps = new();
+    Dictionary<DateTime, List<int>> logs = new();
 
     public void Put(int id, string timestamp)
     {
@@ -24,10 +24,9 @@ public class LogSystem
     {
         var lower = LowerDate(start, granularity);
         var upper = UpperDate(end, granularity);
-        var view = timestamps.GetViewBetween(lower, upper);
         var result = new List<int>();
 
-        foreach (var time in view)
+        foreach (var time in timestamps.GetViewBetween(lower, upper))
             result.AddRange(logs[time]);
 
         return result;
@@ -35,33 +34,31 @@ public class LogSystem
 
     public DateTime LowerDate(string date, string granularity)
     {
-        var dt = DateTime.ParseExact(date, format, InvariantCulture);
-        var lv = Levels.IndexOf(granularity);
+        var i = Granularities.IndexOf(granularity);
+        var d = DateTime.ParseExact(date, format, InvariantCulture);
 
         return new DateTime(
-            lv >= 0 ? dt.Year   : 0,
-            lv >= 1 ? dt.Month  : 1,
-            lv >= 2 ? dt.Day    : 1,
-            lv >= 3 ? dt.Hour   : 0,
-            lv >= 4 ? dt.Minute : 0,
-            lv >= 5 ? dt.Second : 0
+            i >= 0 ? d.Year   : DateTime.MinValue.Year,
+            i >= 1 ? d.Month  : DateTime.MinValue.Month,
+            i >= 2 ? d.Day    : DateTime.MinValue.Day,
+            i >= 3 ? d.Hour   : DateTime.MinValue.Hour,
+            i >= 4 ? d.Minute : DateTime.MinValue.Minute,
+            i >= 5 ? d.Second : DateTime.MinValue.Second
         );
     }
 
     public DateTime UpperDate(string date, string granularity)
     {
-        var dt = DateTime.ParseExact(date, format, InvariantCulture);
-        int lv = Levels.IndexOf(granularity);
-        var month = DateTime.DaysInMonth(dt.Year, dt.Month);
+        var i = Granularities.IndexOf(granularity);
+        var d = DateTime.ParseExact(date, format, InvariantCulture);
 
         return new DateTime(
-            lv >= 0 ? dt.Year   : 9999,
-            lv >= 1 ? dt.Month  : 12,
-            lv >= 2 ? dt.Day    : month,
-            lv >= 3 ? dt.Hour   : 23,
-            lv >= 4 ? dt.Minute : 59,
-            lv >= 5 ? dt.Second : 59
+            i >= 0 ? d.Year   : DateTime.MaxValue.Year,
+            i >= 1 ? d.Month  : DateTime.MaxValue.Month,
+            i >= 2 ? d.Day    : DateTime.DaysInMonth(d.Year, d.Month),
+            i >= 3 ? d.Hour   : DateTime.MaxValue.Hour,
+            i >= 4 ? d.Minute : DateTime.MaxValue.Minute,
+            i >= 5 ? d.Second : DateTime.MaxValue.Second
         );
     }
-
 }
