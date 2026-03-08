@@ -20,7 +20,6 @@ public class LogSystem
             "Hour"   => 13,
             "Minute" => 16,
             "Second" => 19,
-                   _ =>  0,
         };
 
         var result = new List<int>();
