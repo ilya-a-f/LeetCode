@@ -19,9 +19,11 @@ public class LogSystem
     public void Put(int id, string timestamp)
     {
         if (!logs.TryGetValue(timestamp, out var list))
+        {
             logs[timestamp] = list = new();
+            timestamps.Add(timestamp);
+        }
 
-        timestamps.Add(timestamp);
         list.Add(id);
     }
 
