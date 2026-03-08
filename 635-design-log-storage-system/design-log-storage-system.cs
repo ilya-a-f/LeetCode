@@ -4,18 +4,18 @@ public class LogSystem
     static readonly string MinDate = DateTime.MinValue.ToString(Format);
     static readonly string MaxDate = DateTime.MaxValue.ToString(Format);
 
-    SortedSet<string> timestamps = new(StringComparer.Ordinal);
     Dictionary<string, List<int>> logs = new(StringComparer.Ordinal);
+    SortedSet<string> timestamps = new(StringComparer.Ordinal);
 
     public void Put(int id, string timestamp)
     {
-        if (!logs.TryGetValue(timestamp, out var list))
+        if (!logs.TryGetValue(timestamp, out var ids))
         {
-            logs[timestamp] = list = new();
+            logs[timestamp] = ids = new();
             timestamps.Add(timestamp);
         }
 
-        list.Add(id);
+        ids.Add(id);
     }
 
     public IList<int> Retrieve(string start, string end, string granularity)
