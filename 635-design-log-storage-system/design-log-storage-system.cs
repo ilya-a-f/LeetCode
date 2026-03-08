@@ -4,7 +4,10 @@ public class LogSystem
 {
     SortedSet<DateTime> timestamps = new();
     Dictionary<DateTime, List<int>> logs = new(); 
+
     const string format = "yyyy:MM:dd:HH:mm:ss";
+    static readonly string[] Levels =
+        ["Year", "Month", "Day", "Hour", "Minute", "Second"];
 
     public void Put(int id, string timestamp)
     {
@@ -32,76 +35,33 @@ public class LogSystem
 
     public DateTime LowerDate(string date, string granularity)
     {
-        var datetime = DateTime.ParseExact(date, format, InvariantCulture);
+        var dt = DateTime.ParseExact(date, format, InvariantCulture);
+        var lv = Levels.IndexOf(granularity);
 
-        if (granularity == "Second")
-            return datetime;
-        else
-            datetime = datetime.AddSeconds(-datetime.Second);
-        
-        if (granularity == "Minute")
-            return datetime;
-        else
-            datetime = datetime.AddMinutes(-datetime.Minute);
-
-        if (granularity == "Hour")
-            return datetime;
-        else
-            datetime = datetime.AddHours(-datetime.Hour);
-        
-        if (granularity == "Day")
-            return datetime;
-        else
-            datetime = datetime.AddDays(1 - datetime.Day);
-        
-        if (granularity == "Month")
-            return datetime;
-        else
-            datetime = datetime.AddMonths(1 - datetime.Month);
-        
-        if (granularity == "Year")
-            return datetime;
-        else
-            datetime = datetime.AddYears(-datetime.Year);
-        
-        return datetime;
+        return new DateTime(
+            lv >= 0 ? dt.Year   : 0,
+            lv >= 1 ? dt.Month  : 1,
+            lv >= 2 ? dt.Day    : 1,
+            lv >= 3 ? dt.Hour   : 0,
+            lv >= 4 ? dt.Minute : 0,
+            lv >= 5 ? dt.Second : 0
+        );
     }
 
     public DateTime UpperDate(string date, string granularity)
     {
-        var datetime = DateTime.ParseExact(date, format, InvariantCulture);
-        var days = DateTime.DaysInMonth(datetime.Year, datetime.Month);
+        var dt = DateTime.ParseExact(date, format, InvariantCulture);
+        int lv = Levels.IndexOf(granularity);
+        var month = DateTime.DaysInMonth(dt.Year, dt.Month);
 
-        if (granularity == "Second")
-            return datetime;
-        else
-            datetime = datetime.AddSeconds(59-datetime.Second);
-        
-        if (granularity == "Minute")
-            return datetime;
-        else
-            datetime = datetime.AddMinutes(59-datetime.Minute);
-
-        if (granularity == "Hour")
-            return datetime;
-        else
-            datetime = datetime.AddHours(23-datetime.Hour);    
-        
-        if (granularity == "Day")
-            return datetime;
-        else
-            datetime = datetime.AddDays(days-datetime.Day);
-        
-        if (granularity == "Month")
-            return datetime;
-        else
-            datetime = datetime.AddMonths(12-datetime.Month);
-        
-        if (granularity == "Year")
-            return datetime;
-        else
-            datetime = datetime.AddYears(datetime.Year-datetime.Year);
-        
-        return datetime;
+        return new DateTime(
+            lv >= 0 ? dt.Year   : 9999,
+            lv >= 1 ? dt.Month  : 12,
+            lv >= 2 ? dt.Day    : month,
+            lv >= 3 ? dt.Hour   : 23,
+            lv >= 4 ? dt.Minute : 59,
+            lv >= 5 ? dt.Second : 59
+        );
     }
+
 }
