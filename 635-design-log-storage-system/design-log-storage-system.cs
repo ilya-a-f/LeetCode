@@ -29,7 +29,7 @@ public class LogSystem
         var upper = (  end[..i] + MaxDate[i..], int.MaxValue);
 
         foreach (var log in logs.GetViewBetween(lower, upper))
-            result.AddRange(log.Id);
+            result.Add(log.Id);
 
         return result;
     }
