@@ -9,7 +9,8 @@ public class Solution
             var id = node[0];
             var parentId = node[1];
 
-            while (stack.TryPeek(out var peek) && peek != parentId)
+            while (stack.TryPeek(out var peek)
+                && peek != parentId)
                 stack.Pop();
 
             if (stack.Count == 0)
