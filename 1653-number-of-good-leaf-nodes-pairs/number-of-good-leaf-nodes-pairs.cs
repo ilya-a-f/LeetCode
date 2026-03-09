@@ -26,15 +26,10 @@ public class Solution
 
             for (var i = 0; i < distance; i++)
             for (var j = 0; j < distance - i - 1; j++)
-            {
                 result += left[i] * right[j];
-            }
 
             for (var i = 1; i < distance; i++)
-            {
-                distances[i] += left[i - 1];
-                distances[i] += right[i - 1];
-            }
+                distances[i] = left[i - 1] + right[i - 1];
 
             return distances;
         }
