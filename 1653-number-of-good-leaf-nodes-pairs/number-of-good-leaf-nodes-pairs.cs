@@ -3,17 +3,16 @@ public class Solution
     public int CountPairs(TreeNode root, int distance)
     {
         var result = 0;
+        var empty = new int[distance];
         Dfs(root);
         return result;
 
         int[] Dfs(TreeNode node)
         {
-            var distances = new int[distance];
-
             if (node == null)
-            {
-                return distances;
-            }
+                return empty;
+
+            var distances = new int[distance];
 
             if (node.left == null && node.right == null)
             {
