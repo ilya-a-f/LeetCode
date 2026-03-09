@@ -5,7 +5,7 @@ public class Solution
         var result = 0;
         Dfs(root);
         return result;
-        
+
         int[] Dfs(TreeNode node)
         {
             var distances = new int[distance];
@@ -27,10 +27,8 @@ public class Solution
             for (var i = 0; i < distance; i++)
             for (var j = 0; j < distance; j++)
             {
-                if (i + j <= distance - 2)
-                {
+                if (i + j + 2 <= distance)
                     result += left[i] * right[j];
-                }
             }
 
             for (var i = 1; i < distance; i++)
