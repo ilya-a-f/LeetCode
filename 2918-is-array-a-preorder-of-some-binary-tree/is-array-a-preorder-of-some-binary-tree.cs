@@ -12,13 +12,13 @@ public class Solution
 
             while (stack.TryPeek(out var peek) && peek.id != parentId)
                 stack.Pop();
-            
+
             if (stack.Count == 0)
                 return false;
-            
-            if (stack.Peek().count == 2)
-                return false;
-            
+
+            //if (stack.Peek().count == 2)
+              //  return false;
+
             var pop = stack.Pop();
             pop.count += 1;
             stack.Push(pop);
