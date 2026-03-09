@@ -25,10 +25,9 @@ public class Solution
             var right = Dfs(node.right);
 
             for (var i = 0; i < distance; i++)
-            for (var j = 0; j < distance; j++)
+            for (var j = 0; j < distance - i - 1; j++)
             {
-                if (i + j + 2 <= distance)
-                    result += left[i] * right[j];
+                result += left[i] * right[j];
             }
 
             for (var i = 1; i < distance; i++)
