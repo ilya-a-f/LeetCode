@@ -31,7 +31,7 @@ public class Solution
             }
         }
 
-        while (totalFresh > 0 && queue.Any())
+        while (totalFresh > 0 && queue.Count > 0)
         {
             result += 1;
             var count = queue.Count;
