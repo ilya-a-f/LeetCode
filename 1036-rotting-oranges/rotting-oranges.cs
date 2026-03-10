@@ -23,7 +23,7 @@ public class Solution
             {
                 totalFresh += 1;
             }
-            
+
             if (grid[i][j] == RottenOrange)
             {
                 queue.Enqueue((i, j));
