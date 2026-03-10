@@ -31,7 +31,6 @@ public class Solution
             }
         }
 
-
         while (totalFresh > 0 && queue.Any())
         {
             result += 1;
@@ -55,7 +54,7 @@ public class Solution
                         visited[row, col] = true;
                         totalFresh -= 1;
                     }
-                }                                
+                }
             }
         }
 
