@@ -51,9 +51,9 @@ public class Solution
                         visited[row, col] == false &&
                         grid[row][col] == FreshOrange)
                     {
-                        totalFresh -= 1;
-                        visited[row, col] = true;
                         queue.Enqueue((row, col));
+                        visited[row, col] = true;
+                        totalFresh -= 1;
                     }
                 }                                
             }
