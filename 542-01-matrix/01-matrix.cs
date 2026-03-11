@@ -7,26 +7,27 @@ public class Solution
     {
         var m = mat.Length;
         var n = mat[0].Length;
-        var result = new int[m][];
         var queue = new Queue<(int, int)>();
 
-        for (var i = 0; i < m; i++)
+        var result = Array.ConvertAll(mat, _ =>
         {
-            result[i] = new int[n];
-            Array.Fill(result[i], int.MaxValue);
+            var row = new int[n];
+            Array.Fill(row, int.MaxValue);
+            return row;
+        });
 
-            for (var j = 0; j < n; j++)
+        for (var i = 0; i < m; i++)
+        for (var j = 0; j < n; j++)
+        {
+            if (mat[i][j] == 0)
             {
-                if (mat[i][j] == 0)
-                {
-                    result[i][j] = 0;
-                    queue.Enqueue((i, j));
-                }
+                result[i][j] = 0;
+                queue.Enqueue((i, j));
             }
         }
 
-        for (var dist = 1; queue.Any(); dist += 1)
-        for (var cn = queue.Count; cn > 0; cn--)
+        for (var distance = 1; queue.Any(); distance += 1)
+        for (var count = queue.Count; count > 0; count--)
         {
             var (r, c) = queue.Dequeue();
 
@@ -37,9 +38,9 @@ public class Solution
 
                 if (row >= 0 && row < m &&
                     col >= 0 && col < n &&
-                    result[row][col] > dist)
+                    result[row][col] > distance)
                 {
-                    result[row][col] = dist;
+                    result[row][col] = distance;
                     queue.Enqueue((row, col));
                 }
             }
