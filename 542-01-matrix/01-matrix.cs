@@ -7,18 +7,21 @@ public class Solution
     {
         var m = mat.Length;
         var n = mat[0].Length;
+        var result = new int[m][];
         var queue = new Queue<(int, int)>();
 
-        var result = Array.ConvertAll(mat, _ =>
-            Enumerable.Repeat(int.MaxValue, n).ToArray());
-
         for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
         {
-            if (mat[i][j] == 0)
+            result[i] = new int[n];
+            Array.Fill(result[i], int.MaxValue);
+
+            for (var j = 0; j < n; j++)
             {
-                result[i][j] = 0;
-                queue.Enqueue((i, j));
+                if (mat[i][j] == 0)
+                {
+                    result[i][j] = 0;
+                    queue.Enqueue((i, j));
+                }
             }
         }
 
