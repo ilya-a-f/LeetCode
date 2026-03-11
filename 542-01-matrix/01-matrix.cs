@@ -11,18 +11,13 @@ public class Solution
         var queue = new Queue<(int, int)>();
 
         for (var i = 0; i < m; i++)
+        for (var j = 0; j < n; j++)
         {
-            result[i] = new int[n];
-            Array.Fill(result[i], int.MaxValue);
+            if (mat[i][j] == 0)
+                queue.Enqueue((i, j));
 
-            for (var j = 0; j < n; j++)
-            {
-                if (mat[i][j] == 0)
-                {
-                    result[i][j] = 0;
-                    queue.Enqueue((i, j));
-                }
-            }
+            result[i] ??= new int[n];
+            result[i][j] = mat[i][j] * int.MaxValue;
         }
 
         for (var distance = 1; queue.Any(); distance += 1)
