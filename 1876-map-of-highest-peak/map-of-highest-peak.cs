@@ -14,9 +14,13 @@ public class Solution
         var queue = new Queue<(int, int)>();
 
         for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
         {
             result[i] ??= new int[n];
+
+        
+        for (var j = 0; j < n; j++)
+        {
+            
             result[i][j] = int.MaxValue;
 
             if (isWater[i][j] == Water)
@@ -24,7 +28,7 @@ public class Solution
                 queue.Enqueue((i, j));
                 result[i][j] = 0;
             }
-        }
+        }}
 
         for (var height = 1; queue.Any(); height++)
         for (var count = queue.Count; count > 0; count--)
