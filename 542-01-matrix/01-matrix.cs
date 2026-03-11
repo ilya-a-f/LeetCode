@@ -10,11 +10,7 @@ public class Solution
         var queue = new Queue<(int, int)>();
 
         var result = Array.ConvertAll(mat, _ =>
-        {
-            var row = new int[n];
-            Array.Fill(row, int.MaxValue);
-            return row;
-        });
+            Enumerable.Repeat(int.MaxValue, n).ToArray());
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
