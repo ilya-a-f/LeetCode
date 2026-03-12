@@ -2,28 +2,28 @@ public class Solution
 {
     public int KthLargestPerfectSubtree(TreeNode root, int k)
     {
-        var subtreeSizes = new List<int>();
-        Dfs(root);
+        var sizes = new List<int>();
+        Dfs(root, sizes);
 
-        if (subtreeSizes.Count < k)
+        if (sizes.Count < k)
             return -1;
 
-        subtreeSizes.Sort();
-        return subtreeSizes[^k];
+        sizes.Sort();
+        return sizes[^k];
 
-        (bool IsPerfect, int Height) Dfs(TreeNode root)
+        static (bool IsPerfect, int Height) Dfs(TreeNode node, List<int> sizes)
         {
-            if (root == null)
+            if (node == null)
                 return (true, 0);
 
-            var left = Dfs(root.left);
-            var right = Dfs(root.right);
+            var left = Dfs(node.left, sizes);
+            var right = Dfs(node.right, sizes);
             var isPerfect = left.Height == right.Height;
             isPerfect &= left.IsPerfect && right.IsPerfect;
             var height = Math.Max(left.Height, right.Height) + 1;
 
             if (isPerfect)
-                subtreeSizes.Add((1 << height) - 1);
+                sizes.Add((1 << height) - 1);
 
             return (isPerfect, height);
         }
