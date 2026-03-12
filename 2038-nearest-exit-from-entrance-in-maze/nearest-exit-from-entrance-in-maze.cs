@@ -1,6 +1,6 @@
 public class Solution
 {
-    const char Wall  = '+';
+    const char Wall = '+';
     const char Empty = '.';
 
     static readonly (int, int)[] Steps =
@@ -14,10 +14,11 @@ public class Solution
         var entranceRow = entrance[0];
         var entranceCol = entrance[1];
         var queue = new Queue<(int, int)>();
+
         visited[entranceRow, entranceCol] = true;
         queue.Enqueue((entranceRow, entranceCol));
 
-        for (var step = 1; queue.Count > 0; step++)
+        for (var step = 0; queue.Count > 0; step++)
         for (var count = queue.Count; count > 0; count--)
         {
             var (r, c) = queue.Dequeue();
@@ -36,7 +37,7 @@ public class Solution
                     continue;
 
                 if (IsExit(row, col))
-                    return step;
+                    return step + 1;
 
                 queue.Enqueue((row, col));
                 visited[row, col] = true;
@@ -46,6 +47,7 @@ public class Solution
         return -1;
 
         bool IsExit(int row, int col) =>
+            (maze[row][col] == Empty) &&
             (row == 0 || row == m - 1 || col == 0 || col == n - 1) &&
             (row != entranceRow || col != entranceCol);
     }
