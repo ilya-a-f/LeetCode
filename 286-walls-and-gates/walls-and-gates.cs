@@ -20,7 +20,7 @@ public class Solution
                 queue.Enqueue((i, j));
         }
 
-        for (var distance = 1; queue.Any(); distance++)
+        for (var distance = 1; queue.Count > 0; distance++)
         for (var count = queue.Count; count > 0; count--)
         {
             var (r, c) = queue.Dequeue();
@@ -32,7 +32,7 @@ public class Solution
 
                 if (row >= 0 && row < m &&
                     col >= 0 && col < n &&
-                    rooms[row][col] > distance)
+                    rooms[row][col] == Room)
                 {
                     rooms[row][col] = distance;
                     queue.Enqueue((row, col));
