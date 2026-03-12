@@ -11,21 +11,21 @@ public class Solution
         sizes.Sort();
         return sizes[^k];
 
-        static (bool IsPerfect, int Height) Dfs(TreeNode node, List<int> sizes)
+        static (bool IsPerfect, int Size) Dfs(TreeNode node, List<int> sizes)
         {
             if (node == null)
                 return (true, 0);
 
             var left = Dfs(node.left, sizes);
             var right = Dfs(node.right, sizes);
-            var isPerfect = left.Height == right.Height;
-            isPerfect &= left.IsPerfect && right.IsPerfect;
-            var height = Math.Max(left.Height, right.Height) + 1;
+            var size = left.Size + right.Size + 1;
+            var isPerfect = left.Size == right.Size
+                && left.IsPerfect && right.IsPerfect;
 
             if (isPerfect)
-                sizes.Add((1 << height) - 1);
+                sizes.Add(size);
 
-            return (isPerfect, height);
+            return (isPerfect, size);
         }
     }
 }
