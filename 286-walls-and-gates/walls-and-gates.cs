@@ -20,10 +20,10 @@ public class Solution
                 queue.Enqueue((i, j));
         }
 
-        for (var distance = 1; queue.Count > 0; distance++)
-        for (var count = queue.Count; count > 0; count--)
+        while (queue.Count > 0)
         {
             var (r, c) = queue.Dequeue();
+            var distance = rooms[r][c] + 1;
 
             foreach (var (dr, dc) in Steps)
             {
@@ -34,8 +34,8 @@ public class Solution
                     col >= 0 && col < n &&
                     rooms[row][col] == Room)
                 {
-                    rooms[row][col] = distance;
                     queue.Enqueue((row, col));
+                    rooms[row][col] = distance;
                 }
             }
         }
