@@ -22,6 +22,8 @@ public class Solution
         for (var count = queue.Count; count > 0; count--)
         {
             var (r, c) = queue.Dequeue();
+            if (IsExit(r, c))
+                return step;
 
             foreach (var (dr, dc) in Steps)
             {
@@ -33,13 +35,8 @@ public class Solution
                     !visited[row, col] &&
                     maze[row][col] == Empty)
                 {
-                    if (IsExit(row, col))
-                        return step + 1;
-                    else
-                    {
-                        queue.Enqueue((row, col));
-                        visited[row, col] = true;
-                    }
+                    queue.Enqueue((row, col));
+                    visited[row, col] = true;
                 }
             }
         }
