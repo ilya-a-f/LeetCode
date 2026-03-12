@@ -1,26 +1,28 @@
 public class Solution
 {
+    const int Root = 0;
+
     public int DeleteTreeNodes(int nodes, int[] parent, int[] value)
     {
         var children = Enumerable.Range(0, nodes).ToLookup(i => parent[i]);
-        return Dfs(0).Count;
+        return Dfs(Root).Remaining;
 
-        (int Count, int Sum) Dfs(int node)
+        (int Remaining, int Sum) Dfs(int node)
         {
-            var subtreeCount = 1;
-            var subtreeSum = value[node];
+            var remaining = 1;
+            var sum = value[node];
 
             foreach (var child in children[node])
             {
-                var (count, sum) = Dfs(child);
-                subtreeCount += count;
-                subtreeSum += sum;
+                var subtree = Dfs(child);
+                remaining += subtree.Remaining;
+                sum += subtree.Sum;
             }
 
-            if (subtreeSum == 0)
-                subtreeCount = 0;
+            if (sum == 0)
+                remaining = 0;
 
-            return (subtreeCount, subtreeSum);
+            return (remaining, sum);
         }
     }
 }
