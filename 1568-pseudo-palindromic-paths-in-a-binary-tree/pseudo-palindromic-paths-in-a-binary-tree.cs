@@ -1,33 +1,23 @@
 public class Solution
 {
-    public int PseudoPalindromicPaths(TreeNode root)
+    public int PseudoPalindromicPaths(TreeNode root, int mask = 0)
     {
-        var freq = new int[10];
-        return Dfs(root, freq);
+        var result = 0;
+        mask ^= 1 << root.val;
 
-        static int Dfs(TreeNode node, int[] freq)
+        if (root.left == null && root.right == null)
         {
-            var result = 0;
-            freq[node.val] += 1;
-
-            if (node.left == null && node.right == null)
-            {
-                var odd = 0;
-                foreach (var f in freq)
-                    odd += f & 1;
-
-                if (odd == 0 || odd == 1)
-                    result += 1;
-            }
-
-            if (node.left != null)
-                result += Dfs(node.left, freq);
-
-            if (node.right != null)
-                result += Dfs(node.right, freq);
-
-            freq[node.val] -= 1;
-            return result;
+            if (mask == 0 || int.PopCount(mask) == 1)
+                result += 1;
         }
+
+        if (root.left != null)
+            result += PseudoPalindromicPaths(root.left, mask);
+
+        if (root.right != null)
+            result += PseudoPalindromicPaths(root.right, mask);
+
+        mask ^= 1 << root.val;
+        return result;
     }
 }
