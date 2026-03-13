@@ -12,7 +12,10 @@ public class Solution
 
             if (node.left == null && node.right == null)
             {
-                var odd = freq.Count(int.IsOddInteger);
+                var odd = 0;
+                foreach (var f in freq)
+                    odd += f & 1;
+
                 if (odd == 0 || odd == 1)
                     result += 1;
             }
