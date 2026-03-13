@@ -3,7 +3,7 @@ public class Solution
     public long MinNumberOfSeconds(int mountainHeight, int[] workerTimes)
     {
         var left = 0L;
-        var right = (long)workerTimes.Min() * mountainHeight * (mountainHeight + 1) / 2;
+        var right = long.MaxValue;
 
         while (left < right)
         {
