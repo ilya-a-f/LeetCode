@@ -24,8 +24,8 @@ public class Solution
 
             foreach (var time in workerTimes)
             {
-                var t = 8d * seconds / time + 1;
-                var x = (int)((Math.Sqrt(t) - 1) / 2);
+                var d = 8d * seconds / time + 1;
+                var x = (long)(Math.Sqrt(d) - 1) / 2;
                 total += x;
 
                 if (total >= mountainHeight)
