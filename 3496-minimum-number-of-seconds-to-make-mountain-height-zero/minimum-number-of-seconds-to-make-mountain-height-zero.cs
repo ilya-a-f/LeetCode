@@ -9,15 +9,15 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (Possible(mid))
-                right = mid;
-            else
+            if (!CheckPossible(mid))
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
 
-        bool Possible(long seconds)
+        bool CheckPossible(long seconds)
         {
             var reduce = 0L;
 
