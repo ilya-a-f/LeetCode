@@ -2,8 +2,6 @@ public class Solution
 {
     public long MinNumberOfSeconds(int mountainHeight, int[] workerTimes)
     {
-        Array.Sort(workerTimes);
-
         var left = 0L;
         var right = long.MaxValue;
 
