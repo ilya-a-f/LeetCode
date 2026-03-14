@@ -14,11 +14,11 @@ public class Solution
 
         for (var i = n - 1; i >= 0; i--)
         {
-            foreach (var child in children[i])
+            foreach (var c in children[i])
             {
-                subtreeSame[i] &= subtreeSame[child];
-                subtreeSame[i] &= colors[i] == colors[child];
-                subtreeSize[i] += subtreeSize[child];
+                subtreeSize[i] += subtreeSize[c];
+                subtreeSame[i] &= subtreeSame[c];
+                subtreeSame[i] &= colors[i] == colors[c];
             }
 
             if (subtreeSame[i])
