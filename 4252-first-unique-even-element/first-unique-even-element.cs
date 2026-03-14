@@ -2,10 +2,10 @@ public class Solution
 {
     public int FirstUniqueEven(int[] nums)
     {
-        var freq = new int[101];
+        var freq = new Dictionary<int, int>();
 
         foreach (var num in nums)
-            freq[num] += 1;
+            freq[num] = freq.GetValueOrDefault(num) + 1;
 
         for (var i = 0; i < nums.Length; i++)
         {
