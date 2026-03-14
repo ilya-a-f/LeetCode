@@ -2,16 +2,26 @@ public class Solution
 {
     public int FirstUniqueEven(int[] nums)
     {
-        var freq = new Dictionary<int, int>();
+        var once = Int128.Zero;
+        var many = Int128.Zero;
 
         foreach (var num in nums)
-            freq[num] = freq.GetValueOrDefault(num) + 1;
-
-        for (var i = 0; i < nums.Length; i++)
         {
-            if (int.IsEvenInteger(nums[i]) &&
-                freq[nums[i]] == 1)
-                return nums[i];
+            var mask = Int128.One << num;
+            if ((mask & once) == 0 &&
+                (mask & many) == 0)
+                once |= mask;
+            else
+                once &= ~mask;
+
+            many |= mask;
+        }
+
+        foreach (var num in nums)
+        {
+            if ((once & (Int128.One << num)) != 0
+                && int.IsEvenInteger(num))
+                return num;
         }
 
         return -1;
