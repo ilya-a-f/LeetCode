@@ -9,7 +9,7 @@ public class Solution
         {
             var mask = Int128.One << num;
             exactlyOnce |= mask;
-            exactlyOnce ^= atLeastOnce & mask;
+            exactlyOnce ^= mask & atLeastOnce;
             atLeastOnce |= mask;
         }
 
