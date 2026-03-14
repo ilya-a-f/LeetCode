@@ -8,7 +8,8 @@ public class Solution
         foreach (var num in nums)
         {
             var mask = Int128.One << num;
-            exactlyOnce = (exactlyOnce | mask) & ~(atLeastOnce & mask);
+            exactlyOnce |= mask;
+            exactlyOnce ^= atLeastOnce & mask;
             atLeastOnce |= mask;
         }
 
