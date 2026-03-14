@@ -2,22 +2,27 @@ public class Solution
 {
     public int FirstUniqueEven(int[] nums)
     {
-        var atleastOnce = Int128.Zero;
-        var twiceOrMore = Int128.Zero;
+        var atleastOnce = 0L;
+        var twiceOrMore = 0L;
 
         foreach (var num in nums)
         {
-            var mask = Int128.One << num;
-            twiceOrMore |= mask & atleastOnce;
-            atleastOnce |= mask;
+            if (int.IsEvenInteger(num))
+            {
+                var mask = 1L << num / 2;
+                twiceOrMore |= mask & atleastOnce;
+                atleastOnce |= mask;
+            }
         }
 
         foreach (var num in nums)
         {
-            var mask = Int128.One << num;
-            if ((mask & twiceOrMore) == 0 &&
-                int.IsEvenInteger(num))
-                return num;
+            if (int.IsEvenInteger(num))
+            {
+                var mask = 1L << num / 2;
+                if ((mask & twiceOrMore) == 0)
+                    return num;
+            }
         }
 
         return -1;
