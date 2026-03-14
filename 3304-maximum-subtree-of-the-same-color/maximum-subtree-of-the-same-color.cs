@@ -1,7 +1,5 @@
 public class Solution
 {
-    const int Root = 0;
-
     public int MaximumSubtreeSize(int[][] edges, int[] colors)
     {
         var result = 0;
@@ -9,11 +7,12 @@ public class Solution
         var subtreeSize = new int[n];
         var subtreeSame = new bool[n];
         var children = edges.ToLookup(e => e[0], e => e[1]);
-        Array.Fill(subtreeSame, true);
-        Array.Fill(subtreeSize, 1);
 
         for (var i = n - 1; i >= 0; i--)
         {
+            subtreeSize[i] = 1;
+            subtreeSame[i] = true;
+
             foreach (var c in children[i])
             {
                 subtreeSize[i] += subtreeSize[c];
