@@ -4,30 +4,27 @@ public class Solution
 
     public int MaximumSubtreeSize(int[][] edges, int[] colors)
     {
-        var n = edges.Length;
-        var children = edges.ToLookup(e => e[0], e => e[1]);
         var result = 0;
-        Dfs(Root);
-        return result;
+        var n = edges.Length + 1;
+        var subtreeSize = new int[n];
+        var subtreeSame = new bool[n];
+        var children = edges.ToLookup(e => e[0], e => e[1]);
+        Array.Fill(subtreeSame, true);
+        Array.Fill(subtreeSize, 1);
 
-        (int? Color, int Size) Dfs(int node)
+        for (var i = n - 1; i >= 0; i--)
         {
-            var size = 1;
-            var color = colors[node];
-            var sameColor = true;
-
-            foreach (var child in children[node])
+            foreach (var child in children[i])
             {
-                var (childColor, childSize) = Dfs(child);
-                sameColor &= childColor == color;
-                size += childSize;
+                subtreeSame[i] &= subtreeSame[child];
+                subtreeSame[i] &= colors[i] == colors[child];
+                subtreeSize[i] += subtreeSize[child];
             }
 
-            if (!sameColor)
-                return (null, size);
-
-            result = Math.Max(result, size);
-            return (color, size);
+            if (subtreeSame[i])
+                result = Math.Max(result, subtreeSize[i]);
         }
+
+        return result;
     }
 }
