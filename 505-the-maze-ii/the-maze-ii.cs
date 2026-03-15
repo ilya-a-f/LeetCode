@@ -10,14 +10,13 @@ public class Solution
     {
         var m = maze.Length;
         var n = maze[0].Length;
-
-        var visited = new int[m, n];
+        var distances = new int[m, n];
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
-            visited[i, j] = int.MaxValue;
+            distances[i, j] = int.MaxValue;
 
-        visited[start[0], start[1]] = 0;
+        distances[start[0], start[1]] = 0;
 
         var queue = new PriorityQueue<(int, int), int>();
         queue.Enqueue((start[0], start[1]), 0);
@@ -40,11 +39,11 @@ public class Solution
                     d += 1;
                 };
 
-                if (visited[r, c] <= d)
+                if (distances[r, c] <= d)
                     continue;
 
                 queue.Enqueue((r, c), d);
-                visited[r, c] = d;
+                distances[r, c] = d;
             }
         }
 
