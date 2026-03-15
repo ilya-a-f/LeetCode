@@ -33,7 +33,8 @@ public class Solution
             {
                 var (r, c, d) = (next.Row, next.Col, distance);
 
-                while (IsValid(r + dr, c + dc) && maze[r + dr][c + dc] == Empty)
+                while (IsValid(r + dr, c + dc, m, n)
+                    && maze[r + dr][c + dc] == Empty)
                     (r, c, d) = (r + dr, c + dc, d + 1);
 
                 if (distances[r, c] <= d)
@@ -46,7 +47,7 @@ public class Solution
 
         return -1;
 
-        bool IsValid(int row, int col) =>
+        static bool IsValid(int row, int col, int m, int n) =>
             row >= 0 && row < m &&
             col >= 0 && col < n;
     }
