@@ -19,7 +19,7 @@ public class Solution
         for (var j = 0; j < n; j++)
             distances[i, j] = int.MaxValue;
 
-        //distances[start[0], start[1]] = 0;
+        distances[start[0], start[1]] = 0;
 
         while (queue.TryDequeue(out var next, out var distance))
         {
