@@ -32,12 +32,9 @@ public class Solution
                 if (visited[r, c])
                     continue;
 
-                Console.WriteLine("here2 ");
                 if (r == destination[0] &&
                     c == destination[1])
                     return true;
-
-                Console.WriteLine("here3");
 
                 visited[r, c] = true;
                 stack.Push((r, c));
