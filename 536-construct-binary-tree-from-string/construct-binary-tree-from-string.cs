@@ -21,9 +21,10 @@ public class Solution
                     case '-':
                         sign = -1;
                         break;
-                
+
                     case '(':
-                        ref var child = ref node.left == null ?
+                        ref var child =
+                            ref node.left == null ?
                             ref node.left : ref node.right;
 
                         i++;
@@ -31,8 +32,7 @@ public class Solution
                         break;
 
                     case ')':
-                        node.val = sign * value;
-                        return node;
+                        goto end;
 
                     case var d:
                         value = value * 10 + d - '0';
@@ -40,6 +40,7 @@ public class Solution
                 }
             }
 
+        end:
             node.val = sign * value;
             return node;
         }
