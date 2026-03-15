@@ -23,13 +23,11 @@ public class Solution
                         break;
                 
                     case '(':
-                        i++;
-                        var child = Parse(s, ref i);
-                        if (node.left == null)
-                            node.left = child;
-                        else
-                            node.right = child;
+                        ref var child = ref node.left == null ?
+                            ref node.left : ref node.right;
 
+                        i++;
+                        child = Parse(s, ref i);
                         break;
 
                     case ')':
