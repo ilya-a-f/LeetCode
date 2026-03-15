@@ -11,19 +11,19 @@ public class Solution
         var m = maze.Length;
         var n = maze[0].Length;
         var distances = new int[m, n];
+        var dest = (destination[0], destination[1]);
+        var queue = new PriorityQueue<(int, int), int>();
+        queue.Enqueue((start[0], start[1]), 0);
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
             distances[i, j] = int.MaxValue;
 
-        distances[start[0], start[1]] = 0;
-
-        var queue = new PriorityQueue<(int, int), int>();
-        queue.Enqueue((start[0], start[1]), 0);
+        //distances[start[0], start[1]] = 0;
 
         while (queue.TryDequeue(out var next, out var distance))
         {
-            if (next == (destination[0], destination[1]))
+            if (next == dest)
                 return distance;
 
             foreach (var (dr, dc) in Directions)
