@@ -13,13 +13,13 @@ public class Solution
         var distances = new int[m, n];
         var dest = (destination[0], destination[1]);
         var queue = new PriorityQueue<(int Row, int Col), int>();
-        queue.Enqueue((start[0], start[1]), 0);
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
             distances[i, j] = int.MaxValue;
 
         distances[start[0], start[1]] = 0;
+        queue.Enqueue((start[0], start[1]), 0);
 
         while (queue.TryDequeue(out var next, out var distance))
         {
@@ -33,9 +33,9 @@ public class Solution
             {
                 var (r, c, d) = (next.Row, next.Col, distance);
 
-                while (IsValid(r + dr, c + dc, m, n)
-                    && maze[r + dr][c + dc] == Empty)
-                    (r, c, d) = (r + dr, c + dc, d + 1);
+                while (r + dr is int nr && c + dc is int nc &&
+                    IsValid(nr, nc) && maze[nr][nc] == Empty)
+                    (r, c, d) = (nr, nc, d + 1);
 
                 if (distances[r, c] <= d)
                     continue;
@@ -47,7 +47,7 @@ public class Solution
 
         return -1;
 
-        static bool IsValid(int row, int col, int m, int n) =>
+        bool IsValid(int row, int col) =>
             row >= 0 && row < m &&
             col >= 0 && col < n;
     }
