@@ -33,13 +33,8 @@ public class Solution
             {
                 var (r, c, d) = (next.Row, next.Col, distance);
 
-                while (IsValid(r + dr, c + dc) &&
-                    maze[r + dr][c + dc] == Empty)
-                {
-                    r += dr;
-                    c += dc;
-                    d += 1;
-                };
+                while (IsValid(r + dr, c + dc) && maze[r + dr][c + dc] == Empty)
+                    (r, c, d) = (r + dr, c + dc, d + 1);
 
                 if (distances[r, c] <= d)
                     continue;
