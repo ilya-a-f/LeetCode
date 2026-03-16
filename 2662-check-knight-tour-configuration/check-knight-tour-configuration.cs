@@ -7,8 +7,7 @@ public class Solution
     public bool CheckValidGrid(int[][] grid)
     {
         var n = grid.Length;
-        var row = 0;
-        var col = 0;
+        var (row, col) = (0, 0);
 
         if (grid[row][col] != 0)
             return false;
@@ -19,13 +18,13 @@ public class Solution
 
             foreach (var (dr, dc) in Moves)
             {
-                if (!IsValid(row + dr, col + dc))
-                    continue;
-                
-                if (grid[row + dr][col + dc] == i)
+                if (row + dr is int nr &&
+                    col + dc is int nc &&
+                    nr >= 0 && nr < n &&
+                    nc >= 0 && nc < n &&
+                    grid[nr][nc] == i)
                 {
-                    row += dr;
-                    col += dc;
+                    (row, col) = (nr, nc);
                     found = true;
                 }
             }
@@ -34,10 +33,6 @@ public class Solution
                 return false;
         }
 
-        return true;        
-
-        bool IsValid(int row, int col) =>
-            row >= 0 && row < n &&
-            col >= 0 && col < n;
+        return true;
     }
 }
