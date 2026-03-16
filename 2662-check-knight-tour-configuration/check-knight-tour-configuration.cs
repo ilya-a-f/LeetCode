@@ -26,6 +26,7 @@ public class Solution
                 {
                     (row, col) = (nr, nc);
                     found = true;
+                    break;
                 }
             }
 
