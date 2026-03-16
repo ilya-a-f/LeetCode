@@ -2,12 +2,11 @@ public class Solution
 {
     public int SpecialNodes(int n, int[][] edges, int x, int y, int z)
     {
+        var list = GetAdjacencyList(n, edges);
+        var dx = FindDistances(x, n, list);
+        var dy = FindDistances(y, n, list);
+        var dz = FindDistances(z, n, list);
         var result = 0;
-        var dict = GetAdjacencyList();
-
-        var dx = FindDistances(x);
-        var dy = FindDistances(y);
-        var dz = FindDistances(z);
 
         for (var i = 0; i < n; i++)
         {
@@ -21,7 +20,7 @@ public class Solution
 
         return result;
 
-        List<int>[] GetAdjacencyList()
+        static List<int>[] GetAdjacencyList(int n, int[][] edges)
         {
             var list = new List<int>[n];
 
@@ -40,7 +39,7 @@ public class Solution
             return list;
         }
 
-        int[] FindDistances(int root)
+        static int[] FindDistances(int root, int n, List<int>[] list)
         {
             var distances = new int[n];
             var queue = new Queue<(int, int)>();
@@ -52,7 +51,7 @@ public class Solution
                 var (node, parent) = queue.Dequeue();
                 distances[node] = distance;
 
-                foreach (var child in dict[node])
+                foreach (var child in list[node])
                 {
                     if (child != parent)
                         queue.Enqueue((child, node));
