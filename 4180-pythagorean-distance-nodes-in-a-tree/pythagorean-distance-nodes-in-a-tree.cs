@@ -24,13 +24,13 @@ public class Solution
         {
             var list = new List<int>[n];
 
-            for (var i = 0; i < n; i++)
-                list[i] = new();
-
             foreach (var edge in edges)
             {
                 var u = edge[0];
                 var v = edge[1];
+
+                list[u] ??= new();
+                list[v] ??= new();
 
                 list[u].Add(v);
                 list[v].Add(u);
