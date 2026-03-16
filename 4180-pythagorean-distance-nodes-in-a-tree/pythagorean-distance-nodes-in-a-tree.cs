@@ -42,22 +42,18 @@ public class Solution
         static int[] FindDistances(int root, int n, List<int>[] list)
         {
             var distances = new int[n];
-            Array.Fill(distances, int.MinValue);
-            distances[root] = 0;
-
             var queue = new Queue<int>();
             queue.Enqueue(root);
 
             while (queue.Count > 0)
             {
                 var node = queue.Dequeue();
-                var d = distances[node] + 1;
 
                 foreach (var child in list[node])
                 {
-                    if (distances[child] == int.MinValue)
+                    if (distances[child] == 0 && child != root)
                     {
-                        distances[child] = d;
+                        distances[child] = distances[node] + 1;
                         queue.Enqueue(child);
                     }
                 }
