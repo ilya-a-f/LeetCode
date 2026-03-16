@@ -3,7 +3,7 @@ public class Solution
     public int SpecialNodes(int n, int[][] edges, int x, int y, int z)
     {
         var result = 0;
-        var dict = GetAdjacencyDict();
+        var dict = GetAdjacencyList();
 
         var dx = FindDistances(x);
         var dy = FindDistances(y);
@@ -21,26 +21,23 @@ public class Solution
 
         return result;
 
-        Dictionary<int, List<int>> GetAdjacencyDict()
+        List<int>[] GetAdjacencyList()
         {
-            var dict = new Dictionary<int, List<int>>(n);
+            var list = new List<int>[n];
 
             foreach (var edge in edges)
             {
                 var u = edge[0];
                 var v = edge[1];
 
-                if (!dict.TryGetValue(u, out var list_u))
-                    dict[u] = list_u = new();
+                list[u] ??= new();
+                list[v] ??= new();
 
-                if (!dict.TryGetValue(v, out var list_v))
-                    dict[v] = list_v = new();
-
-                list_u.Add(v);
-                list_v.Add(u);
+                list[u].Add(v);
+                list[v].Add(u);
             }
 
-            return dict;
+            return list;
         }
 
         int[] FindDistances(int root)
