@@ -10,11 +10,13 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            var max = Math.Max(dx[i], Math.Max(dy[i], dz[i]));
-            var min = Math.Min(dx[i], Math.Min(dy[i], dz[i]));
-            var mid = dx[i] + dy[i] + dz[i] - max - min;
+            dx[i] *= dx[i];
+            dy[i] *= dy[i];
+            dz[i] *= dz[i];
 
-            if (min * min + mid * mid == max * max)
+            if (dx[i] + dy[i] == dz[i] ||
+                dx[i] + dz[i] == dy[i] ||
+                dy[i] + dz[i] == dx[i])
                 result += 1;
         }
 
