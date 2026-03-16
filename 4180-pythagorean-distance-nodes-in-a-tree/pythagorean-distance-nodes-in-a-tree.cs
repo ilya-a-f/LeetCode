@@ -44,18 +44,21 @@ public class Solution
             var distances = new int[n];
             var queue = new Queue<int>();
             Array.Fill(distances, -1);
+            distances[root] = 0;
             queue.Enqueue(root);
 
-            for (var distance = 0; queue.Count > 0; distance++)
-            for (var count = queue.Count; count > 0; count--)
+            while (queue.Count > 0)
             {
                 var node = queue.Dequeue();
-                distances[node] = distance;
+                var distance = distances[node];
 
                 foreach (var child in list[node])
                 {
                     if (distances[child] == -1)
+                    {
                         queue.Enqueue(child);
+                        distances[child] = distance + 1;
+                    }
                 }
             }
 
