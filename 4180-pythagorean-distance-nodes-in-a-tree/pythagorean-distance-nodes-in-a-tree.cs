@@ -41,12 +41,12 @@ public class Solution
 
         static int[] FindDistances(int root, int n, List<int>[] list)
         {
-            var queue = new Queue<int>();
             var distances = new int[n];
-
-            queue.Enqueue(root);
             Array.Fill(distances, int.MinValue);
             distances[root] = 0;
+
+            var queue = new Queue<int>();
+            queue.Enqueue(root);
 
             while (queue.Count > 0)
             {
