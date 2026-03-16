@@ -2,7 +2,7 @@ public class Solution
 {
     public int SpecialNodes(int n, int[][] edges, int x, int y, int z)
     {
-        var list = GetAdjacencyList(n, edges);
+        var list = BuildAdjacencyList(n, edges);
         var dx = FindDistances(x, n, list);
         var dy = FindDistances(y, n, list);
         var dz = FindDistances(z, n, list);
@@ -20,7 +20,7 @@ public class Solution
 
         return result;
 
-        static List<int>[] GetAdjacencyList(int n, int[][] edges)
+        static List<int>[] BuildAdjacencyList(int n, int[][] edges)
         {
             var list = new List<int>[n];
 
