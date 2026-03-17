@@ -22,13 +22,15 @@ public class Solution
             {
                 if (grid[i][j] == Land)
                 {
-                    FillQueueFromIsland(i, j);
+                    EnqueueIsland(i, j);
                     return;
                 }
             }
+
+            throw new Exception("Invalid input");
         }
 
-        void FillQueueFromIsland(int i, int j)
+        void EnqueueIsland(int i, int j)
         {
             var stack = new Stack<(int, int)>();
             visited[i, j] = true;
