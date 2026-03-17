@@ -7,8 +7,8 @@ public class Solution
 
         for (var i = 0; i < nums.Length;)
         {
-            var j = nums[i];
             length += 1;
+            var j = nums[i];
 
             if (nums[j] != nums[i])
             {
@@ -16,9 +16,9 @@ public class Solution
             }
             else
             {
-                i += 1;
                 result = Math.Max(result, length);
                 length = 0;
+                i += 1;
             }
         }
 
