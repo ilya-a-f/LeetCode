@@ -17,21 +17,24 @@ public class Solution
 
         void FindFirstIsland()
         {
-            var stack = new Stack<(int, int)>();
-
             for (var i = 0; i < n; i++)
             for (var j = 0; j < n; j++)
             {
                 if (grid[i][j] == Land)
                 {
-                    visited[i, j] = true;
-                    queue.Enqueue((i, j));
-                    stack.Push((i, j));
-                    goto dfs;
+                    FillQueueFromIsland(i, j);
+                    return;
                 }
             }
+        }
 
-        dfs:
+        void FillQueueFromIsland(int i, int j)
+        {
+            var stack = new Stack<(int, int)>();
+            visited[i, j] = true;
+            queue.Enqueue((i, j));
+            stack.Push((i, j));
+
             while (stack.TryPop(out var next))
             {
                 var (row, col) = next;
@@ -56,7 +59,6 @@ public class Solution
 
         int FindBridge()
         {
-
             for (var distance = 0; queue.Count > 0; distance++)
             for (var count = queue.Count; count > 0; count--)
             {
