@@ -5,16 +5,12 @@ public class Solution
         if (root == null)
             return null;
 
-        var left = TrimBST(root.left, low, high);
-        var right = TrimBST(root.right, low, high);
+        root.left = TrimBST(root.left, low, high);
+        root.right = TrimBST(root.right, low, high);
 
-        if (root.val >= low && root.val <= high)
-        {
-            return new TreeNode(root.val, left, right);
-        }
-        else
-        {
-            return left ?? right;
-        }
+        if (root.val < low || root.val > high)
+            root = root.left ?? root.right;
+
+        return root;
     }
 }
