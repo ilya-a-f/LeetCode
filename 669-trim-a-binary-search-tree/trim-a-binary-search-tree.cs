@@ -5,12 +5,19 @@ public class Solution
         if (root == null)
             return null;
 
-        root.left = TrimBST(root.left, low, high);
-        root.right = TrimBST(root.right, low, high);
-
-        if (root.val < low || root.val > high)
-            root = root.left ?? root.right;
-
-        return root;
+        if (root.val < low)
+        {
+            return TrimBST(root.right, low, high);
+        }
+        else if (root.val > high)
+        {
+            return TrimBST(root.left, low, high);
+        }
+        else
+        {
+            root.left = TrimBST(root.left, low, high);
+            root.right = TrimBST(root.right, low, high);
+            return root;
+        }
     }
 }
