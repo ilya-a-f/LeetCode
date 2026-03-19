@@ -13,10 +13,13 @@ public class Solution
         {
             matX[i, j] = grid[i][j] == 'X' ? 1 : 0;
             matY[i, j] = grid[i][j] == 'Y' ? 1 : 0;
+
             matX[i, j] += i > 0 ? matX[i - 1, j] : 0;
             matY[i, j] += i > 0 ? matY[i - 1, j] : 0;
+
             matX[i, j] += j > 0 ? matX[i, j - 1] : 0;
             matY[i, j] += j > 0 ? matY[i, j - 1] : 0;
+
             matX[i, j] -= i > 0 && j > 0 ? matX[i - 1, j - 1] : 0;
             matY[i, j] -= i > 0 && j > 0 ? matY[i - 1, j - 1] : 0;
 
