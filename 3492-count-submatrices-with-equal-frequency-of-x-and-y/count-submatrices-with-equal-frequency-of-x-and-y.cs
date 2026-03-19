@@ -24,9 +24,7 @@ public class Solution
             matY[i, j] -= i > 0 && j > 0 ? matY[i - 1, j - 1] : 0;
 
             if (matX[i, j] > 0 && matX[i, j] == matY[i, j])
-            {
                 result += 1;
-            }
         }
 
         return result;
