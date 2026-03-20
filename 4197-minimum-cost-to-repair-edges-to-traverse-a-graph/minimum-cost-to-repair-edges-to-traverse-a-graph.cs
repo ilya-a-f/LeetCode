@@ -2,7 +2,7 @@ public class Solution
 {
     public int MinCost(int n, int[][] edges, int k)
     {
-        var list = BuildAdjacencyList(out var minCost, out var maxCost);
+        var adj = BuildAdjacencyList(out var minCost, out var maxCost);
         var queue = new Queue<int>();
         var visited = new bool[n];
 
@@ -33,7 +33,7 @@ public class Solution
             {
                 var curr = queue.Dequeue();
 
-                foreach (var (next, cost) in list[curr])
+                foreach (var (next, cost) in adj[curr])
                 {
                     if (visited[next] || cost > money)
                         continue;
@@ -53,25 +53,25 @@ public class Solution
             out int minCost,
             out int maxCost)
         {
+            var adj = new List<(int Next, int Cost)>[n];
             minCost = int.MaxValue;
             maxCost = int.MinValue;
-            var list = new List<(int Next, int Cost)>[n];
 
             for (var i = 0; i < n; i++)
-                list[i] = new();
+                adj[i] = new();
 
             foreach (var edge in edges)
             {
                 var u = edge[0];
                 var v = edge[1];
                 var w = edge[2];
-                list[u].Add((v, w));
-                list[v].Add((u, w));
+                adj[u].Add((v, w));
+                adj[v].Add((u, w));
                 minCost = Math.Min(w, minCost);
                 maxCost = Math.Max(w, maxCost);
             }
 
-            return list;
+            return adj;
         }
     }
 }
