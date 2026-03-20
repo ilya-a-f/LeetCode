@@ -5,8 +5,9 @@ public class Solution
         var list = BuildAdjacencyList(out var minCost, out var maxCost);
         var queue = new Queue<int>();
         var visited = new bool[n];
-        var right = maxCost;
+
         var left = minCost;
+        var right = maxCost;
 
         while (left <= right)
         {
