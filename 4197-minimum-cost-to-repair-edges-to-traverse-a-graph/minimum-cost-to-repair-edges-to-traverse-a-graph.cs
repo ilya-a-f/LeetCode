@@ -4,9 +4,7 @@ public class Solution
     {
         var list = BuildAdjacencyList(out var weights);
         var queue = new Queue<int>();
-        // Version-based tracking: avoids O(n) Array.Fill on every BFS call
-        var visitedAt = new int[n];
-        var version = 0;
+        var visited = new bool[n];        
 
         // Binary search over sorted edge-weight indices, not raw [minW, maxW] integer range
         var left = 0;
@@ -26,10 +24,10 @@ public class Solution
 
         bool CheckCost(int money)
         {
-            version++; // O(1) logical reset — no array clearing needed
             queue.Clear();
             queue.Enqueue(0);
-            visitedAt[0] = version;
+            Array.Fill(visited, false);
+            visited[0] = true;
 
             for (var distance = 0; distance < k; distance++)
             for (var count = queue.Count; count > 0; count--)
@@ -38,13 +36,13 @@ public class Solution
 
                 foreach (var (next, cost) in list[curr])
                 {
-                    if (visitedAt[next] == version || cost > money)
+                    if (visited[next] || cost > money)
                         continue;
 
                     if (next == n - 1)
                         return true;
 
-                    visitedAt[next] = version;
+                    visited[next] = true;
                     queue.Enqueue(next);
                 }
             }
