@@ -23,28 +23,25 @@ public class Solution
 
         bool CheckCost(int money)
         {
-            var queue = new Queue<(int, int)>();
+            var queue = new Queue<int>([0]);
             var visited = new bool[n];
-            queue.Enqueue((0, k));
             visited[0] = true;
 
-            while (queue.Count > 0)
+            for (var distance = 0; distance < k; distance++)
+            for (var count = queue.Count; count > 0; count--)
             {
-                var (curr, repairsLeft) = queue.Dequeue();
+                var curr = queue.Dequeue();
 
                 foreach (var (next, cost) in list[curr])
                 {
                     if (visited[next] || cost > money)
                         continue;
 
-                    if (repairsLeft > 0)
-                    {
-                        if (next == n - 1)
-                            return true;
+                    if (next == n - 1)
+                        return true;
 
-                        visited[next] = true;
-                        queue.Enqueue((next, repairsLeft - 1));
-                    }
+                    visited[next] = true;
+                    queue.Enqueue(next);
                 }
             }
 
