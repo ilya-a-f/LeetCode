@@ -2,10 +2,7 @@ public class Solution
 {
     public int MinCost(int n, int[][] edges, int k)
     {
-        var min = int.MaxValue;
-        var max = int.MinValue;
-        var list = BuildAdjacencyList();
-
+        var list = BuildAdjacencyList(out var min, out var max);
         var left = min;
         var right = max;
 
@@ -48,8 +45,10 @@ public class Solution
             return false;
         }
 
-        List<(int Next, int Cost)>[] BuildAdjacencyList()
+        List<(int Next, int Cost)>[] BuildAdjacencyList(out int min, out int max)
         {
+            min = int.MaxValue;
+            max = int.MinValue;
             var list = new List<(int Next, int Cost)>[n];
 
             for (var i = 0; i < n; i++)
