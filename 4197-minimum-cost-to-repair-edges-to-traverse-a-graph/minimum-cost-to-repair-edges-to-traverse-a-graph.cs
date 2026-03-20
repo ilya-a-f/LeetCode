@@ -3,8 +3,10 @@ public class Solution
     public int MinCost(int n, int[][] edges, int k)
     {
         var list = BuildAdjacencyList(out var minCost, out var maxCost);
-        var left = minCost;
+        var queue = new Queue<int>();
+        var visited = new bool[n];
         var right = maxCost;
+        var left = minCost;
 
         while (left <= right)
         {
@@ -20,8 +22,9 @@ public class Solution
 
         bool CheckCost(int money)
         {
-            var queue = new Queue<int>([0]);
-            var visited = new bool[n];
+            queue.Clear();
+            queue.Enqueue(0);
+            Array.Fill(visited, false);
             visited[0] = true;
 
             for (var distance = 0; distance < k; distance++)
