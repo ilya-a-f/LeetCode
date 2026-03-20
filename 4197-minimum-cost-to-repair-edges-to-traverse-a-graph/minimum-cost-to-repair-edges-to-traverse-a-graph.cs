@@ -1,35 +1,77 @@
-public class Solution {
+public class Solution
+{
     public int MinCost(int n, int[][] edges, int k)
     {
-        var map = new Dictionary<int, HashSet<(int, int)>>();
-        for (var i = 0; i < n; ++i) map[i] = new();
-        foreach (var edge in edges)
+        var list = BuildAdjacencyList(out var minCost, out var maxCost);
+        var queue = new Queue<int>();
+        var visited = new bool[n];
+
+        var left = minCost;
+        var right = maxCost;
+
+        while (left <= right)
         {
-            var u = edge[0];
-            var v = edge[1];
-            var w = edge[2];
-            map[u].Add((v, w));
-            map[v].Add((u, w));
+            var money = left + (right - left) / 2;
+
+            if (CheckCost(money))
+                right = money - 1;
+            else
+                left = money + 1;
         }
-        var queue = new Queue<(int, int)>();
-        var costs = new int[n];
-        queue.Enqueue((0, 0));
-        for (var i = 0; i < k; ++i)
+
+        return left > maxCost ? -1 : left;
+
+        bool CheckCost(int money)
         {
-            for (var _ = queue.Count; _ > 0; --_)
+            queue.Clear();
+            queue.Enqueue(0);
+            Array.Fill(visited, false);
+            visited[0] = true;
+
+            for (var distance = 0; distance < k; distance++)
+            for (var count = queue.Count; count > 0; count--)
             {
-                var (currentNode, currentCost) = queue.Dequeue();
-                foreach (var (next, nextCost) in map[currentNode])
+                var curr = queue.Dequeue();
+
+                foreach (var (next, cost) in list[curr])
                 {
-                    var cost = Math.Max(nextCost, currentCost);
-                    if (costs[next] == 0 || costs[next] > cost)
-                    {
-                        costs[next] = cost;
-                        queue.Enqueue((next, cost));
-                    }
+                    if (visited[next] || cost > money)
+                        continue;
+
+                    if (next == n - 1)
+                        return true;
+
+                    visited[next] = true;
+                    queue.Enqueue(next);
                 }
             }
+
+            return false;
         }
-        return costs[n - 1] == 0 ? -1 : costs[n - 1];
+
+        List<(int Next, int Cost)>[] BuildAdjacencyList(
+            out int minCost,
+            out int maxCost)
+        {
+            minCost = int.MaxValue;
+            maxCost = int.MinValue;
+            var list = new List<(int Next, int Cost)>[n];
+
+            for (var i = 0; i < n; i++)
+                list[i] = new();
+
+            foreach (var edge in edges)
+            {
+                var u = edge[0];
+                var v = edge[1];
+                var w = edge[2];
+                list[u].Add((v, w));
+                list[v].Add((u, w));
+                minCost = Math.Min(w, minCost);
+                maxCost = Math.Max(w, maxCost);
+            }
+
+            return list;
+        }
     }
 }
