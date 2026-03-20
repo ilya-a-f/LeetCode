@@ -2,25 +2,24 @@ public class Solution
 {
     public int MinCost(int n, int[][] edges, int k)
     {
-        var list = BuildAdjacencyList(out var weights);
+        var list = BuildAdjacencyList(out var minCost, out var maxCost);
         var queue = new Queue<int>();
-        var visited = new bool[n];        
+        var visited = new bool[n];
 
-        // Binary search over sorted edge-weight indices, not raw [minW, maxW] integer range
-        var left = 0;
-        var right = weights.Length - 1;
+        var left = minCost;
+        var right = maxCost;
 
         while (left <= right)
         {
-            var mid = left + (right - left) / 2;
+            var money = left + (right - left) / 2;
 
-            if (CheckCost(weights[mid]))
-                right = mid - 1;
+            if (CheckCost(money))
+                right = money - 1;
             else
-                left = mid + 1;
+                left = money + 1;
         }
 
-        return left > weights.Length - 1 ? -1 : weights[left];
+        return left > maxCost ? -1 : left;
 
         bool CheckCost(int money)
         {
@@ -50,26 +49,28 @@ public class Solution
             return false;
         }
 
-        List<(int Next, int Cost)>[] BuildAdjacencyList(out int[] weights)
+        List<(int Next, int Cost)>[] BuildAdjacencyList(
+            out int minCost,
+            out int maxCost)
         {
+            minCost = int.MaxValue;
+            maxCost = int.MinValue;
             var list = new List<(int Next, int Cost)>[n];
-            var rawWeights = new int[edges.Length]; // Collect weights for sorted binary search
 
             for (var i = 0; i < n; i++)
                 list[i] = new();
 
-            for (var i = 0; i < edges.Length; i++)
+            foreach (var edge in edges)
             {
-                var u = edges[i][0];
-                var v = edges[i][1];
-                var w = edges[i][2];
+                var u = edge[0];
+                var v = edge[1];
+                var w = edge[2];
                 list[u].Add((v, w));
                 list[v].Add((u, w));
-                rawWeights[i] = w;
+                minCost = Math.Min(w, minCost);
+                maxCost = Math.Max(w, maxCost);
             }
 
-            Array.Sort(rawWeights); // Sort once; binary search operates on indices
-            weights = rawWeights;
             return list;
         }
     }
