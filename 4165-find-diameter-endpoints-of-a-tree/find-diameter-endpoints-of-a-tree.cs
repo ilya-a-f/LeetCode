@@ -7,8 +7,8 @@ public class Solution
         var nodes2 = FindFarthestNodes(start: nodes1[0]);
 
         // build result
-        Span<char> result = stackalloc char[n];
-        result.Fill('0');
+        var result = new char[n];
+        Array.Fill(result, '0');
 
         foreach (var node in nodes1)
             result[node] = '1';
