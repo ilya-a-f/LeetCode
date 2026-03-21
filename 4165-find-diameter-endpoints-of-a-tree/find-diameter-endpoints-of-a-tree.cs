@@ -36,8 +36,8 @@ public class Solution
                 {
                     if (!visited[next])
                     {
-                        nextLevel.Add(next);
                         visited[next] = true;
+                        nextLevel.Add(next);
                     }
                 }
             }
