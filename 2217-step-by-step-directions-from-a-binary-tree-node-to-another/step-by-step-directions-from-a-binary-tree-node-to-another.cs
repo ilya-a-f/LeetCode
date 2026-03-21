@@ -28,37 +28,24 @@ public class Solution
 
         bool FindDirections(Stack<char> buf, TreeNode node, int value)
         {
-            var callStack = new Stack<(TreeNode cur, int phase)>();
-            callStack.Push((node, 0));
-            bool found = false;
-
-            while (callStack.Count > 0)
+            if (node.val == value)
             {
-                var (cur, phase) = callStack.Pop();
-
-                if (phase == 0)                             // First visit: check value, then explore left
-                {
-                    if (cur.val == value) { found = true; continue; }
-
-                    callStack.Push((cur, 1));               // Resume here when left subtree returns
-                    if (cur.left != null)
-                        callStack.Push((cur.left, 0));
-                }
-                else if (phase == 1)                        // Returned from left subtree
-                {
-                    if (found) { buf.Push('L'); continue; } // Found in left: record direction, propagate up
-
-                    callStack.Push((cur, 2));               // Resume here when right subtree returns
-                    if (cur.right != null)
-                        callStack.Push((cur.right, 0));
-                }
-                else                                        // phase == 2: returned from right subtree
-                {
-                    if (found) buf.Push('R');               // Found in right: record direction, propagate up
-                }
+                return true;
             }
 
-            return found;
+            if (node.left != null && FindDirections(buf, node.left, value))
+            {
+                buf.Push('L');
+                return true;
+            }
+
+            if (node.right != null && FindDirections(buf, node.right, value))
+            {
+                buf.Push('R');
+                return true;
+            }
+
+            return false;
         }
     }
 }
