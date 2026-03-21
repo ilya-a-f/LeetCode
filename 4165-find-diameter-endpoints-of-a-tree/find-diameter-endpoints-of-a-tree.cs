@@ -20,18 +20,18 @@ public class Solution
         List<int> FindFarestNodes(int start)
         {
             var nextLevel = new List<int>();
-            var prevLevel = new List<int>();
+            var currLevel = new List<int>();
             var visited = new bool[n];
             visited[start] = true;
             nextLevel.Add(start);
 
             while (nextLevel.Count > 0)
             {
-                (prevLevel, nextLevel) = (nextLevel, prevLevel);
+                (currLevel, nextLevel) = (nextLevel, currLevel);
                 nextLevel.Clear();
 
-                foreach (var node in prevLevel)
-                foreach (var next in adj[node])
+                foreach (var curr in currLevel)
+                foreach (var next in adj[curr])
                 {
                     if (!visited[next])
                     {
@@ -41,7 +41,7 @@ public class Solution
                 }
             }
 
-            return prevLevel;
+            return currLevel;
         }
 
         List<int>[] BuildAdjacencyList()
