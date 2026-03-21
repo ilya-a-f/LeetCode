@@ -2,56 +2,49 @@ public class Solution
 {
     public string GetDirections(TreeNode root, int startValue, int destValue)
     {
-        var adj = new Dictionary<int, List<(int, char)>>();
-        BuildAdjacencyDict(root);
+        var buf1 = new StringBuilder();
+        var buf2 = new StringBuilder();
+        FindDirections(buf1, root, startValue);
+        FindDirections(buf2, root, destValue);
 
-        var result = new StringBuilder();
-        var visited = new HashSet<int>();
-        visited.Add(startValue);
-        FindDirections(startValue);
-        return result.ToString();
+        var prefix = CommonPrefix(buf1, buf2);
+        var dir1 = buf1.ToString()[prefix..];
+        var dir2 = buf2.ToString()[prefix..];
+        return new string('U', dir1.Length) + new string(dir2);
 
-        bool FindDirections(int node)
+        int CommonPrefix(StringBuilder buf1, StringBuilder buf2)
         {
-            if (node == destValue)
-                return true;
+            var length = 0;
 
-            foreach (var (next, dir) in adj[node])
-            {
-                if (visited.Add(next))
-                {
-                    result.Append(dir);
+            while (length < buf1.Length && length < buf2.Length
+                && buf1[length] == buf2[length])
+                length += 1;
 
-                    if (FindDirections(next))
-                        return true;
-
-                    result.Length -= 1;
-                }
-            }
-
-            return false;
+            return length;
         }
 
-        void BuildAdjacencyDict(TreeNode node)
+        bool FindDirections(StringBuilder buffer, TreeNode node, int value)
         {
-            adj.TryAdd(node.val, new());
-
-            if (node.left != null)
-            {
-                adj.TryAdd(node.left.val, new());
-                adj[node.left.val].Add((node.val, 'U'));
-                adj[node.val].Add((node.left.val, 'L'));
-                BuildAdjacencyDict(node.left);
-            }
-
-            if (node.right != null)
-            {
-                adj.TryAdd(node.right.val, new());
-                adj[node.right.val].Add((node.val, 'U'));
-                adj[node.val].Add((node.right.val, 'R'));
-                BuildAdjacencyDict(node.right);
-            }
-        }        
+            if (node == null)
+                return false;
+            
+            if (node.val == value)
+                return true;
+            
+            buffer.Append('L');
+            if (FindDirections(buffer, node.left, value))
+                return true;
+            else
+                buffer.Length -= 1;
+            
+            buffer.Append('R');
+            if (FindDirections(buffer, node.right, value))
+                return true;
+            else
+                buffer.Length -= 1;
+            
+            return false;
+        }
     }
 }
 
