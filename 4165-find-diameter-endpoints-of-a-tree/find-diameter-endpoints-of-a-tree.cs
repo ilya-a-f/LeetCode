@@ -3,8 +3,8 @@ public class Solution
     public string FindSpecialNodes(int n, int[][] edges)
     {
         var adj = BuildAdjacencyList();
-        var nodes1 = FindFarestNodes(0);
-        var nodes2 = FindFarestNodes(nodes1[0]);
+        var nodes1 = FindFarestNodes(start: 0);
+        var nodes2 = FindFarestNodes(start: nodes1[0]);
 
         var buffer = new char[n];
         Array.Fill(buffer, '0');
