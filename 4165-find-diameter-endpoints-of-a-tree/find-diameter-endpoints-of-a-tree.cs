@@ -3,17 +3,17 @@ public class Solution
     public string FindSpecialNodes(int n, int[][] edges)
     {
         var adj = BuildAdjacencyList();
+        var nodes1 = FindFarestNodes(0);
+        var nodes2 = FindFarestNodes(nodes1[0]);
+
         var buffer = new char[n];
         Array.Fill(buffer, '0');
 
-        var ends1 = FindFarestNodes(0);
-        var ends2 = FindFarestNodes(ends1[0]);
+        foreach (var node in nodes1)
+            buffer[node] = '1';
 
-        foreach (var end in ends1)
-            buffer[end] = '1';
-
-        foreach (var end in ends2)
-            buffer[end] = '1';
+        foreach (var node in nodes2)
+            buffer[node] = '1';
 
         return new string(buffer);
 
