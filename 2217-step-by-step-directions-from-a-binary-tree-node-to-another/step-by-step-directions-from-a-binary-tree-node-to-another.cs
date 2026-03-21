@@ -2,54 +2,48 @@ public class Solution
 {
     public string GetDirections(TreeNode root, int startValue, int destValue)
     {
-        var buf1 = new StringBuilder();
-        var buf2 = new StringBuilder();
+        var buf1 = new Stack<char>();
+        var buf2 = new Stack<char>();
         FindDirections(buf1, root, startValue);
         FindDirections(buf2, root, destValue);
+        
+        while (buf1.Count > 0 && buf2.Count > 0
+            && buf1.Peek() == buf2.Peek())
+        {
+            buf1.Pop();
+            buf2.Pop();
+        }
 
-        var prefix = CommonPrefix(buf1, buf2);
-        var length = buf1.Length + buf2.Length - 2 * prefix;
+        var length = buf1.Count + buf2.Count;
         var result = new StringBuilder(length);
 
-        for (var i = prefix; i < buf1.Length; i++)
+        while (buf1.TryPop(out _))
             result.Append('U');
 
-        for (var i = prefix; i < buf2.Length; i++)
-            result.Append(buf2[i]);
+        while (buf2.TryPop(out var pop))
+            result.Append(pop);
 
         return result.ToString();
 
-        int CommonPrefix(StringBuilder buf1, StringBuilder buf2)
-        {
-            var length = 0;
-
-            while (length < buf1.Length && length < buf2.Length
-                && buf1[length] == buf2[length])
-                length += 1;
-
-            return length;
-        }
-
-        bool FindDirections(StringBuilder buffer, TreeNode node, int value)
-        {
-            if (node == null)
-                return false;
-            
+        bool FindDirections(Stack<char> buf, TreeNode node, int value)
+        {           
             if (node.val == value)
+            {
                 return true;
-            
-            buffer.Append('L');
-            if (FindDirections(buffer, node.left, value))
+            }            
+
+            if (node.left != null && FindDirections(buf, node.left, value))
+            {
+                buf.Push('L');
                 return true;
-            else
-                buffer.Length -= 1;
-            
-            buffer.Append('R');
-            if (FindDirections(buffer, node.right, value))
+            }               
+
+            if (node.right != null && FindDirections(buf, node.right, value))
+            {
+                buf.Push('R');
                 return true;
-            else
-                buffer.Length -= 1;
-            
+            }
+
             return false;
         }
     }
