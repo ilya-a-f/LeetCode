@@ -4,8 +4,9 @@ public class Solution
     {
         var buf1 = new Stack<char>();
         var buf2 = new Stack<char>();
-        FindDirections(buf1, root, startValue);
-        FindDirections(buf2, root, destValue);
+
+        // Single DFS finds both targets simultaneously instead of two separate passes
+        FindDirections(root);
 
         while (buf1.TryPeek(out var peek1)
             && buf2.TryPeek(out var peek2)
@@ -26,26 +27,29 @@ public class Solution
 
         return result.ToString();
 
-        bool FindDirections(Stack<char> buf, TreeNode node, int value)
+        // Returns bitmask: bit 0 = startValue found, bit 1 = destValue found
+        int FindDirections(TreeNode node)
         {
-            if (node.val == value)
-            {
-                return true;
-            }
+            if (node == null) return 0;
 
-            if (node.left != null && FindDirections(buf, node.left, value))
-            {
-                buf.Push('L');
-                return true;
-            }
+            int found = 0;
+            if (node.val == startValue) found |= 1;
+            if (node.val == destValue) found |= 2;
 
-            if (node.right != null && FindDirections(buf, node.right, value))
-            {
-                buf.Push('R');
-                return true;
-            }
+            // Search left subtree, push directions to the appropriate buffer(s)
+            int leftFound = FindDirections(node.left);
+            if ((leftFound & 1) != 0 && (found & 1) == 0) { buf1.Push('L'); found |= 1; }
+            if ((leftFound & 2) != 0 && (found & 2) == 0) { buf2.Push('L'); found |= 2; }
 
-            return false;
+            // Short-circuit: both targets found, skip the entire right subtree
+            if (found == 3) return 3;
+
+            // Search right subtree only if at least one target is still missing
+            int rightFound = FindDirections(node.right);
+            if ((rightFound & 1) != 0 && (found & 1) == 0) { buf1.Push('R'); found |= 1; }
+            if ((rightFound & 2) != 0 && (found & 2) == 0) { buf2.Push('R'); found |= 2; }
+
+            return found;
         }
     }
 }
