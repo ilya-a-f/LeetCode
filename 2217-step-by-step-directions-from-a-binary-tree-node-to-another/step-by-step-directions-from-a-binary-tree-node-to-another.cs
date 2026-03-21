@@ -11,26 +11,40 @@ public class Solution
         FindDirections(startValue);
         return result.ToString();
 
-        bool FindDirections(int node)
+bool FindDirections(int startNode)
+{
+    var stack = new Stack<(int node, int idx)>();
+    stack.Push((startNode, 0));
+
+    while (stack.Count > 0)
+    {
+        var (node, idx) = stack.Pop();
+
+        if (node == destValue)
+            return true;
+
+        var neighbors = adj[node];
+        bool pushed = false;
+
+        for (int i = idx; i < neighbors.Count; i++)
         {
-            if (node == destValue)
-                return true;
-
-            foreach (var (next, dir) in adj[node])
+            var (next, dir) = neighbors[i];
+            if (visited.Add(next))
             {
-                if (visited.Add(next))
-                {
-                    result.Append(dir);
-
-                    if (FindDirections(next))
-                        return true;
-
-                    result.Length -= 1;
-                }
+                stack.Push((node, i + 1)); // resume from next neighbor on backtrack
+                result.Append(dir);
+                stack.Push((next, 0));
+                pushed = true;
+                break;
             }
-
-            return false;
         }
+
+        if (!pushed && result.Length > 0)
+            result.Length -= 1; // backtrack
+    }
+
+    return false;
+}
 
         void BuildAdjacencyDict(TreeNode node)
         {
