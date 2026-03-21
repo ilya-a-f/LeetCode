@@ -3,24 +3,25 @@ public class Solution
     public string FindSpecialNodes(int n, int[][] edges)
     {
         var adj = BuildAdjacencyList();
-        var nodes1 = FindFarestNodes(start: 0);
-        var nodes2 = FindFarestNodes(start: nodes1[0]);
+        var nodes1 = FindFarthestNodes(start: 0);
+        var nodes2 = FindFarthestNodes(start: nodes1[0]);
 
-        var buffer = new char[n];
-        Array.Fill(buffer, '0');
+        // build result
+        var result = new char[n];
+        Array.Fill(result, '0');
 
         foreach (var node in nodes1)
-            buffer[node] = '1';
+            result[node] = '1';
 
         foreach (var node in nodes2)
-            buffer[node] = '1';
+            result[node] = '1';
 
-        return new string(buffer);
+        return new string(result);
 
-        List<int> FindFarestNodes(int start)
+        List<int> FindFarthestNodes(int start)
         {
-            var nextLevel = new List<int>();
-            var currLevel = new List<int>();
+            var currLevel = new List<int>(n);
+            var nextLevel = new List<int>(n);
             var visited = new bool[n];
             visited[start] = true;
             nextLevel.Add(start);
