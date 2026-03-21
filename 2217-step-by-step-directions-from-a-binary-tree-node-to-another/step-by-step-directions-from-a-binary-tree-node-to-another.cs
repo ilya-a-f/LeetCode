@@ -8,9 +8,16 @@ public class Solution
         FindDirections(buf2, root, destValue);
 
         var prefix = CommonPrefix(buf1, buf2);
-        var dir1 = buf1.ToString()[prefix..];
-        var dir2 = buf2.ToString()[prefix..];
-        return new string('U', dir1.Length) + new string(dir2);
+        var length = buf1.Length + buf2.Length - 2 * prefix;
+        var result = new StringBuilder(length);
+
+        for (var i = prefix; i < buf1.Length; i++)
+            result.Append('U');
+
+        for (var i = prefix; i < buf2.Length; i++)
+            result.Append(buf2[i]);
+
+        return result.ToString();
 
         int CommonPrefix(StringBuilder buf1, StringBuilder buf2)
         {
