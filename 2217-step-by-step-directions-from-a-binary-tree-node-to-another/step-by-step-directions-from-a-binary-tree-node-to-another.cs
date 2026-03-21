@@ -6,9 +6,10 @@ public class Solution
         var buf2 = new Stack<char>();
         FindDirections(buf1, root, startValue);
         FindDirections(buf2, root, destValue);
-        
-        while (buf1.Count > 0 && buf2.Count > 0
-            && buf1.Peek() == buf2.Peek())
+
+        while (buf1.TryPeek(out var peek1)
+            && buf2.TryPeek(out var peek2)
+            && peek1 == peek2)
         {
             buf1.Pop();
             buf2.Pop();
