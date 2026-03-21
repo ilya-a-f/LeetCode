@@ -18,7 +18,7 @@ public class Solution
         var length = buf1.Count + buf2.Count;
         var result = new StringBuilder(length);
 
-        while (buf1.TryPop(out _))
+        while (buf1.TryPop(out var pop))
             result.Append('U');
 
         while (buf2.TryPop(out var pop))
@@ -27,17 +27,17 @@ public class Solution
         return result.ToString();
 
         bool FindDirections(Stack<char> buf, TreeNode node, int value)
-        {           
+        {
             if (node.val == value)
             {
                 return true;
-            }            
+            }
 
             if (node.left != null && FindDirections(buf, node.left, value))
             {
                 buf.Push('L');
                 return true;
-            }               
+            }
 
             if (node.right != null && FindDirections(buf, node.right, value))
             {
@@ -49,5 +49,3 @@ public class Solution
         }
     }
 }
-
-            
