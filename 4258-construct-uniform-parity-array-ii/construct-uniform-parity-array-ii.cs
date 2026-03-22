@@ -4,10 +4,12 @@ public class Solution
     {
         var min = nums1.Min();
 
+        if (int.IsOddInteger(min))
+            return true;
+
         foreach (var num in nums1)
         {
-            if (int.IsEvenInteger(min) &&
-                int.IsOddInteger(num))
+            if (int.IsOddInteger(num))
                 return false;
         }
 
