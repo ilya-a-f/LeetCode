@@ -11,6 +11,6 @@ public class Solution
             foundOdd |= int.IsOddInteger(num);
         }
 
-        return int.IsOddInteger(min) || !foundOdd;
+        return !foundOdd || int.IsOddInteger(min);
     }
 }
