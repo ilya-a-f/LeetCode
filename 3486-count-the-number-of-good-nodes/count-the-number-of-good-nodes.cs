@@ -9,25 +9,25 @@ public class Solution
 
         int SubtreeSize(int current, int parent)
         {
-            var count = 1;
+            var total = 1;
             var isGood = true;
-            var first = null as int?;
+            var prevSize = null as int?;
 
             foreach (var child in adj[current])
             {
                 if (child != parent)
                 {
                     var size = SubtreeSize(child, current);
-                    isGood &= (first ?? size) == size;
-                    count += size;
-                    first = size;
+                    isGood &= (prevSize ?? size) == size;
+                    prevSize = size;
+                    total += size;
                 }
             }
 
             if (isGood)
                 result += 1;
 
-            return count;
+            return total;
         }
 
         List<int>[] BuildAdjacencyList()
