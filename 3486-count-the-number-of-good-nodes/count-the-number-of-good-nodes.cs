@@ -10,18 +10,22 @@ public class Solution
         int Dfs(int root, int parent)
         {
             var count = 1;
+            var isGood = true;
+            var firstSize = null as int?;
 
-            var sizes = adj[root]
-                .Where(child => child != parent)
-                .Select(child =>
-                {
-                    var size = Dfs(child, root);
-                    count += size;
-                    return size;
-                })
-                .ToList();
+            foreach (var child in adj[root])
+            {
+                if (child == parent)
+                    continue;
 
-            if (sizes.All(size => sizes[0] == size))
+                var size = Dfs(child, root);
+                count += size;
+
+                isGood &= firstSize is null || size == firstSize;
+                firstSize = size;
+            }
+
+            if (isGood)
                 result += 1;
 
             return count;
