@@ -14,7 +14,7 @@ public class Solution
         var n = grid[0].Length;
         var visited = new bool[m, n];
         var queue = new Queue<(int, int)>();
-        FindStartLocation();
+        EnqueueStartLocation();
 
         for (var length = 0; queue.Count > 0; length++)
         for (var count = queue.Count; count > 0; count--)
@@ -30,21 +30,21 @@ public class Solution
                     col < 0 || col >= n ||
                     visited[row, col])
                     continue;
-                
+
                 if (grid[row][col] == Food)
                     return length + 1;
-                
+
                 if (grid[row][col] == Free)
                 {
-                    queue.Enqueue((row, col));
                     visited[row, col] = true;
+                    queue.Enqueue((row, col));
                 }
             }
         }
 
         return -1;
 
-        void FindStartLocation()
+        void EnqueueStartLocation()
         {
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
