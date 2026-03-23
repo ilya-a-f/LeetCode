@@ -4,10 +4,10 @@ public class Solution
     {
         var result = 0;
         var adj = BuildAdjacencyList();
-        Size(current: 0, parent: -1);
+        SubtreeSize(current: 0, parent: -1);
         return result;
 
-        int Size(int current, int parent)
+        int SubtreeSize(int current, int parent)
         {
             var count = 1;
             var isGood = true;
@@ -17,7 +17,7 @@ public class Solution
             {
                 if (child != parent)
                 {
-                    var size = Size(child, current);
+                    var size = SubtreeSize(child, current);
                     isGood &= (first ?? size) == size;
                     count += size;
                     first = size;
