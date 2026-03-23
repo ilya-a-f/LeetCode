@@ -28,6 +28,7 @@ public class Solution
 
                 if (row < 0 || row >= m ||
                     col < 0 || col >= n ||
+                    grid[row][col] == Wall ||
                     visited[row, col])
                     continue;
 
