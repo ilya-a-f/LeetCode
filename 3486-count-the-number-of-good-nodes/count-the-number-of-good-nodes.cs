@@ -4,10 +4,10 @@ public class Solution
     {
         var result = 0;
         var adj = BuildAdjacencyList();
-        Dfs(current: 0, parent: -1);
+        Size(current: 0, parent: -1);
         return result;
 
-        int Dfs(int current, int parent)
+        int Size(int current, int parent)
         {
             var count = 1;
             var isGood = true;
@@ -17,7 +17,7 @@ public class Solution
             {
                 if (child != parent)
                 {
-                    var size = Dfs(child, current);
+                    var size = Size(child, current);
                     isGood &= (first ?? size) == size;
                     count += size;
                     first = size;
