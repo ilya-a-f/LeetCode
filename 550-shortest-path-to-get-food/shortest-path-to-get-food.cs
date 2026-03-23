@@ -14,6 +14,7 @@ public class Solution
         var n = grid[0].Length;
         var visited = new bool[m, n];
         var queue = new Queue<(int, int)>();
+
         EnqueueStartLocation();
 
         for (var length = 0; queue.Count > 0; length++)
