@@ -4,25 +4,24 @@ public class Solution
     {
         var result = 0;
         var adj = BuildAdjacencyList();
-        Dfs(root: 0, parent: -1);
+        Dfs(current: 0, parent: -1);
         return result;
 
-        int Dfs(int root, int parent)
+        int Dfs(int current, int parent)
         {
             var count = 1;
             var isGood = true;
-            var firstSize = null as int?;
+            var first = null as int?;
 
-            foreach (var child in adj[root])
+            foreach (var child in adj[current])
             {
-                if (child == parent)
-                    continue;
-
-                var size = Dfs(child, root);
-                count += size;
-
-                isGood &= firstSize is null || size == firstSize;
-                firstSize = size;
+                if (child != parent)
+                {
+                    var size = Dfs(child, current);
+                    isGood &= (first ?? size) == size;
+                    count += size;
+                    first = size;
+                }
             }
 
             if (isGood)
