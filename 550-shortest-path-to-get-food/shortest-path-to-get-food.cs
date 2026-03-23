@@ -12,24 +12,26 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var visited = new bool[m, n];
-        var queue = new Queue<(int, int)>();
+        // Pack (row, col) into a single int — halves per-element queue memory vs. (int, int)
+        var queue = new Queue<int>();
         EnqueueStartLocation();
 
         for (var length = 0; queue.Count > 0; length++)
         for (var count = queue.Count; count > 0; count--)
         {
-            var (r, c) = queue.Dequeue();
+            var cell = queue.Dequeue();
+            var r = cell / n;
+            var c = cell % n;
 
             foreach (var (dr, dc) in Moves)
             {
                 var row = r + dr;
                 var col = c + dc;
 
+                // 'X' now doubles as a visited marker — merges two original checks into one
                 if (row < 0 || row >= m ||
                     col < 0 || col >= n ||
-                    grid[row][col] == Wall ||
-                    visited[row, col])
+                    grid[row][col] == Wall)
                     continue;
 
                 if (grid[row][col] == Food)
@@ -37,8 +39,8 @@ public class Solution
 
                 if (grid[row][col] == Free)
                 {
-                    visited[row, col] = true;
-                    queue.Enqueue((row, col));
+                    grid[row][col] = Wall; // mark visited in-place; eliminates the bool[m,n] array
+                    queue.Enqueue(row * n + col);
                 }
             }
         }
@@ -52,8 +54,8 @@ public class Solution
             {
                 if (grid[i][j] == Your)
                 {
-                    visited[i, j] = true;
-                    queue.Enqueue((i, j));
+                    grid[i][j] = Wall; // mark start visited in-place before BFS begins
+                    queue.Enqueue(i * n + j);
                     return;
                 }
             }
