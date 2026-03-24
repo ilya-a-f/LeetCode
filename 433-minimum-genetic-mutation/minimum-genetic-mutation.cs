@@ -2,10 +2,8 @@ public class Solution
 {
     public int MinMutation(string startGene, string endGene, string[] bank)
     {
-        var visited = new HashSet<string>();
-        var queue = new Queue<string>();
-        queue.Enqueue(startGene);
-        visited.Add(startGene);
+        var queue = new Queue<string>([startGene]);
+        var visited = new HashSet<string>([startGene]);
 
         for (var mutation = 0; queue.Count > 0; mutation++)
         for (var count = queue.Count; count > 0; count--)
