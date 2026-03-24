@@ -4,7 +4,6 @@ public class Solution
     {
         var visited = new HashSet<string>();
         var queue = new Queue<string>();
-        var dict = BuildAdjacencyDict();
         queue.Enqueue(startGene);
         visited.Add(startGene);
 
@@ -13,8 +12,11 @@ public class Solution
         {
             var gene = queue.Dequeue();
 
-            foreach (var candidate in dict[gene])
+            foreach (var candidate in bank)
             {
+                if (Difference(gene, candidate) != 1)
+                    continue;
+
                 if (candidate == endGene)
                     return mutation + 1;
 
@@ -24,36 +26,6 @@ public class Solution
         }
 
         return -1;
-
-        Dictionary<string, List<string>> BuildAdjacencyDict()
-        {
-            var dict = new Dictionary<string, List<string>>();
-            dict[startGene] = new();
-            dict[endGene] = new();
-
-            foreach (var gene in bank)
-            {
-                dict[gene] = new();
-
-                if (Difference(startGene, gene) == 1)
-                {
-                    dict[startGene].Add(gene);
-                    dict[gene].Add(startGene);
-                }
-            }
-
-            for (var i = 0; i < bank.Length - 1; i++)
-            for (var j = i + 1; j < bank.Length; j++)
-            {
-                if (Difference(bank[i], bank[j]) == 1)
-                {
-                    dict[bank[i]].Add(bank[j]);
-                    dict[bank[j]].Add(bank[i]);
-                }
-            }
-
-            return dict;
-        }
 
         int Difference(string s, string t)
         {
