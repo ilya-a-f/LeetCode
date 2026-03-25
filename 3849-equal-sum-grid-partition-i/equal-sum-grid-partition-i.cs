@@ -16,7 +16,7 @@ public class Solution
 
         return CheckPartition(rows) || CheckPartition(cols);
 
-        bool CheckPartition(long[] nums)
+        static bool CheckPartition(long[] nums)
         {
             var sum = nums.Sum();
 
