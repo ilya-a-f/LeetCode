@@ -2,6 +2,7 @@ public class Solution
 {
     public bool CanPartitionGrid(int[][] grid)
     {
+        var total = 0L;
         var m = grid.Length;
         var n = grid[0].Length;
         var rows = new long[m];
@@ -12,17 +13,17 @@ public class Solution
         {
             rows[i] += grid[i][j];
             cols[j] += grid[i][j];
+            total += grid[i][j];
         }
 
-        return CheckPartition(rows) || CheckPartition(cols);
+        return CheckPartition(rows, total)
+            || CheckPartition(cols, total);
 
-        static bool CheckPartition(long[] nums)
+        static bool CheckPartition(long[] nums, long total)
         {
-            var sum = nums.Sum();
-
             foreach (var num in nums)
             {
-                if ((sum -= 2 * num) == 0)
+                if ((total -= 2 * num) == 0)
                     return true;
             }
 
