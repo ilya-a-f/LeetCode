@@ -14,16 +14,15 @@ public class Solution
             cols[j] += grid[i][j];
         }
 
-        return CheckPartition(rows)
-            || CheckPartition(cols);
+        return CheckPartition(rows) || CheckPartition(cols);
 
-        bool CheckPartition(long[] arr)
+        bool CheckPartition(long[] nums)
         {
-            var sum = arr.Sum();
+            var sum = nums.Sum();
 
-            for (var i = 0; i < arr.Length; i++)
+            foreach (var num in nums)
             {
-                if ((sum -= arr[i] * 2) == 0)
+                if ((sum -= 2 * num) == 0)
                     return true;
             }
 
