@@ -22,13 +22,13 @@ public class Solution
             sum += node.val;
             result = Math.Max(result, sum);
 
-            if (node.left != parent)
+            //if (node.left != parent)
                 Dfs(node.left, node, sum);
 
-            if (node.right != parent)
+            //if (node.right != parent)
                 Dfs(node.right, node, sum);
 
-            if (parents[node] != parent)
+            //if (parents[node] != parent)
                 Dfs(parents[node], node, sum);
 
             path.Remove(node.val);
