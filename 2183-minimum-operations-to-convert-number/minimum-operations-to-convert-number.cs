@@ -14,16 +14,16 @@ public class Solution
 
             foreach(var num in nums)
             {
-                if (TryAndEnqueue(x + num) ||
-                    TryAndEnqueue(x - num) ||
-                    TryAndEnqueue(x ^ num))
+                if (TryOperation(x + num) ||
+                    TryOperation(x - num) ||
+                    TryOperation(x ^ num))
                     return operation + 1;
             }
         }
 
         return -1;
 
-        bool TryAndEnqueue(int x)
+        bool TryOperation(int x)
         {
             if (x == goal)
                 return true;
