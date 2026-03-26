@@ -2,14 +2,14 @@ public class Solution
 {
     public int MaxSum(TreeNode root)
     {
-        var dict = new Dictionary<TreeNode, List<TreeNode>>();
-        dict[root] = new List<TreeNode>();
+        var parents = new Dictionary<TreeNode, TreeNode>();
+        parents[root] = null;
         BuildAdjacencyDict(root);
 
         var result = int.MinValue;
         var path = new HashSet<int>();
 
-        foreach (var start in dict.Keys)
+        foreach (var start in parents.Keys)
             Dfs(start, parent: null, sum: 0);
 
         return result;
@@ -20,10 +20,11 @@ public class Solution
             {
                 sum += node.val;
                 result = Math.Max(result, sum);
+                var children = new[] { node.left, node.right, parents[node] };
 
-                foreach (var child in dict[node])
+                foreach (var child in children)
                 {
-                    if (child != parent)
+                    if (child != null && child != parent)
                         Dfs(child, node, sum);
                 }
 
@@ -35,15 +36,13 @@ public class Solution
         {
             if (node.left != null)
             {
-                dict[node.left] = [node];
-                dict[node].Add(node.left);
+                parents[node.left] = node;
                 BuildAdjacencyDict(node.left);
             }
 
             if (node.right != null)
             {
-                dict[node.right] = [node];
-                dict[node].Add(node.right);                
+                parents[node.right] = node;
                 BuildAdjacencyDict(node.right);
             }
         }
