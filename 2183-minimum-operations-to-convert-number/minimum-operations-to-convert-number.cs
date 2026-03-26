@@ -1,5 +1,8 @@
 public class Solution
 {
+    const int Low = 0;
+    const int High = 1000;
+
     public int MinimumOperations(int[] nums, int start, int goal)
     {
         var visited = new HashSet<int>();
@@ -28,8 +31,7 @@ public class Solution
             if (x == goal)
                 return true;
 
-            if (0 <= x && x <= 1000
-                && visited.Add(x))
+            if (Low <= x && x <= High && visited.Add(x))
                 queue.Enqueue(x);
 
             return false;
