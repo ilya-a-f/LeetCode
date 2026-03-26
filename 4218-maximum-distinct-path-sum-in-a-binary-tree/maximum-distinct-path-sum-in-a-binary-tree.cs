@@ -1,53 +1,48 @@
 public class Solution
 {
+    private class Node
+    {
+        public List<Node> nodes = new();
+        public int val;
+        public Node left;
+        public Node right;
+        public Node parent;
+        public Node(TreeNode node, Node parent = null)
+        {
+            this.val = node.val;
+            if (node.left != null) left = new(node.left, this);
+            if (node.right != null) right = new(node.right, this);
+            this.parent = parent;
+        }
+    }
+
+    private int res;
     public int MaxSum(TreeNode root)
     {
-        var dict = new Dictionary<TreeNode, List<TreeNode>>();
-        dict[root] = new();
-        BuildAdjacencyDict(root);
+        res = int.MinValue;
+        foreach (var node in ListNodes(new(root))) DFS(node, new(), new(), 0);
+        return res;
+    }
 
-        var path = new HashSet<int>();
-        var result = int.MinValue;
+    private void DFS(Node node, HashSet<Node> visited, HashSet<int> used, int curr)
+    {
+        if (node == null || visited.Contains(node) || used.Contains(node.val)) return;
+        curr += node.val;
+        visited.Add(node);
+        used.Add(node.val);
+        res = Math.Max(curr, res);
+        DFS(node.left, visited, used, curr);
+        DFS(node.right, visited, used, curr);
+        DFS(node.parent, visited, used, curr);
+        visited.Remove(node);
+        used.Remove(node.val);
+    }
 
-        foreach (var start in dict.Keys)
-            Dfs(start, null, 0);
-
-        return result;
-
-        void Dfs(TreeNode node, TreeNode parent, int pathSum)
-        {
-            if (!path.Add(node.val))
-                return;
-
-            pathSum += node.val;
-            result = Math.Max(result, pathSum);
-
-            foreach (var child in dict[node])
-            {
-                if (child != parent)
-                    Dfs(child, node, pathSum);
-            }
-
-            path.Remove(node.val);
-        }
-
-        void BuildAdjacencyDict(TreeNode node)
-        {
-            if (node.left != null)
-            {
-                dict[node.left] = new();
-                dict[node].Add(node.left);
-                dict[node.left].Add(node);
-                BuildAdjacencyDict(node.left);
-            }
-
-            if (node.right != null)
-            {
-                dict[node.right] = new();
-                dict[node].Add(node.right);
-                dict[node.right].Add(node);
-                BuildAdjacencyDict(node.right);
-            }
-        }
+    private IEnumerable<Node> ListNodes(Node node)
+    {
+        if (node == null) yield break;
+        yield return node;
+        foreach (var child in ListNodes(node.left)) yield return child;
+        foreach (var child in ListNodes(node.right)) yield return child;
     }
 }
