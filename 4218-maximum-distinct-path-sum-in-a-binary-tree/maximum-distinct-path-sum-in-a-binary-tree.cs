@@ -16,22 +16,22 @@ public class Solution
 
         void Dfs(TreeNode node, TreeNode parent, int sum)
         {
-            if (node != null && path.Add(node.val))
-            {
-                sum += node.val;
-                result = Math.Max(result, sum);
+            if (node == null || !path.Add(node.val))
+                return;
 
-                if (node.left != parent)
-                    Dfs(node.left, node, sum);
+            sum += node.val;
+            result = Math.Max(result, sum);
 
-                if (node.right != parent)
-                    Dfs(node.right, node, sum);
+            if (node.left != parent)
+                Dfs(node.left, node, sum);
 
-                if (parents[node] != parent)
-                    Dfs(parents[node], node, sum);
+            if (node.right != parent)
+                Dfs(node.right, node, sum);
 
-                path.Remove(node.val);
-            }
+            if (parents[node] != parent)
+                Dfs(parents[node], node, sum);
+
+            path.Remove(node.val);
         }
 
         void BuildParentsDict(TreeNode node)
