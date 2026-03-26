@@ -2,19 +2,20 @@ public class Solution
 {
     public int MaxSum(TreeNode root)
     {
-        var dict = new Dictionary<TreeNode, List<TreeNode>>();
-        dict[root] = new();
-        BuildAdjacencyDict(root);
+        // Replace full bidirectional adjacency lists with a lean parent-only map
+        var parentMap = new Dictionary<TreeNode, TreeNode>();
+        var allNodes = new List<TreeNode>();
+        BuildParentMap(root);
 
         var path = new HashSet<int>();
         var result = int.MinValue;
 
-        foreach (var start in dict.Keys)
+        foreach (var start in allNodes)
             Dfs(start, null, 0);
 
         return result;
 
-        void Dfs(TreeNode node, TreeNode parent, int pathSum)
+        void Dfs(TreeNode node, TreeNode dfParent, int pathSum)
         {
             if (!path.Add(node.val))
                 return;
@@ -22,31 +23,30 @@ public class Solution
             pathSum += node.val;
             result = Math.Max(result, pathSum);
 
-            foreach (var child in dict[node])
-            {
-                if (child != parent)
-                    Dfs(child, node, pathSum);
-            }
+            // Access children directly via tree pointers — no dictionary lookup required
+            if (node.left != null && node.left != dfParent)
+                Dfs(node.left, node, pathSum);
+            if (node.right != null && node.right != dfParent)
+                Dfs(node.right, node, pathSum);
+            // Ascend to tree-parent via the lean map — one lookup instead of list iteration
+            if (parentMap.TryGetValue(node, out var treeParent) && treeParent != dfParent)
+                Dfs(treeParent, node, pathSum);
 
             path.Remove(node.val);
         }
 
-        void BuildAdjacencyDict(TreeNode node)
+        void BuildParentMap(TreeNode node)
         {
+            allNodes.Add(node); // Collect all nodes as DFS starting candidates
             if (node.left != null)
             {
-                dict[node.left] = new();
-                dict[node].Add(node.left);
-                dict[node.left].Add(node);
-                BuildAdjacencyDict(node.left);
+                parentMap[node.left] = node; // Store only the upward (child → parent) edge
+                BuildParentMap(node.left);
             }
-
             if (node.right != null)
             {
-                dict[node.right] = new();
-                dict[node].Add(node.right);
-                dict[node.right].Add(node);
-                BuildAdjacencyDict(node.right);
+                parentMap[node.right] = node; // Store only the upward (child → parent) edge
+                BuildParentMap(node.right);
             }
         }
     }
