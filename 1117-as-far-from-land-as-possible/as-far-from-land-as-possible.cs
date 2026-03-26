@@ -30,7 +30,7 @@ public class Solution
         for (var count = queue.Count; count > 0; count--)
         {
             var (r, c) = queue.Dequeue();
-                
+
             foreach (var (dr, dc) in Moves)
             {
                 var row = r + dr;
