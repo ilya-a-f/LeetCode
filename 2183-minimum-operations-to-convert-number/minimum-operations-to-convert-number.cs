@@ -1,7 +1,7 @@
 public class Solution
 {
-    const int Low = 0;
-    const int High = 1000;
+    const int Min = 0;
+    const int Max = 1000;
 
     public int MinimumOperations(int[] nums, int start, int goal)
     {
@@ -31,7 +31,7 @@ public class Solution
             if (x == goal)
                 return true;
 
-            if (Low <= x && x <= High && visited.Add(x))
+            if (Min <= x && x <= Max && visited.Add(x))
                 queue.Enqueue(x);
 
             return false;
