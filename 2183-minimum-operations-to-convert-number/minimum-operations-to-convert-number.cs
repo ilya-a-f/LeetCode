@@ -12,7 +12,7 @@ public class Solution
         {
             var x = queue.Dequeue();
 
-            foreach(var num in nums)
+            foreach (var num in nums)
             {
                 if (TryOperation(x + num) ||
                     TryOperation(x - num) ||
@@ -28,10 +28,8 @@ public class Solution
             if (x == goal)
                 return true;
 
-            if (x < 0 || x > 1000)
-                return false;
-
-            if (visited.Add(x))
+            if (0 <= x && x <= 1000
+                && visited.Add(x))
                 queue.Enqueue(x);
 
             return false;
