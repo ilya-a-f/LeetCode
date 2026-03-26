@@ -3,7 +3,7 @@ public class Solution
     public int MaxSum(TreeNode root)
     {
         var dict = new Dictionary<TreeNode, List<TreeNode>>();
-        dict[root] = new List<TreeNode>(3);
+        dict[root] = new List<TreeNode>();
         BuildAdjacencyDict(root);
 
         var path = new HashSet<int>();
@@ -16,36 +16,34 @@ public class Solution
 
         void Dfs(TreeNode node, TreeNode parent, int pathSum)
         {
-            if (!path.Add(node.val))
-                return;
-
-            pathSum += node.val;
-            result = Math.Max(result, pathSum);
-
-            foreach (var child in dict[node])
+            if (path.Add(node.val))
             {
-                if (child != parent)
-                    Dfs(child, node, pathSum);
-            }
+                pathSum += node.val;
+                result = Math.Max(result, pathSum);
 
-            path.Remove(node.val);
+                foreach (var child in dict[node])
+                {
+                    if (child != parent)
+                        Dfs(child, node, pathSum);
+                }
+
+                path.Remove(node.val);
+            }
         }
 
         void BuildAdjacencyDict(TreeNode node)
         {
             if (node.left != null)
             {
-                dict[node.left] = new(3);
+                dict[node.left] = [node];
                 dict[node].Add(node.left);
-                dict[node.left].Add(node);
                 BuildAdjacencyDict(node.left);
             }
 
             if (node.right != null)
             {
-                dict[node.right] = new(3);
-                dict[node].Add(node.right);
-                dict[node.right].Add(node);
+                dict[node.right] = [node];
+                dict[node].Add(node.right);                
                 BuildAdjacencyDict(node.right);
             }
         }
