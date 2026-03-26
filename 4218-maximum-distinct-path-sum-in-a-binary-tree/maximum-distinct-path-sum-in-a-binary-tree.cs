@@ -4,7 +4,7 @@ public class Solution
     {
         var parents = new Dictionary<TreeNode, TreeNode>();
         parents[root] = null;
-        BuildAdjacencyDict(root);
+        BuildParentsDict(root);
 
         var result = int.MinValue;
         var path = new HashSet<int>();
@@ -34,18 +34,18 @@ public class Solution
             }
         }
 
-        void BuildAdjacencyDict(TreeNode node)
+        void BuildParentsDict(TreeNode node)
         {
             if (node.left != null)
             {
                 parents[node.left] = node;
-                BuildAdjacencyDict(node.left);
+                BuildParentsDict(node.left);
             }
 
             if (node.right != null)
             {
                 parents[node.right] = node;
-                BuildAdjacencyDict(node.right);
+                BuildParentsDict(node.right);
             }
         }
     }
