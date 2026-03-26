@@ -8,7 +8,7 @@ public class Solution
 
     public int MaxDistance(int[][] grid)
     {
-        var distance = 0;
+        var result = 0;
         var n = grid.Length;
         var visited = new bool[n, n];
         var queue = new Queue<(int, int)>();
@@ -26,33 +26,30 @@ public class Solution
         if (queue.Count == 0 || queue.Count == n * n)
             return -1;
 
-        while (queue.Count > 0)
+        for (var distance = 0; queue.Count > 0; distance++)
+        for (var count = queue.Count; count > 0; count--)
         {
-            distance += 1;
-
-            for (var i = queue.Count; i > 0; i--)
-            {
-                var (r, c) = queue.Dequeue();
+            var (r, c) = queue.Dequeue();
                 
-                foreach (var (dr, dc) in Moves)
-                {
-                    var row = r + dr;
-                    var col = c + dc;
+            foreach (var (dr, dc) in Moves)
+            {
+                var row = r + dr;
+                var col = c + dc;
 
-                    if (row < 0 || row >= n ||
-                        col < 0 || col >= n)
-                        continue;
-                    
-                    if (grid[row][col] == Land ||
-                        visited[row, col])
-                        continue;
-                    
-                    queue.Enqueue((row, col));
-                    visited[row, col] = true;
-                }
+                if (row < 0 || row >= n ||
+                    col < 0 || col >= n)
+                    continue;
+
+                if (grid[row][col] == Land ||
+                    visited[row, col])
+                    continue;
+
+                queue.Enqueue((row, col));
+                visited[row, col] = true;
+                result = distance + 1;
             }
         }
 
-        return distance - 1;
+        return result;
     }
 }
