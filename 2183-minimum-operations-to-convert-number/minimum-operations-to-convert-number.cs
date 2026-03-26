@@ -11,25 +11,30 @@ public class Solution
         for (var count = queue.Count; count > 0; count--)
         {
             var x = queue.Dequeue();
-            if (x == goal)
-                return operation;
-
-            if (x < 0 || x > 1000)
-                continue;
 
             foreach(var num in nums)
             {
-                if (visited.Add(x + num))
-                    queue.Enqueue(x + num);
-
-                if (visited.Add(x - num))
-                    queue.Enqueue(x - num);
-
-                if (visited.Add(x ^ num))
-                    queue.Enqueue(x ^ num);
+                if (TryAndEnqueue(x + num) ||
+                    TryAndEnqueue(x - num) ||
+                    TryAndEnqueue(x ^ num))
+                    return operation + 1;
             }
         }
 
         return -1;
+
+        bool TryAndEnqueue(int x)
+        {
+            if (x == goal)
+                return true;
+
+            if (x < 0 || x > 1000)
+                return false;
+
+            if (visited.Add(x))
+                queue.Enqueue(x);
+
+            return false;
+        }
     }
 }
