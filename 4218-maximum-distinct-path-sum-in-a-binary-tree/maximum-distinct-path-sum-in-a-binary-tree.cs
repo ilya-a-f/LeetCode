@@ -6,25 +6,25 @@ public class Solution
         dict[root] = new List<TreeNode>();
         BuildAdjacencyDict(root);
 
-        var path = new HashSet<int>();
         var result = int.MinValue;
+        var path = new HashSet<int>();
 
         foreach (var start in dict.Keys)
-            Dfs(start, null, 0);
+            Dfs(start, parent: null, sum: 0);
 
         return result;
 
-        void Dfs(TreeNode node, TreeNode parent, int pathSum)
+        void Dfs(TreeNode node, TreeNode parent, int sum)
         {
             if (path.Add(node.val))
             {
-                pathSum += node.val;
-                result = Math.Max(result, pathSum);
+                sum += node.val;
+                result = Math.Max(result, sum);
 
                 foreach (var child in dict[node])
                 {
                     if (child != parent)
-                        Dfs(child, node, pathSum);
+                        Dfs(child, node, sum);
                 }
 
                 path.Remove(node.val);
