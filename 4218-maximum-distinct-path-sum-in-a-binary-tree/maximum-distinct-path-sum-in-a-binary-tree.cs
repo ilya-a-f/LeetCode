@@ -16,18 +16,18 @@ public class Solution
 
         void Dfs(TreeNode node, TreeNode parent, int sum)
         {
-            if (path.Add(node.val))
+            if (node != null && path.Add(node.val))
             {
                 sum += node.val;
                 result = Math.Max(result, sum);
 
-                if (node.left != null && node.left != parent)
+                if (node.left != parent)
                     Dfs(node.left, node, sum);
 
-                if (node.right != null && node.right != parent)
+                if (node.right != parent)
                     Dfs(node.right, node, sum);
 
-                if (parents[node] is var p && p != null && p != parent)
+                if (parents[node] is var p && p != parent)
                     Dfs(p, node, sum);
 
                 path.Remove(node.val);
