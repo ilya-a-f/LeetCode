@@ -10,11 +10,11 @@ public class Solution
         var path = new HashSet<int>();
 
         foreach (var start in parents.Keys)
-            Dfs(start, parent: null, sum: 0);
+            Dfs(start, source: null, sum: 0);
 
         return result;
 
-        void Dfs(TreeNode node, TreeNode parent, int sum)
+        void Dfs(TreeNode node, TreeNode source, int sum)
         {
             if (node == null || !path.Add(node.val))
                 return;
@@ -22,13 +22,13 @@ public class Solution
             sum += node.val;
             result = Math.Max(result, sum);
 
-            if (node.left != parent)
+            if (node.left != source)
                 Dfs(node.left, node, sum);
 
-            if (node.right != parent)
+            if (node.right != source)
                 Dfs(node.right, node, sum);
 
-            if (parents[node] != parent)
+            if (parents[node] != source)
                 Dfs(parents[node], node, sum);
 
             path.Remove(node.val);
