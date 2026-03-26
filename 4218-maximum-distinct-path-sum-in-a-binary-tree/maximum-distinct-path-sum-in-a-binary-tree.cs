@@ -27,7 +27,7 @@ public class Solution
                 if (node.right != parent)
                     Dfs(node.right, node, sum);
 
-                if (parents[node] is var p && p != parent)
+                if (parents[node] is TreeNode p && p != parent)
                     Dfs(p, node, sum);
 
                 path.Remove(node.val);
