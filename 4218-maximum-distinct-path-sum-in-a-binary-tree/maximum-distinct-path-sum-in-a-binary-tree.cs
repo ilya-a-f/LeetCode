@@ -10,11 +10,11 @@ public class Solution
         var result = int.MinValue;
 
         foreach (var start in dict.Keys)
-            Dfs(start, 0);
+            Dfs(start, null, 0);
 
         return result;
 
-        void Dfs(TreeNode node, int pathSum)
+        void Dfs(TreeNode node, TreeNode parent, int pathSum)
         {
             if (!path.Add(node.val))
                 return;
@@ -23,7 +23,10 @@ public class Solution
             result = Math.Max(result, pathSum);
 
             foreach (var child in dict[node])
-                Dfs(child, pathSum);
+            {
+                if (child != parent)
+                    Dfs(child, node, pathSum);
+            }
 
             path.Remove(node.val);
         }
