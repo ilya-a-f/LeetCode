@@ -24,8 +24,8 @@ public class Solution
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
             {
-                lastFreq = board[i][j] == word[^1] ? 1 : 0;
-                firstFreq = board[i][j] == word[0] ? 1 : 0;
+                lastFreq += board[i][j] == word[^1] ? 1 : 0;
+                firstFreq += board[i][j] == word[0] ? 1 : 0;
             }
 
             if (firstFreq <= lastFreq)
