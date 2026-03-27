@@ -5,7 +5,7 @@ public class Solution
         var m = board.Length;
         var n = board[0].Length;
         var visited = new bool[m, n];
-        word = AdjustWordByFrequency();
+        word = OrientWordFromRarerEnd();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -16,7 +16,7 @@ public class Solution
 
         return false;
 
-        string AdjustWordByFrequency()
+        string OrientWordFromRarerEnd()
         {
             if (word[0] == word[^1])
                 return word;
