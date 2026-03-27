@@ -18,6 +18,9 @@ public class Solution
 
         string AdjustWordByFrequency()
         {
+            if (word[0] == word[^1])
+                return word;
+
             var lastFreq = 0;
             var firstFreq = 0;
 
