@@ -4,7 +4,7 @@ public class Solution
     {
         var m = board.Length;
         var n = board[0].Length;
-        var visited = new HashSet<int>();
+        var visited = new bool[m, n];
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -27,8 +27,10 @@ public class Solution
             if (board[row][col] != word[index])
                 return false;
 
-            if (!visited.Add(row * n + col))
+            if (visited[row, col])
                 return false;
+            else
+                visited[row, col] = true;
 
             if (TryNext(row + 1, col, index + 1) ||
                 TryNext(row - 1, col, index + 1) ||
@@ -36,7 +38,7 @@ public class Solution
                 TryNext(row, col - 1, index + 1))
                 return true;
 
-            visited.Remove(row * n + col);
+            visited[row, col] = false;
             return false;
         }
     }
