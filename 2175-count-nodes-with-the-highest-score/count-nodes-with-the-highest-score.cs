@@ -3,10 +3,10 @@ public class Solution
     public int CountHighestScoreNodes(int[] parents)
     {
         var n = parents.Length;
-        var result = (count: 0, score: 0L);
+        var result = (Count: 0, Score: 0L);
         var children = BuildChildrenList();
-        var stack = new Stack<(int, bool)>(n);
-        var sizes = new Stack<int>(n);
+        var stack = new Stack<(int, bool)>();
+        var sizes = new Stack<int>();
         stack.Push((0, false));
 
         while (stack.TryPop(out var next))
@@ -28,9 +28,9 @@ public class Solution
 
             foreach (var child in children[node])
             {
-                size += sizes.Peek();
-                score *= sizes.Peek();
-                sizes.Pop();
+                var childSize = sizes.Pop();
+                score *= childSize;
+                size += childSize;
             }
 
             sizes.Push(size);
@@ -38,14 +38,14 @@ public class Solution
             if (node != 0)
                 score *= n - size;
 
-            if (result.score < score)
+            if (result.Score < score)
                 result = (0, score);
 
-            if (result.score == score)
-                result.count += 1;
+            if (result.Score == score)
+                result.Count += 1;
         }
 
-        return result.count;
+        return result.Count;
 
         List<int>[] BuildChildrenList()
         {
