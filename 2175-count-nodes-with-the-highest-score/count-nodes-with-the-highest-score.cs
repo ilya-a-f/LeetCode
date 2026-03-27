@@ -53,7 +53,7 @@ public class Solution
 
             for (var i = 0; i < n; i++)
                 children[i] = new(2);
-            
+
             for (var i = 1; i < n; i++)
             {
                 var parent = parents[i];
