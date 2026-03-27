@@ -14,7 +14,7 @@ public class Solution
         {
             var (node, visited) = next;
             
-            if (!visited)
+            if (!visited && children[node].Count > 0)
             {
                 stack.Push((node, true));
 
