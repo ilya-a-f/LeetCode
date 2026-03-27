@@ -1,5 +1,7 @@
 public class Solution
 {
+    const int Root = 0;
+    
     public int CountHighestScoreNodes(int[] parents)
     {
         var n = parents.Length;
@@ -7,7 +9,7 @@ public class Solution
         var children = BuildChildrenList();
         var stack = new Stack<(int, bool)>();
         var sizes = new Stack<int>();
-        stack.Push((0, false));
+        stack.Push((Root, false));
 
         while (stack.TryPop(out var next))
         {
@@ -34,9 +36,7 @@ public class Solution
             }
 
             sizes.Push(size);
-
-            if (node != 0)
-                score *= n - size;
+            score *= Math.Max(n - size, 1);
 
             if (result.Score < score)
                 result = (0, score);
