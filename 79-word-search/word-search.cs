@@ -12,7 +12,10 @@ public class Solution
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            if (board[i][j] == word[0] && TryNext(i, j, 0, visited))
+            if (board[i][j] != word[0])
+                continue;
+
+            if (TryNext(i, j, 0, visited))
                 return true;
         }
 
