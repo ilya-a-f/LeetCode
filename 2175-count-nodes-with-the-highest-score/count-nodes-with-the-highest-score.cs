@@ -28,7 +28,7 @@ public class Solution
             var size = 1;
             var score = 1L;
 
-            foreach (var child in children[node])
+            foreach (var _ in children[node])
             {
                 var childSize = sizes.Pop();
                 score *= childSize;
