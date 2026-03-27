@@ -4,5 +4,5 @@ public class Solution
         mat.All(row => RowSimilar(row, k));
 
     public bool RowSimilar(int[] row, int k) =>
-        row.Select((_, i) => row[(i + k) % row.Length]).SequenceEqual(row);
+        row.Concat(row).Skip(k % row.Length).Take(row.Length).SequenceEqual(row);
 }
