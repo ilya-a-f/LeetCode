@@ -4,15 +4,15 @@ public class Solution
     {
         var m = board.Length;
         var n = board[0].Length;
-        var visited = new bool[m, n];
-        
+        Span<bool> visited = stackalloc bool[m * n];
+
         if (!OrientWordFromRarerEnd(ref word))
             return false;
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            if (TryNext(i, j, 0))
+            if (TryNext(i, j, 0, visited))
                 return true;
         }
 
@@ -47,28 +47,28 @@ public class Solution
             return true;
         }
 
-        bool TryNext(int row, int col, int index)
+        bool TryNext(int row, int col, int index, Span<bool> visited)
         {
+            var i = row * n + col;
             if (index == word.Length)
                 return true;
 
             if (row < 0 || row >= m ||
-                col < 0 || col >= n ||
-                visited[row, col])
+                col < 0 || col >= n)
                 return false;
 
-            if (board[row][col] != word[index])
+            if (visited[i] || board[row][col] != word[index])
                 return false;
 
-            visited[row, col] = true;
+            visited[i] = true;
 
-            if (TryNext(row + 1, col, index + 1) ||
-                TryNext(row - 1, col, index + 1) ||
-                TryNext(row, col + 1, index + 1) ||
-                TryNext(row, col - 1, index + 1))
+            if (TryNext(row + 1, col, index + 1, visited) ||
+                TryNext(row - 1, col, index + 1, visited) ||
+                TryNext(row, col + 1, index + 1, visited) ||
+                TryNext(row, col - 1, index + 1, visited))
                 return true;
 
-            visited[row, col] = false;
+            visited[i] = false;
             return false;
         }
     }
