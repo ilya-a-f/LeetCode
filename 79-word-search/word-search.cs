@@ -27,17 +27,12 @@ public class Solution
 
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
-                freq[board[i][j]] += 1;
-
-            // Extend rarity scoring to first 2 vs last 2 chars (non-overlapping when L >= 4,
-            // degrades gracefully to terminal-only comparison for shorter words)
-            var prefixScore = freq[word[0]];
-            var suffixScore = freq[word[^1]];
-            if (word.Length >= 3)
             {
-                prefixScore += freq[word[1]];   // second char from front
-                suffixScore += freq[word[^2]];  // second char from back
+                freq[board[i][j]] += 1;
             }
+
+            var firstFreq = freq[word[0]];
+            var lastFreq = freq[word[^1]];
 
             foreach (var c in word)
             {
@@ -45,7 +40,7 @@ public class Solution
                     return false;
             }
 
-            if (prefixScore > suffixScore)
+            if (firstFreq > lastFreq)
             {
                 var buffer = word.ToCharArray();
                 Array.Reverse(buffer);
@@ -60,12 +55,11 @@ public class Solution
             if (index == word.Length)
                 return true;
 
-            // Bounds check promoted above flat-index computation to skip a multiplication on OOB calls
             if (row < 0 || row >= m ||
                 col < 0 || col >= n)
                 return false;
 
-            var i = row * n + col; // Now computed only for in-bounds cells
+            var i = row * n + col;
 
             if (visited[i] || board[row][col] != word[index])
                 return false;
