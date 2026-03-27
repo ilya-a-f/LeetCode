@@ -52,14 +52,14 @@ public class Solution
 
         bool TryNext(int row, int col, int index, Span<bool> visited)
         {
-            var i = row * n + col;
-
             if (index == word.Length)
                 return true;
 
             if (row < 0 || row >= m ||
                 col < 0 || col >= n)
                 return false;
+
+            var i = row * n + col;
 
             if (visited[i] || board[row][col] != word[index])
                 return false;
