@@ -2,23 +2,22 @@ public class Solution
 {
     public int CountHighestScoreNodes(int[] parents)
     {
-        var result = 0;
-        var maxScore = 0L;
         var n = parents.Length;
+        var result = (count: 0, score: 0L);
         var children = BuildChildrenList();
         var stack = new Stack<(int, bool)>();
         var sizes = new Stack<int>();
-        stack.Push((-1, false));
+        stack.Push((0, false));
 
         while (stack.TryPop(out var next))
         {
             var (node, visited) = next;
-
-            if (!visited && children[node + 1].Count > 0)
+            
+            if (!visited && children[node].Count > 0)
             {
                 stack.Push((node, true));
 
-                foreach (var child in children[node + 1])
+                foreach (var child in children[node])
                     stack.Push((child, false));
 
                 continue;
@@ -27,41 +26,38 @@ public class Solution
             var size = 1;
             var score = 1L;
 
-            foreach (var child in children[node + 1])
+            foreach (var child in children[node])
             {
-                var s = sizes.Pop();
-                size += s;
-                score *= s;
+                size += sizes.Peek();
+                score *= sizes.Peek();
+                sizes.Pop();
             }
+
+            sizes.Push(size);
 
             if (node != 0)
                 score *= n - size;
 
-            if (maxScore < score)
-            {
-                maxScore = score;
-                result = 0;
-            }
+            if (result.score < score)
+                result = (0, score);
 
-            if (maxScore == score)
-                result += 1;
-                    
-            sizes.Push(size);
+            if (result.score == score)
+                result.count += 1;
         }
 
-        return result;
+        return result.count;
 
         List<int>[] BuildChildrenList()
         {
-            var children = new List<int>[n + 1];
-
-            for (var i = 0; i <= n; i++)
-                children[i] = new(2);
+            var children = new List<int>[n];
 
             for (var i = 0; i < n; i++)
+                children[i] = new(2);
+            
+            for (var i = 1; i < n; i++)
             {
                 var parent = parents[i];
-                children[parent + 1].Add(i);
+                children[parent].Add(i);
             }
 
             return children;
