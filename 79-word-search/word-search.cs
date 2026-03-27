@@ -5,7 +5,9 @@ public class Solution
         var m = board.Length;
         var n = board[0].Length;
         var visited = new bool[m, n];
-        word = OrientWordFromRarerEnd();
+        
+        if (!OrientWordFromRarerEnd(ref word))
+            return false;
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -16,27 +18,33 @@ public class Solution
 
         return false;
 
-        string OrientWordFromRarerEnd()
+        bool OrientWordFromRarerEnd(ref string word)
         {
-            if (word[0] == word[^1])
-                return word;
-
-            var lastFreq = 0;
-            var firstFreq = 0;
+            var freq = new int['z' + 1];
 
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
             {
-                lastFreq += board[i][j] == word[^1] ? 1 : 0;
-                firstFreq += board[i][j] == word[0] ? 1 : 0;
+                freq[board[i][j]] += 1;
             }
 
-            if (firstFreq <= lastFreq)
-                return word;
-            
-            var buffer = word.ToCharArray();
-            Array.Reverse(buffer);
-            return new string(buffer);
+            var firstFreq = freq[word[0]];
+            var lastFreq = freq[word[^1]];
+
+            foreach (var c in word)
+            {
+                if (--freq[c] < 0)
+                    return false;
+            }
+
+            if (firstFreq > lastFreq)
+            {
+                var buffer = word.ToCharArray();
+                Array.Reverse(buffer);
+                word = new string(buffer);
+            }
+
+            return true;
         }
 
         bool TryNext(int row, int col, int index)
