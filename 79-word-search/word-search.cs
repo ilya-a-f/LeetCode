@@ -20,7 +20,7 @@ public class Solution
 
         bool OrientWordFromRarerEnd(ref string word)
         {
-            var freq = new int['z' + 1];
+            Span<int> freq = stackalloc int['z' + 1];
 
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
