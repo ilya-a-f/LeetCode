@@ -12,7 +12,8 @@ public class Solution
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            if (TryNext(i, j, 0, visited))
+            if (board[i][j] == word[0] &&
+                TryNext(i, j, 0, visited))
                 return true;
         }
 
@@ -50,6 +51,7 @@ public class Solution
         bool TryNext(int row, int col, int index, Span<bool> visited)
         {
             var i = row * n + col;
+
             if (index == word.Length)
                 return true;
 
