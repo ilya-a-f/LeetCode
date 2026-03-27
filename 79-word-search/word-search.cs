@@ -5,7 +5,7 @@ public class Solution
         var m = board.Length;
         var n = board[0].Length;
         var visited = new bool[m, n];
-        word = AdjustWord();
+        word = AdjustWordByFrequency();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -16,16 +16,16 @@ public class Solution
 
         return false;
 
-        string AdjustWord()
+        string AdjustWordByFrequency()
         {
-            var firstFreq = 0;
             var lastFreq = 0;
+            var firstFreq = 0;
 
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
             {
-                firstFreq = board[i][j] == word[0] ? 1 : 0;
                 lastFreq = board[i][j] == word[^1] ? 1 : 0;
+                firstFreq = board[i][j] == word[0] ? 1 : 0;
             }
 
             if (firstFreq <= lastFreq)
