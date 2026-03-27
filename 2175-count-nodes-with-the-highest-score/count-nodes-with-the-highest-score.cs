@@ -5,14 +5,14 @@ public class Solution
         var n = parents.Length;
         var result = (count: 0, score: 0L);
         var children = BuildChildrenList();
-        var stack = new Stack<(int, bool)>();
-        var sizes = new Stack<int>();
+        var stack = new Stack<(int, bool)>(n);
+        var sizes = new Stack<int>(n);
         stack.Push((0, false));
 
         while (stack.TryPop(out var next))
         {
             var (node, visited) = next;
-            
+
             if (!visited && children[node].Count > 0)
             {
                 stack.Push((node, true));
