@@ -1,7 +1,7 @@
 public class Solution
 {
     const int Root = 0;
-    
+
     public int CountHighestScoreNodes(int[] parents)
     {
         var n = parents.Length;
@@ -36,7 +36,9 @@ public class Solution
             }
 
             sizes.Push(size);
-            score *= Math.Max(n - size, 1);
+
+            if (node != Root)
+                score *= n - size;
 
             if (result.Score < score)
                 result = (0, score);
