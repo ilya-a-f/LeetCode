@@ -5,6 +5,7 @@ public class Solution
         var m = board.Length;
         var n = board[0].Length;
         var visited = new bool[m, n];
+        word = AdjustWord();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -15,22 +16,40 @@ public class Solution
 
         return false;
 
+        string AdjustWord()
+        {
+            var firstFreq = 0;
+            var lastFreq = 0;
+
+            for (var i = 0; i < m; i++)
+            for (var j = 0; j < n; j++)
+            {
+                firstFreq = board[i][j] == word[0] ? 1 : 0;
+                lastFreq = board[i][j] == word[^1] ? 1 : 0;
+            }
+
+            if (firstFreq <= lastFreq)
+                return word;
+            
+            var buffer = word.ToCharArray();
+            Array.Reverse(buffer);
+            return new string(buffer);
+        }
+
         bool TryNext(int row, int col, int index)
         {
             if (index == word.Length)
                 return true;
 
             if (row < 0 || row >= m ||
-                col < 0 || col >= n)
+                col < 0 || col >= n ||
+                visited[row, col])
                 return false;
 
             if (board[row][col] != word[index])
                 return false;
 
-            if (visited[row, col])
-                return false;
-            else
-                visited[row, col] = true;
+            visited[row, col] = true;
 
             if (TryNext(row + 1, col, index + 1) ||
                 TryNext(row - 1, col, index + 1) ||
