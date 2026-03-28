@@ -4,7 +4,7 @@ public class Solution
         IList<IList<string>> watchedVideos,
         int[][] friends, int id, int level)
     {
-        var videos = new Dictionary<string, int>();
+        var result = new Dictionary<string, int>();
         var queue = new Queue<int>();
         queue.Enqueue(id);
 
@@ -30,11 +30,14 @@ public class Solution
                         continue;
 
                     foreach (var video in watchedVideos[next])
-                        videos[video] = videos.GetValueOrDefault(video) + 1;
+                    {
+                        result.TryAdd(video, 0);
+                        result[video] += 1;
+                    }
                 }
             }
         }
 
-        return videos.Keys.OrderBy(k => videos[k]).ThenBy(k => k).ToList();
+        return result.Keys.OrderBy(k => result[k]).ThenBy(k => k).ToList();
     }
 }
