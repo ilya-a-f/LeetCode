@@ -8,7 +8,7 @@ public class CBTInserter
     public CBTInserter(TreeNode root)
     {
         this.root = root;
-        this.count = Count(this.root);
+        this.count = Count(root);
 
         static int Count(TreeNode node) => node == null ?
             0 : 1 + Count(node.left) + Count(node.right);
