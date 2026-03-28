@@ -13,14 +13,14 @@ public class CBTInserter
 
         void CountNodes(TreeNode node)
         {
-            if (node == null)
-                return;
+            if (node != null)
+            {
+                count += 1;
+                CountNodes(node.left);
 
-            count += 1;
-            CountNodes(node.left);
-
-            if (node.left != null)
-                CountNodes(node.right);
+                if (node.left != null)
+                    CountNodes(node.right);
+            }
         }
     }
     
@@ -28,17 +28,15 @@ public class CBTInserter
     {
         count += 1;
         var node = dummy;
-        var path = Convert.ToString(count, 2).AsSpan();
+        var mask = 1 << int.Log2(count) + 1;
 
-        foreach (var d in path[..^1])
+        while ((mask >>>= 1) != 1)
         {
-            if (d == '0')
-                node = node.left;
-            else
-                node = node.right;
+            node = (count & mask) == 0 ?
+                node.left : node.right;
         }
 
-        if (path[^1] == '0')
+        if ((count & 1) == 0)
             node.left = new(val);
         else
             node.right = new(val);
