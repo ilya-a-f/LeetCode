@@ -13,8 +13,8 @@ public class Solution
 
             if (i1.HasValue && i2.HasValue)
             {
-                var distance = Math.Abs(i1.Value - i2.Value);
-                result = Math.Min(result, distance);
+                var diff = Math.Abs((int)(i1 - i2));
+                result = Math.Min(result, diff);
             }
         }
 
