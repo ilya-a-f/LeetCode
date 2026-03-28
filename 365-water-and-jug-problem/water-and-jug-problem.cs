@@ -2,6 +2,9 @@ public class Solution
 {
     public bool CanMeasureWater(int x, int y, int target)
     {
+        if (x + y < target)
+            return false;
+
         var visited = new HashSet<(int, int)>();
         var queue = new Queue<(int, int)>();
         queue.Enqueue((0, 0));
