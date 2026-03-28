@@ -1,7 +1,10 @@
 public class CBTInserter
 {
     int count = 0;
+
     TreeNode dummy = new(int.MinValue);
+
+    public TreeNode Get_root() => dummy.right;
 
     public CBTInserter(TreeNode root)
     {
@@ -10,12 +13,14 @@ public class CBTInserter
 
         void CountNodes(TreeNode node)
         {
-            if (node != null)
-            {
-                count += 1;
-                CountNodes(node.left);
+            if (node == null)
+                return;
+
+            count += 1;
+            CountNodes(node.left);
+
+            if (node.left != null)
                 CountNodes(node.right);
-            }
         }
     }
     
@@ -40,6 +45,4 @@ public class CBTInserter
 
         return node.val;
     }
-    
-    public TreeNode Get_root() => dummy.right;
 }
