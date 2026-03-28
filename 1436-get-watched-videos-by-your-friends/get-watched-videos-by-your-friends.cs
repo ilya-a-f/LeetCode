@@ -30,10 +30,7 @@ public class Solution
                         continue;
 
                     foreach (var video in watchedVideos[next])
-                    {
-                        result.TryAdd(video, 0);
-                        result[video] += 1;
-                    }
+                        result[video] = result.GetValueOrDefault(video) + 1;
                 }
             }
         }
