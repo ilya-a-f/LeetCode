@@ -28,7 +28,7 @@ public class CBTInserter
     {
         count += 1;
         var node = dummy;
-        var path = Convert.ToString(count, 2);
+        var path = Convert.ToString(count, 2).AsSpan();
 
         foreach (var d in path[..^1])
         {
