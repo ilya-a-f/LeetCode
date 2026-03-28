@@ -2,27 +2,19 @@ public class Solution
 {
     public int MinAbsoluteDifference(int[] nums)
     {
-        var prev1  = null as int?;
-        var prev2  = null as int?;
+        var i1 = null as int?;
+        var i2 = null as int?;
         var result = int.MaxValue;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            switch (nums[i])
+            i1 = nums[i] == 1 ? i : i1;
+            i2 = nums[i] == 2 ? i : i2;
+
+            if (i1.HasValue && i2.HasValue)
             {
-                case 1:
-                    if (prev2 is int p2)
-                        result = Math.Min(result, i - p2);
-
-                    prev1 = i;
-                    break;
-
-                case 2:
-                    if (prev1 is int p1)
-                        result = Math.Min(result, i - p1);
-
-                    prev2 = i;
-                    break;
+                var distance = Math.Abs(i1.Value - i2.Value);
+                result = Math.Min(result, distance);
             }
         }
 
