@@ -12,7 +12,7 @@ public class Solution
         var visited = new bool[n];
         visited[id] = true;
 
-        while (level --> 0)
+        while (level --> 0 && queue.Count > 0)
         {
             videos.Clear();
 
@@ -34,6 +34,6 @@ public class Solution
             }
         }
 
-        return videos.OrderBy(kv => (kv.Value, kv.Key)).Select(kv => kv.Key).ToList();
+        return videos.Keys.OrderBy(k => (videos[k], k)).ToList();
     }
 }
