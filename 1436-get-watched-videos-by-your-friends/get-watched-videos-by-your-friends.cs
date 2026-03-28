@@ -6,13 +6,13 @@ public class Solution
     {
         var videos = new Dictionary<string, int>();
         var queue = new Queue<int>();
+        queue.Enqueue(id);
 
         var n = watchedVideos.Count;
         var visited = new bool[n];
         visited[id] = true;
-        queue.Enqueue(id);
 
-        while (queue.Count > 0 && level --> 0)
+        while (level --> 0 && queue.Count > 0)
         {
             videos.Clear();
 
@@ -24,10 +24,10 @@ public class Solution
                 {
                     if (visited[next])
                         continue;
-                    
+
                     foreach (var video in watchedVideos[next])
                         videos[video] = videos.GetValueOrDefault(video) + 1;
-                    
+
                     visited[next] = true;
                     queue.Enqueue(next);
                 }
