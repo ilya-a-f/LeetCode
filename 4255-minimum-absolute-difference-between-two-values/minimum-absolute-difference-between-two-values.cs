@@ -11,21 +11,21 @@ public class Solution
             switch (nums[i])
             {
                 case 1:
-                    if (i - prev2 < result)
-                        result = i - prev2.Value;
+                    if (prev2 is int p2)
+                        result = Math.Min(result, i - p2);
 
                     prev1 = i;
                     break;
-                
+
                 case 2:
-                    if (i - prev1 < result)
-                        result = i - prev1.Value;
+                    if (prev1 is int p1)
+                        result = Math.Min(result, i - p1);
 
                     prev2 = i;
                     break;
             }
         }
-        
+
         return result == int.MaxValue ? -1 : result;
     }
 }
