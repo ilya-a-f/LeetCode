@@ -13,7 +13,7 @@ public class Solution
             var addX = Math.Min(x - currX, currY);
             var addY = Math.Min(y - currY, currX);
             
-            var operations = new[]
+            Span<(int, int)> operations = stackalloc (int, int)[]
             {
                 // Fill either jug completely with water
                 (x, currY), (currX, y), 
