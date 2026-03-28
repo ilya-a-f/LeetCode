@@ -2,14 +2,14 @@ public class CBTInserter
 {
     int count = 0;
 
-    TreeNode dummy = new(int.MinValue);
+    TreeNode root = null;
 
-    public TreeNode Get_root() => dummy.right;
+    public TreeNode Get_root() => root;
 
     public CBTInserter(TreeNode root)
     {
-        CountNodes(root);
-        dummy.right = root;
+        this.root = root;
+        CountNodes(this.root);
 
         void CountNodes(TreeNode node)
         {
@@ -17,9 +17,7 @@ public class CBTInserter
             {
                 count += 1;
                 CountNodes(node.left);
-
-                if (node.left != null)
-                    CountNodes(node.right);
+                CountNodes(node.right);
             }
         }
     }
@@ -27,13 +25,15 @@ public class CBTInserter
     public int Insert(int val)
     {
         count += 1;
-        var node = dummy;
-        var mask = 1 << int.Log2(count) + 1;
+        ref var node = ref root;
+        var mask = 1 << int.Log2(count);
 
         while ((mask >>>= 1) != 1)
         {
-            node = (count & mask) == 0 ?
-                node.left : node.right;
+            if ((count & mask) == 0)
+                node = ref node.left;
+            else
+                node = ref node.right;
         }
 
         if ((count & 1) == 0)
