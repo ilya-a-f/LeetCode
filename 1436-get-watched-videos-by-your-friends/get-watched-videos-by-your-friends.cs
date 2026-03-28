@@ -14,8 +14,6 @@ public class Solution
 
         while (level --> 0 && queue.Count > 0)
         {
-            videos.Clear();
-
             for (var c = queue.Count; c > 0; c--)
             {
                 var friend = queue.Dequeue();
@@ -25,15 +23,18 @@ public class Solution
                     if (visited[next])
                         continue;
 
-                    foreach (var video in watchedVideos[next])
-                        videos[video] = videos.GetValueOrDefault(video) + 1;
-
                     visited[next] = true;
                     queue.Enqueue(next);
+
+                    if (level != 0)
+                        continue;
+
+                    foreach (var video in watchedVideos[next])
+                        videos[video] = videos.GetValueOrDefault(video) + 1;
                 }
             }
         }
 
-        return videos.Keys.OrderBy(k => (videos[k], k)).ToList();
+        return videos.Keys.OrderBy(k => videos[k]).ThenBy(k => k).ToList();
     }
 }
