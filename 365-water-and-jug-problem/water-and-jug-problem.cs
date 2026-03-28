@@ -9,19 +9,19 @@ public class Solution
 
         while (queue.TryDequeue(out var next))
         {
-            var (currX, currY) = next;
-            var addX = Math.Min(x - currX, currY);
-            var addY = Math.Min(y - currY, currX);
+            var (curX, curY) = next;
+            var addX = Math.Min(x - curX, curY);
+            var addY = Math.Min(y - curY, curX);
 
             var operations = new[]
             {
                 // Fill either jug completely with water
-                (x, currY), (currX, y), 
+                (x, curY), (curX, y), 
                 // Completely empty either jug
-                (0, currY), (currX, 0),
+                (0, curY), (curX, 0),
                 // Pour water from one jug into another:
-                (currX + addX, currY - addX),
-                (currX - addY, currY + addY),
+                (curX + addX, curY - addX),
+                (curX - addY, curY + addY),
             };
 
             foreach (var (newX, newY) in operations)
