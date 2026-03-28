@@ -12,7 +12,7 @@ public class Solution
         var visited = new bool[n];
         visited[id] = true;
 
-        while (level --> 0 && queue.Count > 0)
+        while (level --> 0)
         {
             videos.Clear();
 
