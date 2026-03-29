@@ -6,7 +6,7 @@ public class PhoneDirectory
     public PhoneDirectory(int maxNumbers)
     {
         isEmpty = new BitArray(maxNumbers, true);
-        empty = new PriorityQueue<int, int>(maxNumbers);
+        empty = new PriorityQueue<int, int>();
         var range = Enumerable.Range(0, maxNumbers).Select(i => (i, i));
         empty.EnqueueRange(range);
     }
