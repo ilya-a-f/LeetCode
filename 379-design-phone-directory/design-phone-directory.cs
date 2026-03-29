@@ -1,30 +1,41 @@
 public class PhoneDirectory
 {
-    HashSet<int> slots;
+    int freeSlots;
+    BitArray slots;
 
     public PhoneDirectory(int maxNumbers)
     {
-        slots = Enumerable.Range(0, maxNumbers).ToHashSet();        
+        freeSlots = maxNumbers;
+        slots = new BitArray(maxNumbers, true);
     }
     
     public int Get()
     {
-        if (!slots.Any())
+        if (freeSlots == 0)
             return -1;
         
-        var slot = slots.First();
-        slots.Remove(slot);
-        return slot;
+        for (var i = 0; i < slots.Length; i++)
+        {
+            if (slots[i])
+            {
+                slots[i] = false;
+                freeSlots -= 1;
+                return i;                
+            }
+        }
+
+        return -1;
     }
     
     public bool Check(int number)
     {
-        return slots.Contains(number);        
+        return slots[number];
     }
     
     public void Release(int number)
     {
-        slots.Add(number);        
+        slots[number] = true;
+        freeSlots += 1;
     }
 }
 
