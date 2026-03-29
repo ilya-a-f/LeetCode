@@ -2,7 +2,7 @@ public class Solution
 {
     const char Empty = '.';
     const char Obstacle = '#';
-    bool IsPortal(char c) => char.IsLetter(c);
+    Predicate<char> IsPortal = char.IsLetter;
 
     static readonly (int, int)[] Moves =
         [(-1, 0), (+1, 0), (0, -1), (0, +1)];
