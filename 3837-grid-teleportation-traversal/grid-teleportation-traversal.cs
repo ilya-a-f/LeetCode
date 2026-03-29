@@ -12,7 +12,7 @@ public class Solution
         var m = matrix.Length;
         var n = matrix[0].Length;
         var visited = new bool[m, n];
-        var portals = BuildPortalsArray(); // Fixed-size array replaces Dictionary
+        var portals = BuildPortalsArray();
         var queue = new Queue<(int, int)>();
 
         TryNextMove(row: 0, col: 0);
@@ -47,10 +47,7 @@ public class Solution
             if (!IsPortal(c))
                 return;
 
-            var idx = c - 'A'; // O(1) direct array index — no hash computation
-            var list = portals[idx];
-
-            foreach (var (pr, pc) in list)
+            foreach (var (pr, pc) in portals[c])
             {
                 if (visited[pr, pc])
                     continue;
@@ -58,13 +55,11 @@ public class Solution
                 queue.Enqueue((pr, pc));
                 visited[pr, pc] = true;
             }
-
-            portals[idx] = null; // Letter consumed; all same-letter cells now visited — release list memory
         }
 
         List<(int, int)>[] BuildPortalsArray()
         {
-            var portals = new List<(int, int)>[26]; // One fixed slot per uppercase letter
+            var portals = new List<(int, int)>['Z' + 1];
 
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
@@ -73,9 +68,9 @@ public class Solution
 
                 if (!IsPortal(c))
                     continue;
-
-                var idx = c - 'A';
-                (portals[idx] ??= new()).Add((i, j)); // Lazy init with null-coalescing assignment
+                
+                var list = portals[c] ??= new();
+                list.Add((i, j));
             }
 
             return portals;
