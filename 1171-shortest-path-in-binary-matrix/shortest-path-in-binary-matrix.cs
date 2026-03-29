@@ -3,7 +3,7 @@ public class Solution
     public int ShortestPathBinaryMatrix(int[][] grid)
     {
         var n = grid.Length;
-        if (grid[0][0] == 1 || grid[n - 1][n - 1] == 1)
+        if (grid[0][0] == 1)
             return -1;
 
         var queue = new Queue<(int, int)>();
