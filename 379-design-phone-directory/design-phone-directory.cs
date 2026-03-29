@@ -1,22 +1,23 @@
 public class PhoneDirectory
 {
     BitArray isEmpty;
-    PriorityQueue<int, int> empty;
+    SortedSet<int> empty;
 
     public PhoneDirectory(int maxNumbers)
     {
+        var range = Enumerable.Range(0, maxNumbers);
         isEmpty = new BitArray(maxNumbers, true);
-        empty = new PriorityQueue<int, int>(maxNumbers);
-        var range = Enumerable.Range(0, maxNumbers).Select(i => (i, i));
-        empty.EnqueueRange(range);
+        empty = new SortedSet<int>(range);
     }
     
     public int Get()
     {
-        if (!empty.TryDequeue(out var number, out _))
+        if (empty.Count == 0)
             return -1;
         
+        var number = empty.Min;
         isEmpty[number] = false;
+        empty.Remove(number);
         return number;
     }
     
@@ -30,7 +31,7 @@ public class PhoneDirectory
         if (!isEmpty[number])
         {
             isEmpty[number] = true;
-            empty.Enqueue(number, number);
+            empty.Add(number);
         }
     }
 }
