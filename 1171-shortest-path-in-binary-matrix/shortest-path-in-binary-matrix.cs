@@ -30,9 +30,6 @@ public class Solution
                     visited[row, col])
                     continue;
 
-                if (row == n - 1 && col == n - 1)
-                    return length + 1;
-
                 queue.Enqueue((row, col));
                 visited[row, col] = true;
             }
