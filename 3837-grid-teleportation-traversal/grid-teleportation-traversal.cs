@@ -67,7 +67,7 @@ public class Solution
             {
                 var c = matrix[i][j];
                 if (!IsPortal(c))
-                    continue;            
+                    continue;
 
                 portals[c] ??= new();
                 portals[c].Add((i, j));
