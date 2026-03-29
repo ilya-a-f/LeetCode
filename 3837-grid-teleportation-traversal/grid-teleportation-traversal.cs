@@ -55,8 +55,6 @@ public class Solution
                 queue.Enqueue((pr, pc));
                 visited[pr, pc] = true;
             }
-
-            //portals[c] = null;
         }
 
         List<(int, int)>[] BuildPortalsArray()
