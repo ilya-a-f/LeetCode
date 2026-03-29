@@ -1,18 +1,19 @@
 public class PhoneDirectory
 {
     BitArray slots;
-    Queue<int> freeSlots;
+    PriorityQueue<int, int> freeSlots;
 
     public PhoneDirectory(int maxNumbers)
     {
-        var range = Enumerable.Range(0, maxNumbers);
         slots = new(maxNumbers, true);
-        freeSlots = new(range);
+        freeSlots = new(maxNumbers);
+        var range = Enumerable.Range(0, maxNumbers).Select(i => (i, i));
+        freeSlots.EnqueueRange(range);
     }
     
     public int Get()
     {
-        if (!freeSlots.TryDequeue(out var slot))
+        if (!freeSlots.TryDequeue(out var slot, out _))
             return -1;
         
         slots[slot] = false;
@@ -29,7 +30,7 @@ public class PhoneDirectory
     {
         if (!slots[number])
         {
-            freeSlots.Enqueue(number);
+            freeSlots.Enqueue(number, number);
             slots[number] = true;
         }
     }
