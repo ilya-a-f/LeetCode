@@ -56,7 +56,7 @@ public class Solution
                 visited[pr, pc] = true;
             }
 
-            portals[c] = null;
+            //portals[c] = null;
         }
 
         List<(int, int)>[] BuildPortalsArray()
