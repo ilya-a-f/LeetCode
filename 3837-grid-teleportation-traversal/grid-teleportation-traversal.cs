@@ -11,7 +11,6 @@ public class Solution
         var m = matrix.Length;
         var n = matrix[0].Length;
         var dict = BuildTeleportationDict();
-
         var queue = new Queue<(int, int)>();
         var visited = new bool[m, n];
         TryEnqueue(0, 0);
@@ -48,8 +47,11 @@ public class Solution
             
             foreach (var (nr, nc) in list)
             {
-                visited[nr, nc] = true;
-                queue.Enqueue((nr, nc));
+                if (!visited[nr, nc])
+                {
+                    visited[nr, nc] = true;
+                    queue.Enqueue((nr, nc));
+                }
             }
         }
 
