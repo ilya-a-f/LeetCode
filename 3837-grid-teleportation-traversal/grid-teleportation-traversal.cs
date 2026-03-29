@@ -70,8 +70,8 @@ public class Solution
                 if (!IsPortal(c))
                     continue;
 
-                portals[c] ??= new();
-                portals[c].Add((i, j));
+                var list = portals[c] ??= new();
+                list.Add((i, j));
             }
 
             return portals;
