@@ -2,6 +2,7 @@ public class Solution
 {
     const char Empty = '.';
     const char Obstacle = '#';
+    bool IsPortal(char c) => char.IsLetter(c);
 
     static readonly (int, int)[] Moves =
         [(-1, 0), (+1, 0), (0, -1), (0, +1)];
@@ -11,7 +12,7 @@ public class Solution
         var m = matrix.Length;
         var n = matrix[0].Length;
         var visited = new bool[m, n];
-        var portals = BuildPortalDict();
+        var portals = BuildPortalsDict();
         var queue = new Queue<(int, int)>();
 
         TryNextMove(row: 0, col: 0);
@@ -43,7 +44,7 @@ public class Solution
             visited[row, col] = true;
 
             var c = matrix[row][col];
-            if (!char.IsLetter(c))
+            if (!IsPortal(c))
                 return;
 
             foreach (var (pr, pc) in portals[c])
@@ -56,7 +57,7 @@ public class Solution
             }
         }
 
-        Dictionary<char, List<(int, int)>> BuildPortalDict()
+        Dictionary<char, List<(int, int)>> BuildPortalsDict()
         {
             var portals = new Dictionary<char, List<(int, int)>>();
 
@@ -65,7 +66,7 @@ public class Solution
             {
                 var c = matrix[i][j];
 
-                if (!char.IsLetter(c))
+                if (!IsPortal(c))
                     continue;
                 
                 if (!portals.TryGetValue(c, out var list))
