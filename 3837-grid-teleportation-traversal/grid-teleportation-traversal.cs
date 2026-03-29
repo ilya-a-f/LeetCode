@@ -66,12 +66,11 @@ public class Solution
             for (var j = 0; j < n; j++)
             {
                 var c = matrix[i][j];
-
                 if (!IsPortal(c))
-                    continue;
+                    continue;            
 
-                var list = portals[c] ??= new();
-                list.Add((i, j));
+                portals[c] ??= new();
+                portals[c].Add((i, j));
             }
 
             return portals;
