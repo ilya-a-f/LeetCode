@@ -2,10 +2,10 @@ public class Solution
 {
     public int ShortestPathBinaryMatrix(int[][] grid)
     {
-        var n = grid.Length;
         if (grid[0][0] == 1)
             return -1;
 
+        var n = grid.Length;
         var queue = new Queue<(int, int)>();
         var visited = new bool[n, n];
         queue.Enqueue((0, 0));
