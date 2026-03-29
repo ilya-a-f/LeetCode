@@ -12,17 +12,17 @@ public class Solution
         var m = matrix.Length;
         var n = matrix[0].Length;
         var visited = new bool[m, n];
-        var portals = BuildPortalsDict();
+        var portals = BuildPortalsArray(); // Fixed-size array replaces Dictionary
         var queue = new Queue<(int, int)>();
 
         TryNextMove(row: 0, col: 0);
 
-        for (var move = 0; queue.Count > 0; move++)
+        for (var moves = 0; queue.Count > 0; moves++)
         for (var count = queue.Count; count > 0; count--)
         {
             var (r, c) = queue.Dequeue();
             if (r == m - 1 && c == n - 1)
-                return move;
+                return moves;
 
             foreach (var (dr, dc) in Moves)
                 TryNextMove(r + dr, c + dc);
@@ -47,7 +47,10 @@ public class Solution
             if (!IsPortal(c))
                 return;
 
-            foreach (var (pr, pc) in portals[c])
+            var idx = c - 'A'; // O(1) direct array index — no hash computation
+            var list = portals[idx];
+
+            foreach (var (pr, pc) in list)
             {
                 if (visited[pr, pc])
                     continue;
@@ -55,11 +58,13 @@ public class Solution
                 queue.Enqueue((pr, pc));
                 visited[pr, pc] = true;
             }
+
+            portals[idx] = null; // Letter consumed; all same-letter cells now visited — release list memory
         }
 
-        Dictionary<char, List<(int, int)>> BuildPortalsDict()
+        List<(int, int)>[] BuildPortalsArray()
         {
-            var portals = new Dictionary<char, List<(int, int)>>();
+            var portals = new List<(int, int)>[26]; // One fixed slot per uppercase letter
 
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
@@ -68,11 +73,9 @@ public class Solution
 
                 if (!IsPortal(c))
                     continue;
-                
-                if (!portals.TryGetValue(c, out var list))
-                    portals[c] = list = new();
 
-                list.Add((i, j));
+                var idx = c - 'A';
+                (portals[idx] ??= new()).Add((i, j)); // Lazy init with null-coalescing assignment
             }
 
             return portals;
