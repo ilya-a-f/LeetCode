@@ -2,10 +2,11 @@ public class Solution
 {
     const char Empty = '.';
     const char Obstacle = '#';
-    static bool IsPortal(char c) => char.IsLetter(c);
 
     static readonly (int, int)[] Moves =
         [(-1, 0), (+1, 0), (0, -1), (0, +1)];
+
+    static bool IsPortal(char c) => char.IsLetter(c);
 
     public int MinMoves(string[] matrix)
     {
@@ -68,9 +69,9 @@ public class Solution
 
                 if (!IsPortal(c))
                     continue;
-                
-                var list = portals[c] ??= new();
-                list.Add((i, j));
+
+                portals[c] ??= new();
+                portals[c].Add((i, j));
             }
 
             return portals;
