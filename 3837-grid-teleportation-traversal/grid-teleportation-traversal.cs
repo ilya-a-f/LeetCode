@@ -10,10 +10,11 @@ public class Solution
     {
         var m = matrix.Length;
         var n = matrix[0].Length;
-        var dict = BuildTeleportationDict();
-        var queue = new Queue<(int, int)>();
         var visited = new bool[m, n];
-        TryEnqueue(0, 0);
+        var portals = BuildPortalDict();
+        var queue = new Queue<(int, int)>();
+
+        TryNextMove(row: 0, col: 0);
 
         for (var move = 0; queue.Count > 0; move++)
         for (var count = queue.Count; count > 0; count--)
@@ -23,12 +24,12 @@ public class Solution
                 return move;
 
             foreach (var (dr, dc) in Moves)
-                TryEnqueue(r + dr, c + dc);
+                TryNextMove(r + dr, c + dc);
         }
 
         return -1;
 
-        void TryEnqueue(int row, int col)
+        void TryNextMove(int row, int col)
         {
             if (row < 0 || row >= m ||
                 col < 0 || col >= n ||
@@ -40,24 +41,27 @@ public class Solution
 
             queue.Enqueue((row, col));
             visited[row, col] = true;
-
             var c = matrix[row][col];
-            if (!dict.TryGetValue(c, out var list))
+
+            if (!char.IsLetter(c))
                 return;
             
+            if (!portals.TryGetValue(c, out var list))
+                return;
+
             foreach (var (nr, nc) in list)
             {
-                if (!visited[nr, nc])
-                {
-                    visited[nr, nc] = true;
-                    queue.Enqueue((nr, nc));
-                }
+                if (visited[nr, nc])
+                    continue;
+
+                queue.Enqueue((nr, nc));
+                visited[nr, nc] = true;
             }
         }
 
-        Dictionary<char, List<(int, int)>> BuildTeleportationDict()
+        Dictionary<char, List<(int, int)>> BuildPortalDict()
         {
-            var dict = new Dictionary<char, List<(int, int)>>();
+            var portals = new Dictionary<char, List<(int, int)>>();
 
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
@@ -67,13 +71,13 @@ public class Solution
                 if (!char.IsLetter(c))
                     continue;
                 
-                if (!dict.TryGetValue(c, out var list))
-                    dict[c] = list = new();
+                if (!portals.TryGetValue(c, out var list))
+                    portals[c] = list = new();
 
                 list.Add((i, j));
             }
 
-            return dict;
+            return portals;
         }
     }
 }
