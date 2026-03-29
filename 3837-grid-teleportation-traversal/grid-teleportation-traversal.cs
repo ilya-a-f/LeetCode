@@ -41,21 +41,18 @@ public class Solution
 
             queue.Enqueue((row, col));
             visited[row, col] = true;
-            var c = matrix[row][col];
 
+            var c = matrix[row][col];
             if (!char.IsLetter(c))
                 return;
-            
-            if (!portals.TryGetValue(c, out var list))
-                return;
 
-            foreach (var (nr, nc) in list)
+            foreach (var (pr, pc) in portals[c])
             {
-                if (visited[nr, nc])
+                if (visited[pr, pc])
                     continue;
 
-                queue.Enqueue((nr, nc));
-                visited[nr, nc] = true;
+                queue.Enqueue((pr, pc));
+                visited[pr, pc] = true;
             }
         }
 
