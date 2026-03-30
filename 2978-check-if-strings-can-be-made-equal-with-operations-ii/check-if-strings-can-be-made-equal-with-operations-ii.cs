@@ -2,24 +2,17 @@ public class Solution
 {
     public bool CheckStrings(string s1, string s2)
     {
-        var dicts = new Dictionary<char, int>[2]
-        {
-            new(), new(),
-        };
+        Span<int> odd = stackalloc int['z' + 1];
+        Span<int> evn = stackalloc int['z' + 1];
 
         for (var i = 0; i < s1.Length; i++)
         {
-            var dict = dicts[i % 2];
-
-            dict.TryAdd(s1[i], 0);
-            if (++dict[s1[i]] == 0)
-                dict.Remove(s1[i]);
-
-            dict.TryAdd(s2[i], 0);
-            if (--dict[s2[i]] == 0)
-                dict.Remove(s2[i]);
+            var span = int.IsOddInteger(i) ? odd : evn;
+            span[s1[i]] += 1;
+            span[s2[i]] -= 1;
         }
 
-        return dicts[0].Count == 0 && dicts[1].Count == 0;
+        return odd.IndexOfAnyExcept(0) == -1
+            && evn.IndexOfAnyExcept(0) == -1;
     }
 }
