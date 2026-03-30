@@ -10,11 +10,11 @@ public class Solution
         {
             var span = (i & 1) == 1 ? odd : evn;
 
-            if (span[s1[i] - 'a']++ == 0)
-                balance += 1;
+            if (++span[s1[i] - 'a'] == 1)
+                ++balance;
 
             if (--span[s2[i] - 'a'] == 0)
-                balance -= 1;
+                --balance;
         }
 
         return balance == 0;
