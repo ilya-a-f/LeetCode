@@ -16,19 +16,18 @@ public class Solution
             if (pos == x)
                 return jump;
 
-            TryNext(pos + a, true);
-            if (canBack)
-                TryNext(pos - b, false);
+            TryNext(pos + a, canBack, isBack: false);
+            TryNext(pos - b, canBack, isBack: true);
         }
 
         return -1;
 
-        void TryNext(int pos, bool canBack)
+        void TryNext(int pos, bool canBack, bool isBack)
         {
-            if (pos >= 0 && pos <= max
+            if (pos >= 0 && pos <= max && !(!canBack && isBack)
                 && !forbiddenSet.Contains(pos)
-                && visited.Add((pos, canBack)))
-                queue.Enqueue((pos, canBack));
+                && visited.Add((pos, !isBack)))
+                queue.Enqueue((pos, !isBack));
         }
     }
 }
