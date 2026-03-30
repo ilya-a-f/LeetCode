@@ -24,7 +24,8 @@ public class Solution
 
         void TryNext(int pos, bool canBack, bool isBack)
         {
-            if (pos >= 0 && pos <= max && !(!canBack && isBack)
+            if (pos >= 0 && pos <= max
+                && (canBack || !isBack)
                 && !forbiddenSet.Contains(pos)
                 && visited.Add((pos, !isBack)))
                 queue.Enqueue((pos, !isBack));
