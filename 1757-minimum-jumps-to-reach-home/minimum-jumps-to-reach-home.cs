@@ -3,7 +3,7 @@ public class Solution
     public int MinimumJumps(int[] forbidden, int a, int b, int x)
     {
         var forbiddenSet = forbidden.ToHashSet();
-        var max = Math.Max(forbidden.Max(), x) + 2 * Math.Max(a, b);
+        var max = Math.Max(forbidden.Max(), x) + a + b;
         var visited = new HashSet<(int pos, bool canBack)>();
         var queue = new Queue<(int pos, bool canBack)>();
         queue.Enqueue((0, true));
