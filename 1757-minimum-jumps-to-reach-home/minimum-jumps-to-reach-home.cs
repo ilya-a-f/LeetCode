@@ -4,10 +4,12 @@ public class Solution
     {
         var forbiddenSet = forbidden.ToHashSet();
         var max = Math.Max(forbidden.Max(), x) + a + b;
-        var visited = new HashSet<(int pos, bool canBack)>();
-        var queue = new Queue<(int pos, bool canBack)>();
-        queue.Enqueue((0, true));
-        visited.Add((0, true));
+
+        var queue = new Queue<(int, bool canBack)>();
+        var visited = new HashSet<(int, bool canBack)>();
+
+        visited.Add((0, canBack: true));
+        queue.Enqueue((0, canBack: true));
 
         for (var jump = 0; queue.Count > 0; jump++)
         for (var count = queue.Count; count > 0; count--)
@@ -16,8 +18,8 @@ public class Solution
             if (pos == x)
                 return jump;
 
-            TryNext(pos + a, canBack, isBack: false);
             TryNext(pos - b, canBack, isBack: true);
+            TryNext(pos + a, canBack, isBack: false);
         }
 
         return -1;
