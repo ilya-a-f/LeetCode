@@ -7,9 +7,16 @@ public class Solution
 
         for (var i = 0; i < s1.Length; i++)
         {
-            var span = int.IsOddInteger(i) ? odd : evn;
-            span[s1[i]] += 1;
-            span[s2[i]] -= 1;
+            if (int.IsOddInteger(i))
+            {
+                odd[s1[i]] += 1;
+                odd[s2[i]] -= 1;
+            }
+            else
+            {
+                evn[s1[i]] += 1;
+                evn[s2[i]] -= 1;
+            }
         }
 
         return odd.IndexOfAnyExcept(0) == -1
