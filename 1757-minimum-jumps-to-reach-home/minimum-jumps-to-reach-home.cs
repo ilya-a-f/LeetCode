@@ -9,7 +9,7 @@ public class Solution
         queue.Enqueue((0, true));
         visited.Add((0, true));
 
-        for (var jump = 0; queue.Count > 0; jump++)                        
+        for (var jump = 0; queue.Count > 0; jump++)
         for (var count = queue.Count; count > 0; count--)
         {
             var (pos, canBack) = queue.Dequeue();
