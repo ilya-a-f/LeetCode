@@ -15,20 +15,23 @@ public class Solution
             var (pos, canBack) = queue.Dequeue();
             if (pos == x)
                 return jump;
-            
-            if (pos > max)
-                continue;
 
-            if (!forbiddenSet.Contains(pos + a)
-                && visited.Add((pos + a, true)))
+            if (TryNext(pos + a, true))
                 queue.Enqueue((pos + a, true));
 
-            if (canBack && pos - b >= 0
-                && !forbiddenSet.Contains(pos - b)
-                && visited.Add((pos - b, false)))
+            if (canBack && TryNext(pos - b, false))
                 queue.Enqueue((pos - b, false));
         }
 
         return -1;
+
+        bool TryNext(int pos, bool canBack)
+        {
+            if (pos < 0 || pos > max ||
+                forbiddenSet.Contains(pos))
+                return false;
+            
+            return visited.Add((pos, canBack));
+        }
     }
 }
