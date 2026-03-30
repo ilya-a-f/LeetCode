@@ -9,14 +9,20 @@ public class Solution
         for (var i = 0; i < s1.Length; i++)
         {
             var span = int.IsOddInteger(i) ? odd : evn;
-            var chr1 = s1[i] - 'a';
-            var chr2 = s2[i] - 'a';
+            var f1 = span[s1[i] - 'a'] += 1;
+            var f2 = span[s2[i] - 'a'] -= 1;
 
-            if (span[chr1]++ == 0)
+            if (f1 == 0)
+                differences -= 1;
+
+            if (f1 == 1)
                 differences += 1;
 
-            if (--span[chr2] == 0)
+            if (f2 == 0)
                 differences -= 1;
+
+            if (f2 == -1)
+                differences += 1;
         }
 
         return differences == 0;
