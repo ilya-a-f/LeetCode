@@ -5,11 +5,11 @@ public class Solution
         var max = Math.Max(forbidden.Max(), x) + a + b;
         var forbiddenSet = forbidden.ToHashSet();
 
-        var queue = new Queue<(int, bool canBack)>();
-        queue.Enqueue((0, canBack: true));
+        var queue = new Queue<(int pos, bool canBack)>();
+        queue.Enqueue((0, true));
 
-        var visited = new HashSet<(int, bool canBack)>();
-        visited.Add((0, canBack: true));
+        var visited = new HashSet<(int pos, bool canBack)>();
+        visited.Add((0, true));
 
         for (var jump = 0; queue.Count > 0; jump++)
         for (var count = queue.Count; count > 0; count--)
