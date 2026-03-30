@@ -16,22 +16,19 @@ public class Solution
             if (pos == x)
                 return jump;
 
-            if (TryNext(pos + a, true))
-                queue.Enqueue((pos + a, true));
-
-            if (canBack && TryNext(pos - b, false))
-                queue.Enqueue((pos - b, false));
+            TryNext(pos + a, true);
+            if (canBack)
+                TryNext(pos - b, false);
         }
 
         return -1;
 
-        bool TryNext(int pos, bool canBack)
+        void TryNext(int pos, bool canBack)
         {
-            if (pos < 0 || pos > max ||
-                forbiddenSet.Contains(pos))
-                return false;
-            
-            return visited.Add((pos, canBack));
+            if (pos >= 0 && pos <= max
+                && !forbiddenSet.Contains(pos)
+                && visited.Add((pos, canBack)))
+                queue.Enqueue((pos, canBack));
         }
     }
 }
