@@ -4,6 +4,7 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
+
         if (m == 1 || n == 1)
             return m * n > 2;
 
@@ -19,17 +20,17 @@ public class Solution
                 grid[row][col] == 0 ||
                 visited[row, col])
                 return false;
+            else
+                visited[row, col] = true;
 
-            visited[row, col] = true;
-            
             if (row == targetRow && col == targetCol)
                 return true;
-            
+
             if (FindPath(row + 1, col, targetRow, targetCol) ||
                 FindPath(row, col + 1, targetRow, targetCol))
                 return true;
-            
+
             return false;
-        }        
+        }
     }
 }
