@@ -5,7 +5,7 @@ public class Solution
         var m = grid.Length;
         var n = grid[0].Length;
         if (m == 1 || n == 1)
-            return m > 2 || n > 2;
+            return m * n > 2;
 
         var visited = new bool[m, n];
 
