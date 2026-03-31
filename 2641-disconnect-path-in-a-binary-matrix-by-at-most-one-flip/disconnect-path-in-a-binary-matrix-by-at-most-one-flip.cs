@@ -8,12 +8,9 @@ public class Solution
             return m > 2 || n > 2;
 
         var visited = new bool[m, n];
-        visited[m - 1, n - 1] = true;
-        visited[0, 0] = true;
 
-        var v1 = FindPath(1, 0, m - 1, n - 2);
-        var v2 = FindPath(0, 1, m - 2, n - 1);
-        return !v1 || !v2;
+        return !FindPath(1, 0, m - 1, n - 2)
+            || !FindPath(0, 1, m - 2, n - 1);
 
         bool FindPath(int row, int col, int targetRow, int targetCol)
         {
@@ -22,7 +19,7 @@ public class Solution
                 grid[row][col] == 0 ||
                 visited[row, col])
                 return false;
-            
+
             visited[row, col] = true;
             
             if (row == targetRow && col == targetCol)
@@ -32,7 +29,6 @@ public class Solution
                 FindPath(row, col + 1, targetRow, targetCol))
                 return true;
             
-            //visited[row, col] = false;
             return false;
         }        
     }
