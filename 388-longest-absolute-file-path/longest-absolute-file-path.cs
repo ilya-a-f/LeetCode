@@ -3,13 +3,11 @@ public class Solution
     public int LengthLongestPath(string input)
     {
         var longest = 0;
-        var span = input.AsSpan();
         var dirLengths = new Stack<int>();
 
-        foreach (var range in span.Split('\n'))
+        foreach (var line in input.EnumerateLines())
         {
             var index = 0;
-            var line = span[range];
 
             while (line[index] == '\t')
                 index += 1;
