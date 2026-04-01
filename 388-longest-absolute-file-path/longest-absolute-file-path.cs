@@ -3,13 +3,13 @@ public class Solution
     public int LengthLongestPath(string input)
     {
         var result = 0;
-        var line = string.Empty;
-        var stack = new Stack<int>();
-        var reader = new StringReader(input);
         var length = 0;
+        var span = input.AsSpan();
+        var stack = new Stack<int>();
 
-        while ((line = reader.ReadLine()) != null)
+        foreach (var range in span.Split('\n'))
         {
+            var line = span[range];
             var depth = 0;
             var index = 0;
 
@@ -19,7 +19,7 @@ public class Solution
             while (stack.Count > depth)
                 length -= stack.Pop();
 
-            var isFile = line.IndexOf('.', index) != -1;
+            var isFile = line.Contains('.');
             var current = line.Length - index;
 
             if (isFile)
