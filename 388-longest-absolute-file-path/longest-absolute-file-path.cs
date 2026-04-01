@@ -8,14 +8,13 @@ public class Solution
 
         foreach (var range in span.Split('\n'))
         {
-            var line = span[range];
-            var depth = 0;
             var index = 0;
+            var line = span[range];
 
-            for (; line[index] == '\t'; index++)
-                depth += 1;
+            while (line[index] == '\t')
+                index += 1;
 
-            while (dirLengths.Count > depth)
+            while (dirLengths.Count > index)
                 dirLengths.Pop();
 
             dirLengths.TryPeek(out var length);
