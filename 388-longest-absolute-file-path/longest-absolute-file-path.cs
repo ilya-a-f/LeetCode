@@ -9,11 +9,12 @@ public class Solution
 
         foreach (var line in input.EnumerateLines())
         {
-            var index = line.LastIndexOf('\t') + 1;
+            var index = line.IndexOfAnyExcept('\t');
             CollectionsMarshal.SetCount(lengths, index);
 
-            var length = lengths.ElementAtOrDefault(^1);
-            length += line.Length - index;
+            var length = line.Length - index;
+            if (lengths.Count > 0)
+                length += lengths[^1];
 
             if (line.Slice(index).Contains('.'))
                 longest = Math.Max(longest, length); // file
