@@ -9,14 +9,14 @@ public class Solution
 
         foreach (var line in input.EnumerateLines())
         {
-            var index = line.IndexOfAnyExcept('\t');
-            CollectionsMarshal.SetCount(lengths, index);
+            var i = line.IndexOfAnyExcept('\t');
+            CollectionsMarshal.SetCount(lengths, i);
 
-            var length = line.Length - index;
+            var length = line.Length - i;
             if (lengths.Count > 0)
                 length += lengths[^1];
 
-            if (line.Slice(index).Contains('.'))
+            if (line.Slice(i).Contains('.'))
                 longest = Math.Max(longest, length); // file
             else
                 lengths.Add(length + 1); // directory
