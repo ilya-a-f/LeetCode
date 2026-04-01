@@ -2,10 +2,9 @@ public class Solution
 {
     public int LengthLongestPath(string input)
     {
-        var result = 0;
-        var length = 0;
+        var longest = 0;
         var span = input.AsSpan();
-        var stack = new Stack<int>();
+        var dirLengths = new Stack<int>();
 
         foreach (var range in span.Split('\n'))
         {
@@ -16,23 +15,18 @@ public class Solution
             for (; line[index] == '\t'; index++)
                 depth += 1;
 
-            while (stack.Count > depth)
-                length -= stack.Pop();
+            while (dirLengths.Count > depth)
+                dirLengths.Pop();
 
-            var isFile = line.Contains('.');
-            var current = line.Length - index;
+            dirLengths.TryPeek(out var length);
+            length += line.Length - index;
 
-            if (isFile)
-            {
-                result = Math.Max(result, length + current);
-            }
+            if (line.Contains('.'))
+                longest = Math.Max(longest, length); // file
             else
-            {
-                length += current + 1;
-                stack.Push(current + 1);
-            }
+                dirLengths.Push(length + 1); // directory
         }
 
-        return result;
+        return longest;
     }
 }
