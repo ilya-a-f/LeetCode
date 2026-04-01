@@ -18,7 +18,7 @@ public class Solution
             dirLengths.TryPeek(out var length);
             length += line.Length - index;
 
-            if (line[index..].Contains('.'))
+            if (line.Slice(index).Contains('.'))
                 longest = Math.Max(longest, length); // file
             else
                 dirLengths.Push(length + 1); // directory
