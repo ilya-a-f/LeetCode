@@ -4,17 +4,18 @@ public class Solution
     {
         var longest = 0;
         var count = input.Count('\n');
-        var lengths = new int[count + 1];
+        Span<int> lengths = stackalloc int[count + 1];
 
         foreach (var line in input.EnumerateLines())
         {
-            var index = line.IndexOfAnyExcept('\t');;
+            var index = line.IndexOfAnyExcept('\t');
+            var name = line.Slice(index);
+            var length = name.Length;
 
-            var length = line.Length - index;
             if (index > 0)
                 length += lengths[index - 1];
 
-            if (line.Slice(index).Contains('.'))
+            if (name.Contains('.'))
                 longest = Math.Max(longest, length); // file
             else
                 lengths[index] = length + 1; // directory
