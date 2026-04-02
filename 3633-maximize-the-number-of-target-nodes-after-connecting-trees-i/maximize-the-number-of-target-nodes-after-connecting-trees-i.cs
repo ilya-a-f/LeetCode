@@ -29,17 +29,20 @@ public class Solution
             queue.Enqueue(start);
 
             for (var step = 0; step <= dist; step++)
-            for (var count = queue.Count; count > 0; count--)
             {
-                var node = queue.Dequeue();
-                result += 1;
+                result += queue.Count;
 
-                foreach (var next in adj[node])
+                for (var count = queue.Count; count > 0; count--)
                 {
-                    if (!visited[next])
+                    var node = queue.Dequeue();
+
+                    foreach (var next in adj[node])
                     {
-                        visited[next] = true;
-                        queue.Enqueue(next);
+                        if (!visited[next])
+                        {
+                            visited[next] = true;
+                            queue.Enqueue(next);
+                        }
                     }
                 }
             }
