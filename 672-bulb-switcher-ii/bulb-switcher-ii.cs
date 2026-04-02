@@ -7,7 +7,7 @@ public class Solution
 
     public int FlipLights(int n, int presses)
     {
-        n = n <= 6 ? n : n % 6 + 6;
+        n = Math.Sign(n / 6) * 6 + n % 6;
         var bulbs = (1 << n) - 1;
         var queue = new Queue<int>();
         var visited = new HashSet<int>();
