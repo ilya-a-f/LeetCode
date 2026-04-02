@@ -1,24 +1,25 @@
+using System.Runtime.InteropServices;
+
 public class Solution
 {
     public int LengthLongestPath(string input)
     {
         var longest = 0;
-        var count = input.Count('\n');
-        Span<int> lengths = stackalloc int[count + 1];
+        var lengths = new List<int>();
 
         foreach (var line in input.EnumerateLines())
         {
-            var index = line.IndexOfAnyExcept('\t');
-            var name = line.Slice(index);
-            var length = name.Length;
+            var i = line.IndexOfAnyExcept('\t');
+            CollectionsMarshal.SetCount(lengths, i);
 
-            if (index > 0)
-                length += lengths[index - 1];
+            var length = line.Length - i;
+            if (lengths.Count > 0)
+                length += lengths[^1];
 
-            if (name.Contains('.'))
+            if (line.Slice(i).Contains('.'))
                 longest = Math.Max(longest, length); // file
             else
-                lengths[index] = length + 1; // directory
+                lengths.Add(length + 1); // directory
         }
 
         return longest;
