@@ -1,5 +1,3 @@
-using System.Runtime.InteropServices;
-
 public class Solution
 {
     public int LengthLongestPath(string input)
@@ -10,7 +8,7 @@ public class Solution
         foreach (var line in input.EnumerateLines())
         {
             var i = line.IndexOfAnyExcept('\t');
-            CollectionsMarshal.SetCount(lengths, i);
+            lengths.RemoveRange(i, lengths.Count - i);
 
             var length = line.Length - i;
             if (lengths.Count > 0)
