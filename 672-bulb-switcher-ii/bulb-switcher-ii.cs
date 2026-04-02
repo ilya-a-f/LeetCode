@@ -1,17 +1,16 @@
 public class Solution
 {
-    const int Button1 = 0b1111_1111;
-    const int Button2 = 0b1010_1010;
-    const int Button3 = 0b0101_0101;
-    const int Button4 = 0b0100_1001;
+    const int Button1 = 0b_1111_1111_1111;
+    const int Button2 = 0b_1010_1010_1010;
+    const int Button3 = 0b_0101_0101_0101;
+    const int Button4 = 0b_0010_0100_1001;
 
     public int FlipLights(int n, int presses)
     {
-        n = Math.Sign(n / 6) * 6 + n % 6;
+        n = (n < 6 ? 0 : 6) + (n % 6);
         var bulbs = (1 << n) - 1;
-        var queue = new Queue<int>();
-        var visited = new HashSet<int>();
-        queue.Enqueue(bulbs);
+        var visited = new HashSet<int>([bulbs]);
+        var queue = new Queue<int>([bulbs]);
 
         for (var press = 0; press < presses; press++)
         {
