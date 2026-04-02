@@ -19,18 +19,20 @@ public class Solution
             for (var count = queue.Count; count > 0; count--)
             {
                 var state = queue.Dequeue();
-                TryButton(state ^ Button1);
-                TryButton(state ^ Button2);
-                TryButton(state ^ Button3);
-                TryButton(state ^ Button4);
+                TryButton(Button1, state);
+                TryButton(Button2, state);
+                TryButton(Button3, state);
+                TryButton(Button4, state);
             }
         }
 
         return queue.Count;
 
-        void TryButton(int state)
+        void TryButton(int button, int state)
         {
+            state ^= button;
             state &= bulbs;
+
             if (visited.Add(state))
                 queue.Enqueue(state);
         }
