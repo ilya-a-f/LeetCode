@@ -9,9 +9,8 @@ public class Solution
     {
         n = (n < 6 ? 0 : 6) + (n % 6);
         var bulbs = (1 << n) - 1;
-        var visited = new HashSet<int>(n);
-        var queue = new Queue<int>(n);
-        queue.Enqueue(bulbs);
+        var queue = new Queue<int>([bulbs]);
+        var visited = new HashSet<int>([bulbs]);
 
         for (var press = 0; press < presses; press++)
         {
@@ -20,16 +19,16 @@ public class Solution
             for (var count = queue.Count; count > 0; count--)
             {
                 var state = queue.Dequeue();
-                Try(state ^ Button1);
-                Try(state ^ Button2);
-                Try(state ^ Button3);
-                Try(state ^ Button4);
+                TryNext(state ^ Button1);
+                TryNext(state ^ Button2);
+                TryNext(state ^ Button3);
+                TryNext(state ^ Button4);
             }
         }
 
         return queue.Count;
 
-        void Try(int state)
+        void TryNext(int state)
         {
             state &= bulbs;
             if (visited.Add(state))
