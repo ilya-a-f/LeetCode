@@ -1,24 +1,25 @@
-using Coords = System.Collections.Generic.IList<int>;
-
 public class Solution
 {
-    static readonly IEqualityComparer<Coords> coordsComparer =
-        EqualityComparer<Coords>.Create(
-            (a, b) => a[0] == b[0] && a[1] == b[1],
-            a => HashCode.Combine(a[0], a[1]));
-
     public IList<IList<int>> PacificAtlantic(int[][] heights)
     {
         var m = heights.Length;
         var n = heights[0].Length;
         var isPacific = Mark(0, 0);
         var isAtlantic = Mark(m - 1, n - 1);
-        var result = isPacific.Intersect(isAtlantic, coordsComparer);
-        return result.ToList();
-
-        HashSet<Coords> Mark(int row, int col)
+        var result = new List<IList<int>>();
+        
+        for (var i = 0; i < m; i++)
+        for (var j = 0; j < n; j++)
         {
-            var marked = new HashSet<Coords>(coordsComparer);
+            if (isPacific[i, j] && isAtlantic[i, j])
+                result.Add([i, j]);
+        }
+
+        return result;
+
+        bool[,] Mark(int row, int col)
+        {
+            var marked = new bool[m, n];
             var visited = new bool[m, n];
 
             for (var c = 0; c < n; c++)
@@ -39,7 +40,7 @@ public class Solution
                 if (heights[r][c] < prev)
                     return;
 
-                marked.Add([r, c]);
+                marked[r, c] = true;
                 visited[r, c] = true;
 
                 Dfs(r - 1, c, heights[r][c]);
