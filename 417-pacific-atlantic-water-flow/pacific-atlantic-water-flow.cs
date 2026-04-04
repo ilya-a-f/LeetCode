@@ -4,10 +4,10 @@ public class Solution
     {
         var m = heights.Length;
         var n = heights[0].Length;
-        var isPacific = Mark(0, 0);
-        var isAtlantic = Mark(m - 1, n - 1);
         var result = new List<IList<int>>();
-        
+        var isPacific = Mark(row: 0, col: 0);
+        var isAtlantic = Mark(row: m - 1, col: n - 1);
+
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
@@ -19,16 +19,15 @@ public class Solution
 
         bool[,] Mark(int row, int col)
         {
-            var marked = new bool[m, n];
             var visited = new bool[m, n];
 
             for (var c = 0; c < n; c++)
                 Dfs(row, c, int.MinValue);
-            
+
             for (var r = 0; r < m; r++)
                 Dfs(r, col, int.MinValue);
 
-            return marked;
+            return visited;
 
             void Dfs(int r, int c, int prev)
             {
@@ -40,7 +39,6 @@ public class Solution
                 if (heights[r][c] < prev)
                     return;
 
-                marked[r, c] = true;
                 visited[r, c] = true;
 
                 Dfs(r - 1, c, heights[r][c]);
