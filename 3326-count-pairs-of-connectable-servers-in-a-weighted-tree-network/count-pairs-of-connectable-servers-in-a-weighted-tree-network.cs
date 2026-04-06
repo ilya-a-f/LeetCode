@@ -3,20 +3,19 @@ public class Solution
     public int[] CountPairsOfConnectableServers(int[][] edges, int signalSpeed)
     {
         var n = edges.Length + 1;
-
-        var result = new int[n];
         var adj = BuildAdjacencyArray();
+        var result = new int[n];
 
         for (var root = 0; root < n; root++)
         {
-            if (adj[root].Length == 1)
+            if (adj[root].Length < 2)
                 continue;
 
             var sum = 0;
 
-            foreach (var (node, weight) in adj[root])
+            foreach (var (startNode, startWeight) in adj[root])
             {
-                var servers = Dfs(node, root, weight);
+                var servers = Dfs(startNode, startWeight, root);
                 result[root] += servers * sum;
                 sum += servers;
             }
@@ -24,16 +23,23 @@ public class Solution
 
         return result;
 
-        int Dfs(int node, int parent, int distance)
+        int Dfs(int startNode, int startWeight, int root)
         {
-            var count = (distance % signalSpeed == 0) ? 1 : 0;
+            var count = 0;
+            var stack = new Stack<(int, int, int)>();
+            stack.Push((startNode, startWeight, root));
 
-            foreach (var (child, weight) in adj[node])
+            while (stack.TryPop(out var next))
             {
-                if (child == parent)
-                    continue;
-                
-                count += Dfs(child, node, distance + weight);
+                var (node, distance, parent) = next;
+                if (distance % signalSpeed == 0)
+                    count += 1;
+
+                foreach (var (child, weight) in adj[node])
+                {
+                    if (child != parent)
+                        stack.Push((child, distance + weight, node));
+                }
             }
 
             return count;
