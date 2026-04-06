@@ -4,65 +4,74 @@ public class Solution
     {
         var n = edges.Length + 1;
         var result = new int[n];
-        var adj = BuildAdjacencyList(n, edges);
-        // Allocated once, reused across all DFS calls
-        var stack = new Stack<(int Node, int Parent, int Distance)>();
+
+        // --- Build CSR adjacency ---
+        // Instead of List<(int,int)>[], use flat arrays + offsets
+        // adjNode/adjWeight[offsets[v]..offsets[v+1]] = neighbors of v
+        var degree = new int[n];
+        foreach (var e in edges) { degree[e[0]]++; degree[e[1]]++; }
+
+        var offsets = new int[n + 1];
+        for (var i = 0; i < n; i++)
+            offsets[i + 1] = offsets[i] + degree[i];
+
+        var adjNode   = new int[edges.Length * 2];
+        var adjWeight = new int[edges.Length * 2];
+
+        var fill = new int[n];          // write cursors per node
+        Array.Copy(offsets, fill, n);
+
+        foreach (var e in edges)
+        {
+            int a = e[0], b = e[1], w = e[2];
+            adjNode[fill[a]] = b; adjWeight[fill[a]++] = w;
+            adjNode[fill[b]] = a; adjWeight[fill[b]++] = w;
+        }
+
+        // --- Pre-allocate manual DFS stack (each node pushed at most once → size n is enough) ---
+        // Three parallel arrays instead of Stack<(int,int,int)>
+        var sNode   = new int[n];
+        var sParent = new int[n];
+        var sDist   = new int[n];
 
         for (var root = 0; root < n; root++)
         {
-            if (adj[root].Count == 1)
-                continue;
+            int lo = offsets[root], hi = offsets[root + 1];
+            if (hi - lo == 1) continue;
 
             var sum = 0;
-            foreach (var (neighbor, weight) in adj[root])
+            for (var ei = lo; ei < hi; ei++)
             {
-                // Running sum trick preserved from original
-                var servers = CountServers(adj, stack, neighbor, root, weight, signalSpeed);
-                result[root] += servers * sum;
-                sum += servers;
+                // Seed the stack with this neighbor
+                sNode[0]   = adjNode[ei];
+                sParent[0] = root;
+                sDist[0]   = adjWeight[ei];
+                var top = 1;
+                var count = 0;
+
+                while (top > 0)
+                {
+                    var node   = sNode[--top];
+                    var parent = sParent[top];
+                    var dist   = sDist[top];
+
+                    if (dist % signalSpeed == 0) count++;
+
+                    // Iterate over neighbors via CSR offsets — sequential array reads
+                    for (int ci = offsets[node], end = offsets[node + 1]; ci < end; ci++)
+                    {
+                        if (adjNode[ci] == parent) continue;
+                        sNode[top]   = adjNode[ci];
+                        sParent[top] = node;
+                        sDist[top++] = dist + adjWeight[ci];
+                    }
+                }
+
+                result[root] += count * sum;
+                sum += count;
             }
         }
 
         return result;
-    }
-
-    // Static: no captured variables, no hidden struct, no indirection
-    private static int CountServers(
-        List<(int Node, int Weight)>[] adj,
-        Stack<(int Node, int Parent, int Distance)> stack,
-        int start, int root, int initialDist, int signalSpeed)
-    {
-        var count = 0;
-        stack.Push((start, root, initialDist));
-
-        while (stack.Count > 0)
-        {
-            var (node, parent, distance) = stack.Pop();
-
-            if (distance % signalSpeed == 0)
-                count++;
-
-            foreach (var (child, weight) in adj[node])
-                if (child != parent)
-                    stack.Push((child, node, distance + weight));
-        }
-
-        return count;
-        // Stack is fully drained here — safe to reuse next call
-    }
-
-    private static List<(int Node, int Weight)>[] BuildAdjacencyList(int n, int[][] edges)
-    {
-        var adj = new List<(int Node, int Weight)>[n];
-        for (var i = 0; i < n; i++)
-            adj[i] = new();
-
-        foreach (var edge in edges)
-        {
-            adj[edge[0]].Add((edge[1], edge[2]));
-            adj[edge[1]].Add((edge[0], edge[2]));
-        }
-
-        return adj;
     }
 }
