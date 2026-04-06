@@ -8,20 +8,13 @@ public class Solution
 
         for (var root = 0; root < n; root++)
         {
-            var count = adj[root].Count;
-            var servers = new List<int>(count);
+            var sum = 0;
 
             foreach (var (node, weight) in adj[root])
             {
-                var server = Dfs(node, root, weight);
-                servers.Add(server);
-            }
-
-            var sum = 0;
-            foreach (var connected in servers)
-            {
-                result[root] += connected * sum;
-                sum += connected;
+                var servers = Dfs(node, root, weight);
+                result[root] += servers * sum;
+                sum += servers;
             }
         }
 
