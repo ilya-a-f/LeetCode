@@ -18,23 +18,23 @@ public class Solution
 
             var sum = 0;
             var connected = 0;
-            var stack = new Stack<(int, int, int)>();
+            var stack = new Stack<(int Server, int Parent, int Weight)>();
 
             foreach (var start in adj[root])
             {
                 var count = 0;
-                stack.Push((start.Server, start.Weight, root));
+                stack.Push((start.Server, root, start.Weight));
 
                 while (stack.TryPop(out var next))
                 {
-                    var (node, distance, parent) = next;
+                    var (node, parent, distance) = next;
                     if (distance % signalSpeed == 0)
                         count += 1;
 
                     foreach (var (child, weight) in adj[node])
                     {
                         if (child != parent)
-                            stack.Push((child, distance + weight, node));
+                            stack.Push((child, node, distance + weight));
                     }
                 }
 
