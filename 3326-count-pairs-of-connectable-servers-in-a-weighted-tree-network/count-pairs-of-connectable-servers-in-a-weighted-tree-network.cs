@@ -4,6 +4,7 @@ public class Solution
     {
         var n = edges.Length + 1;
         var adj = BuildAdjacencyArray();
+        var stack = new Stack<(int, int, int)>();
         var result = new int[n];
 
         for (var root = 0; root < n; root++)
@@ -18,7 +19,6 @@ public class Solution
 
             var sum = 0;
             var connected = 0;
-            var stack = new Stack<(int, int, int)>();
 
             foreach (var (startNode, startWeight) in adj[root])
             {
