@@ -3,6 +3,9 @@ public class Solution
     public int[] CountPairsOfConnectableServers(int[][] edges, int signalSpeed)
     {
         var n = edges.Length + 1;
+
+        if (n == 2) return new int[2] {0, 0};
+
         var result = new int[n];
         var adj = BuildAdjacencyArray();
 
