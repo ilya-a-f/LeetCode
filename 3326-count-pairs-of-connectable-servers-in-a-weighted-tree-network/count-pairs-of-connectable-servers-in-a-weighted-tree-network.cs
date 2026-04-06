@@ -18,7 +18,7 @@ public class Solution
 
             var sum = 0;
             var connected = 0;
-            var stack = new Stack<(int, int, int)>();
+            var stack = new Stack<(int, int, int)>(n);
 
             foreach (var start in adj[root])
             {
