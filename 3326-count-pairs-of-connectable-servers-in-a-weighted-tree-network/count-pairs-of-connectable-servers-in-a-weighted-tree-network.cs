@@ -15,30 +15,35 @@ public class Solution
 
             foreach (var (startNode, startWeight) in adj[root])
             {
-                var count = 0;
-                var stack = new Stack<(int, int, int)>();
-                stack.Push((startNode, startWeight, root));
-
-                while (stack.TryPop(out var next))
-                {
-                    var (node, distance, parent) = next;
-                    if (distance % signalSpeed == 0)
-                        count += 1;
-
-                    foreach (var (child, weight) in adj[node])
-                    {
-                        if (child != parent)
-                            stack.Push((child, distance + weight, node));
-                    }
-                }
-
-                result[root] += count * sum;
-                sum += count;
+                var servers = Dfs(startNode, startWeight, root, adj, signalSpeed);
+                result[root] += servers * sum;
+                sum += servers;
             }
         }
 
         return result;
 
+        static int Dfs(int startNode, int startWeight, int root, (int Server, int Weight)[][] adj, int signalSpeed)
+        {
+            var count = 0;
+            var stack = new Stack<(int, int, int)>();
+            stack.Push((startNode, startWeight, root));
+
+            while (stack.TryPop(out var next))
+            {
+                var (node, distance, parent) = next;
+                if (distance % signalSpeed == 0)
+                    count += 1;
+
+                foreach (var (child, weight) in adj[node])
+                {
+                    if (child != parent)
+                        stack.Push((child, distance + weight, node));
+                }
+            }
+
+            return count;
+        }
 
         (int Server, int Weight)[][] BuildAdjacencyArray()
         {
