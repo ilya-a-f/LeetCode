@@ -8,6 +8,9 @@ public class Solution
 
         for (var root = 0; root < n; root++)
         {
+            if (adj[root].Count == 1)
+                continue;
+
             var sum = 0;
 
             foreach (var (node, weight) in adj[root])
