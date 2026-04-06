@@ -15,7 +15,7 @@ public class Solution
 
             foreach (var (startNode, startWeight) in adj[root])
             {
-                var servers = Dfs(startNode, startWeight, root, adj, signalSpeed);
+                var servers = Dfs(startNode, startWeight, root);
                 result[root] += servers * sum;
                 sum += servers;
             }
@@ -23,7 +23,7 @@ public class Solution
 
         return result;
 
-        static int Dfs(int startNode, int startWeight, int root, (int Server, int Weight)[][] adj, int signalSpeed)
+        int Dfs(int startNode, int startWeight, int root)
         {
             var count = 0;
             var stack = new Stack<(int, int, int)>();
