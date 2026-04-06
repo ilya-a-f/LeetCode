@@ -8,7 +8,7 @@ public class Solution
 
         for (var root = 0; root < n; root++)
         {
-            if (adj[root].Length < 2)
+            if (adj[root].Count < 2)
                 continue;
 
             var sum = 0;
@@ -41,32 +41,20 @@ public class Solution
         return result;
 
 
-        (int Server, int Weight)[][] BuildAdjacencyArray()
+        List<(int Server, int Weight)>[] BuildAdjacencyArray()
         {
-            var adj = new (int, int)[n][];
-            var indegree = new int[n];
-
-            foreach (var edge in edges)
-            {
-                indegree[edge[0]] += 1;
-                indegree[edge[1]] += 1;
-            }
+            var adj = new List<(int, int)>[n];
 
             for (var i = 0; i < n; i++)
-            {
-                var size = indegree[i];
-                adj[i] = new (int, int)[size];
-            }
-
-            Array.Fill(indegree, 0);
+                adj[i] = new();
 
             foreach (var edge in edges)
             {
                 var a = edge[0];
                 var b = edge[1];
                 var weight = edge[2];
-                adj[a][indegree[a]++] = (b, weight);
-                adj[b][indegree[b]++] = (a, weight);
+                adj[a].Add((b, weight));
+                adj[b].Add((a, weight));
             }
 
             return adj;
