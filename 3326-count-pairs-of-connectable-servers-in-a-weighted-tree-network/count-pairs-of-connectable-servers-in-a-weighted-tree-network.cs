@@ -7,11 +7,11 @@ public class Solution
         var result = new int[n];
 
         for (var root = 0; root < n; root++)
-            result[root] = CountConnectedServers(root);
+            result[root] = CountConnectableThrough(root);
 
         return result;
 
-        int CountConnectedServers(int root)
+        int CountConnectableThrough(int root)
         {
             if (adj[root].Length < 2)
                 return 0;
