@@ -20,10 +20,10 @@ public class Solution
             var connected = 0;
             var stack = new Stack<(int, int, int)>();
 
-            foreach (var (startNode, startWeight) in adj[root])
+            foreach (var start in adj[root])
             {
                 var count = 0;
-                stack.Push((startNode, startWeight, root));
+                stack.Push((start.Server, start.Weight, root));
 
                 while (stack.TryPop(out var next))
                 {
