@@ -47,8 +47,8 @@ public class Solution
 
         (int Server, int Weight)[][] BuildAdjacencyArray()
         {
-            var adj = new (int, int)[n][];
             var degree = new int[n];
+            var adj = new (int, int)[n][];
 
             foreach (var edge in edges)
             {
