@@ -7,9 +7,14 @@ public class Solution
         var result = new int[n];
 
         for (var root = 0; root < n; root++)
+            result[root] = CountConnectedServers(root);
+
+        return result;
+
+        int CountConnectedServers(int root)
         {
             if (adj[root].Length < 2)
-                continue;
+                return 0;
 
             var sum = 0;
             var connected = 0;
@@ -33,13 +38,12 @@ public class Solution
                     }
                 }
 
-                result[root] += count * sum;
+                connected += count * sum;
                 sum += count;
             }
+
+            return connected;
         }
-
-        return result;
-
 
         (int Server, int Weight)[][] BuildAdjacencyArray()
         {
