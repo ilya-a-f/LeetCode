@@ -17,9 +17,12 @@ public class Solution
                 servers.Add(server);
             }
 
-            for (var i = 0; i < servers.Count; i++)
-            for (var j = i + 1; j < servers.Count; j++)
-                result[root] += servers[i] * servers[j];
+            var sum = 0;
+            foreach (var connected in servers)
+            {
+                result[root] += connected * sum;
+                sum += connected;
+            }
         }
 
         return result;
