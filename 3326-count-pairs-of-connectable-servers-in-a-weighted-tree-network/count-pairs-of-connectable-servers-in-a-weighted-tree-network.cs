@@ -8,9 +8,6 @@ public class Solution
 
         for (var root = 0; root < n; root++)
         {
-            if (adj[root].Count < 2)
-                continue;
-
             var sum = 0;
             var connected = 0;
 
