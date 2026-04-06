@@ -18,11 +18,11 @@ public class Solution
 
             var sum = 0;
             var connected = 0;
+            var stack = new Stack<(int, int, int)>();
 
             foreach (var (startNode, startWeight) in adj[root])
             {
                 var count = 0;
-                var stack = new Stack<(int, int, int)>();
                 stack.Push((startNode, startWeight, root));
 
                 while (stack.TryPop(out var next))
