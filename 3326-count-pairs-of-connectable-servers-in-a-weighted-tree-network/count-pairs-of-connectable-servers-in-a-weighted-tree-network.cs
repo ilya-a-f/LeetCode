@@ -13,7 +13,7 @@ public class Solution
 
         int CountConnectableThrough(int root)
         {
-            if (adj[root].Count < 2)
+            if (adj[root].Length < 2)
                 return 0;
 
             var sum = 0;
@@ -45,20 +45,32 @@ public class Solution
             return connected;
         }
 
-        List<(int Server, int Weight)>[] BuildAdjacencyArray()
+        (int Server, int Weight)[][] BuildAdjacencyArray()
         {
-            var adj = new List<(int, int)>[n];
+            var adj = new (int, int)[n][];
+            var indegree = new int[n];
+
+            foreach (var edge in edges)
+            {
+                indegree[edge[0]] += 1;
+                indegree[edge[1]] += 1;
+            }
 
             for (var i = 0; i < n; i++)
-                adj[i] = new();
+            {
+                var size = indegree[i];
+                adj[i] = new (int, int)[size];
+            }
+
+            Array.Fill(indegree, 0);
 
             foreach (var edge in edges)
             {
                 var a = edge[0];
                 var b = edge[1];
                 var weight = edge[2];
-                adj[a].Add((b, weight));
-                adj[b].Add((a, weight));
+                adj[a][indegree[a]++] = (b, weight);
+                adj[b][indegree[b]++] = (a, weight);
             }
 
             return adj;
