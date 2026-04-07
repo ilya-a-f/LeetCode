@@ -13,10 +13,12 @@ public class Solution
 
         visited[0, 0] = true;
         health -= grid[0][0];
-        current.Enqueue((0, 0));
+        next.Enqueue((0, 0));
 
         while (health --> 0)
         {
+            (next, current) = (current, next);
+
             while (current.Count > 0)
             {
                 var (r, c) = current.Dequeue();
@@ -43,8 +45,6 @@ public class Solution
                     visited[row, col] = true;
                 }
             }
-
-            (next, current) = (current, next);
         }
 
         return false;
