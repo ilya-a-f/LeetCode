@@ -4,6 +4,10 @@ public class Solution
     {
         var result = 0;
         var n = bombs.Length;
+
+        if (n == 1)
+            return 1;
+
         var visited = new bool[n];
         var stack = new Stack<int>();
         var adj = BuildAdjacencyArray();
