@@ -55,6 +55,8 @@ public class Solution
             }
 
             result = Math.Max(result, count);
+            if (result == n)
+                break;
         }
 
         return result;
