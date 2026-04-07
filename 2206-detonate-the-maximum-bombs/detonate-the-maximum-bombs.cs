@@ -2,6 +2,9 @@ public class Solution
 {
     public int MaximumDetonation(int[][] bombs)
     {
+        if (bombs.Length == 1)
+            return 1;
+
         var result = 0;
         var n = bombs.Length;
         var visited = new bool[n];
@@ -22,7 +25,7 @@ public class Solution
 
             while (stack.TryPop(out var bomb))
             {
-                foreach (var next in adj[bomb] ?? [])
+                foreach (var next in adj[bomb])
                 {
                     if (visited[next] == false)
                     {
