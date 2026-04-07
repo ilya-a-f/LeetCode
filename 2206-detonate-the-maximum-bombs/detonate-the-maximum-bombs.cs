@@ -42,16 +42,22 @@ public class Solution
             var adj = new List<int>[n];
 
             for (var i = 0; i < n; i++)
-            for (var j = 0; j < n; j++)
-            {
-                adj[i] ??= new();
+                adj[i] = new();
 
+            for (var i = 0; i < n - 1; i++)
+            for (var j = i + 1; j < n; j++)
+            {
                 long dx = bombs[i][0] - bombs[j][0];
                 long dy = bombs[i][1] - bombs[j][1];
-                long rr = bombs[i][2];
+                long distance = dx * dx + dy * dy;
+                long ri = bombs[i][2];
+                long rj = bombs[j][2];
 
-                if (dx * dx + dy * dy <= rr * rr)
+                if (distance <= ri * ri)
                     adj[i].Add(j);
+
+                if (distance <= rj * rj)
+                    adj[j].Add(i);
             }
 
             return adj;
