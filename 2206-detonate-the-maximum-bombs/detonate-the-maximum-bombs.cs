@@ -9,15 +9,10 @@ public class Solution
         var adj = BuildAdjacencyArray();
 
         for (var i = 0; i < n; i++)
-            result = Math.Max(result, CountBombs(i));
-
-        return result;
-
-        int CountBombs(int first)
         {
             Array.Fill(visited, false);
-            visited[first] = true;
-            stack.Push(first);
+            visited[i] = true;
+            stack.Push(i);
             var count = 0;
 
             while (stack.TryPop(out var bomb))
@@ -34,8 +29,10 @@ public class Solution
                 }
             }
 
-            return count;
+            result = Math.Max(result, count);
         }
+
+        return result;
 
         List<int>[] BuildAdjacencyArray()
         {
