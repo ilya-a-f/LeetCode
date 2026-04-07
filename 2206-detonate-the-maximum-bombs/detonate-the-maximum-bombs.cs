@@ -44,11 +44,11 @@ public class Solution
             for (var j = 0; j < n; j++)
             {
                 adj[i] ??= new();
-                var dx = bombs[i][0] - bombs[j][0];
-                var dy = bombs[i][1] - bombs[j][1];
-                var rr = bombs[i][2];
+                long dx = bombs[i][0] - bombs[j][0];
+                long dy = bombs[i][1] - bombs[j][1];
+                long rr = bombs[i][2];
 
-                if (1L * dx * dx + 1L * dy * dy <= 1L * rr * rr)
+                if (dx * dx + dy * dy <= rr * rr)
                     adj[i].Add(j);
             }
 
