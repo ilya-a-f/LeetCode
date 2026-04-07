@@ -15,7 +15,7 @@ public class Solution
         health -= grid[0][0];
         next.Enqueue((0, 0));
 
-        while (health --> 0 && next.Count > 0)
+        while (health --> 0)
         {
             (next, current) = (current, next);
 
