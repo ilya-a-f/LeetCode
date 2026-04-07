@@ -5,40 +5,44 @@ public class Solution
 
     public bool FindSafeWalk(IList<IList<int>> grid, int health)
     {
-        var initialHealth = health - grid[0][0];
-        if (initialHealth <= 0)
-            return false;
-
         var m = grid.Count;
         var n = grid[0].Count;
-        var visited = new int[m, n];
-        var queue = new Queue<(int, int, int)>();
-        queue.Enqueue((0, 0, initialHealth));
-        visited[0, 0] = initialHealth;
+        var queue = new Queue<(int, int)>();
+        var next = new Queue<(int, int)>();
+        var visited = new bool[m, n];
 
-        while (queue.TryDequeue(out var next))
+        visited[0, 0] = true;
+        health -= grid[0][0];
+        queue.Enqueue((0, 0));
+
+        while (health --> 0)
         {
-            var (r, c, h) = next;
-            if (r == m - 1 && c == n - 1)
+            while (queue.Count > 0)
+            {
+                var (r, c) = queue.Dequeue();
+                if (r == m - 1 && c == n - 1)
                    return true;
 
-            foreach (var (dr, dc) in Moves)
-            {
-                var row = r + dr;
-                var col = c + dc;
-
-                if (row < 0 || row >= m ||
-                    col < 0 || col >= n)
-                    continue;
-
-                var nextHealth = h - grid[row][col];
-
-                if (nextHealth > 0 && visited[row, col] < nextHealth)
+                foreach (var (dr, dc) in Moves)
                 {
-                    visited[row, col] = nextHealth;
-                    queue.Enqueue((row, col, nextHealth));
+                    var row = r + dr;
+                    var col = c + dc;
+
+                    if (row < 0 || row >= m ||
+                        col < 0 || col >= n ||
+                        visited[row, col])
+                        continue;
+                    
+                    visited[row, col] = true;
+
+                    if (grid[row][col] == 0)
+                        queue.Enqueue((row, col));
+                    else
+                        next.Enqueue((row, col));
                 }
             }
+
+            (next, queue) = (queue, next);
         }
 
         return false;
