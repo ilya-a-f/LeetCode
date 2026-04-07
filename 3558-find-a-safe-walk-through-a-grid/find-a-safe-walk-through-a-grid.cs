@@ -5,18 +5,23 @@ public class Solution
 
     public bool FindSafeWalk(IList<IList<int>> grid, int health)
     {
+        var initialHealth = health - grid[0][0];
+        if (initialHealth <= 0)
+            return false;
+
         var m = grid.Count;
         var n = grid[0].Count;
         var visited = new int[m, n];
         var queue = new Queue<(int, int, int)>();
-        queue.Enqueue((0, 0, health - grid[0][0]));
+        queue.Enqueue((0, 0, initialHealth));
+        visited[0, 0] = initialHealth;
 
         while (queue.TryDequeue(out var next))
         {
             var (r, c, h) = next;
             if (r == m - 1 && c == n - 1)
-                return true;
-            
+                   return true;
+
             foreach (var (dr, dc) in Moves)
             {
                 var row = r + dr;
