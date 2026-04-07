@@ -44,6 +44,7 @@ public class Solution
             for (var j = 0; j < n; j++)
             {
                 adj[i] ??= new();
+
                 long dx = bombs[i][0] - bombs[j][0];
                 long dy = bombs[i][1] - bombs[j][1];
                 long rr = bombs[i][2];
