@@ -8,7 +8,6 @@ public class Solution
         if (n == 1)
             return 1;
 
-        var visited = new bool[n];
         var stack = new Stack<int>();
         
         var adj = new List<int>[n];
@@ -34,7 +33,7 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            Array.Fill(visited, false);
+            Span<bool> visited = stackalloc bool[n];
             visited[i] = true;
             stack.Push(i);
             var count = 0;
