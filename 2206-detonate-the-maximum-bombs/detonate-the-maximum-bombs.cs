@@ -22,7 +22,7 @@ public class Solution
 
             while (stack.TryPop(out var bomb))
             {
-                foreach (var next in adj[bomb] ?? [])
+                foreach (var next in adj[bomb])
                 {
                     if (visited[next] == false)
                     {
@@ -39,6 +39,8 @@ public class Solution
         List<int>[] BuildAdjacencyArray()
         {
             var adj = new List<int>[n];
+            for (var i = 0; i < n; i++)
+                adj[i] = new();
 
             for (var i = 0; i < n - 1; i++)
             for (var j = i + 1; j < n; j++)
@@ -50,16 +52,10 @@ public class Solution
                 long rj = bombs[j][2];
 
                 if (distance <= ri * ri)
-                {
-                    adj[i] ??= new();
                     adj[i].Add(j);
-                }
 
                 if (distance <= rj * rj)
-                {
-                    adj[j] ??= new();
                     adj[j].Add(i);
-                }
             }
 
             return adj;
