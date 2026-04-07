@@ -7,19 +7,19 @@ public class Solution
     {
         var m = grid.Count;
         var n = grid[0].Count;
-        var queue = new Queue<(int, int)>();
-        var next = new Queue<(int, int)>();
         var visited = new bool[m, n];
+        var next = new Queue<(int, int)>();
+        var current = new Queue<(int, int)>();
 
         visited[0, 0] = true;
         health -= grid[0][0];
-        queue.Enqueue((0, 0));
+        current.Enqueue((0, 0));
 
         while (health --> 0)
         {
-            while (queue.Count > 0)
+            while (current.Count > 0)
             {
-                var (r, c) = queue.Dequeue();
+                var (r, c) = current.Dequeue();
                 if (r == m - 1 && c == n - 1)
                    return true;
 
@@ -32,17 +32,19 @@ public class Solution
                         col < 0 || col >= n ||
                         visited[row, col])
                         continue;
-                    
-                    visited[row, col] = true;
 
-                    if (grid[row][col] == 0)
-                        queue.Enqueue((row, col));
-                    else
-                        next.Enqueue((row, col));
+                    var queue = grid[row][col] switch
+                    {
+                        0 => current,
+                        1 => next,
+                    };
+
+                    queue.Enqueue((row, col));
+                    visited[row, col] = true;
                 }
             }
 
-            (next, queue) = (queue, next);
+            (next, current) = (current, next);
         }
 
         return false;
