@@ -4,6 +4,8 @@ public class Solution
     {
         var result = 0;
         var n = bombs.Length;
+        var visited = new bool[n];
+        var stack = new Stack<int>();
         var adj = BuildAdjacencyArray();
 
         for (var i = 0; i < n; i++)
@@ -13,11 +15,10 @@ public class Solution
 
         int CountBombs(int first)
         {
-            var count = 0;
-            var stack = new Stack<int>();
-            var visited = new bool[n];
+            Array.Fill(visited, false);
             visited[first] = true;
             stack.Push(first);
+            var count = 0;
 
             while (stack.TryPop(out var bomb))
             {
@@ -39,7 +40,7 @@ public class Solution
         List<int>[] BuildAdjacencyArray()
         {
             var adj = new List<int>[n];
-            
+
             for (var i = 0; i < n; i++)
             for (var j = 0; j < n; j++)
             {
