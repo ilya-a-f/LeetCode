@@ -24,11 +24,11 @@ public class Solution
             {
                 foreach (var next in adj[bomb] ?? [])
                 {
-                    if (!visited[next])
+                    if (visited[next] == false)
                     {
-                        count += 1;
-                        stack.Push(next);
                         visited[next] = true;
+                        stack.Push(next);
+                        count += 1;
                     }
                 }
             }
@@ -38,7 +38,7 @@ public class Solution
 
         List<int>[] BuildAdjacencyArray()
         {
-            var adj = new List<int>[n];                
+            var adj = new List<int>[n];
 
             for (var i = 0; i < n - 1; i++)
             for (var j = i + 1; j < n; j++)
