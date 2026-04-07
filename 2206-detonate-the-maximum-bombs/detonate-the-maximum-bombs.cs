@@ -10,7 +10,27 @@ public class Solution
 
         var visited = new bool[n];
         var stack = new Stack<int>();
-        var adj = BuildAdjacencyArray();
+        
+        var adj = new List<int>[n];
+
+            for (var i = 0; i < n; i++)
+                adj[i] = new();
+
+            for (var i = 0; i < n - 1; i++)
+            for (var j = i + 1; j < n; j++)
+            {
+                long dx = bombs[i][0] - bombs[j][0];
+                long dy = bombs[i][1] - bombs[j][1];
+                long distance = dx * dx + dy * dy;
+                long ri = bombs[i][2];
+                long rj = bombs[j][2];
+
+                if (distance <= ri * ri)
+                    adj[i].Add(j);
+
+                if (distance <= rj * rj)
+                    adj[j].Add(i);
+            }
 
         for (var i = 0; i < n; i++)
         {
@@ -37,32 +57,6 @@ public class Solution
         }
 
         return result;
-
-        List<int>[] BuildAdjacencyArray()
-        {
-            var adj = new List<int>[n];
-
-            for (var i = 0; i < n; i++)
-                adj[i] = new();
-
-            for (var i = 0; i < n - 1; i++)
-            for (var j = i + 1; j < n; j++)
-            {
-                long dx = bombs[i][0] - bombs[j][0];
-                long dy = bombs[i][1] - bombs[j][1];
-                long distance = dx * dx + dy * dy;
-                long ri = bombs[i][2];
-                long rj = bombs[j][2];
-
-                if (distance <= ri * ri)
-                    adj[i].Add(j);
-
-                if (distance <= rj * rj)
-                    adj[j].Add(i);
-            }
-
-            return adj;
-        }
         
     }
 }
