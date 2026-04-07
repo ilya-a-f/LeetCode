@@ -43,8 +43,10 @@ public class Solution
             {
                 count += 1;
 
-                foreach (var next in adj[bomb])
+                for (var b = 0; b < adj[bomb].Count; b++)
                 {
+                    var next = adj[bomb][b];
+
                     if (!visited[next])
                     {
                         visited[next] = true;
