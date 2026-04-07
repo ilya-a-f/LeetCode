@@ -2,9 +2,6 @@ public class Solution
 {
     public int MaximumDetonation(int[][] bombs)
     {
-        if (bombs.Length == 1)
-            return 1;
-
         var result = 0;
         var n = bombs.Length;
         var visited = new bool[n];
@@ -25,7 +22,7 @@ public class Solution
 
             while (stack.TryPop(out var bomb))
             {
-                foreach (var next in adj[bomb])
+                foreach (var next in adj[bomb] ?? [])
                 {
                     if (visited[next] == false)
                     {
@@ -46,9 +43,6 @@ public class Solution
             for (var i = 0; i < n - 1; i++)
             for (var j = i + 1; j < n; j++)
             {
-                adj[i] ??= new();
-                adj[j] ??= new();
-
                 long dx = bombs[i][0] - bombs[j][0];
                 long dy = bombs[i][1] - bombs[j][1];
                 long distance = dx * dx + dy * dy;
@@ -56,10 +50,16 @@ public class Solution
                 long rj = bombs[j][2];
 
                 if (distance <= ri * ri)
+                {
+                    adj[i] ??= new();
                     adj[i].Add(j);
+                }
 
                 if (distance <= rj * rj)
+                {
+                    adj[j] ??= new();
                     adj[j].Add(i);
+                }
             }
 
             return adj;
