@@ -18,18 +18,17 @@ public class Solution
             Array.Fill(visited, false);
             visited[first] = true;
             stack.Push(first);
-            var count = 0;
+            var count = 1;
 
             while (stack.TryPop(out var bomb))
             {
-                count += 1;
-
-                foreach (var next in adj[bomb])
+                foreach (var next in adj[bomb] ?? [])
                 {
                     if (!visited[next])
                     {
-                        visited[next] = true;
+                        count += 1;
                         stack.Push(next);
+                        visited[next] = true;
                     }
                 }
             }
@@ -39,14 +38,14 @@ public class Solution
 
         List<int>[] BuildAdjacencyArray()
         {
-            var adj = new List<int>[n];
-
-            for (var i = 0; i < n; i++)
-                adj[i] = new();
+            var adj = new List<int>[n];                
 
             for (var i = 0; i < n - 1; i++)
             for (var j = i + 1; j < n; j++)
             {
+                adj[i] ??= new();
+                adj[j] ??= new();
+
                 long dx = bombs[i][0] - bombs[j][0];
                 long dy = bombs[i][1] - bombs[j][1];
                 long distance = dx * dx + dy * dy;
