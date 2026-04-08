@@ -45,11 +45,12 @@ public class Solution
                         insideBraces = false;
                         break;
 
-                    case var _ when char.IsLetter(c):
-                        if (!insideBraces)
-                            letters.Add(new());
-
+                    case var _ when insideBraces:
                         letters[^1].Add(c);
+                        break;
+
+                    case var _ when !insideBraces:
+                        letters.Add(new([c]));
                         break;
 
                     default:
