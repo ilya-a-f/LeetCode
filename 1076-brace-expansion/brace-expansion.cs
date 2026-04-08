@@ -23,7 +23,7 @@ public class Solution
             }
         }
 
-        List<List<char>> Parse(string s)
+        static List<List<char>> Parse(string s)
         {
             var insideBraces = false;
             var letters = new List<List<char>>();
@@ -36,13 +36,13 @@ public class Solution
                         continue;
 
                     case '{':
-                        letters.Add(new());
                         insideBraces = true;
+                        letters.Add(new());
                         break;
 
                     case '}':
-                        letters[^1].Sort();
                         insideBraces = false;
+                        letters[^1].Sort();
                         break;
 
                     case var _ when insideBraces:
