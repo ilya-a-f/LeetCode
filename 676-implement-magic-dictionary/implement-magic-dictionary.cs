@@ -24,20 +24,14 @@ public class MagicDictionary
             Search(word[1..], child, foundDiff))
             return true;
 
-        var option2 = false;
+        if (foundDiff)
+            return false;
 
-        if (!foundDiff)
-        {
-            foreach (var (key, value) in node.Children)
-            {
-                if (key == word[0])
-                    continue;
+        foreach (var (key, value) in node.Children)
+            if (key != word[0] && Search(word[1..], value, true))
+                return true;
 
-                option2 |= Search(word[1..], value, true);
-            }
-        }
-
-        return option2;
+        return false;
     }
 }
 
