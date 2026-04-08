@@ -20,16 +20,21 @@ public class MagicDictionary
         if (word.IsEmpty)
             return node.IsEnd && foundDiff;
 
-        if (node.Children.TryGetValue(word[0], out var child) &&
-            Search(word[1..], child, foundDiff))
+        // exact match
+        if (node.Children.TryGetValue(word[0], out var child)
+            && Search(word[1..], child, foundDiff))
             return true;
 
         if (foundDiff)
             return false;
 
+        // exactly one character different
         foreach (var (key, value) in node.Children)
-            if (key != word[0] && Search(word[1..], value, true))
+        {
+            if (Search(word[1..], value, foundDiff: true)
+                && key != word[0])
                 return true;
+        }
 
         return false;
     }
