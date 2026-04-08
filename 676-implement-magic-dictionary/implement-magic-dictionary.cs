@@ -41,9 +41,9 @@ public class MagicDictionary
 
 public class Node
 {
-    public bool IsEnd { get; set; }  
+    public bool IsEnd { get; set; }
 
-    public Dictionary<char, Node> Children { get; } = new(4);  
+    public Dictionary<char, Node> Children { get; } = new(4);
 
     public void Add(string word)
     {
