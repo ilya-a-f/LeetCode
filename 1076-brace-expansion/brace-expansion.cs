@@ -6,7 +6,7 @@ public class Solution
         var buffer = new char[letters.Count];
         var result = new List<string>();
         BuildWords(index: 0);
-        return result.ToArray();
+        return [..result];
 
         void BuildWords(int index)
         {
