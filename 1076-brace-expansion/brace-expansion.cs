@@ -3,15 +3,14 @@ public class Solution
     public string[] Expand(string s)
     {
         var letters = Parse(s);
-        var n = letters.Count;
-        var buffer = new char[n];
+        var buffer = new char[letters.Count];
         var result = new List<string>();
         BuildWords(index: 0);
         return result.ToArray();
 
         void BuildWords(int index)
         {
-            if (index == n)
+            if (index == letters.Count)
             {
                 result.Add(new string(buffer));
                 return;
@@ -26,8 +25,8 @@ public class Solution
 
         List<List<char>> Parse(string s)
         {
-            var letters = new List<List<char>>();
             var insideBraces = false;
+            var letters = new List<List<char>>();
 
             foreach (var c in s)
             {
@@ -35,32 +34,28 @@ public class Solution
                 {
                     case ',':
                         continue;
-                
+
                     case '{':
-                        insideBraces = true;
                         letters.Add(new());
+                        insideBraces = true;
                         break;
 
                     case '}':
+                        letters[^1].Sort();
                         insideBraces = false;
                         break;
-                
-                    case var _ when char.IsLetter(c) && insideBraces:
-                        letters[^1].Add(c);                    
-                        break;
-                
-                    case var _ when char.IsLetter(c) && !insideBraces:
-                        letters.Add(new());
+
+                    case var _ when char.IsLetter(c):
+                        if (!insideBraces)
+                            letters.Add(new());
+
                         letters[^1].Add(c);
                         break;
-                
+
                     default:
                         throw new Exception("Invalid input");
                 }
             }
-
-            foreach (var list in letters)
-                list.Sort();
 
             return letters;
         }
