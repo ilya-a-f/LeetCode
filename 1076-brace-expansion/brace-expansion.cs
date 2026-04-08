@@ -50,7 +50,8 @@ public class Solution
                         break;
 
                     case var _ when !insideBraces:
-                        letters.Add(new([c]));
+                        letters.Add(new());
+                        letters[^1].Add(c);
                         break;
 
                     default:
