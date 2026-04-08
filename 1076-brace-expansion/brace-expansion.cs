@@ -2,10 +2,9 @@ public class Solution
 {
     public string[] Expand(string s)
     {
-        var letters = Parse(s, out var words);
+        var letters = Parse(s);
         var buffer = new char[letters.Count];
-        var result = new string[words];
-        var resultIndex = 0;
+        var result = new List<string>();
         BuildWords(index: 0);
         return result.ToArray();
 
@@ -13,7 +12,7 @@ public class Solution
         {
             if (index == letters.Count)
             {
-                result[resultIndex++] = new string(buffer);
+                result.Add(new string(buffer));
                 return;
             }
 
@@ -24,11 +23,10 @@ public class Solution
             }
         }
 
-        static List<List<char>> Parse(string s, out int words)
+        static List<List<char>> Parse(string s)
         {
-            var letters = new List<List<char>>();
             var insideBraces = false;
-            words = 1;
+            var letters = new List<List<char>>();
 
             foreach (var c in s)
             {
@@ -43,7 +41,6 @@ public class Solution
                         break;
 
                     case '}':
-                        words *= letters[^1].Count;
                         insideBraces = false;
                         letters[^1].Sort();
                         break;
