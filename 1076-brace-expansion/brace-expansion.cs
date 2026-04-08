@@ -2,9 +2,9 @@ public class Solution
 {
     public string[] Expand(string s)
     {
-        var letters = Parse(s);
+        var letters = Parse(s, out var words);
         var buffer = new char[letters.Count];
-        var result = new List<string>();
+        var result = new List<string>(words);
         BuildWords(index: 0);
         return result.ToArray();
 
@@ -23,8 +23,9 @@ public class Solution
             }
         }
 
-        static List<List<char>> Parse(string s)
+        static List<List<char>> Parse(string s, out int words)
         {
+            words = 1;
             var insideBraces = false;
             var letters = new List<List<char>>();
 
@@ -41,6 +42,7 @@ public class Solution
                         break;
 
                     case '}':
+                        words *= letters[^1].Count;
                         insideBraces = false;
                         letters[^1].Sort();
                         break;
@@ -52,9 +54,6 @@ public class Solution
                     case var _ when !insideBraces:
                         letters.Add([c]);
                         break;
-
-                    default:
-                        throw new Exception("Invalid input");
                 }
             }
 
