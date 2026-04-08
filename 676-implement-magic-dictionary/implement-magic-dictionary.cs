@@ -20,8 +20,10 @@ public class MagicDictionary
         if (word.IsEmpty)
             return node.IsEnd && foundDiff;
 
-        var exactly = node.Children.GetValueOrDefault(word[0]);
-        var option1 = exactly != null && Search(word[1..], exactly, foundDiff);
+        if (node.Children.TryGetValue(word[0], out var child) &&
+            Search(word[1..], child, foundDiff))
+            return true;
+
         var option2 = false;
 
         if (!foundDiff)
@@ -35,7 +37,7 @@ public class MagicDictionary
             }
         }
 
-        return option1 || option2;
+        return option2;
     }
 }
 
