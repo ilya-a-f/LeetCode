@@ -2,20 +2,18 @@ public class Solution
 {
     public string[] Expand(string s)
     {
-        var (letters, words) = Parse(s);
+        var letters = Parse(s, out var words);
         var buffer = new char[letters.Count];
-        var result = new List<string>(words);
+        var result = new string[words];
+        var resultIndex = 0;
         BuildWords(index: 0);
-
-        if (result.Count != words)
-            throw new Exception("error");
         return result.ToArray();
 
         void BuildWords(int index)
         {
             if (index == letters.Count)
             {
-                result.Add(new string(buffer));
+                result[resultIndex++] = new string(buffer);
                 return;
             }
 
@@ -26,11 +24,11 @@ public class Solution
             }
         }
 
-        static (List<List<char>>, int) Parse(string s)
+        static List<List<char>> Parse(string s, out int words)
         {
-            var words = 1;
-            var insideBraces = false;
             var letters = new List<List<char>>();
+            var insideBraces = false;
+            words = 1;
 
             foreach (var c in s)
             {
@@ -60,7 +58,7 @@ public class Solution
                 }
             }
 
-            return (letters, words);
+            return letters;
         }
     }
 }
