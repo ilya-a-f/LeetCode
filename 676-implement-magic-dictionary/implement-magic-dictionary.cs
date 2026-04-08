@@ -12,31 +12,30 @@ public class MagicDictionary
 
     public bool Search(string searchWord)
     {
-        return Search(searchWord, root, false);
-    }
+        return Dfs(searchWord, root, false);
 
-    private bool Search(ReadOnlySpan<char> word, Node node, bool foundDiff)
-    {
-        if (word.IsEmpty)
-            return node.IsEnd && foundDiff;
-
-        // exact match
-        if (node.Children.TryGetValue(word[0], out var child)
-            && Search(word[1..], child, foundDiff))
-            return true;
-
-        if (foundDiff)
-            return false;
-
-        // exactly one character different
-        foreach (var (key, value) in node.Children)
+        static bool Dfs(ReadOnlySpan<char> word, Node node, bool foundDiff)
         {
-            if (Search(word[1..], value, foundDiff: true)
-                && key != word[0])
-                return true;
-        }
+            if (word.IsEmpty)
+                return node.IsEnd && foundDiff;
 
-        return false;
+            // exact match
+            if (node.Children.TryGetValue(word[0], out var child)
+                && Dfs(word[1..], child, foundDiff))
+                return true;
+
+            if (foundDiff)
+                return false;
+
+            // exactly one character different
+            foreach (var (key, value) in node.Children)
+            {
+                if (key != word[0] && Dfs(word[1..], value, true))
+                    return true;
+            }
+
+            return false;
+        }
     }
 }
 
