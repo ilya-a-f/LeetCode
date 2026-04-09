@@ -16,43 +16,33 @@ public class Solution
             masks[i * n + j] = rowMasks[i] | colMasks[j];
         }
 
-        var visited = new BitArray(1 << m * n);
-        var queue = new Queue<int>(m * n);
-        visited[initial] = true;
-        queue.Enqueue(initial);
+        // DP over bitmask subsets: dp[state] = min operations to clear all 1s in state
+        var dp = new int[1 << m * n];
+        Array.Fill(dp, int.MaxValue);
+        dp[0] = 0;
 
-        for (var operation = 0; queue.Count > 0; operation++)
-        for (var count = queue.Count; count > 0; count--)
+        // Ascending order guarantees dp[next] is always resolved before dp[state],
+        // because next = state & ~mask is a strict numeric subset of state (next < state)
+        for (var state = 1; state < (1 << m * n); state++)
         {
-            var state = queue.Dequeue();
-            if (state == 0)
-                return operation;
+            if ((state & initial) != state) continue; // skip states unreachable from initial
 
             for (var mask = state; mask != 0; mask = mask & (mask - 1))
             {
                 var z = int.TrailingZeroCount(mask);
-                var next = state & ~masks[z];
-
-                if (visited[next] == false)
-                {
-                    visited[next] = true;
-                    queue.Enqueue(next);
-                }
+                var next = state & ~masks[z]; // clear the full row and column of cell z
+                dp[state] = Math.Min(dp[state], dp[next] + 1);
             }
         }
 
-        throw new Exception("Unreachable code");
+        return dp[initial];
 
         int[] CalcRowMasks()
         {
-            var rowMask = 0;
-            for (var col = 0; col < n; col++)
-                rowMask |= 1 << col;
-
+            var rowMask = (1 << n) - 1; // bit-trick: n consecutive 1-bits, replaces O(n) loop
             var rowMasks = new int[m];
             for (var row = 0; row < m; row++)
                 rowMasks[row] = rowMask << n * row;
-
             return rowMasks;
         }
 
@@ -61,11 +51,9 @@ public class Solution
             var colMask = 0;
             for (var row = 0; row < m; row++)
                 colMask |= 1 << n * row;
-
             var colMasks = new int[n];
             for (var col = 0; col < n; col++)
                 colMasks[col] = colMask << col;
-
             return colMasks;
         }
     }
