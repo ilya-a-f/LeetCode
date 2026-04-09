@@ -5,12 +5,16 @@ public class Solution
         var initial = 0;
         var m = grid.Length;
         var n = grid[0].Length;
+        var masks = new int[m * n];
         var rowMasks = CalcRowMasks();
         var colMasks = CalcColMasks();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
+        {
             initial |= grid[i][j] << i * n + j;
+            masks[i * n + j] = rowMasks[i] | colMasks[j];
+        }
 
         var visited = new HashSet<int>();
         var queue = new Queue<int>();
@@ -26,8 +30,8 @@ public class Solution
 
             for (var mask = state; mask != 0; mask = mask & (mask - 1))
             {
-                var z = int.TrailingZeroCount(mask & -mask);
-                var next = state & ~rowMasks[z / n] & ~colMasks[z % n];
+                var z = int.TrailingZeroCount(mask);
+                var next = state & ~masks[z];
 
                 if (visited.Add(next))
                     queue.Enqueue(next);
@@ -38,9 +42,11 @@ public class Solution
 
         int[] CalcRowMasks()
         {
-            var rowMasks = new int[m];
-            var rowMask = (1 << n) - 1;
+            var rowMask = 0;
+            for (var col = 0; col < n; col++)
+                rowMask |= 1 << col;
 
+            var rowMasks = new int[m];
             for (var row = 0; row < m; row++)
                 rowMasks[row] = rowMask << n * row;
 
@@ -49,12 +55,11 @@ public class Solution
 
         int[] CalcColMasks()
         {
+            var colMask = 0;
+            for (var row = 0; row < m; row++)
+                colMask |= 1 << n * row;
+
             var colMasks = new int[n];
-            var colMask = 1;
-
-            for (var row = 0; row < m - 1; row++)
-                colMask |= colMask << n;
-
             for (var col = 0; col < n; col++)
                 colMasks[col] = colMask << col;
 
