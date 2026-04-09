@@ -34,16 +34,10 @@ public class Solution
                 var (r, c) = int.DivRem(bit, n);
 
                 for (var i = 0; i < m; i++)
-                {
-                    var mask = 1 << (i * n + c);
-                    next &= ~mask;
-                }
+                    next &= ~(1 << i * n + c);
 
                 for (var j = 0; j < n; j++)
-                {
-                    var mask = 1 << (r * n + j);
-                    next &= ~mask;
-                }
+                    next &= ~(1 << r * n + j);
 
                 if (visited.Add(next))
                     queue.Enqueue(next);
