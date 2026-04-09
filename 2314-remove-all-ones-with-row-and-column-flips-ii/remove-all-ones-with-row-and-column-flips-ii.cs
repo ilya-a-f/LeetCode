@@ -16,10 +16,9 @@ public class Solution
             masks[i * n + j] = rowMasks[i] | colMasks[j];
         }
 
-        Span<bool> visited = stackalloc bool[1 << m * n];
-        visited[initial] = true;
-
+        var visited = new bool[1 << m * n];
         var queue = new Queue<int>(m * n);
+        visited[initial] = true;
         queue.Enqueue(initial);
 
         for (var operation = 0; queue.Count > 0; operation++)
