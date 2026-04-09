@@ -20,8 +20,10 @@ public class Solution
 
         HashSet<int> GetSuspicious()
         {
-            var suspicious = new HashSet<int>([k]);
-            var queue = new Queue<int>([k]);
+            var suspicious = new HashSet<int>();
+            var queue = new Queue<int>();
+            suspicious.Add(k);
+            queue.Enqueue(k);
 
             while (queue.TryDequeue(out var curr))
             {
