@@ -16,10 +16,10 @@ public class Solution
             masks[i * n + j] = rowMasks[i] | colMasks[j];
         }
 
-        var visited = new HashSet<int>(m * n);
-        var queue = new Queue<int>(m * n);
+        var visited = new bool[1 << m * n];
+        var queue = new Queue<int>();
+        visited[initial] = true;
         queue.Enqueue(initial);
-        visited.Add(initial);
 
         for (var operation = 0; queue.Count > 0; operation++)
         for (var count = queue.Count; count > 0; count--)
@@ -33,8 +33,11 @@ public class Solution
                 var z = int.TrailingZeroCount(mask);
                 var next = state & ~masks[z];
 
-                if (visited.Add(next))
+                if (!visited[next])
+                {
                     queue.Enqueue(next);
+                    visited[next] = true;
+                }
             }
         }
 
