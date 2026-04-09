@@ -8,9 +8,9 @@ public class Solution
         var rowMasks = new int[m];
         var colMasks = new int[n];
 
-        rowMasks[0] = (1 << n) - 1;
-        for (var row = 1; row < m; row++)
-            rowMasks[row] = rowMasks[row - 1] << n;
+        var rowMask = (1 << n) - 1;
+        for (var row = 0; row < m; row++)
+            rowMasks[row] = rowMask << n * row;
             
         colMasks[0] = 1;
         for (var row = 0; row < m - 1; row++)
