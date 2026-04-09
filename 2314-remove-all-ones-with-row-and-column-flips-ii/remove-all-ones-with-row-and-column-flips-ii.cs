@@ -36,15 +36,13 @@ public class Solution
                 for (var i = 0; i < m; i++)
                 {
                     var mask = 1 << (i * n + c);
-                    if ((next & mask) != 0)
-                        next ^= mask;
+                    next &= ~mask;
                 }
 
                 for (var j = 0; j < n; j++)
                 {
                     var mask = 1 << (r * n + j);
-                    if ((next & mask) != 0)
-                        next ^= mask;
+                    next &= ~mask;
                 }
 
                 if (visited.Add(next))
