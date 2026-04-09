@@ -27,7 +27,7 @@ public class Solution
             
             for (var bit = 0; bit < m * n; bit++)
             {
-                if ((state & (1 << bit)) == 0)
+                if ((state & 1 << bit) == 0)
                     continue;
                 
                 var next = state;
