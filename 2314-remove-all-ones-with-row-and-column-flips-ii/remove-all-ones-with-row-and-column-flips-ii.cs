@@ -15,17 +15,9 @@ public class Solution
         colMasks[0] = 1;
         for (var row = 0; row < m - 1; row++)
             colMasks[0] |= colMasks[0] << n;
-        
+
         for (var col = 1; col < n; col++)
             colMasks[col] = colMasks[col - 1] << 1;
-        
-        /*
-        foreach (var rowMask in rowMasks)
-            Console.WriteLine(Convert.ToString(rowMask, 2));
-        
-        foreach (var colMask in colMasks)
-            Console.WriteLine(Convert.ToString(colMask, 2));
-        */
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -50,9 +42,7 @@ public class Solution
             {
                 var zeros = int.TrailingZeroCount(mask & -mask);
                 var (r, c) = int.DivRem(zeros, n);
-                var next = state;
-                next &= ~rowMasks[r];
-                next &= ~colMasks[c];
+                var next = state & ~rowMasks[r] & ~colMasks[c];
 
                 if (visited.Add(next))
                     queue.Enqueue(next);
