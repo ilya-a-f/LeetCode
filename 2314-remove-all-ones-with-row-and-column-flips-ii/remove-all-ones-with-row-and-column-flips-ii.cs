@@ -12,12 +12,12 @@ public class Solution
         for (var row = 0; row < m; row++)
             rowMasks[row] = rowMask << n * row;
             
-        colMasks[0] = 1;
+        var colMask = 1;
         for (var row = 0; row < m - 1; row++)
-            colMasks[0] |= colMasks[0] << n;
+            colMask |= colMask << n;
 
-        for (var col = 1; col < n; col++)
-            colMasks[col] = colMasks[col - 1] << 1;
+        for (var col = 0; col < n; col++)
+            colMasks[col] = colMask << col;
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
