@@ -16,9 +16,8 @@ public class Solution
             masks[i * n + j] = rowMasks[i] | colMasks[j];
         }
 
-        var popCount = int.PopCount(initial);
-        var visited = new HashSet<int>(popCount);
-        var queue = new Queue<int>(popCount);
+        var visited = new HashSet<int>(m * n);
+        var queue = new Queue<int>(m * n);
         queue.Enqueue(initial);
         visited.Add(initial);
 
