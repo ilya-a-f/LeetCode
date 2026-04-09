@@ -21,16 +21,16 @@ public class Solution
         for (var operation = 0; queue.Count > 0; operation++)
         for (var count = queue.Count; count > 0; count--)
         {
-            var state = queue.Dequeue();
-            if (state == 0)
+            var peek = queue.Peek();
+            if (peek == 0)
                 return operation;
-            
-            for (var bit = 0; bit < m * n; bit++)
+
+            while (peek != 0)
             {
-                if ((state & 1 << bit) == 0)
-                    continue;
-                
-                var next = state;
+                var bit = int.TrailingZeroCount(peek & -peek);
+                peek = peek & (peek - 1);
+
+                var next = queue.Peek();
                 var (r, c) = int.DivRem(bit, n);
 
                 for (var i = 0; i < m; i++)
@@ -42,8 +42,10 @@ public class Solution
                 if (visited.Add(next))
                     queue.Enqueue(next);
             }
+
+            queue.Dequeue();
         }
-        
-        return int.MinValue;
+
+        throw new Exception("Unreachable code");
     }
 }
