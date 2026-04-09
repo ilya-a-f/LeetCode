@@ -4,18 +4,19 @@ public class Solution
     {
         var adj = BuildAdjacencyArray();
         var suspicious = GetSuspicious();
-        var remaining = Enumerable.Range(0, n)
-            .Except(suspicious)
-            .ToList();
 
-        foreach (var r in remaining)
-        foreach (var next in adj[r])
+        foreach (var invocation in invocations)
         {
-            if (suspicious.Contains(next))
+            var a = invocation[0];
+            var b = invocation[1];
+
+            if (suspicious.Contains(b) && !suspicious.Contains(a))
                 return Enumerable.Range(0, n).ToList();
         }
 
-        return remaining;
+        return Enumerable.Range(0, n)
+            .Except(suspicious)
+            .ToList();
 
         HashSet<int> GetSuspicious()
         {
