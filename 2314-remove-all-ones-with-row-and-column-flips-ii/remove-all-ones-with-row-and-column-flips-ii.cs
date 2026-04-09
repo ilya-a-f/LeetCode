@@ -5,26 +5,12 @@ public class Solution
         var initial = 0;
         var m = grid.Length;
         var n = grid[0].Length;
-        var rowMasks = new int[m];
-        var colMasks = new int[n];
-
-        var rowMask = (1 << n) - 1;
-        for (var row = 0; row < m; row++)
-            rowMasks[row] = rowMask << n * row;
-
-        var colMask = 1;
-        for (var row = 0; row < m - 1; row++)
-            colMask |= colMask << n;
-
-        for (var col = 0; col < n; col++)
-            colMasks[col] = colMask << col;
+        var rowMasks = CalcRowMasks();
+        var colMasks = CalcColMasks();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
-        {
-            if (grid[i][j] == 1)
-                initial |= 1 << i * n + j;
-        }
+            initial |= grid[i][j] << i * n + j;
 
         var visited = new HashSet<int>();
         var queue = new Queue<int>();
@@ -49,5 +35,30 @@ public class Solution
         }
 
         throw new Exception("Unreachable code");
+
+        int[] CalcRowMasks()
+        {
+            var rowMasks = new int[m];
+            var rowMask = (1 << n) - 1;
+
+            for (var row = 0; row < m; row++)
+                rowMasks[row] = rowMask << n * row;
+
+            return rowMasks;
+        }
+
+        int[] CalcColMasks()
+        {
+            var colMasks = new int[n];
+            var colMask = 1;
+
+            for (var row = 0; row < m - 1; row++)
+                colMask |= colMask << n;
+
+            for (var col = 0; col < n; col++)
+                colMasks[col] = colMask << col;
+
+            return colMasks;
+        }
     }
 }
