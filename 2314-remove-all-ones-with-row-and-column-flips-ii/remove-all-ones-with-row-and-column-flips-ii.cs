@@ -10,7 +10,7 @@ public class Solution
         for (var j = 0; j < n; j++)
         {
             if (grid[i][j] == 1)
-                initial |= 1 << (i * n + j);
+                initial |= 1 << i * n + j;
         }
 
         var visited = new HashSet<int>();
