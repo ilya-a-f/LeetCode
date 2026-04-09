@@ -16,7 +16,7 @@ public class Solution
             masks[i * n + j] = rowMasks[i] | colMasks[j];
         }
 
-        var visited = new bool[1 << m * n];
+        var visited = new BitArray(1 << m * n);
         var queue = new Queue<int>(m * n);
         visited[initial] = true;
         queue.Enqueue(initial);
