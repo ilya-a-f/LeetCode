@@ -40,9 +40,8 @@ public class Solution
 
             for (var mask = state; mask != 0; mask = mask & (mask - 1))
             {
-                var zeros = int.TrailingZeroCount(mask & -mask);
-                var (r, c) = int.DivRem(zeros, n);
-                var next = state & ~rowMasks[r] & ~colMasks[c];
+                var z = int.TrailingZeroCount(mask & -mask);
+                var next = state & ~rowMasks[z / n] & ~colMasks[z % n];
 
                 if (visited.Add(next))
                     queue.Enqueue(next);
