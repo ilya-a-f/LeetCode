@@ -17,7 +17,7 @@ public class Solution
         }
 
         var visited = new bool[1 << m * n];
-        var queue = new Queue<int>();
+        var queue = new Queue<int>(m * n);
         visited[initial] = true;
         queue.Enqueue(initial);
 
@@ -33,11 +33,11 @@ public class Solution
                 var z = int.TrailingZeroCount(mask);
                 var next = state & ~masks[z];
 
-                if (!visited[next])
-                {
-                    queue.Enqueue(next);
-                    visited[next] = true;
-                }
+                if (visited[next])
+                    continue;
+
+                visited[next] = true;
+                queue.Enqueue(next);
             }
         }
 
