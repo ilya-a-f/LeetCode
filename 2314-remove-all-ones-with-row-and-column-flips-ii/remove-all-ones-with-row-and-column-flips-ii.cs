@@ -16,9 +16,10 @@ public class Solution
             masks[i * n + j] = rowMasks[i] | colMasks[j];
         }
 
-        var visited = new bool[1 << m * n];
-        var queue = new Queue<int>(m * n);
+        Span<bool> visited = stackalloc bool[1 << m * n];
         visited[initial] = true;
+
+        var queue = new Queue<int>(m * n);
         queue.Enqueue(initial);
 
         for (var operation = 0; queue.Count > 0; operation++)
@@ -33,11 +34,11 @@ public class Solution
                 var z = int.TrailingZeroCount(mask);
                 var next = state & ~masks[z];
 
-                if (visited[next])
-                    continue;
-
-                visited[next] = true;
-                queue.Enqueue(next);
+                if (visited[next] == false)
+                {
+                    visited[next] = true;
+                    queue.Enqueue(next);
+                }
             }
         }
 
