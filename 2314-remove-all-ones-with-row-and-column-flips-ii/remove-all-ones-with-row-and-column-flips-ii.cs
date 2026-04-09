@@ -11,7 +11,7 @@ public class Solution
         var rowMask = (1 << n) - 1;
         for (var row = 0; row < m; row++)
             rowMasks[row] = rowMask << n * row;
-            
+
         var colMask = 1;
         for (var row = 0; row < m - 1; row++)
             colMask |= colMask << n;
