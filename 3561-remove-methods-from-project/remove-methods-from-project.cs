@@ -3,34 +3,37 @@ public class Solution
     public IList<int> RemainingMethods(int n, int k, int[][] invocations)
     {
         var adj = BuildAdjacencyArray();
-        var suspicious = GetSuspicious();
+        var suspicious = GetSuspicious();                   // bool[] replaces HashSet<int>
 
-        foreach (var invocation in invocations)
-        {
-            var a = invocation[0];
-            var b = invocation[1];
-
-            if (suspicious.Contains(b) && !suspicious.Contains(a))
+        // Scan raw invocations directly: single flat loop vs. nested adj iteration
+        foreach (var inv in invocations)
+            if (!suspicious[inv[0]] && suspicious[inv[1]])
                 return Enumerable.Range(0, n).ToList();
-        }
 
-        return Enumerable.Range(0, n)
-            .Except(suspicious)
-            .ToList();
+        // Build remaining only after passing boundary check; pre-size to avoid resizing
+        var remaining = new List<int>(n);
+        for (var i = 0; i < n; i++)
+            if (!suspicious[i])                             // O(1) direct index vs. HashSet lookup
+                remaining.Add(i);
 
-        HashSet<int> GetSuspicious()
+        return remaining;
+
+        bool[] GetSuspicious()
         {
-            var suspicious = new HashSet<int>();
+            var suspicious = new bool[n];                   // contiguous memory: cache-friendlier than HashSet
             var queue = new Queue<int>();
-            suspicious.Add(k);
+            suspicious[k] = true;
             queue.Enqueue(k);
 
             while (queue.TryDequeue(out var curr))
             {
                 foreach (var next in adj[curr])
                 {
-                    if (suspicious.Add(next))
+                    if (!suspicious[next])                  // replaces HashSet.Add() return-value trick
+                    {
+                        suspicious[next] = true;
                         queue.Enqueue(next);
+                    }
                 }
             }
 
