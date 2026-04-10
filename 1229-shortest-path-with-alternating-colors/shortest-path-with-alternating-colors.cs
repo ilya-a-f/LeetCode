@@ -5,15 +5,16 @@ public class Solution
 
     public int[] ShortestAlternatingPaths(int n, int[][] redEdges, int[][] blueEdges)
     {
+        var answer = new int[n];
         var redVisited = new bool[n];
         var blueVisited = new bool[n];
         var redAdj = BuildAdjacencyArray(redEdges);
         var blueAdj = BuildAdjacencyArray(blueEdges);
         var queue = new Queue<(int Node, bool Color)>();
-        var answer = new int[n];
-        Array.Fill(answer, -1);
-        TryEnqueue(0, Blue);
+
         TryEnqueue(0, Red);
+        TryEnqueue(0, Blue);
+        Array.Fill(answer, -1);
 
         for (var length = 0; queue.Count > 0; length++)
         for (var count = queue.Count; count > 0; count--)
