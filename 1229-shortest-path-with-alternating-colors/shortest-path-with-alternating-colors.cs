@@ -23,13 +23,13 @@ public class Solution
             if (answer[x] == -1)
                 answer[x] = length;
 
-            var adj = color ? redAdj : blueAdj;
-
-            foreach (var next in adj[x])
+            foreach (var next in GetAdj(color)[x])
                 TryEnqueue(next, color);
         }
 
         return answer;
+
+        List<int>[] GetAdj(bool color) => color ? redAdj : blueAdj;
 
         void TryEnqueue(int node, bool color)
         {
