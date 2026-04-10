@@ -1,16 +1,3 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     public int val;
- *     public TreeNode left;
- *     public TreeNode right;
- *     public TreeNode(int val=0, TreeNode left=null, TreeNode right=null) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
 public class Solution
 {
     public int LongestUnivaluePath(TreeNode root)
@@ -19,7 +6,7 @@ public class Solution
         Dfs(root, int.MinValue);
         return result;
 
-        int Dfs(TreeNode node, int parentValue)
+        int Dfs(TreeNode node, int value)
         {
             if (node == null)
                 return 0;
@@ -28,7 +15,7 @@ public class Solution
             var right = Dfs(node.right, node.val);
             result = Math.Max(result, left + right);
 
-            if (node.val != parentValue)
+            if (node.val != value)
                 return 0;
 
             return Math.Max(left, right) + 1;
