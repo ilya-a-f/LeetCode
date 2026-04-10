@@ -35,7 +35,7 @@ public class Solution
         {
             var visited = color ? redVisited : blueVisited;
 
-            if (visited[node] == false)
+            if (!visited[node])
             {
                 visited[node] = true;
                 queue.Enqueue((node, !color));
