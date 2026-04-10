@@ -6,7 +6,7 @@ public class Solution
         Dfs(root, int.MinValue);
         return result;
 
-        int Dfs(TreeNode node, int value)
+        int Dfs(TreeNode node, int parentValue)
         {
             if (node == null)
                 return 0;
@@ -15,7 +15,7 @@ public class Solution
             var right = Dfs(node.right, node.val);
             result = Math.Max(result, left + right);
 
-            if (node.val != value)
+            if (node.val != parentValue)
                 return 0;
 
             return Math.Max(left, right) + 1;
