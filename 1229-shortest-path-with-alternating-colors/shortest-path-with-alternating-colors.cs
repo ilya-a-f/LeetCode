@@ -6,8 +6,8 @@ public class Solution
     public int[] ShortestAlternatingPaths(int n, int[][] redEdges, int[][] blueEdges)
     {
         var answer = new int[n];
-        var redVisited = new bool[n];
-        var blueVisited = new bool[n];
+        var redVisited = new BitArray(n);
+        var blueVisited = new BitArray(n);
         var redAdj = BuildAdjacencyArray(redEdges);
         var blueAdj = BuildAdjacencyArray(blueEdges);
         var queue = new Queue<(int Node, bool ViaColor)>();
@@ -33,7 +33,7 @@ public class Solution
 
         void TryEnqueue(int node, bool viaColor)
         {
-            var visited = viaColor ? redVisited : blueVisited;
+            BitArray visited = viaColor ? redVisited : blueVisited;
 
             if (!visited[node])
             {
