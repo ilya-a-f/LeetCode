@@ -10,7 +10,7 @@ public class Solution
         var blueVisited = new bool[n];
         var redAdj = BuildAdjacencyArray(redEdges);
         var blueAdj = BuildAdjacencyArray(blueEdges);
-        var queue = new Queue<(int Node, bool Color)>();
+        var queue = new Queue<(int Node, bool ViaColor)>();
 
         TryEnqueue(0, Red);
         TryEnqueue(0, Blue);
@@ -19,26 +19,26 @@ public class Solution
         for (var length = 0; queue.Count > 0; length++)
         for (var count = queue.Count; count > 0; count--)
         {
-            var (x, color) = queue.Dequeue();
+            var (x, viaColor) = queue.Dequeue();
             if (answer[x] == -1)
                 answer[x] = length;
 
-            foreach (var next in GetAdj(color)[x])
-                TryEnqueue(next, color);
+            var adj = viaColor ? redAdj : blueAdj;
+
+            foreach (var next in adj[x])
+                TryEnqueue(next, viaColor);
         }
 
         return answer;
 
-        List<int>[] GetAdj(bool color) => color ? redAdj : blueAdj;
-
-        void TryEnqueue(int node, bool color)
+        void TryEnqueue(int node, bool viaColor)
         {
-            var visited = color ? redVisited : blueVisited;
+            var visited = viaColor ? redVisited : blueVisited;
 
             if (!visited[node])
             {
                 visited[node] = true;
-                queue.Enqueue((node, !color));
+                queue.Enqueue((node, !viaColor));
             }
         }
 
