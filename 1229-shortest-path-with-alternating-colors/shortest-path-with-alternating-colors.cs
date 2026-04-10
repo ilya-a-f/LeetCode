@@ -13,10 +13,8 @@ public class Solution
         Array.Fill(answer, -1);
 
         var queue = new Queue<(int Node, bool ByColor)>();
-        queue.Enqueue((0, Blue));
-        queue.Enqueue((0, Red));
-        blueVisited[0] = true;
-        redVisited[0] = true;
+        TryEnqueue(0, Blue);
+        TryEnqueue(0, Red);
 
         for (var length = 0; queue.Count > 0; length++)
         for (var count = queue.Count; count > 0; count--)
@@ -25,20 +23,24 @@ public class Solution
             if (answer[x] == -1)
                 answer[x] = length;
 
-            var visited = byColor ? redVisited : blueVisited;
             var adj = byColor ? redAdj : blueAdj;
 
             foreach (var next in adj[x])
-            {
-                if (visited[next] == false)
-                {
-                    visited[next] = true;
-                    queue.Enqueue((next, !byColor));
-                }
-            }
+                TryEnqueue(next, byColor);
         }
 
         return answer;
+
+        void TryEnqueue(int node, bool byColor)
+        {
+            var visited = byColor ? redVisited : blueVisited;
+
+            if (visited[node] == false)
+            {
+                visited[node] = true;
+                queue.Enqueue((node, !byColor));
+            }
+        }
 
         List<int>[] BuildAdjacencyArray(int[][] edges)
         {
