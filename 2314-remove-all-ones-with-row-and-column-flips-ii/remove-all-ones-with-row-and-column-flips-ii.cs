@@ -12,8 +12,9 @@ public class Solution
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            initial |= grid[i][j] << i * n + j;
-            masks[i * n + j] = rowMasks[i] | colMasks[j];
+            var index = i * n + j;
+            initial |= grid[i][j] << index;
+            masks[index] = rowMasks[i] | colMasks[j];
         }
 
         var visited = new BitArray(1 << m * n);
