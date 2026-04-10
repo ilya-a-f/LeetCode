@@ -33,7 +33,7 @@ public class Solution
 
         void TryEnqueue(int node, bool viaColor)
         {
-            BitArray visited = viaColor ? redVisited : blueVisited;
+            var visited = viaColor ? redVisited : blueVisited;
 
             if (!visited[node])
             {
