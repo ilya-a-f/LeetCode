@@ -3,7 +3,7 @@ public class Solution
     public int LongestConsecutive(TreeNode root)
     {
         var result = 0;
-        Dfs(root, 100_000);
+        Dfs(root, int.MaxValue);
         return result;
 
         (int, int) Dfs(TreeNode node, int value)
