@@ -19,11 +19,11 @@ public class Solution
 
         return result;
 
-        bool TryMove(int step, out int index)
+        bool TryMove(int dir, out int index)
         {
             index = k;
 
-            for (var i = k + step; i >= 0 && i < result.Length; i += step)
+            for (var i = k + dir; i >= 0 && i < result.Length; i += dir)
             {
                 if (result[i] > result[index])
                     break;
