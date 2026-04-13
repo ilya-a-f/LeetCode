@@ -5,28 +5,30 @@ public class Solution
 
     public int[] PourWater(int[] heights, int volume, int k)
     {
+        var result = heights[..];
+
         while (volume --> 0)
         {
             if (TryMove(Left, out var i))
-                heights[i] += 1;
+                result[i] += 1;
             else if (TryMove(Right, out var j))
-                heights[j] += 1;
+                result[j] += 1;
             else
-                heights[k] += 1;
+                result[k] += 1;
         }
 
-        return heights;
+        return result;
 
         bool TryMove(int step, out int index)
         {
             index = k;
 
-            for (var i = k + step; i >= 0 && i < heights.Length; i += step)
+            for (var i = k + step; i >= 0 && i < result.Length; i += step)
             {
-                if (heights[i] > heights[index])
+                if (result[i] > result[index])
                     break;
 
-                if (heights[i] < heights[index])
+                if (result[i] < result[index])
                     index = i;
             }
 
