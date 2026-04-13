@@ -19,15 +19,15 @@ public class Solution
 
         bool TryMove(int step, out int index)
         {
-            (var level, index) = (heights[k], k);
+            index = k;
 
             for (var i = k + step; i >= 0 && i < heights.Length; i += step)
             {
-                if (heights[i] > level)
+                if (heights[i] > heights[index])
                     break;
 
-                if (heights[i] < level)
-                    (level, index) = (heights[i], i);
+                if (heights[i] < heights[index])
+                    index = i;
             }
 
             return index != k;
