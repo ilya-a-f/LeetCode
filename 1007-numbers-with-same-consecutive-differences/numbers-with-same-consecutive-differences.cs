@@ -3,47 +3,28 @@ public class Solution
     public int[] NumsSameConsecDiff(int n, int k)
     {
         var result = new List<int>();
-        var buffer = new int[n];
 
         for (var i = 1; i <= 9; i++)
-        {
-            buffer[0] = i;
-            Search(index: 1);
-        }
+            Search(value: i, index: 1);
 
         return result.ToArray();
 
-        void Search(int index)
+        void Search(int value, int index)
         {
             if (index == n)
             {
-                result.Add(GetResult());
+                result.Add(value);
                 return;
             }
 
-            TryValue(buffer[index - 1] + k, index);
+            var next = value % 10 + k;
+            var prev = value % 10 - k;
 
-            if (k != 0)
-                TryValue(buffer[index - 1] - k, index);
-        }
+            if (0 <= next && next <= 9)
+                Search(value * 10 + next, index + 1);
 
-        void TryValue(int value, int index)
-        {
-            if (0 <= value && value <= 9)
-            {
-                buffer[index] = value;
-                Search(index + 1);
-            }
-        }
-
-        int GetResult()
-        {
-            var num = 0;
-
-            for (var i = 0; i < n; i++)
-                num = num * 10 + buffer[i];
-            
-            return num;
+            if (k != 0 && 0 <= prev && prev <= 9)
+                Search(value * 10 + prev, index + 1);
         }
     }
 }
