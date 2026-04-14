@@ -17,14 +17,14 @@ public class Solution
                 return;
             }
 
-            var next = value % 10 + k;
-            var prev = value % 10 - k;
+            var dec = value % 10 - k;
+            var inc = value % 10 + k;
 
-            if (0 <= next && next <= 9)
-                Search(value * 10 + next, index + 1);
+            if (0 <= dec && dec <= 9)
+                Search(value * 10 + dec, index + 1);
 
-            if (k != 0 && 0 <= prev && prev <= 9)
-                Search(value * 10 + prev, index + 1);
+            if (0 <= inc && inc <= 9 && inc != dec)
+                Search(value * 10 + inc, index + 1);
         }
     }
 }
