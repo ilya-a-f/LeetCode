@@ -21,25 +21,27 @@ public class Solution
             {
                 var house = queue.Dequeue();                    
 
-                TryNext(house + 1, step);
-                TryNext(house - 1, step);
+                if (house + 1 <= n)
+                    TryNext(house + 1);
+
+                if (house - 1 >= 1)
+                    TryNext(house - 1);
 
                 if (house == x)
-                    TryNext(y, step);
-                
-                if (house == y)
-                    TryNext(x, step);
-            }    
+                    TryNext(y);
 
-            void TryNext(int next, int step)
-            {
-                if (next < 1 || next > n ||
-                    visited[next])
-                    return;
-            
-                visited[next] = true;
-                queue.Enqueue(next);
-                result[step] += 1;
+                if (house == y)
+                    TryNext(x);
+
+                void TryNext(int next)
+                {
+                    if (!visited[next])
+                    {
+                        visited[next] = true;
+                        queue.Enqueue(next);
+                        result[step] += 1;
+                    }
+                }
             }
         }
     }
