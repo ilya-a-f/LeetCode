@@ -1,6 +1,6 @@
 public class Solution
 {
-    public int ClosetTarget(string[] words, string target, int startIndex) =>
+    public int ClosestTarget(string[] words, string target, int startIndex) =>
         Enumerable.Range(0, words.Length)
             .SkipWhile(i =>
                 target != words[(startIndex + i + words.Length) % words.Length] &&
