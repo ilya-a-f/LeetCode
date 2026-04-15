@@ -9,7 +9,7 @@ public class Solution
             let b = curr - 1
             let _ = prev = curr
             where a <= b
-            select new[] { a, b};
+            select new[] { a, b };
 
         return result.ToList<IList<int>>();
     }
