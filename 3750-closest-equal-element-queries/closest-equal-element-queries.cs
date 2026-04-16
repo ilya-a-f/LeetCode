@@ -40,10 +40,8 @@ public class Solution
                 if (exists && distances[index] > i - prev)
                     distances[index] = i - prev;
 
+                index = (index + n + step) % n;
                 prev = i;
-
-                index += n + step;
-                index %= n;
             }
         }
     }
