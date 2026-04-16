@@ -5,25 +5,19 @@ public class Solution
     public IList<int> SolveQueries(int[] nums, int[] queries)
     {
         var dict = new Dictionary<int, int>();
-        var answer = new int[queries.Length];
         var distances = new int[nums.Length];
         Array.Fill(distances, nums.Length);
 
         CalcDistances(step: +1);
         CalcDistances(step: -1);
 
-        for (var i = 0; i < queries.Length; i++)
+        return Array.ConvertAll(queries, i =>
         {
-            var index = queries[i];
-            var distance = distances[index];
-
-            if (distance != nums.Length)
-                answer[i] = distance;
+            if (distances[i] != nums.Length)
+                return distances[i];
             else
-                answer[i] = -1;
-        }
-
-        return answer;
+                return -1;
+        });
 
         void CalcDistances(int step)
         {
