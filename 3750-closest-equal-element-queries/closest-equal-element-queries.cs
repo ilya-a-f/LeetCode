@@ -1,10 +1,13 @@
+using System.Runtime.InteropServices;
+
 public class Solution
 {
     public IList<int> SolveQueries(int[] nums, int[] queries)
     {
         var answer = new int[queries.Length];
-        var leftDistances = GetDistances(nums, +1);
-        var rightDistances = GetDistances(nums, -1);
+        var dict = new Dictionary<int, int>();
+        var leftDistances = GetDistances(+1);
+        var rightDistances = GetDistances(-1);
 
         for (var i = 0; i < queries.Length; i++)
         {
@@ -20,19 +23,23 @@ public class Solution
 
         return answer;
 
-        static int[] GetDistances(int[] nums, int step)
+        int[] GetDistances(int step)
         {
+            dict.Clear();
+
             var index = 0;
             var n = nums.Length;
             var distances = new int[n];
-            var dict = new Dictionary<int, int>();
 
             for (var i = 0; i < 2 * n; i++)
             {
-                if (dict.TryGetValue(nums[index], out var j))
-                    distances[index] = i - j;
+                ref var prev = ref CollectionsMarshal.GetValueRefOrAddDefault(
+                    dict, nums[index], out var exists);
 
-                dict[nums[index]] = i;
+                if (exists)
+                    distances[index] = i - prev;
+
+                prev = i;
                 index += n + step;
                 index %= n;
             }
