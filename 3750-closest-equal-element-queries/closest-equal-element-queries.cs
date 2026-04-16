@@ -5,7 +5,7 @@ public class Solution
     public IList<int> SolveQueries(int[] nums, int[] queries)
     {
         var answer = new int[queries.Length];
-        
+        var dict = new Dictionary<int, int>();
         var leftDistances = GetDistances(+1);
         var rightDistances = GetDistances(-1);
 
@@ -25,8 +25,7 @@ public class Solution
 
         int[] GetDistances(int step)
         {
-            //dict.Clear();
-            var dict = new Dictionary<int, int>();
+            dict.Clear();
 
             var index = 0;
             var n = nums.Length;
