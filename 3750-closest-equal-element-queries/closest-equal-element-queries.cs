@@ -9,7 +9,7 @@ public class Solution
         {
             if (!dict.TryGetValue(nums[i], out var indices))
                 dict[nums[i]] = indices = new();
-            
+
             indices.Add(i);
         }
 
