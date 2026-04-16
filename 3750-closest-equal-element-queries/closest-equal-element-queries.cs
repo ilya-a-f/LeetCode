@@ -2,37 +2,41 @@ public class Solution
 {
     public IList<int> SolveQueries(int[] nums, int[] queries)
     {
-        var dict = new Dictionary<int, List<int>>();
+        var left = Distances(nums, +1);
+        var right = Distances(nums, -1);
         var answer = new int[queries.Length];
-
-        for (var i = 0; i < nums.Length; i++)
-        {
-            if (!dict.TryGetValue(nums[i], out var indices))
-                dict[nums[i]] = indices = new();
-
-            indices.Add(i);
-        }
 
         for (var i = 0; i < queries.Length; i++)
         {
-            var index = queries[i];
-            var num = nums[index];
-            var indices = dict[num];
-
-            if (indices.Count == 1)
-            {
-                answer[i] = -1;
-                continue;
-            }
-
-            var curr = indices.BinarySearch(queries[i]);
-            var next = indices[(curr + indices.Count + 1) % indices.Count];
-            var prev = indices[(curr + indices.Count - 1) % indices.Count];
-            var nextDistance = (next - index + nums.Length) % nums.Length;
-            var prevDistance = (index - prev + nums.Length) % nums.Length;
-            answer[i] = Math.Min(nextDistance, prevDistance);
+            var leftDistance = left[queries[i]];
+            var rightDistance = right[queries[i]];
+            var distance = Math.Min(leftDistance, rightDistance);
+            answer[i] = distance == nums.Length ? -1 : distance;
         }
 
         return answer;
+
+        static int[] Distances(int[] nums, int step)
+        {
+            var index = 0;
+            var n = nums.Length;
+            var distances = new int[n];
+            Array.Fill(distances, nums.Length);
+            var dict = new Dictionary<int, int>();
+
+            for (var i = 0; i < 2 * n; i++)
+            {
+                var num = nums[index];
+
+                if (dict.TryGetValue(num, out var prev))
+                    distances[index] = i - prev;
+
+                index += nums.Length + step;
+                index %= nums.Length;
+                dict[num] = i;
+            }
+
+            return distances;
+        }
     }
 }
