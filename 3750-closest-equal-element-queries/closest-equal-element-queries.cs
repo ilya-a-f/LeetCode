@@ -4,16 +4,18 @@ public class Solution
 {
     public IList<int> SolveQueries(int[] nums, int[] queries)
     {
-        var answer = new int[queries.Length];
         var dict = new Dictionary<int, int>();
-        var leftDistances = GetDistances(+1);
-        var rightDistances = GetDistances(-1);
+        var answer = new int[queries.Length];
+        var distances = new int[nums.Length];
+        Array.Fill(distances, nums.Length);
+
+        CalcDistances(step: +1);
+        CalcDistances(step: -1);
 
         for (var i = 0; i < queries.Length; i++)
         {
-            var left = leftDistances[queries[i]];
-            var right = rightDistances[queries[i]];
-            var distance = Math.Min(left, right);
+            var index = queries[i];
+            var distance = distances[index];
 
             if (distance != nums.Length)
                 answer[i] = distance;
@@ -23,20 +25,19 @@ public class Solution
 
         return answer;
 
-        int[] GetDistances(int step)
+        void CalcDistances(int step)
         {
             dict.Clear();
 
             var index = 0;
             var n = nums.Length;
-            var distances = new int[n];
 
             for (var i = 0; i < 2 * n; i++)
             {
                 ref var prev = ref GetValueRefOrAddDefault(
                     dict, nums[index], out var exists);
 
-                if (exists)
+                if (distances[index] > i - prev && exists)
                     distances[index] = i - prev;
 
                 prev = i;
@@ -44,8 +45,6 @@ public class Solution
                 index += n + step;
                 index %= n;
             }
-
-            return distances;
         }
     }
 }
