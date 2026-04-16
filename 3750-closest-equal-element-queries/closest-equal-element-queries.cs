@@ -1,48 +1,42 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class Solution
 {
     public IList<int> SolveQueries(int[] nums, int[] queries)
     {
-        var dict = new Dictionary<int, int>();
+        var n = nums.Length;
         var answer = new int[queries.Length];
-        var distances = new int[nums.Length];
-        Array.Fill(distances, int.MaxValue);
+        var distances = new int[n];
+        Array.Fill(distances, -1); // Direct sentinel: unique-value elements stay -1
 
-        CalcDistances(step: +1);
-        CalcDistances(step: -1);
-
-        for (var i = 0; i < queries.Length; i++)
+        // Single forward pass: group each value's occurrence indices (arrive pre-sorted)
+        var groups = new Dictionary<int, List<int>>();
+        for (var i = 0; i < n; i++)
         {
-            var index = queries[i];
-            var distance = distances[index];
-
-            if (distance != nums.Length)
-                answer[i] = distance;
-            else
-                answer[i] = -1;
+            if (!groups.TryGetValue(nums[i], out var list))
+                groups[nums[i]] = list = new List<int>();
+            list.Add(i);
         }
 
-        return answer;
-
-        void CalcDistances(int step)
+        // One pass over every group: compute min circular gap for each element
+        foreach (var indices in groups.Values)
         {
-            dict.Clear();
+            var k = indices.Count;
+            if (k == 1) continue; // Unique value — distance stays -1
 
-            var index = 0;
-            var n = nums.Length;
-
-            for (var i = 0; i < 2 * n; i++)
+            // Seed: left gap for indices[0] is the circular wrap-around from indices[k-1]
+            var prevGap = n - indices[k - 1] + indices[0];
+            for (var i = 0; i < k; i++)
             {
-                ref var prev = ref GetValueRefOrAddDefault(
-                    dict, nums[index], out var exists);
-
-                if (exists && distances[index] > i - prev)
-                    distances[index] = i - prev;
-
-                index = (index + step + n) % n;
-                prev = i;
+                // Right gap to next occurrence; at last element wrap around via n + indices[0]
+                var fwdGap = (i < k - 1 ? indices[i + 1] : n + indices[0]) - indices[i];
+                distances[indices[i]] = Math.Min(prevGap, fwdGap); // min(leftGap, rightGap)
+                prevGap = fwdGap;
             }
         }
+
+        // O(1) per query: read directly from the precomputed distances table
+        for (var i = 0; i < queries.Length; i++)
+            answer[i] = distances[queries[i]];
+
+        return answer;
     }
 }
