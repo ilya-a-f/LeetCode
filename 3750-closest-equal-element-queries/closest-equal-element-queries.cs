@@ -7,7 +7,7 @@ public class Solution
         var dict = new Dictionary<int, int>();
         var answer = new int[queries.Length];
         var distances = new int[nums.Length];
-        Array.Fill(distances, nums.Length);
+        Array.Fill(distances, int.MaxValue);
 
         CalcDistances(step: +1);
         CalcDistances(step: -1);
@@ -40,7 +40,7 @@ public class Solution
                 if (exists && distances[index] > i - prev)
                     distances[index] = i - prev;
 
-                index = (index + n + step) % n;
+                index = (index + step + n) % n;
                 prev = i;
             }
         }
