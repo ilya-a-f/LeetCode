@@ -37,7 +37,7 @@ public class Solution
                 ref var prev = ref GetValueRefOrAddDefault(
                     dict, nums[index], out var exists);
 
-                if (distances[index] > i - prev && exists)
+                if (exists && distances[index] > i - prev)
                     distances[index] = i - prev;
 
                 prev = i;
