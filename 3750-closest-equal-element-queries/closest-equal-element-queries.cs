@@ -4,7 +4,6 @@ public class Solution
 {
     public IList<int> SolveQueries(int[] nums, int[] queries)
     {
-        var dict = new Dictionary<int, int>();
         var answer = new int[queries.Length];
         var distances = new int[nums.Length];
         Array.Fill(distances, nums.Length);
@@ -27,23 +26,31 @@ public class Solution
 
         void CalcDistances(int step)
         {
-            dict.Clear();
-
-            var index = 0;
+            var left = 0;
+            var right = 0;
             var n = nums.Length;
+
+            var leftDict = new Dictionary<int, int>();
+            var rightDict = new Dictionary<int, int>();
 
             for (var i = 0; i < 2 * n; i++)
             {
-                ref var prev = ref GetValueRefOrAddDefault(
-                    dict, nums[index], out var exists);
+                ref var prevLeft = ref GetValueRefOrAddDefault(
+                    leftDict, nums[left], out var leftExists);
 
-                if (distances[index] > i - prev && exists)
-                    distances[index] = i - prev;
+                if (distances[left] > i - prevLeft && leftExists)
+                    distances[left] = i - prevLeft;
 
-                prev = i;
+                ref var prevRight = ref GetValueRefOrAddDefault(
+                    rightDict, nums[right], out var rightExists);
 
-                index += n + step;
-                index %= n;
+                if (distances[right] > i - prevRight && rightExists)
+                    distances[right] = i - prevRight;
+
+                prevLeft = prevRight = i;
+
+                left = (left + n + 1) % n;
+                right = (right + n - 1) % n;
             }
         }
     }
