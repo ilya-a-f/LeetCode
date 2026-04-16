@@ -30,8 +30,8 @@ public class Solution
             var right = 0;
             var n = nums.Length;
 
-            var leftDict = new Dictionary<int, int>();
-            var rightDict = new Dictionary<int, int>();
+            var leftDict = new Dictionary<int, int>(n);
+            var rightDict = new Dictionary<int, int>(n);
 
             for (var i = 0; i < 2 * n; i++)
             {
