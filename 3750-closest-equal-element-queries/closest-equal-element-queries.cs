@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+using static System.Runtime.InteropServices.CollectionsMarshal;
 
 public class Solution
 {
@@ -33,13 +33,14 @@ public class Solution
 
             for (var i = 0; i < 2 * n; i++)
             {
-                ref var prev = ref CollectionsMarshal.GetValueRefOrAddDefault(
+                ref var prev = ref GetValueRefOrAddDefault(
                     dict, nums[index], out var exists);
 
                 if (exists)
                     distances[index] = i - prev;
 
                 prev = i;
+
                 index += n + step;
                 index %= n;
             }
