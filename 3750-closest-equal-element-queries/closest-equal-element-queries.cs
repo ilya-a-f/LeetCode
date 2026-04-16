@@ -2,38 +2,39 @@ public class Solution
 {
     public IList<int> SolveQueries(int[] nums, int[] queries)
     {
-        var left = Distances(nums, +1);
-        var right = Distances(nums, -1);
         var answer = new int[queries.Length];
+        var leftDistances = GetDistances(nums, +1);
+        var rightDistances = GetDistances(nums, -1);
 
         for (var i = 0; i < queries.Length; i++)
         {
-            var leftDistance = left[queries[i]];
-            var rightDistance = right[queries[i]];
-            var distance = Math.Min(leftDistance, rightDistance);
-            answer[i] = distance == nums.Length ? -1 : distance;
+            var left = leftDistances[queries[i]];
+            var right = rightDistances[queries[i]];
+            var distance = Math.Min(left, right);
+
+            if (distance != nums.Length)
+                answer[i] = distance;
+            else
+                answer[i] = -1;
         }
 
         return answer;
 
-        static int[] Distances(int[] nums, int step)
+        static int[] GetDistances(int[] nums, int step)
         {
             var index = 0;
             var n = nums.Length;
             var distances = new int[n];
-            Array.Fill(distances, nums.Length);
             var dict = new Dictionary<int, int>();
 
             for (var i = 0; i < 2 * n; i++)
             {
-                var num = nums[index];
+                if (dict.TryGetValue(nums[index], out var j))
+                    distances[index] = i - j;
 
-                if (dict.TryGetValue(num, out var prev))
-                    distances[index] = i - prev;
-
-                index += nums.Length + step;
-                index %= nums.Length;
-                dict[num] = i;
+                dict[nums[index]] = i;
+                index += n + step;
+                index %= n;
             }
 
             return distances;
