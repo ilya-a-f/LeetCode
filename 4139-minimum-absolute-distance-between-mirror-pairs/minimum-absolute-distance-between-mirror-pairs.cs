@@ -5,14 +5,13 @@ public class Solution
         var result = int.MaxValue;
         var dict = new Dictionary<int, int>();
 
-        for (var i = nums.Length - 1; i >= 0; i--)
+        for (var j = 0; j < nums.Length; j++)
         {
-            var reverse = Reverse(nums[i]);
-
-            if (dict.TryGetValue(reverse, out var j))
+            if (dict.TryGetValue(nums[j], out var i))
                 result = Math.Min(result, j - i);
 
-            dict[nums[i]] = i;
+            var reverse = Reverse(nums[j]);
+            dict[reverse] = j;
         }
 
         return result == int.MaxValue ? -1 : result;
