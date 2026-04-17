@@ -22,12 +22,8 @@ public class Solution
     {
         var reverse = 0;
 
-        while (num > 0)
-        {
-            reverse *= 10;
-            reverse += num % 10;
-            num /= 10;
-        }
+        for (; num > 0; num /= 10)
+            reverse = reverse * 10 + num % 10;
 
         return reverse;
     }
