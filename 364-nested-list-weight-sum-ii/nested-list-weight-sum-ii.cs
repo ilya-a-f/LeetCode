@@ -9,13 +9,13 @@ public class Solution
         foreach (var nestedInteger in nestedList)
             Dfs(nestedInteger, depth: 1);
 
-        return maxDepth * sumInt - sumIntDepth;
+        return ++maxDepth * sumInt - sumIntDepth;
 
         void Dfs(NestedInteger nestedInteger, int depth)
         {
             if (nestedInteger.IsInteger())
             {
-                maxDepth = Math.Max(depth + 1, maxDepth);
+                maxDepth = Math.Max(maxDepth, depth);
 
                 var integer = nestedInteger.GetInteger();
                 sumIntDepth += integer * depth;
