@@ -13,14 +13,18 @@ public class Solution
 
         void Dfs(NestedInteger nestedInteger, int depth)
         {
-            maxDepth = Math.Max(depth + 1, maxDepth);
+            if (nestedInteger.IsInteger())
+            {
+                maxDepth = Math.Max(depth + 1, maxDepth);
+
+                var integer = nestedInteger.GetInteger();
+                sumIntDepth += integer * depth;
+                sumInt += integer;
+                return;
+            }
 
             foreach (var child in nestedInteger.GetList() ?? [])
                 Dfs(child, depth + 1);
-
-            var integer = nestedInteger.GetInteger();
-            sumIntDepth += integer * depth;
-            sumInt += integer;
         }
     }
 }
