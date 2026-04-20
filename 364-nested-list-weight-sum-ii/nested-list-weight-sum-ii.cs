@@ -13,7 +13,7 @@ public class Solution
 
         void Dfs(NestedInteger nestedInteger, int depth)
         {
-            foreach (var child in nestedInteger.GetList())
+            foreach (var child in nestedInteger.GetList() ?? [])
                 Dfs(child, depth + 1);
 
             var integer = nestedInteger.GetInteger();
