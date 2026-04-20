@@ -20,7 +20,6 @@ public class Solution
             maxDepth = Math.Max(depth, maxDepth);
             sumIntDepth += integer * (depth - 1);
             sumInt += integer;
-            return;
         }
     }
 }
