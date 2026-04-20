@@ -23,7 +23,7 @@ public class Solution
                 return;
             }
 
-            foreach (var child in nestedInteger.GetList() ?? [])
+            foreach (var child in nestedInteger.GetList())
                 Dfs(child, depth + 1);
         }
     }
