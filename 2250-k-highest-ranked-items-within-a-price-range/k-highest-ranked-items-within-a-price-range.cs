@@ -1,4 +1,4 @@
-using Rank = (int Price, int Row, int Col);
+using Candidate = (int Price, int Row, int Col);
 using Coords = (int Row, int Col);
 
 public class Solution
@@ -20,8 +20,8 @@ public class Solution
 
         var visited = new bool[m, n];
         var queue = new Queue<Coords>();
-        var candidates = new List<Rank>();
         var result = new List<IList<int>>(k);
+        var candidates = new List<Candidate>();
 
         TryEnqueue(start[0], start[1]);
 
