@@ -59,8 +59,9 @@ public class Solution
         List<IList<int>> CollectResult()
         {
             var result = new List<IList<int>>(k);
+            candidates.Sort();
 
-            foreach (var (_, _, row, col) in candidates.Order())
+            foreach (var (_, _, row, col) in candidates)
             {
                 result.Add([row, col]);
                 if (result.Count >= k)
