@@ -18,26 +18,33 @@ public class Solution
         var low = pricing[0];
         var high = pricing[1];
 
-        var candidates = new List<Rank>();
-        var queue = new Queue<Coords>();
         var visited = new bool[m, n];
+        var queue = new Queue<Coords>();
+        var candidates = new List<Rank>();
 
         TryEnqueue(start[0], start[1]);
 
-        for (var distance = 0; queue.Count > 0 && candidates.Count < k; distance++)
-        for (var count = queue.Count; count > 0; count--)
+        for (var distance = 0; queue.Count > 0; distance++)
         {
-            var (row, col) = queue.Dequeue();
-            var price = grid[row][col];
-
-            if (low <= price && price <= high)
+            for (var count = queue.Count; count > 0; count--)
             {
-                var candidate = (distance, price, row, col);
-                candidates.Add(candidate);
+                var (row, col) = queue.Dequeue();
+                var price = grid[row][col];
+
+                if (low <= price && price <= high)
+                {
+                    var candidate = (distance, price, row, col);
+                    candidates.Add(candidate);
+                }
+
+                foreach (var (dr, dc) in Steps)
+                {
+                    TryEnqueue(row + dr, col + dc);
+                }
             }
 
-            foreach (var (dr, dc) in Steps)
-                TryEnqueue(row + dr, col + dc);
+            if (candidates.Count >= k)
+                break;
         }
 
         return CollectResult();
