@@ -24,7 +24,7 @@ public class Solution
 
         TryEnqueue(start[0], start[1]);
 
-        for (var distance = 0; queue.Count > 0; distance++)
+        for (var distance = 0; queue.Count > 0 && candidates.Count < k; distance++)
         for (var count = queue.Count; count > 0; count--)
         {
             var (row, col) = queue.Dequeue();
