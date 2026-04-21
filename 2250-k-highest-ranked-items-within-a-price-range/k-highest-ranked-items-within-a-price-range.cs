@@ -21,11 +21,14 @@ public class Solution
         var visited = new bool[m, n];
         var queue = new Queue<Coords>();
         var candidates = new List<Rank>();
+        var result = new List<IList<int>>(k);
 
         TryEnqueue(start[0], start[1]);
 
-        for (var distance = 0; queue.Count > 0; distance++)
+        for (var distance = 0; queue.Count > 0 && result.Count < k; distance++)
         {
+            candidates.Clear();
+
             for (var count = queue.Count; count > 0; count--)
             {
                 var (row, col) = queue.Dequeue();
@@ -43,11 +46,18 @@ public class Solution
                 }
             }
 
-            if (candidates.Count >= k)
-                break;
+            candidates.Sort();
+
+            foreach (var (_, _, row, col) in candidates)
+            {
+                result.Add([row, col]);
+
+                if (result.Count == k)
+                    break;
+            }
         }
 
-        return CollectResult();
+        return result;
 
         void TryEnqueue(int row, int col)
         {
@@ -61,23 +71,6 @@ public class Solution
 
             queue.Enqueue((row, col));
             visited[row, col] = true;
-        }
-
-        List<IList<int>> CollectResult()
-        {
-            candidates.Sort();
-
-            var result = new List<IList<int>>(k);
-
-            foreach (var (_, _, row, col) in candidates)
-            {
-                result.Add([row, col]);
-
-                if (result.Count >= k)
-                    break;
-            }
-
-            return result;
         }
     }
 }
