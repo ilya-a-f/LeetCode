@@ -65,12 +65,14 @@ public class Solution
 
         List<IList<int>> CollectResult()
         {
-            var result = new List<IList<int>>(k);
             candidates.Sort();
+
+            var result = new List<IList<int>>(k);
 
             foreach (var (_, _, row, col) in candidates)
             {
                 result.Add([row, col]);
+
                 if (result.Count >= k)
                     break;
             }
