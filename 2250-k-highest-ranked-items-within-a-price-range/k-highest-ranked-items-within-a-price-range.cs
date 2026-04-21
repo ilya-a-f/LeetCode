@@ -25,7 +25,7 @@ public class Solution
 
         TryEnqueue(start[0], start[1]);
 
-        for (var distance = 0; queue.Count > 0 && result.Count < k; distance++)
+        for (var distance = 0; queue.Count > 0; distance++)
         {
             candidates.Clear();
 
@@ -53,7 +53,7 @@ public class Solution
                 result.Add([row, col]);
 
                 if (result.Count == k)
-                    break;
+                    return result;
             }
         }
 
