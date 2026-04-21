@@ -71,7 +71,7 @@ public class Solution
 
             foreach (var (_, _, row, col) in candidates)
             {
-                result.Add(new[] { row, col });
+                result.Add([row, col]);
 
                 if (result.Count >= k)
                     break;
