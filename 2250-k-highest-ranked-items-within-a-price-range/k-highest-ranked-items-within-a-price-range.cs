@@ -1,4 +1,5 @@
-using Rank = (int distance, int price, int row, int col);
+using Rank = (int Distance, int Price, int Row, int Col);
+using Coords = (int Row, int Col);
 
 public class Solution
 {
@@ -13,11 +14,12 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
+
         var low = pricing[0];
         var high = pricing[1];
 
-        var pq = new PriorityQueue<(int, int), Rank>(k + 1);
-        var queue = new Queue<(int, int)>();
+        var pq = new PriorityQueue<Coords, Rank>(k + 1);
+        var queue = new Queue<Coords>();
         var visited = new bool[m, n];
 
         TryEnqueue(start[0], start[1]);
@@ -30,7 +32,7 @@ public class Solution
 
             if (low <= price && price <= high)
             {
-                var rank = new Rank(-distance, -price, -row, -col);
+                var rank = (-distance, -price, -row, -col);
                 pq.Enqueue((row, col), rank);
 
                 if (pq.Count > k)
@@ -41,15 +43,7 @@ public class Solution
                 TryEnqueue(row + dr, col + dc);
         }
 
-        var result = new List<IList<int>>();
-        while (pq.Count > 0)
-        {
-            var (row, col) = pq.Dequeue();
-            result.Add([row, col]);
-        }
-
-        result.Reverse();
-        return result;
+        return CollectResult();
 
         void TryEnqueue(int row, int col)
         {
@@ -61,8 +55,22 @@ public class Solution
                 visited[row, col])
                 return;
 
-            visited[row, col] = true;
             queue.Enqueue((row, col));
+            visited[row, col] = true;
+        }
+
+        List<IList<int>> CollectResult()
+        {
+            var result = new List<IList<int>>();
+
+            while (pq.Count > 0)
+            {
+                var (row, col) = pq.Dequeue();
+                result.Add([row, col]);
+            }
+
+            result.Reverse();
+            return result;
         }
     }
 }
