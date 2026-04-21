@@ -1,4 +1,4 @@
-using Rank = (int Distance, int Price, int Row, int Col);
+using Rank = (int Price, int Row, int Col);
 using Coords = (int Row, int Col);
 
 public class Solution
@@ -36,7 +36,7 @@ public class Solution
 
                 if (low <= price && price <= high)
                 {
-                    var candidate = (distance, price, row, col);
+                    var candidate = (price, row, col);
                     candidates.Add(candidate);
                 }
 
@@ -48,7 +48,7 @@ public class Solution
 
             candidates.Sort();
 
-            foreach (var (_, _, row, col) in candidates)
+            foreach (var (price, row, col) in candidates)
             {
                 result.Add([row, col]);
 
