@@ -18,7 +18,8 @@ public class Solution
         var low = pricing[0];
         var high = pricing[1];
 
-        var visited = new bool[m, n];
+        // 1D flat array avoids the CLR overhead of 2D array element access
+        var visited = new bool[m * n];
         var queue = new Queue<Coords>();
         var result = new List<IList<int>>(k);
         var candidates = new List<Candidate>();
@@ -46,15 +47,42 @@ public class Solution
                 }
             }
 
-            candidates.Sort();
+            var remaining = k - result.Count;
 
-            foreach (var (price, row, col) in candidates)
+            if (candidates.Count <= remaining)
             {
-                result.Add([row, col]);
-
-                if (result.Count == k)
-                    return result;
+                // All candidates at this level are needed; full sort is optimal here
+                candidates.Sort();
+                foreach (var (_, row, col) in candidates)
+                    result.Add([row, col]);
             }
+            else
+            {
+                // Only 'remaining' items needed from this level; bounded max-heap
+                // partial sort reduces O(c·log c) to O(c·log(remaining))
+                var maxHeap = new PriorityQueue<Candidate, Candidate>(
+                    Comparer<Candidate>.Create((a, b) => b.CompareTo(a)));
+
+                foreach (var c in candidates)
+                {
+                    maxHeap.Enqueue(c, c);
+                    if (maxHeap.Count > remaining)
+                        maxHeap.Dequeue(); // Evict the worst-ranked (largest) candidate
+                }
+
+                // Drain max-heap into buffer in ascending (best-rank-first) order
+                var buf = new Candidate[remaining];
+                for (var i = remaining - 1; i >= 0; i--)
+                    buf[i] = maxHeap.Dequeue();
+
+                foreach (var (_, row, col) in buf)
+                    result.Add([row, col]);
+
+                return result; // Exactly k items collected; exit immediately
+            }
+
+            if (result.Count == k)
+                return result;
         }
 
         return result;
@@ -65,12 +93,14 @@ public class Solution
                 col < 0 || col >= n)
                 return;
 
-            if (grid[row][col] == Wall ||
-                visited[row, col])
+            // Flat index replaces slower 2D visited[row, col] access
+            var idx = row * n + col;
+
+            if (grid[row][col] == Wall || visited[idx])
                 return;
 
             queue.Enqueue((row, col));
-            visited[row, col] = true;
+            visited[idx] = true;
         }
     }
 }
