@@ -40,11 +40,7 @@ public class Solution
                 TryEnqueue(row + dr, col + dc);
         }
 
-        return candidates
-            .Order()
-            .Take(k)
-            .Select(c => new[] { c.Row, c.Col })
-            .ToList<IList<int>>();
+        return CollectResult();
 
         void TryEnqueue(int row, int col)
         {
@@ -58,6 +54,20 @@ public class Solution
 
             queue.Enqueue((row, col));
             visited[row, col] = true;
+        }
+
+        List<IList<int>> CollectResult()
+        {
+            var result = new List<IList<int>>(k);
+
+            foreach (var (_, _, row, col) in candidates.Order())
+            {
+                result.Add([row, col]);
+                if (result.Count >= k)
+                    break;
+            }
+
+            return result;
         }
     }
 }
