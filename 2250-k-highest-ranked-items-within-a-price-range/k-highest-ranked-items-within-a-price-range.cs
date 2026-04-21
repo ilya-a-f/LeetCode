@@ -18,7 +18,7 @@ public class Solution
         var low = pricing[0];
         var high = pricing[1];
 
-        var pq = new PriorityQueue<Coords, Rank>(k + 1);
+        var candidates = new List<Rank>();
         var queue = new Queue<Coords>();
         var visited = new bool[m, n];
 
@@ -32,18 +32,19 @@ public class Solution
 
             if (low <= price && price <= high)
             {
-                var rank = (-distance, -price, -row, -col);
-                pq.Enqueue((row, col), rank);
-
-                if (pq.Count > k)
-                    pq.Dequeue();
+                var candidate = (distance, price, row, col);
+                candidates.Add(candidate);
             }
 
             foreach (var (dr, dc) in Steps)
                 TryEnqueue(row + dr, col + dc);
         }
 
-        return CollectResult();
+        return candidates
+            .Order()
+            .Take(k)
+            .Select(c => new[] { c.Row, c.Col })
+            .ToList<IList<int>>();
 
         void TryEnqueue(int row, int col)
         {
@@ -57,20 +58,6 @@ public class Solution
 
             queue.Enqueue((row, col));
             visited[row, col] = true;
-        }
-
-        List<IList<int>> CollectResult()
-        {
-            var result = new List<IList<int>>();
-
-            while (pq.Count > 0)
-            {
-                var (row, col) = pq.Dequeue();
-                result.Add([row, col]);
-            }
-
-            result.Reverse();
-            return result;
         }
     }
 }
