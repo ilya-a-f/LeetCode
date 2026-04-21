@@ -8,17 +8,16 @@ public class ThroneInheritance
 
     public ThroneInheritance(string kingName)
     {
-        tree[kingName] = new();
         this.kingName = kingName;
+        tree[kingName] = new();
     }
 
     public void Birth(string parentName, string childName)
     {
-        if (!tree.TryGetValue(parentName, out var children))        
+        if (!tree.TryGetValue(parentName, out var children))
             tree[parentName] = children = new();
 
         children.Add(childName);
-        tree[childName] = new();
     }
 
     public void Death(string name)
@@ -37,7 +36,8 @@ public class ThroneInheritance
             if (!dead.Contains(name))
                 result.Add(name);
 
-            var children = tree[name];
+            if (!tree.TryGetValue(name, out var children))
+                continue;
 
             for (var i = 1; i <= children.Count; i++)
                 stack.Push(children[^i]);
