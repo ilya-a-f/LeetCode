@@ -34,8 +34,8 @@ public class Solution
 
             foreach (var (key, value) in node.Children)
             {
-                if (key == word[0])
-                    continue;
+                //if (key == word[0])
+                  //  continue;
 
                 if (TryFind(value, word[1..], edits - 1))
                     return true;
