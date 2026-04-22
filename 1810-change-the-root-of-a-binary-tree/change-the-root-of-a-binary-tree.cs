@@ -2,29 +2,25 @@ public class Solution
 {
     public Node FlipBinaryTree(Node root, Node leaf)
     {
-        var cur = leaf;
+        var node = leaf;
 
-        while (cur != root)
+        while (node != root)
         {
-            var parent = cur.parent;
-            Reroot(cur);
-            cur = parent;
+            var next = node.parent;
+            Reroot(node);
+            node = next;
         }
 
         return leaf;
 
         static void Reroot(Node node)
         {
-            var parent = node.parent;
-
-            if (parent.left == node)
-                parent.left = null;
-            else
-                parent.right = null;
-
-            node.parent = node;
+            ((node.parent.left == node)
+                ? ref node.parent.left
+                : ref node.parent.right) = null;
+            
             node.right = node.left ?? node.right;
-            node.left = parent;
+            (node.parent, node.left) = (node, node.parent);
         }
     }
 }
