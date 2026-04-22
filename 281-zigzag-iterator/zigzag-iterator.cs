@@ -2,19 +2,19 @@ using Vector = System.Collections.Generic.IList<int>;
 
 public class ZigzagIterator
 {
-    Queue<(Vector, int index)> vectors = new();
+    Queue<(Vector, int index)> queue = new();
 
-    public ZigzagIterator(Vector v1, Vector v2)
+    public ZigzagIterator(params Vector[] vectors)
     {
-        TryEnqueue(v1, 0);
-        TryEnqueue(v2, 0);
+        TryEnqueue(vectors[0], 0);
+        TryEnqueue(vectors[1], 0);
     }
 
-    public bool HasNext() => vectors.Any();
+    public bool HasNext() => queue.Any();
 
     public int Next()
     {
-        var (vector, index) = vectors.Dequeue();
+        var (vector, index) = queue.Dequeue();
         TryEnqueue(vector, index + 1);
         return vector[index];
     }
@@ -22,6 +22,6 @@ public class ZigzagIterator
     private void TryEnqueue(Vector vector, int index)
     {
         if (index < vector.Count)
-            vectors.Enqueue((vector, index));
+            queue.Enqueue((vector, index));
     }
 }
