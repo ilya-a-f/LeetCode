@@ -12,26 +12,23 @@ public class Solution
             result.Add(0);
             var stop = false;
             (curr, next) = (next, curr);
-
-            // Hoist level-invariant parity check: was called 4× per node via IsOddInteger/IsEvenInteger
             var isOdd = int.IsOddInteger(level);
+            var isEven = int.IsEvenInteger(level);
 
             while (curr.TryPop(out var node))
             {
-                // Guard prevents evaluating stop conditions on every node after stop is set.
-                // Original `stop |= expr` uses non-short-circuit `|`, so expr was always evaluated.
-                if (!stop)
-                {
-                    stop = isOdd ? node.left == null : node.right == null;
-                    if (!stop) result[^1] += node.val;
-                }
+                stop |= isOdd && node.left == null;
+                stop |= isEven && node.right == null;
+                result[^1] += stop ? 0 : node.val;
 
-                // second is always the complementary child; eliminates the IsEvenInteger call
-                var first  = isOdd ? node.left  : node.right;
-                var second = isOdd ? node.right : node.left;
+                var first = isOdd ? node.left : node.right;
+                var second = isEven ? node.left : node.right;
 
-                if (first  != null) next.Push(first);
-                if (second != null) next.Push(second);
+                if (first != null)
+                    next.Push(first);
+
+                if (second != null)
+                    next.Push(second);
             }
         }
 
