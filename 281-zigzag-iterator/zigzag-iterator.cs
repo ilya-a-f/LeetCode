@@ -2,11 +2,10 @@ using Vector = System.Collections.Generic.IList<int>;
 
 public class ZigzagIterator
 {
-    Queue<(Vector, int index)> vectors;
+    Queue<(Vector, int index)> vectors = new();
 
     public ZigzagIterator(Vector v1, Vector v2)
     {
-        vectors = new Queue<(Vector, int index)>();
         TryEnqueue(v1, 0);
         TryEnqueue(v2, 0);
     }
