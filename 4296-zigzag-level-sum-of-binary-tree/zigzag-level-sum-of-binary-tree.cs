@@ -12,15 +12,15 @@ public class Solution
             result.Add(0);
             var stop = false;
             (curr, next) = (next, curr);
-            var isOddLevel = int.IsOddInteger(level);
 
             while (curr.TryPop(out var node))
             {
-                stop |= isOddLevel ? node.left == null : node.right == null;
+                stop |= int.IsOddInteger(level) && node.left == null;
+                stop |= int.IsEvenInteger(level) && node.right == null;
                 result[^1] += stop ? 0 : node.val;
 
-                var first = isOddLevel ? node.left : node.right;
-                var second = isOddLevel ? node.right : node.left;
+                var first = int.IsOddInteger(level) ? node.left : node.right;
+                var second = int.IsEvenInteger(level) ? node.left : node.right;
 
                 if (first != null)
                     next.Push(first);
