@@ -12,13 +12,13 @@ public class Solution
 
         foreach (var query in queries)
         {
-            if (TryFind(root, query))
+            if (TryFind(root, query, edits: 2))
                 result.Add(query);
         }
 
         return result;
 
-        bool TryFind(Node node, ReadOnlySpan<char> word, int edits = 2)
+        bool TryFind(Node node, ReadOnlySpan<char> word, int edits)
         {
             if (word.IsEmpty)
                 return node.IsEnd;
@@ -41,9 +41,11 @@ public class Solution
 
 public class Node
 {
+    const int Size = 'z' - 'a' + 1;
+
     public bool IsEnd { get; set; }
 
-    public Dictionary<char, Node> Children { get; } = new();
+    public Dictionary<char, Node> Children { get; } = new(Size);
 
     public void Add(string word)
     {
