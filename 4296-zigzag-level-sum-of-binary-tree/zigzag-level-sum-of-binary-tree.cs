@@ -17,16 +17,15 @@ public class Solution
             {
                 stop |= int.IsOddInteger(level) && node.left == null;
                 stop |= int.IsEvenInteger(level) && node.right == null;
-
                 result[^1] += stop ? 0 : node.val;
 
-                if (int.IsOddInteger(level) && node.left != null)
+                if (node.left != null && int.IsOddInteger(level))
                     next.Push(node.left);
 
                 if (node.right != null)
                     next.Push(node.right);
 
-                if (int.IsEvenInteger(level) && node.left != null)
+                if (node.left != null && int.IsEvenInteger(level))
                     next.Push(node.left);
             }
         }
