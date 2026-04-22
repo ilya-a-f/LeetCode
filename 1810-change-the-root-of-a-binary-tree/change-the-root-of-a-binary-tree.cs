@@ -15,12 +15,10 @@ public class Solution
 
         static void Reroot(Node node)
         {
-            ((node.parent.left == node)
-                ? ref node.parent.left
-                : ref node.parent.right) = null;
-            
+            var p = node.parent;
             node.right = node.left ?? node.right;
             (node.parent, node.left) = (node, node.parent);
+            (p.left == node ? ref p.left : ref p.right) = null;
         }
     }
 }
