@@ -1,19 +1,18 @@
 public class ZigzagIterator(IList<int> v1, IList<int> v2)
 {
-    int index1, index2;
-    bool isFirst = false;
+    int next1, next2;
+    bool first = false;
 
     public bool HasNext() =>
-        index1 < v1.Count || index2 < v2.Count;
+        next1 < v1.Count || next2 < v2.Count;
 
     public int Next()
     {
-        if (index1 < v1.Count && index2 < v2.Count)
-        {
-            isFirst = !isFirst;
-            return isFirst ? v1[index1++] : v2[index2++];
-        }
+        first = !first;
 
-        return index1 < v1.Count ? v1[index1++] : v2[index2++];
+        if (next1 < v1.Count && next2 < v2.Count)
+            return first ? v1[next1++] : v2[next2++];
+
+        return next1 < v1.Count ? v1[next1++] : v2[next2++];
     }
 }
