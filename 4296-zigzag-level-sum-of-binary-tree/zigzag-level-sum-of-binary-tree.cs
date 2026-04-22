@@ -9,24 +9,23 @@ public class Solution
 
         for (var level = 1; next.Count > 0; level++)
         {
-            (curr, next) = (next, curr);
-            var stop = false;
             result.Add(0);
+            var stop = false;
+            (curr, next) = (next, curr);
 
             while (curr.TryPop(out var node))
             {
-                stop |= int.IsOddInteger(level) && node.left == null;
-                stop |= int.IsEvenInteger(level) && node.right == null;
+                var (first, second) = int.IsOddInteger(level) ?
+                    (node.left, node.right) : (node.right, node.left);
+
+                stop |= first == null;
                 result[^1] += stop ? 0 : node.val;
 
-                if (node.left != null && int.IsOddInteger(level))
-                    next.Push(node.left);
+                if (first != null)
+                    next.Push(first);
 
-                if (node.right != null)
-                    next.Push(node.right);
-
-                if (node.left != null && int.IsEvenInteger(level))
-                    next.Push(node.left);
+                if (second != null)
+                    next.Push(second);
             }
         }
 
