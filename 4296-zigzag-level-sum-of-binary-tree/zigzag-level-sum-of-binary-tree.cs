@@ -15,28 +15,19 @@ public class Solution
 
             while (curr.TryPop(out var node))
             {
-                //Console.WriteLine($"level={level} node={node.val}");
                 stop |= int.IsOddInteger(level) && node.left == null;
                 stop |= int.IsEvenInteger(level) && node.right == null;
 
                 result[^1] += stop ? 0 : node.val;
 
-                if (int.IsOddInteger(level))
-                {
-                    if (node.left != null)
-                        next.Push(node.left);
+                if (int.IsOddInteger(level) && node.left != null)
+                    next.Push(node.left);
 
-                    if (node.right != null)
-                        next.Push(node.right);
-                }
-                else
-                {
-                    if (node.right != null)
-                        next.Push(node.right);
+                if (node.right != null)
+                    next.Push(node.right);
 
-                    if (node.left != null)
-                        next.Push(node.left);
-                }
+                if (int.IsEvenInteger(level) && node.left != null)
+                    next.Push(node.left);
             }
         }
 
