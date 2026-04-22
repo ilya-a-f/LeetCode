@@ -15,7 +15,6 @@ public class Solution
             cur = parent;
         }
 
-        cur.parent = prev;
         return leaf;
 
         static void Reroot(Node node, Node prev)
@@ -32,7 +31,7 @@ public class Solution
             else
                 parent.right = null;
 
-            node.parent = prev;
+            node.parent = node;
         }
     }
 }
