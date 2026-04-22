@@ -25,8 +25,8 @@ public class Solution
             if (word.IsEmpty)
                 return node.IsEnd;
 
-            if (node.Children.TryGetValue(word[0], out var child) &&
-                TryFind(child, word[1..], edits))
+            if (node.Children.TryGetValue(word[0], out var child)
+                && TryFind(child, word[1..], edits))
                 return true;
 
             if (edits == 0)
