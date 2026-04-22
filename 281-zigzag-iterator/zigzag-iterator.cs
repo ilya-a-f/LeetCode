@@ -6,8 +6,8 @@ public class ZigzagIterator
 
     public ZigzagIterator(params Vector[] vectors)
     {
-        TryEnqueue(vectors[0], 0);
-        TryEnqueue(vectors[1], 0);
+        foreach (var vector in vectors)
+            TryEnqueue(vector, 0);
     }
 
     public bool HasNext() => queue.Any();
