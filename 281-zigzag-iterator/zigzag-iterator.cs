@@ -1,18 +1,30 @@
-public class ZigzagIterator(IList<int> v1, IList<int> v2)
-{
-    int next1, next2;
-    bool first = false;
+using Vector = System.Collections.Generic.IList<int>;
 
-    public bool HasNext() =>
-        next1 < v1.Count || next2 < v2.Count;
+public class ZigzagIterator
+{
+    Queue<(Vector, int index)> vectors;
+
+    public ZigzagIterator(Vector v1, Vector v2)
+    {
+        vectors = new Queue<(Vector, int index)>();
+        TryEnqueue(v1, 0);
+        TryEnqueue(v2, 0);
+    }
+
+    private void TryEnqueue(Vector vector, int index)
+    {
+        if (index < vector.Count)
+        {
+            vectors.Enqueue((vector, index));
+        }
+    }
+
+    public bool HasNext() => vectors.Any();
 
     public int Next()
     {
-        first = !first;
-
-        if (next1 < v1.Count && next2 < v2.Count)
-            return first ? v1[next1++] : v2[next2++];
-
-        return next1 < v1.Count ? v1[next1++] : v2[next2++];
+        var (vector, index) = vectors.Dequeue();
+        TryEnqueue(vector, index + 1);
+        return vector[index];
     }
 }
