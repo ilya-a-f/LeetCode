@@ -8,9 +8,13 @@ public class Solution
         while (curr != root)
         {
             var next = curr.parent;
+
             curr.right = curr.left ?? curr.right;
-            (curr.parent, curr.left) = (curr, next);
+            curr.parent = prev;
+            curr.left = next;
+
             (next.left == curr ? ref next.left : ref next.right) = null;
+
             prev = curr;
             curr = next;
         }
