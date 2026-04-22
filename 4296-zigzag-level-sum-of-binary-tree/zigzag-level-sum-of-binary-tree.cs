@@ -17,6 +17,8 @@ public class Solution
             {
                 stop |= int.IsOddInteger(level) && node.left == null;
                 stop |= int.IsEvenInteger(level) && node.right == null;
+                result[^1] += stop ? 0 : node.val;
+
                 var first = int.IsOddInteger(level) ? node.left : node.right;
                 var second = int.IsEvenInteger(level) ? node.left : node.right;
 
@@ -25,8 +27,6 @@ public class Solution
 
                 if (second != null)
                     next.Push(second);
-
-                result[^1] += stop ? 0 : node.val;
             }
         }
 
