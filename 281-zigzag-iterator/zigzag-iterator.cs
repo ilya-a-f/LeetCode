@@ -10,7 +10,7 @@ public class ZigzagIterator
             TryEnqueue(vector, 0);
     }
 
-    public bool HasNext() => queue.Any();
+    public bool HasNext() => queue.Count > 0;
 
     public int Next()
     {
