@@ -1,5 +1,7 @@
 public class Solution
 {
+    const int MaxEdits = 2;
+
     public IList<string> TwoEditWords(string[] queries, string[] dictionary)
     {
         var root = new Node();
@@ -12,7 +14,7 @@ public class Solution
 
         foreach (var query in queries)
         {
-            if (TryFind(root, query, edits: 2))
+            if (TryFind(root, query, MaxEdits))
                 result.Add(query);
         }
 
@@ -31,8 +33,13 @@ public class Solution
                 return false;
 
             foreach (var (key, value) in node.Children)
-                if (key != word[0] && TryFind(value, word[1..], edits - 1))
+            {
+                if (key == word[0])
+                    continue;
+
+                if (TryFind(value, word[1..], edits - 1))
                     return true;
+            }
 
             return false;
         }
@@ -41,8 +48,6 @@ public class Solution
 
 public class Node
 {
-    const int Size = 'z' - 'a' + 1;
-
     public bool IsEnd { get; set; }
 
     public Dictionary<char, Node> Children { get; } = new();
