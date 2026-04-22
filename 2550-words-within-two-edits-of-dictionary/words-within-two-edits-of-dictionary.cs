@@ -4,7 +4,7 @@ public class Solution
 
     public IList<string> TwoEditWords(string[] queries, string[] dictionary)
     {
-        var root = new Node();
+        var root = new TrieNode();
         var result = new List<string>();
 
         foreach (var word in dictionary)
@@ -20,7 +20,7 @@ public class Solution
 
         return result;
 
-        bool TryFind(Node node, ReadOnlySpan<char> word, int edits)
+        bool TryFind(TrieNode node, ReadOnlySpan<char> word, int edits)
         {
             if (word.IsEmpty)
                 return node.IsEnd;
@@ -46,11 +46,11 @@ public class Solution
     }
 }
 
-public class Node
+public class TrieNode
 {
     public bool IsEnd { get; set; }
 
-    public Dictionary<char, Node> Children { get; } = new();
+    public Dictionary<char, TrieNode> Children { get; } = new();
 
     public void Add(string word)
     {
