@@ -16,12 +16,8 @@ public class Solution
 
             while (curr.TryPop(out var node))
             {
-                if (!stop)
-                {
-                    stop |= isOddLevel && node.left == null;
-                    stop |= !isOddLevel && node.right == null;
-                    result[^1] += stop ? 0 : node.val;
-                }
+                stop |= isOddLevel ? node.left == null : node.right == null;
+                result[^1] += stop ? 0 : node.val;
 
                 var first = isOddLevel ? node.left : node.right;
                 var second = isOddLevel ? node.right : node.left;
