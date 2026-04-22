@@ -6,7 +6,7 @@ public class ZigzagIterator
 
     public ZigzagIterator(Vector v1, Vector v2)
     {
-        vectors = new Queue<(Vector, int index)>(2);
+        vectors = new Queue<(Vector, int index)>();
         TryEnqueue(v1, 0);
         TryEnqueue(v2, 0);
     }
