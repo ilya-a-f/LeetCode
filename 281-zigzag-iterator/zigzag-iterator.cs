@@ -11,14 +11,6 @@ public class ZigzagIterator
         TryEnqueue(v2, 0);
     }
 
-    private void TryEnqueue(Vector vector, int index)
-    {
-        if (index < vector.Count)
-        {
-            vectors.Enqueue((vector, index));
-        }
-    }
-
     public bool HasNext() => vectors.Any();
 
     public int Next()
@@ -26,5 +18,11 @@ public class ZigzagIterator
         var (vector, index) = vectors.Dequeue();
         TryEnqueue(vector, index + 1);
         return vector[index];
+    }
+
+    private void TryEnqueue(Vector vector, int index)
+    {
+        if (index < vector.Count)
+            vectors.Enqueue((vector, index));
     }
 }
