@@ -1,5 +1,3 @@
-/* left right parent */
-
 public class Solution
 {
     public Node FlipBinaryTree(Node root, Node leaf)
@@ -17,18 +15,16 @@ public class Solution
 
         static void Reroot(Node node)
         {
-            var left = node.left;
-            var right = node.right;
             var parent = node.parent;
-
-            node.parent = node;
-            node.right = left ?? right;
-            node.left = parent;
 
             if (parent.left == node)
                 parent.left = null;
             else
                 parent.right = null;
+
+            node.parent = node;
+            node.right = node.left ?? node.right;
+            node.left = parent;
         }
     }
 }
