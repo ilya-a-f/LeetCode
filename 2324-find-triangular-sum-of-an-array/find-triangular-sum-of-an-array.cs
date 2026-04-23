@@ -8,7 +8,7 @@ public class Solution
 
         for (var k = 0; k < n; k++)
         {
-            result += coef * nums[k] % 10;
+            result += coef * nums[k];
             result %= 10;
 
             coef *= n - k - 1;
