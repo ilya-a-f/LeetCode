@@ -4,9 +4,7 @@ public class Solution
     {
         var height = GetHeight(root);
         var result = InitResult(height);
-
-        var n = result[0].Count;
-        PrintNode(root, 0, (n - 1) / 2);
+        PrintNode(root, 0, (result[0].Count - 1) / 2);
         return result;
 
         void PrintNode(TreeNode node, int r, int c)
