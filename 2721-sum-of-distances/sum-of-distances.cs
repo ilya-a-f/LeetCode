@@ -1,9 +1,8 @@
 using static System.Runtime.InteropServices.CollectionsMarshal;
+using Item = (long Count, long Total);
 
 public class Solution
 {
-    record struct Item(long Count, long Total);
-
     public long[] Distance(int[] nums)
     {
         var n = nums.Length;
