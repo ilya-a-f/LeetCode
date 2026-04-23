@@ -14,16 +14,18 @@ public class Solution
         while (queue.TryDequeue(out var num))
         {
             if (low <= num && num <= high)
-                result.Add((int)num);
+                result.Add(num);
 
             if (num >= high || num > int.MaxValue / 10)
                 continue;
-            
-            if (num % 10 != 0)
-                queue.Enqueue(num * 10 + num % 10 - 1);
 
-            if (num % 10 != 9)
-                queue.Enqueue(num * 10 + num % 10 + 1);
+            var digit = num % 10;
+
+            if (digit != 0)
+                queue.Enqueue(num * 10 + digit - 1);
+
+            if (digit != 9)
+                queue.Enqueue(num * 10 + digit + 1);
         }
 
         return result;
