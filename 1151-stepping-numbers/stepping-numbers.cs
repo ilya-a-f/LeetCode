@@ -3,7 +3,7 @@ public class Solution
     public IList<int> CountSteppingNumbers(int low, int high)
     {
         var result = new List<int>();
-        var queue = new Queue<long>();
+        var queue = new Queue<int>();
 
         if (low == 0)
             result.Add(0);
@@ -16,7 +16,7 @@ public class Solution
             if (low <= num && num <= high)
                 result.Add((int)num);
 
-            if (num >= high)
+            if (num >= high || num > int.MaxValue / 10)
                 continue;
             
             if (num % 10 != 0)
