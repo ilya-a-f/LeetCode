@@ -2,7 +2,7 @@ using static System.Runtime.InteropServices.CollectionsMarshal;
 
 public class Solution
 {
-    public record struct Item(long Count, long Total);
+    record struct Item(long Count, long Total);
 
     public long[] Distance(int[] nums)
     {
