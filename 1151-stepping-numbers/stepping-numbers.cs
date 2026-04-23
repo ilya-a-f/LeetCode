@@ -16,7 +16,7 @@ public class Solution
             if (low <= num && num <= high)
                 result.Add(num);
 
-            if (num >= high || num > int.MaxValue / 10)
+            if (num >= high || num >= int.MaxValue / 10)
                 continue;
 
             var digit = num % 10;
