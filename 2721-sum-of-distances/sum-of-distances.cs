@@ -1,6 +1,8 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
-    public record Item
+    public record struct Item
     {
         public long Count { get; set; }
         public long Total { get; set; }
@@ -24,8 +26,8 @@ public class Solution
 
         void CalcDistToIndex(int index, Dictionary<int, Item> dict)
         {
-            if (!dict.TryGetValue(nums[index], out var item))
-                dict[nums[index]] = item = new();
+            ref var item = ref GetValueRefOrAddDefault(
+                dict, nums[index], out var exists);
 
             var dist = index * item.Count - item.Total;
             result[index] += Math.Abs(dist);
