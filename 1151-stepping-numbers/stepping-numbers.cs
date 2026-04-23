@@ -11,15 +11,15 @@ public class Solution
 
         void Generate(long num)
         {
-            if (low <= num && num <= high)
+            if (num > high)
+                return;
+
+            if (num >= low)
                 result.Add((int)num);
 
-            if (num >= high)
-                return;
-            
             if (num % 10 != 9)
                 Generate(num * 10 + num % 10 + 1);
-            
+
             if (num % 10 != 0)
                 Generate(num * 10 + num % 10 - 1);
         }
