@@ -15,12 +15,15 @@ public class Solution
         {
             if (low <= num)
                 result.Add(num);
+            
+            var next = 1L * num * 10;
+            var lastDigit = num % 10;
 
-            if (num % 10 != 0)
-                TryEnqueue(1L * num * 10 + num % 10 - 1);
+            if (lastDigit != 0)
+                TryEnqueue(next + lastDigit - 1);
 
-            if (num % 10 != 9)
-                TryEnqueue(1L * num * 10 + num % 10 + 1);
+            if (lastDigit != 9)
+                TryEnqueue(next + lastDigit + 1);
         }
 
         return result;
