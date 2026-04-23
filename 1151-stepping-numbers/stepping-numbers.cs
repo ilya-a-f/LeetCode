@@ -2,26 +2,30 @@ public class Solution
 {
     public IList<int> CountSteppingNumbers(int low, int high)
     {
-        var result = new HashSet<int>();
+        var result = new List<int>();
+        var queue = new Queue<long>();
 
-        for (var i = 0; i <= 9; i++)
-            Generate(num: i);
+        if (low == 0)
+            result.Add(0);
 
-        return result.Order().ToList();
+        for (var i = 1; i <= 9; i++)
+            queue.Enqueue(i);
 
-        void Generate(long num)
+        while (queue.TryDequeue(out var num))
         {
-            if (num > high)
-                return;
-
-            if (num >= low)
+            if (low <= num && num <= high)
                 result.Add((int)num);
 
-            if (num % 10 != 9)
-                Generate(num * 10 + num % 10 + 1);
-
+            if (num >= high)
+                continue;
+            
             if (num % 10 != 0)
-                Generate(num * 10 + num % 10 - 1);
+                queue.Enqueue(num * 10 + num % 10 - 1);
+
+            if (num % 10 != 9)
+                queue.Enqueue(num * 10 + num % 10 + 1);
         }
+
+        return result;
     }
 }
