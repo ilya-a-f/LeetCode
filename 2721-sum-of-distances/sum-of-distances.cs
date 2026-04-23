@@ -27,7 +27,7 @@ public class Solution
         void CalcDistToIndex(int index, Dictionary<int, Item> dict)
         {
             ref var item = ref GetValueRefOrAddDefault(
-                dict, nums[index], out var exists);
+                dict, nums[index], out _);
 
             var dist = index * item.Count - item.Total;
             result[index] += Math.Abs(dist);
