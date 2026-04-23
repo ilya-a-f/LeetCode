@@ -15,10 +15,10 @@ public class Solution
             if (node == null)
                 return;
 
-            var delta = 1 << height - r - 1;
+            var offset = 1 << height - r - 1;
             result[r][c] = node.val.ToString();
-            PrintNode(node.left, r + 1, c - delta);
-            PrintNode(node.right, r + 1, c + delta);
+            PrintNode(node.left, r + 1, c - offset);
+            PrintNode(node.right, r + 1, c + offset);
         }
     }
 
