@@ -1,7 +1,5 @@
 public class Solution
 {
-    const int Limit = 2_000_000_000;
-
     public IList<int> CountSteppingNumbers(int low, int high)
     {
         var result = new List<int>();
@@ -18,13 +16,13 @@ public class Solution
             if (low <= num && num <= high)
                 result.Add(num);
 
-            if (num >= high || num > Limit / 10)
+            if (num > (int.MaxValue - 1 - num % 10) / 10)
                 continue;
 
             if (num % 10 != 0)
                 queue.Enqueue(num * 10 + num % 10 - 1);
 
-            if (num % 10 != 9)
+            if (num % 10 != 9 )
                 queue.Enqueue(num * 10 + num % 10 + 1);
         }
 
