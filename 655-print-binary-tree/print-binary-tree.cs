@@ -5,7 +5,6 @@ public class Solution
         var height = GetHeight(root);
         var result = InitResult(height);
 
-        var m = result.Count;
         var n = result[0].Count;
         PrintNode(root, 0, (n - 1) / 2);
         return result;
@@ -29,10 +28,10 @@ public class Solution
         var result = new IList<string>[m];
 
         for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
         {
-            result[i] ??= new string[n];
-            result[i][j] = string.Empty;
+            var row = new string[n];
+            Array.Fill(row, string.Empty);
+            result[i] = row;
         }
 
         return result;
