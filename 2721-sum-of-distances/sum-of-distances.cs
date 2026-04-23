@@ -1,6 +1,6 @@
 public class Solution
 {
-    record Item
+    public record Item
     {
         public long Count { get; set; }
         public long Total { get; set; }
@@ -27,8 +27,8 @@ public class Solution
             if (!dict.TryGetValue(nums[index], out var item))
                 dict[nums[index]] = item = new();
 
-            var val = index * item.Count - item.Total;
-            result[index] += Math.Abs(val);
+            var dist = index * item.Count - item.Total;
+            result[index] += Math.Abs(dist);
             item.Total += index;
             item.Count += 1;
         }
