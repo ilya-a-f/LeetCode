@@ -12,7 +12,6 @@ public class Solution
             result += nums[k] * lastDigit;
             coef *= n - k - 1;
             coef /= k + 1;
-            //result %= 10;
         }
 
         return (int)(result % 10);
