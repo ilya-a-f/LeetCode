@@ -8,7 +8,8 @@ public class Solution
 
         for (var k = 0; k < n; k++)
         {
-            result += (int)(coef % 10) * nums[k];
+            var lastDigit = (int)(coef % 10);
+            result += nums[k] * lastDigit;
             coef *= n - k - 1;
             coef /= k + 1;
         }
