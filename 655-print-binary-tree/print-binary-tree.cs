@@ -30,7 +30,7 @@ public class Solution
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
-        {            
+        {
             result[i] ??= new string[n];
             result[i][j] = string.Empty;
         }
@@ -42,7 +42,7 @@ public class Solution
     {
         if (node == null)
             return -1;
-        
+
         var left = GetHeight(node.left);
         var right = GetHeight(node.right);
         return Math.Max(left, right) + 1;
