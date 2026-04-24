@@ -2,13 +2,21 @@ public class LockingTree
 {
     int[] parent;
     int[] lockedByUser;
-    ILookup<int, int> children;
+    Dictionary<int, List<int>> children;
 
     public LockingTree(int[] parent)
     {
         this.parent = parent;
-        this.lockedByUser = new int[parent.Length];
-        this.children = parent.Index().ToLookup(p => p.Item, p => p.Index);
+        this.lockedByUser = new int[parent.Length];        
+        this.children = [];
+        
+        for (var i = 0; i < parent.Length; i++)
+        {
+            if (!children.TryGetValue(parent[i], out var list))
+                children[parent[i]] = list = new();
+            
+            list.Add(i);
+        }
     }
 
     public bool Lock(int num, int user)
@@ -47,7 +55,7 @@ public class LockingTree
             if (lockedByUser[node] != 0)
                 locked.Add(node);
             
-            foreach (var child in children[node])
+            foreach (var child in children.GetValueOrDefault(node) ?? [])
                 stack.Push(child);
         }
 
