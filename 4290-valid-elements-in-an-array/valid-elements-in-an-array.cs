@@ -5,7 +5,11 @@ public class Solution
         var n = nums.Length;
         var left = int.MinValue;
         var right = int.MinValue;
+        var result = new List<int>();
         var isValid = new BitArray(n);
+
+        isValid[0] = true;
+        isValid[^1] = true;
 
         for (var i = 0; i < n; i++)
         {
@@ -15,9 +19,6 @@ public class Solution
             left = Math.Max(left, nums[i]);
             right = Math.Max(right, nums[j]);
         }
-
-        var result = new List<int>();
-        isValid[0] = isValid[n - 1] = true;
 
         for (var i = 0; i < n; i++)
         {
