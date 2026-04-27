@@ -5,7 +5,7 @@ public class Solution
         var nodes = new int[n + 1];
 
         foreach (var query in queries)
-            nodes[query] += 1;
+            nodes[query] ^= 1;
 
         return Dfs(node: 1, flips: 0);
 
