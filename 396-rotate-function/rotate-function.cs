@@ -15,8 +15,7 @@ public class Solution
 
         for (var i = 1; i <= n; i++)
         {
-            f += sum - nums[^i];
-            f -= nums[^i] * (n - 1);
+            f += sum - nums[^i] * n;
             result = Math.Max(result, f);
         }
 
