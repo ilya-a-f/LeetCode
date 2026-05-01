@@ -7,7 +7,7 @@ public class Solution
         var n = nums.Length;
         var result = int.MinValue;
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < n; i++)
         {
             sum += nums[i];
             f += i * nums[i];
