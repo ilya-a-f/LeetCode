@@ -2,18 +2,15 @@ public class Solution
 {
     public int[] CountOppositeParity(int[] nums)
     {
-        var odd = 0;
         var n = nums.Length;
         var answer = new int[n];
+        var (odd, even) = (0, 0);
 
-        for (var i = n - 1; i >= 0; i--)
+        for (var i = 1; i <= n; i++)
         {
-            if (int.IsOddInteger(nums[i]))
-                answer[i] = n - i - 1 - odd;
-            else
-                answer[i] = odd;
-
-            odd += nums[i] % 2;
+            answer[^i] = int.IsOddInteger(nums[^i]) ? even : odd;
+            even += 1 - nums[^i] & 1;
+            odd += nums[^i] & 1;
         }
 
         return answer;
