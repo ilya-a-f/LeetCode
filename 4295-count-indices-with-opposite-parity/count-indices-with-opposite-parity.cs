@@ -8,10 +8,10 @@ public class Solution
 
         for (var i = n - 1; i >= 0; i--)
         {
-            if (int.IsEvenInteger(nums[i]))
-                answer[i] = odd;
+            if (int.IsOddInteger(nums[i]))
+                answer[i] = n - i - 1 - odd;
             else
-                answer[i] = n - i - odd - 1;
+                answer[i] = odd;
 
             odd += nums[i] % 2;
         }
