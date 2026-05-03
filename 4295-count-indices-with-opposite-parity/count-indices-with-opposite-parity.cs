@@ -9,8 +9,8 @@ public class Solution
         for (var i = 1; i <= n; i++)
         {
             answer[^i] = int.IsOddInteger(nums[^i]) ? even : odd;
-            even += 1 - nums[^i] & 1;
-            odd += nums[^i] & 1;
+            even += int.IsEvenInteger(nums[^i]) ? 1 : 0;
+            odd += int.IsOddInteger(nums[^i]) ? 1 : 0;
         }
 
         return answer;
