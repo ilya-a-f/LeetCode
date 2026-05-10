@@ -21,13 +21,13 @@ public class Solution
         {
             switch (state[node])
             {
-                case Unvisited: break;
-                case InProgress: return false;
-                case Invalid: return false;
+                case Unvisited:
+                    state[node] = InProgress;
+                    break;
+
+                case InProgress or Invalid: return false;
                 case Valid: return true;
             }
-
-            state[node] = InProgress;
 
             if (adj[node].Count == 0)
             {
@@ -39,7 +39,10 @@ public class Solution
             foreach (var next in adj[node])
             {
                 if (!IsValid(next))
+                {
+                    state[node] = Invalid;
                     return false;
+                }
             }
 
             state[node] = Valid;
