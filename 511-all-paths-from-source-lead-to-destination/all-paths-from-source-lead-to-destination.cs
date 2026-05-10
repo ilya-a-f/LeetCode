@@ -1,14 +1,20 @@
+using static Solution.State;
+
 public class Solution
 {
-    const byte Unvisited = 0;
-    const byte InProgress = 1;
-    const byte Completed = 2;
+    public enum State: byte
+    {
+        Unvisited = 0,
+        InProgress,
+        Invalid,
+        Valid,
+    };
 
     public bool LeadsToDestination(
         int n, int[][] edges, int source, int destination)
     {
         var adj = BuildAdjacencyArr();
-        var state = new byte[n];
+        var state = new State[n];
         return IsValid(source);
 
         bool IsValid(int node)
@@ -17,15 +23,17 @@ public class Solution
             {
                 case Unvisited: break;
                 case InProgress: return false;
-                case Completed: return true;
+                case Invalid: return false;
+                case Valid: return true;
             }
 
             state[node] = InProgress;
 
             if (adj[node].Count == 0)
             {
-                state[node] = Completed;
-                return node == destination;
+                var valid = node == destination;
+                state[node] = valid ? Valid : Invalid;
+                return valid;
             }
 
             foreach (var next in adj[node])
@@ -34,7 +42,7 @@ public class Solution
                     return false;
             }
 
-            state[node] = Completed;
+            state[node] = Valid;
             return true;
         }
 
