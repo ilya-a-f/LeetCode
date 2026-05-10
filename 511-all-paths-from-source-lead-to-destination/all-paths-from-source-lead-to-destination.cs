@@ -32,7 +32,7 @@ public class Solution
                     return true;
             }
 
-            if (adj[node].Count == 0)
+            if (adj[node].Length == 0)
             {
                 var valid = node == destination;
                 state[node] = valid ? Valid : Invalid;
@@ -52,15 +52,25 @@ public class Solution
             return true;
         }
 
-        List<int>[] BuildAdjacencyArr()
+        int[][] BuildAdjacencyArr()
         {
-            var adj = new List<int>[n];
-            
-            for (var i = 0; i < n; i++)
-                adj[i] = new List<int>();
+            var adj = new int[n][];
+            var degree = new int[n];
 
             foreach (var edge in edges)
-                adj[edge[0]].Add(edge[1]);
+                degree[edge[0]]++;
+            
+            for (var i = 0; i < n; i++)
+                adj[i] = new int[degree[i]];
+            
+            Array.Clear(degree);
+
+            foreach (var edge in edges)
+            {
+                var a = edge[0];
+                var b = edge[1];
+                adj[a][degree[a]++] = b;
+            }
 
             return adj;
         }
