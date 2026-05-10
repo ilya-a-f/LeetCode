@@ -58,11 +58,11 @@ public class Solution
             var degree = new int[n];
 
             foreach (var edge in edges)
-                degree[edge[0]]++;
-            
+                degree[edge[0]] += 1;
+
             for (var i = 0; i < n; i++)
                 adj[i] = new int[degree[i]];
-            
+
             Array.Clear(degree);
 
             foreach (var edge in edges)
