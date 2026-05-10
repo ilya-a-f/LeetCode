@@ -15,7 +15,8 @@ public class Solution
     {
         var adj = BuildAdjacencyArr();
         var state = new State[n];
-        return IsValid(source);
+        return adj[destination].Length == 0
+            && IsValid(source);
 
         bool IsValid(int node)
         {
