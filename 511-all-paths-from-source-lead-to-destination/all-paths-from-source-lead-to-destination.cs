@@ -14,9 +14,11 @@ public class Solution
         int n, int[][] edges, int source, int destination)
     {
         var adj = BuildAdjacencyArr();
+        if (adj[destination].Length > 0)
+            return false;
+
         var state = new State[n];
-        return adj[destination].Length == 0
-            && IsValid(source);
+        return IsValid(source);
 
         bool IsValid(int node)
         {
