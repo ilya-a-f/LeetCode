@@ -25,8 +25,11 @@ public class Solution
                     state[node] = InProgress;
                     break;
 
-                case InProgress or Invalid: return false;
-                case Valid: return true;
+                case InProgress or Invalid:
+                    return false;
+
+                case Valid:
+                    return true;
             }
 
             if (adj[node].Count == 0)
