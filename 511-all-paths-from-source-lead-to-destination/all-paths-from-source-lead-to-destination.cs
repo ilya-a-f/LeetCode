@@ -2,13 +2,13 @@ using static Solution.State;
 
 public class Solution
 {
-    public enum State: byte
+    public enum State : byte
     {
         Unvisited = 0,
         InProgress,
         Invalid,
         Valid,
-    };
+    }
 
     public bool LeadsToDestination(
         int n, int[][] edges, int source, int destination)
@@ -57,14 +57,14 @@ public class Solution
 
         int[][] BuildAdjacencyArr()
         {
-            var adj = new int[n][];
+            var arr = new int[n][];
             var degree = new int[n];
 
             foreach (var edge in edges)
-                degree[edge[0]] += 1;
+                degree[edge[0]]++;
 
             for (var i = 0; i < n; i++)
-                adj[i] = new int[degree[i]];
+                arr[i] = new int[degree[i]];
 
             Array.Clear(degree);
 
@@ -72,10 +72,10 @@ public class Solution
             {
                 var a = edge[0];
                 var b = edge[1];
-                adj[a][degree[a]++] = b;
+                arr[a][degree[a]++] = b;
             }
 
-            return adj;
+            return arr;
         }
     }
 }
