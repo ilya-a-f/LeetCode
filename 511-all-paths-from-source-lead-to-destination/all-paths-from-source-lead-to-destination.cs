@@ -6,12 +6,13 @@ public class Solution
         var visited = new BitArray(n);
         var current = new BitArray(n);
         var pathExists = false;
-        visited[source] = true;
 
         return IsValid(source) && pathExists;
 
         bool IsValid(int node)
         {
+            visited[node] = true;
+
             if (node == destination)
                 pathExists = true;
 
@@ -27,8 +28,6 @@ public class Solution
 
                 if (visited[next])
                     continue;
-                
-                visited[next] = true;
 
                 if (!IsValid(next))
                     return false;
