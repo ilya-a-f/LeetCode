@@ -5,7 +5,6 @@ public class Solution
         var adj = BuildAdjacencyArr();
         var visited = new BitArray(n);
         var current = new BitArray(n);
-
         return IsValid(source);
 
         bool IsValid(int node)
