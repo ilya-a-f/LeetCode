@@ -1,6 +1,7 @@
 public class Solution
 {
-    public bool LeadsToDestination(int n, int[][] edges, int source, int destination)
+    public bool LeadsToDestination(
+        int n, int[][] edges, int source, int destination)
     {
         var adj = BuildAdjacencyArr();
         var visited = new BitArray(n);
@@ -9,10 +10,11 @@ public class Solution
 
         bool IsValid(int node)
         {
+            visited[node] = true;
+
             if (adj[node].Count == 0)
                 return node == destination;
 
-            visited[node] = true;
             current[node] = true;
 
             foreach (var next in adj[node])
