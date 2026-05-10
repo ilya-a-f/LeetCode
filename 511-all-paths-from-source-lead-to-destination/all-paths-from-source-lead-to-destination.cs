@@ -5,16 +5,12 @@ public class Solution
         var adj = BuildAdjacencyArr();
         var visited = new BitArray(n);
         var current = new BitArray(n);
-        var pathExists = false;
 
-        return IsValid(source) && pathExists;
+        return IsValid(source);
 
         bool IsValid(int node)
         {
             visited[node] = true;
-
-            if (node == destination)
-                pathExists = true;
 
             if (adj[node].Count == 0)
                 return node == destination;
