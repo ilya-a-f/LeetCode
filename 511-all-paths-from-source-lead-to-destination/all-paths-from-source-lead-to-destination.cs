@@ -6,6 +6,10 @@ public class Solution
         var adj = BuildAdjacencyArr();
         var visited = new BitArray(n);
         var current = new BitArray(n);
+
+        if (adj[destination].Count != 0)
+            return false;
+
         return IsValid(source);
 
         bool IsValid(int node)
