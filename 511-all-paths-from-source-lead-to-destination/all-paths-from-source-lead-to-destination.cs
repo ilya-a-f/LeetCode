@@ -34,9 +34,9 @@ public class Solution
 
             if (adj[node].Length == 0)
             {
-                var valid = node == destination;
-                state[node] = valid ? Valid : Invalid;
-                return valid;
+                var isValid = node == destination;
+                state[node] = isValid ? Valid : Invalid;
+                return isValid;
             }
 
             foreach (var next in adj[node])
