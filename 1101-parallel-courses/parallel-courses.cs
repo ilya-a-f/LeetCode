@@ -34,19 +34,6 @@ public class Solution
 
         return coursesTaken == n ? semesters : -1;
 
-        int[] BuildIndegreeArr()
-        {
-            var indegree = new int[n + 1];
-
-            foreach (var relation in relations)
-            {
-                var nextCourse = relation[1];
-                indegree[nextCourse] += 1;
-            }
-
-            return indegree;
-        }
-
         int[][] BuildAdjacencyArr()
         {
             var adj = new int[n + 1][];
@@ -75,6 +62,19 @@ public class Solution
             }
 
             return adj;
+        }
+
+        int[] BuildIndegreeArr()
+        {
+            var indegree = new int[n + 1];
+
+            foreach (var relation in relations)
+            {
+                var nextCourse = relation[1];
+                indegree[nextCourse] += 1;
+            }
+
+            return indegree;
         }
     }
 }
