@@ -2,10 +2,11 @@ public class Solution
 {
     public int MinimumSemesters(int n, int[][] relations)
     {
-        var indegree = BuildIndegreeArr();
-        var adj = BuildAdjacencyArr();
-        var queue = new Queue<int>();
+        var semesters = 0;
         var coursesTaken = 0;
+        var queue = new Queue<int>();
+        var adj = BuildAdjacencyArr();
+        var indegree = BuildIndegreeArr();
 
         for (var i = 1; i <= n; i++)
         {
@@ -16,8 +17,7 @@ public class Solution
             }
         }
 
-        var result = 0;
-        for (; queue.Count > 0; result++)
+        for (; queue.Count > 0; semesters++)
         for (var c = queue.Count; c > 0; c--)
         {
             var course = queue.Dequeue();
@@ -32,7 +32,7 @@ public class Solution
             }
         }
 
-        return coursesTaken == n ? result : -1;
+        return coursesTaken == n ? semesters : -1;
 
         int[] BuildIndegreeArr()
         {
