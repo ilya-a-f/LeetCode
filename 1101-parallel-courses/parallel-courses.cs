@@ -16,8 +16,6 @@ public class Solution
 
         while (queue.Count > 0)
         {
-            result += 1;
-
             for (var count = queue.Count; count > 0; count--)
             {
                 var course = queue.Dequeue();
@@ -28,6 +26,8 @@ public class Solution
                         queue.Enqueue(nextCourse);
                 }
             }
+
+            result += 1;
         }
 
         for (var i = 1; i <= n; i++)
