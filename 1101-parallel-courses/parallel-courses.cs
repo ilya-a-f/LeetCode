@@ -11,24 +11,19 @@ public class Solution
         for (var i = 1; i <= n; i++)
         {
             if (indegree[i] == 0)
-            {
                 queue.Enqueue(i);
-                coursesTaken += 1;
-            }
         }
 
         for (; queue.Count > 0; semesters++)
         for (var c = queue.Count; c > 0; c--)
         {
             var course = queue.Dequeue();
+            coursesTaken += 1;
 
             foreach (var next in adj[course])
             {
                 if (--indegree[next] == 0)
-                {
                     queue.Enqueue(next);
-                    coursesTaken += 1;
-                }
             }
         }
 
