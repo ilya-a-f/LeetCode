@@ -5,38 +5,34 @@ public class Solution
         var indegree = BuildIndegreeArr();
         var adj = BuildAdjacencyArr();
         var queue = new Queue<int>();
+        var coursesTaken = 0;
 
         for (var i = 1; i <= n; i++)
         {
             if (indegree[i] == 0)
+            {
                 queue.Enqueue(i);
+                coursesTaken += 1;
+            }
         }
 
         var result = 0;
-
-        while (queue.Count > 0)
+        for (; queue.Count > 0; result++)
+        for (var c = queue.Count; c > 0; c--)
         {
-            for (var count = queue.Count; count > 0; count--)
-            {
-                var course = queue.Dequeue();
+            var course = queue.Dequeue();
 
-                foreach (var nextCourse in adj[course])
+            foreach (var next in adj[course])
+            {
+                if (--indegree[next] == 0)
                 {
-                    if (--indegree[nextCourse] == 0)
-                        queue.Enqueue(nextCourse);
+                    queue.Enqueue(next);
+                    coursesTaken += 1;
                 }
             }
-
-            result += 1;
         }
 
-        for (var i = 1; i <= n; i++)
-        {
-            if (indegree[i] != 0)
-                return -1;
-        }
-
-        return result;
+        return coursesTaken == n ? result : -1;
 
         int[] BuildIndegreeArr()
         {
