@@ -8,26 +8,26 @@ public class Solution
     {
         var adj = BuildAdjacencyArr();
         var state = new State[numCourses];
-        var stack = new Stack<(int course, bool done)>();
+        var stack = new Stack<(int Course, bool Done)>();
 
         for (var i = 0; i < numCourses; i++)
         {
             stack.Push((i, false));
 
-            while (stack.Any())
-            switch (stack.Pop())
+            while (stack.TryPop(out var pop))
+            switch ((pop.Course, state[pop.Course], pop.Done))
             {
-                case (var course, false) when state[course] == Visited:
+                case (var course, Visited, false):
                     break;
 
-                case (var course, false) when state[course] == Current:
+                case (var course, Current, false):
                     return false;
 
-                case (var course, true) when state[course] == Current:
+                case (var course, Current, true):
                     state[course] = Visited;
                     break;
 
-                case (var course, false) when state[course] == Pending:
+                case (var course, Pending, false):
                     state[course] = Current;
                     stack.Push((course, true));
 
