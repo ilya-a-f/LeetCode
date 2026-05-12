@@ -14,21 +14,21 @@ public class Solution
         {
             var (course, done) = stack.Pop();
 
-            if (current[course])
+            if (done)
             {
-                if (!done)
-                    return false;
-            
                 current[course] = false;
                 visited[course] = true;
                 continue;
             }
-            
+
             current[course] = true;
             stack.Push((course, done: true));
 
             foreach (var next in adj[course])
             {
+                if (current[next])
+                    return false;
+
                 if (!visited[next])
                     stack.Push((next, done: false));
             }
