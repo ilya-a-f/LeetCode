@@ -15,27 +15,27 @@ public class Solution
             if (state[i] == Visited)
                 continue;
 
-            stack.Push((i, done: false));
+            stack.Push((i, false));
 
             while (stack.Any())
             switch (stack.Pop())
             {
-                case (var course, _) when state[course] == Visited:
+                case (var course, false) when state[course] == Visited:
                     break;
 
                 case (var course, false) when state[course] == Current:
                     return false;
 
-                case (var course, done: true):
+                case (var course, true) when state[course] == Current:
                     state[course] = Visited;
                     break;
 
-                case (var course, done: false):
+                case (var course, false) when state[course] == Pending:
                     state[course] = Current;
-                    stack.Push((course, done: true));
+                    stack.Push((course, true));
 
                     foreach (var next in adj[course])
-                        stack.Push((next, done: false));
+                        stack.Push((next, false));
 
                     break;
 
