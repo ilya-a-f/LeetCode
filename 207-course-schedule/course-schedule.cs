@@ -12,9 +12,6 @@ public class Solution
 
         for (var i = 0; i < numCourses; i++)
         {
-            if (state[i] == Visited)
-                continue;
-
             stack.Push((i, false));
 
             while (stack.Any())
