@@ -1,42 +1,46 @@
 public class Solution
 {
-    const int InProgress = 1;
-    const int Completed = 2;
+    const byte Pending = 0;
+    const byte Current = 1;
+    const byte Visited = 2;
 
     public bool CanFinish(int numCourses, int[][] prerequisites)
     {
         var adj = BuildAdjacencyArr();
-        var state = new int[numCourses];
+        var state = new byte[numCourses];
         var stack = new Stack<(int course, bool done)>();
 
         for (var i = 0; i < numCourses; i++)
+        {
+            if (state[i] == Visited)
+                continue;
+
             stack.Push((i, done: false));
 
-        while (stack.TryPop(out var pop))
-        {
-            switch (pop)
+            while (stack.Any())
+            switch (stack.Pop())
             {
-                case (var course, _) when state[course] == Completed:
+                case (var course, _) when state[course] == Visited:
                     break;
-                
-                case (var course, false) when state[course] == InProgress:
+
+                case (var course, false) when state[course] == Current:
                     return false;
 
                 case (var course, done: true):
-                    state[course] = Completed;
+                    state[course] = Visited;
                     break;
 
                 case (var course, done: false):
-                    state[course] = InProgress;
+                    state[course] = Current;
                     stack.Push((course, done: true));
 
                     foreach (var next in adj[course])
                         stack.Push((next, done: false));
 
                     break;
-                
+
                 default:
-                    throw new InvalidOperationException("Unknown state");
+                    throw new Exception("Unknown state");
             }
         }
 
