@@ -1,13 +1,13 @@
+using static Solution.State;
+
 public class Solution
 {
-    const byte Pending = 0;
-    const byte Current = 1;
-    const byte Visited = 2;
+    public enum State : byte { Pending = 0, Current, Visited }
 
     public bool CanFinish(int numCourses, int[][] prerequisites)
     {
         var adj = BuildAdjacencyArr();
-        var state = new byte[numCourses];
+        var state = new State[numCourses];
         var stack = new Stack<(int course, bool done)>();
 
         for (var i = 0; i < numCourses; i++)
