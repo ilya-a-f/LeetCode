@@ -3,16 +3,16 @@ public class Solution
     public bool CanFinish(int numCourses, int[][] prerequisites)
     {
         var adj = BuildAdjacencyArr();
-        var stack = new Stack<(int, bool)>();
-        var visited = new BitArray(numCourses);
-        var current = new BitArray(numCourses);
+        var current = new bool[numCourses];
+        var visited = new bool[numCourses];
+        var stack = new Stack<(int course, bool done)>();
 
         for (var i = 0; i < numCourses; i++)
             stack.Push((i, done: false));
 
-        while (stack.Count != 0)
+        while (stack.TryPop(out var pop))
         {
-            var (course, done) = stack.Pop();
+            var (course, done) = pop;
             visited[course] = true;
 
             if (done)
@@ -38,8 +38,8 @@ public class Solution
 
         int[][] BuildAdjacencyArr()
         {
-            var degree = new int[numCourses];
             var arr = new int[numCourses][];
+            var degree = new int[numCourses];
 
             foreach (var pre in prerequisites)
             {
@@ -49,7 +49,10 @@ public class Solution
             }
 
             for (var i = 0; i < arr.Length; i++)
-                arr[i] = new int[degree[i]];
+            {
+                var n = degree[i];
+                arr[i] = new int[n];
+            }
 
             Array.Clear(degree);
 
