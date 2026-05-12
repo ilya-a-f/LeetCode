@@ -30,7 +30,10 @@ public class Solution
             stack.Push((course, done: true));
 
             foreach (var next in adj[course])
-                stack.Push((next, done: false));
+            {
+                if (!visited[next])
+                    stack.Push((next, done: false));
+            }
         }
 
         return true;
