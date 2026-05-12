@@ -13,11 +13,11 @@ public class Solution
         while (stack.Count != 0)
         {
             var (course, done) = stack.Pop();
+            visited[course] = true;
 
             if (done)
             {
                 current[course] = false;
-                visited[course] = true;
                 continue;
             }
 
