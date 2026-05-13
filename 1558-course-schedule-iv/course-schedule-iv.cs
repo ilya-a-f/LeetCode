@@ -26,7 +26,7 @@ public class Solution
                 if (--indegree[next] == 0)
                     queue.Enqueue(next);
             }
-        }        
+        }
 
         for (var j = 0; j < queries.Length; j++)
         {
