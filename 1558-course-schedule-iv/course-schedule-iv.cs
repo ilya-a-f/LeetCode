@@ -3,34 +3,52 @@ public class Solution
     public IList<bool> CheckIfPrerequisite(
         int numCourses, int[][] prerequisites, int[][] queries)
     {
-        var closure = new BitArray[numCourses];
-        var result = new bool[queries.Length];
         var adj = BuildAdjacencyArr();
+        var indegree = BuildIndegreeArr();
+        var result = new bool[queries.Length];
+        var pre = new BitArray[numCourses];
+        var queue = new Queue<int>();
+
+        for (var i = 0; i < numCourses; i++)
+        {
+            pre[i] = new(numCourses);
+            pre[i][i] = true;
+
+            if (indegree[i] == 0)
+                queue.Enqueue(i);
+        }
+
+        while (queue.TryDequeue(out var curr))
+        {
+            foreach (var next in adj[curr])
+            {
+                pre[next].Or(pre[curr]);
+                if (--indegree[next] == 0)
+                    queue.Enqueue(next);
+            }
+        }        
 
         for (var j = 0; j < queries.Length; j++)
         {
             var u = queries[j][0];
             var v = queries[j][1];
-            result[j] = GetPrerequisites(v)[u];
+            result[j] = pre[u][v];
         }
 
         return result;
 
-        BitArray GetPrerequisites(int course)
+        int[] BuildIndegreeArr()
         {
-            if (closure[course] == null)
-            {
-                closure[course] = new(numCourses);
-                closure[course][course] = true;
+            var degree = new int[numCourses];
 
-                foreach (var next in adj[course])
-                {
-                    var pre = GetPrerequisites(next);
-                    closure[course].Or(pre);
-                }
+            foreach (var pre in prerequisites)
+            {
+                var a = pre[0];
+                var b = pre[1];
+                degree[a]++;
             }
 
-            return closure[course];
+            return degree;
         }
 
         int[][] BuildAdjacencyArr()
