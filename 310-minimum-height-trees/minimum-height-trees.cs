@@ -13,10 +13,10 @@ public class Solution
                 next.Enqueue(i);
         }
 
-        while (n > 2)
+        for (var rem = n; rem > 2;)
         {
+            rem -= next.Count;
             (curr, next) = (next, curr);
-            n -= curr.Count;
 
             while (curr.TryDequeue(out var currNode))
             {
