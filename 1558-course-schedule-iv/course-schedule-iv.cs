@@ -3,8 +3,7 @@ public class Solution
     public IList<bool> CheckIfPrerequisite(
         int numCourses, int[][] prerequisites, int[][] queries)
     {
-        var adj = BuildAdjacencyArr();
-        var indegree = BuildIndegreeArr();
+        var (adjacency, indegree) = ProcessGraph();
         var result = new bool[queries.Length];
         var pre = new BitArray[numCourses];
         var queue = new Queue<int>();
@@ -20,9 +19,10 @@ public class Solution
 
         while (queue.TryDequeue(out var curr))
         {
-            foreach (var next in adj[curr])
+            foreach (var next in adjacency[curr])
             {
                 pre[next].Or(pre[curr]);
+
                 if (--indegree[next] == 0)
                     queue.Enqueue(next);
             }
@@ -37,49 +37,37 @@ public class Solution
 
         return result;
 
-        int[] BuildIndegreeArr()
+        (int[][] Adjacency, int[] Indegree) ProcessGraph()
         {
-            var degree = new int[numCourses];
+            var adjacency = new int[numCourses][];
+            var outdegree = new int[numCourses];
+            var indegree = new int[numCourses];
 
             foreach (var pre in prerequisites)
             {
                 var a = pre[0];
                 var b = pre[1];
-                degree[a]++;
-            }
-
-            return degree;
-        }
-
-        int[][] BuildAdjacencyArr()
-        {
-            var arr = new int[numCourses][];
-            var degree = new int[numCourses];
-
-            foreach (var pre in prerequisites)
-            {
-                var a = pre[0];
-                var b = pre[1];
-                degree[b]++;
+                outdegree[b]++;
+                indegree[a]++;
             }
 
             for (var i = 0; i < numCourses; i++)
             {
-                var n = degree[i];
-                arr[i] = new int[n];
+                var n = outdegree[i];
+                adjacency[i] = new int[n];
             }
 
-            Array.Clear(degree);
+            Array.Clear(outdegree);
 
             foreach (var pre in prerequisites)
             {
                 var a = pre[0];
                 var b = pre[1];
-                var index = degree[b]++;
-                arr[b][index] = a;
+                var index = outdegree[b]++;
+                adjacency[b][index] = a;
             }
 
-            return arr;
+            return (adjacency, indegree);
         }
     }
 }
