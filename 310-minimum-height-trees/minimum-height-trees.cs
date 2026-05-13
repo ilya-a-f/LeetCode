@@ -6,6 +6,7 @@ public class Solution
         var adj = BuildAdjacencyArr();
         var curr = new Queue<int>();
         var next = new Queue<int>();
+        var result = Array.Empty<int>();
 
         for (var i = 0; i < n; i++)
         {
@@ -13,9 +14,9 @@ public class Solution
                 next.Enqueue(i);
         }
 
-        for (var rem = n; rem > 2;)
+        while (next.Count > 0)
         {
-            rem -= next.Count;
+            result = [..next];
             (curr, next) = (next, curr);
 
             while (curr.TryDequeue(out var currNode))
@@ -28,7 +29,7 @@ public class Solution
             }
         }
 
-        return [..next];
+        return result;
 
         int[] BuildIndegreeArr()
         {
