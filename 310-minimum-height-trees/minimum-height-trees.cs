@@ -2,9 +2,6 @@ public class Solution
 {
     public IList<int> FindMinHeightTrees(int n, int[][] edges)
     {
-        if (n == 1)
-            return [0];
-
         var indegree = BuildIndegreeArr();
         var adj = BuildAdjacencyArr();
         var curr = new Queue<int>();
@@ -12,7 +9,7 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if (indegree[i] == 1)
+            if (indegree[i] <= 1)
                 next.Enqueue(i);
         }
 
