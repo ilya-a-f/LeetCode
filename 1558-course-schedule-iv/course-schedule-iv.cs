@@ -3,7 +3,7 @@ public class Solution
     public IList<bool> CheckIfPrerequisite(
         int numCourses, int[][] prerequisites, int[][] queries)
     {
-        var closure = new HashSet<int>[numCourses];
+        var closure = new BitArray[numCourses];
         var result = new bool[queries.Length];
         var adj = BuildAdjacencyArr();
 
@@ -11,24 +11,22 @@ public class Solution
         {
             var u = queries[j][0];
             var v = queries[j][1];
-
-            var all = GetPrerequisitesAll(v);
-            result[j] = all.Contains(u);
+            result[j] = GetPrerequisites(v)[u];
         }
 
         return result;
 
-        HashSet<int> GetPrerequisitesAll(int course)
+        BitArray GetPrerequisites(int course)
         {
             if (closure[course] == null)
             {
-                closure[course] = new();
+                closure[course] = new(numCourses);
+                closure[course][course] = true;
 
                 foreach (var next in adj[course])
                 {
-                    closure[course].Add(next);
-                    var all = GetPrerequisitesAll(next);
-                    closure[course].UnionWith(all);
+                    var pre = GetPrerequisites(next);
+                    closure[course].Or(pre);
                 }
             }
 
