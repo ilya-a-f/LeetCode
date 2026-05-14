@@ -15,6 +15,7 @@ public class Solution
         var n = graph.Length;
         var states = new State[n];
         var result = new List<int>();
+        var stack = new Stack<int>();
 
         for (var i = 0; i < n; i++)
         {
@@ -26,29 +27,40 @@ public class Solution
 
         bool IsSafe(int node)
         {
-            switch (states[node])
+            stack.Push(node);
+
+            while (stack.TryPop(out var curr))
             {
-                case Unvisited:
-                    var isSafe = true;
-                    states[node] = Processing;
-                    foreach (var next in graph[node])
+                if (states[curr] == Unvisited)
+                {
+                    stack.Push(curr);
+                    states[curr] = Processing;
+
+                    foreach (var next in graph[curr])
                     {
-                        if (!(isSafe &= IsSafe(next)))
-                            break;
+                        if (states[next] == Unvisited)
+                            stack.Push(next);
+
+                        if (states[next] == Processing)
+                            states[next] = Unsafe;
                     }
+                }
+                else if (states[curr] == Processing)
+                {
+                    var isSafe = true;
+                    foreach (var next in graph[curr])
+                        isSafe &= states[next] == Safe;
 
-                    states[node] = isSafe ? Safe : Unsafe;
-                    return isSafe;
-
-                case Processing or Unsafe:
-                    return false;
-
-                case Safe:
-                    return true;
-
-                default:
-                    throw new Exception("Invalid state");
+                    states[curr] = isSafe ? Safe : Unsafe;
+                }
             }
+
+            return states[node] switch
+            {
+                Safe => true,
+                Unsafe => false,
+                _ => throw new Exception("Invalid state"),
+            };
         }
     }
 }
