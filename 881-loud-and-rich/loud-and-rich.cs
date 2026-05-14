@@ -19,10 +19,10 @@ public class Solution
         {
             foreach (var next in adj[curr])
             {
-                var currPerson = answer[curr];
-                var nextPerson = answer[next];
+                var quietCurr = quiet[answer[curr]];
+                var quietNext = quiet[answer[next]];
 
-                if (quiet[nextPerson] > quiet[currPerson])
+                if (quietNext > quietCurr)
                     answer[next] = answer[curr];
 
                 if (--indegree[next] == 0)
@@ -34,15 +34,14 @@ public class Solution
 
         (List<int>[], int[]) ProcessGraph()
         {
-            // List<int>[] allows direct appending — eliminates the outdegree array entirely
             var adj = new List<int>[n];
             var indegree = new int[n];
 
             for (var i = 0; i < n; i++)
-                adj[i] = new List<int>();   // Pre-initialize each list once
+            {
+                adj[i] = new List<int>();
+            }
 
-            // Single pass builds both the adjacency list and indegrees simultaneously,
-            // replacing the original two-pass approach and the Array.Clear reset
             foreach (var r in richer)
             {
                 var a = r[0];
@@ -53,6 +52,5 @@ public class Solution
 
             return (adj, indegree);
         }
-
     }
 }
