@@ -5,7 +5,7 @@ public class Solution
         var n = quiet.Length;
         var answer = new int[n];
         var queue = new Queue<int>();
-        var (adj, indegree) = ProcessGraph();
+        var (adj, indegree) = ProcessGraph(richer, n);
 
         for (var i = 0; i < n; i++)
         {
@@ -29,7 +29,7 @@ public class Solution
 
         return answer;
 
-        (List<int>[], int[]) ProcessGraph()
+        static (List<int>[], int[]) ProcessGraph(int[][] richer, int n)
         {
             var adj = new List<int>[n];
             var indegree = new int[n];
