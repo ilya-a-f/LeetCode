@@ -32,37 +32,27 @@ public class Solution
 
         return answer;
 
-        (int[][], int[]) ProcessGraph()
+        (List<int>[], int[]) ProcessGraph()
         {
-            var arr = new int[n][];
+            // List<int>[] allows direct appending — eliminates the outdegree array entirely
+            var adj = new List<int>[n];
             var indegree = new int[n];
-            var outdegree = new int[n];
 
+            for (var i = 0; i < n; i++)
+                adj[i] = new List<int>();   // Pre-initialize each list once
+
+            // Single pass builds both the adjacency list and indegrees simultaneously,
+            // replacing the original two-pass approach and the Array.Clear reset
             foreach (var r in richer)
             {
                 var a = r[0];
                 var b = r[1];
                 indegree[b]++;
-                outdegree[a]++;
+                adj[a].Add(b);
             }
 
-            for (var i = 0; i < n; i++)
-            {
-                var size = outdegree[i];
-                arr[i] = new int[size];
-            }
-
-            Array.Clear(outdegree);
-
-            foreach (var r in richer)
-            {
-                var a = r[0];
-                var b = r[1];
-                var index = outdegree[a]++;
-                arr[a][index] = b;
-            }
-
-            return (arr, indegree);
+            return (adj, indegree);
         }
+
     }
 }
