@@ -27,7 +27,8 @@ public class Solution
 
         bool IsSafe(int node)
         {
-            stack.Push(node);
+            if (states[node] == Unvisited)
+                stack.Push(node);
 
             while (stack.TryPop(out var curr))
             {
