@@ -29,7 +29,7 @@ public class Solution
 
         return answer;
 
-        static (List<int>[], int[]) ProcessGraph(int[][] richer, int n)
+        static (List<int>[], int[]) ProcessGraph(int[][] edges, int n)
         {
             var adj = new List<int>[n];
             var indegree = new int[n];
@@ -39,12 +39,12 @@ public class Solution
                 adj[i] = new List<int>();
             }
 
-            foreach (var r in richer)
+            foreach (var edge in edges)
             {
-                var a = r[0];
-                var b = r[1];
-                indegree[b]++;
+                var a = edge[0];
+                var b = edge[1];
                 adj[a].Add(b);
+                indegree[b]++;
             }
 
             return (adj, indegree);
