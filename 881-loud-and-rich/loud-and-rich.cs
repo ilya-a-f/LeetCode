@@ -2,9 +2,9 @@ public class Solution
 {
     public int[] LoudAndRich(int[][] richer, int[] quiet)
     {
-        var (adj, indegree) = ProcessGraph();
-        var answer = new int[quiet.Length];
         var queue = new Queue<int>();
+        var answer = new int[quiet.Length];
+        var (adj, indegree) = ProcessGraph();
 
         for (var i = 0; i < quiet.Length; i++)
         {
@@ -18,11 +18,8 @@ public class Solution
         {
             foreach (var next in adj[curr])
             {
-                ref var c = ref answer[curr];
-                ref var n = ref answer[next];
-
-                if (quiet[n] > quiet[c])
-                    n = c;
+                if (quiet[answer[next]] > quiet[answer[curr]])
+                    answer[next] = answer[curr];
 
                 if (--indegree[next] == 0)
                     queue.Enqueue(next);
