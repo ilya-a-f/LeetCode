@@ -4,8 +4,8 @@ public class Solution
     {
         var n = graph.Length;
         var isSafe = new bool?[n];
-        var current = new bool[n];
         var result = new List<int>();
+        var current = new BitArray(n);
 
         for (var i = 0; i < n; i++)
         {
@@ -34,7 +34,7 @@ public class Solution
             }
 
             current[node] = false;
-            return isSafe[node] ?? throw new Exception("Invalid state");
+            return isSafe[node].Value;
         }
     }
 }
