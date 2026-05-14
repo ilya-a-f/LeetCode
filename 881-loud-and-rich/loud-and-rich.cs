@@ -19,10 +19,7 @@ public class Solution
         {
             foreach (var next in adj[curr])
             {
-                var quietCurr = quiet[answer[curr]];
-                var quietNext = quiet[answer[next]];
-
-                if (quietNext > quietCurr)
+                if (quiet[answer[next]] > quiet[answer[curr]])
                     answer[next] = answer[curr];
 
                 if (--indegree[next] == 0)
