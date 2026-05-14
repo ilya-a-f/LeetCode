@@ -1,25 +1,16 @@
-using static Solution.State;
-
 public class Solution
 {
-    public enum State : byte
-    {
-        Unvisited = 0,
-        Processing,
-        Unsafe,
-        Safe,
-    }
-
     public IList<int> EventualSafeNodes(int[][] graph)
     {
         var n = graph.Length;
-        var states = new State[n];
-        var result = new List<int>();
-        var stack = new Stack<int>();
+        var isSafe = new bool?[n];
+        var visited = new bool[n];
+        var result = new List<int>(n);
+        var stack = new Stack<int>(n);
 
         for (var i = 0; i < n; i++)
         {
-            if (IsSafe(i))
+            if (isSafe[i] ?? IsSafe(i))
                 result.Add(i);
         }
 
@@ -27,44 +18,38 @@ public class Solution
 
         bool IsSafe(int node)
         {
-            if (states[node] == Unvisited)
-                stack.Push(node);
+            stack.Push(node);
 
             while (stack.TryPop(out var curr))
             {
-                switch (states[curr])
+                if (!visited[curr])
                 {
-                    case Unvisited:
-                        stack.Push(curr);
-                        states[curr] = Processing;
+                    stack.Push(curr);
+                    visited[curr] = true;
 
-                        foreach (var next in graph[curr])
-                        {
-                            if (states[next] == Unvisited)
-                                stack.Push(next);
+                    foreach (var next in graph[curr])
+                    {
+                        if (!visited[next])
+                            stack.Push(next);
+                        else if (isSafe[next] == null)
+                            isSafe[next] = false;
+                    }
+                }
+                else if (isSafe[curr] == null)
+                {
+                    isSafe[curr] = true;
 
-                            if (states[next] == Processing)
-                                states[next] = Unsafe;
-                        }
+                    foreach (var next in graph[curr])
+                    {
+                        isSafe[curr] &= isSafe[next];
 
-                        break;
-
-                    case Processing:
-                        var isSafe = true;
-                        foreach (var next in graph[curr])
-                            isSafe &= states[next] == Safe;
-
-                        states[curr] = isSafe ? Safe : Unsafe;
-                        break;
+                        if (isSafe[curr] != true)
+                            break;
+                    }
                 }
             }
 
-            return states[node] switch
-            {
-                Safe => true,
-                Unsafe => false,
-                _ => throw new Exception("Invalid state"),
-            };
+            return isSafe[node].Value;
         }
     }
 }
