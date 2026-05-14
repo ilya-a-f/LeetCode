@@ -8,9 +8,6 @@ public class Solution
         Array.Fill(answer, -1);
 
         for (var i = 0; i < n; i++)
-            Console.WriteLine($"i={i} [{string.Join(',', adj[i])}]");
-
-        for (var i = 0; i < n; i++)
             answer[i] = Dfs(i);
 
         return answer;
