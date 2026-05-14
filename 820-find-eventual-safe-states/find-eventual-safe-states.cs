@@ -4,9 +4,9 @@ public class Solution
     {
         var n = graph.Length;
         var isSafe = new bool?[n];
-        var visited = new bool[n];
-        var result = new List<int>(n);
-        var stack = new Stack<int>(n);
+        var processing = new bool[n];
+        var result = new List<int>();
+        var stack = new Stack<(int, bool)>();
 
         for (var i = 0; i < n; i++)
         {
@@ -18,26 +18,29 @@ public class Solution
 
         bool IsSafe(int node)
         {
-            stack.Push(node);
+            stack.Push((node, false));
 
-            while (stack.TryPop(out var curr))
+            while (stack.Count > 0)
             {
-                if (!visited[curr])
+                var (curr, done) = stack.Pop();
+
+                if (!done)
                 {
-                    stack.Push(curr);
-                    visited[curr] = true;
+                    stack.Push((curr, true));
+                    processing[curr] = true;
 
                     foreach (var next in graph[curr])
                     {
-                        if (!visited[next])
-                            stack.Push(next);
-                        else if (isSafe[next] == null)
+                        if (processing[next])
                             isSafe[next] = false;
+                        else if (isSafe[next] == null)
+                            stack.Push((next, false));
                     }
                 }
-                else if (isSafe[curr] == null)
+                
+                if (done)
                 {
-                    isSafe[curr] = true;
+                    isSafe[curr] ??= true;
 
                     foreach (var next in graph[curr])
                     {
@@ -46,6 +49,8 @@ public class Solution
                         if (isSafe[curr] != true)
                             break;
                     }
+
+                    processing[curr] = false;
                 }
             }
 
