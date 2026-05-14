@@ -31,27 +31,30 @@ public class Solution
 
             while (stack.TryPop(out var curr))
             {
-                if (states[curr] == Unvisited)
+                switch (states[curr])
                 {
-                    stack.Push(curr);
-                    states[curr] = Processing;
+                    case Unvisited:
+                        stack.Push(curr);
+                        states[curr] = Processing;
 
-                    foreach (var next in graph[curr])
-                    {
-                        if (states[next] == Unvisited)
-                            stack.Push(next);
+                        foreach (var next in graph[curr])
+                        {
+                            if (states[next] == Unvisited)
+                                stack.Push(next);
 
-                        if (states[next] == Processing)
-                            states[next] = Unsafe;
-                    }
-                }
-                else if (states[curr] == Processing)
-                {
-                    var isSafe = true;
-                    foreach (var next in graph[curr])
-                        isSafe &= states[next] == Safe;
+                            if (states[next] == Processing)
+                                states[next] = Unsafe;
+                        }
 
-                    states[curr] = isSafe ? Safe : Unsafe;
+                        break;
+
+                    case Processing:
+                        var isSafe = true;
+                        foreach (var next in graph[curr])
+                            isSafe &= states[next] == Safe;
+
+                        states[curr] = isSafe ? Safe : Unsafe;
+                        break;
                 }
             }
 
