@@ -32,15 +32,15 @@ public class Solution
                     var isSafe = true;
                     states[node] = Processing;
                     foreach (var next in graph[node])
-                        isSafe &= IsSafe(next);
+                    {
+                        if (!(isSafe &= IsSafe(next)))
+                            break;
+                    }
 
                     states[node] = isSafe ? Safe : Unsafe;
                     return isSafe;
 
-                case Processing:
-                    return false;
-
-                case Unsafe:
+                case Processing or Unsafe:
                     return false;
 
                 case Safe:
