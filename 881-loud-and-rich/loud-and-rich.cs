@@ -17,16 +17,16 @@ public class Solution
             if (answer[person] != -1)
                 return answer[person];
 
-            var candidate = person;
+            answer[person] = person;
 
             foreach (var next in adj[person])
             {
-                var other = Dfs(next);
-                if (quiet[other] < quiet[candidate])
-                    candidate = other;
+                var candidate = Dfs(next);
+                if (quiet[candidate] < quiet[answer[person]])
+                    answer[person] = candidate;
             }
 
-            return answer[person] = candidate;
+            return answer[person];
         }
 
         int[][] BuildAdjacencyArr()
