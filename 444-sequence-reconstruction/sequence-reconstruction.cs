@@ -25,15 +25,13 @@ public class Solution
 
         return queue.Count == 0;
 
-        (List<int>[], int[], int) ProcessSequences()
+        (int[][] Adjacency, int[] Indegree, int Count) ProcessSequences()
         {
             var n = nums.Length;
-            var arr = new List<int>[n + 1];
+            var arr = new int[n + 1][];
+            var outdegree = new int[n + 1];
             var indegree = new int[n + 1];
             var set = new HashSet<int>();
-
-            for (var i = 1; i <= n; i++)
-                arr[i] = new List<int>();
 
             foreach (var sequence in sequences)
             {
@@ -43,9 +41,28 @@ public class Solution
                 {
                     var prev = sequence[i - 1];
                     var next = sequence[i];
-                    arr[prev].Add(next);
+                    outdegree[prev]++;
                     indegree[next]++;
                     set.Add(next);
+                }
+            }
+
+            for (var i = 1; i <= n; i++)
+            {
+                var size = outdegree[i];
+                arr[i] = new int[size];
+            }
+
+            Array.Clear(outdegree);
+
+            foreach (var sequence in sequences)
+            {
+                for (var i = 1; i < sequence.Count; i++)
+                {
+                    var prev = sequence[i - 1];
+                    var next = sequence[i];
+                    var index = outdegree[prev]++;
+                    arr[prev][index] = next;
                 }
             }
 
