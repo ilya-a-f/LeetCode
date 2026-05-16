@@ -4,32 +4,31 @@ public class Solution
     {
         var indegree = BuildIndegreeArr();
         var adj = BuildAdjacencyArr();
-        var curr = new Queue<int>();
-        var next = new Queue<int>();
-        var result = Array.Empty<int>();
+        var curr = new List<int>();
+        var next = new List<int>();
 
         for (var i = 0; i < n; i++)
         {
             if (indegree[i] <= 1)
-                next.Enqueue(i);
+                next.Add(i);
         }
 
         while (next.Count > 0)
         {
-            result = [..next];
+            curr.Clear();
             (curr, next) = (next, curr);
 
-            while (curr.TryDequeue(out var currNode))
+            for (var i = 0; i < curr.Count; i++)
             {
-                foreach (var nextNode in adj[currNode])
+                foreach (var nextNode in adj[curr[i]])
                 {
                     if (--indegree[nextNode] == 1)
-                        next.Enqueue(nextNode);
+                        next.Add(nextNode);
                 }
             }
         }
 
-        return result;
+        return curr;
 
         int[] BuildIndegreeArr()
         {
