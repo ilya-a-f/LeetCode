@@ -15,22 +15,18 @@ public class Solution
                 queue.Enqueue(i);
         }
 
-        if (queue.Count > 1)
-            return false;
-
-        while (queue.TryDequeue(out var curr))
+        while (queue.Count == 1)
         {
+            var curr = queue.Dequeue();
+
             foreach (var next in adj[curr])
             {
                 if (--indegree[next] == 0)
                     queue.Enqueue(next);
             }
-
-            if (queue.Count > 1)
-                return false;
         }
 
-        return true;
+        return queue.Count == 0;
 
         (List<int>[], int[], int) ProcessSequences()
         {
