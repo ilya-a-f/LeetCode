@@ -34,9 +34,7 @@ public class Solution
             var arr = new List<int>[n + 1];
 
             for (var i = 1; i <= n; i++)
-            {
                 arr[i] = new List<int>();
-            }
 
             foreach (var sequence in sequences)
             {
