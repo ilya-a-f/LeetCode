@@ -2,12 +2,11 @@ public class Solution
 {
     public bool SequenceReconstruction(int[] nums, IList<IList<int>> sequences)
     {
-        var n = nums.Length;
         var (adj, indegree, count) = ProcessSequences();
         
         var queue = new Queue<int>();
 
-        for (var i = 1; i <= n; i++)
+        for (var i = 1; i <= nums.Length; i++)
         {
             if (indegree[i] == 0)
                 queue.Enqueue(i);
@@ -28,6 +27,7 @@ public class Solution
 
         (List<int>[], int[], int) ProcessSequences()
         {
+            var n = nums.Length;
             var arr = new List<int>[n + 1];
             var indegree = new int[n + 1];
             var set = new HashSet<int>();
@@ -37,17 +37,15 @@ public class Solution
 
             foreach (var sequence in sequences)
             {
-                for (var i = 0; i < sequence.Count; i++)
-                {
-                    set.Add(sequence[i]);
+                set.Add(sequence[0]);
 
-                    if (i > 0)
-                    {
-                        var prev = sequence[i - 1];
-                        var next = sequence[i];
-                        arr[prev].Add(next);
-                        indegree[next]++;
-                    }
+                for (var i = 1; i < sequence.Count; i++)
+                {
+                    var prev = sequence[i - 1];
+                    var next = sequence[i];
+                    arr[prev].Add(next);
+                    indegree[next]++;
+                    set.Add(next);
                 }
             }
 
