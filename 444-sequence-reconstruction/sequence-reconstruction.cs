@@ -40,10 +40,7 @@ public class Solution
                 {
                     var prev = sequence[i - 1];
                     var next = sequence[i];
-
-                    
                     adj[prev].Add(next);
-
                     indegree[next]++;
                 }
             }
