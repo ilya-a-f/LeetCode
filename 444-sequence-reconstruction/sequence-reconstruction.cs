@@ -41,8 +41,8 @@ public class Solution
                     var prev = sequence[i - 1];
                     var next = sequence[i];
 
-                    if (!adj[prev].Contains(next))
-                        adj[prev].Add(next);
+                    
+                    adj[prev].Add(next);
 
                     indegree[next]++;
                 }
