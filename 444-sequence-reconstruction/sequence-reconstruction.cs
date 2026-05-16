@@ -4,8 +4,6 @@ public class Solution
     {
         var n = nums.Length;
         var (adj, indegree, count) = ProcessSequences();
-        if (count != n)
-            return false;
         
         var queue = new Queue<int>();
 
