@@ -27,30 +27,37 @@ public class Solution
 
         (List<int>[] Adjacency, int[] Indegree, int Count) ProcessSequences()
         {
+            var count = 0;
             var n = nums.Length;
-            var arr = new List<int>[n + 1];
+            var counter = new int[n + 1];
             var indegree = new int[n + 1];
-            var set = new HashSet<int>();
+            var arr = new List<int>[n + 1];
 
             for (var i = 1; i <= n; i++)
+            {
                 arr[i] = new List<int>();
+            }
 
             foreach (var sequence in sequences)
             {
-                set.Add(sequence[0]);
+                if (counter[sequence[0]]++ == 0)
+                    count++;
 
                 for (var i = 1; i < sequence.Count; i++)
                 {
                     var prev = sequence[i - 1];
                     var next = sequence[i];
+                    indegree[next]++;
+
                     if (!arr[prev].Contains(next))                        
                         arr[prev].Add(next);
-                    indegree[next]++;
-                    set.Add(next);
+
+                    if (counter[next]++ == 0)
+                        count++;
                 }
             }
 
-            return (arr, indegree, set.Count);
+            return (arr, indegree, count);
         }
     }
 }
