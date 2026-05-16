@@ -3,8 +3,11 @@ public class Solution
     public bool SequenceReconstruction(int[] nums, IList<IList<int>> sequences)
     {
         var n = nums.Length;
-        var (adj, indegree, count) = ProcessSequences(n, sequences);
         var queue = new Queue<int>();
+        var (adj, indegree, count) = ProcessSequences(n, sequences);
+
+        if (count != n)
+            return false;
 
         for (var i = 1; i <= n; i++)
         {
