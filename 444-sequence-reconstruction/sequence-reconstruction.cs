@@ -25,15 +25,15 @@ public class Solution
 
         return queue.Count == 0;
 
-        (List<int>[] Adjacency, int[] Indegree, int Count) ProcessSequences()
+        (HashSet<int>[] Adjacency, int[] Indegree, int Count) ProcessSequences()
         {
             var n = nums.Length;
-            var arr = new List<int>[n + 1];
+            var arr = new HashSet<int>[n + 1];
             var indegree = new int[n + 1];
             var set = new HashSet<int>();
 
             for (var i = 1; i <= n; i++)
-                arr[i] = new List<int>();
+                arr[i] = new HashSet<int>();
 
             foreach (var sequence in sequences)
             {
