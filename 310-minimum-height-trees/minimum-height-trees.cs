@@ -18,13 +18,11 @@ public class Solution
             curr.Clear();
             (curr, next) = (next, curr);
 
-            for (var i = 0; i < curr.Count; i++)
+            foreach (var currNode in curr)
+            foreach (var nextNode in adj[currNode])
             {
-                foreach (var nextNode in adj[curr[i]])
-                {
-                    if (--indegree[nextNode] == 1)
-                        next.Add(nextNode);
-                }
+                if (--indegree[nextNode] == 1)
+                    next.Add(nextNode);
             }
         }
 
