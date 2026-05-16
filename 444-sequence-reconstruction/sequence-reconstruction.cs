@@ -49,8 +49,8 @@ public class Solution
                     var next = sequence[i];
                     indegree[next]++;
 
-                    if (!arr[prev].Contains(next))                        
-                        arr[prev].Add(next);
+                    //if (!arr[prev].Contains(next))                        
+                    arr[prev].Add(next);
 
                     if (counter[next]++ == 0)
                         count++;
