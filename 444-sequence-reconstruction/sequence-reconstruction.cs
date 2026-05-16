@@ -29,7 +29,7 @@ public class Solution
         {
             var count = 0;
             var n = nums.Length;
-            var counter = new int[n + 1];
+            Span<int> counter = stackalloc int[n + 1];
             var indegree = new int[n + 1];
             var arr = new List<int>[n + 1];
 
