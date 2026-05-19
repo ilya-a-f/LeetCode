@@ -23,10 +23,12 @@ public class Solution
 
         int CountNeighbors(int city)
         {
-            var count = -1;
             Array.Clear(visited);
-            queue.Enqueue(city, 0);
             Array.Fill(distances, int.MaxValue);
+
+            var count = -1;
+            distances[city] = 0;
+            queue.Enqueue(city, 0);
 
             while (queue.TryDequeue(out var from, out var dist))
             {
@@ -35,7 +37,6 @@ public class Solution
 
                 count += 1;
                 visited[from] = true;
-                distances[from] = dist;
 
                 foreach (var (to, weight) in adj[from])
                 {
@@ -44,7 +45,7 @@ public class Solution
                     if (distance < distances[to] &&
                         distance <= distanceThreshold)
                     {
-                        //distances[to] = distance;
+                        distances[to] = distance;
                         queue.Enqueue(to, distance);
                     }
                 }
