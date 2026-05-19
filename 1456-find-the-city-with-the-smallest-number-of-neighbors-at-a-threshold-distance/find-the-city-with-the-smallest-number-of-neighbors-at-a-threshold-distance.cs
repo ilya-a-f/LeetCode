@@ -6,10 +6,10 @@ public class Solution
         var queue = new PriorityQueue<int, int>();
         var visited = new bool[n];
         var distances = new int[n];
-        var resultCity = 0;
-        var resultCount = CountNeighbors(0);
+        var resultCity = int.MinValue;
+        var resultCount = int.MaxValue;
 
-        for (var i = 1; i < n; i++)
+        for (var i = 0; i < n; i++)
         {
             var count = CountNeighbors(i);
             if (count <= resultCount)
