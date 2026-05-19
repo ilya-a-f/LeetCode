@@ -36,7 +36,7 @@ public class Solution
 
                 foreach (var (to, weight) in adj[from])
                 {
-                    if (dist + weight <= distanceThreshold)
+                    if (dist + weight <= distanceThreshold && !visited[to])
                         queue.Enqueue(to, dist + weight);
                 }
             }
