@@ -3,8 +3,7 @@ public class Solution
     public int FindTheCity(int n, int[][] edges, int distanceThreshold)
     {
         var adj = BuildAdjacencyArr();
-        var queue = new PriorityQueue<int, int>(n);
-        var visited = new bool[n];
+        var queue = new PriorityQueue<int, int>();
         var distances = new int[n];
         var resultCity = int.MinValue;
         var resultCount = int.MaxValue;
@@ -23,7 +22,6 @@ public class Solution
 
         int CountNeighbors(int city)
         {
-            Array.Clear(visited);
             Array.Fill(distances, int.MaxValue);
 
             var count = -1;
@@ -32,11 +30,10 @@ public class Solution
 
             while (queue.TryDequeue(out var from, out var dist))
             {
-                if (visited[from])
+                if (dist > distances[from])
                     continue;
 
                 count += 1;
-                visited[from] = true;
 
                 foreach (var (to, weight) in adj[from])
                 {
