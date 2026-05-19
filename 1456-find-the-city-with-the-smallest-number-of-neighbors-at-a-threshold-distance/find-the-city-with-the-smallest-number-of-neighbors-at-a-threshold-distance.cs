@@ -27,15 +27,15 @@ public class Solution
             Array.Clear(visited);
             queue.Enqueue(city, 0);
             Array.Fill(distances, int.MaxValue);
+            distances[city] = 0;
 
-            while (queue.TryDequeue(out var from, out var dist))
+            while (queue.TryDequeue(out var from, out _))
             {
                 if (visited[from])
                     continue;
 
                 count += 1;
                 visited[from] = true;
-                distances[from] = dist;
 
                 foreach (var (to, weight) in adj[from])
                 {
