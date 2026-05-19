@@ -3,7 +3,7 @@ public class Solution
     public int FindTheCity(int n, int[][] edges, int distanceThreshold)
     {
         var adj = BuildAdjacencyArr();
-        var queue = new PriorityQueue<int, int>();
+        var queue = new PriorityQueue<int, int>(n);
         var visited = new bool[n];
         var distances = new int[n];
         var resultCity = int.MinValue;
