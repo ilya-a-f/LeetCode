@@ -5,6 +5,7 @@ public class Solution
         var adj = BuildAdjacencyArr();
         var queue = new PriorityQueue<int, int>();
         var visited = new bool[n];
+        var distances = new int[n];
         var resultCity = 0;
         var resultCount = CountNeighbors(0);
 
@@ -25,8 +26,10 @@ public class Solution
             var count = 0;
             Array.Clear(visited);
             queue.Enqueue(city, 0);
+            Array.Fill(distances, int.MaxValue);
+            distances[city] = 0;
 
-            while (queue.TryDequeue(out var from, out var dist))
+            while (queue.TryDequeue(out var from, out _))
             {
                 if (visited[from])
                     continue;
@@ -36,8 +39,14 @@ public class Solution
 
                 foreach (var (to, weight) in adj[from])
                 {
-                    if (dist + weight <= distanceThreshold && !visited[to])
-                        queue.Enqueue(to, dist + weight);
+                    var distance = distances[from] + weight;
+
+                    if (distance < distances[to] &&
+                        distance <= distanceThreshold)
+                    {
+                        distances[to] = distance;
+                        queue.Enqueue(to, distance);
+                    }
                 }
             }
 
