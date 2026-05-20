@@ -11,7 +11,7 @@ public class Solution
         var probabilities = new double[n];
         var adj = BuildAdjacencyArr();
 
-        queue.Enqueue(start_node, 1);
+        queue.Enqueue(start_node, 1d);
         probabilities[start_node] = 1;
 
         while (queue.TryDequeue(out var curr, out var currProb))
@@ -19,7 +19,7 @@ public class Solution
             if (curr == end_node)
                 return currProb;
 
-            if (currProb < probabilities[curr])
+            if (probabilities[curr] > currProb)
                 continue;
 
             foreach (var (next, prob) in adj[curr])
@@ -34,7 +34,7 @@ public class Solution
             }
         }
 
-        return 0;
+        return 0d;
 
         List<(int, double)>[] BuildAdjacencyArr()
         {
