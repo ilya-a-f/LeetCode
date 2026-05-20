@@ -23,9 +23,6 @@ public class Solution
             var to = target[i] - 'a';
             var from = source[i] - 'a';
 
-            if (to == from)
-                continue;
-
             if (minCosts[from][to] == long.MaxValue)
                 minCosts[from][to] = GetMinCost(from, to);
 
