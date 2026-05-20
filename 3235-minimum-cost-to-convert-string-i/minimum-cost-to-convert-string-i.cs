@@ -38,7 +38,7 @@ public class Solution
                 if (curr == to)
                     return currCost;
 
-                if (costs[curr] > currCost)
+                if (costs[curr] < currCost)
                     continue;
 
                 if (!adj.TryGetValue(curr, out var options))
