@@ -6,10 +6,11 @@ public class Solution
         int start_node,
         int end_node)
     {
-        var adj = BuildAdjacencyArr();
         var comparer = Comparer<double>.Create((a, b) => b.CompareTo(a));
         var queue = new PriorityQueue<int, double>(comparer);
         var probabilities = new double[n];
+        var adj = BuildAdjacencyArr();
+
         queue.Enqueue(start_node, 1);
         probabilities[start_node] = 1;
 
@@ -17,7 +18,7 @@ public class Solution
         {
             if (curr == end_node)
                 return currProb;
-            
+
             if (currProb < probabilities[curr])
                 continue;
 
@@ -41,7 +42,7 @@ public class Solution
 
             for (var j = 0; j < n; j++)
                 arr[j] = new();
-            
+
             for (var i = 0; i < edges.Length; i++)
             {
                 var a = edges[i][0];
