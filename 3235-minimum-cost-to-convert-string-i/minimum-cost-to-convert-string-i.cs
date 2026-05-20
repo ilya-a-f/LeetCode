@@ -13,6 +13,8 @@ public class Solution
         for (var i = 0; i < source.Length; i++)
         {
             var (from, to) = (source[i], target[i]);
+            if (from == to)
+                continue;
 
             if (!minCosts.TryGetValue((from, to), out var minCost))
                 minCosts[(from, to)] = minCost = GetMinCost(from, to);
