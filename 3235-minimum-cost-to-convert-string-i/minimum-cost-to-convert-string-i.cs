@@ -6,11 +6,11 @@ public class Solution
         string source, string target,
         char[] original, char[] changed, int[] cost)
     {
-        var adj = BuildAdjacencyArr();
+        var result = 0L;
         var costs = new long[Size];
         var minCosts = new long[Size][];
+        var adjacency = BuildAdjacencyArr();
         var queue = new PriorityQueue<int, long>();
-        var result = 0L;
 
         for (var i = 0; i < Size; i++)
         {
@@ -20,8 +20,9 @@ public class Solution
 
         for (var i = 0; i < source.Length; i++)
         {
-            var (from, to) = (source[i] - 'a', target[i] - 'a');
-            
+            var to = target[i] - 'a';
+            var from = source[i] - 'a';
+
             if (minCosts[from][to] == long.MaxValue)
                 minCosts[from][to] = GetMinCost(from, to);
 
@@ -51,7 +52,7 @@ public class Solution
 
                 for (var next = 0; next < Size; next++)
                 {
-                    var cost = adj[curr][next];
+                    var cost = adjacency[curr][next];
                     if (cost == int.MaxValue)
                         continue;
 
