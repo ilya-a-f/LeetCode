@@ -2,9 +2,9 @@ public class Solution
 {
     public int MinCost(int n, int[][] edges)
     {
-        var costs = new int[n];
-        var adj = BuildAdjacencyArr();
         var queue = new PriorityQueue<int, int>();
+        var adj = BuildAdjacencyArr();
+        var costs = new int[n];
 
         Array.Fill(costs, int.MaxValue);
         queue.Enqueue(0, 0);
@@ -14,10 +14,10 @@ public class Solution
         {
             if (curr == n - 1)
                 return currCost;
-            
+
             if (costs[curr] < currCost)
                 continue;
-            
+
             foreach (var (next, cost) in adj[curr])
             {
                 var nextCost = currCost + cost;
@@ -38,7 +38,7 @@ public class Solution
 
             for (var i = 0; i < n; i++)
                 arr[i] = new();
-            
+
             foreach (var edge in edges)
             {
                 var u = edge[0];
@@ -49,6 +49,6 @@ public class Solution
             }
 
             return arr;
-        }        
+        }
     }
 }
