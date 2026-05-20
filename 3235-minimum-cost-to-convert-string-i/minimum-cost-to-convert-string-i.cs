@@ -26,10 +26,10 @@ public class Solution
             if (minCosts[from][to] == long.MaxValue)
                 minCosts[from][to] = GetMinCost(from, to);
 
-            if (minCosts[from][to] == -1)
+            if (minCosts[from][to] >= 0)
+                result += minCosts[from][to];
+            else
                 return -1;
-
-            result += minCosts[from][to];
         }
 
         return result;
@@ -78,7 +78,6 @@ public class Solution
             {
                 arr[i] = new int[Size];
                 Array.Fill(arr[i], int.MaxValue);
-                arr[i][i] = 0;
             }
 
             for (var i = 0; i < n; i++)
