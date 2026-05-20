@@ -6,18 +6,25 @@ public class Solution
     {
         var adj = BuildAdjacencyDict();
         var costs = new long['z' + 1];
-        var minCosts = new Dictionary<(char, char), long>();
+        var minCosts = new long['z' + 1][];
         var queue = new PriorityQueue<char, long>();
         var result = 0L;
+
+        for (var c = 'a'; c <= 'z'; c++)
+        {
+            minCosts[c] = new long['z' + 1];
+            Array.Fill(minCosts[c], long.MaxValue);
+        }
 
         for (var i = 0; i < source.Length; i++)
         {
             var (from, to) = (source[i], target[i]);
             if (from == to)
                 continue;
-
-            if (!minCosts.TryGetValue((from, to), out var minCost))
-                minCosts[(from, to)] = minCost = GetMinCost(from, to);
+            
+            var minCost = minCosts[from][to];
+            if (minCost == long.MaxValue)
+                minCost = minCosts[from][to] = GetMinCost(from, to);
 
             if (minCost == -1)
                 return -1;
