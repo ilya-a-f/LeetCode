@@ -16,10 +16,10 @@ public class Solution
         {
             if (set.Contains(curr))
                 return currDist;
-            
+
             if (distances[curr] < currDist)
                 continue;
-            
+
             foreach (var (next, weight) in adj[curr])
             {
                 var nextDist = currDist + weight;
