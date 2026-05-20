@@ -16,7 +16,7 @@ public class Solution
 
             if (!minCosts.TryGetValue((from, to), out var minCost))
                 minCosts[(from, to)] = minCost = GetMinCost(from, to);
-            
+
             if (minCost == -1)
                 return -1;
 
@@ -40,7 +40,7 @@ public class Solution
 
                 if (costs[curr] > currCost)
                     continue;
-                
+
                 if (!adj.TryGetValue(curr, out var options))
                     continue;
 
