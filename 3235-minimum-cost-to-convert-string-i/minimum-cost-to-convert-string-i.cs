@@ -1,40 +1,41 @@
 public class Solution
 {
+    const int Size = 'z' - 'a' + 1;
+
     public long MinimumCost(
         string source, string target,
         char[] original, char[] changed, int[] cost)
     {
-        var adj = BuildAdjacencyDict();
-        var costs = new long['z' + 1];
-        var minCosts = new long['z' + 1][];
-        var queue = new PriorityQueue<char, long>();
+        var adj = BuildAdjacencyArr();
+        var costs = new long[Size];
+        var minCosts = new long[Size][];
+        var queue = new PriorityQueue<int, long>();
         var result = 0L;
 
-        for (var c = 'a'; c <= 'z'; c++)
+        for (var i = 0; i < Size; i++)
         {
-            minCosts[c] = new long['z' + 1];
-            Array.Fill(minCosts[c], long.MaxValue);
+            minCosts[i] = new long[Size];
+            Array.Fill(minCosts[i], long.MaxValue);
         }
 
         for (var i = 0; i < source.Length; i++)
         {
-            var (from, to) = (source[i], target[i]);
+            var (from, to) = (source[i] - 'a', target[i] - 'a');
             if (from == to)
                 continue;
             
-            var minCost = minCosts[from][to];
-            if (minCost == long.MaxValue)
-                minCost = minCosts[from][to] = GetMinCost(from, to);
+            if (minCosts[from][to] == long.MaxValue)
+                minCosts[from][to] = GetMinCost(from, to);
 
-            if (minCost == -1)
+            if (minCosts[from][to] == -1)
                 return -1;
 
-            result += minCost;
+            result += minCosts[from][to];
         }
 
         return result;
 
-        long GetMinCost(char from, char to)
+        long GetMinCost(int from, int to)
         {
             Array.Fill(costs, long.MaxValue);
             costs[from] = 0L;
@@ -50,11 +51,12 @@ public class Solution
                 if (costs[curr] < currCost)
                     continue;
 
-                if (!adj.TryGetValue(curr, out var options))
-                    continue;
-
-                foreach (var (next, cost) in options)
+                for (var next = 0; next < Size; next++)
                 {
+                    var cost = adj[curr][next];
+                    if (cost == int.MaxValue)
+                        continue;
+
                     var nextCost = currCost + cost;
 
                     if (costs[next] > nextCost)
@@ -68,20 +70,25 @@ public class Solution
             return -1;
         }
 
-        Dictionary<char, List<(char, int)>> BuildAdjacencyDict()
+        int[][] BuildAdjacencyArr()
         {
             var n = original.Length;
-            var dict = new Dictionary<char, List<(char, int)>>();
+            var arr = new int[Size][];
+
+            for (var i = 0; i < Size; i++)
+            {
+                arr[i] = new int[Size];
+                Array.Fill(arr[i], int.MaxValue);
+            }
 
             for (var i = 0; i < n; i++)
             {
-                if (!dict.TryGetValue(original[i], out var list))
-                    dict[original[i]] = list = new();
-
-                list.Add((changed[i], cost[i]));
+                var to = changed[i] - 'a';
+                var from = original[i] - 'a';
+                arr[from][to] = Math.Min(arr[from][to], cost[i]);
             }
 
-            return dict;
+            return arr;
         }
     }
 }
