@@ -21,8 +21,6 @@ public class Solution
         for (var i = 0; i < source.Length; i++)
         {
             var (from, to) = (source[i] - 'a', target[i] - 'a');
-            if (from == to)
-                continue;
             
             if (minCosts[from][to] == long.MaxValue)
                 minCosts[from][to] = GetMinCost(from, to);
@@ -79,6 +77,7 @@ public class Solution
             {
                 arr[i] = new int[Size];
                 Array.Fill(arr[i], int.MaxValue);
+                arr[i][i] = 0;
             }
 
             for (var i = 0; i < n; i++)
