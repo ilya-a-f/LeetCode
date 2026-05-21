@@ -20,9 +20,9 @@ public class Solution
 
 public class Node
 {
-    public bool IsEnd { get; private set; }
-
     public Node[] Children { get; } = new Node[10];
+
+    public bool IsEnd { get; private set; }
 
     public void Add(int num)
     {
