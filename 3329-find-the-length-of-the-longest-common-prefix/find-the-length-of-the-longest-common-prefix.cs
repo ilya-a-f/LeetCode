@@ -32,13 +32,12 @@ public class Node
         var length = 0;
         var current = this;
 
-        for (var d = (int)Math.Log10(num); d >= 0; d--)
+        foreach (var digit in num.ToString())
         {
-            var digit = num / (int)Math.Pow(10, d) % 10;
-            if (current.Children[digit] == null)
+            if (current.Children[digit - '0'] == null)
                 return length;
 
-            current = current.Children[digit];
+            current = current.Children[digit - '0'];
             length += 1;
         }
 
