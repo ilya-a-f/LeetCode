@@ -12,31 +12,19 @@ public class Solution
 
         while (queue.TryDequeue(out var curr, out var currWeight))
         {
-            //Console.Write($"Looking in {curr}...");
-            if (!visited[curr])
-            {
-                //Console.Write("New...");
-                visited[curr] = true;
-                result = Math.Max(result, currWeight);
-            }
-            else
-            {
-                //Console.WriteLine("Already seen");
+            if (visited[curr])
                 continue;
-            }
+
+            visited[curr] = true;
+            result = Math.Max(result, currWeight);
 
             if (++reachable == n)
                 return result;
 
-            //Console.WriteLine($"Reached {reachable}");
-            
             foreach (var (next, weight) in adj[curr])
             {
-                //Console.WriteLine($"\tnext={next} visited={visited[next]}");
                 if (!visited[next])
-                {
                     queue.Enqueue(next, weight);
-                }
             }
         }
 
