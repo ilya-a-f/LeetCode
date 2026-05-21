@@ -5,14 +5,7 @@ public class Solution
         var result = 0;
         var root = new Node();
         Array.ForEach(arr1, root.Add);
-
-        foreach (var num2 in arr2)
-        {
-            var prefix = root.CommonPrefix(num2);
-            result = Math.Max(result, prefix);
-        }
-
-        return result;
+        return arr2.Max(root.CommonPrefix);
     }
 }
 
