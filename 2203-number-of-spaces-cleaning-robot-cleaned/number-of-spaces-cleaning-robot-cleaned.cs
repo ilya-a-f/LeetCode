@@ -1,10 +1,17 @@
 public class Solution
 {
-    const int Empty = 0;
-    const int Object = 1;
-
     [Flags]
-    enum Dir { None = 0, Up = 1, Down = 2, Left = 4, Right = 8, }
+    enum Dir : byte
+    {
+        None  = 0,
+        Up    = 1,
+        Down  = 2,
+        Left  = 4,
+        Right = 8,
+    }
+
+    const int Empty  = 0;
+    const int Object = 1;
 
     public int NumberOfCleanRooms(int[][] room)
     {
@@ -20,12 +27,12 @@ public class Solution
                 result += 1;
 
             visited[row, col] |= dir;
-            (row, col, dir) = MoveNext(row, col, dir);
+            (row, col, dir) = Move(row, col, dir);
         }
 
         return result;
 
-        (int Row, int Col, Dir Dir) MoveNext(int row, int col, Dir dir)
+        (int, int, Dir) Move(int row, int col, Dir dir)
         {
             var (rowNext, colNext) = dir switch
             {
@@ -39,7 +46,7 @@ public class Solution
                 colNext >= 0 && colNext < m &&
                 room[rowNext][colNext] == Empty)
                 return (rowNext, colNext, dir);
-            
+
             var dirNext = dir switch
             {
                 Dir.Up    => Dir.Right,
