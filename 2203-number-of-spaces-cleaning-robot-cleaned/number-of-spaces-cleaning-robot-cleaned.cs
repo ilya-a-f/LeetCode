@@ -49,7 +49,7 @@ public class Solution
                 room[rowNext][colNext] == Empty)
                 return (rowNext, colNext, dir);
 
-            // rotate clockwise
+            // else rotate clockwise
             var dirNext = dir switch
             {
                 Dir.Up    => Dir.Right,
