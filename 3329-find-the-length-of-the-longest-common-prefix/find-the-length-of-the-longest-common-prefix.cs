@@ -27,27 +27,24 @@ public class Node
     public void Add(int num)
     {
         var current = this;
-        var digits = (int)Math.Log10(num) + 1;
 
-        for (var i = digits; i > 0; i--)
+        for (var d = (int)Math.Log10(num); d >= 0; d--)
         {
-            var digit = num / (int)Math.Pow(10, i - 1) % 10;
-            current.Children[digit] ??= new Node();
-            current = current.Children[digit];
+            var digit = num / (int)Math.Pow(10, d) % 10;
+            current = current.Children[digit] ??= new();
         }
 
         current.IsEnd = true;
     }
 
-    public int CommonPrefix(int num, int length = 0)
+    public int CommonPrefix(int num)
     {
-        var lenght = 0;
+        var length = 0;
         var current = this;
-        var digits = (int)Math.Log10(num) + 1;
 
-        for (var i = digits; i > 0; i--)
+        for (var d = (int)Math.Log10(num); d >= 0; d--)
         {
-            var digit = num / (int)Math.Pow(10, i - 1) % 10;
+            var digit = num / (int)Math.Pow(10, d) % 10;
             if (current.Children[digit] == null)
                 return length;
 
