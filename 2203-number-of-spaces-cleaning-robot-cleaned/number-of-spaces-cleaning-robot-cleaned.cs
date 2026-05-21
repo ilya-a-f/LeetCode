@@ -34,12 +34,14 @@ public class Solution
 
         (int, int, Dir) Move(int row, int col, Dir dir)
         {
+            // try move forward
             var (rowNext, colNext) = dir switch
             {
                 Dir.Up    => (row - 1, col),
                 Dir.Down  => (row + 1, col),
                 Dir.Left  => (row, col - 1),
                 Dir.Right => (row, col + 1),
+                _ => throw new("Invalid state"),
             };
 
             if (rowNext >= 0 && rowNext < n &&
@@ -47,12 +49,14 @@ public class Solution
                 room[rowNext][colNext] == Empty)
                 return (rowNext, colNext, dir);
 
+            // rotate clockwise
             var dirNext = dir switch
             {
                 Dir.Up    => Dir.Right,
                 Dir.Down  => Dir.Left,
                 Dir.Left  => Dir.Up,
                 Dir.Right => Dir.Down,
+                _ => throw new("Invalid state"),
             };
 
             return (row, col, dirNext);
