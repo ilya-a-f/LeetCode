@@ -2,7 +2,6 @@ public class Solution
 {
     public int LongestCommonPrefix(int[] arr1, int[] arr2)
     {
-        var result = 0;
         var root = new Node();
         Array.ForEach(arr1, root.Add);
         return arr2.Max(root.CommonPrefix);
