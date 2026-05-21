@@ -10,9 +10,7 @@ public class Solution
 
 public class Node
 {
-    public Node[] Children { get; } = new Node[10];
-
-    public bool IsEnd { get; private set; }
+    Node[] Children = new Node[10];
 
     public void Add(int num)
     {
@@ -23,8 +21,6 @@ public class Node
             current.Children[digit - '0'] ??= new();
             current = current.Children[digit - '0'];
         }
-
-        current.IsEnd = true;
     }
 
     public int CommonPrefix(int num)
