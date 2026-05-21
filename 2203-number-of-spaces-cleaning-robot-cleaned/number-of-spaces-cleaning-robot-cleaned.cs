@@ -41,7 +41,7 @@ public class Solution
                 Dir.Down  => (row + 1, col),
                 Dir.Left  => (row, col - 1),
                 Dir.Right => (row, col + 1),
-                _ => throw new("Invalid state"),
+                _ => throw new InvalidOperationException("Invalid state"),
             };
 
             if (rowNext >= 0 && rowNext < n &&
@@ -56,7 +56,7 @@ public class Solution
                 Dir.Down  => Dir.Left,
                 Dir.Left  => Dir.Up,
                 Dir.Right => Dir.Down,
-                _ => throw new("Invalid state"),
+                _ => throw new InvalidOperationException("Invalid state"),
             };
 
             return (row, col, dirNext);
