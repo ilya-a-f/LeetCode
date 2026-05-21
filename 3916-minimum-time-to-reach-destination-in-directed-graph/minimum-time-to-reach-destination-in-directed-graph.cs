@@ -14,15 +14,15 @@ public class Solution
         {
             if (curr == n - 1)
                 return currTime;
-            
+
             if (times[curr] < currTime)
                 continue;
-            
+
             foreach (var (next, start, end) in adj[curr])
             {
                 if (end < currTime)
                     continue;
-                
+
                 var nextTime = Math.Max(start, currTime) + 1;
 
                 if (times[next] > nextTime)
@@ -41,7 +41,7 @@ public class Solution
 
             for (var i = 0; i < n; i++)
                 arr[i] = new();
-            
+
             foreach (var edge in edges)
             {
                 var u = edge[0];
