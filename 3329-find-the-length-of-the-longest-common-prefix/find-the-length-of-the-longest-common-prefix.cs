@@ -4,9 +4,7 @@ public class Solution
     {
         var result = 0;
         var root = new Node();
-
-        foreach (var num1 in arr1)
-            root.Add(num1);
+        Array.ForEach(arr1, root.Add);
 
         foreach (var num2 in arr2)
         {
@@ -31,7 +29,8 @@ public class Node
         for (var d = (int)Math.Log10(num); d >= 0; d--)
         {
             var digit = num / (int)Math.Pow(10, d) % 10;
-            current = current.Children[digit] ??= new();
+            current.Children[digit] ??= new();
+            current = current.Children[digit];
         }
 
         current.IsEnd = true;
