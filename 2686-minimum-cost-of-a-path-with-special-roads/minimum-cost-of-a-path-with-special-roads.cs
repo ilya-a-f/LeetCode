@@ -39,6 +39,10 @@ public class Solution
 
         void TryEnqueue(Position pos, int cost)
         {
+            var maxCost = GetCost(startPos, targetPos);
+            if (cost > maxCost)
+                return;
+
             if (!costs.TryGetValue(pos, out var val) || val > cost)
             {
                 queue.Enqueue(pos, cost);
