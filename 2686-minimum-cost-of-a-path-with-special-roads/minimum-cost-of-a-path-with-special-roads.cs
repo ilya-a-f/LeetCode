@@ -19,27 +19,23 @@ public class Solution
             if (costs[currPos] < currCost)
                 continue;
 
+            var targetCost = GetCost(currPos, targetPos);
+            TryEnqueue(targetPos, currCost + targetCost);
+
             foreach (var road in specialRoads)
             {
                 var begPos = (road[0], road[1]);
                 var endPos = (road[2], road[3]);
-
-                var targetCost = currCost + GetCost(currPos, targetPos);
-                var begCost = currCost + GetCost(currPos, begPos);
-                var endCost = begCost + road[4];
-
-                TryEnqueue(targetPos, targetCost);
-                TryEnqueue(begPos, begCost);
-                TryEnqueue(endPos, endCost);
+                var begCost = GetCost(currPos, begPos);
+                TryEnqueue(begPos, currCost + begCost);
+                TryEnqueue(endPos, currCost + begCost + road[4]);
             }
         }
 
         throw new Exception("Unreachable code");
 
-        static int GetCost(Position a, Position b)
-        {
-            return Math.Abs(a.X - b.X) + Math.Abs(a.Y - b.Y);
-        }
+        static int GetCost(Position a, Position b) =>
+            Math.Abs(a.X - b.X) + Math.Abs(a.Y - b.Y);
 
         void TryEnqueue(Position pos, int cost)
         {
