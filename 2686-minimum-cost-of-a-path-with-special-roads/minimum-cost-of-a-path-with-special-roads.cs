@@ -27,8 +27,10 @@ public class Solution
                 var begPos = (road[0], road[1]);
                 var endPos = (road[2], road[3]);
                 var begCost = GetCost(currPos, begPos);
+                var roadCost = GetCost(begPos, endPos);
                 var endCost = currCost + begCost + road[4];
-                TryEnqueue(endPos, endCost);
+                if (road[4] < roadCost)
+                    TryEnqueue(endPos, endCost);
             }
         }
 
