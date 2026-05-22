@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Position = (int X, int Y);
 
 public class Solution
@@ -8,6 +10,20 @@ public class Solution
         var costs = new Dictionary<Position, int>();
         var targetPos = (target[0], target[1]);
         var startPos = (start[0], start[1]);
+
+        // Preprocess to filter useless roads and prevent redundant array indexing/tuple allocations
+        var validRoads = new List<(Position Beg, Position End, int Cost)>(specialRoads.Length);
+        foreach (var road in specialRoads)
+        {
+            var beg = (road[0], road[1]);
+            var end = (road[2], road[3]);
+            // Only keep special roads that actually save cost compared to direct walking
+            if (road[4] < GetCost(beg, end))
+            {
+                validRoads.Add((beg, end, road[4]));
+            }
+        }
+
         queue.Enqueue(startPos, 0);
         costs[startPos] = 0;
 
@@ -22,13 +38,12 @@ public class Solution
             var targetCost = GetCost(currPos, targetPos);
             TryEnqueue(targetPos, currCost + targetCost);
 
-            foreach (var road in specialRoads)
+            // Iterate over cached, valid roads instead of the raw multidimensional array
+            foreach (var road in validRoads)
             {
-                var begPos = (road[0], road[1]);
-                var endPos = (road[2], road[3]);
-                var begCost = GetCost(currPos, begPos);
-                var endCost = currCost + begCost + road[4];
-                TryEnqueue(endPos, endCost);
+                var begCost = GetCost(currPos, road.Beg);
+                var endCost = currCost + begCost + road.Cost;
+                TryEnqueue(road.End, endCost);
             }
         }
 
