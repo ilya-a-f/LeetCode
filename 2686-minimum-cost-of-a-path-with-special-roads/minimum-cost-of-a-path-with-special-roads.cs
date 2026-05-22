@@ -4,10 +4,6 @@ public class Solution
 {
     public int MinimumCost(int[] start, int[] target, int[][] specialRoads)
     {
-        var roads = specialRoads
-            .Where(r => r[4] < GetCost((r[0], r[1]), (r[2], r[3])))
-            .ToArray();
-
         var queue = new PriorityQueue<Position, int>();
         var costs = new Dictionary<Position, int>();
         var targetPos = (target[0], target[1]);
@@ -26,7 +22,7 @@ public class Solution
             var targetCost = GetCost(currPos, targetPos);
             TryEnqueue(targetPos, currCost + targetCost);
 
-            foreach (var road in roads)
+            foreach (var road in specialRoads)
             {
                 var begPos = (road[0], road[1]);
                 var endPos = (road[2], road[3]);
