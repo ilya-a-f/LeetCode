@@ -11,6 +11,8 @@ public class Solution
         queue.Enqueue(startPos, 0);
         costs[startPos] = 0;
 
+        var maxCost = GetCost(startPos, targetPos);
+
         while (queue.TryDequeue(out var currPos, out var currCost))
         {
             if (currPos == targetPos)
@@ -39,7 +41,6 @@ public class Solution
 
         void TryEnqueue(Position pos, int cost)
         {
-            var maxCost = GetCost(startPos, targetPos);
             if (cost > maxCost)
                 return;
 
