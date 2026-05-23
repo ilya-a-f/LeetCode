@@ -15,10 +15,7 @@ public class Solution
                 continue;
 
             foreach (var (nextNode, length) in adj[currNode])
-            {
-                var nextTime = currTime + length;
-                TryEnqueue(nextNode, nextTime);
-            }
+                TryEnqueue(nextNode, length + currTime);
         }
 
         result.Replace(int.MaxValue, -1);
