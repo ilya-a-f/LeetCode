@@ -28,7 +28,7 @@ public class Solution
             }
         }
 
-        result.AsSpan().Replace(int.MaxValue, -1);
+        result.Replace(int.MaxValue, -1);
         return result;
 
         List<(int, int)>[] BuildAdjacencyArr()
