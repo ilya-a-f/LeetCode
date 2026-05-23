@@ -11,10 +11,10 @@ public class Solution
         result[0] = 0;
 
         while (queue.TryDequeue(out var currNode, out var currTime))
-        {               
+        {
             if (result[currNode] < currTime)
                 continue;
-                
+
             foreach (var (nextNode, length) in adj[currNode])
             {
                 var nextTime = currTime + length;
@@ -28,12 +28,7 @@ public class Solution
             }
         }
 
-        for (var i = 0; i < n; i++)
-        {
-            if (result[i] == int.MaxValue)
-                result[i] = -1;
-        }
-
+        result.AsSpan().Replace(int.MaxValue, -1);
         return result;
 
         List<(int, int)>[] BuildAdjacencyArr()
