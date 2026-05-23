@@ -12,7 +12,8 @@ public class Solution
 
             for (var c = 1; c < n; c++)
             {
-                cur = Math.Max(grid[r][c - 1] + grid[r][c], cur + grid[r][c]);
+                var take2 = grid[r][c - 1] + grid[r][c];
+                cur = Math.Max(take2, cur + grid[r][c]);
                 result = Math.Max(result, cur);
             }
         }
@@ -23,7 +24,8 @@ public class Solution
 
             for (var r = 1; r < m; r++)
             {
-                cur = Math.Max(grid[r - 1][c] + grid[r][c], cur + grid[r][c]);
+                var take2 = grid[r - 1][c] + grid[r][c];
+                cur = Math.Max(take2, cur + grid[r][c]);
                 result = Math.Max(result, cur);
             }
         }
