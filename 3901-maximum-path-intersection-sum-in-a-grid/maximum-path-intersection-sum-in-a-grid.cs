@@ -29,8 +29,8 @@ public class Solution
         static int Kadane2(int n, Func<int, int> get)
         {
             var (prev, curr) = (get(0), get(1));
-            var maxEnding = prev + curr;
             var maxSoFar = prev + curr;
+            var maxEnding = maxSoFar;
 
             for (var i = 2; i < n; i++)
             {
