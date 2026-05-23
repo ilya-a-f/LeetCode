@@ -15,18 +15,13 @@ public class Solution
             for (var i = 0; i < nums.Length; i++)
             {
                 var mod = int.IsEvenInteger(i) ? x : y;
-                operations += GetOperations(nums[i], mod, k);
+                var abs = Math.Abs(nums[i] % k - mod);
+                operations += Math.Min(abs, k - abs);
             }
 
             result = Math.Min(result, operations);
         }
 
         return result;
-
-        static int GetOperations(int num, int mod, int k)
-        {
-            var abs = Math.Abs(num % k - mod);
-            return Math.Min(abs, k - abs);
-        }
     }
 }
