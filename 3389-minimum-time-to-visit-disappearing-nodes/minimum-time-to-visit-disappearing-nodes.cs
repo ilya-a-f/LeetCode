@@ -19,8 +19,8 @@ public class Solution
             {
                 var nextTime = currTime + length;
 
-                if (disappear[nextNode] > nextTime &&
-                    result[nextNode] > nextTime)
+                if (result[nextNode] > nextTime &&
+                    disappear[nextNode] > nextTime)
                 {
                     queue.Enqueue(nextNode, nextTime);
                     result[nextNode] = nextTime;
