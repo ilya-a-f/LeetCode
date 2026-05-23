@@ -6,32 +6,31 @@ public class Solution
         var n = grid[0].Length;
         var result = int.MinValue;
 
-        for (var row = 0; row < m; row++)
+        for (var r = 0; r < m; r++)
         {
-            var kadane2 = Kadane2(n, col => grid[row][col]);
+            var kadane2 = Kadane2(n, c => grid[r][c]);
             result = Math.Max(result, kadane2);
         }
 
-        for (var col = 0; col < n; col++)
+        for (var c = 0; c < n; c++)
         {
-            var kadane2 = Kadane2(m, row => grid[row][col]);
+            var kadane2 = Kadane2(m, r => grid[r][c]);
             result = Math.Max(result, kadane2);
         }
 
-        for (var row = 1; row < m - 1; row++)
-        for (var col = 1; col < n - 1; col++)
+        for (var r = 1; r < m - 1; r++)
+        for (var c = 1; c < n - 1; c++)
         {
-            result = Math.Max(result, grid[row][col]);
+            result = Math.Max(result, grid[r][c]);
         }
 
         return result;
 
         static int Kadane2(int n, Func<int, int> get)
         {
-            var prev = get(0);
-            var curr = get(1);
+            var (prev, curr) = (get(0), get(1));
+            var maxEnding = prev + curr;
             var maxSoFar = prev + curr;
-            var maxEnding = maxSoFar;
 
             for (var i = 2; i < n; i++)
             {
