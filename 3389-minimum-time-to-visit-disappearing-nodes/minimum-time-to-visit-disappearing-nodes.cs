@@ -7,8 +7,7 @@ public class Solution
         var result = new int[n];
 
         Array.Fill(result, int.MaxValue);
-        queue.Enqueue(0, 0);
-        result[0] = 0;
+        TryEnqueue(0, 0);
 
         while (queue.TryDequeue(out var currNode, out var currTime))
         {
@@ -18,18 +17,22 @@ public class Solution
             foreach (var (nextNode, length) in adj[currNode])
             {
                 var nextTime = currTime + length;
-
-                if (result[nextNode] > nextTime &&
-                    disappear[nextNode] > nextTime)
-                {
-                    queue.Enqueue(nextNode, nextTime);
-                    result[nextNode] = nextTime;
-                }
+                TryEnqueue(nextNode, nextTime);
             }
         }
 
         result.Replace(int.MaxValue, -1);
         return result;
+
+        void TryEnqueue(int node, int time)
+        {
+            if (result[node] > time &&
+                disappear[node] > time)
+            {
+                queue.Enqueue(node, time);
+                result[node] = time;
+            }
+        }
 
         List<(int, int)>[] BuildAdjacencyArr()
         {
