@@ -23,11 +23,12 @@ public class Solution
 
                 if (times[next] > nextTime)
                 {
+                    counts[next] = 0;
                     times[next] = nextTime;
-                    counts[next] = counts[curr];
                     queue.Enqueue(next, nextTime);
                 }
-                else if (times[next] == nextTime)
+
+                if (times[next] == nextTime)
                 {
                     counts[next] += counts[curr];
                     counts[next] %= 1_000_000_007;
