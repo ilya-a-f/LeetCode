@@ -8,8 +8,13 @@ public class Solution
 
         for (var r = 0; r < m; r++)
         {
-            var kadane2 = Kadane2(n, c => grid[r][c]);
-            result = Math.Max(result, kadane2);
+            var cur = grid[r][0];
+
+            for (var c = 1; c < n; c++)
+            {
+                cur = Math.Max(grid[r][c - 1] + grid[r][c], cur + grid[r][c]);
+                result = Math.Max(result, cur);
+            }
         }
 
         for (var c = 0; c < n; c++)
