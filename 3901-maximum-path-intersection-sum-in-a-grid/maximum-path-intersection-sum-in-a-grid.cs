@@ -28,19 +28,19 @@ public class Solution
 
         static int Kadane2(int n, Func<int, int> get)
         {
-            if (n < 2)
-                throw new Exception("n < 2");
-
-            var cur = get(0) + get(1);
-            var max = cur;
+            var prev = get(0);
+            var curr = get(1);
+            var maxSoFar = prev + curr;
+            var maxEnding = maxSoFar;
 
             for (var i = 2; i < n; i++)
             {
-                cur = Math.Max(get(i - 1) + get(i), cur + get(i));
-                max = Math.Max(max, cur);
+                (prev, curr) = (curr, get(i));
+                maxSoFar = Math.Max(prev + curr, maxSoFar + curr);
+                maxEnding = Math.Max(maxEnding, maxSoFar);
             }
 
-            return max;
+            return maxEnding;
         }
     }
 }
