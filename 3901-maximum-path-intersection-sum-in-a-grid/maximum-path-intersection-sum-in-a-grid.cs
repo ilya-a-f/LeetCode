@@ -19,8 +19,13 @@ public class Solution
 
         for (var c = 0; c < n; c++)
         {
-            var kadane2 = Kadane2(m, r => grid[r][c]);
-            result = Math.Max(result, kadane2);
+            var cur = grid[0][c];
+
+            for (var r = 1; r < m; r++)
+            {
+                cur = Math.Max(grid[r - 1][c] + grid[r][c], cur + grid[r][c]);
+                result = Math.Max(result, cur);
+            }
         }
 
         for (var r = 1; r < m - 1; r++)
@@ -30,21 +35,5 @@ public class Solution
         }
 
         return result;
-
-        static int Kadane2(int n, Func<int, int> get)
-        {
-            var (prev, curr) = (get(0), get(1));
-            var maxSoFar = prev + curr;
-            var maxEnding = maxSoFar;
-
-            for (var i = 2; i < n; i++)
-            {
-                (prev, curr) = (curr, get(i));
-                maxSoFar = Math.Max(prev + curr, maxSoFar + curr);
-                maxEnding = Math.Max(maxEnding, maxSoFar);
-            }
-
-            return maxEnding;
-        }
     }
 }
