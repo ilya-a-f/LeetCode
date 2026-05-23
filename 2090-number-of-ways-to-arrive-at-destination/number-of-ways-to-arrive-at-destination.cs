@@ -2,82 +2,42 @@ public class Solution
 {
     public int CountPaths(int n, int[][] roads)
     {
-        var adj = BuildAdjacencyArr(n, roads);
-        var times = CalculateTimes(adj);
         var queue = new PriorityQueue<int, long>();
-        var visited = new bool[n];
-        var counts = new long[n];
-        var counter = 0;
+        var adj = BuildAdjacencyArr();
+        var counts = new int[n];
+        var times = new long[n];
 
+        Array.Fill(times, long.MaxValue);
         queue.Enqueue(0, 0);
-        visited[0] = true;
         counts[0] = 1;
-        
-        while (queue.TryDequeue(out var curr, out var time))
-        //for (var curr = 0; curr < n; curr++)
-        {
-            //Console.WriteLine($"curr={curr}");
+        times[0] = 0;
 
-            foreach (var (next, cost) in adj[curr])
+        while (queue.TryDequeue(out var curr, out var currTime))
+        {
+            if (times[curr] < currTime)
+                continue;
+
+            foreach (var (next, time) in adj[curr])
             {
-                if (times[curr] - cost == times[next])
+                var nextTime = currTime + time;
+
+                if (times[next] > nextTime)
                 {
-                    counter += 1;
-                    //Console.WriteLine($"\tnext={next}");
+                    times[next] = nextTime;
+                    counts[next] = counts[curr];
+                    queue.Enqueue(next, nextTime);
+                }
+                else if (times[next] == nextTime)
+                {
                     counts[next] += counts[curr];
                     counts[next] %= 1_000_000_007;
-
-                    if (!visited[next])
-                    {
-                        visited[next] = true;
-                        queue.Enqueue(next, time + cost);
-                    }
                 }
             }
         }
 
-/*
-        Console.WriteLine("counter=" + counter);
-        Console.WriteLine("times=" + string.Join(",", times));
-        Console.WriteLine("counts=" + string.Join(",", counts));
-        */
+        return counts[n - 1];
 
-        return (int)(counts[n - 1]);
-
-        static long[] CalculateTimes(List<(int, long)>[] adj)
-        {
-            var n = adj.Length;
-            var queue = new PriorityQueue<int, long>();
-            var times = new long[n];
-
-            Array.Fill(times, long.MaxValue);
-            queue.Enqueue(n - 1, 0);
-            times[n - 1] = 0;
-
-            while (queue.TryDequeue(out var curr, out var currTime))
-            {
-                //if (curr == 0)
-                  //  break;
-                
-                if (times[curr] < currTime)
-                    continue;
-                
-                foreach (var (next, time) in adj[curr])
-                {
-                    var nextTime = currTime + time;
-
-                    if (times[next] > nextTime)
-                    {
-                        times[next] = nextTime;
-                        queue.Enqueue(next, nextTime);
-                    }
-                }
-            }
-
-            return times;
-        }
-
-        static List<(int, long)>[] BuildAdjacencyArr(int n, int[][] roads)
+        List<(int, long)>[] BuildAdjacencyArr()
         {
             var arr = new List<(int, long)>[n];
 
