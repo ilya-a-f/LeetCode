@@ -12,7 +12,11 @@ public class Solution
     {
         var counts = new int[n + 1];
         counts[1] = 1;
-        var ordered = Enumerable.Range(1, n).OrderByDescending(i => distances[i]);
+        var ordered = new int[n + 1];
+        for (var i = 1; i <= n; i++)
+            ordered[i] = i;
+        
+        Array.Sort(ordered, (a, b) => distances[b].CompareTo(distances[a]));
 
         foreach (var curr in ordered)
         {
