@@ -3,16 +3,16 @@ public class Solution
     public bool Check(int[] nums)
     {
         var count = 0;
-        var len = nums.Length;
+        var prev = nums[^1];
 
-        for (var i = 0; i < len; i++)
+        foreach (var curr in nums)
         {
-            if (nums[i % len] > nums[(i + 1) % len])
-            {
-                count++;
-            }
+            if (prev > curr && ++count >= 2)
+                return false;
+
+            prev = curr;
         }
 
-        return count == 0 || count == 1;
+        return true;
     }
 }
