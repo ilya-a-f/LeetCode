@@ -11,24 +11,22 @@ public class Solution
 
         for (var j = 0; j < n; j++)
         {
-            while (stackLE.TryPeek(out var i) && nums[i] <= nums[j])
-            {
-                stackLE.Pop();
-                var cost = minCosts[i] + costs[j];
-                minCosts[j] = Math.Min(cost, minCosts[j]);
-            }
-
-            while (stackGT.TryPeek(out var i) && nums[i] > nums[j])
-            {
-                stackGT.Pop();
-                var cost = minCosts[i] + costs[j];
-                minCosts[j] = Math.Min(cost, minCosts[j]);
-            }
-
-            stackLE.Push(j);
-            stackGT.Push(j);
+            Process(stackLE, j, (num1, num2) => num1 <= num2);
+            Process(stackGT, j, (num1, num2) => num1  > num2);
         }
 
         return minCosts[n - 1];
+
+        void Process(Stack<int> stack, int j, Func<int, int, bool> cond)
+        {
+            while (stack.TryPeek(out var i) && cond(nums[i], nums[j]))
+            {
+                stack.Pop();
+                var cost = minCosts[i] + costs[j];
+                minCosts[j] = Math.Min(cost, minCosts[j]);
+            }
+
+            stack.Push(j);
+        }
     }
 }
