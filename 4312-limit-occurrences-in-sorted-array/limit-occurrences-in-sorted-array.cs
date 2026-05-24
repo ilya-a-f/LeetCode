@@ -2,17 +2,18 @@ public class Solution
 {
     public int[] LimitOccurrences(int[] nums, int k)
     {
-        var result = new List<int>();
+        var length = 0;
         var counter = 0;
 
-        foreach (var num in nums)
+        for (var i = 0; i < nums.Length; i++)
         {
-            var prev = result.Count == 0 ? int.MinValue : result[^1];
-            counter = (num == prev) ? counter + 1 : 1;
+            var prev = (length == 0) ? int.MinValue : nums[length - 1];
+            counter = (nums[i] == prev) ? counter + 1 : 1;
+
             if (counter <= k)
-                result.Add(num);
+                nums[length++] = nums[i];
         }
 
-        return result.ToArray();
+        return nums[..length];
     }
 }
