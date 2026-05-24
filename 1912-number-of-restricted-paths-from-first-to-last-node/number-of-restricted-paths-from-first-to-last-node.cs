@@ -10,27 +10,27 @@ public class Solution
     public int CountRestrictedPaths(
         int n, List<(int, int)>[] adj, long[] distances)
     {
-        var counts = new int[n + 1];
-        //var ordered = new int[n + 1];
+        var count = new int[n + 1];
+        var nodes = new int[n + 1];
+        count[1] = 1;
 
-        counts[1] = 1;
-        var ordered = Enumerable.Range(1, n).ToArray();
-        
-        Array.Sort(ordered, (a, b) => distances[b].CompareTo(distances[a]));
+        for (var i = 1; i <= n; i++)
+            nodes[i] = i;
 
-        foreach (var curr in ordered)
+        Array.Sort(nodes, (a, b) =>
+            distances[b].CompareTo(distances[a]));
+
+        foreach (var curr in nodes)
+        foreach (var (next, _) in adj[curr])
         {
-            foreach (var (next, _) in adj[curr])
+            if (distances[curr] > distances[next])
             {
-                if (distances[curr] > distances[next])
-                {
-                    counts[next] += counts[curr];
-                    counts[next] %= 1_000_000_007;
-                }
+                count[next] += count[curr];
+                count[next] %= 1_000_000_007;
             }
         }
 
-        return counts[n];
+        return count[n];
     }
 
     long[] CalculateDistances(int n, List<(int, int)>[] adj)
