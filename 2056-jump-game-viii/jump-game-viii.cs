@@ -11,8 +11,8 @@ public class Solution
 
         for (var j = 0; j < n; j++)
         {
-            Process(stackLE, j, (num1, num2) => num1 <= num2);
-            Process(stackGT, j, (num1, num2) => num1  > num2);
+            Process(stackLE, j, static (num1, num2) => num1 <= num2);
+            Process(stackGT, j, static (num1, num2) => num1  > num2);
         }
 
         return minCosts[n - 1];
