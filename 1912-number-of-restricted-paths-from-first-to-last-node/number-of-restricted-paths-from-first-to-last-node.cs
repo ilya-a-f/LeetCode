@@ -11,10 +11,10 @@ public class Solution
         int n, List<(int, int)>[] adj, long[] distances)
     {
         var counts = new int[n + 1];
+        //var ordered = new int[n + 1];
+
         counts[1] = 1;
-        var ordered = new int[n + 1];
-        for (var i = 1; i <= n; i++)
-            ordered[i] = i;
+        var ordered = Enumerable.Range(1, n).ToArray();
         
         Array.Sort(ordered, (a, b) => distances[b].CompareTo(distances[a]));
 
