@@ -4,29 +4,29 @@ public class Solution
     {
         var n = nums.Length;
         var minCosts = new long[n];
-        var stack1 = new Stack<int>();
-        var stack2 = new Stack<int>();
+        var stackLE = new Stack<int>();
+        var stackGT = new Stack<int>();
         Array.Fill(minCosts, long.MaxValue);
         minCosts[0] = 0;
 
         for (var j = 0; j < n; j++)
         {
-            while (stack1.TryPeek(out var i) && nums[i] <= nums[j])
+            while (stackLE.TryPeek(out var i) && nums[i] <= nums[j])
             {
-                stack1.Pop();
+                stackLE.Pop();
                 var cost = minCosts[i] + costs[j];
-                minCosts[j] = Math.Min(minCosts[j], cost);
+                minCosts[j] = Math.Min(cost, minCosts[j]);
             }
 
-            while (stack2.TryPeek(out var i) && nums[i] > nums[j])
+            while (stackGT.TryPeek(out var i) && nums[i] > nums[j])
             {
-                stack2.Pop();
+                stackGT.Pop();
                 var cost = minCosts[i] + costs[j];
-                minCosts[j] = Math.Min(minCosts[j], cost);
+                minCosts[j] = Math.Min(cost, minCosts[j]);
             }
 
-            stack1.Push(j);
-            stack2.Push(j);
+            stackLE.Push(j);
+            stackGT.Push(j);
         }
 
         return minCosts[n - 1];
