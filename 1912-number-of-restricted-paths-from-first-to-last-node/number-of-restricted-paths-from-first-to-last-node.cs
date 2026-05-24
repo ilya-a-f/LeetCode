@@ -11,28 +11,22 @@ public class Solution
         int n, List<(int, int)>[] adj, long[] distances)
     {
         var counts = new int[n + 1];
-        var visited = new bool[n + 1];
         counts[1] = 1;
-        return Dfs(n);
+        var ordered = Enumerable.Range(1, n).OrderByDescending(i => distances[i]);
 
-        int Dfs(int curr)
+        foreach (var curr in ordered)
         {
-            if (visited[curr] || curr == 1)
-                return counts[curr];
-
-            visited[curr] = true;
-
             foreach (var (next, _) in adj[curr])
             {
-                if (distances[curr] < distances[next])
+                if (distances[curr] > distances[next])
                 {
-                    counts[curr] += Dfs(next);
-                    counts[curr] %= 1_000_000_007;
+                    counts[next] += counts[curr];
+                    counts[next] %= 1_000_000_007;
                 }
             }
-
-            return counts[curr];
         }
+
+        return counts[n];
     }
 
     long[] CalculateDistances(int n, List<(int, int)>[] adj)
@@ -68,7 +62,7 @@ public class Solution
     {
         var arr = new List<(int, int)>[n + 1];
 
-        for (var i = 1; i <= n; i++)
+        for (var i = 0; i <= n; i++)
             arr[i] = new();
 
         foreach (var edge in edges)
