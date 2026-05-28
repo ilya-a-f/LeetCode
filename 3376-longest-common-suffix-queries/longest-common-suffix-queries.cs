@@ -13,8 +13,8 @@ public class Solution
 
 public class Node
 {
-    int Index = int.MaxValue;
-    int Length = int.MaxValue;
+    int Index { get; set; } = int.MaxValue;
+    int Length { get; set; } = int.MaxValue;
     Dictionary<char, Node> Children = new();
 
     public void AddReversed(string word, int index)
