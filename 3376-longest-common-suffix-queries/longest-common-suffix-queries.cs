@@ -15,7 +15,7 @@ public class Node
 {
     int Index { get; set; } = int.MaxValue;
     int Length { get; set; } = int.MaxValue;
-    Dictionary<char, Node> Children = new();
+    Dictionary<char, Node> Children { get; set; } = new();
 
     public void AddReversed(string word, int index)
     {
