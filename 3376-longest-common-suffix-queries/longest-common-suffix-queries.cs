@@ -1,25 +1,24 @@
 public class Solution
 {
+    public class Node
+    {
+        public int Index { get; set; } = int.MaxValue;
+        public int Length { get; set; } = int.MaxValue;
+        public Dictionary<char, Node> Children { get; } = new();
+    }
+
     public int[] StringIndices(string[] wordsContainer, string[] wordsQuery)
     {
         var root = new Node();
 
         for (var i = 0; i < wordsContainer.Length; i++)
-            root.AddReversed(wordsContainer[i], i);
+            AddReversed(root, wordsContainer[i], i);
 
-        return Array.ConvertAll(wordsQuery, root.FindAnswer);
+        return Array.ConvertAll(wordsQuery, query => FindAnswer(root, query));
     }
-}
 
-public class Node
-{
-    int Index { get; set; } = int.MaxValue;
-    int Length { get; set; } = int.MaxValue;
-    Dictionary<char, Node> Children { get; set; } = new();
-
-    public void AddReversed(string word, int index)
+    public static void AddReversed(Node node, string word, int index)
     {
-        var node = this;
         SetNodeProperties(node);
 
         for (var i = 1; i <= word.Length; i++)
@@ -44,10 +43,9 @@ public class Node
         }
     }
 
-    public int FindAnswer(string query)
+    public static int FindAnswer(Node node, string query)
     {
-        var node = this;
-        var answer = this.Index;
+        var answer = node.Index;
 
         for (var i = 1; i <= query.Length; i++)
         {
