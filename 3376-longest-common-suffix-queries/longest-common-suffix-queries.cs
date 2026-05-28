@@ -19,7 +19,7 @@ public class Solution
 
     public static void AddReversed(Node node, string word, int index)
     {
-        SetNodeProperties(node);
+        UpdateNodeProperties(node, word.Length, index);
 
         for (var i = 1; i <= word.Length; i++)
         {
@@ -28,18 +28,17 @@ public class Solution
             if (!node.Children.TryGetValue(chr, out var child))
                 node.Children[chr] = child = new();
 
-            SetNodeProperties(child);
+            UpdateNodeProperties(child, word.Length, index);
             node = child;
         }
+    }
 
-        void SetNodeProperties(Node node)
+    public static void UpdateNodeProperties(Node node, int length, int index)
+    {
+        if (node.Length > length || node.Length == length && node.Index > index)
         {
-            if (node.Length > word.Length ||
-            node.Length == word.Length && node.Index > index)
-            {
-                node.Length = word.Length;
-                node.Index = index;
-            }
+            node.Length = length;
+            node.Index = index;
         }
     }
 
