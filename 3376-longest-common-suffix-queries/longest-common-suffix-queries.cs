@@ -21,10 +21,10 @@ public class Solution
     {
         UpdateNodeProperties(node, word.Length, index);
 
-        foreach (var chr in word.Reverse())
+        for (var i = 1; i <= word.Length; i++)
         {
-            if (!node.Children.TryGetValue(chr, out var child))
-                node.Children[chr] = child = new();
+            if (!node.Children.TryGetValue(word[^i], out var child))
+                node.Children[word[^i]] = child = new();
 
             UpdateNodeProperties(child, word.Length, index);
             node = child;
