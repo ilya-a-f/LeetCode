@@ -2,8 +2,6 @@ public class Solution
 {
     public int[] StringIndices(string[] wordsContainer, string[] wordsQuery)
     {
-        var n = wordsQuery.Length;
-        var ans = new int[n];
         var root = new Node();
 
         for (var i = 0; i < wordsContainer.Length; i++)
@@ -17,7 +15,7 @@ public class Node
 {
     int Index = int.MaxValue;
     int Length = int.MaxValue;
-    Dictionary<char, Node> Children = new();
+    Dictionary<char, Node> Children = new(0);
 
     public void AddReversed(string word, int index)
     {
