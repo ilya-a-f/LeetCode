@@ -2,9 +2,9 @@ public class Solution
 {
     public class Node
     {
-        public int Index { get; set; } = int.MaxValue;
-        public int Length { get; set; } = int.MaxValue;
-        public Dictionary<char, Node> Children { get; } = new();
+        public int Index = int.MaxValue;
+        public int Length = int.MaxValue;
+        public Dictionary<char, Node> Children = new();
     }
 
     public int[] StringIndices(string[] wordsContainer, string[] wordsQuery)
