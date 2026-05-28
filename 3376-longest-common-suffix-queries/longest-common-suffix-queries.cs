@@ -1,6 +1,6 @@
 public class Solution
 {
-    internal record Node
+    internal class Node
     {
         public int Index = int.MaxValue;
         public int Length = int.MaxValue;
