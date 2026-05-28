@@ -1,6 +1,6 @@
 public class Solution
 {
-    public class Node
+    internal class Node
     {
         public int Index = int.MaxValue;
         public int Length = int.MaxValue;
@@ -17,7 +17,7 @@ public class Solution
         return Array.ConvertAll(wordsQuery, query => FindAnswer(root, query));
     }
 
-    public static void AddReversed(Node node, string word, int index)
+    internal static void AddReversed(Node node, string word, int index)
     {
         UpdateNodeProperties(node, word.Length, index);
 
@@ -33,7 +33,7 @@ public class Solution
         }
     }
 
-    public static void UpdateNodeProperties(Node node, int length, int index)
+    internal static void UpdateNodeProperties(Node node, int length, int index)
     {
         if (node.Length > length || node.Length == length && node.Index > index)
         {
@@ -42,7 +42,7 @@ public class Solution
         }
     }
 
-    public static int FindAnswer(Node node, string query)
+    internal static int FindAnswer(Node node, string query)
     {
         var answer = node.Index;
 
