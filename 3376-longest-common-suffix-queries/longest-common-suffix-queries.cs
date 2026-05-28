@@ -4,7 +4,7 @@ public class Solution
     {
         public int Index = int.MaxValue;
         public int Length = int.MaxValue;
-        public Dictionary<char, Node> Children = new(20);
+        public Dictionary<char, Node> Children = new(30);
     }
 
     public int[] StringIndices(string[] wordsContainer, string[] wordsQuery)
