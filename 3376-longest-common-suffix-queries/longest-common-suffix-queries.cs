@@ -11,13 +11,13 @@ public class Solution
     {
         var root = new Node();
 
-        for (var i = 0; i < wordsContainer.Length; i++)
-            AddReversed(root, wordsContainer[i], i);
+        foreach (var (index, word) in wordsContainer.Index())
+            AddReversed(root, index, word);
 
         return Array.ConvertAll(wordsQuery, query => FindAnswer(root, query));
     }
 
-    internal static void AddReversed(Node node, string word, int index)
+    internal static void AddReversed(Node node, int index, string word)
     {
         UpdateNodeProperties(node, word.Length, index);
 
