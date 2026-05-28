@@ -50,10 +50,11 @@ public class Solution
         {
             var chr = query[^i];
 
-            if (!node.Children.TryGetValue(chr, out node))
+            if (!node.Children.TryGetValue(chr, out var child))
                 break;
-            
-            answer = node.Index;
+
+            answer = child.Index;
+            node = child;
         }
 
         return answer;
