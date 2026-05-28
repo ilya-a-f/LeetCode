@@ -1,6 +1,6 @@
 public class Solution
 {
-    internal class Node
+    internal record Node
     {
         public int Index = int.MaxValue;
         public int Length = int.MaxValue;
@@ -23,10 +23,8 @@ public class Solution
 
         for (var i = 1; i <= word.Length; i++)
         {
-            var chr = word[^i];
-
-            if (!node.Children.TryGetValue(chr, out var child))
-                node.Children[chr] = child = new();
+            if (!node.Children.TryGetValue(word[^i], out var child))
+                node.Children[word[^i]] = child = new();
 
             UpdateNodeProperties(child, word.Length, index);
             node = child;
@@ -48,9 +46,7 @@ public class Solution
 
         for (var i = 1; i <= query.Length; i++)
         {
-            var chr = query[^i];
-
-            if (!node.Children.TryGetValue(chr, out var child))
+            if (!node.Children.TryGetValue(query[^i], out var child))
                 break;
 
             answer = child.Index;
