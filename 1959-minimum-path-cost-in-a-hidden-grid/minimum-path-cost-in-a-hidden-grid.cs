@@ -53,21 +53,22 @@ class Solution
                 if (curr == target)
                     return currCost;
 
-                var prevCost = costs.GetValueOrDefault(curr, int.MaxValue);
-                if (prevCost < currCost)
+                if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
                     continue;
 
                 foreach (var (_, _, dr, dc) in Moves)
                 {
                     var next = new Coords(curr.Row + dr, curr.Col + dc);
+
                     if (!grid.TryGetValue(next, out var cost))
                         continue;
 
-                    var nextCost = costs.GetValueOrDefault(next, int.MaxValue);
-                    if (nextCost > currCost + cost)
+                    var nextCost = currCost + cost;
+
+                    if (!costs.TryGetValue(next, out var n) || n > nextCost)
                     {
-                        costs[next] = currCost + cost;
-                        queue.Enqueue(next, currCost + cost);
+                        queue.Enqueue(next, nextCost);
+                        costs[next] = nextCost;
                     }
                 }
             }
