@@ -18,10 +18,10 @@ class Solution
         grid[start] = 0;
         ExploreGrid(start);
 
-        if (target == null)
+        if (target.HasValue)
+            return FindShortestPath();
+        else
             return -1;
-
-        return FindShortestPath();
 
         void ExploreGrid(Coords curr)
         {
@@ -53,19 +53,20 @@ class Solution
                 if (curr == target)
                     return currCost;
 
-                if (!costs.TryGetValue(curr, out var c) || c < currCost)
+                var minCost = costs.GetValueOrDefault(curr, int.MaxValue);
+                if (minCost != currCost)
                     continue;
 
                 foreach (var (_, _, dr, dc) in Moves)
                 {
                     var next = new Coords(curr.Row + dr, curr.Col + dc);
-
                     if (!grid.TryGetValue(next, out var cost))
                         continue;
 
                     var nextCost = currCost + cost;
+                    var prevCost = costs.GetValueOrDefault(next, int.MaxValue);
 
-                    if (!costs.TryGetValue(next, out var n) || n > nextCost)
+                    if (prevCost > nextCost)
                     {
                         queue.Enqueue(next, nextCost);
                         costs[next] = nextCost;
