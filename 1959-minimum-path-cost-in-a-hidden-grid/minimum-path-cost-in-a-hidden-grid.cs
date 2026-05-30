@@ -53,7 +53,7 @@ class Solution
                 if (curr == target)
                     return currCost;
 
-                if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
+                if (!costs.TryGetValue(curr, out var c) || c < currCost)
                     continue;
 
                 foreach (var (_, _, dr, dc) in Moves)
