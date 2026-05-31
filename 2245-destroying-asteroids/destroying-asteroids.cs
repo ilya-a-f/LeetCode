@@ -3,6 +3,7 @@ public class Solution
     public bool AsteroidsDestroyed(int mass, int[] asteroids)
     {
         long acc = mass;
-        return asteroids.Order().All(a => (acc += a) >= 2 * a);
+        Array.Sort(asteroids);
+        return Array.TrueForAll(asteroids, a => (acc += a) >= 2 * a);
     }
 }
