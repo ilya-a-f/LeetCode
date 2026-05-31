@@ -4,6 +4,6 @@ public class Solution
     {
         long acc = mass;
         Array.Sort(asteroids);
-        return Array.TrueForAll(asteroids, a => (acc += a) >= 2 * a);
+        return asteroids.All(a => (acc += a) >= 2 * a);
     }
 }
