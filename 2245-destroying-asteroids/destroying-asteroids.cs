@@ -1,10 +1,13 @@
 public class Solution
 {
-    public bool AsteroidsDestroyed(long mass, int[] asteroids) =>
-        asteroids.Order().All(a =>
+    public bool AsteroidsDestroyed(int mass, int[] asteroids)
+    {
+        long total = mass;
+        Array.Sort(asteroids);
+        return asteroids.All(a =>
         {
-            var res = mass >= a;
-            mass += a;
-            return res;
+            total += a;
+            return (total - a) >= a;
         });
+    }
 }
