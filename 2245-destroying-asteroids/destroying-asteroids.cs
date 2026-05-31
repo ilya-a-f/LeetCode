@@ -1,8 +1,5 @@
 public class Solution
 {
-    public bool AsteroidsDestroyed(int mass, int[] asteroids)
-    {
-        long total = 0;
-        return asteroids.Order().All(a => 2 * a <= (total += a) + mass);
-    }
+    public bool AsteroidsDestroyed(int mass, int[] asteroids, long acc = 0) =>
+        asteroids.Order().All(a => (acc += a) + mass >= 2 * a);
 }
