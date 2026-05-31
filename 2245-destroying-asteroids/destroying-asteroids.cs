@@ -4,10 +4,6 @@ public class Solution
     {
         long total = mass;
         Array.Sort(asteroids);
-        return asteroids.All(a =>
-        {
-            total += a;
-            return (total - a) >= a;
-        });
+        return asteroids.All(a => (total += a) >= 2 * a);
     }
 }
