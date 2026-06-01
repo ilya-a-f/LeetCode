@@ -23,7 +23,7 @@ public class Solution
                 continue;
 
             var placeValue = 1;
-            var remaining = digitCount;
+            var remaining = (int)Math.Log10(n) + 1;
 
             for (; remaining --> 0; placeValue *= 10)
             {
