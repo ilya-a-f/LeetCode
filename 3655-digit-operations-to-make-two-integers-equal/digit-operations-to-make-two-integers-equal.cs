@@ -22,13 +22,10 @@ public class Solution
             if (minCosts.GetValueOrDefault(curr, int.MaxValue) < currCost)
                 continue;
 
-            var placeValue = 1;
-            var remaining = (int)Math.Log10(n) + 1;
-
-            for (; remaining --> 0; placeValue *= 10)
+            for (int i = 0, placeValue = 1; i < digitCount; i++, placeValue *= 10)
             {
                 var digit = curr / placeValue % 10;
-                var wouldCreateLeadingZero = remaining == 0 && digit == 1;
+                var wouldCreateLeadingZero = i == digitCount - 1 && digit == 1;
 
                 if (digit != 0 && !wouldCreateLeadingZero)
                     TryEnqueue(curr - placeValue, currCost);
