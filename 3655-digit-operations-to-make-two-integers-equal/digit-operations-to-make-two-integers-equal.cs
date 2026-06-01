@@ -1,6 +1,7 @@
 public class Solution
 {
-    static readonly BitArray isPrime = InitPrimes();
+    const int Max = 10_000;
+    static readonly BitArray isPrime = InitPrimes(Max);
 
     public int MinOperations(int n, int m)
     {
@@ -24,9 +25,9 @@ public class Solution
             for (int i = 0, scale = 1; i < digits; i++, scale *= 10)
             {
                 var digit = curr / scale % 10;
-                var allowLeadingZero = digit == 1 && i == digits - 1;
+                var wouldCreateLeadingZero = digit == 1 && i == digits - 1;
 
-                if (digit != 0 && !allowLeadingZero)
+                if (digit != 0 && !wouldCreateLeadingZero)
                     TryEnqueue(curr - scale, currCost);
 
                 if (digit != 9)
@@ -52,20 +53,19 @@ public class Solution
         }
     }
 
-    static BitArray InitPrimes()
+    static BitArray InitPrimes(int max)
     {
-        const int Max = 10_000;
-        var arr = new BitArray(Max);
+        var arr = new BitArray(max);
         arr.SetAll(true);
         arr[0] = false;
         arr[1] = false;
 
-        for (var i = 2; i * i < Max; i++)
+        for (var i = 2; i * i < max; i++)
         {
             if (!arr[i])
                 continue;
 
-            for (var j = i * i; j < Max; j += i)
+            for (var j = i * i; j < max; j += i)
                 arr[j] = false;
         }
 
