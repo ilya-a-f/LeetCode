@@ -37,12 +37,12 @@ public class Solution
 
         return -1;
 
-        bool TryEnqueue(int next, int currCost)
+        bool TryEnqueue(int next, int cost)
         {
             if (isPrime[next])
                 return false;
 
-            var nextCost = currCost + next;
+            var nextCost = cost + next;
 
             if (minCosts.GetValueOrDefault(next, int.MaxValue) <= nextCost)
                 return false;
