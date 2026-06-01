@@ -34,10 +34,10 @@ public class Solution
                     && digitPos == digitCount - 1;
 
                 if (digit != 0 && !wouldCreateLeadingZero)
-                    TryEnqueue(currCost, currNum - placeValue);
+                    TryEnqueue(currNum - placeValue, currCost);
 
                 if (digit != 9)
-                    TryEnqueue(currCost, currNum + placeValue);
+                    TryEnqueue(currNum + placeValue, currCost);
 
                 placeValue *= 10;
             }
@@ -45,7 +45,7 @@ public class Solution
 
         return -1;
 
-        bool TryEnqueue(int currCost, int nextNum)
+        bool TryEnqueue(int nextNum, int currCost)
         {
             if (isPrime[nextNum])
                 return false;
