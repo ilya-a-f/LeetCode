@@ -8,9 +8,9 @@ public class Solution
         if (isPrime[n] || isPrime[m])
             return -1;
 
+        var digitCount = (int)Math.Log10(n) + 1;
         var queue = new PriorityQueue<int, int>();
         var costs = new Dictionary<int, int>();
-        var digits = (int)Math.Log10(n) + 1;
         queue.Enqueue(n, n);
         costs[n] = n;
 
@@ -22,12 +22,12 @@ public class Solution
             if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
                 continue;
 
-            var (digitIndex, digitWeight) = (digits, 1);
+            var (digitPos, digitWeight) = (digitCount, 1);
 
-            for (; digitIndex --> 0; digitWeight *= 10)
+            for (; digitPos --> 0; digitWeight *= 10)
             {
                 var digitValue = curr / digitWeight % 10;
-                var wouldCreateLeadingZero = digitIndex == 0 && digitValue == 1;
+                var wouldCreateLeadingZero = digitPos == 0 && digitValue == 1;
 
                 if (digitValue != 0 && !wouldCreateLeadingZero)
                     TryEnqueue(curr - digitWeight, currCost);
@@ -57,20 +57,20 @@ public class Solution
 
     static BitArray InitPrimes(int max)
     {
-        var arr = new BitArray(max);
-        arr.SetAll(true);
-        arr[0] = false;
-        arr[1] = false;
+        var sieve = new BitArray(max);
+        sieve.SetAll(true);
+        sieve[0] = false;
+        sieve[1] = false;
 
         for (var i = 2; i * i < max; i++)
         {
-            if (!arr[i])
+            if (!sieve[i])
                 continue;
 
             for (var j = i * i; j < max; j += i)
-                arr[j] = false;
+                sieve[j] = false;
         }
 
-        return arr;
+        return sieve;
     }
 }
