@@ -12,7 +12,8 @@ public class Solution
         var digits = (int)Math.Log10(n) + 1;
         Span<char> buffer = stackalloc char[digits];
         var queue = new PriorityQueue<int, int>();
-        var costs = new Dictionary<int, int>();
+        var costs = new int[Max];
+        Array.Fill(costs, int.MaxValue);
         TryEnqueue(n, n);
 
         while (queue.TryDequeue(out var curr, out var currCost))
@@ -20,7 +21,7 @@ public class Solution
             if (curr == m)
                 return currCost;
 
-            if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
+            if (costs[curr] < currCost)
                 continue;
 
             curr.TryFormat(buffer, out var count);
@@ -54,7 +55,7 @@ public class Solution
             if (isPrime[num])
                 return;
 
-            if (costs.GetValueOrDefault(num, int.MaxValue) > cost)
+            if (costs[num] > cost)
             {
                 queue.Enqueue(num, cost);
                 costs[num] = cost;
