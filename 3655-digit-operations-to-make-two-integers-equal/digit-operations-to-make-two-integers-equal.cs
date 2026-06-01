@@ -22,10 +22,10 @@ public class Solution
             if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
                 continue;
 
-            for (int i = 0, scale = 1; i < digits; i++, scale *= 10)
+            for (int scale = 1, pos = digits; pos --> 0; scale *= 10)
             {
                 var digit = curr / scale % 10;
-                var wouldCreateLeadingZero = digit == 1 && i == digits - 1;
+                var wouldCreateLeadingZero = pos == 0 && digit == 1;
 
                 if (digit != 0 && !wouldCreateLeadingZero)
                     TryEnqueue(curr - scale, currCost);
