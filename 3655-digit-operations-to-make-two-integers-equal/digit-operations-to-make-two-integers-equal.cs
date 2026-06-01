@@ -1,7 +1,7 @@
 public class Solution
 {
-    const int Limit = 10_000;
-    static readonly BitArray isPrime = BuildPrimeSieve(Limit);
+    const int MaxLimit = 10_000;
+    static readonly BitArray isPrime = BuildPrimeSieve(MaxLimit);
 
     public int MinOperations(int n, int m)
     {
@@ -65,13 +65,13 @@ public class Solution
         sieve[0] = false;
         sieve[1] = false;
 
-        for (var i = 2; i * i < limit; i++)
+        for (var num = 2; num * num < limit; num++)
         {
-            if (!sieve[i])
+            if (!sieve[num])
                 continue;
 
-            for (var j = i * i; j < limit; j += i)
-                sieve[j] = false;
+            for (var mult = num * num; mult < limit; mult += num)
+                sieve[mult] = false;
         }
 
         return sieve;
