@@ -2,19 +2,20 @@ public class Solution
 {
     const int Max = 10_000;
 
-    static BitArray isPrime = InitPrimes();
+    static readonly BitArray isPrime = InitPrimes();
 
     public int MinOperations(int n, int m)
     {
         if (isPrime[n] || isPrime[m])
             return -1;
 
-        var digits = (int)Math.Log10(n) + 1;
-        Span<char> buffer = stackalloc char[digits];
         var queue = new PriorityQueue<int, int>();
+        var digits = (int)Math.Log10(n) + 1;
         var costs = new int[Max];
+
         Array.Fill(costs, int.MaxValue);
-        TryEnqueue(n, n);
+        queue.Enqueue(n, n);
+        costs[n] = n;
 
         while (queue.TryDequeue(out var curr, out var currCost))
         {
@@ -24,42 +25,35 @@ public class Solution
             if (costs[curr] < currCost)
                 continue;
 
-            curr.TryFormat(buffer, out var count);
-
-            for (var i = 0; i < count; i++)
+            for (var i = 0; i < digits; i++)
             {
-                var digit = buffer[i];
+                var scale = (int)Math.Pow(10, i);
+                var digit = curr / scale % 10;
 
-                if (digit != '9')
+                if (digit != 0 && !(digit == 1 && i == digits - 1))
                 {
-                    buffer[i] = (char)(buffer[i] + 1);
-                    var next = int.Parse(buffer[..count]);
+                    var next = curr - scale * digit + scale * (digit - 1);
                     TryEnqueue(next, currCost + next);
-                    buffer[i] = digit;
                 }
 
-                if (digit != '0')
+                if (digit != 9)
                 {
-                    buffer[i] = (char)(buffer[i] - 1);
-                    var next = int.Parse(buffer[..count]);
+                    var next = curr - scale * digit + scale * (digit + 1);
                     TryEnqueue(next, currCost + next);
-                    buffer[i] = digit;
                 }
             }
         }
 
         return -1;
 
-        void TryEnqueue(int num, int cost)
+        bool TryEnqueue(int num, int cost)
         {
-            if (isPrime[num])
-                return;
+            if (isPrime[num] || costs[num] <= cost)
+                return false;
 
-            if (costs[num] > cost)
-            {
-                queue.Enqueue(num, cost);
-                costs[num] = cost;
-            }
+            queue.Enqueue(num, cost);
+            costs[num] = cost;
+            return true;
         }
     }
 
