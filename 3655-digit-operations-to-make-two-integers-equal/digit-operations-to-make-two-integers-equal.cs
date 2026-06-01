@@ -1,7 +1,5 @@
 public class Solution
 {
-    const int Max = 10_000;
-
     static readonly BitArray isPrime = InitPrimes();
 
     public int MinOperations(int n, int m)
@@ -10,10 +8,8 @@ public class Solution
             return -1;
 
         var queue = new PriorityQueue<int, int>();
+        var costs = new Dictionary<int, int>();
         var digits = (int)Math.Log10(n) + 1;
-        var costs = new int[Max];
-
-        Array.Fill(costs, int.MaxValue);
         queue.Enqueue(n, n);
         costs[n] = n;
 
@@ -22,7 +18,7 @@ public class Solution
             if (curr == m)
                 return currCost;
 
-            if (costs[curr] < currCost)
+            if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
                 continue;
 
             for (int i = 0, scale = 1; i < digits; i++, scale *= 10)
@@ -42,9 +38,12 @@ public class Solution
 
         bool TryEnqueue(int next, int currCost)
         {
+            if (isPrime[next])
+                return false;
+
             var nextCost = next + currCost;
 
-            if (isPrime[next] || costs[next] <= nextCost)
+            if (costs.GetValueOrDefault(next, int.MaxValue) <= nextCost)
                 return false;
 
             queue.Enqueue(next, nextCost);
@@ -55,6 +54,7 @@ public class Solution
 
     static BitArray InitPrimes()
     {
+        const int Max = 10_000;
         var arr = new BitArray(Max);
         arr.SetAll(true);
         arr[0] = false;
