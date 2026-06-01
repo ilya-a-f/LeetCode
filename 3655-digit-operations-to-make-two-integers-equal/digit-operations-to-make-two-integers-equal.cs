@@ -9,35 +9,38 @@ public class Solution
         if (isPrime[n] || isPrime[m])
             return -1;
 
+        var digits = (int)Math.Log10(n) + 1;
+        Span<char> buffer = stackalloc char[digits];
         var queue = new PriorityQueue<int, int>();
         var costs = new Dictionary<int, int>();
         TryEnqueue(n, n);
 
         while (queue.TryDequeue(out var curr, out var currCost))
         {
-            //Console.WriteLine($"curr={curr} currCost={currCost}");
-
             if (curr == m)
                 return currCost;
 
-            var str = curr.ToString().ToCharArray();
 
-            for (var i = 0; i < str.Length; i++)
+            curr.TryFormat(buffer, out var count);
+
+            for (var i = 0; i < count; i++)
             {
-                var digit = str[i];
+                var digit = buffer[i];
 
                 if (digit != '9')
                 {
-                    str[i] = (char)(str[i] + 1);
-                    TryEnqueue(int.Parse(str), currCost + int.Parse(str));
-                    str[i] = digit;
+                    buffer[i] = (char)(buffer[i] + 1);
+                    var next = int.Parse(buffer[..count]);
+                    TryEnqueue(next, currCost + next);
+                    buffer[i] = digit;
                 }
 
                 if (digit != '0')
                 {
-                    str[i] = (char)(str[i] - 1);
-                    TryEnqueue(int.Parse(str), currCost + int.Parse(str));
-                    str[i] = digit;
+                    buffer[i] = (char)(buffer[i] - 1);
+                    var next = int.Parse(buffer[..count]);
+                    TryEnqueue(next, currCost + next);
+                    buffer[i] = digit;
                 }
             }
         }
