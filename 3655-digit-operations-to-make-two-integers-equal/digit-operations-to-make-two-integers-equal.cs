@@ -1,7 +1,7 @@
 public class Solution
 {
-    const int Max = 10_000;
-    static readonly BitArray isPrime = InitPrimes(Max);
+    const int Limit = 10_000;
+    static readonly BitArray isPrime = InitPrimes(Limit);
 
     public int MinOperations(int n, int m)
     {
@@ -22,18 +22,19 @@ public class Solution
             if (minCosts.GetValueOrDefault(curr, int.MaxValue) < currCost)
                 continue;
 
-            var (digitPos, digitWeight) = (digitCount, 1);
+            var placeValue = 1;
+            var remaining = digitCount;
 
-            for (; digitPos --> 0; digitWeight *= 10)
+            for (; remaining --> 0; placeValue *= 10)
             {
-                var digitValue = curr / digitWeight % 10;
-                var wouldCreateLeadingZero = digitPos == 0 && digitValue == 1;
+                var digit = curr / placeValue % 10;
+                var wouldCreateLeadingZero = remaining == 0 && digit == 1;
 
-                if (digitValue != 0 && !wouldCreateLeadingZero)
-                    TryEnqueue(curr - digitWeight, currCost);
+                if (digit != 0 && !wouldCreateLeadingZero)
+                    TryEnqueue(curr - placeValue, currCost);
 
-                if (digitValue != 9)
-                    TryEnqueue(curr + digitWeight, currCost);
+                if (digit != 9)
+                    TryEnqueue(curr + placeValue, currCost);
             }
         }
 
@@ -55,19 +56,19 @@ public class Solution
         }
     }
 
-    static BitArray InitPrimes(int max)
+    static BitArray InitPrimes(int limit)
     {
-        var sieve = new BitArray(max);
+        var sieve = new BitArray(limit);
         sieve.SetAll(true);
         sieve[0] = false;
         sieve[1] = false;
 
-        for (var i = 2; i * i < max; i++)
+        for (var i = 2; i * i < limit; i++)
         {
             if (!sieve[i])
                 continue;
 
-            for (var j = i * i; j < max; j += i)
+            for (var j = i * i; j < limit; j += i)
                 sieve[j] = false;
         }
 
