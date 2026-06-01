@@ -24,9 +24,9 @@ public class Solution
             for (int i = 0, scale = 1; i < digits; i++, scale *= 10)
             {
                 var digit = curr / scale % 10;
-                var noLeadingZero = digit == 1 && i == digits - 1;
+                var allowLeadingZero = digit == 1 && i == digits - 1;
 
-                if (digit != 0 && !noLeadingZero)
+                if (digit != 0 && !allowLeadingZero)
                     TryEnqueue(curr - scale, currCost);
 
                 if (digit != 9)
