@@ -10,16 +10,16 @@ public class Solution
 
         var digitCount = (int)Math.Log10(n) + 1;
         var queue = new PriorityQueue<int, int>();
-        var costs = new Dictionary<int, int>();
+        var minCosts = new Dictionary<int, int>();
         queue.Enqueue(n, n);
-        costs[n] = n;
+        minCosts[n] = n;
 
         while (queue.TryDequeue(out var curr, out var currCost))
         {
             if (curr == m)
                 return currCost;
 
-            if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
+            if (minCosts.GetValueOrDefault(curr, int.MaxValue) < currCost)
                 continue;
 
             var (digitPos, digitWeight) = (digitCount, 1);
@@ -46,11 +46,11 @@ public class Solution
 
             var nextCost = currCost + next;
 
-            if (costs.GetValueOrDefault(next, int.MaxValue) <= nextCost)
+            if (minCosts.GetValueOrDefault(next, int.MaxValue) <= nextCost)
                 return false;
 
             queue.Enqueue(next, nextCost);
-            costs[next] = nextCost;
+            minCosts[next] = nextCost;
             return true;
         }
     }
