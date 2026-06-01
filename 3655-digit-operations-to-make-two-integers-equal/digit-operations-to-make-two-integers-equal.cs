@@ -28,21 +28,21 @@ public class Solution
                 var wouldCreateLeadingZero = i == digitCount - 1 && digit == 1;
 
                 if (digit != 0 && !wouldCreateLeadingZero)
-                    TryEnqueue(curr - placeValue, currCost);
+                    TryEnqueue(currCost, curr - placeValue);
 
                 if (digit != 9)
-                    TryEnqueue(curr + placeValue, currCost);
+                    TryEnqueue(currCost, curr + placeValue);
             }
         }
 
         return -1;
 
-        bool TryEnqueue(int next, int cost)
+        bool TryEnqueue(int costSoFar, int next)
         {
             if (isPrime[next])
                 return false;
 
-            var nextCost = next + cost;
+            var nextCost = costSoFar + next;
 
             if (minCosts.GetValueOrDefault(next, int.MaxValue) <= nextCost)
                 return false;
