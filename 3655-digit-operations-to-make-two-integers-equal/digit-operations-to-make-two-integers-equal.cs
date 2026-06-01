@@ -4,6 +4,9 @@ public class Solution
 
     static BitArray isPrime = new BitArray(SieveLimit);
 
+    // Pre-allocate a fixed-size cost array to avoid per-call heap allocation and GC pressure
+    static int[] minCostTo = new int[SieveLimit];
+
     static Solution() => BuildPrimeSieve(SieveLimit);
 
     public int MinOperations(int n, int m)
@@ -12,7 +15,10 @@ public class Solution
             return -1;
 
         var minHeap = new PriorityQueue<int, int>();
-        var minCostTo = new Dictionary<int, int>();
+
+        // O(SieveLimit) fill is SIMD-optimized by the runtime and avoids per-key hashing
+        Array.Fill(minCostTo, int.MaxValue);
+
         var digitCount = (int)Math.Log10(n) + 1;
         minHeap.Enqueue(n, n);
         minCostTo[n] = n;
@@ -22,7 +28,8 @@ public class Solution
             if (currNum == m)
                 return currCost;
 
-            if (minCostTo.GetValueOrDefault(currNum, int.MaxValue) < currCost)
+            // Direct O(1) array index replaces dictionary GetValueOrDefault (no hashing)
+            if (minCostTo[currNum] < currCost)
                 continue;
 
             var placeValue = 1;
@@ -52,7 +59,8 @@ public class Solution
 
             var nextCost = currCost + nextNum;
 
-            if (minCostTo.GetValueOrDefault(nextNum, int.MaxValue) <= nextCost)
+            // Direct array index: no hash lookup, no boxing, guaranteed cache-line locality
+            if (minCostTo[nextNum] <= nextCost)
                 return false;
 
             minHeap.Enqueue(nextNum, nextCost);
