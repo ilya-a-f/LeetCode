@@ -8,13 +8,13 @@ public class Solution
         if (isPrime[n] || isPrime[m])
             return -1;
 
-        var digitCount = (int)Math.Log10(n) + 1;
-        var queue = new PriorityQueue<int, int>();
+        var priorityQueue = new PriorityQueue<int, int>();
         var minCosts = new Dictionary<int, int>();
-        queue.Enqueue(n, n);
+        var digitCount = (int)Math.Log10(n) + 1;
+        priorityQueue.Enqueue(n, n);
         minCosts[n] = n;
 
-        while (queue.TryDequeue(out var curr, out var currCost))
+        while (priorityQueue.TryDequeue(out var curr, out var currCost))
         {
             if (curr == m)
                 return currCost;
@@ -47,7 +47,7 @@ public class Solution
             if (minCosts.GetValueOrDefault(next, int.MaxValue) <= nextCost)
                 return false;
 
-            queue.Enqueue(next, nextCost);
+            priorityQueue.Enqueue(next, nextCost);
             minCosts[next] = nextCost;
             return true;
         }
