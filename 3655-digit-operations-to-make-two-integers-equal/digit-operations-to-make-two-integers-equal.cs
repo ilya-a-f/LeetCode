@@ -31,28 +31,24 @@ public class Solution
                 var digit = curr / scale % 10;
 
                 if (digit != 0 && !(digit == 1 && i == digits - 1))
-                {
-                    var next = curr - scale * digit + scale * (digit - 1);
-                    TryEnqueue(next, currCost + next);
-                }
+                    TryEnqueue(curr - scale, currCost);
 
                 if (digit != 9)
-                {
-                    var next = curr - scale * digit + scale * (digit + 1);
-                    TryEnqueue(next, currCost + next);
-                }
+                    TryEnqueue(curr + scale, currCost);
             }
         }
 
         return -1;
 
-        bool TryEnqueue(int num, int cost)
+        bool TryEnqueue(int next, int currCost)
         {
-            if (isPrime[num] || costs[num] <= cost)
+            var nextCost = next + currCost;
+
+            if (isPrime[next] || costs[next] <= nextCost)
                 return false;
 
-            queue.Enqueue(num, cost);
-            costs[num] = cost;
+            queue.Enqueue(next, nextCost);
+            costs[next] = nextCost;
             return true;
         }
     }
