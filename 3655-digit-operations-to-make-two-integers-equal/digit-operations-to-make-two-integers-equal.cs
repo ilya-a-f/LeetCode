@@ -14,26 +14,27 @@ public class Solution
         priorityQueue.Enqueue(n, n);
         minCosts[n] = n;
 
-        while (priorityQueue.TryDequeue(out var curr, out var currCost))
+        while (priorityQueue.TryDequeue(out var currNum, out var currCost))
         {
-            if (curr == m)
+            if (currNum == m)
                 return currCost;
 
-            if (minCosts.GetValueOrDefault(curr, int.MaxValue) < currCost)
+            if (minCosts.GetValueOrDefault(currNum, int.MaxValue) < currCost)
                 continue;
 
             var placeValue = 1;
 
-            for (var pos = 0; pos < digitCount; pos++)
+            for (var digitPos = 0; digitPos < digitCount; digitPos++)
             {
-                var digit = curr / placeValue % 10;
-                var wouldCreateLeadingZero = pos == digitCount - 1 && digit == 1;
+                var digit = currNum / placeValue % 10;
+                var wouldCreateLeadingZero = digit == 1
+                    && digitPos == digitCount - 1;
 
                 if (digit != 0 && !wouldCreateLeadingZero)
-                    TryEnqueue(currCost, curr - placeValue);
+                    TryEnqueue(currCost, currNum - placeValue);
 
                 if (digit != 9)
-                    TryEnqueue(currCost, curr + placeValue);
+                    TryEnqueue(currCost, currNum + placeValue);
 
                 placeValue *= 10;
             }
@@ -41,18 +42,18 @@ public class Solution
 
         return -1;
 
-        bool TryEnqueue(int costSoFar, int next)
+        bool TryEnqueue(int costSoFar, int nextNum)
         {
-            if (isPrime[next])
+            if (isPrime[nextNum])
                 return false;
 
-            var nextCost = costSoFar + next;
+            var nextCost = costSoFar + nextNum;
 
-            if (minCosts.GetValueOrDefault(next, int.MaxValue) <= nextCost)
+            if (minCosts.GetValueOrDefault(nextNum, int.MaxValue) <= nextCost)
                 return false;
 
-            priorityQueue.Enqueue(next, nextCost);
-            minCosts[next] = nextCost;
+            priorityQueue.Enqueue(nextNum, nextCost);
+            minCosts[nextNum] = nextCost;
             return true;
         }
     }
