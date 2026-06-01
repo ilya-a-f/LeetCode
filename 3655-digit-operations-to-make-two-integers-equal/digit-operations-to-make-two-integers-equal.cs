@@ -1,7 +1,10 @@
 public class Solution
 {
     const int SieveLimit = 10_000;
-    static readonly BitArray isPrime = BuildPrimeSieve(SieveLimit);
+
+    static BitArray isPrime = new BitArray(SieveLimit);
+
+    static Solution() => BuildPrimeSieve(SieveLimit);
 
     public int MinOperations(int n, int m)
     {
@@ -58,9 +61,8 @@ public class Solution
         }
     }
 
-    static BitArray BuildPrimeSieve(int limit)
+    static void BuildPrimeSieve(int limit)
     {
-        var isPrime = new BitArray(limit);
         isPrime.SetAll(true);
         isPrime[0] = false;
         isPrime[1] = false;
@@ -74,7 +76,5 @@ public class Solution
             for (; composite < limit; composite += prime)
                 isPrime[composite] = false;
         }
-
-        return isPrime;
     }
 }
