@@ -20,6 +20,8 @@ public class Solution
             if (curr == m)
                 return currCost;
 
+            if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
+                continue;
 
             curr.TryFormat(buffer, out var count);
 
