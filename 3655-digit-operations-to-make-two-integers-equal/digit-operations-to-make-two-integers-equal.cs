@@ -9,17 +9,17 @@ public class Solution
             return -1;
 
         var priorityQueue = new PriorityQueue<int, int>();
-        var minCosts = new Dictionary<int, int>();
+        var bestCosts = new Dictionary<int, int>();
         var digitCount = (int)Math.Log10(n) + 1;
         priorityQueue.Enqueue(n, n);
-        minCosts[n] = n;
+        bestCosts[n] = n;
 
         while (priorityQueue.TryDequeue(out var currNum, out var currCost))
         {
             if (currNum == m)
                 return currCost;
 
-            if (minCosts.GetValueOrDefault(currNum, int.MaxValue) < currCost)
+            if (bestCosts.GetValueOrDefault(currNum, int.MaxValue) < currCost)
                 continue;
 
             var placeValue = 1;
@@ -42,18 +42,18 @@ public class Solution
 
         return -1;
 
-        bool TryEnqueue(int costSoFar, int nextNum)
+        bool TryEnqueue(int currentCost, int nextNum)
         {
             if (isPrime[nextNum])
                 return false;
 
-            var nextCost = costSoFar + nextNum;
+            var nextCost = currentCost + nextNum;
 
-            if (minCosts.GetValueOrDefault(nextNum, int.MaxValue) <= nextCost)
+            if (bestCosts.GetValueOrDefault(nextNum, int.MaxValue) <= nextCost)
                 return false;
 
             priorityQueue.Enqueue(nextNum, nextCost);
-            minCosts[nextNum] = nextCost;
+            bestCosts[nextNum] = nextCost;
             return true;
         }
     }
