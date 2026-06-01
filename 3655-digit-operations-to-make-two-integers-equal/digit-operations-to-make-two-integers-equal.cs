@@ -22,16 +22,18 @@ public class Solution
             if (costs.GetValueOrDefault(curr, int.MaxValue) < currCost)
                 continue;
 
-            for (int scale = 1, pos = digits; pos --> 0; scale *= 10)
+            var (digitIndex, digitWeight) = (digits, 1);
+
+            for (; digitIndex --> 0; digitWeight *= 10)
             {
-                var digit = curr / scale % 10;
-                var wouldCreateLeadingZero = pos == 0 && digit == 1;
+                var digitValue = curr / digitWeight % 10;
+                var wouldCreateLeadingZero = digitIndex == 0 && digitValue == 1;
 
-                if (digit != 0 && !wouldCreateLeadingZero)
-                    TryEnqueue(curr - scale, currCost);
+                if (digitValue != 0 && !wouldCreateLeadingZero)
+                    TryEnqueue(curr - digitWeight, currCost);
 
-                if (digit != 9)
-                    TryEnqueue(curr + scale, currCost);
+                if (digitValue != 9)
+                    TryEnqueue(curr + digitWeight, currCost);
             }
         }
 
