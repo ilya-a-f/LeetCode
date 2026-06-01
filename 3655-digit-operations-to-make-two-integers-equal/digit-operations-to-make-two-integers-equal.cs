@@ -1,7 +1,7 @@
 public class Solution
 {
     const int Limit = 10_000;
-    static readonly BitArray isPrime = InitPrimes(Limit);
+    static readonly BitArray isPrime = BuildPrimeSieve(Limit);
 
     public int MinOperations(int n, int m)
     {
@@ -9,17 +9,17 @@ public class Solution
             return -1;
 
         var priorityQueue = new PriorityQueue<int, int>();
-        var bestCostTo = new Dictionary<int, int>();
+        var minCostTo = new Dictionary<int, int>();
         var digitCount = (int)Math.Log10(n) + 1;
         priorityQueue.Enqueue(n, n);
-        bestCostTo[n] = n;
+        minCostTo[n] = n;
 
         while (priorityQueue.TryDequeue(out var currNum, out var currCost))
         {
             if (currNum == m)
                 return currCost;
 
-            if (bestCostTo.GetValueOrDefault(currNum, int.MaxValue) < currCost)
+            if (minCostTo.GetValueOrDefault(currNum, int.MaxValue) < currCost)
                 continue;
 
             var placeValue = 1;
@@ -49,16 +49,16 @@ public class Solution
 
             var nextCost = currCost + nextNum;
 
-            if (bestCostTo.GetValueOrDefault(nextNum, int.MaxValue) <= nextCost)
+            if (minCostTo.GetValueOrDefault(nextNum, int.MaxValue) <= nextCost)
                 return false;
 
             priorityQueue.Enqueue(nextNum, nextCost);
-            bestCostTo[nextNum] = nextCost;
+            minCostTo[nextNum] = nextCost;
             return true;
         }
     }
 
-    static BitArray InitPrimes(int limit)
+    static BitArray BuildPrimeSieve(int limit)
     {
         var sieve = new BitArray(limit);
         sieve.SetAll(true);
