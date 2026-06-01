@@ -29,8 +29,9 @@ public class Solution
             {
                 var scale = (int)Math.Pow(10, i);
                 var digit = curr / scale % 10;
+                var noLeadingZero = digit == 1 && i == digits - 1;
 
-                if (digit != 0)
+                if (digit != 0 && !noLeadingZero)
                     TryEnqueue(curr - scale, currCost);
 
                 if (digit != 9)
@@ -42,10 +43,9 @@ public class Solution
 
         bool TryEnqueue(int next, int currCost)
         {
-            var haveLeadingZero = (int)Math.Log10(next) + 1 != digits;
             var nextCost = next + currCost;
 
-            if (haveLeadingZero || isPrime[next] || costs[next] <= nextCost)
+            if (isPrime[next] || costs[next] <= nextCost)
                 return false;
 
             queue.Enqueue(next, nextCost);
