@@ -65,12 +65,13 @@ public class Solution
         sieve[0] = false;
         sieve[1] = false;
 
-        for (var num = 2; num * num < limit; num++)
+        for (var prime = 2; prime * prime < limit; prime++)
         {
-            if (!sieve[num])
+            if (!sieve[prime])
                 continue;
 
-            for (var composite = num * num; composite < limit; composite += num)
+            var composite = prime * prime;
+            for (; composite < limit; composite += prime)
                 sieve[composite] = false;
         }
 
