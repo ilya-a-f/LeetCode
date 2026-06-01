@@ -8,13 +8,13 @@ public class Solution
         if (isPrime[n] || isPrime[m])
             return -1;
 
-        var priorityQueue = new PriorityQueue<int, int>();
+        var minHeap = new PriorityQueue<int, int>();
         var minCostTo = new Dictionary<int, int>();
         var digitCount = (int)Math.Log10(n) + 1;
-        priorityQueue.Enqueue(n, n);
+        minHeap.Enqueue(n, n);
         minCostTo[n] = n;
 
-        while (priorityQueue.TryDequeue(out var currNum, out var currCost))
+        while (minHeap.TryDequeue(out var currNum, out var currCost))
         {
             if (currNum == m)
                 return currCost;
@@ -52,7 +52,7 @@ public class Solution
             if (minCostTo.GetValueOrDefault(nextNum, int.MaxValue) <= nextCost)
                 return false;
 
-            priorityQueue.Enqueue(nextNum, nextCost);
+            minHeap.Enqueue(nextNum, nextCost);
             minCostTo[nextNum] = nextCost;
             return true;
         }
@@ -60,21 +60,21 @@ public class Solution
 
     static BitArray BuildPrimeSieve(int limit)
     {
-        var sieve = new BitArray(limit);
-        sieve.SetAll(true);
-        sieve[0] = false;
-        sieve[1] = false;
+        var isPrime = new BitArray(limit);
+        isPrime.SetAll(true);
+        isPrime[0] = false;
+        isPrime[1] = false;
 
         for (var prime = 2; prime * prime < limit; prime++)
         {
-            if (!sieve[prime])
+            if (!isPrime[prime])
                 continue;
 
             var composite = prime * prime;
             for (; composite < limit; composite += prime)
-                sieve[composite] = false;
+                isPrime[composite] = false;
         }
 
-        return sieve;
+        return isPrime;
     }
 }
