@@ -25,9 +25,8 @@ public class Solution
             if (costs[curr] < currCost)
                 continue;
 
-            for (var i = 0; i < digits; i++)
+            for (int i = 0, scale = 1; i < digits; i++, scale *= 10)
             {
-                var scale = (int)Math.Pow(10, i);
                 var digit = curr / scale % 10;
                 var noLeadingZero = digit == 1 && i == digits - 1;
 
