@@ -42,7 +42,7 @@ public class Solution
             if (isPrime[next])
                 return false;
 
-            var nextCost = cost + next;
+            var nextCost = next + cost;
 
             if (minCosts.GetValueOrDefault(next, int.MaxValue) <= nextCost)
                 return false;
