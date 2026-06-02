@@ -8,6 +8,7 @@ public class Solution
         var queue = new PriorityQueue<(int, int), int>();
         var costs = BuildCostsMatrix(n, discounts);
         var adj = BuildAdjacencyArr(n, highways);
+
         queue.Enqueue((0, discounts), 0);
         costs[0, discounts] = 0;
 
