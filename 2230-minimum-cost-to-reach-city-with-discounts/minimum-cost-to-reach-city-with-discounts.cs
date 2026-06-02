@@ -1,12 +1,14 @@
+using System.Runtime.InteropServices;
+
 public class Solution
 {
     public int MinimumCost(int n, int[][] highways, int discounts)
     {
-        discounts = Math.Min(highways.Length, discounts);
-        discounts = Math.Min(n, discounts);
+        discounts = Math.Min(discounts, highways.Length);
+        discounts = Math.Min(discounts, n - 1);
 
         var queue = new PriorityQueue<(int, int), int>();
-        var costs = BuildCostsMatrix(n, discounts);
+        var costs = BuildCostsMatrix2(n, discounts);
         var adj = BuildAdjacencyArr(n, highways);
         queue.Enqueue((0, discounts), 0);
         costs[0, discounts] = 0;
@@ -70,5 +72,16 @@ public class Solution
 
             return costs;
         }
+
+        static int[,] BuildCostsMatrix2(int n, int discounts)
+        {
+            var costs = new int[n, discounts + 1];
+            // Treat the contiguous 2D backing store as a flat span for a
+            // single SIMD-accelerated fill instead of a double nested loop.
+            MemoryMarshal.CreateSpan(ref costs[0, 0], n * (discounts + 1))
+                         .Fill(int.MaxValue);
+            return costs;
+        }
+
     }
 }
