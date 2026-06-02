@@ -4,16 +4,16 @@ public class Solution
     {
         var queue = new PriorityQueue<(int City, int Discounts), int>();
         var adj = BuildAdjacencyArr();
-        var costs = new int[n][];
+        var costs = new int[n, discounts + 1];
 
         for (var i = 0; i < n; i++)
+        for (var d = 0; d <= discounts; d++)
         {
-            costs[i] = new int[discounts + 1];
-            Array.Fill(costs[i], int.MaxValue);
+            costs[i, d] = int.MaxValue;
         }
 
         queue.Enqueue((0, discounts), 0);
-        costs[0][discounts] = 0;
+        costs[0, discounts] = 0;
 
         while (queue.TryDequeue(out var curr, out var currCost))
         {
@@ -22,7 +22,7 @@ public class Solution
             if (currCity == n - 1)
                 return currCost;
 
-            if (costs[currCity][currDiscounts] < currCost)
+            if (costs[currCity, currDiscounts] < currCost)
                 continue;
 
             foreach (var (nextCity, toll) in adj[currCity])
@@ -39,9 +39,9 @@ public class Solution
             if (nextDiscounts < 0)
                 return;
 
-            if (costs[nextCity][nextDiscounts] > nextCost)
+            if (costs[nextCity, nextDiscounts] > nextCost)
             {
-                costs[nextCity][nextDiscounts] = nextCost;
+                costs[nextCity, nextDiscounts] = nextCost;
                 queue.Enqueue((nextCity, nextDiscounts), nextCost);
             }
         }
