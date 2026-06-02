@@ -2,9 +2,8 @@ public class Solution
 {
     public int MinimumCost(int n, int[][] highways, int discounts)
     {
+        var queue = new PriorityQueue<(int City, int Discounts), int>();
         var adj = BuildAdjacencyArr();
-        var queue = new PriorityQueue<(int, int), int>();
-        queue.Enqueue((0, discounts), 0);
         var costs = new int[n][];
 
         for (var i = 0; i < n; i++)
@@ -13,6 +12,7 @@ public class Solution
             Array.Fill(costs[i], int.MaxValue);
         }
 
+        queue.Enqueue((0, discounts), 0);
         costs[0][discounts] = 0;
 
         while (queue.TryDequeue(out var curr, out var currCost))
@@ -24,7 +24,7 @@ public class Solution
 
             if (costs[currCity][currDiscounts] < currCost)
                 continue;
-            
+
             foreach (var (nextCity, toll) in adj[currCity])
             {
                 TryEnqueue(nextCity, currDiscounts, currCost + toll);
@@ -34,15 +34,15 @@ public class Solution
 
         return -1;
 
-        void TryEnqueue(int nextCity, int discounts, int nextCost)
+        void TryEnqueue(int nextCity, int nextDiscounts, int nextCost)
         {
-            if (discounts < 0)
+            if (nextDiscounts < 0)
                 return;
 
-            if (costs[nextCity][discounts] > nextCost)
+            if (costs[nextCity][nextDiscounts] > nextCost)
             {
-                costs[nextCity][discounts] = nextCost;
-                queue.Enqueue((nextCity, discounts), nextCost);
+                costs[nextCity][nextDiscounts] = nextCost;
+                queue.Enqueue((nextCity, nextDiscounts), nextCost);
             }
         }
 
@@ -52,7 +52,7 @@ public class Solution
 
             for (var i = 0; i < n; i++)
                 arr[i] = new();
-            
+
             foreach (var highway in highways)
             {
                 var city1 = highway[0];
