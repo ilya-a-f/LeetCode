@@ -19,8 +19,8 @@ public class Solution
         {
             var (currCity, currDiscounts) = curr;
 
-            //if (currCity == n - 1)
-              //  return currCost;
+            if (currCity == n - 1)
+                return currCost;
 
             if (costs[currCity][currDiscounts] < currCost)
                 continue;
