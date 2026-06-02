@@ -9,7 +9,9 @@ public class Solution
         var costs = BuildCostsMatrix(n, discounts);
         var adj = BuildAdjacencyArr(n, highways);
         queue.Enqueue((0, discounts), 0);
-        costs[0, discounts] = 0;
+
+        for (var d = 0; d < discounts; d++)
+            costs[0, d] = 0;
 
         while (queue.TryDequeue(out var curr, out var currCost))
         {
