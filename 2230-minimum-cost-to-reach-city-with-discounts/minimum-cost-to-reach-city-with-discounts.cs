@@ -2,7 +2,9 @@ public class Solution
 {
     public int MinimumCost(int n, int[][] highways, int discounts)
     {
-        // (City, Discounts), Cost
+        discounts = Math.Min(highways.Length, discounts);
+        discounts = Math.Min(n, discounts);
+
         var queue = new PriorityQueue<(int, int), int>();
         var costs = BuildCostsMatrix(n, discounts);
         var adj = BuildAdjacencyArr(n, highways);
