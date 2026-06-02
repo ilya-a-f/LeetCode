@@ -32,8 +32,7 @@ public class Solution
             }
         }
 
-        var result = costs[n - 1].Min();
-        return result != int.MaxValue ? result : -1;
+        return -1;
 
         void TryEnqueue(int nextCity, int discounts, int nextCost)
         {
