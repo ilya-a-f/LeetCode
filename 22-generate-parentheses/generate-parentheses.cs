@@ -4,10 +4,10 @@ public class Solution
     {
         var buffer = new char[n * 2];
         var result = new List<string>();
-        Generate(index: 0, opened: 0, closed: 0);
+        Generate(index: 0, open: 0, close: 0);
         return result;
 
-        void Generate(int index, int opened, int closed)
+        void Generate(int index, int open, int close)
         {
             if (index == buffer.Length)
             {
@@ -15,16 +15,16 @@ public class Solution
                 return;
             }
 
-            if (opened < n)
+            if (open < n)
             {
                 buffer[index] = '(';
-                Generate(index + 1, opened + 1, closed);
+                Generate(index + 1, open + 1, close);
             }
 
-            if (opened - closed > 0)
+            if (open - close > 0)
             {
                 buffer[index] = ')';
-                Generate(index + 1, opened, closed + 1);
+                Generate(index + 1, open, close + 1);
             }
         }
     }
