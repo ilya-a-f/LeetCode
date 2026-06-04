@@ -2,31 +2,29 @@ public class Solution
 {
     public IList<string> GenerateParenthesis(int n)
     {
-        var result = new List<string>();
         var buffer = new char[n * 2];
-        Generate(index: 0, balance: 0);
+        var result = new List<string>();
+        Generate(index: 0, opened: 0, closed: 0);
         return result;
 
-        void Generate(int index, int balance)
+        void Generate(int index, int opened, int closed)
         {
             if (index == buffer.Length)
             {
-                if (balance == 0)
-                    result.Add(new string(buffer));
-
+                result.Add(new string(buffer));
                 return;
             }
 
-            if (balance < n)
+            if (opened < n)
             {
                 buffer[index] = '(';
-                Generate(index + 1, balance + 1);
+                Generate(index + 1, opened + 1, closed);
             }
 
-            if (balance > 0)
+            if (opened - closed > 0)
             {
                 buffer[index] = ')';
-                Generate(index + 1, balance - 1);
+                Generate(index + 1, opened, closed + 1);
             }
         }
     }
