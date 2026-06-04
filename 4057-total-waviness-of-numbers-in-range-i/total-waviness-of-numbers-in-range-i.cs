@@ -11,9 +11,6 @@ public class Solution
 
         int GetWaviness(int num)
         {
-            if (num < 100)
-                return 0;
-
             var waviness = 0;
 
             (num, var digit1) = int.DivRem(num, 10);
