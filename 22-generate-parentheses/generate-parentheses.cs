@@ -21,7 +21,7 @@ public class Solution
                 Generate(index + 1, open + 1, close);
             }
 
-            if (open - close > 0)
+            if (open > close)
             {
                 buffer[index] = ')';
                 Generate(index + 1, open, close + 1);
