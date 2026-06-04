@@ -9,22 +9,25 @@ public class Solution
 
         void Generate(int index, int balance)
         {
-            if (balance < 0)
-                return;
-
-            if (index == buffer.Length && balance == 0)
+            if (index == buffer.Length)
             {
-                var str = new string(buffer);
-                result.Add(str);
+                if (balance == 0)
+                    result.Add(new string(buffer));
+
+                return;
             }
 
-            if (index == buffer.Length)
-                return;
+            if (balance < n)
+            {
+                buffer[index] = '(';
+                Generate(index + 1, balance + 1);
+            }
 
-            buffer[index] = '(';
-            Generate(index + 1, balance + 1);
-            buffer[index] = ')';
-            Generate(index + 1, balance - 1);
+            if (balance > 0)
+            {
+                buffer[index] = ')';
+                Generate(index + 1, balance - 1);
+            }
         }
     }
 }
