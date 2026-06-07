@@ -15,16 +15,16 @@ public class Solution
 
             if (s[i] == '1')
             {
-                if (op1 != long.MinValue)
+                //if (op1 != long.MinValue)
                 {
                     op1 = Math.Max(op0, nums[i] + op1);
                     op0 = op0 + nums[i];
                 }
-                else
-                {
-                    op1 = op0;
-                    op0 += nums[i];
-                }
+                //else
+                //{
+                    //op1 = op0;
+                  //  op0 += nums[i];
+                //}
             }
 
             //Console.WriteLine($"i={i} op0={op0} op1={op1}");
