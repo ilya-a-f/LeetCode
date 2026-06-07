@@ -2,8 +2,11 @@ public class Solution
 {
     public long MaxTotal(int[] nums, string s)
     {
+        // DP state:
+        // dp0 - the max total value so far without a token moving left
+        // dp1 - the max total value so far with a token moving left
         var dp0 = 0L;
-        var dp1 = long.MinValue;
+        var dp1 = long.MinValue; // special value for "impossible"
 
         for (var i = nums.Length - 1; i >= 0; i--)
         {
@@ -12,8 +15,7 @@ public class Solution
                 dp0 = Math.Max(dp0, dp1 + nums[i]);
                 dp1 = long.MinValue;
             }
-
-            if (s[i] == '1')
+            else // s[i] == '1'
             {
                 dp1 = Math.Max(dp0, dp1 + nums[i]);
                 dp0 = dp0 + nums[i];
