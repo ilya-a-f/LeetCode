@@ -9,11 +9,8 @@ public class Solution
         {
             if (s[i] == '0')
             {
-                if (op1 != long.MinValue)
-                {
-                    op0 = Math.Max(op0, nums[i] + op1);
-                    op1 = long.MinValue;
-                }
+                op0 = Math.Max(op0, nums[i] + op1);
+                op1 = long.MinValue;
             }
 
             if (s[i] == '1')
