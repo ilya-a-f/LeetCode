@@ -3,26 +3,26 @@ public class Solution
     public long MaxTotal(int[] nums, string s)
     {
         var op0 = 0L;
-        var op1 = null as long?;
+        var op1 = 0L;
+        var pendingToken = false;
 
         for (var i = nums.Length - 1; i >= 0; i--)
         {
             if (s[i] == '0')
             {
-                op0 = Max(op0, nums[i] + op1);
-                op1 = null;
+                op0 = pendingToken ? Math.Max(op0, op1 + nums[i]) : op0;
+                pendingToken = false;
+                op1 = 0L;
             }
 
             if (s[i] == '1')
             {
-                op1 = Max(op0, nums[i] + op1);
+                op1 = pendingToken ? Math.Max(op0, nums[i] + op1) : op0;
+                pendingToken = true;
                 op0 = op0 + nums[i];
             }
         }
 
         return op0;
-
-        long Max(long a, long? b) => 
-            b == null ? a : Math.Max(a, b.Value);
     }
 }
