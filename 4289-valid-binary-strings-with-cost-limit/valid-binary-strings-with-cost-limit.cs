@@ -4,10 +4,10 @@ public class Solution
     {
         var buffer = new char[n];
         var result = new List<string>();
-        Generate(index: 0, cost: 0, prevOne: false);
+        Generate(index: 0, cost: 0);
         return result;
 
-        void Generate(int index, int cost, bool prevOne)
+        void Generate(int index, int cost)
         {
             if (cost > k)
                 return;
@@ -19,12 +19,12 @@ public class Solution
             }
 
             buffer[index] = '0';
-            Generate(index + 1, cost, prevOne: false);
+            Generate(index + 1, cost);
 
-            if (!prevOne)
+            if (index == 0 || buffer[index - 1] == '0')
             {
                 buffer[index] = '1';
-                Generate(index + 1, cost + index, prevOne: true);
+                Generate(index + 1, cost + index);
             }
         }
     }
