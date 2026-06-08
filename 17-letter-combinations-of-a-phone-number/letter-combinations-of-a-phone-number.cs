@@ -1,7 +1,9 @@
 public class Solution
 {
-    static readonly Dictionary<char, string> Map = new()
+    static readonly Dictionary<char, string> mappings = new()
     {
+        ['0'] = " ",
+        ['1'] = "1",
         ['2'] = "abc",
         ['3'] = "def",
         ['4'] = "ghi",
@@ -28,9 +30,10 @@ public class Solution
                 return;
             }
 
-            var digit = digits[index];
+            if (!mappings.TryGetValue(digits[index], out var mapping))
+                throw new Exception("Invalid input");
 
-            foreach (var letter in Map[digit])
+            foreach (var letter in mapping)
             {
                 buffer[index] = letter;
                 Generate(index + 1);
