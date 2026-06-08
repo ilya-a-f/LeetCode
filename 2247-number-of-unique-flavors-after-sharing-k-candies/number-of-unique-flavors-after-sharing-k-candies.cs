@@ -13,16 +13,13 @@ public class Solution
         for (var i = 0; i < candies.Length; i++)
         {
             if (--dict[candies[i]] == 0)
-                dict.Remove(candies[i]);
+                count -= 1;
 
-            if (i - k >= 0)
-            {
-                var c = candies[i - k];
-                dict[c] = dict.GetValueOrDefault(c) + 1;
-            }
+            if (i - k >= 0 && dict[candies[i - k]]++ == 0)
+                count += 1;
 
-            if (i + 1 >= k)
-                result = Math.Max(result, dict.Count);
+            if (i + 1 >= k && result < count)
+                result = count;
         }
 
         return result;
