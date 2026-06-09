@@ -23,9 +23,9 @@ public class Solution
 
         void RotationMerge(Comparison comparison, Span<int> span)
         {
-            var left = SkipWhile(comparison, span, 0, true);
-            var mid = SkipWhile(comparison, span, left + 1, false);
-            var right = SkipWhile(comparison, span, mid + 1, true);
+            var left = Skip(whileResultIs: true, comparison, span, start: 0);
+            var mid = Skip(whileResultIs: false, comparison, span, left + 1);
+            var right = Skip(whileResultIs: true, comparison, span, mid + 1);
 
             mid = left + right - mid;
             span[left..right].Reverse();
@@ -33,17 +33,17 @@ public class Solution
             span[left..mid].Reverse();
         }
 
-        int SkipWhile(Comparison comparison, Span<int> span, int start, bool condition)
+        int Skip(bool whileResultIs, Comparison comparison, Span<int> span, int start)
         {
             for (var index = start; index < span.Length; index++)
             {
-                var result = comparison switch
+                var comparisonResult = comparison switch
                 {
                     Comparison.LessThenPivot => span[index] < pivot,
                     Comparison.LessOrEqualPivot => span[index] <= pivot,
                 };
 
-                if (result != condition)
+                if (comparisonResult != whileResultIs)
                     return index;
             }
 
