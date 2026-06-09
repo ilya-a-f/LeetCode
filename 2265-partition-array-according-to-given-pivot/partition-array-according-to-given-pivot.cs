@@ -25,8 +25,10 @@ public class Solution
     {
         var left = Find(span, pivot, comparison, 0, expected: false);
         if (left == span.Length) return;
+
         var mid = Find(span, pivot, comparison, left + 1, expected: true);
         if (mid == span.Length) return;
+
         var right = Find(span, pivot, comparison, mid + 1, expected: false);
         var rotationMid = left + right - mid;
 
