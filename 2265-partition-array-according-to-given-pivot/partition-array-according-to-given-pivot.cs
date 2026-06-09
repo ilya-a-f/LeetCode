@@ -14,8 +14,8 @@ public class Solution
             for (var start = 0; start < nums.Length; start += size)
             {
                 var end = Math.Min(start + size, nums.Length);
-                var span = nums.AsSpan(start..end);
-                RotationMerge(comparison, span);
+                var window = nums.AsSpan(start..end);
+                RotationMerge(comparison, window);
             }
 
             RotationMerge(comparison, nums);
@@ -23,9 +23,9 @@ public class Solution
 
         void RotationMerge(PivotComparison comparison, Span<int> span)
         {
-            var left = Find(whereComparisonIs: false, comparison, span, 0);
-            var mid = Find(whereComparisonIs: true, comparison, span, left + 1);
-            var right = Find(whereComparisonIs: false, comparison, span, mid + 1);
+            var left = Find(expected: false, comparison, span, 0);
+            var mid = Find(expected: true, comparison, span, left + 1);
+            var right = Find(expected: false, comparison, span, mid + 1);
             var rotationMid = left + right - mid;
 
             span[left..right].Reverse();
@@ -33,17 +33,17 @@ public class Solution
             span[left..rotationMid].Reverse();
         }
 
-        int Find(bool whereComparisonIs, PivotComparison comparison, Span<int> span, int from)
+        int Find(bool expected, PivotComparison comparison, Span<int> span, int from)
         {
             for (var index = from; index < span.Length; index++)
             {
-                var comparisonResult = comparison switch
+                var result = comparison switch
                 {
                     PivotComparison.LessThanPivot => span[index] < pivot,
                     PivotComparison.LessOrEqualPivot => span[index] <= pivot,
                 };
 
-                if (whereComparisonIs == comparisonResult)
+                if (result == expected)
                     return index;
             }
 
