@@ -1,6 +1,6 @@
 public class Solution
 {
-    enum PivotComparison { LessThanPivot, LessOrEqualPivot };
+    enum PivotComparison { LessThanPivot, LessOrEqualPivot }
 
     public int[] PivotArray(int[] nums, int pivot)
     {
@@ -12,10 +12,12 @@ public class Solution
     void BottomUpMerge(Span<int> span, int pivot, PivotComparison comparison)
     {
         for (var size = 2; size < span.Length; size *= 2)
-        for (var start = 0; start < span.Length; start += size)
         {
-            var end = Math.Min(start + size, span.Length);
-            RotationMerge(span[start..end], pivot, comparison);
+            for (var start = 0; start < span.Length; start += size)
+            {
+                var end = Math.Min(start + size, span.Length);
+                RotationMerge(span[start..end], pivot, comparison);
+            }
         }
 
         RotationMerge(span, pivot, comparison);
