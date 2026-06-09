@@ -24,13 +24,15 @@ public class Solution
     void RotationMerge(Span<int> span, int pivot, PivotComparison comparison)
     {
         var left = Find(span, pivot, comparison, 0, expected: false);
+        if (left == span.Length) return;
         var mid = Find(span, pivot, comparison, left + 1, expected: true);
+        if (mid == span.Length) return;
         var right = Find(span, pivot, comparison, mid + 1, expected: false);
         var rotationMid = left + right - mid;
 
         span[left..right].Reverse();
-        span[rotationMid..right].Reverse();
         span[left..rotationMid].Reverse();
+        span[rotationMid..right].Reverse();
     }
 
     int Find(Span<int> span, int pivot, PivotComparison comparison, int from, bool expected)
