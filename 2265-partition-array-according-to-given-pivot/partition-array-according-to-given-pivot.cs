@@ -1,46 +1,46 @@
 public class Solution
 {
-    enum Comparison { LessThenPivot, LessOrEqualPivot };
+    enum PivotComparison { LessThanPivot, LessOrEqualPivot };
 
     public int[] PivotArray(int[] nums, int pivot)
     {
-        BottomUpMerge(Comparison.LessThenPivot);
-        BottomUpMerge(Comparison.LessOrEqualPivot);
+        BottomUpMerge(PivotComparison.LessThanPivot);
+        BottomUpMerge(PivotComparison.LessOrEqualPivot);
         return nums;
 
-        void BottomUpMerge(Comparison comparison)
+        void BottomUpMerge(PivotComparison comparison)
         {
             for (var size = 2; size < nums.Length; size *= 2)
-            for (var beg = 0; beg < nums.Length; beg += size)
+            for (var start = 0; start < nums.Length; start += size)
             {
-                var end = Math.Min(beg + size, nums.Length);
-                var span = nums.AsSpan(beg..end);
+                var end = Math.Min(start + size, nums.Length);
+                var span = nums.AsSpan(start..end);
                 RotationMerge(comparison, span);
             }
 
             RotationMerge(comparison, nums);
         }
 
-        void RotationMerge(Comparison comparison, Span<int> span)
+        void RotationMerge(PivotComparison comparison, Span<int> span)
         {
-            var left = Skip(whileResultIs: true, comparison, span, start: 0);
-            var mid = Skip(whileResultIs: false, comparison, span, left + 1);
-            var right = Skip(whileResultIs: true, comparison, span, mid + 1);
+            var left = Skip(whileResultIs: true, comparison, span, from: 0);
+            var mid = Skip(whileResultIs: false, comparison, span, from: left + 1);
+            var right = Skip(whileResultIs: true, comparison, span, from: mid + 1);
+            var rotationIndex = left + right - mid;
 
-            mid = left + right - mid;
             span[left..right].Reverse();
-            span[mid..right].Reverse();
-            span[left..mid].Reverse();
+            span[rotationIndex..right].Reverse();
+            span[left..rotationIndex].Reverse();
         }
 
-        int Skip(bool whileResultIs, Comparison comparison, Span<int> span, int start)
+        int Skip(bool whileResultIs, PivotComparison comparison, Span<int> span, int from)
         {
-            for (var index = start; index < span.Length; index++)
+            for (var index = from; index < span.Length; index++)
             {
                 var comparisonResult = comparison switch
                 {
-                    Comparison.LessThenPivot => span[index] < pivot,
-                    Comparison.LessOrEqualPivot => span[index] <= pivot,
+                    PivotComparison.LessThanPivot => span[index] < pivot,
+                    PivotComparison.LessOrEqualPivot => span[index] <= pivot,
                 };
 
                 if (comparisonResult != whileResultIs)
