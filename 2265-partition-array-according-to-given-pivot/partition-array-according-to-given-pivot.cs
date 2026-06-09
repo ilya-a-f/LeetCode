@@ -21,9 +21,9 @@ public class Solution
 
         void RotationMerge(Predicate<int> predicate, Span<int> span)
         {
-            var left = SkipWhile(num => predicate(num), span, 0);
-            var mid = SkipWhile(num => !predicate(num), span, left + 1);
-            var right = SkipWhile(num => predicate(num), span, mid + 1);
+            var left = SkipWhileTrue(predicate, span, 0);
+            var mid = SkipWhileFalse(predicate, span, left + 1);
+            var right = SkipWhileTrue(predicate, span, mid + 1);
 
             mid = left + right - mid;
             span[left..right].Reverse();
@@ -31,10 +31,19 @@ public class Solution
             span[left..mid].Reverse();
         }
 
-        int SkipWhile(Predicate<int> predicate, Span<int> span, int start)
+        int SkipWhileTrue(Predicate<int> predicate, Span<int> span, int start)
         {
             for (var index = start; index < span.Length; index++)
                 if (!predicate(span[index]))
+                    return index;
+
+            return span.Length;
+        }
+
+        int SkipWhileFalse(Predicate<int> predicate, Span<int> span, int start)
+        {
+            for (var index = start; index < span.Length; index++)
+                if (predicate(span[index]))
                     return index;
 
             return span.Length;
