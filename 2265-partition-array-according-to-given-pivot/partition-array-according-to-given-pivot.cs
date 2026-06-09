@@ -1,29 +1,31 @@
 public class Solution
 {
+    enum Comparison { LessThenPivot, LessOrEqualPivot };
+
     public int[] PivotArray(int[] nums, int pivot)
     {
-        BottomUpMerge(num => num < pivot);
-        BottomUpMerge(num => num <= pivot);
+        BottomUpMerge(Comparison.LessThenPivot);
+        BottomUpMerge(Comparison.LessOrEqualPivot);
         return nums;
 
-        void BottomUpMerge(Predicate<int> predicate)
+        void BottomUpMerge(Comparison comparison)
         {
             for (var size = 2; size < nums.Length; size *= 2)
             for (var beg = 0; beg < nums.Length; beg += size)
             {
                 var end = Math.Min(beg + size, nums.Length);
                 var span = nums.AsSpan(beg..end);
-                RotationMerge(predicate, span);
+                RotationMerge(comparison, span);
             }
 
-            RotationMerge(predicate, nums);
+            RotationMerge(comparison, nums);
         }
 
-        void RotationMerge(Predicate<int> predicate, Span<int> span)
+        void RotationMerge(Comparison comparison, Span<int> span)
         {
-            var left = SkipWhileTrue(predicate, span, 0);
-            var mid = SkipWhileFalse(predicate, span, left + 1);
-            var right = SkipWhileTrue(predicate, span, mid + 1);
+            var left = SkipWhileTrue(comparison, span, 0);
+            var mid = SkipWhileFalse(comparison, span, left + 1);
+            var right = SkipWhileTrue(comparison, span, mid + 1);
 
             mid = left + right - mid;
             span[left..right].Reverse();
@@ -31,20 +33,36 @@ public class Solution
             span[left..mid].Reverse();
         }
 
-        int SkipWhileTrue(Predicate<int> predicate, Span<int> span, int start)
+        int SkipWhileTrue(Comparison comparison, Span<int> span, int start)
         {
             for (var index = start; index < span.Length; index++)
-                if (!predicate(span[index]))
+            {
+                var condition = comparison switch
+                {
+                    Comparison.LessThenPivot => span[index] < pivot,
+                    Comparison.LessOrEqualPivot => span[index] <= pivot,
+                };
+
+                if (!condition)
                     return index;
+            }
 
             return span.Length;
         }
 
-        int SkipWhileFalse(Predicate<int> predicate, Span<int> span, int start)
+        int SkipWhileFalse(Comparison comparison, Span<int> span, int start)
         {
             for (var index = start; index < span.Length; index++)
-                if (predicate(span[index]))
+            {
+                var condition = comparison switch
+                {
+                    Comparison.LessThenPivot => span[index] < pivot,
+                    Comparison.LessOrEqualPivot => span[index] <= pivot,
+                };
+
+                if (condition)
                     return index;
+            }
 
             return span.Length;
         }
