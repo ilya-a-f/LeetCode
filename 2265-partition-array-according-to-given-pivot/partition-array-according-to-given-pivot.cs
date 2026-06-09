@@ -24,8 +24,8 @@ public class Solution
         void RotationMerge(PivotComparison comparison, Span<int> span)
         {
             var left = Skip(whileResultIs: true, comparison, span, from: 0);
-            var mid = Skip(whileResultIs: false, comparison, span, from: left + 1);
-            var right = Skip(whileResultIs: true, comparison, span, from: mid + 1);
+            var mid = Skip(whileResultIs: false, comparison, span, left + 1);
+            var right = Skip(whileResultIs: true, comparison, span, mid + 1);
             var rotationMid = left + right - mid;
 
             span[left..right].Reverse();
