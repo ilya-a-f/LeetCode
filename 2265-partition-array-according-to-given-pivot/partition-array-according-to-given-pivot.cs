@@ -9,13 +9,11 @@ public class Solution
         void MergeBottomUp(Predicate<int> predicate)
         {
             for (var size = 2; size < nums.Length; size *= 2)
+            for (var beg = 0; beg < nums.Length; beg += size)
             {
-                for (var beg = 0; beg < nums.Length; beg += size)
-                {
-                    var end = Math.Min(beg + size, nums.Length);
-                    var span = nums.AsSpan(beg..end);
-                    StablePartition(span, predicate);
-                }
+                var end = Math.Min(beg + size, nums.Length);
+                var span = nums.AsSpan(beg..end);
+                StablePartition(span, predicate);
             }
 
             StablePartition(nums, predicate);
@@ -23,33 +21,32 @@ public class Solution
 
         void StablePartition(Span<int> span, Predicate<int> predicate)
         {
-            var index = 0;
-            var left = SkipWhileTrue(span, ref index);
-            var mid = SkipWhileFalse(span, ref index);
-            var right = SkipWhileTrue(span, ref index);
+            var left = SkipWhileTrue(span, predicate, 0);
+            var mid = SkipWhileFalse(span, predicate, left + 1);
+            var right = SkipWhileTrue(span, predicate, mid + 1);
 
             mid = left + right - mid;
             span[left..right].Reverse();
             span[mid..right].Reverse();
             span[left..mid].Reverse();
+        }
 
-            int SkipWhileFalse(Span<int> span, ref int index)
-            {
-                for (; index < span.Length; index++)
-                    if (predicate(span[index]))
-                        return index;
+        int SkipWhileFalse(Span<int> span, Predicate<int> predicate, int start)
+        {
+            for (var index = start; index < span.Length; index++)
+                if (predicate(span[index]))
+                    return index;
 
-                return span.Length;
-            }
+            return span.Length;
+        }
 
-            int SkipWhileTrue(Span<int> span, ref int index)
-            {
-                for (; index < span.Length; index++)
-                    if (!predicate(span[index]))
-                        return index;
+        int SkipWhileTrue(Span<int> span, Predicate<int> predicate, int start)
+        {
+            for (var index = start; index < span.Length; index++)
+                if (!predicate(span[index]))
+                    return index;
 
-                return span.Length;
-            }
+            return span.Length;
         }
     }
 }
