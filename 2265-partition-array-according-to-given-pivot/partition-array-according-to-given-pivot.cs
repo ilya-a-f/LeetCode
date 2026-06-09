@@ -26,11 +26,11 @@ public class Solution
             var left = Skip(whileResultIs: true, comparison, span, from: 0);
             var mid = Skip(whileResultIs: false, comparison, span, from: left + 1);
             var right = Skip(whileResultIs: true, comparison, span, from: mid + 1);
-            var rotationIndex = left + right - mid;
+            var rotationMid = left + right - mid;
 
             span[left..right].Reverse();
-            span[rotationIndex..right].Reverse();
-            span[left..rotationIndex].Reverse();
+            span[rotationMid..right].Reverse();
+            span[left..rotationMid].Reverse();
         }
 
         int Skip(bool whileResultIs, PivotComparison comparison, Span<int> span, int from)
