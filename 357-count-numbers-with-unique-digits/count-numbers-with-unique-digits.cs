@@ -14,7 +14,7 @@ public class Solution
         for (var i = 1; i <= n; i++)
         {
             var digits = (i == 1 ? 10 : 11) - i;
-            total[i] = total[i - 1] + (count *= digits);
+            total[i] = (count *= digits) + total[i - 1];
         }
 
         return total;
