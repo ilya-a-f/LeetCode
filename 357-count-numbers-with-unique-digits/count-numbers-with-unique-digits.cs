@@ -2,29 +2,16 @@ public class Solution
 {
     public int CountNumbersWithUniqueDigits(int n)
     {
-        var result = 0;
-        var used = new bool[10];
-        Search(index: 0);
-        return result;
+        var dp = new int[n + 1];
+        dp[0] = 1;
 
-        void Search(int index)
+        for (var i = 1; i <= n; i++)
         {
-            result += 1;
-
-            if (index == n)
-                return;
-
-            var start = index == 0 ? 1 : 0;
-
-            for (var i = start; i <= 9; i++)
-            {
-                if (!used[i])
-                {
-                    used[i] = true;
-                    Search(index + 1);
-                    used[i] = false;
-                }
-            }
+            var digits = i == 1 ? 9 : 10;
+            var left = digits - i + 1;
+            dp[i] = dp[i - 1] * left;
         }
+
+        return dp.Sum();
     }
 }
