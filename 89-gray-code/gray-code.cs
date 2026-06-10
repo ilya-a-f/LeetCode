@@ -2,17 +2,24 @@ public class Solution
 {
     public IList<int> GrayCode(int n)
     {
-        var len = 1 << n;
-        var result = new int[len];
-        var used = new BitArray(len);
-        used[0] = true;
-        result[0] = 0;
-        TryNext(index: 1);
+        var count = 1 << n;
+        var used = new bool[count];
+        var result = new int[count];
+
+        if (!Try(index: 0, num: 0))
+            throw new Exception("Task failed");
+
         return result;
 
-        bool TryNext(int index)
+        bool Try(int index, int num)
         {
-            if (index == len)
+            if (used[num])
+                return false;
+
+            used[num] = true;
+            result[index] = num;
+
+            if (index + 1 == count)
             {
                 var xor = result[0] ^ result[^1];
                 return int.PopCount(xor) == 1;
@@ -20,19 +27,12 @@ public class Solution
 
             for (var i = 0; i < n; i++)
             {
-                var prev = result[index - 1];
-                var next = prev ^ 1 << i;
-                
-                if (used[next])
-                    continue;
-
-                used[next] = true;
-                result[index] = next;
-
-                if (TryNext(index + 1))
+                var next = num ^ (1 << i);
+                if (Try(index + 1, next))
                     return true;
             }
 
+            used[num] = false;
             return false;
         }
     }
