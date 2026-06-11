@@ -1,12 +1,13 @@
 public class Solution
 {
+    const int RootId = 1;
     const int Mod = 1_000_000_007;
 
     public int AssignEdgeWeights(int[][] edges)
     {
         var n = edges.Length + 1;
         var adj = BuildAdjacencyArr(n, edges);
-        var maxDepth = GetMaxDepth(n, adj, root: 1);
+        var maxDepth = GetMaxDepth(n, adj, RootId);
         return (int)BigInteger.ModPow(2, maxDepth - 1, Mod);
 
         static int[][] BuildAdjacencyArr(int n, int[][] edges)
