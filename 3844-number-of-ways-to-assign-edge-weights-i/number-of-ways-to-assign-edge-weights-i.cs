@@ -8,25 +8,36 @@ public class Solution
         var maxDepth = GetMaxDepth(n, adj, root: 1);
         return AssignWeightsDP(maxDepth, mod);
 
-        static List<int>[] BuildAdjacencyArr(int n, int[][] edges)
+        static int[][] BuildAdjacencyArr(int n, int[][] edges)
         {
-            var arr = new List<int>[n + 1];
-
-            for (var i = 1; i <= n; i++)
-                arr[i] = new();
+            var arr = new int[n + 1][];
+            var degree = new int[n + 1];
 
             foreach (var edge in edges)
             {
                 var u = edge[0];
                 var v = edge[1];
-                arr[u].Add(v);
-                arr[v].Add(u);
+                degree[u] += 1;
+                degree[v] += 1;
+            }
+
+            for (var i = 1; i <= n; i++)
+                arr[i] = new int[degree[i]];
+
+            Array.Clear(degree);
+
+            foreach (var edge in edges)
+            {
+                var u = edge[0];
+                var v = edge[1];
+                arr[u][degree[u]++] = v;
+                arr[v][degree[v]++] = u;
             }
 
             return arr;
         }
 
-        static int GetMaxDepth(int n, List<int>[] adj, int root)
+        static int GetMaxDepth(int n, int[][] adj, int root)
         {
             var maxDepth = 0;
             var visited = new BitArray(n + 1);
