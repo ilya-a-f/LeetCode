@@ -5,7 +5,41 @@ public class Solution
         var n = edges.Length + 1;
         var adj = BuildAdjacencyArr();
         var maxDepth = GetMaxDepth();
-        var num = new BigInteger(maxDepth);
+        return AssignWeights(maxDepth);
+
+        int AssignWeights(int len)
+        {
+            var odd = 1;
+            var even = 0;
+            var result = 1;
+            const int mod = 1_000_000_007;
+
+            for (var i = 2; i <= len; i++)
+            {
+                var newOdd = 0;
+                var newEven = 0;
+
+                if (int.IsOddInteger(i))
+                {
+                    newEven = (even + odd) % mod;
+                    newOdd = (even + odd) % mod;
+                }
+
+                if (int.IsEvenInteger(i))
+                {
+                    newEven = (even + odd) % mod;
+                    newOdd = (even + odd) % mod;
+                }
+
+                result += newOdd;
+                result %= 1_000_000_007;
+                (odd, even) = (newOdd, newEven);
+            }
+
+            return result;
+        }
+
+        
         return (int)BigInteger.ModPow(2, maxDepth - 1, 1_000_000_007);
 
         int GetMaxDepth()
