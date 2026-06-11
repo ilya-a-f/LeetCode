@@ -17,8 +17,11 @@ public class Solution
 
             for (var i = 0; i < k; i++)
             {
-                kids[i] += cookies[cookie];
-                var uf = Math.Max(unfairness, kids[i]);
+                var uf = Math.Max(unfairness, kids[i] + cookies[cookie]);
+                if (uf > result)
+                    continue;
+
+                kids[i] += cookies[cookie];                
                 Search(cookie + 1, uf);
                 kids[i] -= cookies[cookie];
             }
