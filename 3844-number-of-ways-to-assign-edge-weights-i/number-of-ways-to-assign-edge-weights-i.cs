@@ -42,26 +42,24 @@ public class Solution
 
     public int GetMaxDepth(int n, int[][] adj, int root)
     {
-        var depths = new int[n + 1];
+        var maxDepth = 0;
         var visited = new BitArray(n + 1);
-        var stack = new Stack<int>();
-        stack.Push(root);
+        var stack = new Stack<(int, int)>();
+        stack.Push((root, 0));
 
-        while (stack.TryPop(out var curr))
+        while (stack.Count > 0)
         {
+            var (curr, depth) = stack.Pop();
+            maxDepth = Math.Max(depth, maxDepth);
             visited[curr] = true;
-            var depth = depths[curr];
 
             foreach (var next in adj[curr])
             {
                 if (!visited[next])
-                {
-                    depths[next] = depth + 1;
-                    stack.Push(next);
-                }
+                    stack.Push((next, depth + 1));
             }
         }
 
-        return depths.Max();
+        return maxDepth;
     }
 }
