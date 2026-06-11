@@ -9,6 +9,9 @@ public class Solution
 
         void Search(int cookie, int unfairness)
         {
+            if (unfairness >= result)
+                return;
+
             if (cookie == cookies.Length)
             {
                 result = Math.Min(result, unfairness);
@@ -19,11 +22,9 @@ public class Solution
             {
                 kids[i] += cookies[cookie];
                 var max = Math.Max(unfairness, kids[i]);
-
-                if (max < result)
-                    Search(cookie + 1, max);
-
+                Search(cookie + 1, max);
                 kids[i] -= cookies[cookie];
+
                 if (kids[i] == 0)
                     break;
             }
