@@ -6,7 +6,7 @@ public class Solution
     public int AssignEdgeWeights(int[][] edges)
     {
         var adj = BuildAdjacencyArr(edges);
-        var maxDepth = GetMaxDepth(adj, RootId);
+        var maxDepth = CalculateMaximumDepth(adj);
         return (int)BigInteger.ModPow(2, maxDepth - 1, Mod);
     }
 
@@ -40,12 +40,12 @@ public class Solution
         return arr;
     }
 
-    public int GetMaxDepth(int[][] adj, int root)
+    public int CalculateMaximumDepth(int[][] adj)
     {
         var maxDepth = 0;
-        var stack = new Stack<(int, int)>();
         var visited = new BitArray(adj.Length);
-        stack.Push((root, 0));
+        var stack = new Stack<(int, int)>();
+        stack.Push((RootId, 0));
 
         while (stack.Count > 0)
         {
