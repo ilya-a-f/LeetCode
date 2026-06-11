@@ -5,7 +5,8 @@ public class Solution
         var n = edges.Length + 1;
         var adj = BuildAdjacencyArr();
         var maxDepth = GetMaxDepth();
-        return Pow(2, maxDepth - 1, 1_000_000_007);
+        var num = new BigInteger(maxDepth);
+        return (int)BigInteger.ModPow(2, maxDepth - 1, 1_000_000_007);
 
         int Pow(int x, int y, int mod)
         {
