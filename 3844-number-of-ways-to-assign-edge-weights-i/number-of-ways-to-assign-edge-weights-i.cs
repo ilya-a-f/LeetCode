@@ -16,27 +16,10 @@ public class Solution
 
             for (var i = 2; i <= len; i++)
             {
-                var newOdd = 0;
-                var newEven = 0;
-
-                if (int.IsOddInteger(i))
-                {
-                    newEven = (even + odd) % mod;
-                    newOdd = (even + odd) % mod;
-                }
-
-                if (int.IsEvenInteger(i))
-                {
-                    newEven = (even + odd) % mod;
-                    newOdd = (even + odd) % mod;
-                }
-
-                result += newOdd;
+                var newVal = (even + odd) % mod; 
+                result += newVal;
                 result %= 1_000_000_007;
-
-                //Console.WriteLine($"i={i} odd={odd} even={even} newOdd={newOdd} newEven={newEven} result={result}");
-
-                (odd, even) = (newOdd, newEven);
+                (odd, even) = (newVal, newVal);
             }
 
             return result;
