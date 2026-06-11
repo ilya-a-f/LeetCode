@@ -14,20 +14,17 @@ public class Solution
             
             if (len == 1)
                 return 1;
-            
-            if (len == 2)
-                return 2;
 
-            var val = 1;
-            var result = 2;
+            var curr = 1;
+            var result = 1;
             const int mod = 1_000_000_007;
 
-            for (var i = 3; i <= len; i++)
+            for (var i = 2; i <= len; i++)
             {
-                val = 2 * val % mod; 
-                result += val;
-                result %= 1_000_000_007;
-                
+                result += curr;
+                result %= mod;
+                curr *= 2;
+                curr %= mod;
             }
 
             return result;
