@@ -4,14 +4,13 @@ public class Solution
     {
         var result = int.MaxValue;
         var kids = new int[k];
-        Search(cookie: 0);
+        Search(cookie: 0, unfairness: 0);
         return result;
 
-        void Search(int cookie)
+        void Search(int cookie, int unfairness)
         {
             if (cookie == cookies.Length)
             {
-                var unfairness = kids.Max();
                 result = Math.Min(result, unfairness);
                 return;
             }
@@ -19,7 +18,8 @@ public class Solution
             for (var i = 0; i < k; i++)
             {
                 kids[i] += cookies[cookie];
-                Search(cookie + 1);
+                var uf = Math.Max(unfairness, kids[i]);
+                Search(cookie + 1, uf);
                 kids[i] -= cookies[cookie];
             }
         }
