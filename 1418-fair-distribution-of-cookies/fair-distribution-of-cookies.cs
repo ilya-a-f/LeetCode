@@ -18,15 +18,15 @@ public class Solution
             if (unfairness >= result)
                 return;
 
-            for (var i = 0; i < k; i++)
+            for (var i = 0; i < Math.Min(k, cookie + 1); i++)
             {
                 kids[i] += cookies[cookie];
                 var max = Math.Max(unfairness, kids[i]);
                 Search(cookie + 1, max);
                 kids[i] -= cookies[cookie];
 
-                if (kids[i] == 0)
-                    break;
+                //if (kids[i] == 0)
+                    //return;
             }
         }
     }
