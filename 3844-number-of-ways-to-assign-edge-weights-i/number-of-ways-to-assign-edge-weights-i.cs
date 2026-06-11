@@ -33,6 +33,9 @@ public class Solution
 
                 result += newOdd;
                 result %= 1_000_000_007;
+
+                //Console.WriteLine($"i={i} odd={odd} even={even} newOdd={newOdd} newEven={newEven} result={result}");
+
                 (odd, even) = (newOdd, newEven);
             }
 
