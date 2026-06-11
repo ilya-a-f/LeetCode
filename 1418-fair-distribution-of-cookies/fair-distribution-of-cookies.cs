@@ -2,14 +2,13 @@ public class Solution
 {
     public int DistributeCookies(int[] cookies, int k)
     {
-        Array.Sort(cookies, (a, b) => b - a);                  // Direction 1
-        var floor = (cookies.Sum() + k - 1) / k;               // Direction 2: ceil(total/k)
+        Array.Sort(cookies, (a, b) => b - a);
         var kids = new int[k];
         var result = int.MaxValue;
-        Search(cookie: 0, unfairness: 0, activeKids: 0);
+        Search(cookie: 0, unfairness: 0);
         return result;
 
-        void Search(int cookie, int unfairness, int activeKids)
+        void Search(int cookie, int unfairness)
         {
             if (cookie == cookies.Length)
             {
@@ -17,18 +16,14 @@ public class Solution
                 return;
             }
 
-            if (unfairness >= result || result == floor)        // Direction 2: optimal found
-                return;
-
-            if (cookies.Length - cookie < k - activeKids)      // Direction 3: feasibility
+            if (unfairness >= result)
                 return;
 
             for (var i = 0; i < k; i++)
             {
-                var isNewKid = kids[i] == 0;
                 kids[i] += cookies[cookie];
                 var max = Math.Max(unfairness, kids[i]);
-                Search(cookie + 1, max, activeKids + (isNewKid ? 1 : 0));
+                Search(cookie + 1, max);
                 kids[i] -= cookies[cookie];
 
                 if (kids[i] == 0)
