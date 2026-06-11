@@ -26,6 +26,9 @@ public class Solution
                 kids[i] += cookies[cookie];                
                 Search(cookie + 1, uf);
                 kids[i] -= cookies[cookie];
+                if (kids[i] == 0)
+                    break;
+
             }
         }
     }
