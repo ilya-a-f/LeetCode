@@ -6,7 +6,7 @@ public class Solution
         var n = edges.Length + 1;
         var adj = BuildAdjacencyArr(n, edges);
         var maxDepth = GetMaxDepth(n, adj, root: 1);
-        return AssignWeightsDP(maxDepth, mod);
+        return (int)BigInteger.ModPow(2, maxDepth - 1, mod);
 
         static int[][] BuildAdjacencyArr(int n, int[][] edges)
         {
