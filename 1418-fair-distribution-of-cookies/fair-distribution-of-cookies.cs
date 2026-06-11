@@ -2,6 +2,8 @@ public class Solution
 {
     public int DistributeCookies(int[] cookies, int k)
     {
+        Array.Sort(cookies);
+        Array.Reverse(cookies);
         var result = int.MaxValue;
         var kids = new int[k];
         Search(cookie: 0, unfairness: 0);
