@@ -9,14 +9,14 @@ public class Solution
 
         void Search(int cookie, int unfairness)
         {
-            if (unfairness >= result)
-                return;
-
             if (cookie == cookies.Length)
             {
                 result = Math.Min(result, unfairness);
                 return;
             }
+
+            if (unfairness >= result)
+                return;
 
             for (var i = 0; i < k; i++)
             {
