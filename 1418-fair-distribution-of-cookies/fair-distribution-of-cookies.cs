@@ -3,7 +3,6 @@ public class Solution
     public int DistributeCookies(int[] cookies, int k)
     {
         Array.Sort(cookies, (a, b) => b - a);
-        var min = cookies.Sum() / k;
         var kids = new int[k];
         var result = int.MaxValue;
         Search(cookie: 0, unfairness: 0);
@@ -17,7 +16,7 @@ public class Solution
                 return;
             }
 
-            if (unfairness >= result || result == min)
+            if (unfairness >= result)
                 return;
 
             for (var i = 0; i < k; i++)
