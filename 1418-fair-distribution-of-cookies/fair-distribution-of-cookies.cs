@@ -17,17 +17,15 @@ public class Solution
 
             for (var i = 0; i < k; i++)
             {
-                var curr = kids[i] + cookies[cookie];
-                var max = Math.Max(unfairness, curr);
-                if (max > result)
-                    continue;
-
                 kids[i] += cookies[cookie];
-                Search(cookie + 1, max);
-                kids[i] -= cookies[cookie];
+                var max = Math.Max(unfairness, kids[i]);
 
-                //if (kids[i] == 0)
-                //    break;
+                if (max < result)
+                    Search(cookie + 1, max);
+
+                kids[i] -= cookies[cookie];
+                if (kids[i] == 0)
+                    break;
             }
         }
     }
