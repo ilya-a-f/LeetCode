@@ -8,27 +8,6 @@ public class Solution
         var num = new BigInteger(maxDepth);
         return (int)BigInteger.ModPow(2, maxDepth - 1, 1_000_000_007);
 
-        int Pow(int x, int y, int mod)
-        {
-            var result = 1L;
-            var baseVal = 1L * x;
-
-            while (y > 0)
-            {
-                if ((y & 1) == 1)
-                {
-                    result *= baseVal;
-                    result %= mod;
-                }
-
-                baseVal *= baseVal;
-                baseVal %= mod;
-                y >>= 1;
-            }
-
-            return (int)result;
-        }
-
         int GetMaxDepth()
         {
             var maxDepth = 0;
