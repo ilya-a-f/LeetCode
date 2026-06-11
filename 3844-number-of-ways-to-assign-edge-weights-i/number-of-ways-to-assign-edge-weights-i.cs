@@ -11,9 +11,6 @@ public class Solution
         {
             if (len == 0)
                 return 0;
-            
-            if (len == 1)
-                return 1;
 
             var curr = 1;
             var result = 1;
