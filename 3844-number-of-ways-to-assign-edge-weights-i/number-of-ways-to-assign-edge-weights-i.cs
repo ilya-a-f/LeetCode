@@ -9,14 +9,14 @@ public class Solution
 
         int AssignWeights(int len)
         {
-            if (len == 0)
-                return 0;
+            //if (len == 0)
+              //  return 0;
 
             var curr = 1;
             var result = 1;
             const int mod = 1_000_000_007;
 
-            for (var i = 2; i <= len; i++)
+            for (var i = 1; i < len; i++)
             {
                 result += curr;
                 result %= mod;
