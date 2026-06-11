@@ -25,9 +25,6 @@ public class Solution
             return result;
         }
 
-        
-        return (int)BigInteger.ModPow(2, maxDepth - 1, 1_000_000_007);
-
         int GetMaxDepth()
         {
             var maxDepth = 0;
