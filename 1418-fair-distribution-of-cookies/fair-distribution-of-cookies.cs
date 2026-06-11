@@ -26,8 +26,8 @@ public class Solution
                 Search(cookie + 1, max);
                 kids[i] -= cookies[cookie];
 
-                if (kids[i] == 0)
-                    break;
+                //if (kids[i] == 0)
+                //    break;
             }
         }
     }
