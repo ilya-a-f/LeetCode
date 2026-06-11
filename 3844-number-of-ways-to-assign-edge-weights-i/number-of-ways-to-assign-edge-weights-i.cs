@@ -25,7 +25,10 @@ public class Solution
         }
 
         for (var i = 1; i <= n; i++)
-            arr[i] = new int[degree[i]];
+        {
+            var size = degree[i];
+            arr[i] = new int[size];
+        }
 
         Array.Clear(degree);
 
