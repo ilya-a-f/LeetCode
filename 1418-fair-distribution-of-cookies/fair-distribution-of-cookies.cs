@@ -2,10 +2,11 @@ public class Solution
 {
     public int DistributeCookies(int[] cookies, int k)
     {
-        Array.Sort(cookies);
-        Array.Reverse(cookies);
-        var result = int.MaxValue;
+        //Array.Sort(cookies);
+        //Array.Reverse(cookies);
+
         var kids = new int[k];
+        var result = int.MaxValue;
         Search(cookie: 0, unfairness: 0);
         return result;
 
@@ -26,9 +27,9 @@ public class Solution
                 kids[i] += cookies[cookie];                
                 Search(cookie + 1, uf);
                 kids[i] -= cookies[cookie];
+
                 if (kids[i] == 0)
                     break;
-
             }
         }
     }
