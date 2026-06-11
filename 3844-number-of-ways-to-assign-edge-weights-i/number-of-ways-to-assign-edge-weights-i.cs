@@ -1,12 +1,13 @@
 public class Solution
 {
+    const int Mod = 1_000_000_007;
+
     public int AssignEdgeWeights(int[][] edges)
     {
-        var mod = 1_000_000_007;
         var n = edges.Length + 1;
         var adj = BuildAdjacencyArr(n, edges);
         var maxDepth = GetMaxDepth(n, adj, root: 1);
-        return (int)BigInteger.ModPow(2, maxDepth - 1, mod);
+        return (int)BigInteger.ModPow(2, maxDepth - 1, Mod);
 
         static int[][] BuildAdjacencyArr(int n, int[][] edges)
         {
@@ -58,22 +59,6 @@ public class Solution
             }
 
             return maxDepth;
-        }
-
-        static int AssignWeightsDP(int maxDepth, int mod)
-        {
-            var curr = 1;
-            var result = 1;
-
-            for (var i = 1; i < maxDepth; i++)
-            {
-                result += curr;
-                result %= mod;
-                curr <<= 1;
-                curr %= mod;
-            }
-
-            return result;
         }
     }
 }
