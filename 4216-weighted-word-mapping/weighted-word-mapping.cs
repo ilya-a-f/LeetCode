@@ -1,5 +1,10 @@
 public class Solution
 {
-    public string MapWordWeights(string[] words, int[] weights) =>
-        string.Concat(words.Select(w => (char)('z' - w.Sum(c => weights[c - 'a']) % 26)));
+    public string MapWordWeights(string[] words, int[] weights) => string.Concat
+    (
+        from w in words
+        let weight = from c in w select weights[c - 'a']
+        let sum = weight.Sum()
+        select (char)('z' - sum % 26)
+    );
 }
