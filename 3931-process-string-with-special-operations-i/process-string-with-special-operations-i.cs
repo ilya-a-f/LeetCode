@@ -2,32 +2,30 @@ public class Solution
 {
     public string ProcessStr(string s)
     {
-        var result = string.Empty;
+        var buffer = new List<char>();
 
         foreach (var c in s)
         {
             switch (c)
             {
-                case '*' when result.Length > 0:
-                    result = result[..^1];
+                case '*' when buffer.Count > 0:
+                    buffer.RemoveAt(buffer.Count - 1);
                     break;
 
                 case '#':
-                    result += result;
+                    buffer.AddRange(buffer);
                     break;
 
                 case '%':
-                    var buffer = result.ToCharArray();
-                    Array.Reverse(buffer);
-                    result = new string(buffer);
+                    buffer.Reverse();
                     break;
 
                 case var _ when char.IsLetter(c):
-                    result += c;
+                    buffer.Add(c);
                     break;
             }
         }
 
-        return result;
+        return string.Concat(buffer);
     }
 }
