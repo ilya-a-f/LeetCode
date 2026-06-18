@@ -4,7 +4,7 @@ public class Solution
     {
         var degree1 = 6d * minutes;
         var degree2 = 30d * hour + 0.5d * minutes;
-        var angle = Math.Abs(degree2 - degree1);
+        var angle = Math.Abs(degree1 - degree2) % 360;
         return Math.Min(angle, 360 - angle);
     }
 }
