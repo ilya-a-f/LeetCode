@@ -12,7 +12,7 @@ public class Solution
         for (var i = 1; i <= maxCost && i <= coins; i++)
         {
             var canTake = Math.Min(counter[i], coins / i);
-            coins -= i * canTake;
+            coins -= canTake * i;
             result += canTake;
         }
 
