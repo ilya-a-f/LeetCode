@@ -2,14 +2,14 @@ public class Solution
 {
     public int CompareBitonicSums(int[] nums)
     {
-        var peak = nums.PeakIndex();
-        var ascendingSum = nums.AsSpan(0, peak + 1).Sum();
-        var descendingSum = nums.AsSpan(peak).Sum();
+        var peak = nums.BitonicPeakIndex();
+        var ascSum = nums.AsSpan(0, peak + 1).Sum();
+        var desSum = nums.AsSpan(peak).Sum();
 
-        return (ascendingSum - descendingSum) switch
+        return (ascSum - desSum) switch
         {
             > 0 =>  0,
-            < 0 =>  1,
+            < 0 => +1,
               0 => -1,
         };
     }
@@ -17,7 +17,7 @@ public class Solution
 
 public static class SpanExtensions
 {
-    public static int PeakIndex(this ReadOnlySpan<int> span)
+    public static int BitonicPeakIndex(this ReadOnlySpan<int> span)
     {
         var left = 0;
         var right = span.Length - 1;
