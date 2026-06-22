@@ -4,8 +4,8 @@ public class Solution
     {
         var max = nums.Max();
         var peak = nums.IndexOf(max);
-        var inc = nums[..peak].Sum();
-        var dec = nums[(peak + 1)..].Sum();
+        var inc = nums.AsSpan(0, peak).Sum();
+        var dec = nums.AsSpan(peak + 1).Sum();
 
         return (inc - dec) switch
         {
@@ -24,7 +24,7 @@ public static class SpanExtensions
 
         foreach (var num in span)
             sum += num;
-        
+
         return sum;
     }
 }
