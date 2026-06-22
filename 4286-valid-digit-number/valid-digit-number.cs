@@ -3,14 +3,14 @@ public class Solution
     public bool ValidDigit(int n, int x)
     {
         var digit = 0;
-        var found = false;
+        var atLeastOnce = false;
 
-        for (; n > 0; n /= 10)
+        while (n > 0)
         {
-            digit = n % 10;
-            found |= digit == x;
+            (n, digit) = int.DivRem(n, 10);
+            atLeastOnce |= digit == x;
         }
 
-        return found && digit != x;
+        return atLeastOnce && digit != x;
     }
 }
