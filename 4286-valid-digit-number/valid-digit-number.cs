@@ -5,9 +5,9 @@ public class Solution
         var digit = 0;
         var found = false;
 
-        while (n > 0)
+        for (; n > 0; n /= 10)
         {
-            (n, digit) = int.DivRem(n, 10);
+            digit = n % 10;
             found |= digit == x;
         }
 
