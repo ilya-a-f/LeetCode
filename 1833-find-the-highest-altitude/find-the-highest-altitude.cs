@@ -1,7 +1,8 @@
 public class Solution
 {
-    int altitude;
-
-    public int LargestAltitude(int[] gain) =>
-        gain.Prepend(altitude = 0).Max(delta => altitude += delta);
+    public int LargestAltitude(int[] gain)
+    {
+        var altitude = 0;
+        return Math.Max(0, gain.Max(delta => altitude += delta));
+    }
 }
