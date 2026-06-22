@@ -1,5 +1,7 @@
 public class Solution
 {
-    public int LargestAltitude(int[] gain, int alt = 0) =>
-        gain.Prepend(alt).Max(g => alt += g);
+    int start = 0;
+
+    public int LargestAltitude(int[] gain) =>
+        gain.Prepend(start).Max(alt => start += alt);
 }
