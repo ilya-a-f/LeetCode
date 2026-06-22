@@ -6,11 +6,8 @@ public class Solution
         Span<int> buffer = stackalloc int[digits + 1];
 
         for (var i = digits; i >= 0; i--)
-        {
-            (n, var digit) = int.DivRem(n, 10);
-            buffer[i] = digit;
-        }
+            (n, buffer[i]) = int.DivRem(n, 10);
 
-        return buffer[0] != x && buffer.Contains(x);
+        return buffer.Contains(x) && buffer[0] != x;
     }
 }
