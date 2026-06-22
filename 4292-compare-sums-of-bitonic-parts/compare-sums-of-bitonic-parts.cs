@@ -2,10 +2,9 @@ public class Solution
 {
     public int CompareBitonicSums(int[] nums)
     {
-        var sumInc = 0L;
-        var sumDec = 0L;
         var n = nums.Length;
         var peak = FindPeakIndex(nums);
+        var (sumInc, sumDec) = (0L, 0L);
 
         for (var i = 0; i <= peak; i++)
             sumInc += nums[i];
@@ -21,7 +20,7 @@ public class Solution
         };
     }
 
-    public int FindPeakIndex(int[] nums)
+    public static int FindPeakIndex(int[] nums)
     {
         var left = 0;
         var right = nums.Length;
@@ -29,7 +28,8 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            if (mid == nums.Length - 1 || nums[mid] > nums[mid + 1])
+
+            if (mid + 1 == nums.Length || nums[mid] > nums[mid + 1])
                 right = mid;
             else
                 left = mid + 1;
