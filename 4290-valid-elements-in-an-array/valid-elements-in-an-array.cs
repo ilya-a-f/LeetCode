@@ -2,58 +2,68 @@ public class Solution
 {
     public IList<int> FindValidElements(int[] nums)
     {
+        var max = int.MinValue;
         var counter = 0;
-        var max = nums.Max();
-        var left = nums.IndexOf(max);
-        var right = nums.LastIndexOf(max);
-        var leftMax = int.MinValue;
-        var rightMax = int.MinValue;
+        var lastIndex = 0;
 
-        for (var i = 0; i <= left; i++)
+        foreach (var idx in Forward())
         {
-            if (leftMax < nums[i])
-            {
-                leftMax = nums[i];
-                counter += 1;
-            }
+            max = Math.Max(nums[idx], max);
+            lastIndex = idx;
+            counter += 1;
         }
 
-        for (var i = nums.Length -1 ; i >= right; i--)
+        foreach (var idx in Backward())
         {
-            if (rightMax < nums[i])
-            {
-                rightMax = nums[i];
-                counter += 1;
-            }
+            if (idx == lastIndex)
+                break;
+
+            counter += 1;
+
+            if (nums[idx] == max)
+                break;
         }
 
-        counter -= left == right ? 1 : 0;
         var result = new int[counter];
-        leftMax = int.MinValue;
-        rightMax = int.MinValue;
-        counter = 0;
 
-        for (var i = 0; i <= left; i++)
-        {
-            if (leftMax < nums[i])
-            {
-                leftMax = nums[i];
-                result[counter++] = nums[i];
-            }
-        }
+        var index = 0;
+        foreach (var idx in Forward())
+            result[index++] = nums[idx];
 
-
-        counter = 1;
-
-        for (var i = nums.Length - 1; i >= right; i--)
-        {
-            if (rightMax < nums[i])
-            {
-                rightMax = nums[i];
-                result[^counter++] = nums[i];
-            }
-        }
+        index = 1;
+        foreach (var idx in Backward())
+            result[^index++] = nums[idx];
 
         return result;
+
+        IEnumerable<int> Forward()
+        {
+            var max = nums[0];
+            yield return 0;
+
+            for (var i = 0; i < nums.Length; i++)
+            {
+                if (max < nums[i])
+                {
+                    max = nums[i];
+                    yield return i;
+                }
+            }
+        }
+
+        IEnumerable<int> Backward()
+        {
+            var max = nums[^1];
+            yield return nums.Length - 1;
+
+            for (var i = nums.Length - 1; i >= 0; i--)
+            {
+                if (max < nums[i])
+                {
+                    max = nums[i];
+                    yield return i;
+                }
+            }
+        }
     }
 }
