@@ -3,10 +3,10 @@ public class Solution
     public int CompareBitonicSums(int[] nums)
     {
         var peak = nums.PeakIndex();
-        var ascSum = nums.AsSpan(0, peak).Sum();
-        var dscSum = nums.AsSpan(peak + 1).Sum();
+        var ascendingSum = nums.AsSpan(0, peak + 1).Sum();
+        var descendingSum = nums.AsSpan(peak).Sum();
 
-        return (ascSum - dscSum) switch
+        return (ascendingSum - descendingSum) switch
         {
             > 0 =>  0,
             < 0 =>  1,
