@@ -3,19 +3,12 @@ public class Solution
     public int CompareBitonicSums(int[] nums)
     {
         var difference = 0L;
-        var n = nums.Length;
-        var p = nums.Length - 1;
+        var peak = FindPeakIndex(nums);
 
         for (var i = 0; i < nums.Length; i++)
         {
-            var prev = i == 0 ? int.MinValue : nums[i - 1];
-            var next = i == p ? int.MinValue : nums[i + 1];
-
-            if (prev < nums[i] && nums[i] < next)
-                difference += nums[i];
-
-            if (prev > nums[i] && nums[i] > next)
-                difference -= nums[i];
+            var slope = Math.Sign(peak - i);
+            difference += slope * nums[i];
         }
 
         return difference switch
@@ -24,5 +17,23 @@ public class Solution
             < 0 =>  1,
               _ => -1,
         };
+    }
+
+    public static int FindPeakIndex(int[] nums)
+    {
+        var left = 0;
+        var right = nums.Length;
+
+        while (left <= right)
+        {
+            var mid = left + (right - left) / 2;
+
+            if (mid + 1 == nums.Length || nums[mid] > nums[mid + 1])
+                right = mid - 1;
+            else
+                left = mid + 1;
+        }
+
+        return left;
     }
 }
