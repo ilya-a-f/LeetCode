@@ -8,8 +8,14 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            difference += (i == 0 || nums[i - 1] < nums[i]) ? nums[i] : 0;
-            difference -= (i == p || nums[i + 1] < nums[i]) ? nums[i] : 0;
+            var prev = i == 0 ? int.MinValue : nums[i - 1];
+            var next = i == p ? int.MinValue : nums[i + 1];
+
+            if (prev < nums[i] && nums[i] < next)
+                difference += nums[i];
+
+            if (prev > nums[i] && nums[i] > next)
+                difference -= nums[i];
         }
 
         return difference switch
