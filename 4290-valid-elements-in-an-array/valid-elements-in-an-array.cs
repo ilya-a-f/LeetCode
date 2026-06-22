@@ -2,13 +2,12 @@ public class Solution
 {
     public IList<int> FindValidElements(int[] nums)
     {
-        var max = int.MinValue;
         var counter = 0;
         var lastIndex = 0;
+        var max = nums.Max();
 
         foreach (var idx in Forward())
         {
-            max = Math.Max(nums[idx], max);
             lastIndex = idx;
             counter += 1;
         }
