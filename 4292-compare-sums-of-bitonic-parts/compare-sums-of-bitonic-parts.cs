@@ -25,12 +25,12 @@ public class Solution
         var left = 0;
         var right = nums.Length;
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
             if (mid + 1 == nums.Length || nums[mid] > nums[mid + 1])
-                right = mid;
+                right = mid - 1;
             else
                 left = mid + 1;
         }
