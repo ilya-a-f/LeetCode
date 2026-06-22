@@ -3,11 +3,11 @@ public class Solution
     public bool ValidDigit(int n, int x)
     {
         var limit = Math.Max(0, (int)Math.Log10(n));
-        Span<int> buffer = stackalloc int[limit + 1];
+        Span<int> digits = stackalloc int[limit + 1];
 
         for (var i = limit; i >= 0; i--)
-            (n, buffer[i]) = int.DivRem(n, 10);
+            (n, digits[i]) = int.DivRem(n, 10);
 
-        return buffer.Contains(x) && buffer[0] != x;
+        return digits.Contains(x) && digits[0] != x;
     }
 }
