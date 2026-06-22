@@ -22,7 +22,7 @@ public class Solution
     public static int FindPeakIndex(int[] nums)
     {
         var left = 0;
-        var right = nums.Length - 1;
+        var right = nums.Length - 2;
 
         while (left <= right)
         {
