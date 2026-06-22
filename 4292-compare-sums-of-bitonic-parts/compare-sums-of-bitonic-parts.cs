@@ -2,38 +2,29 @@ public class Solution
 {
     public int CompareBitonicSums(int[] nums)
     {
-        var difference = 0L;
-        var peak = FindPeakIndex(nums);
+        var max = nums.Max();
+        var peak = nums.IndexOf(max);
+        var inc = nums[..peak].Sum();
+        var dec = nums[(peak + 1)..].Sum();
 
-        for (var i = 0; i < nums.Length; i++)
-        {
-            var slope = Math.Sign(peak - i);
-            difference += slope * nums[i];
-        }
-
-        return difference switch
+        return (inc - dec) switch
         {
             > 0 =>  0,
             < 0 =>  1,
-              _ => -1,
+              0 => -1,
         };
     }
+}
 
-    public static int FindPeakIndex(int[] nums)
+public static class SpanExtensions
+{
+    public static long Sum(this ReadOnlySpan<int> span)
     {
-        var left = 0;
-        var right = nums.Length - 1;
+        var sum = 0L;
 
-        while (left < right)
-        {
-            var mid = left + (right - left) / 2;
-
-            if (nums[mid] < nums[mid + 1])
-                left = mid + 1;
-            else
-                right = mid;
-        }
-
-        return left;
+        foreach (var num in span)
+            sum += num;
+        
+        return sum;
     }
 }
