@@ -2,15 +2,15 @@ public class Solution
 {
     public bool ValidDigit(int n, int x)
     {
-        var digit = 0;
-        var atLeastOnce = false;
+        var digits = (int)Math.Log10(n | 1) + 1;
+        Span<int> buffer = stackalloc int[digits];
 
-        while (n > 0)
+        for (var i = digits - 1; i >= 0; i--)
         {
-            (n, digit) = int.DivRem(n, 10);
-            atLeastOnce |= digit == x;
+            (n, var digit) = int.DivRem(n, 10);
+            buffer[i] = digit;
         }
 
-        return atLeastOnce && digit != x;
+        return buffer[0] != x && buffer.Contains(x);
     }
 }
