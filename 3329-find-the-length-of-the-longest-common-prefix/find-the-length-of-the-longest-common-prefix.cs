@@ -5,12 +5,12 @@ public class Solution
         var root = new Node();
         var result = int.MinValue;
 
-        foreach (var num in arr1)
-            root.Add(num);
+        foreach (var num1 in arr1)
+            root.Add(num1);
 
-        foreach (var num in arr2)
+        foreach (var num2 in arr2)
         {
-            var prefix = root.CommonPrefix(num);
+            var prefix = root.CommonPrefix(num2);
             result = Math.Max(result, prefix);
         }
 
@@ -35,7 +35,7 @@ public class Node
         foreach (var digit in digits[..count])
         {
             ref var child = ref current.Children[digit - '0'];
-            current = child ??= new();
+            current = child ??= new Node();
         }
     }
 
