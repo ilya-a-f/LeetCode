@@ -15,12 +15,12 @@ public class Node
     public void Add(int num)
     {
         var current = this;
-        var digits = (int)Math.Log10(num) + 1;
-        Span<byte> buffer = stackalloc byte[digits];
-        num.TryFormat(buffer, out _);
+        Span<byte> buffer = stackalloc byte[10];
+        num.TryFormat(buffer, out var count);
 
-        foreach (var digit in buffer)
+        for (var i = 0; i < count; i++)
         {
+            var digit = buffer[i];
             current.Children[digit - '0'] ??= new();
             current = current.Children[digit - '0'];
         }
@@ -30,12 +30,13 @@ public class Node
     {
         var length = 0;
         var current = this;
-        var digits = (int)Math.Log10(num) + 1;
-        Span<byte> buffer = stackalloc byte[digits];
-        num.TryFormat(buffer, out _);
+        Span<byte> buffer = stackalloc byte[10];
+        num.TryFormat(buffer, out var count);
 
-        foreach (var digit in buffer)
+        for (var i = 0; i < count; i++)
         {
+            var digit = buffer[i];
+
             if (current.Children[digit - '0'] == null)
                 return length;
 
