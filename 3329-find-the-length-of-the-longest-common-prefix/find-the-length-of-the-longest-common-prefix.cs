@@ -16,7 +16,7 @@ public class Node
     {
         var current = this;
         var digits = (int)Math.Log10(num) + 1;
-        Span<char> buffer = stackalloc char[digits];
+        Span<byte> buffer = stackalloc byte[digits];
         num.TryFormat(buffer, out _);
 
         foreach (var digit in buffer)
@@ -31,7 +31,7 @@ public class Node
         var length = 0;
         var current = this;
         var digits = (int)Math.Log10(num) + 1;
-        Span<char> buffer = stackalloc char[digits];
+        Span<byte> buffer = stackalloc byte[digits];
         num.TryFormat(buffer, out _);
 
         foreach (var digit in buffer)
