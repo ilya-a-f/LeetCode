@@ -48,7 +48,6 @@ public class Node
         foreach (var digit in digits[..count])
         {
             current = current.Children[digit - '0'];
-
             if (current == null)
                 break;
 
