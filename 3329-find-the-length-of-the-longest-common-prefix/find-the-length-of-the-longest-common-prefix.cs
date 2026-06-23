@@ -15,8 +15,11 @@ public class Node
     public void Add(int num)
     {
         var current = this;
+        var digits = (int)Math.Log10(num) + 1;
+        Span<char> buffer = stackalloc char[digits];
+        num.TryFormat(buffer, out _);
 
-        foreach (var digit in num.ToString())
+        foreach (var digit in buffer)
         {
             current.Children[digit - '0'] ??= new();
             current = current.Children[digit - '0'];
