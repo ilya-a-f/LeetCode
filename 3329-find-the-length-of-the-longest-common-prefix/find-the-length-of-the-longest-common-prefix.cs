@@ -28,30 +28,31 @@ public class Node
 
     public void Add(int num)
     {
-        var current = this;
         Span<byte> digits = stackalloc byte[MaxDigits];
         num.TryFormat(digits, out var count);
+        var current = this;
 
         foreach (var digit in digits[..count])
         {
-            current.Children[digit - '0'] ??= new();
-            current = current.Children[digit - '0'];
+            ref var child = ref current.Children[digit - '0'];
+            current = child ??= new();
         }
     }
 
     public int CommonPrefix(int num)
     {
-        var length = 0;
-        var current = this;
         Span<byte> digits = stackalloc byte[MaxDigits];
         num.TryFormat(digits, out var count);
+        var current = this;
+        var length = 0;
 
         foreach (var digit in digits[..count])
         {
-            if (current.Children[digit - '0'] == null)
+            current = current.Children[digit - '0'];
+
+            if (current == null)
                 return length;
 
-            current = current.Children[digit - '0'];
             length += 1;
         }
 
