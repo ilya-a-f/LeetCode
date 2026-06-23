@@ -11,18 +11,18 @@ public class Solution
 public class Node
 {
     const int MaxDigits = 10;
-    Dictionary<char, Node> Children = new();
+    Node[] Children = new Node[10];
 
     public void Add(int num)
     {
         var current = this;
-        Span<char> digits = stackalloc char[MaxDigits];
+        Span<byte> digits = stackalloc byte[MaxDigits];
         num.TryFormat(digits, out var count);
 
         foreach (var digit in digits[..count])
         {
-            current.Children.TryAdd(digit, new());
-            current = current.Children[digit];
+            current.Children[digit - '0'] ??= new();
+            current = current.Children[digit - '0'];
         }
     }
 
@@ -30,14 +30,15 @@ public class Node
     {
         var length = 0;
         var current = this;
-        Span<char> digits = stackalloc char[MaxDigits];
+        Span<byte> digits = stackalloc byte[MaxDigits];
         num.TryFormat(digits, out var count);
 
         foreach (var digit in digits[..count])
         {
-            if (!current.Children.TryGetValue(digit, out current))
+            if (current.Children[digit - '0'] == null)
                 return length;
 
+            current = current.Children[digit - '0'];
             length += 1;
         }
 
