@@ -2,21 +2,16 @@ public class Solution
 {
     public int LongestCommonPrefix(int[] arr1, int[] arr2)
     {
-        var root = new Node();
-        // Initialize to 0 instead of int.MinValue since lengths cannot be negative
-        var result = 0; 
+        var result = 0;
+        var trie = new Node();
 
         foreach (var num1 in arr1)
-            root.Add(num1);
+            trie.Add(num1);
 
         foreach (var num2 in arr2)
         {
-            // Pass the current max result to allow for early pruning
-            var prefix = root.CommonPrefix(num2, result);
-            if (prefix > result)
-            {
-                result = prefix;
-            }
+            var length = trie.CommonPrefix(num2);
+            result = Math.Max(length, result);
         }
 
         return result;
@@ -43,16 +38,10 @@ public class Node
         }
     }
 
-    public int CommonPrefix(int num, int currentMax)
+    public int CommonPrefix(int num)
     {
         Span<byte> digits = stackalloc byte[MaxDigits];
         num.TryFormat(digits, out var count);
-        
-        // Early Pruning: If the number's total digits can't possibly exceed 
-        // the max prefix length found so far, skip the Trie traversal entirely.
-        if (count <= currentMax)
-            return 0;
-
         var current = this;
         var length = 0;
 
