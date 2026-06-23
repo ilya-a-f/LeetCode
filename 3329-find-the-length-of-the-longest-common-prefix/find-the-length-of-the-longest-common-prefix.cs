@@ -34,8 +34,7 @@ public class Node
 
         foreach (var digit in digits[..count])
         {
-            ref var child = ref current.Children[digit - '0'];
-            current = child ??= new Node();
+            current = current.Children[digit - '0'] ??= new();
         }
     }
 
@@ -51,7 +50,7 @@ public class Node
             current = current.Children[digit - '0'];
 
             if (current == null)
-                return length;
+                break;
 
             length += 1;
         }
