@@ -3,13 +3,8 @@ public class Solution
     public int LongestCommonPrefix(int[] arr1, int[] arr2)
     {
         var root = new Node();
-        foreach (var num1 in arr1)
-            root.Add(num1);
-        //Array.ForEach(arr1, root.Add);
-        var result = 0;
-        foreach (var num2 in arr2)
-            result = Math.Max(result, root.CommonPrefix(num2));
-        return result;
+        Array.ForEach(arr1, root.Add);
+        return arr2.Max(root.CommonPrefix);
     }
 }
 
@@ -20,10 +15,8 @@ public class Node
     public void Add(int num)
     {
         var current = this;
-        Span<byte> buffer = stackalloc byte[10];
-        num.TryFormat(buffer, out var count);
 
-        foreach (var digit in buffer[..count])
+        foreach (var digit in num.ToString())
         {
             current.Children[digit - '0'] ??= new();
             current = current.Children[digit - '0'];
@@ -34,10 +27,8 @@ public class Node
     {
         var length = 0;
         var current = this;
-        Span<byte> buffer = stackalloc byte[10];
-        num.TryFormat(buffer, out var count);
 
-        foreach (var digit in buffer[..count])
+        foreach (var digit in num.ToString())
         {
             if (current.Children[digit - '0'] == null)
                 return length;
