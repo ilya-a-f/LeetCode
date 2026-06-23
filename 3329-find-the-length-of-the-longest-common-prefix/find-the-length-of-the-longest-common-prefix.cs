@@ -2,7 +2,7 @@ public class Solution
 {
     public int LongestCommonPrefix(int[] arr1, int[] arr2)
     {
-        var result = 0;
+        var longest = 0;
         var trie = new Node();
 
         foreach (var num1 in arr1)
@@ -11,10 +11,10 @@ public class Solution
         foreach (var num2 in arr2)
         {
             var length = trie.CommonPrefix(num2);
-            result = Math.Max(length, result);
+            longest = Math.Max(length, longest);
         }
 
-        return result;
+        return longest;
     }
 }
 
