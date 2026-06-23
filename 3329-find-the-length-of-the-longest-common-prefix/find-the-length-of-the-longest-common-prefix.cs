@@ -15,12 +15,13 @@ public class Node
     public void Add(int num)
     {
         var current = this;
-        Span<byte> buffer = stackalloc byte[10];
+        Span<byte> digits = stackalloc byte[10];
+        num.TryFormat(digits, out var count);
 
-        foreach (var digit in GetDigits(buffer, num))
+        foreach (var digit in digits[..count])
         {
-            current.Children[digit] ??= new();
-            current = current.Children[digit];
+            current.Children[digit - '0'] ??= new();
+            current = current.Children[digit - '0'];
         }
     }
 
@@ -28,29 +29,18 @@ public class Node
     {
         var length = 0;
         var current = this;
-        Span<byte> buffer = stackalloc byte[10];
+        Span<byte> digits = stackalloc byte[10];
+        num.TryFormat(digits, out var count);
 
-        foreach (var digit in GetDigits(buffer, num))
+        foreach (var digit in digits[..count])
         {
-            if (current.Children[digit] == null)
+            if (current.Children[digit - '0'] == null)
                 return length;
 
-            current = current.Children[digit];
+            current = current.Children[digit - '0'];
             length += 1;
         }
 
         return length;
-    }
-
-    public Span<byte> GetDigits(Span<byte> buffer, int num)
-    {
-        var index = 0;
-
-        for (; num > 0; num /= 10)
-            buffer[index++] = (byte)(num % 10);
-
-        buffer = buffer[..index];
-        buffer.Reverse();
-        return buffer;
     }
 }
