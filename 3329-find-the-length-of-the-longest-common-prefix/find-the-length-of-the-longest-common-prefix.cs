@@ -8,10 +8,17 @@ public class Solution
     }
 }
 
+// A fixed-size buffer of exactly 10 Node refs, laid out inline inside the Node object
+[System.Runtime.CompilerServices.InlineArray(10)]
+public struct NodeChildren
+{
+    private Node _element;  // single marker field — defines the element type for the buffer
+}
+
 public class Node
 {
     const int MaxDigits = 10;
-    Node[] Children = new Node[10];
+    NodeChildren Children;  // inline struct: 10 refs live inside Node, no separate Node[10] allocation
 
     public void Add(int num)
     {
@@ -21,7 +28,7 @@ public class Node
 
         foreach (var digit in digits[..count])
         {
-            current.Children[digit - '0'] ??= new();
+            current.Children[digit - '0'] ??= new();   // compiler resolves to ref-returning indexer
             current = current.Children[digit - '0'];
         }
     }
