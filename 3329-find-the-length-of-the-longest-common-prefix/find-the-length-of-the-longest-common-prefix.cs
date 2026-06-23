@@ -18,9 +18,8 @@ public class Node
         Span<byte> buffer = stackalloc byte[10];
         num.TryFormat(buffer, out var count);
 
-        for (var i = 0; i < count; i++)
+        foreach (var digit in buffer[..count])
         {
-            var digit = buffer[i];
             current.Children[digit - '0'] ??= new();
             current = current.Children[digit - '0'];
         }
@@ -33,10 +32,8 @@ public class Node
         Span<byte> buffer = stackalloc byte[10];
         num.TryFormat(buffer, out var count);
 
-        for (var i = 0; i < count; i++)
+        foreach (var digit in buffer[..count])
         {
-            var digit = buffer[i];
-
             if (current.Children[digit - '0'] == null)
                 return length;
 
