@@ -10,12 +10,13 @@ public class Solution
 
 public class Node
 {
+    const int MaxDigits = 10;
     Node[] Children = new Node[10];
 
     public void Add(int num)
     {
         var current = this;
-        Span<byte> digits = stackalloc byte[10];
+        Span<byte> digits = stackalloc byte[MaxDigits];
         num.TryFormat(digits, out var count);
 
         foreach (var digit in digits[..count])
@@ -29,7 +30,7 @@ public class Node
     {
         var length = 0;
         var current = this;
-        Span<byte> digits = stackalloc byte[10];
+        Span<byte> digits = stackalloc byte[MaxDigits];
         num.TryFormat(digits, out var count);
 
         foreach (var digit in digits[..count])
