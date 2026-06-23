@@ -6,7 +6,10 @@ public class Solution
         foreach (var num1 in arr1)
             root.Add(num1);
         //Array.ForEach(arr1, root.Add);
-        return arr2.Max(root.CommonPrefix);
+        var result = 0;
+        foreach (var num2 in arr2)
+            result = Math.Max(result, root.CommonPrefix(num2));
+        return result;
     }
 }
 
