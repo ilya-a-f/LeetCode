@@ -12,7 +12,7 @@ public class Solution
         {
             grid[row] ??= new char[n];
 
-            if (row == 0 || col == n - 1)
+            if (row == 0 || col + 1 == n)
                 grid[row][col] = Free;
             else
                 grid[row][col] = Obstacle;
