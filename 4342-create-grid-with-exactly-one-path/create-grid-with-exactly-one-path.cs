@@ -11,11 +11,10 @@ public class Solution
         for (var col = 0; col < n; col++)
         {
             grid[row] ??= new char[n];
+            grid[row][col] = Obstacle;
 
             if (row == 0 || col + 1 == n)
                 grid[row][col] = Free;
-            else
-                grid[row][col] = Obstacle;
         }
 
         return Array.ConvertAll(grid, row => new string(row));
