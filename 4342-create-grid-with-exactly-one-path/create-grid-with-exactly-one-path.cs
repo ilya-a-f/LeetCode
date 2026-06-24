@@ -6,25 +6,18 @@ public class Solution
     public string[] CreateGrid(int m, int n)
     {
         var grid = new char[m][];
-        var result = new string[m];
 
         for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
         {
-            grid[row] = new char[n];
+            grid[row] ??= new char[n];
 
-            if (row == 0)
-            {
-                Array.Fill(grid[row], Free);
-            }
+            if (row == 0 || col == n - 1)
+                grid[row][col] = Free;
             else
-            {
-                Array.Fill(grid[row], Obstacle, 0, n - 1);
-                grid[row][n - 1] = Free;
-            }
-
-            result[row] = new string(grid[row]);
+                grid[row][col] = Obstacle;
         }
 
-        return result;
+        return Array.ConvertAll(grid, row => new string(row));
     }
 }
