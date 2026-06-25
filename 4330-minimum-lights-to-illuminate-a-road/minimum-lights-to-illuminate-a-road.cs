@@ -23,7 +23,7 @@ public class Solution
                 continue;
 
             var pos = Math.Min(n - 1, i + ExtraLight);
-            while (lights[pos] > 0)
+            while (pos > i && lights[pos] > 0)
                 pos--;
 
             PlaceLight(pos, ExtraLight);
@@ -34,7 +34,7 @@ public class Solution
         return result;
 
         void PlaceLight(int pos, int light)
-        {            
+        {
             var beg = Math.Max(0, pos - light);
             var end = pos + light + 1;
 
