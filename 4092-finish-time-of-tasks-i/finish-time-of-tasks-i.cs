@@ -39,10 +39,7 @@ public class Solution
 
             for (var i = 0; i < n; i++)
             {
-                if (degree[i] == 0)
-                    arr[i] = Array.Empty<int>();
-                else
-                    arr[i] = new int[degree[i]];
+                arr[i] = new int[degree[i]];
             }
 
             Array.Clear(degree);
