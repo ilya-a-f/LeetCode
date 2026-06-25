@@ -9,10 +9,8 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if (lights[i] > 0)
-            {
+            if (lights[i] != 0)
                 PlaceLight(i, lights[i]);
-            }
         }
 
         var result = 0;
@@ -37,7 +35,7 @@ public class Solution
 
         void PlaceLight(int pos, int radius)
         {
-            lights[pos] = radius;
+            // lights[pos] = radius;
             var right = pos + radius + 1;
             var left = Math.Max(0, pos - radius);
 
