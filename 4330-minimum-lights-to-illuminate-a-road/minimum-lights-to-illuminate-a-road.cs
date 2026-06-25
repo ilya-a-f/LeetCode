@@ -1,9 +1,13 @@
 public class Solution
 {
+    const int ExtraBulb = 1;
+
     public int MinLights(int[] lights)
     {
+        var result = 0;
+        var current = 0;
         var n = lights.Length;
-        var positions = new int[n + 1];
+        var positions = new int[n];
 
         for (var i = 0; i < n; i++)
         {
@@ -11,30 +15,28 @@ public class Solution
                 PlaceLight(i, lights[i]);
         }
 
-        var current = 0;
-        var result = 0;
-
         for (var i = 0; i < n; i++)
         {
-            current += positions[i];
+            if ((current += positions[i]) != 0)
+                continue;
 
-            if (current == 0)
-            {
-                var pos = Math.Min(i + 1, n - 1);
-                PlaceLight(pos, 1);
-                current += 1;
-                result += 1;
-            }
+            PlaceLight(i + ExtraBulb, ExtraBulb);
+            current += 1;
+            result += 1;
         }
 
         return result;
 
         void PlaceLight(int pos, int light)
         {
-            var start = Math.Max(0, pos - light);
-            var end = Math.Min(n - 1, pos + light);
-            positions[start] += +1;
-            positions[end + 1] += -1;
+            var beg = Math.Max(0, pos - light);
+            var end = pos + light + 1;
+
+            if (0 <= beg && beg < n)
+                positions[beg] += 1;
+
+            if (0 <= end && end < n)
+                positions[end] -= 1;
         }
     }
 }
