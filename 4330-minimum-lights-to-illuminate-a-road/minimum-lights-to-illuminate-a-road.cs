@@ -27,8 +27,8 @@ public class Solution
                 pos--;
 
             PlaceLight(pos, ExtraLightRadius);
-            illumination += 1;
-            result += 1;
+            illumination++;
+            result++;
         }
 
         return result;
@@ -40,10 +40,10 @@ public class Solution
             var right = pos + radius + 1;
 
             if (left < n)
-                illuminationDiff[left] += 1;
+                illuminationDiff[left]++;
 
             if (right < n)
-                illuminationDiff[right] -= 1;
+                illuminationDiff[right]--;
         }
     }
 }
