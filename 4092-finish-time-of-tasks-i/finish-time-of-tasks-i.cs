@@ -7,7 +7,7 @@ public class Solution
 
         long FinishTimeDfs(int node)
         {
-            if (children[node] == null)
+            if (children[node].Length == 0)
                 return baseTime[node];
 
             var latest = long.MinValue;
@@ -39,7 +39,9 @@ public class Solution
 
             for (var i = 0; i < n; i++)
             {
-                if (degree[i] > 0)
+                if (degree[i] == 0)
+                    arr[i] = Array.Empty<int>();
+                else
                     arr[i] = new int[degree[i]];
             }
 
