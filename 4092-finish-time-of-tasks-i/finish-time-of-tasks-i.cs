@@ -3,25 +3,26 @@ public class Solution
     public long FinishTime(int n, int[][] edges, int[] baseTime)
     {
         var children = BuildAdjacencyArr();
-        return Dfs(0);
+        return FinishTimeDfs(node: 0);
 
-        long Dfs(int node)
+        long FinishTimeDfs(int node)
         {
             if (children[node].Count == 0)
                 return baseTime[node];
 
-            var earliest = long.MaxValue;
             var latest = long.MinValue;
+            var earliest = long.MaxValue;
 
             foreach (var child in children[node])
             {
-                var childFinishTime = Dfs(child);
-                earliest = Math.Min(earliest, childFinishTime);
+                var childFinishTime = FinishTimeDfs(child);
                 latest = Math.Max(latest, childFinishTime);
+                earliest = Math.Min(earliest, childFinishTime);
             }
 
             var ownDuration = (latest - earliest) + baseTime[node];
-            return latest + ownDuration;
+            var finishTime = latest + ownDuration;
+            return finishTime;
         }
 
         List<int>[] BuildAdjacencyArr()
@@ -38,6 +39,6 @@ public class Solution
             }
 
             return arr;
-        }        
+        }
     }
 }
