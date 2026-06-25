@@ -37,15 +37,15 @@ public class Solution
 
         void PlaceLight(int pos, int radius)
         {
-            var left = Math.Max(0, pos - radius);
-            var right = pos + radius + 1;
             lights[pos] = radius;
-
-            if (left < n)
-                illuminationDiff[left] += 1;
+            var right = pos + radius + 1;
+            var left = Math.Max(0, pos - radius);
 
             if (right < n)
                 illuminationDiff[right] -= 1;
+
+            if (left < n)
+                illuminationDiff[left] += 1;
         }
     }
 }
