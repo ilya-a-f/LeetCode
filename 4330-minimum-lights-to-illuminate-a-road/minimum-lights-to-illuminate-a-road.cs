@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int ExtraBulb = 1;
+    const int ExtraLight = 1;
 
     public int MinLights(int[] lights)
     {
@@ -12,17 +12,19 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             if (lights[i] > 0)
+            {
                 PlaceLight(i, lights[i]);
+            }
         }
 
         for (var i = 0; i < n; i++)
         {
-            if ((current += positions[i]) != 0)
-                continue;
-
-            PlaceLight(i + ExtraBulb, ExtraBulb);
-            current += 1;
-            result += 1;
+            if ((current += positions[i]) == 0)
+            {
+                PlaceLight(i + ExtraLight, ExtraLight);
+                current += 1;
+                result += 1;
+            }
         }
 
         return result;
