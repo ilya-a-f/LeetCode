@@ -29,7 +29,7 @@ public class Solution
         {
             var arr = new List<int>[n];
             for (var i = 0; i < n; i++)
-                arr[i] = new();
+                arr[i] = new(2);
 
             foreach (var edge in edges)
             {
