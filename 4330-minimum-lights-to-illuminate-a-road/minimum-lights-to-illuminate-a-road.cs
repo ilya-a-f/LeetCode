@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int ExtraLight = 1;
+    const int ExtraLightRadius = 1;
 
     public int MinLights(int[] lights)
     {
@@ -22,11 +22,11 @@ public class Solution
             if (illumination != 0)
                 continue;
 
-            var pos = Math.Min(n - 1, i + ExtraLight);
+            var pos = Math.Min(i + ExtraLightRadius, n - 1);
             while (pos > i && lights[pos] > 0)
                 pos--;
 
-            PlaceLight(pos, ExtraLight);
+            PlaceLight(pos, ExtraLightRadius);
             illumination += 1;
             result += 1;
         }
@@ -36,14 +36,14 @@ public class Solution
         void PlaceLight(int pos, int radius)
         {
             // lights[pos] = radius;
-            var right = pos + radius + 1;
             var left = Math.Max(0, pos - radius);
-
-            if (right < n)
-                illuminationDiff[right] -= 1;
+            var right = pos + radius + 1;
 
             if (left < n)
                 illuminationDiff[left] += 1;
+
+            if (right < n)
+                illuminationDiff[right] -= 1;
         }
     }
 }
