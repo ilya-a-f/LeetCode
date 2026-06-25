@@ -7,7 +7,7 @@ public class Solution
 
         long FinishTimeDfs(int node)
         {
-            if (children[node].Count == 0)
+            if (children[node] == null)
                 return baseTime[node];
 
             var latest = long.MinValue;
@@ -25,17 +25,31 @@ public class Solution
             return finishTime;
         }
 
-        List<int>[] GetChildren()
+        int[][] GetChildren()
         {
-            var arr = new List<int>[n];
-            for (var i = 0; i < n; i++)
-                arr[i] = new();
+            var arr = new int[n][];
+            var degree = new int[n];
 
             foreach (var edge in edges)
             {
                 var u = edge[0];
                 var v = edge[1];
-                arr[u].Add(v);
+                degree[u]++;
+            }
+
+            for (var i = 0; i < n; i++)
+            {
+                if (degree[i] > 0)
+                    arr[i] = new int[degree[i]];
+            }
+
+            Array.Clear(degree);
+
+            foreach (var edge in edges)
+            {
+                var u = edge[0];
+                var v = edge[1];
+                arr[u][degree[u]++] = v;
             }
 
             return arr;
