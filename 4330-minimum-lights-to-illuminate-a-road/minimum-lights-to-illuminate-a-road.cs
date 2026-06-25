@@ -4,8 +4,6 @@ public class Solution
 
     public int MinLights(int[] lights)
     {
-        var result = 0;
-        var illumination = 0;
         var n = lights.Length;
         var illuminationDiff = new int[n];
 
@@ -16,6 +14,9 @@ public class Solution
                 PlaceLight(i, lights[i]);
             }
         }
+
+        var result = 0;
+        var illumination = 0;
 
         for (var i = 0; i < n; i++)
         {
@@ -38,8 +39,9 @@ public class Solution
         {
             var left = Math.Max(0, pos - radius);
             var right = pos + radius + 1;
+            lights[pos] = radius;
 
-            //if (left < n)
+            if (left < n)
                 illuminationDiff[left] += 1;
 
             if (right < n)
