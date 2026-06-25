@@ -19,18 +19,22 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if ((current += positions[i]) == 0)
-            {
-                PlaceLight(i + ExtraLight, ExtraLight);
-                current += 1;
-                result += 1;
-            }
+            if ((current += positions[i]) != 0)
+                continue;
+
+            var pos = Math.Min(n - 1, i + ExtraLight);
+            while (lights[pos] > 0)
+                pos--;
+
+            PlaceLight(pos, ExtraLight);
+            current += 1;
+            result += 1;
         }
 
         return result;
 
         void PlaceLight(int pos, int light)
-        {
+        {            
             var beg = Math.Max(0, pos - light);
             var end = pos + light + 1;
 
