@@ -2,7 +2,7 @@ public class Solution
 {
     public long FinishTime(int n, int[][] edges, int[] baseTime)
     {
-        var children = BuildAdjacencyArr();
+        var children = GetChildren();
         return FinishTimeDfs(node: 0);
 
         long FinishTimeDfs(int node)
@@ -25,11 +25,11 @@ public class Solution
             return finishTime;
         }
 
-        List<int>[] BuildAdjacencyArr()
+        List<int>[] GetChildren()
         {
             var arr = new List<int>[n];
             for (var i = 0; i < n; i++)
-                arr[i] = new(2);
+                arr[i] = new();
 
             foreach (var edge in edges)
             {
