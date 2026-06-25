@@ -4,10 +4,9 @@ public class Solution
     {
         var result = 0;
         var counter = 0;
-        var n = nums.Length;
 
-        for (var i = 0; i < n; i++)
-        for (var j = i; j < n; j++)
+        for (var i = 0; i < nums.Length; i++)
+        for (var j = i; j < nums.Length; j++)
         {
             if (i == j)
                 counter = 0;
