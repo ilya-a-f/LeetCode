@@ -7,13 +7,13 @@ public class Solution
         var counter = new int[maxCost + 1];
 
         foreach (var cost in costs)
-            counter[cost] += 1;
+            counter[cost]++;
 
         for (var i = 1; i <= maxCost && i <= coins; i++)
         {
-            var canTake = Math.Min(counter[i], coins / i);
-            coins -= canTake * i;
-            result += canTake;
+            var take = Math.Min(counter[i], coins / i);
+            coins -= take * i;
+            result += take;
         }
 
         return result;
