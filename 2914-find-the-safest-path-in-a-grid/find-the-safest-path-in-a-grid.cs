@@ -25,6 +25,7 @@ public class Solution
         var queue = new Queue<Cell>();
         queue.Enqueue(Cell.Start());
         var finish = Cell.Finish(n);
+        visited.Add(Cell.Start());
 
         while (queue.TryDequeue(out var cell))
         {
@@ -77,18 +78,14 @@ public class Solution
         return distances;
     }
 
-    public record struct Cell(int num)
+    public record struct Cell(int x, int y)
     {
-        public Cell(int x, int y) : this(x << 16 | y) { }
-        public int GetX() => num >> 16;
-        public int GetY() => num & 0xFFFF;
-        public void Deconstruct(out int x, out int y) => (x, y) = (GetX(), GetY());
         public static Cell Start() => new Cell(0, 0);
         public static Cell Finish(int n) => new Cell(n - 1, n - 1);
-        public Cell Up => new Cell(GetX(), GetY() - 1);
-        public Cell Down => new Cell(GetX(), GetY() + 1);
-        public Cell Left => new Cell(GetX() - 1, GetY());
-        public Cell Right => new Cell(GetX() + 1, GetY());
+        public Cell Up     => new Cell(x, y - 1);
+        public Cell Down   => new Cell(x, y + 1);
+        public Cell Left   => new Cell(x - 1, y);
+        public Cell Right  => new Cell(x + 1, y);
         public Cell[] Next => [Up, Down, Left, Right];
     }
 }
