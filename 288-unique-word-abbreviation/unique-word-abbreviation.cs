@@ -27,7 +27,14 @@ public class ValidWordAbbr
     {
         if (word.Length <= 2)
             return word;
-        else
-            return word[0] + (word.Length - 2).ToString() + word[^1];
+
+        var digits = word.Length - 2;
+        var length = (int)Math.Log10(digits) + 1;
+        Span<char> buffer = stackalloc char[length + 2];
+        buffer[0] = word[0];
+        buffer[^1] = word[^1];
+        digits.TryFormat(buffer[1..^1], out _);
+        var abbr = new string(buffer);
+        return abbr;
     }
 }
