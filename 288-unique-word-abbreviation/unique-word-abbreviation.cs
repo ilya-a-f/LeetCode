@@ -32,8 +32,9 @@ public class ValidWordAbbr
             return word;
 
         var digits = word.Length - 2;
-        var length = (int)Math.Log10(digits) + 1;
-        Span<char> buffer = stackalloc char[length + 2];
+        var length = (int)Math.Log10(digits) + 3;
+        Span<char> buffer = stackalloc char[length];
+
         buffer[0] = word[0];
         buffer[^1] = word[^1];
         digits.TryFormat(buffer[1..^1], out _);
