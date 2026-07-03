@@ -7,6 +7,9 @@ public class ValidWordAbbr
 
     public ValidWordAbbr(string[] dictionary)
     {
+        wordDict.EnsureCapacity(dictionary.Length);
+        abbrDict.EnsureCapacity(dictionary.Length);
+
         foreach (var word in dictionary)
         {
             var abbr = GetAbbr(word);
