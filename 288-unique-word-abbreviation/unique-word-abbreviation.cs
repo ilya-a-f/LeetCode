@@ -1,23 +1,25 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class ValidWordAbbr
 {
-    Dictionary<string, int> dictWord = new();
-    Dictionary<string, int> dictAbbr = new();
+    Dictionary<string, int> wordDict = new();
+    Dictionary<string, int> abbrDict = new();
 
     public ValidWordAbbr(string[] dictionary)
     {
         foreach (var word in dictionary)
         {
             var abbr = GetAbbr(word);
-            dictWord[word] = dictWord.GetValueOrDefault(word) + 1;
-            dictAbbr[abbr] = dictAbbr.GetValueOrDefault(abbr) + 1;
+            GetValueRefOrAddDefault(abbrDict, abbr, out _)++;
+            GetValueRefOrAddDefault(wordDict, word, out _)++;
         }
     }
-    
+
     public bool IsUnique(string word)
     {
         var abbr = GetAbbr(word);
-        var abbrCount = dictAbbr.GetValueOrDefault(abbr);
-        var wordCount = dictWord.GetValueOrDefault(word);
+        var abbrCount = abbrDict.GetValueOrDefault(abbr);
+        var wordCount = wordDict.GetValueOrDefault(word);
         return abbrCount == wordCount;
     }
 
