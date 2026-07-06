@@ -17,7 +17,6 @@ public class Solution
 
             if (newBeg == curBeg)
             {
-                curBeg = newBeg;
                 curEnd = newEnd;
             }
             else if (newEnd > curEnd)
