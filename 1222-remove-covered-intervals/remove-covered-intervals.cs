@@ -1,16 +1,19 @@
 public class Solution
 {
+    static readonly IComparer<int[]> comparer = Comparer<int[]>.Create(
+        (a, b) => a[0] != b[0] ? a[0] - b[0] : a[1] - b[1]);
+
     public int RemoveCoveredIntervals(int[][] intervals)
     {
-        var ordered = intervals.OrderBy(i => (i[0], i[1])).ToArray();
-        var curBeg = ordered[0][0];
-        var curEnd = ordered[0][1];
+        Array.Sort(intervals, comparer);
+        var curBeg = intervals[0][0];
+        var curEnd = intervals[0][1];
         var result = 1;
 
-        for (var i = 1; i < ordered.Length; i++)
+        for (var i = 1; i < intervals.Length; i++)
         {
-            var newBeg = ordered[i][0];
-            var newEnd = ordered[i][1];
+            var newBeg = intervals[i][0];
+            var newEnd = intervals[i][1];
 
             //Console.WriteLine($"cur - ({curBeg}, {curEnd})");
             //Console.WriteLine($"new - ({newBeg}, {newEnd})");
