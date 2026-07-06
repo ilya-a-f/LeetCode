@@ -6,17 +6,14 @@ public class Solution
     public int RemoveCoveredIntervals(int[][] intervals)
     {
         Array.Sort(intervals, comparer);
-        var curBeg = intervals[0][0];
-        var curEnd = intervals[0][1];
-        var result = 1;
+        var curBeg = -1;
+        var curEnd = -1;
+        var result = 0;
 
-        for (var i = 1; i < intervals.Length; i++)
+        for (var i = 0; i < intervals.Length; i++)
         {
             var newBeg = intervals[i][0];
             var newEnd = intervals[i][1];
-
-            //Console.WriteLine($"cur - ({curBeg}, {curEnd})");
-            //Console.WriteLine($"new - ({newBeg}, {newEnd})");
 
             if (newBeg == curBeg && newEnd > curEnd)
             {
@@ -29,8 +26,6 @@ public class Solution
                 curBeg = newBeg;
                 curEnd = newEnd;
             }
-
-            //Console.WriteLine($"result={result}\n");
         }
 
         return result;
