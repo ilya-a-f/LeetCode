@@ -32,7 +32,7 @@ public class Solution
             var r = queries[i][1];
 
             var nums = digitNums[r + 1] - digitNums[l];
-            var pow = (int)BigInteger.ModPow(10, nums, Modulus);
+            var pow = ModPow(10, nums);
             var x = (int)((digitCons[r + 1] - 1L * digitCons[l] * pow) % Modulus);
             x = (x + Modulus) % Modulus;
             var sum = digitSums[r + 1] - digitSums[l];
@@ -40,5 +40,25 @@ public class Solution
         }
 
         return result;
+    }
+
+    public static int ModPow(long value, int power)
+    {
+        var result = 1L;
+
+        while (power > 0)
+        {
+            if((power & 1) == 1)
+            {
+                result *= value;
+                result %= Modulus;
+            }
+
+            power >>= 1;
+            value *= value;
+            value %= Modulus;
+        }
+
+        return (int)result;
     }
 }
