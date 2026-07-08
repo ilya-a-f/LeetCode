@@ -33,7 +33,7 @@ public class Solution
 
             var nums = digitNums[r + 1] - digitNums[l];
             var pow = ModPow(10, nums);
-            var x = (int)((digitCons[r + 1] - 1L * digitCons[l] * pow) % Modulus);
+            var x = (int)((digitCons[r + 1] - digitCons[l] * pow) % Modulus);
             x = (x + Modulus) % Modulus;
             var sum = digitSums[r + 1] - digitSums[l];
             result[i] = (int)(1L * x * sum % Modulus);
