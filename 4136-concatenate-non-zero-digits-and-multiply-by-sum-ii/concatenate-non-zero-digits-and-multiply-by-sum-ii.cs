@@ -1,15 +1,18 @@
 public class Solution
 {
     const int Modulus = 1_000_000_007;
-    static long[] Pow10 = InitPow10(100_000);
+    static int[] Pow10 = InitPow10(100_000);
 
-    static long[] InitPow10(int maxN)
+    static int[] InitPow10(int maxN)
     {
-        var pow10 = new long[maxN + 1];
+        var pow10 = new int[maxN + 1];
         pow10[0] = 1;
 
         for (var i = 1; i <= maxN; i++)
-            pow10[i] = pow10[i - 1] * 10 % Modulus;
+        {
+            var next = pow10[i - 1] * 10L;
+            pow10[i] = (int)(next % Modulus);
+        }
 
         return pow10;
     }
@@ -17,25 +20,22 @@ public class Solution
     public int[] SumAndMultiply(string s, int[][] queries)
     {
         var n = s.Length;
-        var digitNums = new int[n + 1];
-        var digitSums = new int[n + 1];
-        var digitCons = new long[n + 1];
+        var nums = new int[n + 1];
+        var sums = new int[n + 1];
+        var cons = new int[n + 1];
 
         for (var i = 0; i < n; i++)
         {
             var digit = s[i] - '0';
-            digitNums[i + 1] = digitNums[i];
-            digitSums[i + 1] = digitSums[i];
-            digitCons[i + 1] = digitCons[i];
+            nums[i + 1] = nums[i];
+            sums[i + 1] = sums[i];
+            cons[i + 1] = cons[i];
 
             if (digit != 0)
             {
-                digitNums[i + 1] += 1;
-                digitSums[i + 1] += digit;
-
-                digitCons[i + 1] *= 10;
-                digitCons[i + 1] += digit;
-                digitCons[i + 1] %= Modulus;
+                nums[i + 1] += 1;
+                sums[i + 1] += digit;
+                cons[i + 1] = (int)((cons[i + 1] * 10L + digit) % Modulus);
             }
         }
 
@@ -46,9 +46,9 @@ public class Solution
             var l = queries[i][0];
             var r = queries[i][1];
 
-            var num = digitNums[r + 1] - digitNums[l];
-            var sum = digitSums[r + 1] - digitSums[l];
-            var con = digitCons[r + 1] - digitCons[l] * Pow10[num];
+            var num = nums[r + 1] - nums[l];
+            var sum = sums[r + 1] - sums[l];
+            var con = cons[r + 1] - cons[l] * (long)Pow10[num];
             var x = (con % Modulus + Modulus) % Modulus;
             result[i] = (int)(x * sum % Modulus);
         }
