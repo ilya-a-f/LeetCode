@@ -3,20 +3,6 @@ public class Solution
     const int Modulus = 1_000_000_007;
     static int[] Pow10 = InitPow10(100_000);
 
-    static int[] InitPow10(int maxN)
-    {
-        var pow10 = new int[maxN + 1];
-        pow10[0] = 1;
-
-        for (var i = 1; i <= maxN; i++)
-        {
-            var next = pow10[i - 1] * 10L;
-            pow10[i] = (int)(next % Modulus);
-        }
-
-        return pow10;
-    }
-
     public int[] SumAndMultiply(string s, int[][] queries)
     {
         var n = s.Length;
@@ -56,5 +42,19 @@ public class Solution
         }
 
         return result;
+    }
+
+    static int[] InitPow10(int maxN)
+    {
+        var pow10 = new int[maxN + 1];
+        pow10[0] = 1;
+
+        for (var i = 1; i <= maxN; i++)
+        {
+            var next = pow10[i - 1] * 10L;
+            pow10[i] = (int)(next % Modulus);
+        }
+
+        return pow10;
     }
 }
