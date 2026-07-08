@@ -7,7 +7,7 @@ public class Solution
         var n = s.Length;
         var digitNums = new int[n + 1];
         var digitSums = new int[n + 1];
-        var digitCons = new long[n + 1];
+        var digitCons = new int[n + 1];
 
         for (var i = 0; i < n; i++)
         {
@@ -42,7 +42,7 @@ public class Solution
         return result;
     }
 
-    public static int ModPow(long value, int power)
+    public static long ModPow(long value, int power)
     {
         var result = 1L;
 
@@ -59,6 +59,6 @@ public class Solution
             value %= Modulus;
         }
 
-        return (int)result;
+        return result;
     }
 }
