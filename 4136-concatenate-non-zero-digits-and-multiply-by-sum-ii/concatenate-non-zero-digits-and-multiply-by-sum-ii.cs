@@ -1,6 +1,6 @@
 public class Solution
 {
-    static int Modulus = 1_000_000_007;
+    const int Modulus = 1_000_000_007;
     static long[] Pow10 = InitPow10(100_000);
 
     static long[] InitPow10(int maxN)
@@ -17,8 +17,8 @@ public class Solution
     public int[] SumAndMultiply(string s, int[][] queries)
     {
         var n = s.Length;
-        var digitNums = new long[n + 1];
-        var digitSums = new long[n + 1];
+        var digitNums = new int[n + 1];
+        var digitSums = new int[n + 1];
         var digitCons = new long[n + 1];
 
         for (var i = 0; i < n; i++)
