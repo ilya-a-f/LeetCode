@@ -2,7 +2,7 @@ public class Solution
 {
     const int Modulus = 1_000_000_007;
     static readonly int MaxN = 100001;
-    static readonly long[] pow10 = new long[MaxN];
+    static readonly int[] pow10 = new int[MaxN];
 
     static Solution()
     {
@@ -10,7 +10,7 @@ public class Solution
 
         for (var i = 1; i < MaxN; i++)
         {
-            pow10[i] = (pow10[i - 1] * 10) % Modulus;
+            pow10[i] = (int)(10L * pow10[i - 1] % Modulus);
         }
     }
 
@@ -44,7 +44,8 @@ public class Solution
             var r = queries[i][1];
 
             var nums = digitNums[r + 1] - digitNums[l];
-            var x = (int)((digitCons[r + 1] - digitCons[l] *  pow10[nums]) % Modulus);
+            var pow = (long)pow10[nums];
+            var x = (digitCons[r + 1] - digitCons[l] * pow) % Modulus;
             x = (x + Modulus) % Modulus;
             var sum = digitSums[r + 1] - digitSums[l];
             result[i] = (int)(1L * x * sum % Modulus);
