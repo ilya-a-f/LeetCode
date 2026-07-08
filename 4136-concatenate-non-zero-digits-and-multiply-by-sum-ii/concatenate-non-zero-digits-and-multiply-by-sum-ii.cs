@@ -1,6 +1,18 @@
 public class Solution
 {
     const int Modulus = 1_000_000_007;
+    static readonly int MaxN = 100001;
+    static readonly long[] pow10 = new long[MaxN];
+
+    static Solution()
+    {
+        pow10[0] = 1;
+
+        for (var i = 1; i < MaxN; i++)
+        {
+            pow10[i] = (pow10[i - 1] * 10) % Modulus;
+        }
+    }
 
     public int[] SumAndMultiply(string s, int[][] queries)
     {
@@ -8,11 +20,6 @@ public class Solution
         var digitNums = new int[n + 1];
         var digitSums = new int[n + 1];
         var digitCons = new int[n + 1];
-
-        var pow10 = new long[n + 1];
-        pow10[0] = 1;
-        for (var i = 1; i <= n; i++)
-            pow10[i] = pow10[i - 1] * 10 % Modulus;
 
         for (var i = 0; i < n; i++)
         {
