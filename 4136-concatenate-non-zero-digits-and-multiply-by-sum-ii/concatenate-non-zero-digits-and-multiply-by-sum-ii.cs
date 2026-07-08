@@ -9,6 +9,11 @@ public class Solution
         var digitSums = new int[n + 1];
         var digitCons = new int[n + 1];
 
+        var pow10 = new long[n + 1];
+        pow10[0] = 1;
+        for (var i = 1; i <= n; i++)
+            pow10[i] = pow10[i - 1] * 10 % Modulus;
+
         for (var i = 0; i < n; i++)
         {
             var digit = s[i] - '0';
@@ -32,31 +37,10 @@ public class Solution
             var r = queries[i][1];
 
             var nums = digitNums[r + 1] - digitNums[l];
-            var pow = ModPow(10, nums);
-            var x = (int)((digitCons[r + 1] - digitCons[l] * pow) % Modulus);
+            var x = (int)((digitCons[r + 1] - digitCons[l] *  pow10[nums]) % Modulus);
             x = (x + Modulus) % Modulus;
             var sum = digitSums[r + 1] - digitSums[l];
             result[i] = (int)(1L * x * sum % Modulus);
-        }
-
-        return result;
-    }
-
-    public static long ModPow(long value, int power)
-    {
-        var result = 1L;
-
-        while (power > 0)
-        {
-            if((power & 1) == 1)
-            {
-                result *= value;
-                result %= Modulus;
-            }
-
-            power >>= 1;
-            value *= value;
-            value %= Modulus;
         }
 
         return result;
