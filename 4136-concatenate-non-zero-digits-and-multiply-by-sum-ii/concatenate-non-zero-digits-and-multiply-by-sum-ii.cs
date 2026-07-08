@@ -5,23 +5,23 @@ public class Solution
     public int[] SumAndMultiply(string s, int[][] queries)
     {
         var n = s.Length;
-        var digitSums = new int[n + 1];
-        var digitCons = new int[n + 1];
         var digitNums = new int[n + 1];
+        var digitSums = new int[n + 1];
+        var digitCons = new long[n + 1];
 
         for (var i = 0; i < n; i++)
         {
             var digit = s[i] - '0';
+            digitNums[i + 1] = digitNums[i];
             digitSums[i + 1] = digitSums[i];
             digitCons[i + 1] = digitCons[i];
-            digitNums[i + 1] = digitNums[i];
 
             if (digit == 0)
                 continue;
 
             digitNums[i + 1] = digitNums[i + 1] + 1;
+            digitSums[i + 1] = digitSums[i + 1] + digit;
             digitCons[i + 1] = (int)((digitCons[i + 1] * 10L + digit) % Modulus);
-            digitSums[i + 1] = (int)((digitSums[i + 1] + digit) % Modulus);
         }
 
         var result = new int[queries.Length];
