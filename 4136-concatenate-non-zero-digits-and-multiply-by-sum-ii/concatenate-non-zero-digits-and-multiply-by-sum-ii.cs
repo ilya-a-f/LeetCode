@@ -19,7 +19,7 @@ public class Solution
         var n = s.Length;
         var digitNums = new int[n + 1];
         var digitSums = new int[n + 1];
-        var digitCons = new int[n + 1];
+        var digitCons = new long[n + 1];
 
         for (var i = 0; i < n; i++)
         {
@@ -28,12 +28,15 @@ public class Solution
             digitSums[i + 1] = digitSums[i];
             digitCons[i + 1] = digitCons[i];
 
-            if (digit == 0)
-                continue;
+            if (digit != 0)
+            {
+                digitNums[i + 1] += 1;
+                digitSums[i + 1] += digit;
 
-            digitNums[i + 1] = digitNums[i + 1] + 1;
-            digitSums[i + 1] = digitSums[i + 1] + digit;
-            digitCons[i + 1] = (int)((digitCons[i + 1] * 10L + digit) % Modulus);
+                digitCons[i + 1] *= 10;
+                digitCons[i + 1] += digit;
+                digitCons[i + 1] %= Modulus;
+            }
         }
 
         var result = new int[queries.Length];
