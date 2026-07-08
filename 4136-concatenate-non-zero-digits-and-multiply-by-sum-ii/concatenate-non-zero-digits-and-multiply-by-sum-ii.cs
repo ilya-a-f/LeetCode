@@ -45,8 +45,8 @@ public class Solution
 
             var num = digitNums[r + 1] - digitNums[l];
             var sum = digitSums[r + 1] - digitSums[l];
-            var x   = digitCons[r + 1] - digitCons[l] * pow10[num];
-            x = (x % Modulus + Modulus) % Modulus;
+            var con = digitCons[r + 1] - digitCons[l] * pow10[num];
+            var x = (con % Modulus + Modulus) % Modulus;
             result[i] = (int)(x * sum % Modulus);
         }
 
