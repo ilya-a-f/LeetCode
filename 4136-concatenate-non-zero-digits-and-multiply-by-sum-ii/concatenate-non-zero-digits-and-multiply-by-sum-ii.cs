@@ -43,11 +43,10 @@ public class Solution
             var l = queries[i][0];
             var r = queries[i][1];
 
-            var nums = digitNums[r + 1] - digitNums[l];
-            var x = (digitCons[r + 1] - digitCons[l] * pow10[nums]) % Modulus;
-            x = x < 0 ? (x + Modulus) % Modulus : x;
+            var num = digitNums[r + 1] - digitNums[l];
             var sum = digitSums[r + 1] - digitSums[l];
-            result[i] = (int)(x * sum % Modulus);
+            var x = (digitCons[r + 1] - digitCons[l] * pow10[num]) % Modulus;
+            result[i] = (int)((x + Modulus) * sum % Modulus);
         }
 
         return result;
