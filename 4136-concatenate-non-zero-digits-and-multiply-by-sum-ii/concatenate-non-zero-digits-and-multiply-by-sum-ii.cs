@@ -35,7 +35,8 @@ public class Solution
             {
                 nums[i + 1] += 1;
                 sums[i + 1] += digit;
-                cons[i + 1] = (int)((cons[i + 1] * 10L + digit) % Modulus);
+                var next = cons[i + 1] * 10L + digit;
+                cons[i + 1] = (int)(next % Modulus);
             }
         }
 
@@ -48,7 +49,7 @@ public class Solution
 
             var num = nums[r + 1] - nums[l];
             var sum = sums[r + 1] - sums[l];
-            var con = cons[r + 1] - cons[l] * (long)Pow10[num];
+            var con = cons[r + 1] - cons[l] * 1L * Pow10[num];
             var x = (con % Modulus + Modulus) % Modulus;
             result[i] = (int)(x * sum % Modulus);
         }
