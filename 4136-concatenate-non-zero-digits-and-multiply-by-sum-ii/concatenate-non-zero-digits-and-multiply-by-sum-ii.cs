@@ -24,19 +24,20 @@ public class Solution
             digitSums[i + 1] = (int)((digitSums[i + 1] + digit) % Modulus);
         }
 
-        var result = Array.ConvertAll(queries, query =>
+        var result = new int[queries.Length];
+
+        for (var i = 0; i < queries.Length; i++)
         {
-            var l = query[0];
-            var r = query[1];
+            var l = queries[i][0];
+            var r = queries[i][1];
 
             var nums = digitNums[r + 1] - digitNums[l];
             var pow = (int)BigInteger.ModPow(10, nums, Modulus);
             var x = (int)((digitCons[r + 1] - 1L * digitCons[l] * pow % Modulus) % Modulus);
             x = (x + Modulus) % Modulus;
             var sum = digitSums[r + 1] - digitSums[l];
-            var answer = (int)(1L * x * sum % Modulus);
-            return answer;
-        });
+            result[i] = (int)(1L * x * sum % Modulus);
+        }
 
         return result;
     }
