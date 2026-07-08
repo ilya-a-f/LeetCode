@@ -19,7 +19,7 @@ public class Solution
         var n = s.Length;
         var digitNums = new int[n + 1];
         var digitSums = new int[n + 1];
-        var digitCons = new int[n + 1];
+        var digitCons = new long[n + 1];
 
         for (var i = 0; i < n; i++)
         {
