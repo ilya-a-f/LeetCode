@@ -1,17 +1,17 @@
 public class Solution
 {
+    static int MaxN = 100_000;
     static int Modulus = 1_000_000_007;
-    static long[] Pow10 = InitPow10(100_000);
+    static long[] Pow10 = new long[MaxN + 1];
 
-    static long[] InitPow10(int maxN)
+    static Solution()
     {
-        var pow10 = new long[maxN + 1];
-        pow10[0] = 1;
+        Pow10[0] = 1;
 
-        for (var i = 1; i <= maxN; i++)
-            pow10[i] = pow10[i - 1] * 10 % Modulus;
-
-        return pow10;
+        for (var i = 1; i <= MaxN; i++)
+        {
+            Pow10[i] = Pow10[i - 1] * 10 % Modulus;
+        }
     }
 
     public int[] SumAndMultiply(string s, int[][] queries)
