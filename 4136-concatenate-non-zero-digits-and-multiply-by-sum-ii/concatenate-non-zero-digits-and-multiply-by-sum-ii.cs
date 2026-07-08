@@ -35,6 +35,7 @@ public class Solution
             {
                 nums[i + 1] += 1;
                 sums[i + 1] += digit;
+
                 var next = cons[i + 1] * 10L + digit;
                 cons[i + 1] = (int)(next % Modulus);
             }
