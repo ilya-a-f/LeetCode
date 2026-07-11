@@ -18,17 +18,16 @@ public class Solution
         {
             Union(edge[0], edge[1]);
         }
-        
+
         for (var i = 0; i < n; i++)
         {
-            var v = vertices[i];
-            var c = connections[i];
-
-            if (i != roots[i])
-                continue;
-
-            if (v * (v - 1) / 2 == c)
-                result += 1;
+            if (i == roots[i])
+            {
+                var v = vertices[i];
+                var c = connections[i];
+                if (v * (v - 1) / 2 == c)
+                    result += 1;
+            }
         }
 
         return result;
@@ -56,7 +55,7 @@ public class Solution
                 connections[root1] += connections[root2];
             }
 
-            connections[root1]++;
+            connections[root1] += 1;
         }
     }
 }
