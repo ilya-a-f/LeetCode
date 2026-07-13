@@ -1,33 +1,29 @@
 public class Solution
 {
-    static readonly int[] SequentialDigitsArray =
-    [..
-        from digits in Enumerable.Range(2, 9)
-        from num in Generate(digits)
-        select num
-    ];
+    static readonly List<int> SequentialDigitsCache = new();
 
-    public IList<int> SequentialDigits(int low, int high)
+    static Solution()
     {
-        var from = Array.BinarySearch(SequentialDigitsArray, low);
-        from = from < 0 ? ~from : from;
-
-        var to = Array.BinarySearch(SequentialDigitsArray, high);
-        to = to < 0 ? ~to : to + 1;
-
-        return SequentialDigitsArray[from..to];
-    }
-
-    public static IEnumerable<int> Generate(int digits)
-    {
-        for (var i = 1; i <= 10 - digits; i++)
+        for (var digits = 2; digits <= 9; digits++)
+        for (var fst = 1; fst <= 10 - digits; fst++)
         {
             var num = 0;
 
-            for (var d = 0; d < digits; d++)
-                num = num * 10 + i + d;
+            for (var i = 0; i < digits; i++)
+                num = num * 10 + fst + i;
 
-            yield return num;
+            SequentialDigitsCache.Add(num);
         }
+    }
+
+    public IList<int> SequentialDigits(int low, int high)
+    {
+        var from = SequentialDigitsCache.BinarySearch(low);
+        from = from < 0 ? ~from : from;
+
+        var to = SequentialDigitsCache.BinarySearch(high);
+        to = to < 0 ? ~to : to + 1;
+
+        return SequentialDigitsCache[from..to];
     }
 }
