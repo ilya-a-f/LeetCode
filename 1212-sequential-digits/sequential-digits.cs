@@ -1,8 +1,6 @@
 public class Solution
 {
-    static int[] SequentialDigitsArray = InitSequentialDigits();
-
-    static int[] InitSequentialDigits() =>
+    static int[] SequentialDigitsArray =
     [..
         from digits in Enumerable.Range(1, 9)
         from num in Generate(digits)
