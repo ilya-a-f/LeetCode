@@ -16,25 +16,25 @@ public class Solution
 
             if (map.TryGetValue(chr, out var match))
             {
-                if (string.CompareOrdinal(match, 0, s, indexS, match.Length) != 0)
+                if (string.CompareOrdinal(match, 0, s, indexS, match.Length) == 0)
+                    return Search(indexP + 1, indexS + match.Length);
+                else
                     return false;
-
-                return Search(indexP + 1, indexS + match.Length);
             }
 
             for (var end = indexS; end < s.Length; end++)
             {
-                var option = s[indexS..(end + 1)];
-                if (matches.Contains(option))
+                var candidate = s[indexS..(end + 1)];
+                if (matches.Contains(candidate))
                     continue;
 
-                map[chr] = option;
-                matches.Add(option);
+                map[chr] = candidate;
+                matches.Add(candidate);
 
                 if (Search(indexP + 1, end + 1))
                     return true;
-                
-                matches.Remove(option);
+
+                matches.Remove(candidate);
                 map.Remove(chr);
             }
 
