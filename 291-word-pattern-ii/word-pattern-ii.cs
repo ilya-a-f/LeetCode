@@ -4,33 +4,36 @@ public class Solution
     {
         var mapping = new Dictionary<char, string>();
         var matches = new HashSet<string>();
-        return Search(0, 0);
+        return Search(pattern, s);
 
-        bool Search(int indexP, int indexS)
+        bool Search(ReadOnlySpan<char> p, ReadOnlySpan<char> s)
         {
-            if (indexP == pattern.Length || indexS == s.Length)
-                return indexP == pattern.Length && indexS == s.Length;
+            if (p.IsEmpty || s.IsEmpty)
+                return p.IsEmpty && s.IsEmpty;
 
-            var character = pattern[indexP];
+            var character = p[0];
 
             if (mapping.TryGetValue(character, out var match))
             {
-                if (string.CompareOrdinal(match, 0, s, indexS, match.Length) == 0)
-                    return Search(indexP + 1, indexS + match.Length);
-                else
+                if (match.Length > s.Length)
                     return false;
+
+                if (!s[..match.Length].SequenceEqual(match))
+                    return false;
+
+                return Search(p.Slice(1), s.Slice(match.Length));
             }
 
-            for (var nextS = indexS + 1; nextS <= s.Length; nextS++)
+            for (var len = 1; len <= s.Length; len++)
             {
-                var candidate = s[indexS..nextS];
+                var candidate = new string(s.Slice(0, len));
                 if (matches.Contains(candidate))
                     continue;
 
                 matches.Add(candidate);
                 mapping.Add(character, candidate);
 
-                if (Search(indexP + 1, nextS))
+                if (Search(p.Slice(1), s.Slice(len)))
                     return true;
 
                 matches.Remove(candidate);
