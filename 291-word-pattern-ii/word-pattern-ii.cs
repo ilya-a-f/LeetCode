@@ -11,9 +11,9 @@ public class Solution
             if (indexP == pattern.Length || indexS == s.Length)
                 return indexP == pattern.Length && indexS == s.Length;
 
-            var chr = pattern[indexP];
+            var character = pattern[indexP];
 
-            if (mapping.TryGetValue(chr, out var match))
+            if (mapping.TryGetValue(character, out var match))
             {
                 if (string.CompareOrdinal(match, 0, s, indexS, match.Length) == 0)
                     return Search(indexP + 1, indexS + match.Length);
@@ -28,13 +28,13 @@ public class Solution
                     continue;
 
                 matches.Add(candidate);
-                mapping.Add(chr, candidate);
+                mapping.Add(character, candidate);
 
                 if (Search(indexP + 1, nextS))
                     return true;
 
                 matches.Remove(candidate);
-                mapping.Remove(chr);
+                mapping.Remove(character);
             }
 
             return false;
