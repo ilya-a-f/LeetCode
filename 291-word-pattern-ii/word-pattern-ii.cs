@@ -21,11 +21,10 @@ public class Solution
                     return false;
             }
 
-            var remainingPatternChars = pattern.Length - indexP - 1;
-            var maxNextS = s.Length - remainingPatternChars;
+            var remainingChars = pattern.Length - indexP - 1;
+            var maxNextS = s.Length - remainingChars;
 
             for (var nextS = indexS + 1; nextS <= maxNextS; nextS++)
-
             {
                 var candidate = s[indexS..nextS];
                 if (matches.Contains(candidate))
