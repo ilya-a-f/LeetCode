@@ -2,7 +2,7 @@ public class Solution
 {
     static readonly int[] SequentialDigitsArray =
     [..
-        from digits in Enumerable.Range(2, 9)
+        from digits in Enumerable.Range(1, 9)
         from num in Generate(digits)
         select num
     ];
