@@ -2,9 +2,9 @@ public class Solution
 {
     public bool WordPatternMatch(string pattern, string s)
     {
-        var map = new Dictionary<char, string>();
+        var mapping = new Dictionary<char, string>();
         var matches = new HashSet<string>();
-        return Search(indexP: 0, indexS: 0);
+        return Search(0, 0);
 
         bool Search(int indexP, int indexS)
         {
@@ -13,7 +13,7 @@ public class Solution
 
             var chr = pattern[indexP];
 
-            if (map.TryGetValue(chr, out var match))
+            if (mapping.TryGetValue(chr, out var match))
             {
                 if (string.CompareOrdinal(match, 0, s, indexS, match.Length) == 0)
                     return Search(indexP + 1, indexS + match.Length);
@@ -27,14 +27,14 @@ public class Solution
                 if (matches.Contains(candidate))
                     continue;
 
-                map[chr] = candidate;
                 matches.Add(candidate);
+                mapping.Add(chr, candidate);
 
                 if (Search(indexP + 1, nextS))
                     return true;
 
                 matches.Remove(candidate);
-                map.Remove(chr);
+                mapping.Remove(chr);
             }
 
             return false;
