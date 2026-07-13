@@ -10,9 +10,9 @@ public class Solution
     public IList<int> SequentialDigits(int low, int high)
     {
         var from = Array.BinarySearch(SequentialDigitsArray, low);
-        var to = Array.BinarySearch(SequentialDigitsArray, high + 1);
+        var to = Array.BinarySearch(SequentialDigitsArray, high);
         from = from < 0 ? ~from : from;
-        to = to < 0 ? ~to: to;
+        to = Math.Abs(to + 1);
         return SequentialDigitsArray[from..to];
     }
 
