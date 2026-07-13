@@ -18,19 +18,12 @@ public class Solution
 
     public static IEnumerable<int> Generate(int digits)
     {
-        var num = 0;
-
-        for (var i = 1; i <= 9; i++)
+        for (var i = 1; i <= 10 - digits; i++)
         {
-            num = 0;
-            var count = 10 - i;
-            if (count < digits)
-                continue;
+            var num = 0;
 
-            for (var d = 0; d < Math.Min(count, digits); d++)
-            {
+            for (var d = 0; d < digits; d++)
                 num = num * 10 + i + d;
-            }
 
             yield return num;
         }
