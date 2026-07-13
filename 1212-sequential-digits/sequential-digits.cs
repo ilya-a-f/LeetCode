@@ -1,20 +1,24 @@
 public class Solution
 {
+    static int[] SequentialDigitsArray = InitSequentialDigits();
+
+    static int[] InitSequentialDigits() =>
+    [..
+        from digits in Enumerable.Range(1, 9)
+        from num in Generate(digits)
+        select num
+    ];
+
     public IList<int> SequentialDigits(int low, int high)
     {
-        var result = new List<int>();
-
-        for (var digits = 1; digits <= 9; digits++)
-        foreach (var num in Generate(digits))
-        {
-            if (low <= num && num <= high)
-                result.Add(num);
-        }
-
-        return result;
+        var from = Array.BinarySearch(SequentialDigitsArray, low);
+        var to = Array.BinarySearch(SequentialDigitsArray, high + 1);
+        from = from < 0 ? ~from : from;
+        to = to < 0 ? ~to: to;
+        return SequentialDigitsArray[from..to];
     }
 
-    public IEnumerable<int> Generate(int digits)
+    public static IEnumerable<int> Generate(int digits)
     {
         var num = 0;
 
