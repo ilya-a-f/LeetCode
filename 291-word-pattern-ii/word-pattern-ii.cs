@@ -25,18 +25,19 @@ public class Solution
             for (var end = indexS; end < s.Length; end++)
             {
                 var option = s[indexS..(end + 1)];
-                if (!matches.Add(option))
+                if (matches.Contains(option))
                     continue;
 
                 map[chr] = option;
+                matches.Add(option);
 
                 if (Search(indexP + 1, end + 1))
                     return true;
                 
                 matches.Remove(option);
+                map.Remove(chr);
             }
 
-            map.Remove(chr);
             return false;
         }
     }
