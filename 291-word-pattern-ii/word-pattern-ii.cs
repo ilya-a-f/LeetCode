@@ -3,6 +3,7 @@ public class Solution
     public bool WordPatternMatch(string pattern, string s)
     {
         var mapping = new Dictionary<char, string>();
+        var matches = new HashSet<string>();
         return Search(0, 0);
 
         bool Search(int pIndex, int sIndex)
@@ -23,14 +24,16 @@ public class Solution
             for (var sNext = sIndex + 1; sNext <= s.Length; sNext++)
             {
                 var candidate = s[sIndex..sNext];
-                if (mapping.ContainsValue(candidate))
+                if (matches.Contains(candidate))
                     continue;
 
+                matches.Add(candidate);
                 mapping.Add(character, candidate);
 
                 if (Search(pIndex + 1, sNext))
                     return true;
 
+                matches.Remove(candidate);
                 mapping.Remove(character);
             }
 
