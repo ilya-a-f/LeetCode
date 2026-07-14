@@ -4,9 +4,9 @@ public class Solution
     {
         var mapping = new Dictionary<char, string>();
         var matches = new HashSet<string>();
-        return Search(0, 0);
+        return TryMatch(0, 0);
 
-        bool Search(int pIndex, int sIndex)
+        bool TryMatch(int pIndex, int sIndex)
         {
             if (pIndex == pattern.Length || sIndex == s.Length)
                 return pIndex == pattern.Length && sIndex == s.Length;
@@ -16,7 +16,7 @@ public class Solution
             if (mapping.TryGetValue(character, out var match))
             {
                 if (string.CompareOrdinal(match, 0, s, sIndex, match.Length) == 0)
-                    return Search(pIndex + 1, sIndex + match.Length);
+                    return TryMatch(pIndex + 1, sIndex + match.Length);
                 else
                     return false;
             }
@@ -30,7 +30,7 @@ public class Solution
                 matches.Add(candidate);
                 mapping.Add(character, candidate);
 
-                if (Search(pIndex + 1, sNext))
+                if (TryMatch(pIndex + 1, sNext))
                     return true;
 
                 matches.Remove(candidate);
