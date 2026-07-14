@@ -3,37 +3,34 @@ public class Solution
     public bool WordPatternMatch(string pattern, string s)
     {
         var mapping = new Dictionary<char, string>();
-        var matches = new HashSet<string>();
         return Search(0, 0);
 
-        bool Search(int indexP, int indexS)
+        bool Search(int pIndex, int sIndex)
         {
-            if (indexP == pattern.Length || indexS == s.Length)
-                return indexP == pattern.Length && indexS == s.Length;
+            if (pIndex == pattern.Length || sIndex == s.Length)
+                return pIndex == pattern.Length && sIndex == s.Length;
 
-            var character = pattern[indexP];
+            var character = pattern[pIndex];
 
             if (mapping.TryGetValue(character, out var match))
             {
-                if (string.CompareOrdinal(match, 0, s, indexS, match.Length) == 0)
-                    return Search(indexP + 1, indexS + match.Length);
+                if (string.CompareOrdinal(match, 0, s, sIndex, match.Length) == 0)
+                    return Search(pIndex + 1, sIndex + match.Length);
                 else
                     return false;
             }
 
-            for (var nextS = indexS + 1; nextS <= s.Length; nextS++)
+            for (var sNext = sIndex + 1; sNext <= s.Length; sNext++)
             {
-                var candidate = s[indexS..nextS];
-                if (matches.Contains(candidate))
+                var candidate = s[sIndex..sNext];
+                if (mapping.ContainsValue(candidate))
                     continue;
 
-                matches.Add(candidate);
                 mapping.Add(character, candidate);
 
-                if (Search(indexP + 1, nextS))
+                if (Search(pIndex + 1, sNext))
                     return true;
 
-                matches.Remove(candidate);
                 mapping.Remove(character);
             }
 
