@@ -16,7 +16,7 @@ public class Solution
 
             Generate(current + word[index], index + 1);
 
-            if (char.IsDigit(current.ElementAtOrDefault(^1)))
+            if (current.Length > 0 && char.IsDigit(current[^1]))
                 return;
 
             for (var next = index + 1; next <= word.Length; next++)
