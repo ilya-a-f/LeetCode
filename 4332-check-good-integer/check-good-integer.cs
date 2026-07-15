@@ -2,8 +2,8 @@ public class Solution
 {
     public bool CheckGoodInteger(int n)
     {
-        var squareSum = 0;
         var digitSum = 0;
+        var squareSum = 0;
 
         while (n > 0)
         {
