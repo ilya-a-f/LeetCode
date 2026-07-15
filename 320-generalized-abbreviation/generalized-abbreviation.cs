@@ -16,13 +16,13 @@ public class Solution
 
             Generate(current + word[index], index + 1);
 
-            if (current.Length > 0 && char.IsDigit(current[^1]))
+            if (char.IsDigit(current.ElementAtOrDefault(^1)))
                 return;
 
-            for (var i = index; i < word.Length; i++)
+            for (var next = index + 1; next <= word.Length; next++)
             {
-                var len = i - index + 1;
-                Generate(current + len, i + 1);
+                var length = next - index;
+                Generate(current + length, next);
             }
         }
     }
