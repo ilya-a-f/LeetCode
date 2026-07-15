@@ -20,20 +20,20 @@ public class Solution
         }
 
         return result;
+    }
 
-        int GetDigitRange(int num)
+    public static int GetDigitRange(int num)
+    {
+        var min = int.MaxValue;
+        var max = int.MinValue;
+
+        while (num > 0)
         {
-            var min = int.MaxValue;
-            var max = int.MinValue;
-
-            while (num > 0)
-            {
-                (num, var digit) = int.DivRem(num, 10);
-                min = Math.Min(min, digit);
-                max = Math.Max(max, digit);
-            }
-
-            return max - min;
+            (num, var digit) = int.DivRem(num, 10);
+            min = Math.Min(min, digit);
+            max = Math.Max(max, digit);
         }
+
+        return max - min;
     }
 }
