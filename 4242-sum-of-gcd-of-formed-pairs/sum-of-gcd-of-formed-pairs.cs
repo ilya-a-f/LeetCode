@@ -2,9 +2,10 @@ public class Solution
 {
     public long GcdSum(int[] nums)
     {
+        var result = 0L;
         var n = nums.Length;
-        var prefixGcd = new int[n];
         var mx = int.MinValue;
+        var prefixGcd = new int[n];
 
         for (var i = 0; i < n; i++)
         {
@@ -13,7 +14,6 @@ public class Solution
         }
 
         Array.Sort(prefixGcd);
-        var result = 0L;
 
         for (var i = 0; i < n / 2; i++)
         {
@@ -21,7 +21,7 @@ public class Solution
             result += Gcd(prefixGcd[i], prefixGcd[j]);
         }
 
-        return result;        
+        return result;
     }
 
     int Gcd(int a, int b)
