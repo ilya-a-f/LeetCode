@@ -1,17 +1,38 @@
 public class Solution
 {
-    public int NextBeautifulNumber(int n)
-    {
-        do
-        {
-            n++;
-        }
-        while(!IsBeautiful(n));
+    const int MaxN = 1_000_000;
+    static List<int> BeatuifulNumbers = InitBeautifulNumbers(MaxN);
 
-        return n;
+    static List<int> InitBeautifulNumbers(int maxN)
+    {
+        var list = new List<int>();
+
+        for (var i = 0; i <= maxN; i++)
+        {
+            if (IsBeautifulNumber(i))
+                list.Add(i);
+        }
+
+        for (var i = maxN;;i++)
+        {
+            if (IsBeautifulNumber(i))
+            {
+                list.Add(i);
+                break;
+            }
+        }
+
+        return list;
     }
 
-    static bool IsBeautiful(int num)
+    public int NextBeautifulNumber(int n)
+    {
+        var i = BeatuifulNumbers.BinarySearch(n);
+        i = i < 0 ? ~i : i + 1;
+        return BeatuifulNumbers[i];
+    }
+
+    static bool IsBeautifulNumber(int num)
     {
         Span<int> freq = stackalloc int[10];
 
