@@ -2,49 +2,47 @@ public class Solution
 {
     public int MaxCompatibilitySum(int[][] students, int[][] mentors)
     {
-        var n = students[0].Length;
-        var m = students.Length;
-        var scores = GetScores();
-        var result = 0;
-        var used = new bool[m];
-        Search(index: 0, 0);
-        return result;
+        var maxScore = 0;
+        var scores = GetScores(students, mentors);
+        var used = new bool[mentors.Length];
+        Search(student: 0, sumScore: 0);
+        return maxScore;
 
-        void Search(int index, int curScore)
+        void Search(int student, int sumScore)
         {
-            if (index == m)
+            if (student == students.Length)
             {
-                result = Math.Max(result, curScore);
+                maxScore = Math.Max(sumScore, maxScore);
                 return;
             }
 
-            for (var i = 0; i < m; i++)
+            for (var mentor = 0; mentor < mentors.Length; mentor++)
             {
-                if (used[i])
+                if (used[mentor])
                     continue;
-                
-                used[i] = true;
-                var score = scores[index][i];
-                Search(index + 1, curScore + score);
-                used[i] = false;
+
+                used[mentor] = true;
+                var score = scores[student][mentor];
+                Search(student + 1, sumScore + score);
+                used[mentor] = false;
             }
         }
+    }
 
-        int[][] GetScores()
+    static int[][] GetScores(int[][] students, int[][] mentors)
+    {
+        var questions = students[0].Length;
+        var scores = new int[students.Length][];
+
+        for (var q = 0; q < questions; q++)
+        for (var m = 0; m < mentors.Length; m++)
+        for (var s = 0; s < students.Length; s++)
         {
-            var scores = new int[m][];
-
-            for (var i = 0; i < m; i++)
-            for (var j = 0; j < m; j++)
-            for (var k = 0; k < n; k++)
-            {
-                scores[i] ??= new int[m];
-                var answerS = students[i][k];
-                var answerM = mentors[j][k];
-                scores[i][j] += answerS == answerM ? 1 : 0;
-            }
-
-            return scores;
+            scores[s] ??= new int[mentors.Length];
+            if (students[s][q] == mentors[m][q])
+                scores[s][m] += 1;
         }
+
+        return scores;;
     }
 }
