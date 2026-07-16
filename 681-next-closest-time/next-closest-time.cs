@@ -19,9 +19,8 @@ public class Solution
             valid = hh < 24 && mm < 60;
         }
 
-        var resultHH = buffer[0] * 10 + buffer[1];
-        var resultMM = buffer[2] * 10 + buffer[3];
-        return $"{resultHH:d2}:{resultMM:d2}";
+        return string.Format("{0}{1}:{2}{3}",
+            buffer[0], buffer[1], buffer[2], buffer[3]);
     }
 
     void ParseTime(string time, Span<int> buffer, Span<bool> digits)
