@@ -8,9 +8,9 @@ public class Solution
 
         do
         {
-            for (var i = 1; i <= buffer.Length; i++)
+            for (var i = buffer.Length - 1; i >= 0; i--)
             {
-                if (FindNextDigit(ref buffer[^i], digits))
+                if (FindNextDigit(ref buffer[i], digits))
                     break;
             }
         }
