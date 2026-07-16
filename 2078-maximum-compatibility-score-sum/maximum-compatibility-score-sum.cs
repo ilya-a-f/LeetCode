@@ -4,6 +4,7 @@ public class Solution
     {
         var n = students[0].Length;
         var m = students.Length;
+        var scores = GetScores();
         var result = 0;
         var used = new bool[m];
         Search(index: 0, 0);
@@ -23,24 +24,27 @@ public class Solution
                     continue;
                 
                 used[i] = true;
-                var score = GetScore(index, i);
+                var score = scores[index][i];
                 Search(index + 1, curScore + score);
                 used[i] = false;
             }
         }
 
-        int GetScore(int student, int mentor)
+        int[][] GetScores()
         {
-            var score = 0;
+            var scores = new int[m][];
 
-            for (var i = 0; i < n; i++)
+            for (var i = 0; i < m; i++)
+            for (var j = 0; j < m; j++)
+            for (var k = 0; k < n; k++)
             {
-                var answerS = students[student][i];
-                var answerM = mentors[mentor][i];
-                score += answerS == answerM ? 1 : 0;
+                scores[i] ??= new int[m];
+                var answerS = students[i][k];
+                var answerM = mentors[j][k];
+                scores[i][j] += answerS == answerM ? 1 : 0;
             }
 
-            return score;
+            return scores;
         }
     }
 }
