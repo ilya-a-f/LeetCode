@@ -2,15 +2,15 @@ public class Solution
 {
     public string NextClosestTime(string time)
     {
-        Span<int> buffer = stackalloc int[4];
         Span<bool> digits = stackalloc bool[10];
-        ParseTime(time, buffer, digits);
+        Span<int> buffer = stackalloc int[4];
+        ParseTime(time, digits, buffer);
 
         for (var valid = false; !valid;)
         {
-            for (var i = buffer.Length - 1; i >= 0; i--)
+            for (var i = 1; i <= buffer.Length; i++)
             {
-                if (FindNextDigit(ref buffer[i], digits))
+                if (FindNextDigit(ref buffer[^i], digits))
                     break;
             }
 
@@ -19,11 +19,13 @@ public class Solution
             valid = hh < 24 && mm < 60;
         }
 
-        return string.Format("{0}{1}:{2}{3}",
-            buffer[0], buffer[1], buffer[2], buffer[3]);
+        var resHH = buffer[0] * 10 + buffer[1];
+        var resMM = buffer[2] * 10 + buffer[3];
+        var result = new TimeOnly(resHH, resMM);
+        return result.ToString("HH:mm");
     }
 
-    void ParseTime(string time, Span<int> buffer, Span<bool> digits)
+    void ParseTime(string time, Span<bool> digits, Span<int> buffer)
     {
         var places = new[] { 0, 1, 3, 4 };
 
