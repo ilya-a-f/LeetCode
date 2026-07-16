@@ -14,9 +14,8 @@ public class Solution
                     break;
             }
 
-            var minutes = buffer[2] * 10 + buffer[3];
             var hours = buffer[0] * 10 + buffer[1];
-            valid = hours < 24 && minutes < 60;
+            valid = hours < 24 && buffer[2] < 6;
         }
 
         var hh = buffer[0] * 10 + buffer[1];
