@@ -3,30 +3,29 @@ public class Solution
     public int CountArrangement(int n)
     {
         var used = new bool[n + 1];
-        var result = 0;
-        Generate(1);
-        return result;
+        return Count(index: 1);
 
-        void Generate(int index)
+        int Count(int index)
         {
             if (index == n + 1)
-            {
-                result += 1;
-                return;
-            }
+                return 1;
 
-            for (var i = 1; i <= n; i++)
+            var count = 0;
+
+            for (var num = 1; num <= n; num++)
             {
-                if (used[i])
+                if (used[num])
                     continue;
 
-                if (i % index == 0 || index % i == 0)
+                if (num % index == 0 || index % num == 0)
                 {
-                    used[i] = true;
-                    Generate(index + 1);
-                    used[i] = false;
+                    used[num] = true;
+                    count += Count(index + 1);
+                    used[num] = false;
                 }
             }
+
+            return count;
         }
     }
 }
