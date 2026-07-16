@@ -20,7 +20,7 @@ public class Solution
         {
             for (var i = buffer.Length - 1; i >= 0; i--)
             {
-                if (Next(ref buffer[i], digits))
+                if (TryNext(ref buffer[i], digits))
                     break;
             }
 
@@ -29,12 +29,12 @@ public class Solution
             valid = hh < 24 && mm < 60;
         }
 
-        var h = buffer[0] * 10 + buffer[1];
-        var m = buffer[2] * 10 + buffer[3];
-        return $"{h:d2}:{m:d2}";
+        var hours = buffer[0] * 10 + buffer[1];
+        var minutes = buffer[2] * 10 + buffer[3];
+        return $"{hours:d2}:{minutes:d2}";
     }
 
-    bool Next(ref int num, bool[] digits)
+    bool TryNext(ref int num, bool[] digits)
     {
         for (var i = num + 1; i <= 9; i++)
         {
