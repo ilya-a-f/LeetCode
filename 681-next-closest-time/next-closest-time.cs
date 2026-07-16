@@ -14,11 +14,14 @@ public class Solution
                     break;
             }
 
-            valid = buffer[0] * 10 + buffer[1] < 24 && buffer[2] < 6;
+            var minutes = buffer[2] * 10 + buffer[3];
+            var hours = buffer[0] * 10 + buffer[1];
+            valid = hours < 24 && minutes < 60;
         }
 
-        return string.Format("{0}{1}:{2}{3}",
-            buffer[0], buffer[1], buffer[2], buffer[3]);
+        var hh = buffer[0] * 10 + buffer[1];
+        var mm = buffer[2] * 10 + buffer[3];
+        return $"{hh:d2}:{mm:d2}";
     }
 
     void ParseTime(string time, Span<bool> digits, Span<int> buffer)
