@@ -21,9 +21,9 @@ public class Solution
         return $"{hh:d2}:{mm:d2}";
     }
 
-    static bool IsValidTime(Span<int> buffer) =>
-        buffer[0] * 10 + buffer[1] < 24 &&
-        buffer[2] * 10 + buffer[3] < 60;
+    bool IsValidTime(Span<int> buffer) =>
+        buffer[2] < 6 && buffer[0] < 2 ||
+        buffer[2] < 6 && buffer[0] == 2 && buffer[1] < 4;
 
     void ParseTime(string time, Span<bool> digits, Span<int> buffer)
     {
