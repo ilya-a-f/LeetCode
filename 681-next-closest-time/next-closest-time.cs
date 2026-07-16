@@ -4,16 +4,13 @@ public class Solution
     {
         Span<int> buffer = stackalloc int[4];
         Span<bool> digits = stackalloc bool[10];
-        Span<int> nextGreater = stackalloc int[10]; // precomputed "next available digit > d" table
         ParseTime(time, buffer, digits);
-        BuildNextGreaterTable(digits, nextGreater);  // O(10) one-time precomputation instead of repeated scans
-        var smallest = FindSmallestDigit(digits);    // cache smallest available digit for O(1) wrap-around
 
         for (var valid = false; !valid;)
         {
             for (var i = buffer.Length - 1; i >= 0; i--)
             {
-                if (FindNextDigit(ref buffer[i], nextGreater, smallest))
+                if (FindNextDigit(ref buffer[i], digits))
                     break;
             }
 
@@ -39,37 +36,26 @@ public class Solution
         }
     }
 
-    // For every digit 0-9, precompute the smallest available digit strictly greater than it (-1 if none)
-    void BuildNextGreaterTable(Span<bool> digits, Span<int> nextGreater)
+    bool FindNextDigit(ref int digit, Span<bool> digits)
     {
-        var next = -1;
-        for (var d = 9; d >= 0; d--)
+        for (var next = digit + 1; next <= 9; next++)
         {
-            nextGreater[d] = next;
-            if (digits[d])
-                next = d;
+            if (digits[next])
+            {
+                digit = next;
+                return true;
+            }
         }
-    }
 
-    int FindSmallestDigit(Span<bool> digits)
-    {
-        for (var d = 0; d <= 9; d++)
-            if (digits[d])
-                return d;
+        for (var next = 0; next <= digit; next++)
+        {
+            if (digits[next])
+            {
+                digit = next;
+                return false;
+            }
+        }
 
         throw new Exception("Unreachable code");
-    }
-
-    bool FindNextDigit(ref int digit, Span<int> nextGreater, int smallest)
-    {
-        var next = nextGreater[digit]; // O(1) lookup replaces the old O(10) linear scan
-        if (next != -1)
-        {
-            digit = next;
-            return true;
-        }
-
-        digit = smallest; // O(1) wrap using cached smallest digit
-        return false;
     }
 }
