@@ -15,14 +15,11 @@ public class Solution
             }
 
             var hh = buffer[0] * 10 + buffer[1];
-            var mm = buffer[2] * 10 + buffer[3];
-            valid = hh < 24 && mm < 60;
+            valid = hh < 24 && buffer[2] < 6;
         }
 
-        var resHH = buffer[0] * 10 + buffer[1];
-        var resMM = buffer[2] * 10 + buffer[3];
-        var result = new TimeOnly(resHH, resMM);
-        return result.ToString("HH:mm");
+        return string.Format("{0}{1}:{2}{3}",
+            buffer[0], buffer[1], buffer[2], buffer[3]);
     }
 
     void ParseTime(string time, Span<bool> digits, Span<int> buffer)
