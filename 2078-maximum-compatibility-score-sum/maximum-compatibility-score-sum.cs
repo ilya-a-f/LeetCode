@@ -4,11 +4,10 @@ public class Solution
     {
         var maxScore = 0;
         var scores = GetScores(students, mentors);
-        var used = new bool[mentors.Length];
-        Search(student: 0, sumScore: 0);
+        Search(student: 0, sumScore: 0, used: 0);
         return maxScore;
 
-        void Search(int student, int sumScore)
+        void Search(int student, int sumScore, int used)
         {
             if (student == students.Length)
             {
@@ -18,13 +17,11 @@ public class Solution
 
             for (var mentor = 0; mentor < mentors.Length; mentor++)
             {
-                if (used[mentor])
+                if ((used & 1 << mentor) != 0)
                     continue;
 
-                used[mentor] = true;
                 var score = scores[student][mentor];
-                Search(student + 1, sumScore + score);
-                used[mentor] = false;
+                Search(student + 1, sumScore + score, used | 1 << mentor);
             }
         }
     }
@@ -34,9 +31,9 @@ public class Solution
         var questions = students[0].Length;
         var scores = new int[students.Length][];
 
-        for (var q = 0; q < questions; q++)
-        for (var m = 0; m < mentors.Length; m++)
         for (var s = 0; s < students.Length; s++)
+        for (var m = 0; m < mentors.Length; m++)
+        for (var q = 0; q < questions; q++)
         {
             scores[s] ??= new int[mentors.Length];
             if (students[s][q] == mentors[m][q])
