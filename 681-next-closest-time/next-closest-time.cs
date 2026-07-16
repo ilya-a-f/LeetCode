@@ -16,15 +16,14 @@ public class Solution
         }
         while (!IsValidTime(buffer));
 
-        var hh = buffer[0] * 10 + buffer[1];
-        var mm = buffer[2] * 10 + buffer[3];
-        return $"{hh:d2}:{mm:d2}";
+        return string.Format("{0}{1}:{2}{3}",
+            buffer[0], buffer[1], buffer[2], buffer[3]);
     }
 
     static bool IsValidTime(Span<int> buffer) =>
         (buffer[0] < 2 || buffer[0] == 2 && buffer[1] < 4) && buffer[2] < 6;
 
-    void ParseTime(string time, Span<bool> digits, Span<int> buffer)
+    static void ParseTime(string time, Span<bool> digits, Span<int> buffer)
     {
         var places = new[] { 0, 1, 3, 4 };
 
@@ -37,7 +36,7 @@ public class Solution
         }
     }
 
-    bool FindNextDigit(ref int digit, Span<bool> digits)
+    static bool FindNextDigit(ref int digit, Span<bool> digits)
     {
         for (var next = digit + 1; next <= 9; next++)
         {
