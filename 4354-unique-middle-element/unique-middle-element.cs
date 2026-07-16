@@ -2,11 +2,11 @@ public class Solution
 {
     public bool IsMiddleElementUnique(int[] nums)
     {
-        var middle = nums.Length / 2;
+        var mid = nums.Length / 2;
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (i != middle && nums[i] == nums[middle])
+            if (i != mid && nums[i] == nums[mid])
                 return false;
         }
 
