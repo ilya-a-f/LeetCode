@@ -14,8 +14,7 @@ public class Solution
                     break;
             }
 
-            var hh = buffer[0] * 10 + buffer[1];
-            valid = hh < 24 && buffer[2] < 6;
+            valid = buffer[0] * 10 + buffer[1] < 24 && buffer[2] < 6;
         }
 
         return string.Format("{0}{1}:{2}{3}",
