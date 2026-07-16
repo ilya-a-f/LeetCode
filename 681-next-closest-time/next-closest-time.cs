@@ -36,22 +36,22 @@ public class Solution
         }
     }
 
-    bool FindNextDigit(ref int num, Span<bool> digits)
+    bool FindNextDigit(ref int digit, Span<bool> digits)
     {
-        for (var i = num + 1; i <= 9; i++)
+        for (var next = digit + 1; next <= 9; next++)
         {
-            if (digits[i])
+            if (digits[next])
             {
-                num = i;
+                digit = next;
                 return true;
             }
         }
 
-        for (var i = 0; i <= num; i++)
+        for (var next = 0; next <= digit; next++)
         {
-            if (digits[i])
+            if (digits[next])
             {
-                num = i;
+                digit = next;
                 return false;
             }
         }
