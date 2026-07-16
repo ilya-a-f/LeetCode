@@ -24,7 +24,7 @@ public class Solution
         return result;
     }
 
-    int Gcd(int a, int b)
+    static int Gcd(int a, int b)
     {
         while (b != 0)
             (a, b) = (b, a % b);
