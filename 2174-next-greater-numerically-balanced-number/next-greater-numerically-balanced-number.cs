@@ -1,7 +1,13 @@
 public class Solution
 {
-    const int MaxN = 1_000_000;
-    static List<int> BeatuifulNumbers = InitBeautifulNumbers(MaxN);
+    static List<int> BeatuifulNumbers = InitBeautifulNumbers(1_000_000);
+
+    public int NextBeautifulNumber(int n)
+    {
+        var i = BeatuifulNumbers.BinarySearch(n);
+        var next = Math.Abs(i + 1);
+        return BeatuifulNumbers[next];
+    }
 
     static List<int> InitBeautifulNumbers(int maxN)
     {
@@ -13,7 +19,7 @@ public class Solution
                 list.Add(i);
         }
 
-        for (var i = maxN;;i++)
+        for (var i = maxN + 1;; i++)
         {
             if (IsBeautifulNumber(i))
             {
@@ -23,13 +29,6 @@ public class Solution
         }
 
         return list;
-    }
-
-    public int NextBeautifulNumber(int n)
-    {
-        var i = BeatuifulNumbers.BinarySearch(n);
-        i = i < 0 ? ~i : i + 1;
-        return BeatuifulNumbers[i];
     }
 
     static bool IsBeautifulNumber(int num)
