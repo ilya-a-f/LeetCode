@@ -41,11 +41,4 @@ public static class ListNodeExtensions
 
         return prev;
     }
-
-    public static void PrintList(this ListNode head)
-    {
-        var values = head.Nodes().Select(n => n.val);
-        var str = string.Join(',', values);
-        Console.WriteLine($"[{str}]");
-    }
 }
