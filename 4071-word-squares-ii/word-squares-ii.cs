@@ -26,7 +26,7 @@ public class Solution
 
             for (var i = 0; i < n; i++)
             {
-                var valid = position switch
+                var valid = !used[i] && position switch
                 {
                     Top => true,
                     Left => words[i][0] == candidate[Top][0],
@@ -36,7 +36,7 @@ public class Solution
                         words[i][^1] == candidate[Right][^1],
                 };
 
-                if (valid && !used[i])
+                if (valid)
                 {
                     used[i] = true;
                     candidate[position] = words[i];
