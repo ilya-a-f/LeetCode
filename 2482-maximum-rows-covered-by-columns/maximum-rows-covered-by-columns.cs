@@ -16,10 +16,9 @@ public class Solution
         var mask = (1 << numSelect) - 1;
 
         while (mask < (1 << n))
-        {
-            
+        {
             var current = 0;
-            
+
             foreach (var row in rows)
             {
                 if ((row & mask) == row)
@@ -28,10 +27,10 @@ public class Solution
 
             result = Math.Max(result, current);
 
-            // Gosper's hack:
-            int c = mask & - mask;
-            int r = mask + c;
-            mask = (((r ^ mask) >> 2) / c) | r;
+            // Gosper's hack:
+            var c = mask & -mask;
+            var r = mask + c;
+            mask = (((r ^ mask) >> 2) / c) | r;
         }
 
         return result;
