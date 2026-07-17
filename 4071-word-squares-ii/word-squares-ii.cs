@@ -7,8 +7,7 @@ public class Solution
 
     public IList<IList<string>> WordSquares(string[] words)
     {
-        Array.Sort(words, StringComparer.Ordinal);
-
+        Array.Sort(words);
         var n = words.Length;
         var used = new bool[n];
         var candidate = new string[4];
