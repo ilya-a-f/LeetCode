@@ -31,9 +31,8 @@ public class Solution
                     Top => true,
                     Left => words[i][0] == candidate[Top][0],
                     Right => words[i][0] == candidate[Top][^1],
-                    Bottom =>
-                        words[i][0] == candidate[Left][^1] &&
-                        words[i][^1] == candidate[Right][^1],
+                    Bottom => words[i][0] == candidate[Left][^1]
+                            && words[i][^1] == candidate[Right][^1],
                 };
 
                 if (valid)
