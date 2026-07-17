@@ -19,7 +19,6 @@ public class Solution
 
             maximumRows = Math.Max(maximumRows, coveredRows);
 
-            // Gosper's hack:
             var c = mask & -mask;
             var r = mask + c;
             mask = (((r ^ mask) >> 2) / c) | r;
