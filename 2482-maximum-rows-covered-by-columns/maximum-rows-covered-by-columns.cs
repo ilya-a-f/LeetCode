@@ -13,10 +13,10 @@ public class Solution
             rows[i] |= matrix[i][j] << j;
         }
 
-        for (var mask = 0; mask < 1 << n; mask++)
-        {
-            if (int.PopCount(mask) != numSelect)
-                continue;
+        var mask = (1 << numSelect) - 1;
+
+        while (mask < (1 << n))
+        {
             
             var current = 0;
             
@@ -27,6 +27,11 @@ public class Solution
             }
 
             result = Math.Max(result, current);
+
+            // Gosper's hack:
+            int c = mask & - mask;
+            int r = mask + c;
+            mask = (((r ^ mask) >> 2) / c) | r;
         }
 
         return result;
