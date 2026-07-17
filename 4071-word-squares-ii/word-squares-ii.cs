@@ -13,12 +13,12 @@ public class Solution
         var used = new bool[n];
         var candidate = new string[4];
         var result = new List<IList<string>>();
-        Generate(index: 0);
+        Generate(position: Top);
         return result;
 
-        void Generate(int index)
+        void Generate(int position)
         {
-            if (index == 4)
+            if (position == candidate.Length)
             {
                 result.Add(candidate.ToArray());
                 return;
@@ -26,23 +26,21 @@ public class Solution
 
             for (var i = 0; i < n; i++)
             {
-                if (used[i])
-                    continue;
-
-                var valid = index switch
+                var valid = position switch
                 {
                     Top => true,
                     Left => words[i][0] == candidate[Top][0],
                     Right => words[i][0] == candidate[Top][^1],
-                    Bottom => words[i][0] == candidate[Left][^1]
-                        && words[i][^1] == candidate[Right][^1],
+                    Bottom =>
+                        words[i][0] == candidate[Left][^1] &&
+                        words[i][^1] == candidate[Right][^1],
                 };
 
-                if (valid)
+                if (valid && !used[i])
                 {
                     used[i] = true;
-                    candidate[index] = words[i];
-                    Generate(index + 1);
+                    candidate[position] = words[i];
+                    Generate(position + 1);
                     used[i] = false;
                 }
             }
