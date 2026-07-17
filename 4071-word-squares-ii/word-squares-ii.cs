@@ -20,7 +20,7 @@ public class Solution
         {
             if (position == candidate.Length)
             {
-                result.Add(candidate.ToArray());
+                result.Add([..candidate]);
                 return;
             }
 
