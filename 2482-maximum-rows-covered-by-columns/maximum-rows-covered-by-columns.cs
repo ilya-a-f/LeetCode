@@ -10,8 +10,7 @@ public class Solution
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
         {
-            if (matrix[i][j] != 0)
-                rows[i] |= 1 << j;
+            rows[i] |= matrix[i][j] << j;
         }
 
         for (var mask = 0; mask < 1 << n; mask++)
@@ -21,9 +20,9 @@ public class Solution
             
             var current = 0;
             
-            for (var row = 0; row < m; row++)
+            foreach (var row in rows)
             {
-                if ((rows[row] & mask) == rows[row])
+                if ((row & mask) == row)
                     current++;
             }
 
