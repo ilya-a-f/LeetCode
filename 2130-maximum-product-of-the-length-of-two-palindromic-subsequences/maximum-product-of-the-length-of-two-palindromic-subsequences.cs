@@ -38,7 +38,7 @@ public class Solution
                 var left = int.Log2(mask);
                 var right = int.TrailingZeroCount(mask);
 
-                if (s[^(left + 1)] != s[^(right + 1)])
+                if (s[left] != s[right])
                     return false;
 
                 mask ^= 1 << left | 1 << right;
