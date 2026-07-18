@@ -4,8 +4,9 @@ public class Solution
     {
         var max = nums.Max();
         var min = nums.Min();
-        return GCD(max, min);
-    }
+        return Gcd(max, min);
 
-    int GCD(int a, int b) => b == 0 ? a : GCD(b, a % b);
+        static int Gcd(int a, int b) =>
+            b == 0 ? a : Gcd(b, a % b);
+    }
 }
