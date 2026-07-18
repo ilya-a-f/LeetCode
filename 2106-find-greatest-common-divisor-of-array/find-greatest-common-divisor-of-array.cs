@@ -2,8 +2,15 @@ public class Solution
 {
     public int FindGCD(int[] nums)
     {
-        var max = nums.Max();
-        var min = nums.Min();
+        var max = int.MinValue;
+        var min = int.MaxValue;
+
+        foreach (var num in nums)
+        {
+            max = Math.Max(max, num);
+            min = Math.Min(min, num);
+        }
+
         return Gcd(max, min);
 
         static int Gcd(int a, int b)
