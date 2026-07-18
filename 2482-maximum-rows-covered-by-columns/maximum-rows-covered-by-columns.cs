@@ -26,6 +26,7 @@ public class Solution
 
     static void NextPopCount(ref int mask)
     {
+        // Gosper's Hack
         var c = mask & -mask;
         var r = mask + c;
         mask = (((r ^ mask) >> 2) / c) | r;
