@@ -3,24 +3,23 @@ public class Solution
     public int MaxProduct(string s)
     {
         var result = 0;
-        var n = s.Length;
         var palindromes = GetPalindromes(s);
 
-        foreach (var palindrome in palindromes)
+        foreach (var palindrom in palindromes)
         {
-            var mask = ((1 << n) - 1) ^ palindrome;
+            var mask = ((1 << s.Length) - 1) ^ palindrom;
             var candidate = mask;
 
             while (candidate > 0)
             {
                 if (palindromes.Contains(candidate))
                 {
-                    var l1 = int.PopCount(palindrome);
-                    var l2 = int.PopCount(candidate);
-                    result = Math.Max(result, l1 * l2);
+                    var len1 = int.PopCount(palindrom);
+                    var len2 = int.PopCount(candidate);
+                    result = Math.Max(result, len1 * len2);
                 }
 
-                // subset enumeration
+                // submask enumeration
                 candidate -= 1;
                 candidate &= mask;
             }
@@ -47,11 +46,10 @@ public class Solution
             {
                 var left = int.Log2(mask);
                 var right = int.TrailingZeroCount(mask);
+                mask ^= 1 << left | 1 << right;
 
                 if (s[left] != s[right])
                     return false;
-
-                mask ^= 1 << left | 1 << right;
             }
 
             return true;
