@@ -4,49 +4,44 @@ public class Solution
     {
         var result = 0;
         var palindromes = GetPalindromes(s);
-        
+
         foreach (var palindrome1 in palindromes)
         foreach (var palindrome2 in palindromes)
         {
-            if ((palindrome1 & palindrome2) != 0)
-                continue;
-
-            var len1 = int.PopCount(palindrome1);
-            var len2 = int.PopCount(palindrome2);
-            result = Math.Max(result, len1 * len2);
+            if ((palindrome1 & palindrome2) == 0)
+            {
+                var l1 = int.PopCount(palindrome1);
+                var l2 = int.PopCount(palindrome2);
+                result = Math.Max(result, l1 * l2);
+            }
         }
 
         return result;
 
         static List<int> GetPalindromes(string s)
         {
-            var list = new List<char>();
             var palindromes = new List<int>();
 
             for (var mask = 0; mask < (1 << s.Length); mask++)
             {
-                list.Clear();
-
-                for (var i = 0; i < s.Length; i++)
-                {
-                    if (((mask >> i) & 1) != 0)
-                        list.Add(s[i]);
-                }
-
-                if (IsPalindromic(list))
+                if (IsPalindromic(s, mask))
                     palindromes.Add(mask);
             }
 
             return palindromes;
         }
 
-        static bool IsPalindromic(List<char> list)
+        static bool IsPalindromic(string s, int mask)
         {
-            for (var i = 0; i < list.Count / 2; i++)
+            while (mask > 0)
             {
-                var j = list.Count - i - 1;
-                if (list[i] != list[j])
+                var left = int.Log2(mask);
+                var right = int.TrailingZeroCount(mask);
+
+                if (s[^(left + 1)] != s[^(right + 1)])
                     return false;
+
+                mask ^= 1 << left | 1 << right;
             }
 
             return true;
