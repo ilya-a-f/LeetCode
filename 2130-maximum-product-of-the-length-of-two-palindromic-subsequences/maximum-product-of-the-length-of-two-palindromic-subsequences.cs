@@ -6,21 +6,28 @@ public class Solution
         var palindromes = GetPalindromes(s);
 
         foreach (var palindrome1 in palindromes)
-        foreach (var palindrome2 in palindromes)
         {
-            if ((palindrome1 & palindrome2) == 0)
+            var complement = ((1 << s.Length) - 1) ^ palindrome1;
+            var palindrome2 = complement;
+
+            while (palindrome2 > 0)
             {
-                var l1 = int.PopCount(palindrome1);
-                var l2 = int.PopCount(palindrome2);
-                result = Math.Max(result, l1 * l2);
+                if (palindromes.Contains(palindrome2))
+                {
+                    var l1 = int.PopCount(palindrome1);
+                    var l2 = int.PopCount(palindrome2);
+                    result = Math.Max(result, l1 * l2);
+                }
+
+                palindrome2 = (palindrome2 - 1) & complement;
             }
         }
 
         return result;
 
-        static List<int> GetPalindromes(string s)
+        static HashSet<int> GetPalindromes(string s)
         {
-            var palindromes = new List<int>();
+            var palindromes = new HashSet<int>();
 
             for (var mask = 0; mask < (1 << s.Length); mask++)
             {
