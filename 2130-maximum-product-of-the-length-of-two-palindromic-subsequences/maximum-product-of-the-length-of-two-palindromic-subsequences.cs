@@ -7,6 +7,27 @@ public class Solution
         Generate(index: 0, seq1: 0, seq2: 0);
         return result;
 
+        void Generate(int index, int seq1, int seq2)
+        {
+            if (index == s.Length)
+            {
+                if (palindromes.Contains(seq1) && palindromes.Contains(seq2))
+                {
+                    var product = int.PopCount(seq1) * int.PopCount(seq2);
+                    result = Math.Max(result, product);
+                }
+
+                return;
+            }
+
+            seq1 <<= 1;
+            seq2 <<= 1;
+
+            Generate(index + 1, seq1, seq2);
+            Generate(index + 1, seq1 | 1, seq2);
+            Generate(index + 1, seq1, seq2 | 1);
+        }
+
         static HashSet<int> GetPalindromes(string s)
         {
             var palindromes = new HashSet<int>();
@@ -27,27 +48,6 @@ public class Solution
             }
 
             return palindromes;
-        }
-
-        void Generate(int index, int seq1, int seq2)
-        {
-            if (index == s.Length)
-            {
-                if (palindromes.Contains(seq1) && palindromes.Contains(seq2))
-                {
-                    var product = int.PopCount(seq1) * int.PopCount(seq2);
-                    result = Math.Max(result, product);
-                }
-
-                return;
-            }
-
-            seq1 <<= 1;
-            seq2 <<= 1;
-
-            Generate(index + 1, seq1, seq2);
-            Generate(index + 1, seq1 | 1, seq2);
-            Generate(index + 1, seq1, seq2 | 1);
         }
 
         static bool IsPalindromic(List<char> list)
