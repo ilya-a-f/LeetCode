@@ -4,34 +4,24 @@ public class Solution
     {
         var result = 0;
         var palindromes = GetPalindromes(s);
-        Generate(index: 0, seq1: 0, seq2: 0);
-        return result;
-
-        void Generate(int index, int seq1, int seq2)
+        
+        foreach (var palindrome1 in palindromes)
+        foreach (var palindrome2 in palindromes)
         {
-            if (index == s.Length)
-            {
-                if (palindromes.Contains(seq1) && palindromes.Contains(seq2))
-                {
-                    var product = int.PopCount(seq1) * int.PopCount(seq2);
-                    result = Math.Max(result, product);
-                }
+            if ((palindrome1 & palindrome2) != 0)
+                continue;
 
-                return;
-            }
-
-            seq1 <<= 1;
-            seq2 <<= 1;
-
-            Generate(index + 1, seq1, seq2);
-            Generate(index + 1, seq1 | 1, seq2);
-            Generate(index + 1, seq1, seq2 | 1);
+            var len1 = int.PopCount(palindrome1);
+            var len2 = int.PopCount(palindrome2);
+            result = Math.Max(result, len1 * len2);
         }
 
-        static HashSet<int> GetPalindromes(string s)
+        return result;
+
+        static List<int> GetPalindromes(string s)
         {
-            var palindromes = new HashSet<int>();
             var list = new List<char>();
+            var palindromes = new List<int>();
 
             for (var mask = 0; mask < (1 << s.Length); mask++)
             {
