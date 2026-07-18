@@ -2,34 +2,55 @@ public class Solution
 {
     public int MaxProduct(string s)
     {
-        var seq1 = new List<char>();
-        var seq2 = new List<char>();
         var result = 0;
-        Generate(index: 0);
+        var palindromes = GetPalindromes(s);
+        Generate(index: 0, seq1: 0, seq2: 0);
         return result;
 
-        void Generate(int index)
+        static HashSet<int> GetPalindromes(string s)
+        {
+            var palindromes = new HashSet<int>();
+            var list = new List<char>();
+
+            for (var mask = 0; mask < (1 << s.Length); mask++)
+            {
+                list.Clear();
+
+                for (var i = 0; i < s.Length; i++)
+                {
+                    if (((mask >> i) & 1) != 0)
+                        list.Add(s[i]);
+                }
+
+                if (IsPalindromic(list))
+                    palindromes.Add(mask);
+            }
+
+            return palindromes;
+        }
+
+        void Generate(int index, int seq1, int seq2)
         {
             if (index == s.Length)
             {
-                if (IsPalindromic(seq1) && IsPalindromic(seq2))
-                    result = Math.Max(result, seq1.Count * seq2.Count);
+                if (palindromes.Contains(seq1) && palindromes.Contains(seq2))
+                {
+                    var product = int.PopCount(seq1) * int.PopCount(seq2);
+                    result = Math.Max(result, product);
+                }
 
                 return;
             }
 
-            Generate(index + 1);
+            seq1 <<= 1;
+            seq2 <<= 1;
 
-            seq1.Add(s[index]);
-            Generate(index + 1);
-            seq1.RemoveAt(seq1.Count - 1);
-
-            seq2.Add(s[index]);
-            Generate(index + 1);
-            seq2.RemoveAt(seq2.Count - 1);
+            Generate(index + 1, seq1, seq2);
+            Generate(index + 1, seq1 | 1, seq2);
+            Generate(index + 1, seq1, seq2 | 1);
         }
 
-        bool IsPalindromic(List<char> list)
+        static bool IsPalindromic(List<char> list)
         {
             for (var i = 0; i < list.Count / 2; i++)
             {
