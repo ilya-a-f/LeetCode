@@ -6,8 +6,6 @@ public class Solution
         var cache = new Dictionary<int, int>();
         var needBreak = (1 << n) - 1;
         TryBreak(needBreak);
-        Console.WriteLine(needBreak);
-
         return cache[needBreak];
 
         int TryBreak(int needBreak)
