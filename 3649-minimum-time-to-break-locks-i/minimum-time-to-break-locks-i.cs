@@ -4,32 +4,30 @@ public class Solution
     {
         var n = strength.Count;
         var cache = new Dictionary<int, int>();
-        var needBreak = (1 << n) - 1;
-        TryBreak(needBreak);
-        return cache[needBreak];
+        return TryBreak(broken: 0);
 
-        int TryBreak(int needBreak)
+        int TryBreak(int broken)
         {
-            if (!cache.TryGetValue(needBreak, out var result))
+            if (!cache.TryGetValue(broken, out var result))
                 result = int.MaxValue;
             else
                 return result;
         
-            if (int.PopCount(needBreak) == 0)
+            if (int.PopCount(broken) == n)
                 return 0;
 
             for (var i = 0; i < n; i++)
             {
-                if ((needBreak & (1 << i)) == 0)
+                if ((broken & (1 << i)) != 0)
                     continue;
 
-                var x = 1 + (n - int.PopCount(needBreak)) * k;
+                var x = 1 + int.PopCount(broken) * k;
                 var currTime = (strength[i] + x - 1) / x;
-                var nextTime = TryBreak(needBreak ^ (1 << i));
+                var nextTime = TryBreak(broken | (1 << i));
                 result = Math.Min(result, currTime + nextTime);
             }
 
-            return cache[needBreak] = result;
+            return cache[broken] = result;
         }
     }
 }
