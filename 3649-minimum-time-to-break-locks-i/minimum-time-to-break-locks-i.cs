@@ -8,13 +8,13 @@ public class Solution
 
         int TryBreak(int broken)
         {
+            if (int.PopCount(broken) == n)
+                return 0;
+
             if (!cache.TryGetValue(broken, out var result))
                 result = int.MaxValue;
             else
                 return result;
-        
-            if (int.PopCount(broken) == n)
-                return 0;
 
             for (var i = 0; i < n; i++)
             {
