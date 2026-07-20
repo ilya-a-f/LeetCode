@@ -3,29 +3,35 @@ public class Solution
     public int FindMinimumTime(IList<int> strength, int k)
     {
         var n = strength.Count;
-        var broken = new bool[n];
-        var result = int.MaxValue;
-        Search(time: 0, left: n, x: 1);
-        return result;
+        var cache = new Dictionary<int, int>();
+        var needBreak = (1 << n) - 1;
+        TryBreak(needBreak);
+        Console.WriteLine(needBreak);
 
-        void Search(int time, int left, int x)
+        return cache[needBreak];
+
+        int TryBreak(int needBreak)
         {
-            if (left == 0)
-            {
-                result = Math.Min(result, time);
-                return;
-            }
+            if (!cache.TryGetValue(needBreak, out var result))
+                result = int.MaxValue;
+            else
+                return result;
+        
+            if (int.PopCount(needBreak) == 0)
+                return 0;
 
             for (var i = 0; i < n; i++)
             {
-                if (broken[i])
+                if ((needBreak & (1 << i)) == 0)
                     continue;
 
-                var wait = (strength[i] + x - 1) / x;
-                broken[i] = true;
-                Search(time + wait, left - 1, x + k);
-                broken[i] = false;
+                var x = 1 + (n - int.PopCount(needBreak)) * k;
+                var currTime = (strength[i] + x - 1) / x;
+                var nextTime = TryBreak(needBreak ^ (1 << i));
+                result = Math.Min(result, currTime + nextTime);
             }
+
+            return cache[needBreak] = result;
         }
     }
 }
