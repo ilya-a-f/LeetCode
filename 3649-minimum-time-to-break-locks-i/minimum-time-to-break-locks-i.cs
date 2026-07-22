@@ -15,12 +15,11 @@ public class Solution
 
             while (breakingMask < (1 << n))
             {
-                var breakingTemp = breakingMask;
-
-                while (breakingTemp > 0)
+                for (var breakingTemp = breakingMask; breakingTemp > 0;)
                 {
                     var breakingLock = int.Log2(breakingTemp);
                     breakingTemp ^= 1 << breakingLock;
+
                     var x = 1 + brokenCount * k;
                     var currTime = dp[breakingMask];
                     var thisTime = (strength[breakingLock] + x - 1) / x;
