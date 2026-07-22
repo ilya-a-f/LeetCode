@@ -10,21 +10,18 @@ public class Solution
 
         void TryGenerate(int index)
         {
-            if (index == nums.Length)
-            {
-                result += 1;
-                return;
-            }
+            result += 1;
 
-            if (current.GetValueOrDefault(nums[index] - k) == 0)
+            for (var i = index; i < nums.Length; i++)
             {
-                current.TryAdd(nums[index], 0);
-                current[nums[index]]++;
-                TryGenerate(index + 1);
-                current[nums[index]]--;
+                if (current.GetValueOrDefault(nums[i] - k) == 0)
+                {
+                    current.TryAdd(nums[i], 0);
+                    current[nums[i]]++;
+                    TryGenerate(i + 1);
+                    current[nums[i]]--;
+                }
             }
-
-            TryGenerate(index + 1);
         }
     }
 }
