@@ -6,17 +6,16 @@ public class Solution
         Array.Sort(nums);
         var current = new Dictionary<int, int>();
         TryGenerate(index: 0);
-        return result - 1;
+        return result;
 
         void TryGenerate(int index)
         {
-            result += 1;
-
             for (var i = index; i < nums.Length; i++)
             {
                 var num = nums[i];
                 if (current.GetValueOrDefault(num - k) == 0)
                 {
+                    result += 1;
                     current[num] = current.GetValueOrDefault(num) + 1;
                     TryGenerate(i + 1);
                     if (--current[num] == 0)
