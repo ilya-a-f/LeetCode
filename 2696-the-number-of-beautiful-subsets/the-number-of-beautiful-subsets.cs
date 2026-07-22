@@ -5,10 +5,10 @@ public class Solution
         var result = 0;
         Array.Sort(nums);
         var current = new Dictionary<int, int>();
-        Generate(index: 0);
+        TryGenerate(index: 0);
         return result - 1;
 
-        void Generate(int index)
+        void TryGenerate(int index)
         {
             if (index == nums.Length)
             {
@@ -20,11 +20,11 @@ public class Solution
             {
                 current.TryAdd(nums[index], 0);
                 current[nums[index]]++;
-                Generate(index + 1);
+                TryGenerate(index + 1);
                 current[nums[index]]--;
             }
 
-            Generate(index + 1);
+            TryGenerate(index + 1);
         }
     }
 }
