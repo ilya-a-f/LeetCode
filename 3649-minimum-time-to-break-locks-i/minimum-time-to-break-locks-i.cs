@@ -10,13 +10,12 @@ public class Solution
 
         for (var mask = 1; mask < totalStates; mask++)
         {
-            var x = 1 + (int.PopCount(mask) - 1) * k;
-
             for (var temp = mask; temp > 0; temp = temp & (temp - 1))
             {
-                var breakingLock = int.TrailingZeroCount(temp);
-                var prevTime = dp[mask ^ (1 << breakingLock)];
-                var currTime = (strength[breakingLock] + x - 1) / x;
+                var x = 1 + (int.PopCount(mask) - 1) * k;
+                var breakLock = int.TrailingZeroCount(temp);
+                var prevTime = dp[mask ^ (1 << breakLock)];
+                var currTime = (strength[breakLock] + x - 1) / x;
                 dp[mask] = Math.Min(dp[mask], prevTime + currTime);
             }
         }
