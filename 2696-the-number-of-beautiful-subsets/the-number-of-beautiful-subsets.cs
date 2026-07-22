@@ -5,11 +5,12 @@ public class Solution
         var result = 0;
         Array.Sort(nums);
         var current = new Dictionary<int, int>();
-        return CountSubsets(0) - 1;
+        TryGenerate(index: 0);
+        return result - 1;
 
-        int CountSubsets(int index)
+        void TryGenerate(int index)
         {
-            var result = 1;
+            result += 1;
 
             for (var i = index; i < nums.Length; i++)
             {
@@ -17,12 +18,10 @@ public class Solution
                 if (current.GetValueOrDefault(num - k) == 0)
                 {
                     current[num] = current.GetValueOrDefault(num) + 1;
-                    result += CountSubsets(i + 1);
-                    current[nums[i]] -= 1;
+                    TryGenerate(i + 1);
+                    current[nums[i]]--;
                 }
             }
-
-            return result;
         }
     }
 }
