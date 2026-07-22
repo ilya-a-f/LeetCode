@@ -3,31 +3,36 @@ public class Solution
     public int FindMinimumTime(IList<int> strength, int k)
     {
         var n = strength.Count;
-        var cache = new Dictionary<int, int>();
-        return TryBreak(broken: 0);
+        var totalStates = 1 << n;
+        var dp = new int[totalStates];
+        Array.Fill(dp, int.MaxValue);
+        dp[0] = 0;
 
-        int TryBreak(int broken)
+        for (var brokenCount = 0; brokenCount < n; brokenCount++)
         {
-            if (int.PopCount(broken) == n)
-                return 0;
+            var breakingCount = brokenCount + 1;
+            var breakingMask = (1 << breakingCount) - 1;
 
-            if (!cache.TryGetValue(broken, out var result))
-                result = int.MaxValue;
-            else
-                return result;
-
-            for (var i = 0; i < n; i++)
+            while (breakingMask < (1 << n))
             {
-                if ((broken & (1 << i)) != 0)
-                    continue;
+                for (var breakingLock = 0; breakingLock < n; breakingLock++)
+                {
+                    if ((breakingMask & (1 << breakingLock)) == 0)
+                        continue;
 
-                var x = 1 + int.PopCount(broken) * k;
-                var currTime = (strength[i] + x - 1) / x;
-                var nextTime = TryBreak(broken | (1 << i));
-                result = Math.Min(result, currTime + nextTime);
+                    var x = 1 + brokenCount * k;
+                    var currTime = dp[breakingMask];
+                    var thisTime = (strength[breakingLock] + x - 1) / x;
+                    var prevTime = dp[breakingMask ^ (1 << breakingLock)];
+                    dp[breakingMask] = Math.Min(currTime, thisTime + prevTime);
+                }
+
+                var c = breakingMask & -breakingMask;
+                var r = breakingMask + c;
+                breakingMask = (((r ^ breakingMask) >> 2) / c) | r;
             }
-
-            return cache[broken] = result;
         }
+
+        return dp[^1];
     }
 }
