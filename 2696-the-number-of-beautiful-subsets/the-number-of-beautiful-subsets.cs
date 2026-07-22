@@ -2,8 +2,9 @@ public class Solution
 {
     public int BeautifulSubsets(int[] nums, int k)
     {
-        var result = 0;
         Array.Sort(nums);
+
+        var result = 0;
         var dict = new Dictionary<int, int>();
         TryGenerate(index: 0);
         return result;
