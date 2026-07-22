@@ -27,6 +27,7 @@ public class Solution
                     dp[breakingMask] = Math.Min(currTime, thisTime + prevTime);
                 }
 
+                // Gosper's hack
                 var c = breakingMask & -breakingMask;
                 var r = breakingMask + c;
                 breakingMask = (((r ^ breakingMask) >> 2) / c) | r;
