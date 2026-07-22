@@ -8,29 +8,19 @@ public class Solution
         Array.Fill(dp, int.MaxValue);
         dp[0] = 0;
 
-        for (var brokenCount = 0; brokenCount < n; brokenCount++)
+        for (var mask = 1; mask < totalStates; mask++)
         {
-            var breakingCount = brokenCount + 1;
-            var breakingMask = (1 << breakingCount) - 1;
+            var brokenCount = int.PopCount(mask) - 1;
+            var x = 1 + brokenCount * k;
 
-            while (breakingMask < (1 << n))
+            for (var breakingTemp = mask; breakingTemp > 0;)
             {
-                for (var breakingTemp = breakingMask; breakingTemp > 0;)
-                {
-                    var breakingLock = int.TrailingZeroCount(breakingTemp);
-                    breakingTemp ^= 1 << breakingLock;
+                var breakingLock = int.TrailingZeroCount(breakingTemp);
+                breakingTemp ^= 1 << breakingLock;
 
-                    var x = 1 + brokenCount * k;
-                    var currTime = dp[breakingMask];
-                    var thisTime = (strength[breakingLock] + x - 1) / x;
-                    var prevTime = dp[breakingMask ^ (1 << breakingLock)];
-                    dp[breakingMask] = Math.Min(currTime, thisTime + prevTime);
-                }
-
-                // Gosper's hack
-                var c = breakingMask & -breakingMask;
-                var r = breakingMask + c;
-                breakingMask = (((r ^ breakingMask) >> 2) / c) | r;
+                var prevTime = dp[mask ^ (1 << breakingLock)];
+                var currTime = (strength[breakingLock] + x - 1) / x;
+                dp[mask] = Math.Min(dp[mask], prevTime + currTime);
             }
         }
 
