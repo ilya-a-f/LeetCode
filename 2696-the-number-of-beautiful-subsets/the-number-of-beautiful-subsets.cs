@@ -15,11 +15,11 @@ public class Solution
             {
                 if (dict.GetValueOrDefault(nums[i] - k) == 0)
                 {
-                    result += 1;
                     dict.TryAdd(nums[i], 0);
                     dict[nums[i]] += 1;
                     TryGenerate(i + 1);
                     dict[nums[i]] -= 1;
+                    result += 1;
                 }
             }
         }
