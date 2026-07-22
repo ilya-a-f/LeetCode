@@ -11,7 +11,7 @@ public class Solution
         for (var mask = 1; mask < totalStates; mask++)
         for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
         {
-            var x = 1 + (int.PopCount(mask) - 1) * k;
+            var x = 1 + k * (int.PopCount(mask) - 1);
             var breakLock = int.TrailingZeroCount(tmp);
             var prevTime = dp[mask ^ (1 << breakLock)];
             var currTime = (strength[breakLock] + x - 1) / x;
