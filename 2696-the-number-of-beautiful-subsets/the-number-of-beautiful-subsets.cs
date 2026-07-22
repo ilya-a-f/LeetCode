@@ -5,23 +5,24 @@ public class Solution
         var result = 0;
         Array.Sort(nums);
         var current = new Dictionary<int, int>();
-        TryGenerate(index: 0);
-        return result - 1;
+        return CountSubsets(0) - 1;
 
-        void TryGenerate(int index)
+        int CountSubsets(int index)
         {
-            result += 1;
+            var result = 1;
 
             for (var i = index; i < nums.Length; i++)
             {
-                if (current.GetValueOrDefault(nums[i] - k) == 0)
+                var num = nums[i];
+                if (current.GetValueOrDefault(num - k) == 0)
                 {
-                    current.TryAdd(nums[i], 0);
-                    current[nums[i]]++;
-                    TryGenerate(i + 1);
-                    current[nums[i]]--;
+                    current[num] = current.GetValueOrDefault(num) + 1;
+                    result += CountSubsets(i + 1);
+                    current[nums[i]] -= 1;
                 }
             }
+
+            return result;
         }
     }
 }
