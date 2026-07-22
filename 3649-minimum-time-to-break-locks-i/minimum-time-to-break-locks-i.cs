@@ -17,7 +17,7 @@ public class Solution
             {
                 for (var breakingTemp = breakingMask; breakingTemp > 0;)
                 {
-                    var breakingLock = int.Log2(breakingTemp);
+                    var breakingLock = int.TrailingZeroCount(breakingTemp);
                     breakingTemp ^= 1 << breakingLock;
 
                     var x = 1 + brokenCount * k;
@@ -34,6 +34,6 @@ public class Solution
             }
         }
 
-        return dp[^1];
+        return dp[totalStates - 1];
     }
 }
