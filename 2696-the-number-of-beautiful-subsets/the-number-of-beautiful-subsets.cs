@@ -19,7 +19,8 @@ public class Solution
                 {
                     current[num] = current.GetValueOrDefault(num) + 1;
                     TryGenerate(i + 1);
-                    current[nums[i]]--;
+                    if (--current[num] == 0)
+                        current.Remove(num);
                 }
             }
         }
