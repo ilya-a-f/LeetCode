@@ -2,52 +2,52 @@ public class Solution
 {
     public int MaxLength(IList<string> arr)
     {
-        var result = 0;
+        var maxLength = 0;
         var totalMasks = 1 << arr.Count;
-        var sumLengths = new int[totalMasks];
-        var charStates = new int[totalMasks];
-        InitializeStates(arr, sumLengths, charStates);
+        var lengthSum = new int[totalMasks];
+        var charMasks = new int[totalMasks];
+        Initialize(arr, lengthSum, charMasks);
 
         for (var mask = 1; mask < totalMasks; mask++)
         {
-            var lowest = mask & -mask; // rightmost set bit
-            var others = mask ^ lowest; // unset rightmost bit
+            var lowest = mask & -mask; // lowest set bit
+            var others = mask ^ lowest; // other set bits
 
-            if ((charStates[lowest] & charStates[others]) == 0)
+            if ((charMasks[lowest] & charMasks[others]) == 0)
             {
-                if (sumLengths[mask] < sumLengths[lowest] + sumLengths[others])
+                if (lengthSum[mask] < lengthSum[lowest] + lengthSum[others])
                 {
-                    sumLengths[mask] = sumLengths[lowest] + sumLengths[others];
-                    charStates[mask] = charStates[lowest] | charStates[others];
+                    lengthSum[mask] = lengthSum[lowest] + lengthSum[others];
+                    charMasks[mask] = charMasks[lowest] | charMasks[others];
                 }
             }
 
-            result = Math.Max(result, sumLengths[mask]);
+            maxLength = Math.Max(lengthSum[mask], maxLength);
         }
 
-        return result;
+        return maxLength;
     }
 
-    void InitializeStates(IList<string> arr, int[] sumLengths, int[] charStates)
+    void Initialize(IList<string> arr, int[] lengthSum, int[] charMasks)
     {
         for (var i = 0; i < arr.Count; i++)
         {
-            var chars = 0;
+            var charMask = 0;
             var valid = true;
 
             foreach (var c in arr[i])
             {
-                valid = (chars & 1 << c) == 0;
+                valid = (charMask & 1 << c) == 0;
                 if (valid)
-                    chars |= 1 << c;
+                    charMask |= 1 << c;
                 else
                     break;
             }
 
             if (valid)
             {
-                sumLengths[1 << i] = arr[i].Length;
-                charStates[1 << i] = chars;
+                lengthSum[1 << i] = arr[i].Length;
+                charMasks[1 << i] = charMask;
             }
         }
     }
