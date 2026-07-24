@@ -9,8 +9,8 @@ public class Solution
 
         for (var mask = 1; mask < totalStates; mask++)
         {
-            var curr = mask & -mask;
-            var prev = mask ^ curr;
+            var curr = mask & -mask; // rightmost set bit
+            var prev = mask ^ curr; // unset rightmost bit
 
             if ((dpChrs[prev] & dpChrs[curr]) != 0)
                 continue;
@@ -36,10 +36,11 @@ public class Solution
                 var chars = 0;
                 var valid = true;
 
-                foreach (var c in arr[i])
+                for (var j = 0; valid && j < arr[i].Length; j++)
                 {
-                    valid &= (chars & (1 << c)) == 0;
-                    chars |= 1 << c;
+                    var chr = arr[i][j];
+                    valid &= (chars & (1 << chr)) == 0;
+                    chars |= 1 << chr;
                 }
 
                 if (valid)
