@@ -3,33 +3,32 @@ public class Solution
     public int MaxLength(IList<string> arr)
     {
         var result = 0;
-        var n = arr.Count;
-        var totalStates = 1 << n;
-        var chrs = new int[totalStates];
-        var lens = new int[totalStates];
-        InitializeStates(arr, chrs, lens);
+        var totalMasks = 1 << arr.Count;
+        var sumLengths = new int[totalMasks];
+        var charStates = new int[totalMasks];
+        InitializeStates(arr, sumLengths, charStates);
 
-        for (var mask = 1; mask < totalStates; mask++)
+        for (var mask = 1; mask < totalMasks; mask++)
         {
-            var curr = mask & -mask; // rightmost set bit
-            var prev = mask ^ curr; // unset rightmost bit
+            var lowest = mask & -mask; // rightmost set bit
+            var others = mask ^ lowest; // unset rightmost bit
 
-            if ((chrs[prev] & chrs[curr]) == 0)
+            if ((charStates[lowest] & charStates[others]) == 0)
             {
-                if (lens[mask] < lens[prev] + lens[curr])
+                if (sumLengths[mask] < sumLengths[lowest] + sumLengths[others])
                 {
-                    lens[mask] = lens[prev] + lens[curr];
-                    chrs[mask] = chrs[prev] | chrs[curr];
+                    sumLengths[mask] = sumLengths[lowest] + sumLengths[others];
+                    charStates[mask] = charStates[lowest] | charStates[others];
                 }
             }
 
-            result = Math.Max(result, lens[mask]);
+            result = Math.Max(result, sumLengths[mask]);
         }
 
         return result;
     }
 
-    void InitializeStates(IList<string> arr, int[] chrs, int[] lens)
+    void InitializeStates(IList<string> arr, int[] sumLengths, int[] charStates)
     {
         for (var i = 0; i < arr.Count; i++)
         {
@@ -47,8 +46,8 @@ public class Solution
 
             if (valid)
             {
-                lens[1 << i] = arr[i].Length;
-                chrs[1 << i] = chars;
+                sumLengths[1 << i] = arr[i].Length;
+                charStates[1 << i] = chars;
             }
         }
     }
