@@ -5,7 +5,9 @@ public class Solution
         var result = 0;
         var n = arr.Count;
         var totalStates = 1 << n;
-        var (dpChrs, dpLens) = InitializeDpState();
+        var dpChrs = new int[totalStates];
+        var dpLens = new int[totalStates];
+        InitializeDpState(arr, dpChrs, dpLens);
 
         for (var mask = 1; mask < totalStates; mask++)
         {
@@ -13,47 +15,39 @@ public class Solution
             var prev = mask ^ curr; // unset rightmost bit
 
             if ((dpChrs[prev] & dpChrs[curr]) != 0)
-            {
-                dpLens[mask] = int.MinValue;
                 continue;
-            }
 
             if (dpLens[mask] < dpLens[prev] + dpLens[curr])
             {
                 dpLens[mask] = dpLens[prev] + dpLens[curr];
                 dpChrs[mask] = dpChrs[prev] | dpChrs[curr];
-                result = Math.Max(result, dpLens[mask]);
             }
+
+            result = Math.Max(result, dpLens[mask]);
         }
 
         return result;
+    }
 
-        (int[] Chrs, int[] Lens) InitializeDpState()
+    void InitializeDpState(IList<string> arr, int[] dpChrs, int[] dpLens)
+    {
+        for (var i = 0; i < arr.Count; i++)
         {
-            var dpChrs = new int[totalStates];
-            var dpLens = new int[totalStates];
+            var chars = 0;
+            var valid = true;
 
-            for (var i = 0; i < n; i++)
+            foreach (var c in arr[i])
             {
-                var chars = 0;
-                var valid = true;
-
-                foreach (var c in arr[i])
-                {
-                    valid &= (chars & (1 << c)) == 0;
-                    if (!valid) break;
-                    chars |= 1 << c;
-                }
-
-                if (valid)
-                {
-                    dpChrs[1 << i] = chars;
-                    dpLens[1 << i] = arr[i].Length;
-                    result = Math.Max(result, arr[i].Length);
-                }
+                valid &= (chars & (1 << c)) == 0;
+                if (!valid) break;
+                chars |= 1 << c;
             }
 
-            return (dpChrs, dpLens);
+            if (valid)
+            {
+                dpChrs[1 << i] = chars;
+                dpLens[1 << i] = arr[i].Length;
+            }
         }
     }
 }
