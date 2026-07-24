@@ -36,11 +36,12 @@ public class Solution
                 var chars = 0;
                 var valid = true;
 
-                for (var j = 0; valid && j < arr[i].Length; j++)
+                foreach (var c in arr[i])
                 {
-                    var chr = arr[i][j];
-                    valid &= (chars & (1 << chr)) == 0;
-                    chars |= 1 << chr;
+                    valid &= (chars & (1 << c)) == 0;
+                    chars |= 1 << c;
+                    if (!valid)
+                        break;
                 }
 
                 if (valid)
