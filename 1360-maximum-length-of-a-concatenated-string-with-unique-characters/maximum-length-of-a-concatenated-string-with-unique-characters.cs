@@ -12,8 +12,7 @@ public class Solution
             var curr = mask & -mask; // rightmost set bit
             var prev = mask ^ curr; // unset rightmost bit
 
-            if (dpLens[prev] == int.MinValue ||
-                (dpChrs[prev] & dpChrs[curr]) != 0)
+            if ((dpChrs[prev] & dpChrs[curr]) != 0)
             {
                 dpLens[mask] = int.MinValue;
                 continue;
@@ -23,9 +22,8 @@ public class Solution
             {
                 dpLens[mask] = dpLens[prev] + dpLens[curr];
                 dpChrs[mask] = dpChrs[prev] | dpChrs[curr];
+                result = Math.Max(result, dpLens[mask]);
             }
-
-            result = Math.Max(result, dpLens[mask]);
         }
 
         return result;
@@ -51,6 +49,7 @@ public class Solution
                 {
                     dpChrs[1 << i] = chars;
                     dpLens[1 << i] = arr[i].Length;
+                    result = Math.Max(result, arr[i].Length);
                 }
             }
 
