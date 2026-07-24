@@ -23,7 +23,7 @@ public class Solution
 
         return dpLens.Max();
 
-        (int[], int[]) InitDpState()
+        (int[] Chrs, int[] Lens) InitDpState()
         {
             var dpChrs = new int[totalStates];
             var dpLens = new int[totalStates];
