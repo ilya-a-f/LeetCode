@@ -12,8 +12,12 @@ public class Solution
             var curr = mask & -mask; // rightmost set bit
             var prev = mask ^ curr; // unset rightmost bit
 
-            if ((dpChrs[prev] & dpChrs[curr]) != 0)
+            if (dpLens[prev] == int.MinValue ||
+                (dpChrs[prev] & dpChrs[curr]) != 0)
+            {
+                dpLens[mask] = int.MinValue;
                 continue;
+            }
 
             if (dpLens[mask] < dpLens[prev] + dpLens[curr])
             {
