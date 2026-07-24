@@ -2,34 +2,61 @@ public class Solution
 {
     public int MaxLength(IList<string> arr)
     {
-        var result = 0;
         var n = arr.Count;
-        var chars = new int[n];
-        var invalid = new bool[n];
+        var totalStates = 1 << n;
+        var (dpChrs, dpLens) = InitDpState();
 
-        for (var i = 0; i < n; i++)
+/*
+        for (var i = 0; i < totalStates; i++)
         {
-            foreach (var c in arr[i])
+            var state = Convert.ToString(i, 2).PadLeft(n, '0');
+            var chars = Convert.ToString(dpChrs[i], 2).PadLeft('z' - 'a' + 1, '0');
+            Console.WriteLine($"i={i} {state} len={dpLens[i]} chars={chars}");
+        }
+        */
+
+        for (var mask = 1; mask < totalStates; mask++)
+        for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
+        {
+            var currMask = tmp & -tmp;
+            var prevMask = mask ^ currMask;
+
+            if ((dpChrs[prevMask] & dpChrs[currMask]) == 0)
             {
-                invalid[i] |= (chars[i] & 1 << c) != 0;
-                chars[i] |= 1 << c;
+                if (dpLens[mask] < dpLens[prevMask] + dpLens[currMask])
+                {
+                    dpLens[mask] = dpLens[prevMask] + dpLens[currMask];
+                    dpChrs[mask] = dpChrs[prevMask] | dpChrs[currMask];
+                }
             }
         }
 
-        Generate(index: 0, current: 0, length: 0);
-        return result;
+        return dpLens.Max();
 
-        void Generate(int index, int current, int length)
+        (int[], int[]) InitDpState()
         {
-            result = Math.Max(result, length);
+            var dpChrs = new int[totalStates];
+            var dpLens = new int[totalStates];
 
-            for (var i = index; i < arr.Count; i++)
+            for (var i = 0; i < n; i++)
             {
-                if ((current & chars[i]) != 0 || invalid[i])
-                    continue;
-                
-                Generate(i + 1, current | chars[i], length + arr[i].Length);
+                var chars = 0;
+                var valid = true;
+
+                foreach (var c in arr[i])
+                {
+                    valid &= (chars & (1 << c)) == 0;
+                    chars |= 1 << c;
+                }
+
+                if (valid)
+                {
+                    dpChrs[1 << i] = chars;
+                    dpLens[1 << i] = arr[i].Length;
+                }
             }
+
+            return (dpChrs, dpLens);
         }
     }
 }
