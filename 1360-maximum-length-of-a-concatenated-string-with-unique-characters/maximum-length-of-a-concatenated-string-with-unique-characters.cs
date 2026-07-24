@@ -2,9 +2,10 @@ public class Solution
 {
     public int MaxLength(IList<string> arr)
     {
+        var result = 0;
         var n = arr.Count;
         var totalStates = 1 << n;
-        var (dpChrs, dpLens) = InitDpState();
+        var (dpChrs, dpLens) = InitializeDpState();
 
         for (var mask = 1; mask < totalStates; mask++)
         {
@@ -19,11 +20,13 @@ public class Solution
                 dpLens[mask] = dpLens[prev] + dpLens[curr];
                 dpChrs[mask] = dpChrs[prev] | dpChrs[curr];
             }
+
+            result = Math.Max(result, dpLens[mask]);
         }
 
-        return dpLens.Max();
+        return result;
 
-        (int[] Chrs, int[] Lens) InitDpState()
+        (int[] Chrs, int[] Lens) InitializeDpState()
         {
             var dpChrs = new int[totalStates];
             var dpLens = new int[totalStates];
