@@ -8,16 +8,16 @@ public class Solution
 
         for (var mask = 1; mask < totalStates; mask++)
         {
-            var currMask = mask & -mask;
-            var prevMask = mask ^ currMask;
+            var curr = mask & -mask;
+            var prev = mask ^ curr;
 
-            if ((dpChrs[prevMask] & dpChrs[currMask]) == 0)
+            if ((dpChrs[prev] & dpChrs[curr]) != 0)
+                continue;
+
+            if (dpLens[mask] < dpLens[prev] + dpLens[curr])
             {
-                if (dpLens[mask] < dpLens[prevMask] + dpLens[currMask])
-                {
-                    dpLens[mask] = dpLens[prevMask] + dpLens[currMask];
-                    dpChrs[mask] = dpChrs[prevMask] | dpChrs[currMask];
-                }
+                dpLens[mask] = dpLens[prev] + dpLens[curr];
+                dpChrs[mask] = dpChrs[prev] | dpChrs[curr];
             }
         }
 
