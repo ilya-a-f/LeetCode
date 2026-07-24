@@ -6,15 +6,6 @@ public class Solution
         var totalStates = 1 << n;
         var (dpChrs, dpLens) = InitDpState();
 
-/*
-        for (var i = 0; i < totalStates; i++)
-        {
-            var state = Convert.ToString(i, 2).PadLeft(n, '0');
-            var chars = Convert.ToString(dpChrs[i], 2).PadLeft('z' - 'a' + 1, '0');
-            Console.WriteLine($"i={i} {state} len={dpLens[i]} chars={chars}");
-        }
-        */
-
         for (var mask = 1; mask < totalStates; mask++)
         for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
         {
