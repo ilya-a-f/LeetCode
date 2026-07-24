@@ -7,9 +7,8 @@ public class Solution
         var (dpChrs, dpLens) = InitDpState();
 
         for (var mask = 1; mask < totalStates; mask++)
-        for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
         {
-            var currMask = tmp & -tmp;
+            var currMask = mask & -mask;
             var prevMask = mask ^ currMask;
 
             if ((dpChrs[prevMask] & dpChrs[currMask]) == 0)
