@@ -45,8 +45,8 @@ public class Solution
 
             if (valid)
             {
-                chrs[1 << i] = chars;
                 lens[1 << i] = arr[i].Length;
+                chrs[1 << i] = chars;
             }
         }
     }
