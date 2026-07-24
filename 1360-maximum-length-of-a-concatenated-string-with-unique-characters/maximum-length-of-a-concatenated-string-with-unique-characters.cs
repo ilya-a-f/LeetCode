@@ -38,7 +38,7 @@ public class Solution
 
             foreach (var c in arr[i])
             {
-                valid = (chars & (1 << c)) == 0;
+                valid = (chars & 1 << c) == 0;
                 if (valid)
                     chars |= 1 << c;
                 else
