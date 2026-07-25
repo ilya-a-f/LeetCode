@@ -2,42 +2,41 @@ public class Solution
 {
     public int MinimumMoves(int[][] grid)
     {
-        var n = grid.Length;
-        var empty = new List<(int, int)>();
-        var multy = new List<(int, int)>();
+        var emptyCells = new List<(int Row, int Col)>();
+        var multiCells = new List<(int Row, int Col)>();
 
-        for (var i = 0; i < n; i++)
-        for (var j = 0; j < n; j++)
+        for (var row = 0; row < grid.Length; row++)
+        for (var col = 0; col < grid.Length; col++)
         {
-            if (grid[i][j] == 0)
-                empty.Add((i, j));
+            if (grid[row][col] == 0)
+                emptyCells.Add((row, col));
 
-            if (grid[i][j] > 1)
-                multy.Add((i, j));
+            if (grid[row][col] > 1)
+                multiCells.Add((row, col));
         }
 
-        var result = int.MaxValue;
-        Search(index: 0, moves: 0);
-        return result;
+        var minMoves = int.MaxValue;
+        Search(i: 0, moves: 0);
+        return minMoves;
 
-        void Search(int index, int moves)
+        void Search(int i, int moves)
         {
-            if (index == empty.Count || moves >= result)
+            if (i == emptyCells.Count || moves >= minMoves)
             {
-                result = Math.Min(moves, result);
+                minMoves = Math.Min(moves, minMoves);
                 return;
             }
 
-            foreach (var (srcRow, srcCol) in multy)
+            foreach (var multi in multiCells)
             {
-                if (grid[srcRow][srcCol] == 1)
-                    continue;
-
-                grid[srcRow][srcCol] -= 1;
-                var (tgtRow, tgtCol) = empty[index];
-                var dist = Math.Abs(tgtRow - srcRow) + Math.Abs(tgtCol - srcCol);
-                Search(index + 1, moves + dist);
-                grid[srcRow][srcCol] += 1;
+                if (grid[multi.Row][multi.Col] > 1)
+                {
+                    grid[multi.Row][multi.Col] -= 1;
+                    var distRow = Math.Abs(multi.Row - emptyCells[i].Row);
+                    var distCol = Math.Abs(multi.Col - emptyCells[i].Col);
+                    Search(i + 1, moves + distRow + distCol);
+                    grid[multi.Row][multi.Col] += 1;
+                }
             }
         }
     }
