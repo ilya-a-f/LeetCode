@@ -12,11 +12,10 @@ public class Solution
             if (grid[i][j] == 0)
                 empty.Add((i, j));
 
-            for (var stones = grid[i][j]; stones > 1; stones--)
+            if (grid[i][j] > 1)
                 multy.Add((i, j));
         }
 
-        var used = new bool[empty.Count];
         var result = int.MaxValue;
         Search(index: 0, moves: 0);
         return result;
@@ -26,23 +25,23 @@ public class Solution
             if (moves >= result)
                 return;
 
-            if (index == multy.Count)
+            if (index == empty.Count)
             {
-                result = Math.Min(result, moves);
+                result = moves;
                 return;
             }
 
-            for (var i = 0; i < empty.Count; i++)
+            var (x1, y1) = empty[index];
+
+            foreach (var (x2, y2) in multy)
             {
-                if (used[i])
+                if (grid[x2][y2] == 1)
                     continue;
 
-                used[i] = true;
-                var (x1, y1) = multy[index];
-                var (x2, y2) = empty[i];
+                grid[x2][y2] -= 1;
                 var dist = Math.Abs(x2 - x1) + Math.Abs(y2 - y1);
                 Search(index + 1, moves + dist);
-                used[i] = false;
+                grid[x2][y2] += 1;
             }
         }
     }
