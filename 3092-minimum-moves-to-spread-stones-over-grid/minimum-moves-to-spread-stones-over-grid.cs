@@ -23,6 +23,9 @@ public class Solution
 
         void Search(int index, int moves)
         {
+            if (moves > result)
+                return;
+
             if (index == multy.Count)
             {
                 result = Math.Min(result, moves);
