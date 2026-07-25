@@ -22,12 +22,9 @@ public class Solution
 
         void Search(int index, int moves)
         {
-            if (moves >= result)
-                return;
-
             if (index == empty.Count)
             {
-                result = moves;
+                result = Math.Min(moves, result);
                 return;
             }
 
