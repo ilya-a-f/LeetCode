@@ -1,38 +1,48 @@
-public class Solution {
-    public int MinimumMoves(int[][] grid) {
-        var empty = new List<int[]>();
-        var excess = new List<int[]>();
-        int res = int.MaxValue;
+public class Solution
+{
+    public int MinimumMoves(int[][] grid)
+    {
+        var n = grid.Length;
+        var empty = new List<(int, int)>();
+        var multy = new List<(int, int)>();
 
-        for(int i=0;i<grid.Length;i++){
-            for(int j=0;j<grid[0].Length;j++){
-                if(grid[i][j] == 0) empty.Add(new int[]{i,j});
-                else if(grid[i][j] > 1) excess.Add(new int[]{i,j});
-            }
+        for (var i = 0; i < n; i++)
+        for (var j = 0; j < n; j++)
+        {
+            if (grid[i][j] == 0)
+                empty.Add((i, j));
+
+            for (var stones = grid[i][j]; stones > 1; stones--)
+                multy.Add((i, j));
         }
 
-        Recurse(0,0);
-        return res;
+        var used = new bool[empty.Count];
+        var result = int.MaxValue;
+        Search(index: 0, moves: 0);
+        return result;
 
-        void Recurse(int ind, int moves){
-            if(moves >= res) return;
-            if(ind == empty.Count){
-                res = moves;
+        void Search(int index, int moves)
+        {
+            if (moves >= result)
+                return;
+
+            if (index == multy.Count)
+            {
+                result = Math.Min(result, moves);
                 return;
             }
 
-            int r1 = empty[ind][0];
-            int c1 = empty[ind][1];
+            for (var i = 0; i < empty.Count; i++)
+            {
+                if (used[i])
+                    continue;
 
-            foreach(var p2 in excess){
-                int r2 = p2[0], c2 = p2[1];
-                if(grid[r2][c2] == 1) continue;
-
-                grid[r2][c2] -= 1;
-                int d = Math.Abs(r1-r2) + Math.Abs(c1-c2);
-
-                Recurse(ind+1, moves+d);
-                grid[r2][c2] += 1;
+                used[i] = true;
+                var (x1, y1) = multy[index];
+                var (x2, y2) = empty[i];
+                var dist = Math.Abs(x2 - x1) + Math.Abs(y2 - y1);
+                Search(index + 1, moves + dist);
+                used[i] = false;
             }
         }
     }
