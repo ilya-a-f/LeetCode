@@ -32,8 +32,8 @@ public class Solution
                 if (grid[multi.Row][multi.Col] > 1)
                 {
                     grid[multi.Row][multi.Col] -= 1;
-                    var distRow = Math.Abs(multi.Row - emptyCells[empty].Row);
-                    var distCol = Math.Abs(multi.Col - emptyCells[empty].Col);
+                    var distRow = Math.Abs(emptyCells[empty].Row - multi.Row);
+                    var distCol = Math.Abs(emptyCells[empty].Col - multi.Col);
                     Search(empty + 1, moves + distRow + distCol);
                     grid[multi.Row][multi.Col] += 1;
                 }
