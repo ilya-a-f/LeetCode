@@ -16,12 +16,12 @@ public class Solution
         }
 
         var minMoves = int.MaxValue;
-        Search(i: 0, moves: 0);
+        Search(empty: 0, moves: 0);
         return minMoves;
 
-        void Search(int i, int moves)
+        void Search(int empty, int moves)
         {
-            if (i == emptyCells.Count || moves >= minMoves)
+            if (empty == emptyCells.Count || moves >= minMoves)
             {
                 minMoves = Math.Min(moves, minMoves);
                 return;
@@ -32,9 +32,9 @@ public class Solution
                 if (grid[multi.Row][multi.Col] > 1)
                 {
                     grid[multi.Row][multi.Col] -= 1;
-                    var distRow = Math.Abs(multi.Row - emptyCells[i].Row);
-                    var distCol = Math.Abs(multi.Col - emptyCells[i].Col);
-                    Search(i + 1, moves + distRow + distCol);
+                    var distRow = Math.Abs(multi.Row - emptyCells[empty].Row);
+                    var distCol = Math.Abs(multi.Col - emptyCells[empty].Col);
+                    Search(empty + 1, moves + distRow + distCol);
                     grid[multi.Row][multi.Col] += 1;
                 }
             }
