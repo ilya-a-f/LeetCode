@@ -28,17 +28,16 @@ public class Solution
                 return;
             }
 
-            var (x1, y1) = empty[index];
-
-            foreach (var (x2, y2) in multy)
+            foreach (var (srcRow, srcCol) in multy)
             {
-                if (grid[x2][y2] == 1)
+                if (grid[srcRow][srcCol] == 1)
                     continue;
 
-                grid[x2][y2] -= 1;
-                var dist = Math.Abs(x2 - x1) + Math.Abs(y2 - y1);
+                grid[srcRow][srcCol] -= 1;
+                var (tgtRow, tgtCol) = empty[index];
+                var dist = Math.Abs(tgtRow - srcRow) + Math.Abs(tgtCol - srcCol);
                 Search(index + 1, moves + dist);
-                grid[x2][y2] += 1;
+                grid[srcRow][srcCol] += 1;
             }
         }
     }
