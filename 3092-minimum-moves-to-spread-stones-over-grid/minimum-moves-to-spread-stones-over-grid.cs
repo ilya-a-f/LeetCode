@@ -3,46 +3,39 @@ public class Solution
     public int MinimumMoves(int[][] grid)
     {
         var n = grid.Length;
-        var empty = new List<(int, int)>();
-        var multy = new List<(int, int)>();
-
-        for (var i = 0; i < n; i++)
-        for (var j = 0; j < n; j++)
-        {
-            if (grid[i][j] == 0)
-                empty.Add((i, j));
-
-            for (var stones = grid[i][j]; stones > 1; stones--)
-                multy.Add((i, j));
-        }
-
-        var used = new bool[empty.Count];
         var result = int.MaxValue;
-        Search(index: 0, moves: 0);
+        Search(i: 0, moves: 0);
         return result;
 
-        void Search(int index, int moves)
+        void Search(int i, int moves)
         {
             if (moves > result)
                 return;
 
-            if (index == multy.Count)
+            while (i < n * n && grid[i / n][i % n] <= 1)
+                i++;
+
+            if (i == n * n)
             {
-                result = Math.Min(result, moves);
+                result = moves;
                 return;
             }
 
-            for (var i = 0; i < empty.Count; i++)
-            {
-                if (used[i])
-                    continue;
+            var (row1, col1) = int.DivRem(i, n);
 
-                used[i] = true;
-                var (x1, y1) = multy[index];
-                var (x2, y2) = empty[i];
-                var dist = Math.Abs(x2 - x1) + Math.Abs(y2 - y1);
-                Search(index + 1, moves + dist);
-                used[i] = false;
+            for (var j = 0; j < n * n; j++)
+            {
+                var (row2, col2) = int.DivRem(j, n);
+
+                if (grid[row2][col2] == 0)
+                {
+                    grid[row2][col2] = 1;
+                    grid[row1][col1] -= 1;
+                    var dist = Math.Abs(row1 - row2) + Math.Abs(col1 - col2);
+                    Search(i, moves + dist);
+                    grid[row1][col1] += 1;
+                    grid[row2][col2] = 0;
+                }
             }
         }
     }
