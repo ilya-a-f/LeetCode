@@ -2,8 +2,8 @@ public class Solution
 {
     public bool IsAdditiveNumber(string num)
     {
-        if (num.AsSpan().Count('0') == num.Length && num.Length > 1)
-            return true;
+        //if (num.AsSpan().Count('0') == num.Length && num.Length > 1)
+        //    return true;
 
         for (var i = 1; i < num.Length - 1; i++)
         for (var j = i + 1; j < num.Length; j++)
@@ -29,12 +29,12 @@ public class Solution
             if (curr == num.Length)
                 return true;
 
-            if (num[curr] == '0')
-                return false;
-
             for (var next = curr + 1; next <= num.Length; next++)
             {
                 var span = num[curr..next];
+                if (span.Length > 1 && span[0] == '0')
+                    continue;
+
                 var num3 = BigInteger.Parse(span);
                 if (num3 == num1 + num2)
                     return Search(num2, num3, next);
