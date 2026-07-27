@@ -2,31 +2,33 @@ public class Solution
 {
     public int AssignBikes(int[][] workers, int[][] bikes)
     {
-        var cache = new Dictionary<int, int>();
-        return Search(worker: 0, used: 0);
+        var m = bikes.Length;
+        var n = workers.Length;
+        var totalMasks = 1 << m;
+        var result = int.MaxValue;
+        var dp = new int[totalMasks];
+        Array.Fill(dp, int.MaxValue);
+        dp[0] = 0;
 
-        int Search(int worker, int used)
+        for (var mask = 1; mask < totalMasks; mask++)
         {
-            if (worker == workers.Length)
-                return 0;
+            var worker = int.PopCount(mask) - 1;
+            if (worker >= n)
+                continue;
 
-            if (!cache.TryGetValue(used, out var result))
-                result = int.MaxValue;
-            else
-                return result;
-
-            for (var bike = 0; bike < bikes.Length; bike++)
+            for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
             {
-                if ((used & 1 << bike) != 0)
-                    continue;
-
+                var bike = int.TrailingZeroCount(tmp);
+                var prev = mask ^ (1 << bike);
                 var distX = Math.Abs(workers[worker][0] - bikes[bike][0]);
                 var distY = Math.Abs(workers[worker][1] - bikes[bike][1]);
-                var next = Search(worker + 1, used | 1 << bike);
-                result = Math.Min(result, distX + distY + next);
-            }
+                dp[mask] = Math.Min(dp[mask], dp[prev] + distX + distY);
 
-            return cache[used] = result;
+                if (worker == n - 1)
+                    result = Math.Min(dp[mask], result);
+            }
         }
+
+        return result;
     }
 }
