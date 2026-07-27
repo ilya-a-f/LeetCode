@@ -16,7 +16,6 @@ public class Solution
 
             var num1 = BigInteger.Parse(span1);
             var num2 = BigInteger.Parse(span2);
-
             if (Search(num1, num2, span[j..]))
                 return true;
         }
