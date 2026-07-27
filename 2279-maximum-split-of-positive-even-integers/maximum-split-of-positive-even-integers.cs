@@ -6,26 +6,21 @@ public class Solution
             return [];
 
         var result = new Stack<long>();
-        Search(prev: 0, sum: 0);
+        Search(currSum: 0);
         return [..result];
 
-        bool Search(long prev, long sum)
+        bool Search(long currSum)
         {
-            //Console.WriteLine($"prev={prev} sum={sum} cur=[{string.Join(',', current)}]");
+            if (currSum >= finalSum)
+                return currSum == finalSum;
 
-            if (sum >= finalSum)
+            result.TryPeek(out var peek);
+
+            for (var num = peek + 2; currSum + num <= finalSum; num += 2)
             {
-                //Console.WriteLine($"END sum={sum}");
+                result.Push(num);
 
-                if (sum == finalSum)
-                    return true;
-            }
-
-            for (var next = prev + 2; sum + next <= finalSum; next += 2)
-            {
-                result.Push(next);
-
-                if (Search(next, sum + next))
+                if (Search(currSum + num))
                     return true;
 
                 result.Pop();
