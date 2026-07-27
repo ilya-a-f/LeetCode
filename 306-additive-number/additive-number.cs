@@ -2,9 +2,6 @@ public class Solution
 {
     public bool IsAdditiveNumber(string num)
     {
-        var length = num.Length;
-        Span<char> buffer = stackalloc char[length];
-
         for (var i = 1; i < num.Length - 1; i++)
         for (var j = i + 1; j < num.Length; j++)
         {
@@ -22,13 +19,12 @@ public class Solution
             while (!rest.IsEmpty)
             {
                 var num3 = num1 + num2;
-                num3.TryFormat(buffer, out var digits);
-
-                if (!rest.StartsWith(buffer[..digits]))
+                var str3 = num3.ToString();
+                if (!rest.StartsWith(str3))
                     break;
 
                 (num1, num2) = (num2, num3);
-                rest = rest[digits..];
+                rest = rest[str3.Length..];
             }
 
             if (rest.IsEmpty)
