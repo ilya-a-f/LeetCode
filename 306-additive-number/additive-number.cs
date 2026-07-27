@@ -2,9 +2,6 @@ public class Solution
 {
     public bool IsAdditiveNumber(string num)
     {
-        //if (num.AsSpan().Count('0') == num.Length && num.Length > 1)
-        //    return true;
-
         for (var i = 1; i < num.Length - 1; i++)
         for (var j = i + 1; j < num.Length; j++)
         {
@@ -17,8 +14,7 @@ public class Solution
 
             var num1 = BigInteger.Parse(span1);
             var num2 = BigInteger.Parse(span2);
-
-            if (Search(num1, num2, j))
+            if (Search(num1, num2, curr: j))
                 return true;
         }
 
