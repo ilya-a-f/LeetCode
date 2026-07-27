@@ -2,35 +2,47 @@ public class Solution
 {
     public int AssignBikes(int[][] workers, int[][] bikes)
     {
-        var m = bikes.Length;
         var n = workers.Length;
-        var totalMasks = 1 << m;
-        var result = int.MaxValue;
+        var m = bikes.Length;
+        var totalMasks = 1 << n; // mask now represents assigned WORKERS (n <= m, so far fewer states)
         var dp = new int[totalMasks];
         Array.Fill(dp, int.MaxValue);
         dp[0] = 0;
 
-        for (var mask = 1; mask < totalMasks; mask++)
+        // Precompute distances once, same as before
+        var cost = new int[n][];
+        for (var w = 0; w < n; w++)
         {
-            var usedBikes = int.PopCount(mask);
-            if (usedBikes > n)
-                continue;
-
-            for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
+            cost[w] = new int[m];
+            for (var b = 0; b < m; b++)
             {
-                var bike = int.TrailingZeroCount(tmp);
-                var prev = mask ^ (1 << bike);
-                var worker = usedBikes - 1;
-
-                var distX = Math.Abs(workers[worker][0] - bikes[bike][0]);
-                var distY = Math.Abs(workers[worker][1] - bikes[bike][1]);
-                dp[mask] = Math.Min(dp[mask], dp[prev] + distX + distY);
+                cost[w][b] = Math.Abs(workers[w][0] - bikes[b][0]) + Math.Abs(workers[w][1] - bikes[b][1]);
             }
-
-            if (usedBikes == n)
-                result = Math.Min(dp[mask], result);
         }
 
-        return result;
+        // Outer loop: process bikes one at a time (0/1 knapsack style — each bike used at most once)
+        for (var bike = 0; bike < m; bike++)
+        {
+            // Iterate masks high-to-low so dp[mask] read as source isn't corrupted by this same bike's updates
+            for (var mask = totalMasks - 1; mask >= 0; mask--)
+            {
+                if (dp[mask] == int.MaxValue)
+                    continue;
+
+                // Try giving the current bike to any worker not yet assigned in mask
+                for (var worker = 0; worker < n; worker++)
+                {
+                    if ((mask & (1 << worker)) != 0)
+                        continue; // worker already has a bike
+
+                    var newMask = mask | (1 << worker);
+                    var newDist = dp[mask] + cost[worker][bike];
+                    if (newDist < dp[newMask])
+                        dp[newMask] = newDist;
+                }
+            }
+        }
+
+        return dp[totalMasks - 1]; // all n workers assigned
     }
 }
