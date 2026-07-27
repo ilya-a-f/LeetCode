@@ -2,45 +2,36 @@ public class Solution
 {
     public bool IsAdditiveNumber(string num)
     {
-        for (var i = 1; i < num.Length - 1; i++)
+        var span = num.AsSpan();
+
+        for (var i = 1; i < span.Length - 1; i++)
+        for (var j = i + 1; j < span.Length; j++)
         {
-            var span1 = num.AsSpan(0..i);
-            if (span1.Length > 1 && span1[0] == '0')
+            var span1 = num[0..i];
+            var span2 = num[i..j];
+
+            if (span1.Length > 1 && span1[0] == '0' ||
+                span2.Length > 1 && span2[0] == '0')
                 continue;
 
             var num1 = BigInteger.Parse(span1);
-        
-            for (var j = i + 1; j < num.Length; j++)
-            {
-                var span2 = num.AsSpan(i..j);            
-                if (span2.Length > 1 && span2[0] == '0')
-                    continue;
-
-                var num2 = BigInteger.Parse(span2);
-                if (Search(num1, num2, j))
-                    return true;
-            }
+            var num2 = BigInteger.Parse(span2);
+            if (Search(num2, num1 + num2, span[j..]))
+                return true;
         }
 
         return false;
 
-        bool Search(BigInteger num1, BigInteger num2, int beg)
+        bool Search(BigInteger num2, BigInteger num3, ReadOnlySpan<char> span)
         {
-            if (beg == num.Length)
+            if (span.IsEmpty)
                 return true;
 
-            for (var end = beg + 1; end <= num.Length; end++)
-            {
-                var span = num[beg..end];
-                if (span.Length > 1 && span[0] == '0')
-                    continue;
+            var str3 = num3.ToString();
+            if (!span.StartsWith(str3))
+                return false;
 
-                var num3 = BigInteger.Parse(span);
-                if (num3 == num1 + num2)
-                    return Search(num2, num3, end);
-            }
-
-            return false;
+            return Search(num3, num2 + num3, span[str3.Length..]);
         }
     }
 }
