@@ -2,7 +2,7 @@ public class Solution
 {
     public bool IsAdditiveNumber(string num)
     {
-        if (num.All(c => c == '0') && num.Length > 1)
+        if (num.AsSpan().Count('0') == num.Length && num.Length > 1)
             return true;
 
         for (var i = 1; i < num.Length - 1; i++)
