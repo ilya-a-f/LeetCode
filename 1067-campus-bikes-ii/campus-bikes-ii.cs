@@ -2,7 +2,7 @@ public class Solution
 {
     public int AssignBikes(int[][] workers, int[][] bikes)
     {
-        var cache = new Dictionary<(int, int), int>();
+        var cache = new Dictionary<int, int>();
         return Search(worker: 0, used: 0);
 
         int Search(int worker, int used)
@@ -10,7 +10,7 @@ public class Solution
             if (worker == workers.Length)
                 return 0;
 
-            if (!cache.TryGetValue((worker, used), out var result))
+            if (!cache.TryGetValue(used, out var result))
                 result = int.MaxValue;
             else
                 return result;
@@ -26,7 +26,7 @@ public class Solution
                 result = Math.Min(result, distX + distY + next);
             }
 
-            return cache[(worker, used)] = result;
+            return cache[used] = result;
         }
     }
 }
