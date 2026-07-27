@@ -3,6 +3,7 @@ public class Solution
     public IList<long> MaximumEvenSplit(long finalSum)
     {
         var result = new List<long>();
+
         if (long.IsOddInteger(finalSum))
             return result;
 
