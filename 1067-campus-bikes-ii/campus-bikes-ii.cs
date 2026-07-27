@@ -13,7 +13,7 @@ public class Solution
         for (var mask = 1; mask < totalMasks; mask++)
         {
             var popCount = int.PopCount(mask);
-            if (int.PopCount(mask) > n)
+            if (popCount > n)
                 continue;
 
             for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
