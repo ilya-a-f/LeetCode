@@ -5,8 +5,8 @@ public class Solution
         if (num.All(c => c == '0') && num.Length > 1)
             return true;
 
-        for (var i = 0; i < num.Length; i++)
-        for (var j = i; j < num.Length; j++)
+        for (var i = 1; i < num.Length - 1; i++)
+        for (var j = i + 1; j < num.Length; j++)
         {
             var span1 = num.AsSpan(0..i);
             var span2 = num.AsSpan(i..j);
@@ -18,20 +18,14 @@ public class Solution
             var num1 = BigInteger.Parse(span1);
             var num2 = BigInteger.Parse(span2);
 
-            //Console.WriteLine($"Search 1={num1} 2={num2}");
-            
-            if (Search(num1, num2, j, level: 0))
+            if (Search(num1, num2, j))
                 return true;
         }
 
         return false;
 
-        bool Search(BigInteger num1, BigInteger num2, int curr, int level)
+        bool Search(BigInteger num1, BigInteger num2, int curr)
         {
-            var pad = new string('\t', level);
-            //Console.WriteLine($"{pad}{num1},{num2}");
-              //          Console.WriteLine($"Search 1={num1} 2={num2}");
-
             if (curr == num.Length)
                 return true;
 
@@ -42,8 +36,8 @@ public class Solution
             {
                 var span = num[curr..next];
                 var num3 = BigInteger.Parse(span);
-                if (num1 + num2 == num3)
-                    return Search(num2, num3, next, level + 1);
+                if (num3 == num1 + num2)
+                    return Search(num2, num3, next);
             }
 
             return false;
