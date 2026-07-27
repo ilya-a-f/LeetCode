@@ -6,7 +6,7 @@ public class Solution
             return [];
 
         var result = new Stack<long>();
-        Search(prev: 2, sum: 0);
+        Search(prev: 0, sum: 0);
         return [..result];
 
         bool Search(long prev, long sum)
@@ -21,11 +21,11 @@ public class Solution
                     return true;
             }
 
-            for (var next = prev; sum + next <= finalSum; next += 2)
+            for (var next = prev + 2; sum + next <= finalSum; next += 2)
             {
                 result.Push(next);
 
-                if (Search(next + 2, sum + next))
+                if (Search(next, sum + next))
                     return true;
 
                 result.Pop();
