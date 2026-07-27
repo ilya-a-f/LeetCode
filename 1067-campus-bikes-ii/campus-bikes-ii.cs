@@ -2,27 +2,20 @@ public class Solution
 {
     public int AssignBikes(int[][] workers, int[][] bikes)
     {
-        int n = workers.Length;
-        int m = bikes.Length;
-        // Replaced Dictionary<(int,int), int> with a 2D array for O(1) direct indexing (no hashing overhead)
-        var cache = new int[n + 1, 1 << m];
-        for (var w = 0; w <= n; w++)
-            for (var u = 0; u < (1 << m); u++)
-                cache[w, u] = -1; // -1 sentinel marks an uncomputed state
-
+        var cache = new Dictionary<(int, int), int>();
         return Search(worker: 0, used: 0);
 
         int Search(int worker, int used)
         {
-            if (worker == n)
+            if (worker == workers.Length)
                 return 0;
 
-            if (cache[worker, used] != -1) // direct array lookup instead of dictionary TryGetValue
-                return cache[worker, used];
+            if (!cache.TryGetValue((worker, used), out var result))
+                result = int.MaxValue;
+            else
+                return result;
 
-            var result = int.MaxValue;
-
-            for (var bike = 0; bike < m; bike++)
+            for (var bike = 0; bike < bikes.Length; bike++)
             {
                 if ((used & 1 << bike) != 0)
                     continue;
@@ -33,7 +26,7 @@ public class Solution
                 result = Math.Min(result, distX + distY + next);
             }
 
-            return cache[worker, used] = result; // store result directly in array
+            return cache[(worker, used)] = result;
         }
     }
 }
