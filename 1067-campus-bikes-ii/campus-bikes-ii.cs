@@ -23,10 +23,10 @@ public class Solution
                 var distX = Math.Abs(workers[worker][0] - bikes[bike][0]);
                 var distY = Math.Abs(workers[worker][1] - bikes[bike][1]);
                 dp[mask] = Math.Min(dp[mask], dp[prev] + distX + distY);
-
-                if (worker == n - 1)
-                    result = Math.Min(dp[mask], result);
             }
+
+            if (int.PopCount(mask) == n)
+                result = Math.Min(dp[mask], result);
         }
 
         return result;
