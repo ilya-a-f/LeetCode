@@ -12,8 +12,8 @@ public class Solution
                 span2.Length > 1 && span2[0] == '0')
                 continue;
 
-            var num1 = BigInteger.Parse(span1);
-            var num2 = BigInteger.Parse(span2);
+            var num1 = Int128.Parse(span1);
+            var num2 = Int128.Parse(span2);
             var rest = num.AsSpan(j..);
 
             while (!rest.IsEmpty)
