@@ -12,22 +12,22 @@ public class Solution
 
         for (var mask = 1; mask < totalMasks; mask++)
         {
-            var popCount = int.PopCount(mask);
-            if (popCount > n)
+            var usedBikes = int.PopCount(mask);
+            if (usedBikes > n)
                 continue;
 
             for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
             {
                 var bike = int.TrailingZeroCount(tmp);
-                var prevMask = mask ^ (1 << bike);
-                var worker = popCount - 1;
+                var prev = mask ^ (1 << bike);
+                var worker = usedBikes - 1;
 
                 var distX = Math.Abs(workers[worker][0] - bikes[bike][0]);
                 var distY = Math.Abs(workers[worker][1] - bikes[bike][1]);
-                dp[mask] = Math.Min(dp[mask], dp[prevMask] + distX + distY);
+                dp[mask] = Math.Min(dp[mask], dp[prev] + distX + distY);
             }
 
-            if (popCount == n)
+            if (usedBikes == n)
                 result = Math.Min(dp[mask], result);
         }
 
