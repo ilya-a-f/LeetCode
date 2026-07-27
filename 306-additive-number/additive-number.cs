@@ -11,8 +11,8 @@ public class Solution
             var span1 = num.AsSpan(0..i);
             var span2 = num.AsSpan(i..j);
 
-            if (span1.IsEmpty || span1.Length > 1 && span1[0] == '0' ||
-                span2.IsEmpty || span2.Length > 1 && span2[0] == '0')
+            if (span1.Length > 1 && span1[0] == '0' ||
+                span2.Length > 1 && span2[0] == '0')
                 continue;
 
             var num1 = BigInteger.Parse(span1);
