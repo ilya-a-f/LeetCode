@@ -14,20 +14,20 @@ public class Solution
 
             var num1 = BigInteger.Parse(span1);
             var num2 = BigInteger.Parse(span2);
-            var span = num.AsSpan(j..);
+            var rest = num.AsSpan(j..);
 
-            while (!span.IsEmpty)
+            while (!rest.IsEmpty)
             {
                 var num3 = num1 + num2;
                 var str3 = num3.ToString();
-                if (!span.StartsWith(str3))
+                if (!rest.StartsWith(str3))
                     break;
 
                 (num1, num2) = (num2, num3);
-                span = span[str3.Length..];
+                rest = rest[str3.Length..];
             }
 
-            if (span.IsEmpty)
+            if (rest.IsEmpty)
                 return true;
         }
 
