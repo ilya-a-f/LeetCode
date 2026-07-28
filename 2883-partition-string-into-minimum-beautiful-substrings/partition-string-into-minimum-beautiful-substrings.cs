@@ -12,7 +12,7 @@ public class Solution
         {
             if (span.IsEmpty || parts >= result)
             {
-                result = Math.Min(result ?? int.MaxValue, parts);
+                result = Math.Min(parts, result ?? int.MaxValue);
                 return;
             }
 
