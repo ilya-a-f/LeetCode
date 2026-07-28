@@ -2,6 +2,9 @@ public class Solution
 {
     static List<string> PowersOf5 = InitPowersOf5(maxLength: 15);
 
+    public int MinimumBeautifulSubstrings(string s) =>
+        MinimumBeautifulSubstrings(s, parts: 0);
+
     public int MinimumBeautifulSubstrings(ReadOnlySpan<char> s, int parts)
     {
         foreach (var candidate in PowersOf5)
@@ -20,9 +23,6 @@ public class Solution
 
         return -1;
     }
-
-    public int MinimumBeautifulSubstrings(string s) =>
-        MinimumBeautifulSubstrings(s, parts: 0);
 
     static List<string> InitPowersOf5(int maxLength)
     {
