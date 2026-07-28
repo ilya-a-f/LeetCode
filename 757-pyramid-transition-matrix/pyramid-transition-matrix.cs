@@ -39,8 +39,8 @@ public class Solution
             var arr = new char[n][];
             arr[0] = bottom.ToCharArray();
 
-            for (var i = 1; i < bottom.Length; i++)
-                arr[i] = new char[bottom.Length - i];
+            for (var i = 1; i < n; i++)
+                arr[i] = new char[n - i];
 
             return arr;
         }
