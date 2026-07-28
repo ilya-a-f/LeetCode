@@ -18,12 +18,13 @@ public class Solution
             if (!allowedDict.TryGetValue(key, out var candidates))
                 return false;
 
+            var rowLength = pyramid[row].Length;
+            var nextBlock = (block + 1) % rowLength;
+            var nextRow = nextBlock == 0 ? row + 1 : row;
+
             foreach (var candidate in candidates)
             {
                 pyramid[row][block] = candidate;
-                var rowLength = pyramid[row].Length;
-                var nextBlock = (block + 1) % rowLength;
-                var nextRow = nextBlock == 0 ? row + 1 : row;
 
                 if (Search(nextRow, nextBlock))
                     return true;
