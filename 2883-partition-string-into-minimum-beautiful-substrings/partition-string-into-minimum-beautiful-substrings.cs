@@ -6,12 +6,11 @@ public class Solution
     {
         var result = null as int?;
         Search(span: s, parts: 0);
-
         return result ?? -1;
 
         void Search(ReadOnlySpan<char> span, int parts)
         {
-            if (span.IsEmpty)
+            if (span.IsEmpty || parts >= result)
             {
                 result = Math.Min(result ?? int.MaxValue, parts);
                 return;
@@ -19,12 +18,11 @@ public class Solution
 
             foreach (var candidate in PowersOf5)
             {
-                var comparison = StringComparison.Ordinal;
-                if (!span.StartsWith(candidate, comparison))
-                    continue;
-
-                var rest = span.Slice(candidate.Length);
-                Search(rest, parts + 1);
+                if (span.StartsWith(candidate, StringComparison.Ordinal))
+                {
+                    var rest = span.Slice(candidate.Length);
+                    Search(rest, parts + 1);
+                }
             }
         }
     }
