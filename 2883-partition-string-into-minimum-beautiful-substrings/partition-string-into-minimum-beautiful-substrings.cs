@@ -2,27 +2,31 @@ public class Solution
 {
     static List<string> PowersOf5 = InitPowersOf5(maxLength: 15);
 
-    public int MinimumBeautifulSubstrings(string s) =>
-        MinimumBeautifulSubstrings(s, parts: 0);
-
-    public int MinimumBeautifulSubstrings(ReadOnlySpan<char> s, int parts)
+    public int MinimumBeautifulSubstrings(string s)
     {
-        foreach (var candidate in PowersOf5)
+        var result = null as int?;
+        Search(span: s, parts: 0);
+
+        return result ?? -1;
+
+        void Search(ReadOnlySpan<char> span, int parts)
         {
-            var comparison = StringComparison.Ordinal;
-            if (!s.StartsWith(candidate, comparison))
-                continue;
+            if (span.IsEmpty)
+            {
+                result = Math.Min(result ?? int.MaxValue, parts);
+                return;
+            }
 
-            var rest = s.Slice(candidate.Length);
-            if (rest.IsEmpty)
-                return parts + 1;
+            foreach (var candidate in PowersOf5)
+            {
+                var comparison = StringComparison.Ordinal;
+                if (!span.StartsWith(candidate, comparison))
+                    continue;
 
-            var result = MinimumBeautifulSubstrings(rest, parts + 1);
-            if (result != -1)
-                return result;
+                var rest = span.Slice(candidate.Length);
+                Search(rest, parts + 1);
+            }
         }
-
-        return -1;
     }
 
     static List<string> InitPowersOf5(int maxLength)
