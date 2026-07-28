@@ -37,7 +37,7 @@ public class Solution
             powersOf5.Add(bin);
         }
 
-        //powersOf5.Reverse();
+        powersOf5.Reverse();
         return powersOf5;
     }
 }
