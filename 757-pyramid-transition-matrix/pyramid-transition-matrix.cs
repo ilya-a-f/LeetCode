@@ -2,11 +2,11 @@ public class Solution
 {
     public bool PyramidTransition(string bottom, IList<string> allowed)
     {
-        var allowedDict = BuildAllowedDict();
         var pyramid = BuildPyramidArr();
-        return Search(row: 1, block: 0);
+        var allowedDict = BuildAllowedDict();
+        return TryColorizePyramid(row: 1, block: 0);
 
-        bool Search(int row, int block)
+        bool TryColorizePyramid(int row, int block)
         {
             if (row == bottom.Length)
                 return true;
@@ -26,7 +26,7 @@ public class Solution
             {
                 pyramid[row][block] = candidate;
 
-                if (Search(nextRow, nextBlock))
+                if (TryColorizePyramid(nextRow, nextBlock))
                     return true;
             }
 
@@ -37,14 +37,14 @@ public class Solution
         {
             var dict = new Dictionary<(char, char), List<char>>();
 
-            foreach (var str in allowed)
+            foreach (var pattern in allowed)
             {
-                var key = (str[0], str[1]);
+                var key = (pattern[0], pattern[1]);
 
                 if (!dict.TryGetValue(key, out var list))
                     dict[key] = list = new();
 
-                list.Add(str[2]);
+                list.Add(pattern[2]);
             }
 
             return dict;
@@ -52,7 +52,8 @@ public class Solution
 
         char[][] BuildPyramidArr()
         {
-            var arr = new char[bottom.Length][];
+            var n = bottom.Length;
+            var arr = new char[n][];
             arr[0] = bottom.ToCharArray();
 
             for (var i = 1; i < bottom.Length; i++)
