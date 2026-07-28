@@ -25,10 +25,7 @@ public class Solution
 
             foreach (var candidate in PowersOf5)
             {
-                if (candidate.Length > span.Length)
-                    continue;
-
-                if (!span.StartsWith(candidate))
+                if (!span.StartsWith(candidate, StringComparison.Ordinal))
                     continue;
 
                 var rest = span.Slice(candidate.Length);
