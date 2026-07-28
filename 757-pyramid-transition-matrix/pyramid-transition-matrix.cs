@@ -33,6 +33,18 @@ public class Solution
             return false;
         }
 
+        char[][] BuildPyramidArr()
+        {
+            var n = bottom.Length;
+            var arr = new char[n][];
+            arr[0] = bottom.ToCharArray();
+
+            for (var i = 1; i < bottom.Length; i++)
+                arr[i] = new char[bottom.Length - i];
+
+            return arr;
+        }
+
         Dictionary<(char, char), List<char>> BuildAllowedDict()
         {
             var dict = new Dictionary<(char, char), List<char>>();
@@ -48,18 +60,6 @@ public class Solution
             }
 
             return dict;
-        }
-
-        char[][] BuildPyramidArr()
-        {
-            var n = bottom.Length;
-            var arr = new char[n][];
-            arr[0] = bottom.ToCharArray();
-
-            for (var i = 1; i < bottom.Length; i++)
-                arr[i] = new char[bottom.Length - i];
-
-            return arr;
         }
     }
 }
