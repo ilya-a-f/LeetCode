@@ -16,20 +16,12 @@ public class Solution
 
     public int MinimumBeautifulSubstrings(string s)
     {
-        var result = int.MaxValue;
+        return TryPartition(span: s, parts: 0);
 
-        if (TrySearch(s, partitions: 0))
-            return result;
-        else
-            return -1;
-
-        bool TrySearch(ReadOnlySpan<char> span, int partitions)
+        static int TryPartition(ReadOnlySpan<char> span, int parts)
         {
             if (span.IsEmpty)
-            {
-                result = partitions;
-                return true;
-            }
+                return parts;
 
             foreach (var candidate in PowersOf5)
             {
@@ -40,11 +32,12 @@ public class Solution
                     continue;
 
                 var rest = span.Slice(candidate.Length);
-                if (TrySearch(rest, partitions + 1))
-                    return true;
+                var result = TryPartition(rest, parts + 1);
+                if (result != -1)
+                    return result;
             }
 
-            return false;
+            return -1;
         }
     }
 }
