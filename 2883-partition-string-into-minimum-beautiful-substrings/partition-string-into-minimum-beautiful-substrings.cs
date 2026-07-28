@@ -1,17 +1,19 @@
 public class Solution
 {
-    const int MaxLength = 15;
-    static List<string> PowersOf5 = new List<string>();
+    static List<string> PowersOf5 = InitPowersOf5(maxLength: 15);
 
-    static Solution()
+    static List<string> InitPowersOf5(int maxLength)
     {
-        for (var value = 1; int.Log2(value) < MaxLength; value *= 5)
+        var powersOf5 = new List<string>();
+
+        for (var val = 1; int.Log2(val) < maxLength; val *= 5)
         {
-            var binStr = Convert.ToString(value, 2);
-            PowersOf5.Add(binStr);
+            var bin = Convert.ToString(val, 2);
+            powersOf5.Add(bin);
         }
 
-        PowersOf5.Reverse();
+        powersOf5.Reverse();
+        return powersOf5;
     }
 
     public int MinimumBeautifulSubstrings(string s)
