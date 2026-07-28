@@ -22,15 +22,15 @@ public class Solution
 
         static int TryPartition(ReadOnlySpan<char> span, int parts)
         {
-            if (span.IsEmpty)
-                return parts;
-
             foreach (var candidate in PowersOf5)
             {
                 if (!span.StartsWith(candidate, StringComparison.Ordinal))
                     continue;
 
                 var rest = span.Slice(candidate.Length);
+                if (rest.IsEmpty)
+                    return parts + 1;
+
                 var result = TryPartition(rest, parts + 1);
                 if (result != -1)
                     return result;
