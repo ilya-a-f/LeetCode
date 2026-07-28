@@ -15,9 +15,6 @@ public class Solution
             var rest = s.Slice(candidate.Length);
             if (rest.IsEmpty)
                 return parts + 1;
-            
-            if (rest[0] == '0')
-                continue;
 
             var result = MinimumBeautifulSubstrings(rest, parts + 1);
             if (result != -1)
