@@ -4,9 +4,10 @@ public class Solution
     {
         var half = s.Length / 2;
         var buffer = s.ToCharArray();
-        Array.Sort(buffer, 0, half);
-        Array.Sort(buffer, s.Length - half, half);
-        Array.Reverse(buffer, s.Length - half, half);
+        var span = buffer.AsSpan();
+        span[..half].Sort();
+        span[^half..].Sort();
+        span[^half..].Reverse();
         return new string(buffer);
     }
 }
