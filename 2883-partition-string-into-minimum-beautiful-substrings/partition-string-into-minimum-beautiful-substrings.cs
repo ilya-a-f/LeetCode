@@ -18,7 +18,7 @@ public class Solution
 
             foreach (var candidate in PowersOf5)
             {
-                if (span.StartsWith(candidate, StringComparison.Ordinal))
+                if (span.StartsWith(candidate))
                 {
                     var rest = span.Slice(candidate.Length);
                     Search(rest, parts + 1);
