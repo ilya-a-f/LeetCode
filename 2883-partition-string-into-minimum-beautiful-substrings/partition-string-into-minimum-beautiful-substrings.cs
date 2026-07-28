@@ -9,7 +9,8 @@ public class Solution
     {
         foreach (var candidate in PowersOf5)
         {
-            if (!s.StartsWith(candidate, StringComparison.Ordinal))
+            var comparison = StringComparison.Ordinal;
+            if (!s.StartsWith(candidate, comparison))
                 continue;
 
             var rest = s.Slice(candidate.Length);
