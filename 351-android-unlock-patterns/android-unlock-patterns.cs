@@ -7,14 +7,16 @@ public class Solution
 
         int Count(int endpoints, int prev)
         {
-            if (cache.TryGetValue((endpoints, prev), out var count))
+            var key = (endpoints, prev);
+
+            if (cache.TryGetValue(key, out var count))
                 return count;
 
             if (int.PopCount(endpoints) >= m)
                 count += 1;
 
             if (int.PopCount(endpoints) == n)
-                return cache[(endpoints, prev)] = count;
+                return cache[key] = count;
 
             for (var curr = 1; curr <= 9; curr++)
             {
@@ -27,7 +29,7 @@ public class Solution
                 count += Count(endpoints | 1 << curr, curr);
             }
 
-            return cache[(endpoints, prev)] = count;
+            return cache[key] = count;
         }
 
         bool IsValid(int endpoints, int prev, int curr)
