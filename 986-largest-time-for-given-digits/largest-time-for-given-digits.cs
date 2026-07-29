@@ -2,30 +2,29 @@ public class Solution
 {
     public string LargestTimeFromDigits(int[] arr)
     {
+        var result = 0;
         Array.Sort(arr, (a, b) => b - a);
-        var buffer = new int[arr.Length];
-        if (!TryGenerate(index: 0, used: 0))
+        if (!TryGenerate(index: 0, used: 0, time: 0))
             return string.Empty;
 
-        return string.Format("{0}{1}:{2}{3}",
-            buffer[0], buffer[1], buffer[2], buffer[3]);
+        var (hh, mm) = int.DivRem(result, 100);
+        return $"{hh:d2}:{mm:d2}";
 
-        bool TryGenerate(int index, int used)
+        bool TryGenerate(int index, int used, int time)
         {
-            if (index == buffer.Length)
+            if (index == arr.Length)
             {
-                var hh = buffer[0] * 10 + buffer[1];
-                var mm = buffer[2] * 10 + buffer[3];
+                var (hh, mm) = int.DivRem(time, 100);
+                result = time;
                 return hh <= 23 && mm <= 59;
             }
 
-            for (var i = 0; i < buffer.Length; i++)
+            for (var i = 0; i < arr.Length; i++)
             {
                 if ((used & 1 << i) == 0)
                 {
-                    buffer[index] = arr[i];
-
-                    if (TryGenerate(index + 1, used | 1 << i))
+                    var nextTime = time * 10 + arr[i];
+                    if (TryGenerate(index + 1, used | 1 << i, nextTime))
                         return true;
                 }
             }
