@@ -4,14 +4,13 @@ public class Solution
     {
         Array.Sort(arr, (a, b) => b - a);
         var buffer = new int[arr.Length];
-        var used = new bool[arr.Length];
-        if (!TryGenerate(index: 0))
+        if (!TryGenerate(index: 0, used: 0))
             return string.Empty;
 
         return string.Format("{0}{1}:{2}{3}",
             buffer[0], buffer[1], buffer[2], buffer[3]);
 
-        bool TryGenerate(int index)
+        bool TryGenerate(int index, int used)
         {
             if (index == buffer.Length)
             {
@@ -22,15 +21,12 @@ public class Solution
 
             for (var i = 0; i < buffer.Length; i++)
             {
-                if (!used[i])
+                if ((used & 1 << i) == 0)
                 {
-                    used[i] = true;
                     buffer[index] = arr[i];
 
-                    if (TryGenerate(index + 1))
+                    if (TryGenerate(index + 1, used | 1 << i))
                         return true;
-
-                    used[i] = false;
                 }
             }
 
