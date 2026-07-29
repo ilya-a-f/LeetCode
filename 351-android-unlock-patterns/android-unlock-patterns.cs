@@ -3,23 +3,18 @@ public class Solution
     public int NumberOfPatterns(int m, int n)
     {
         var cache = new Dictionary<(int, int), int>();
-        //var corner = Count(endpoints: 1 << 1, prev: 1);
-        //var middle = Count(endpoints: 1 << 2, prev: 2);
-        //var center = Count(endpoints: 1 << 5, prev: 5);
         return Count(endpoints: 0, prev: 0);
 
         int Count(int endpoints, int prev)
         {
             if (cache.TryGetValue((endpoints, prev), out var count))
                 return count;
-            else
-                count = 0;
 
             if (int.PopCount(endpoints) >= m)
                 count += 1;
 
             if (int.PopCount(endpoints) == n)
-                return cache[(endpoints, prev)] = count;
+                return count;
 
             for (var curr = 1; curr <= 9; curr++)
             {
