@@ -35,7 +35,7 @@ public class Solution
             return cache[key] = count;
         }
 
-        bool IsValid(int endpoints, int prev, int curr)
+        static bool IsValid(int endpoints, int prev, int curr)
         {
             var check = (prev, curr) switch
             {
