@@ -2,17 +2,17 @@ public class Solution
 {
     public int NumberOfPatterns(int m, int n)
     {
-        var result = 0;
-        Generate(endpoints: 0, prev: 0);
-        return result;
+        return Count(endpoints: 0, prev: 0);
 
-        void Generate(int endpoints, int prev)
+        int Count(int endpoints, int prev)
         {
+            var count = 0;
+
             if (int.PopCount(endpoints) >= m)
-                result += 1;
+                count += 1;
 
             if (int.PopCount(endpoints) == n)
-                return;
+                return count;
 
             for (var i = 1; i <= 9; i++)
             {
@@ -22,8 +22,10 @@ public class Solution
                 if (!IsValid(endpoints, prev, i))
                     continue;
 
-                Generate(endpoints | 1 << i, i);
+                count += Count(endpoints | 1 << i, i);
             }
+
+            return count;
         }
 
         bool IsValid(int endpoints, int prev, int curr)
