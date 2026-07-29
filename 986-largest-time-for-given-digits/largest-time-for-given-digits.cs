@@ -23,8 +23,9 @@ public class Solution
             {
                 if ((used & 1 << i) == 0)
                 {
+                    var nextUsed = used | 1 << i;
                     var nextTime = time * 10 + arr[i];
-                    if (TryGenerate(index + 1, used | 1 << i, nextTime))
+                    if (TryGenerate(index + 1, nextUsed, nextTime))
                         return true;
                 }
             }
