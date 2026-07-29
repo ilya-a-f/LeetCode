@@ -17,15 +17,15 @@ public class Solution
             if (int.PopCount(endpoints) == n)
                 return count;
 
-            for (var i = 1; i <= 9; i++)
+            for (var curr = 1; curr <= 9; curr++)
             {
-                if ((endpoints & 1 << i) != 0)
+                if ((endpoints & 1 << curr) != 0)
                     continue;
 
-                if (!IsValid(endpoints, prev, i))
+                if (!IsValid(endpoints, prev, curr))
                     continue;
 
-                count += Count(endpoints | 1 << i, i);
+                count += Count(endpoints | 1 << curr, curr);
             }
 
             return count;
@@ -33,7 +33,7 @@ public class Solution
 
         bool IsValid(int endpoints, int prev, int curr)
         {
-            var check = (1 << curr | 1 << prev) switch
+            var check = (1 << prev | 1 << curr) switch
             {
                 1 << 1 | 1 << 3 => 1 << 2,
                 1 << 4 | 1 << 6 => 1 << 5,
