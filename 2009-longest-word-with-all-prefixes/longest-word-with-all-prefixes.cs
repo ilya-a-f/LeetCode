@@ -2,11 +2,14 @@ public class Solution
 {
     const int Size = 'z' - 'a' + 1;
 
-    private class Node
+    public  class Node
     {
         public string Word { get; private set; }
 
-        public Node[] Children { get; } = new Node[Size];
+        [System.Runtime.CompilerServices.InlineArray(Size)]
+        public struct ArrayOfSize { public Node _elem; }
+
+        public ArrayOfSize Children;
 
         public void Add(string word)
         {
