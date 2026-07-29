@@ -2,7 +2,10 @@ public class Solution
 {
     public int NumberOfPatterns(int m, int n)
     {
-        return Count(endpoints: 0, prev: 0);
+        var corner = Count(endpoints: 1 << 1, prev: 1);
+        var middle = Count(endpoints: 1 << 2, prev: 2);
+        var center = Count(endpoints: 1 << 5, prev: 5);
+        return corner * 4 + middle * 4 + center;
 
         int Count(int endpoints, int prev)
         {
