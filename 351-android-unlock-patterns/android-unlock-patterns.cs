@@ -19,14 +19,14 @@ public class Solution
                 if ((endpoints & 1 << i) != 0)
                     continue;
 
-                if (!IsValid(i, prev, endpoints))
+                if (!IsValid(endpoints, prev, i))
                     continue;
 
                 Generate(endpoints | 1 << i, i);
             }
         }
 
-        bool IsValid(int curr, int prev, int endpoints)
+        bool IsValid(int endpoints, int prev, int curr)
         {
             var check = (1 << curr | 1 << prev) switch
             {
