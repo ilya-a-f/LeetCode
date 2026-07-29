@@ -14,7 +14,7 @@ public class Solution
                 count += 1;
 
             if (int.PopCount(endpoints) == n)
-                return count;
+                return cache[(endpoints, prev)] = count;
 
             for (var curr = 1; curr <= 9; curr++)
             {
