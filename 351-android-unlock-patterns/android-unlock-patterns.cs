@@ -2,7 +2,7 @@ public class Solution
 {
     public int NumberOfPatterns(int m, int n)
     {
-        var cache = new Dictionary<(int, int), int>();
+        var cached = new Dictionary<(int, int), int>();
         var corner = Count(endpoints: 1 << 1, prev: 1);
         var middle = Count(endpoints: 1 << 2, prev: 2);
         var center = Count(endpoints: 1 << 5, prev: 5);
@@ -12,14 +12,14 @@ public class Solution
         {
             var key = (endpoints, prev);
 
-            if (cache.TryGetValue(key, out var count))
+            if (cached.TryGetValue(key, out var count))
                 return count;
 
             if (int.PopCount(endpoints) >= m)
                 count += 1;
 
             if (int.PopCount(endpoints) == n)
-                return cache[key] = count;
+                return cached[key] = count;
 
             for (var curr = 1; curr <= 9; curr++)
             {
@@ -32,7 +32,7 @@ public class Solution
                 count += Count(endpoints | 1 << curr, curr);
             }
 
-            return cache[key] = count;
+            return cached[key] = count;
         }
 
         static bool IsValid(int endpoints, int prev, int curr)
