@@ -2,49 +2,48 @@ public class Solution
 {
     public int NumberOfPatterns(int m, int n)
     {
-        if (m > n)
-            return 0;
-
         var result = 0;
-        var current = new HashSet<int>();
-        Generate(index: 0, prev: 0);
+        Generate(endpoints: 0, prev: 0);
         return result;
 
-        void Generate(int index, int prev)
+        void Generate(int endpoints, int prev)
         {
-            if (index >= m)
+            if (int.PopCount(endpoints) >= m)
                 result += 1;
 
-            if (index == n)
+            if (int.PopCount(endpoints) == n)
                 return;
 
             for (var i = 1; i <= 9; i++)
             {
-                if (current.Contains(i))
+                if ((endpoints & 1 << i) != 0)
                     continue;
                 
-                if (!IsValid(i, prev) || !IsValid(prev, i))
+                if (!IsValid(i, prev, endpoints))
                     continue;
                 
-                current.Add(i);
-                Generate(index + 1, i);
-                current.Remove(i);
+                Generate(endpoints | 1 << i, i);
             }
         }
 
-        bool IsValid(int curr, int prev) => (prev, curr) switch
+        bool IsValid(int curr, int prev, int endpoints)
         {
-            (1, 3) => current.Contains(2),
-            (4, 6) => current.Contains(5),
-            (7, 9) => current.Contains(8),
+            var check = (1 << curr | 1 << prev) switch
+            {
+                1 << 1 | 1 << 3 => 1 << 2,
+                1 << 4 | 1 << 6 => 1 << 5,
+                1 << 7 | 1 << 9 => 1 << 8,
 
-            (1, 7) => current.Contains(4),
-            (2, 8) => current.Contains(5),
-            (3, 9) => current.Contains(6),
+                1 << 1 | 1 << 7 => 1 << 4,
+                1 << 2 | 1 << 8 => 1 << 5,
+                1 << 3 | 1 << 9 => 1 << 6,
 
-            (1, 9) => current.Contains(5),
-            (3, 7) => current.Contains(5),
-            _ => true,
-        };
+                1 << 1 | 1 << 9 => 1 << 5,
+                1 << 3 | 1 << 7 => 1 << 5,
+                _ => 0,
+            };
+
+            return check == 0 || (endpoints & check) != 0;
+        }
     }
 }
