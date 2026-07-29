@@ -4,12 +4,12 @@ public class Solution
 
     public  class Node
     {
-        public ArrayOfSize Children;
+        public ArrayOfSizeNodes Children;
 
         public string Word { get; private set; }
 
         [System.Runtime.CompilerServices.InlineArray(Size)]
-        public struct ArrayOfSize { public Node _elem; }
+        public struct ArrayOfSizeNodes { public Node _elem; }
 
         public void Add(string word)
         {
