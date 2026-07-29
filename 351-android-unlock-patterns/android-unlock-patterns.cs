@@ -2,6 +2,9 @@ public class Solution
 {
     public int NumberOfPatterns(int m, int n)
     {
+        if (m > n)
+            return 0;
+
         var result = 0;
         Generate(endpoints: 0, prev: 0);
         return result;
@@ -18,10 +21,10 @@ public class Solution
             {
                 if ((endpoints & 1 << i) != 0)
                     continue;
-                
+
                 if (!IsValid(i, prev, endpoints))
                     continue;
-                
+
                 Generate(endpoints | 1 << i, i);
             }
         }
