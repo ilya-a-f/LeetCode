@@ -14,8 +14,8 @@ public class Solution
         {
             if (index == arr.Length)
             {
-                var (hh, mm) = int.DivRem(time, 100);
                 result = time;
+                var (hh, mm) = int.DivRem(time, 100);
                 return hh <= 23 && mm <= 59;
             }
 
