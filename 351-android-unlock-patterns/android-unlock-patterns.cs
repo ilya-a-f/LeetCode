@@ -2,8 +2,8 @@ public class Solution
 {
     public int NumberOfPatterns(int m, int n)
     {
-        if (m > n)
-            return 0;
+        //if (m > n)
+          //  return 0;
 
         var result = 0;
         Generate(endpoints: 0, prev: 0);
