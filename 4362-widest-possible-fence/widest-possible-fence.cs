@@ -9,8 +9,10 @@ public class Solution
 
         foreach (var plank in planks)
         {
-            GetValueRefOrAddDefault(heights, plank, out _)++;
-            GetValueRefOrAddDefault(lengths, plank, out _)++;
+            heights.TryAdd(plank, 0);
+            lengths.TryAdd(plank, 0);
+            heights[plank] += 1;
+            lengths[plank] += 1;
         }
 
         foreach (var (height1, count1) in heights)
