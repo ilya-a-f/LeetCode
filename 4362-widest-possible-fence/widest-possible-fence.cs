@@ -7,10 +7,8 @@ public class Solution
 
         foreach (var plank in planks)
         {
-            heights.TryAdd(plank, 0);
-            lengths.TryAdd(plank, 0);
-            heights[plank] += 1;
-            lengths[plank] += 1;
+            heights[plank] = heights.GetValueOrDefault(plank) + 1;
+            lengths[plank] = lengths.GetValueOrDefault(plank) + 1;
         }
 
         foreach (var (height1, count1) in heights)
