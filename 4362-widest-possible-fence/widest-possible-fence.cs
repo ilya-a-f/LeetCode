@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int MaximumWidth(int[] planks)
@@ -8,9 +10,9 @@ public class Solution
 
         foreach (var plank in planks)
         {
-            freq[plank] = freq.GetValueOrDefault(plank) + 1;
-            widths[plank] = widths.GetValueOrDefault(plank) + 1;
-            result = Math.Max(result, widths[plank]);
+            GetValueRefOrAddDefault(freq, plank, out _) += 1;
+            var count = ++GetValueRefOrAddDefault(widths, plank, out _);
+            result = Math.Max(result, count);
         }
 
         foreach (var (height1, count1) in freq)
