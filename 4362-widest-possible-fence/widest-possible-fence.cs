@@ -5,7 +5,7 @@ public class Solution
     public int MaximumWidth(int[] planks)
     {
         var result = 0;
-        var freq = new Dictionary<int, int>(planks.Length);
+        var freq = new Dictionary<int, int>();
 
         foreach (var plank in planks)
         {
