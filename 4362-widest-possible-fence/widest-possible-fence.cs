@@ -26,9 +26,8 @@ public class Solution
                 count /= 2;
 
             var height = height1 + height2;
-            widths.TryAdd(height, 0);
-            widths[height] += count;
-            result = Math.Max(result, widths[height]);
+            ref var width = ref GetValueRefOrAddDefault(widths, height, out _);
+            result = Math.Max(result, width += count);
         }
 
         return result;
