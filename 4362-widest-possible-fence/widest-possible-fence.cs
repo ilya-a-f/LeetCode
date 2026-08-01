@@ -4,31 +4,30 @@ public class Solution
 {
     public int MaximumWidth(int[] planks)
     {
-        var freq = new Dictionary<int, int>();
-        var width = new Dictionary<int, int>();
+        var heights = new Dictionary<int, int>();
+        var widths = new Dictionary<int, int>();
 
         foreach (var plank in planks)
         {
-            GetValueRefOrAddDefault(freq, plank, out _) += 1;
-            GetValueRefOrAddDefault(width, plank, out _) += 1;
+            GetValueRefOrAddDefault(heights, plank, out _)++;
+            GetValueRefOrAddDefault(widths, plank, out _)++;
         }
 
-        foreach (var (height1, count1) in freq)
-        foreach (var (height2, count2) in freq)
+        foreach (var (height1, count1) in heights)
+        foreach (var (height2, count2) in heights)
         {
-            if (height2 < height1)
-                continue;
+            if (height1 >= height2)
+            {
+                var count = Math.Min(count1, count2);
+                if (height1 == height2)
+                    count /= 2;
 
-            var height = height1 + height2;
-            var count = Math.Min(count1, count2);
-
-            if (height1 == height2)
-                count /= 2;
-
-            width.TryAdd(height, 0);
-            width[height] += count;
+                var height = height1 + height2;
+                widths.TryAdd(height, 0);
+                widths[height] += count;
+            }
         }
 
-        return width.Values.Max();
+        return widths.Values.Max();
     }
 }
