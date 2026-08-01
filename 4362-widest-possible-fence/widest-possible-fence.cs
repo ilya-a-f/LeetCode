@@ -5,18 +5,18 @@ public class Solution
     public int MaximumWidth(int[] planks)
     {
         var result = 0;
-        var freq = new Dictionary<int, int>();
+        var heights = new Dictionary<int, int>(); // height -> count
 
         foreach (var plank in planks)
         {
-            ref var count = ref GetValueRefOrAddDefault(freq, plank, out _);
+            ref var count = ref GetValueRefOrAddDefault(heights, plank, out _);
             result = Math.Max(result, count += 1);
         }
 
-        var widths = new Dictionary<int, int>(freq);
+        var widths = new Dictionary<int, int>(heights); // height -> width
 
-        foreach (var (height1, count1) in freq)
-        foreach (var (height2, count2) in freq)
+        foreach (var (height1, count1) in heights)
+        foreach (var (height2, count2) in heights)
         {
             if (height2 < height1)
                 continue;
