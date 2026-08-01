@@ -2,17 +2,17 @@ public class Solution
 {
     public int MaximumWidth(int[] planks)
     {
-        var heights = new Dictionary<int, int>();
-        var lengths = new Dictionary<int, int>();
+        var counts = new Dictionary<int, int>(); // height -> count
+        var widths = new Dictionary<int, int>(); // height -> width
 
         foreach (var plank in planks)
         {
-            heights[plank] = heights.GetValueOrDefault(plank) + 1;
-            lengths[plank] = lengths.GetValueOrDefault(plank) + 1;
+            counts[plank] = counts.GetValueOrDefault(plank) + 1;
+            widths[plank] = widths.GetValueOrDefault(plank) + 1;
         }
 
-        foreach (var (height1, count1) in heights)
-        foreach (var (height2, count2) in heights)
+        foreach (var (height1, count1) in counts)
+        foreach (var (height2, count2) in counts)
         {
             if (height1 >= height2)
             {
@@ -21,11 +21,11 @@ public class Solution
                     count /= 2;
 
                 var height = height1 + height2;
-                lengths.TryAdd(height, 0);
-                lengths[height] += count;
+                widths.TryAdd(height, 0);
+                widths[height] += count;
             }
         }
 
-        return lengths.Values.Max();
+        return widths.Values.Max();
     }
 }
