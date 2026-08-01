@@ -9,8 +9,8 @@ public class Solution
 
         foreach (var plank in planks)
         {
-            var count = ++GetValueRefOrAddDefault(freq, plank, out _);
-            result = Math.Max(result, count);
+            ref var count = ref GetValueRefOrAddDefault(freq, plank, out _);
+            result = Math.Max(result, count += 1);
         }
 
         var widths = new Dictionary<int, int>(freq);
