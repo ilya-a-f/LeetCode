@@ -5,12 +5,12 @@ public class Solution
     public int MaximumWidth(int[] planks)
     {
         var heights = new Dictionary<int, int>();
-        var widths = new Dictionary<int, int>();
+        var lengths = new Dictionary<int, int>();
 
         foreach (var plank in planks)
         {
             GetValueRefOrAddDefault(heights, plank, out _)++;
-            GetValueRefOrAddDefault(widths, plank, out _)++;
+            GetValueRefOrAddDefault(lengths, plank, out _)++;
         }
 
         foreach (var (height1, count1) in heights)
@@ -23,11 +23,11 @@ public class Solution
                     count /= 2;
 
                 var height = height1 + height2;
-                widths.TryAdd(height, 0);
-                widths[height] += count;
+                lengths.TryAdd(height, 0);
+                lengths[height] += count;
             }
         }
 
-        return widths.Values.Max();
+        return lengths.Values.Max();
     }
 }
