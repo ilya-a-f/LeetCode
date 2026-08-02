@@ -7,17 +7,17 @@ public class Solution
         for (var i = 0; i < nums.Length - 1; i++)
         for (var j = i + 1; j < nums.Length; j++)
         {
-            var numerator = 1L * nums[i] * nums[j];
             var gcd = GCD(nums[i], nums[j]);
-            var denominator = gcd * gcd;
-            var strength = numerator / denominator;
+            var a = nums[i] / gcd;
+            var b = nums[j] / gcd;
+            var strength = 1L * a * b;
             result = Math.Max(result, strength);
         }
 
         return result;
     }
 
-    static long GCD(long a, long b)
+    static int GCD(int a, int b)
     {
         while (b != 0)
             (a, b) = (b, a % b);
