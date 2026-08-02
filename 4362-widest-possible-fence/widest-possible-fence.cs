@@ -15,7 +15,9 @@ public class Solution
         foreach (var (height2, count2) in counts)
         {            
             var height = height1 + height2;
-            widths.TryAdd(height, 0);
+
+            if (height1 >= height2)
+                widths.TryAdd(height, 0);
 
             if (height1 == height2)
                 widths[height] += counts[height1] / 2;
