@@ -6,7 +6,10 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (i != mid && nums[i] == nums[mid])
+            if (i == mid)
+                continue;
+
+            if (nums[i] == nums[mid])
                 return false;
         }
 
