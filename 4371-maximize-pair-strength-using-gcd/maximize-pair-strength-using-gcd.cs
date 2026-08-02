@@ -7,15 +7,17 @@ public class Solution
         for (var i = 0; i < nums.Length - 1; i++)
         for (var j = i + 1; j < nums.Length; j++)
         {
+            var dividend = 1L * nums[i] * nums[j];
             var gcd = GCD(nums[i], nums[j]);
-            var strength = (1L * nums[i] * nums[j]) / (gcd * gcd);
+            var divisor = gcd * gcd;
+            var strength = dividend / divisor;
             result = Math.Max(result, strength);
         }
 
         return result;
     }
 
-    long GCD(long a, long b)
+    static long GCD(long a, long b)
     {
         while (b != 0)
             (a, b) = (b, a % b);
