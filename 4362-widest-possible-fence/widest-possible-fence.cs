@@ -1,5 +1,3 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class Solution
 {
     public int MaximumWidth(int[] planks)
@@ -15,15 +13,15 @@ public class Solution
 
         foreach (var (height1, count1) in counts)
         foreach (var (height2, count2) in counts)
-        {
+        {            
             var height = height1 + height2;
-            ref var width = ref GetValueRefOrAddDefault(widths, height, out _);
-
-            if (height1 > height2)
-                width += Math.Min(count1, count2);
+            widths.TryAdd(height, 0);
 
             if (height1 == height2)
-                width += count1 / 2;
+                widths[height] += counts[height1] / 2;
+
+            if (height1 > height2)
+                widths[height] += Math.Min(count1, count2);
         }
 
         return widths.Values.Max();
