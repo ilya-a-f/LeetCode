@@ -10,7 +10,7 @@ public class Solution
             var numerator = 1L * nums[i] * nums[j];
             var gcd = GCD(nums[i], nums[j]);
             var denominator = gcd * gcd;
-            var strength = numerator / gcd / gcd;
+            var strength = numerator / denominator;
             result = Math.Max(result, strength);
         }
 
