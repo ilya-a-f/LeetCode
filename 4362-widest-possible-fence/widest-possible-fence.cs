@@ -13,17 +13,17 @@ public class Solution
 
         foreach (var (height1, count1) in counts)
         foreach (var (height2, count2) in counts)
-        {            
-            var height = height1 + height2;
-
+        {
             if (height1 >= height2)
+            {
+                var count = Math.Min(count1, count2);
+                if (height1 == height2)
+                    count /= 2;
+
+                var height = height1 + height2;
                 widths.TryAdd(height, 0);
-
-            if (height1 == height2)
-                widths[height] += counts[height1] / 2;
-
-            if (height1 > height2)
-                widths[height] += Math.Min(count1, count2);
+                widths[height] += count;
+            }
         }
 
         return widths.Values.Max();
