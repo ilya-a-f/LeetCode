@@ -8,10 +8,9 @@ public class Solution
         for (var j = i + 1; j < nums.Length; j++)
         {
             var gcd = GCD(nums[i], nums[j]);
-            var a = nums[i] / gcd;
-            var b = nums[j] / gcd;
-            var strength = 1L * a * b;
-            result = Math.Max(result, strength);
+            long a = nums[i] / gcd;
+            long b = nums[j] / gcd;
+            result = Math.Max(result, a * b);
         }
 
         return result;
