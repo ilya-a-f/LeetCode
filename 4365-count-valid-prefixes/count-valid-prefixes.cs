@@ -7,7 +7,7 @@ public class Solution
 
         foreach (var c in s)
         {
-            balance += c == '0' ? +1 : -1;
+            balance += c == '1' ? +1 : -1;
             if (Math.Abs(balance) <= 1)
                 result += 1;
         }
