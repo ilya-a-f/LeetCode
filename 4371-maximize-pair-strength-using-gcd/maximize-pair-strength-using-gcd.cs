@@ -7,10 +7,10 @@ public class Solution
         for (var i = 0; i < nums.Length - 1; i++)
         for (var j = i + 1; j < nums.Length; j++)
         {
+            var numerator = 1L * nums[i] * nums[j];
             var gcd = GCD(nums[i], nums[j]);
-            var dividend = 1L * nums[i] * nums[j];
-            var divisor = gcd * gcd;
-            var strength = dividend / divisor;
+            var denominator = gcd * gcd;
+            var strength = numerator / gcd / gcd;
             result = Math.Max(result, strength);
         }
 
