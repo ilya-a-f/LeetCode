@@ -1,25 +1,22 @@
 public class Solution
 {
-    public bool StoneGame(int[] piles) => true;
-    /*
+    public bool StoneGame(int[] piles)
     {
-        var cache = new Dictionary<(int, int, int, int), bool>();
-        return Dfs(0, 0, 0, 0);
+        var cache = new Dictionary<(int, int), int>();
+        return Balance(0, piles.Length - 1) > 0;
 
-        bool Dfs(int left, int right, int alice, int bob)
+        int Balance(int left, int right)
         {
-            var key = (left, right, alice, bob);
+            if (left == right)
+                return piles[left];
 
-            if (cache.TryGetValue(key, out var res))
-                return res;
-            
-            if (left + right == piles.Length)
-                return cache[key] = alice > bob;
+            var key = (left, right);
+            if (cache.TryGetValue(key, out var balance))
+                return balance;
 
-            var op1 = Dfs(left + 1, right, bob, alice + piles[left]);
-            var op2 = Dfs(left, right + 1, bob, alice + piles[^++right]);
-            return cache[key] = op1 || op2;
+            var op1 = -Balance(left + 1, right) + piles[left];
+            var op2 = -Balance(left, right - 1) + piles[right];
+            return cache[key] = Math.Max(op1, op2);
         }
     }
-    */
 }
