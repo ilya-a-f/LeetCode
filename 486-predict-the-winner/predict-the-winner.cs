@@ -14,9 +14,9 @@ public class Solution
             }
             else
             {
-                var delta1 = nums[left] - dp[right];
-                var delta2 = nums[right] - dp[right - 1];
-                dp[right] = Math.Max(delta1, delta2);
+                var diff1 = nums[left] - dp[right];
+                var diff2 = nums[right] - dp[right - 1];
+                dp[right] = Math.Max(diff1, diff2);
             }
         }
 
