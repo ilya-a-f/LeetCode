@@ -2,23 +2,20 @@ public class Solution
 {
     public bool PredictTheWinner(int[] nums)
     {
-        var total = nums.Sum();
         var cache = new Dictionary<(int, int), int>();
-        var score = MaxScore(0, nums.Length, total);
-        return score * 2 >= total;
+        return ScoreDelta(0, nums.Length) >= 0;
 
-        int MaxScore(int left, int right, int rest)
+        int ScoreDelta(int left, int right)
         {
             if (left == right)
                 return 0;
 
-            if (cache.TryGetValue((left, right), out var maxScore))
-                return maxScore;
+            if (cache.TryGetValue((left, right), out var delta))
+                return delta;
 
-            var maxScore1 = MaxScore(left + 1, right, rest - nums[left]);
-            var maxScore2 = MaxScore(left, right - 1, rest - nums[right - 1]);
-            maxScore = Math.Max(rest - maxScore1, rest - maxScore2);
-            return cache[(left, right)] = maxScore;
+            var delta1 = -ScoreDelta(left + 1, right) + nums[left];
+            var delta2 = -ScoreDelta(left, right - 1) + nums[right - 1];
+            return cache[(left, right)] = Math.Max(delta1, delta2);
         }
     }
 }
