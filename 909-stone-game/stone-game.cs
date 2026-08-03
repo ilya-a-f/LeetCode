@@ -2,7 +2,7 @@ public class Solution
 {
     public bool StoneGame(int[] piles)
     {
-        var cache = BuildCache(piles.Length);
+        var cache = InitCache(piles.Length);
         return Balance(0, piles.Length - 1) > 0;
 
         int Balance(int left, int right)
@@ -18,7 +18,7 @@ public class Solution
             return cache[left][right] = Math.Max(op1, op2);
         }
 
-        static int[][] BuildCache(int n)
+        static int[][] InitCache(int n)
         {
             var cache = new int[n][];
 
