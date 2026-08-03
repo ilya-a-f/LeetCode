@@ -2,7 +2,14 @@ public class Solution
 {
     public bool StoneGame(int[] piles)
     {
-        var cache = new Dictionary<(int, int), int>();
+        var n = piles.Length;
+        var cache = new int[n][];
+        for (var i = 0; i < n; i++)
+        {
+            cache[i] = new int[n];
+            Array.Fill(cache[i], int.MinValue);
+        }
+
         return Balance(0, piles.Length - 1) > 0;
 
         int Balance(int left, int right)
@@ -10,13 +17,13 @@ public class Solution
             if (left == right)
                 return piles[left];
 
-            var key = (left, right);
-            if (cache.TryGetValue(key, out var balance))
-                return balance;
+
+            if (cache[left][right] != int.MinValue)
+                return cache[left][right];
 
             var op1 = -Balance(left + 1, right) + piles[left];
             var op2 = -Balance(left, right - 1) + piles[right];
-            return cache[key] = Math.Max(op1, op2);
+            return cache[left][right] = Math.Max(op1, op2);
         }
     }
 }
