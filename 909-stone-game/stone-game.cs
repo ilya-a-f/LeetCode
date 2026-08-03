@@ -3,7 +3,8 @@ public class Solution
     public bool StoneGame(int[] piles)
     {
         var cache = InitCache(piles.Length);
-        return Balance(0, piles.Length - 1) > 0;
+        var balance = Balance(0, piles.Length - 1);
+        return int.IsPositive(balance);
 
         int Balance(int left, int right)
         {
