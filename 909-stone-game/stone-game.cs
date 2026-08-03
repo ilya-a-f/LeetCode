@@ -18,7 +18,7 @@ public class Solution
             return cache[left][right] = Math.Max(op1, op2);
         }
 
-        int[][] BuildCache(int n)
+        static int[][] BuildCache(int n)
         {
             var cache = new int[n][];
 
