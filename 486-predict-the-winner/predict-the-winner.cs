@@ -3,7 +3,8 @@ public class Solution
     public bool PredictTheWinner(int[] nums)
     {
         var n = nums.Length;
-        var dp = nums.ToArray();
+        Span<int> dp = stackalloc int[n];
+        nums.CopyTo(dp);
 
         for (var left = n - 1; left >= 0; left--)
         for (var right = left + 1; right < n; right++)
