@@ -11,7 +11,7 @@ public class Solution
             if (left == right)
                 return 0;
 
-            if (dp[left, right] > 0)
+            if (dp[left, right] != 0)
                 return dp[left, right];
 
             var delta1 = -ScoreDelta(left + 1, right) + nums[left];
