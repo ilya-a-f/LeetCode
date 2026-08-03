@@ -2,15 +2,14 @@ public class Solution
 {
     public bool PredictTheWinner(int[] nums)
     {
-        var n = nums.Length;
-        var dp = new int[n];
+        var dp = new int[nums.Length];
 
-        for (var left = n - 1; left >= 0; left--)
-        for (var right = left; right < n; right++)
+        for (var left = nums.Length - 1; left >= 0; left--)
+        for (var right = left; right < nums.Length; right++)
         {
-            if (left == right)
+            if (right == left)
             {
-                dp[right] = nums[right];
+                dp[right] = nums[left];
             }
             else
             {
@@ -20,6 +19,6 @@ public class Solution
             }
         }
 
-        return dp[n - 1] >= 0;
+        return dp[nums.Length - 1] >= 0;
     }
 }
