@@ -3,6 +3,9 @@ public class Solution
     public bool PredictTheWinner(int[] nums)
     {
         var n = nums.Length;
+        if (int.IsEvenInteger(n))
+            return true;
+
         Span<int> dp = stackalloc int[n];
         nums.CopyTo(dp);
 
