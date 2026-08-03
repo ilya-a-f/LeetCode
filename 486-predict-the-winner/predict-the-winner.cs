@@ -3,7 +3,7 @@ public class Solution
     public bool PredictTheWinner(int[] nums)
     {
         var n = nums.Length;
-        int[] dp = [..nums];
+        var dp = nums.AsSpan().ToArray();
 
         for (var left = n - 1; left >= 0; left--)
         for (var right = left + 1; right < n; right++)
