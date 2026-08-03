@@ -4,19 +4,22 @@ public class Solution
     {
         var n = nums.Length;
         var dp = new int[n, n];
-        return ScoreDelta(0, n - 1) >= 0;
 
-        int ScoreDelta(int left, int right)
+        for (var left = n - 1; left >= 0; left--)
+        for (var right = left; right < n; right++)
         {
-            if (left > right)
-                return 0;
-
-            if (dp[left, right] != 0)
-                return dp[left, right];
-
-            var delta1 = -ScoreDelta(left + 1, right) + nums[left];
-            var delta2 = -ScoreDelta(left, right - 1) + nums[right];
-            return dp[left, right] = Math.Max(delta1, delta2);
+            if (left == right)
+            {
+                dp[left, right] = nums[left];
+            }
+            else
+            {
+                var delta1 = -dp[left + 1, right] + nums[left];
+                var delta2 = -dp[left, right - 1] + nums[right];
+                dp[left, right] = Math.Max(delta1, delta2);
+            }
         }
+
+        return dp[0, n - 1] >= 0;
     }
 }
