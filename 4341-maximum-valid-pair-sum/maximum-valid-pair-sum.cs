@@ -2,15 +2,15 @@ public class Solution
 {
     public int MaxValidPairSum(int[] nums, int k)
     {
-        var res = 0;
-        var max = 0;
+        var pair = 0;
+        var first = 0;
 
-        for (var i = k; i < nums.Length; i++)
+        for (var j = k; j < nums.Length; j++)
         {
-            max = Math.Max(max, nums[i - k]);
-            res = Math.Max(res, nums[i] + max);
+            first = Math.Max(first, nums[j - k]);
+            pair = Math.Max(pair, first + nums[j]);
         }
 
-        return res;
+        return pair;
     }
 }
