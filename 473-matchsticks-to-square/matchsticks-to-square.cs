@@ -2,20 +2,10 @@ public class Solution
 {
     public bool Makesquare(int[] matchsticks)
     {
-        var n = matchsticks.Length;
-        var (max, perimeter) = (0, 0);
-
-        foreach (var matchstick in matchsticks)
-        {
-            max = Math.Max(max, matchstick);
-            perimeter += matchstick;
-        }
-
-        var (side, rem) = int.DivRem(perimeter, 4);
-        if (n < 4 || rem != 0 || max > side)
+        if (!TryGetSide(matchsticks, out var side))
             return false;
 
-        var totalMasks = 1 << n;
+        var totalMasks = 1 << matchsticks.Length;
         var dp = new int[totalMasks];
         Array.Fill(dp, int.MinValue);
         dp[0] = 0;
@@ -36,5 +26,20 @@ public class Solution
         }
 
         return dp[totalMasks - 1] == 0;
+    }
+
+    bool TryGetSide(int[] matchsticks, out int side)
+    {
+        var n = matchsticks.Length;
+        var (max, perimeter) = (0, 0);
+
+        foreach (var matchstick in matchsticks)
+        {
+            max = Math.Max(max, matchstick);
+            perimeter += matchstick;
+        }
+
+        (side, var rem) = int.DivRem(perimeter, 4);
+        return side >= max && rem == 0 && n >= 4;
     }
 }
