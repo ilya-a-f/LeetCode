@@ -5,9 +5,9 @@ public class Solution
         if (!TryGetSide(matchsticks, out var side))
             return false;
 
+        Array.Sort(matchsticks);
         var totalMasks = 1 << matchsticks.Length;
         var dp = new int?[totalMasks];
-        Array.Sort(matchsticks);
         dp[0] = 0;
 
         for (var mask = 1; mask < totalMasks; mask++)
