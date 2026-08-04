@@ -8,35 +8,28 @@ public class Solution
         if (rem != 0)
             return false;
 
-        Array.Sort(matchsticks, (a, b) => b - a);
-        var cache = new Dictionary<int, bool>();
-        return TryMakeSquare(length: 0, used: 0);
+        var totalMasks = 1 << n;
+        var dp = new int[totalMasks];
+        Array.Fill(dp, int.MinValue);
+        dp[0] = 0;
 
-        bool TryMakeSquare(int length, int used)
+        for (var mask = 1; mask < totalMasks; mask++)
+        for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
         {
-            if (length == needLength)
-                length = 0;
+            var lowest = int.TrailingZeroCount(tmp);
+            var others = mask ^ 1 << lowest;
 
-            if (int.PopCount(used) == n)
-                return length == 0;
+            if (dp[others] == int.MinValue)
+                continue;
 
-            var key = used;
-            if (cache.TryGetValue(key, out var result))
-                return result;
+            if (dp[others] + matchsticks[lowest] > needLength)
+                continue;
 
-            for (var i = 0; i < n; i++)
-            {
-                if ((used & 1 << i) != 0)
-                    continue;
-
-                if (length + matchsticks[i] > needLength)
-                    continue;
-
-                if (TryMakeSquare(length + matchsticks[i], used | 1 << i))
-                    return true;
-            }
-
-            return cache[key] = false;
+            dp[mask] = dp[others] + matchsticks[lowest];
+            dp[mask] %= needLength;
+            break;
         }
+
+        return dp[totalMasks - 1] == 0;
     }
 }
