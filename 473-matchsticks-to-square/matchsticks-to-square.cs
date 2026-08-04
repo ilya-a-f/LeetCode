@@ -5,8 +5,11 @@ public class Solution
         var n = matchsticks.Length;
         var perimeter = matchsticks.Sum();
         var (side, rem) = int.DivRem(perimeter, 4);
-        if (rem != 0)
+        if (n < 4 || rem != 0)
             return false;
+
+        Array.Sort(matchsticks);
+        Array.Reverse(matchsticks);
 
         var totalMasks = 1 << n;
         var dp = new int[totalMasks];
