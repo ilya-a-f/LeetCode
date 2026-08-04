@@ -8,6 +8,7 @@ public class Solution
         if (rem != 0)
             return false;
 
+        Array.Sort(matchsticks, (a, b) => b - a);
         var cache = new Dictionary<(int, int, int), bool>();
         return TryMakeSquare(side: 0, length: 0, used: 0);
 
