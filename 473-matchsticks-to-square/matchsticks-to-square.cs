@@ -4,13 +4,13 @@ public class Solution
     {
         var n = matchsticks.Length;
         var perimeter = matchsticks.Sum();
-        var (needLength, rem) = int.DivRem(perimeter, 4);
+        var (side, rem) = int.DivRem(perimeter, 4);
         if (rem != 0)
             return false;
 
         var totalMasks = 1 << n;
         var dp = new int[totalMasks];
-        Array.Fill(dp, needLength);
+        Array.Fill(dp, int.MinValue);
         dp[0] = 0;
 
         for (var mask = 1; mask < totalMasks; mask++)
@@ -19,12 +19,15 @@ public class Solution
             var lowest = int.TrailingZeroCount(tmp);
             var others = mask ^ 1 << lowest;
 
-            if (dp[others] + matchsticks[lowest] <= needLength)
-            {
-                dp[mask] = dp[others] + matchsticks[lowest];
-                dp[mask] %= needLength;
-                break;
-            }
+            if (dp[others] == int.MinValue)
+                continue;
+
+            if (dp[others] + matchsticks[lowest] > side)
+                continue;
+
+            dp[mask] = dp[others] + matchsticks[lowest];
+            dp[mask] %= side;
+            break;
         }
 
         return dp[totalMasks - 1] == 0;
