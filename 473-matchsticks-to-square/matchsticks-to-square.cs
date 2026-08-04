@@ -7,6 +7,7 @@ public class Solution
 
         var totalMasks = 1 << matchsticks.Length;
         var dp = new int[totalMasks];
+        Array.Sort(matchsticks);
         Array.Fill(dp, side);
         dp[0] = 0;
 
