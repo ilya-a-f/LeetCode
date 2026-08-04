@@ -9,7 +9,7 @@ public class Solution
             return false;
 
         Array.Sort(matchsticks, (a, b) => b - a);
-        var cache = new Dictionary<(int, int), bool>();
+        var cache = new Dictionary<int, bool>();
         return TryMakeSquare(length: 0, used: 0);
 
         bool TryMakeSquare(int length, int used)
@@ -23,7 +23,7 @@ public class Solution
             if (int.PopCount(used) == n)
                 return length == 0;
             
-            var key = (length, used);
+            var key = used;
             if (cache.TryGetValue(key, out var result))
                 return result;
 
