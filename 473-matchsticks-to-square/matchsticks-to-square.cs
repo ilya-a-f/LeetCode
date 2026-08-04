@@ -15,7 +15,7 @@ public class Solution
         if (n < 4 || rem != 0 || max > side)
             return false;
 
-        //Array.Sort(matchsticks);
+        Array.Sort(matchsticks);
 
         var totalMasks = 1 << n;
         var dp = new int[totalMasks];
