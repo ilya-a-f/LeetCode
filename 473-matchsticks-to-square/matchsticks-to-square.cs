@@ -3,9 +3,16 @@ public class Solution
     public bool Makesquare(int[] matchsticks)
     {
         var n = matchsticks.Length;
-        var perimeter = matchsticks.Sum();
+        var (perimeter, max) = (0, 0);
+
+        foreach (var matchstick in matchsticks)
+        {
+            perimeter += matchstick;
+            max = Math.Max(max, matchstick);
+        }
+
         var (side, rem) = int.DivRem(perimeter, 4);
-        if (n < 4 || rem != 0 || matchsticks.Max() > side)
+        if (n < 4 || rem != 0 || max > side)
             return false;
 
         //Array.Sort(matchsticks);
