@@ -22,12 +22,12 @@ public class Solution
             if (dp[others] == int.MinValue)
                 continue;
 
-            if (dp[others] + matchsticks[lowest] > needLength)
-                continue;
-
-            dp[mask] = dp[others] + matchsticks[lowest];
-            dp[mask] %= needLength;
-            break;
+            if (dp[others] + matchsticks[lowest] <= needLength)
+            {
+                dp[mask] = dp[others] + matchsticks[lowest];
+                dp[mask] %= needLength;
+                break;
+            }
         }
 
         return dp[totalMasks - 1] == 0;
