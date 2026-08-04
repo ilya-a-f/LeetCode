@@ -15,6 +15,8 @@ public class Solution
         if (n < 4 || rem != 0 || max > side)
             return false;
 
+        Array.Sort(matchsticks);
+
         var totalMasks = 1 << n;
         var dp = new int[totalMasks];
         Array.Fill(dp, int.MinValue);
@@ -30,7 +32,7 @@ public class Solution
                 continue;
 
             if (dp[others] + matchsticks[lowest] > side)
-                continue;
+                break;
 
             dp[mask] = dp[others] + matchsticks[lowest];
             dp[mask] %= side;
