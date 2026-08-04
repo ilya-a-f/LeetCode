@@ -15,8 +15,8 @@ public class Solution
         {
             var lowest = int.TrailingZeroCount(tmp);
             var others = mask ^ 1 << lowest;
-
             var length = dp[others] + matchsticks[lowest];
+
             if (length <= side)
             {
                 dp[mask] = length % side;
