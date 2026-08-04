@@ -8,7 +8,7 @@ public class Solution
         var totalMasks = 1 << matchsticks.Length;
         var dp = new int[totalMasks];
         Array.Fill(dp, int.MinValue);
-        //Array.Sort(matchsticks);
+        Array.Sort(matchsticks);
         dp[0] = 0;
 
         for (var mask = 1; mask < totalMasks; mask++)
