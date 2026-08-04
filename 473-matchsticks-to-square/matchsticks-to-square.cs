@@ -14,9 +14,6 @@ public class Solution
 
         bool TryMakeSquare(int length, int used)
         {
-            if (length > sideLength)
-                return false;
-
             if (length == sideLength)
                 length = 0;
 
@@ -30,6 +27,9 @@ public class Solution
             for (var i = 0; i < n; i++)
             {
                 if ((used & 1 << i) != 0)
+                    continue;
+
+                if (length + matchsticks[i] > sideLength)
                     continue;
 
                 if (TryMakeSquare(length + matchsticks[i], used | 1 << i))
