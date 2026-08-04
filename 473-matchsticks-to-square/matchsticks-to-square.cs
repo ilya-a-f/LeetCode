@@ -7,8 +7,7 @@ public class Solution
 
         var totalMasks = 1 << matchsticks.Length;
         var dp = new int[totalMasks];
-        Array.Fill(dp, int.MinValue);
-        Array.Sort(matchsticks);
+        Array.Fill(dp, side);
         dp[0] = 0;
 
         for (var mask = 1; mask < totalMasks; mask++)
@@ -17,15 +16,12 @@ public class Solution
             var lowest = int.TrailingZeroCount(tmp);
             var others = mask ^ 1 << lowest;
 
-            if (dp[others] == int.MinValue)
-                continue;
-
-            if (side < dp[others] + matchsticks[lowest])
-                continue;
-
-            dp[mask] = dp[others] + matchsticks[lowest];
-            dp[mask] %= side;
-            break;
+            var length = dp[others] + matchsticks[lowest];
+            if (length <= side)
+            {
+                dp[mask] = length % side;
+                break;
+            }
         }
 
         return dp[totalMasks - 1] == 0;
