@@ -4,7 +4,7 @@ public class Solution
     {
         var n = matchsticks.Length;
         var perimeter = matchsticks.Sum();
-        var (sideLength, rem) = int.DivRem(perimeter, 4);
+        var (needLength, rem) = int.DivRem(perimeter, 4);
         if (rem != 0)
             return false;
 
@@ -14,12 +14,12 @@ public class Solution
 
         bool TryMakeSquare(int length, int used)
         {
-            if (length == sideLength)
+            if (length == needLength)
                 length = 0;
 
             if (int.PopCount(used) == n)
                 return length == 0;
-            
+
             var key = used;
             if (cache.TryGetValue(key, out var result))
                 return result;
@@ -29,7 +29,7 @@ public class Solution
                 if ((used & 1 << i) != 0)
                     continue;
 
-                if (length + matchsticks[i] > sideLength)
+                if (length + matchsticks[i] > needLength)
                     continue;
 
                 if (TryMakeSquare(length + matchsticks[i], used | 1 << i))
