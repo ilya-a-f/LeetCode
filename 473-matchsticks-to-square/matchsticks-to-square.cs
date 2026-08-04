@@ -26,7 +26,6 @@ public class Solution
             {
                 dp[mask] = dp[others] + matchsticks[lowest];
                 dp[mask] %= needLength;
-                break;
             }
         }
 
