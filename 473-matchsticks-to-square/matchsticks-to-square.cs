@@ -3,12 +3,12 @@ public class Solution
     public bool Makesquare(int[] matchsticks)
     {
         var n = matchsticks.Length;
-        var (perimeter, max) = (0, 0);
+        var (max, perimeter) = (0, 0);
 
         foreach (var matchstick in matchsticks)
         {
-            perimeter += matchstick;
             max = Math.Max(max, matchstick);
+            perimeter += matchstick;
         }
 
         var (side, rem) = int.DivRem(perimeter, 4);
@@ -26,10 +26,8 @@ public class Solution
             var lowest = int.TrailingZeroCount(tmp);
             var others = mask ^ 1 << lowest;
 
-            if (dp[others] == int.MinValue)
-                continue;
-
-            if (dp[others] + matchsticks[lowest] <= side)
+            if (dp[others] != int.MinValue &&
+                dp[others] + matchsticks[lowest] <= side)
             {
                 dp[mask] = dp[others] + matchsticks[lowest];
                 dp[mask] %= side;
