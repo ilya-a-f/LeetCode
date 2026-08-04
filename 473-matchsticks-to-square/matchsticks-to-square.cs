@@ -17,13 +17,15 @@ public class Solution
             var lowest = int.TrailingZeroCount(tmp);
             var others = mask ^ 1 << lowest;
 
-            if (dp[others] != int.MinValue &&
-                dp[others] + matchsticks[lowest] <= side)
-            {
-                dp[mask] = dp[others] + matchsticks[lowest];
-                dp[mask] %= side;
-                break;
-            }
+            if (dp[others] == int.MinValue)
+                continue;
+
+            if (side < dp[others] + matchsticks[lowest])
+                continue;
+
+            dp[mask] = dp[others] + matchsticks[lowest];
+            dp[mask] %= side;
+            break;
         }
 
         return dp[totalMasks - 1] == 0;
