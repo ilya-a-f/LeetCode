@@ -33,7 +33,10 @@ public class Solution
                 continue;
 
             if (dp[others] + matchsticks[lowest] > side)
+            {
+                tmp = 0;
                 continue;
+            }
 
             dp[mask] = dp[others] + matchsticks[lowest];
             dp[mask] %= side;
