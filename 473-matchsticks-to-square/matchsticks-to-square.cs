@@ -9,24 +9,21 @@ public class Solution
             return false;
 
         Array.Sort(matchsticks, (a, b) => b - a);
-        var cache = new Dictionary<(int, int, int), bool>();
-        return TryMakeSquare(side: 0, length: 0, used: 0);
+        var cache = new Dictionary<(int, int), bool>();
+        return TryMakeSquare(length: 0, used: 0);
 
-        bool TryMakeSquare(int side, int length, int used)
+        bool TryMakeSquare(int length, int used)
         {
             if (length > sideLength)
                 return false;
 
             if (length == sideLength)
-            {
                 length = 0;
-                side += 1;
-            }
 
-            if (side == 4)
-                return true;
+            if (int.PopCount(used) == n)
+                return length == 0;
             
-            var key = (side, length, used);
+            var key = (length, used);
             if (cache.TryGetValue(key, out var result))
                 return result;
 
@@ -35,7 +32,7 @@ public class Solution
                 if ((used & 1 << i) != 0)
                     continue;
 
-                if (TryMakeSquare(side, length + matchsticks[i], used | 1 << i))
+                if (TryMakeSquare(length + matchsticks[i], used | 1 << i))
                     return true;
             }
 
