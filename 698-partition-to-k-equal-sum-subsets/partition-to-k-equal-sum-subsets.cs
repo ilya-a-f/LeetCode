@@ -8,20 +8,21 @@ public class Solution
         var n = nums.Length;
         var totalMasks = 1 << n;
         var dp = new int[totalMasks];
-        Array.Fill(dp, partitionSum);
+        Array.Fill(dp, int.MinValue);
         dp[0] = 0;
 
-        for (var mask = 1; mask < totalMasks; mask++)
-        for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
+        for (var mask = 0; mask < totalMasks; mask++)
         {
-            var lowest = int.TrailingZeroCount(tmp);
-            var others = mask ^ 1 << lowest;
-            var curSum = dp[others] + nums[lowest];
+            if (dp[mask] == int.MinValue)
+                continue;
 
-            if (curSum <= partitionSum)
+            for (var i = 0; i < n; i++)
             {
-                dp[mask] = curSum % partitionSum;
-                break;
+                var nextMask = mask | 1 << i;
+                var nextSum = dp[mask] + nums[i];
+
+                if (nextMask != mask && nextSum <= partitionSum)
+                    dp[nextMask] = nextSum % partitionSum;
             }
         }
 
