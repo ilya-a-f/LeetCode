@@ -29,14 +29,8 @@ public class Solution
 
         bool TryGetPartitionSum(out int partitionSum)
         {
-            var (total, max) = (0, 0);
-
-            foreach (var num in nums)
-            {
-                max = Math.Max(max, num);
-                total += num;
-            }
-
+            var max = nums.Max();
+            var total = nums.Sum();
             partitionSum = total / k;
 
             return partitionSum >= max
