@@ -2,11 +2,9 @@ public class Solution
 {
     public bool CanPartitionKSubsets(int[] nums, int k)
     {
-        var total = nums.Sum();
-        var partitionSum = total / k;
-
-        if (nums.Length < k ||
-            total % k != 0)
+        var sum = nums.Sum();
+        var partitionSum = sum / k;
+        if (sum % k != 0)
             return false;
 
         var n = nums.Length;
