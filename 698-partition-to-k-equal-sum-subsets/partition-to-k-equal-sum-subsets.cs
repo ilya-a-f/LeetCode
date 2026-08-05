@@ -8,21 +8,20 @@ public class Solution
         var n = nums.Length;
         var totalMasks = 1 << n;
         var dp = new int[totalMasks];
-        Array.Fill(dp, int.MinValue);
+        Array.Fill(dp, partitionSum);
         dp[0] = 0;
 
-        for (var mask = 0; mask < totalMasks; mask++)
+        for (var mask = 1; mask < totalMasks; mask++)
+        for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
         {
-            if (dp[mask] == int.MinValue)
-                continue;
+            var lowest = int.TrailingZeroCount(tmp);
+            var others = mask ^ 1 << lowest;
+            var curSum = dp[others] + nums[lowest];
 
-            for (var i = 0; i < n; i++)
+            if (curSum <= partitionSum)
             {
-                var nextMask = mask | 1 << i;
-                var nextSum = dp[mask] + nums[i];
-
-                if (nextMask != mask && nextSum <= partitionSum)
-                    dp[nextMask] = nextSum % partitionSum;
+                dp[mask] = curSum % partitionSum;
+                break;
             }
         }
 
@@ -30,11 +29,6 @@ public class Solution
 
         bool TryGetPartitionSum(out int partitionSum)
         {
-            partitionSum = 0;
-
-            if (nums.Length < k)
-                return false;
-
             var (total, max) = (0, 0);
 
             foreach (var num in nums)
@@ -44,7 +38,10 @@ public class Solution
             }
 
             partitionSum = total / k;
-            return max <= partitionSum && total % k == 0;
+
+            return partitionSum >= max
+                && nums.Length >= k
+                && total % k == 0;
         }
     }
 }
