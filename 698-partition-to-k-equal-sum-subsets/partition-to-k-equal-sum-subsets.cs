@@ -5,6 +5,7 @@ public class Solution
         if (!TryGetPartitionSum(nums, k, out var partitionSum))
             return false;
 
+        Array.Sort(nums);
         var n = nums.Length;
         var totalMasks = 1 << n;
         var dp = new int[totalMasks];
