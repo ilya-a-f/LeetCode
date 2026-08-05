@@ -2,7 +2,11 @@ public class Solution
 {
     public bool CanPartitionKSubsets(int[] nums, int k)
     {
-        if (!TryGetPartitionSum(out var partitionSum))
+        var total = nums.Sum();
+        var partitionSum = total / k;
+
+        if (nums.Length < k ||
+            total % k != 0)
             return false;
 
         var n = nums.Length;
@@ -26,16 +30,5 @@ public class Solution
         }
 
         return dp[totalMasks - 1] == 0;
-
-        bool TryGetPartitionSum(out int partitionSum)
-        {
-            var max = nums.Max();
-            var total = nums.Sum();
-            partitionSum = total / k;
-
-            return partitionSum >= max
-                && nums.Length >= k
-                && total % k == 0;
-        }
     }
 }
