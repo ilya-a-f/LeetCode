@@ -2,13 +2,13 @@ public class Solution
 {
     public bool CanPartitionKSubsets(int[] nums, int k)
     {
-        if (!IsPossible(nums, k, out var sum))
+        if (!TryGetPartitionSum(nums, k, out var partitionSum))
             return false;
-        
+
         var n = nums.Length;
         var totalMasks = 1 << n;
         var dp = new int[totalMasks];
-        Array.Fill(dp, sum);
+        Array.Fill(dp, partitionSum);
         dp[0] = 0;
 
         for (var mask = 1; mask < totalMasks; mask++)
@@ -18,9 +18,9 @@ public class Solution
             var others = mask ^ 1 << lowest;
             var curSum = dp[others] + nums[lowest];
 
-            if (curSum <= sum)
+            if (curSum <= partitionSum)
             {
-                dp[mask] = curSum % sum;
+                dp[mask] = curSum % partitionSum;
                 break;
             }
         }
@@ -28,7 +28,7 @@ public class Solution
         return dp[totalMasks - 1] == 0;
     }
 
-    bool IsPossible(int[] nums, int k, out int sum)
+    bool TryGetPartitionSum(int[] nums, int k, out int sum)
     {
         var (total, max) = (0, 0);
 
