@@ -19,7 +19,7 @@ public class Solution
             else if (currentDelta == resultDelta)
                 result = Math.Min(result, cost);
 
-            if (topping == toppingCosts.Length)
+            if (topping == toppingCosts.Length || cost > result)
                 return;
 
             for (var i = topping; i < toppingCosts.Length; i++)
