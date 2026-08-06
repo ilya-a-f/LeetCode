@@ -10,7 +10,7 @@ public class Solution
         {
             foreach (var baseCost in baseCosts)
             {
-                var current = toppingsCost + baseCost;
+                var current = baseCost + toppingsCost;
                 var resDiff = Math.Abs(result - target);
                 var curDiff = Math.Abs(current - target);
 
