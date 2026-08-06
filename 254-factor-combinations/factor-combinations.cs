@@ -3,7 +3,7 @@ public class Solution
     public IList<IList<int>> GetFactors(int n)
     {
         var result = new List<IList<int>>();
-        var factors = new List<int>();
+        var factors = new List<int>(30);
         Generate(n, factor: 2);
         return result;
 
