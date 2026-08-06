@@ -3,33 +3,32 @@ public class Solution
     public int ClosestCost(int[] baseCosts, int[] toppingCosts, int target)
     {
         var result = int.MaxValue;
-        Search(topping: 0, toppingsCost: 0);
+
+        foreach (var baseCost in baseCosts)
+            Search(baseCost, topping: 0);
+
         return result;
 
-        void Search(int topping, int toppingsCost)
+        void Search(int currentCost, int topping)
         {
-            foreach (var baseCost in baseCosts)
-            {
-                var current = baseCost + toppingsCost;
-                var resDiff = Math.Abs(result - target);
-                var curDiff = Math.Abs(current - target);
+            var curDiff = Math.Abs(currentCost - target);
+            var resDiff = Math.Abs(result - target);
 
-                if (curDiff == resDiff)
-                    result = Math.Min(current, result);
+            if (curDiff == resDiff)
+                result = Math.Min(currentCost, result);
 
-                if (curDiff < resDiff)
-                    result = current;
-            }
+            if (curDiff < resDiff)
+                result = currentCost;
 
             if (topping == toppingCosts.Length ||
-                toppingsCost >= target ||
+                currentCost >= target ||
                 result == target)
                 return;
 
             for (var i = topping; i < toppingCosts.Length; i++)
             {
-                Search(i + 1, toppingsCost + 1 * toppingCosts[i]);
-                Search(i + 1, toppingsCost + 2 * toppingCosts[i]);
+                Search(currentCost + 1 * toppingCosts[i], i + 1);
+                Search(currentCost + 2 * toppingCosts[i], i + 1);
             }
         }
     }
