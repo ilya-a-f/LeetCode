@@ -3,7 +3,6 @@ public class Solution
     public int ClosestCost(int[] baseCosts, int[] toppingCosts, int target)
     {
         var result = int.MaxValue;
-        Array.Sort(toppingCosts, (a, b) => b - a);
         Search(toppingsCost: 0, topping: 0);
         return result;
 
