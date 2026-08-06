@@ -4,17 +4,15 @@ public class Solution
     {
         var result = int.MaxValue;
         var m = toppingCosts.Length;
-        var totalStates = (1 << m) * (1 << m);
-        Console.WriteLine(totalStates);
+        var totalStates = 1 << 2 * m;
         var dp = new int[totalStates];
 
         for (var topping = 1; topping < totalStates; topping++)
         {
             var toppingIndex = int.TrailingZeroCount(topping);
             var toppingNext = topping ^ 1 << toppingIndex;
-            var cost = dp[toppingNext];
-            cost += toppingCosts[toppingIndex % m];
-            dp[topping] = cost;
+            var cost = toppingCosts[toppingIndex % m];
+            dp[topping] = cost + dp[toppingNext];
         }
 
         foreach (var baseCost in baseCosts)
