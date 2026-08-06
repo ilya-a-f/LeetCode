@@ -3,7 +3,7 @@ public class Solution
     public IList<IList<int>> GetFactors(int n)
     {
         var result = new List<IList<int>>();
-        var current = new Stack<int>();
+        var current = new List<int>();
         Generate(n, factor: 2);
         return result;
 
@@ -21,12 +21,12 @@ public class Solution
             {
                 if (value % i == 0)
                 {
-                    current.Push(i);
-                    var next = Math.Max(i, factor);
-                    Generate(value / i, next);
-                    current.Pop();
+                    current.Add(i);
+                    var nextFactor = Math.Max(i, factor);
+                    Generate(value / i, nextFactor);
+                    current.RemoveAt(current.Count - 1);
                 }
             }
         }
     }
-}
+};
