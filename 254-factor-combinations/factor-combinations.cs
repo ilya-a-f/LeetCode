@@ -12,9 +12,6 @@ public class Solution
             if (current.Count > 0)
                 result.Add([..current, value]);
 
-            if (current.Count > 1 && value == 1)
-                result.Add([..current]);
-
             var maxFactor = Math.Sqrt(value);
 
             for (var i = factor; i <= maxFactor; i++)
