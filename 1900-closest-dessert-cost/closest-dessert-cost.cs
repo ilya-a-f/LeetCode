@@ -4,7 +4,7 @@ public class Solution
     {
         var result = int.MaxValue;
         var set = new HashSet<int>();
-        Generate(toppingsCost: 0, topping: 0);
+        Generate(topping: 0, toppingsCost: 0);
 
         foreach (var toppingsCost in set)
         foreach (var baseCost in baseCosts)
@@ -22,17 +22,18 @@ public class Solution
 
         return result;
 
-        void Generate(int toppingsCost, int topping)
+        void Generate(int topping, int toppingsCost)
         {
             set.Add(toppingsCost);
 
-            if (toppingsCost >= target || topping == toppingCosts.Length)
+            if (topping == toppingCosts.Length ||
+                toppingsCost >= target)
                 return;
 
             for (var i = topping; i < toppingCosts.Length; i++)
             {
-                Generate(toppingsCost + 1 * toppingCosts[i], i + 1);
-                Generate(toppingsCost + 2 * toppingCosts[i], i + 1);
+                Generate(i + 1, toppingsCost + 1 * toppingCosts[i]);
+                Generate(i + 1, toppingsCost + 2 * toppingCosts[i]);
             }
         }
     }
