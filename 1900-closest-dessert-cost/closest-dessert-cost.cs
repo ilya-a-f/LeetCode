@@ -8,7 +8,7 @@ public class Solution
 
         void Search(int current, int topping)
         {
-            if (topping == toppingCosts.Length)
+            if (topping == toppingCosts.Length || current >= target)
             {
                 foreach (var baseCost in baseCosts)
                     CheckCost(current + baseCost);
