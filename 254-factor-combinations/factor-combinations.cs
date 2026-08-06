@@ -17,10 +17,6 @@ public class Solution
                 return;
             }
 
-            current.Add(value);
-            Generate(1, factor);
-            current.RemoveAt(current.Count - 1);
-
             for (var i = factor; i <= Math.Sqrt(value); i++)
             {
                 if (value % i == 0)
@@ -31,6 +27,10 @@ public class Solution
                     current.RemoveAt(current.Count - 1);
                 }
             }
+
+            current.Add(value);
+            Generate(1, factor);
+            current.RemoveAt(current.Count - 1);
         }
     }
 };
