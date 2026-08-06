@@ -11,24 +11,24 @@ public class Solution
 
         void Search(int current, int topping)
         {
-            var resultDelta = Math.Abs(target - result);
-            var currentDelta = Math.Abs(current - target);
-
-            if (currentDelta < resultDelta)
-                result = current;
-
-            if (currentDelta == resultDelta)
-                result = Math.Min(result, current);
-
-            if (topping == toppingCosts.Length || current > result)
-                return;
-
-            for (var i = topping; i < toppingCosts.Length; i++)
+            if (topping == toppingCosts.Length)
             {
-                var toppingCost = toppingCosts[i];
-                Search(current + 1 * toppingCost, i + 1);
-                Search(current + 2 * toppingCost, i + 1);
+                var resultDelta = Math.Abs(target - result);
+                var currentDelta = Math.Abs(current - target);
+
+                if (currentDelta < resultDelta)
+                    result = current;
+
+                if (currentDelta == resultDelta)
+                    result = Math.Min(result, current);
+                
+                return;
             }
+
+            var toppingCost = toppingCosts[topping];
+            Search(current + 0 * toppingCost, topping + 1);
+            Search(current + 1 * toppingCost, topping + 1);
+            Search(current + 2 * toppingCost, topping + 1);
         }
     }
 }
