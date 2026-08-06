@@ -10,13 +10,13 @@ public class Solution
         for (var topping = 1; topping < totalStates; topping++)
         {
             var toppingIndex = int.TrailingZeroCount(topping);
-            var toppingNext = topping ^ 1 << toppingIndex;
+            var toppingPrev = topping ^ 1 << toppingIndex;
             var cost = toppingCosts[toppingIndex % m];
-            dp[topping] = cost + dp[toppingNext];
+            dp[topping] = dp[toppingPrev] + cost;
         }
 
-        foreach (var baseCost in baseCosts)
         foreach (var toppingsCost in dp)
+        foreach (var baseCost in baseCosts)
         {
             var current = baseCost + toppingsCost;
             var resDiff = Math.Abs(result - target);
