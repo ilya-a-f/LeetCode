@@ -8,18 +8,18 @@ public class Solution
 
         void Search(int current, int topping)
         {
+            foreach (var baseCost in baseCosts)
+                CheckCost(current + baseCost);
+
             if (topping == toppingCosts.Length || current >= target)
-            {
-                foreach (var baseCost in baseCosts)
-                    CheckCost(current + baseCost);
-
                 return;
-            }
 
-            var toppingCost = toppingCosts[topping];
-            Search(current + 0 * toppingCost, topping + 1);
-            Search(current + 1 * toppingCost, topping + 1);
-            Search(current + 2 * toppingCost, topping + 1);
+            for (var i = topping; i < toppingCosts.Length; i++)
+            {
+                var toppingCost = toppingCosts[i];
+                Search(current + 1 * toppingCost, i + 1);
+                Search(current + 2 * toppingCost, i + 1);
+            }
         }
 
         void CheckCost(int current)
