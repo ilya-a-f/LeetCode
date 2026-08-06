@@ -6,7 +6,7 @@ public class Solution
         Search(toppingsCost: 0, topping: 0);
         return result;
 
-        bool Search(int toppingsCost, int topping)
+        void Search(int toppingsCost, int topping)
         {
             foreach (var baseCost in baseCosts)
             {
@@ -19,22 +19,16 @@ public class Solution
 
                 if (curDiff < resDiff)
                     result = current;
-
-                if (curDiff == 0)
-                    return true;
             }
 
             if (topping == toppingCosts.Length || toppingsCost >= target)
-                return false;
+                return;
 
             for (var i = topping; i < toppingCosts.Length; i++)
             {
-                if (Search(toppingsCost + 1 * toppingCosts[i], i + 1) ||
-                    Search(toppingsCost + 2 * toppingCosts[i], i + 1))
-                    return true;
+                Search(toppingsCost + 1 * toppingCosts[i], i + 1);
+                Search(toppingsCost + 2 * toppingCosts[i], i + 1);
             }
-
-            return false;
         }
     }
 }
