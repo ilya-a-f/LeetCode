@@ -4,8 +4,8 @@ public class Solution
     {
         var count = 0;
 
-        for (var a = n; a > 0; a >>= 1)
-            count += (a & 3) == 3 ? 1 : 0;
+        for (var a = n; a > 0 && count <= 1; a >>= 1)
+            count += (a & 0b11) == 0b11 ? 1 : 0;
 
         return count == 1;
     }
