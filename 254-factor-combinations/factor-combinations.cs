@@ -16,8 +16,6 @@ public class Solution
             {
                 if (current.Count > 1)
                     result.Add([..current]);
-
-                return;
             }
 
             for (var i = factor; i <= Math.Sqrt(value); i++)
