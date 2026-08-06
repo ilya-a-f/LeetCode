@@ -19,9 +19,7 @@ public class Solution
 
             if (current.Count > 0)
             {
-                current.Add(value);
-                Generate(1, factor);
-                current.RemoveAt(current.Count - 1);
+                result.Add([..current, value]);
             }
 
             for (var i = factor; i <= Math.Sqrt(value); i++)
