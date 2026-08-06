@@ -13,7 +13,7 @@ public class Solution
         {
             if (topping == toppingCosts.Length)
             {
-                var resultDelta = Math.Abs(target - result);
+                var resultDelta = Math.Abs(result - target);
                 var currentDelta = Math.Abs(current - target);
 
                 if (currentDelta < resultDelta)
