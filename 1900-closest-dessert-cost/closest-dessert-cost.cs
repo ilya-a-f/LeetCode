@@ -11,10 +11,13 @@ public class Solution
             foreach (var baseCost in baseCosts)
             {
                 var current = baseCost + toppingsCost;
-                var cur = (Math.Abs(current - target), current);
-                var res = (Math.Abs(result - target), result);
+                var resDiff = Math.Abs(result - target);
+                var curDiff = Math.Abs(current - target);
 
-                if (res.CompareTo(cur) > 0)
+                if (curDiff == resDiff)
+                    result = Math.Min(current, result);
+
+                if (curDiff < resDiff)
                     result = current;
             }
 
