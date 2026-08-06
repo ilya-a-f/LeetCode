@@ -4,20 +4,20 @@ public class Solution
     {
         var result = new List<IList<int>>();
         var factors = new List<int>();
-        Generate(n, factor: 2);
+        Factorize(n, factor: 2);
         return result;
 
-        void Generate(int value, int factor)
+        void Factorize(int remaining, int factor)
         {
             if (factors.Count > 0)
-                result.Add([..factors, value]);
+                result.Add([..factors, remaining]);
 
-            for (; factor * factor <= value; factor++)
+            for (; factor * factor <= remaining; factor++)
             {
-                if (value % factor == 0)
+                if (remaining % factor == 0)
                 {
                     factors.Add(factor);
-                    Generate(value / factor, factor);
+                    Factorize(remaining / factor, factor);
                     factors.RemoveAt(factors.Count - 1);
                 }
             }
