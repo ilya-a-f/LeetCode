@@ -12,21 +12,21 @@ public class Solution
             if (current.Count > 0)
                 result.Add([..current, value]);
 
-            if (value == 1)
-            {
-                if (current.Count > 1)
-                    result.Add([..current]);
-            }
+            if (current.Count > 1 && value == 1)
+                result.Add([..current]);
 
-            for (var i = factor; i <= Math.Sqrt(value); i++)
+            var maxFactor = Math.Sqrt(value);
+
+            for (var i = factor; i <= maxFactor; i++)
             {
-                if (value % i == 0)
-                {
-                    current.Add(i);
-                    var nextFactor = Math.Max(i, factor);
-                    Generate(value / i, nextFactor);
-                    current.RemoveAt(current.Count - 1);
-                }
+                var (nextValue, rem) = int.DivRem(value, i);
+                if (rem != 0)
+                    continue;
+
+                current.Add(i);
+                var nextFactor = Math.Max(i, factor);
+                Generate(nextValue, nextFactor);
+                current.RemoveAt(current.Count - 1);
             }
         }
     }
