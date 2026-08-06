@@ -18,6 +18,9 @@ public class Solution
 
             if (curDiff < resDiff)
                 result = current;
+
+            if (result == target)
+                break;
         }
 
         return result;
