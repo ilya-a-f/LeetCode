@@ -21,7 +21,7 @@ public class Solution
 
                 if (currentDelta == resultDelta)
                     result = Math.Min(result, current);
-                
+
                 return;
             }
 
