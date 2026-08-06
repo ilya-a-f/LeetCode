@@ -17,7 +17,11 @@ public class Solution
                 return;
             }
 
-            for (var i = factor; i <= value; i++)
+            current.Add(value);
+            Generate(1, factor);
+            current.RemoveAt(current.Count - 1);
+
+            for (var i = factor; i <= Math.Sqrt(value); i++)
             {
                 if (value % i == 0)
                 {
