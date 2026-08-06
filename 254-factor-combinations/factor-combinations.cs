@@ -12,16 +12,16 @@ public class Solution
             if (factors.Count > 0)
                 result.Add([..factors, value]);
 
-            var maxFactor = Math.Sqrt(value);
+            var maxFactor = (int)Math.Sqrt(value);
 
             for (; factor <= maxFactor; factor++)
             {
-                if (value % factor != 0)
-                    continue;
-
-                factors.Add(factor);
-                Generate(value / factor, factor);
-                factors.RemoveAt(factors.Count - 1);
+                if (value % factor == 0)
+                {
+                    factors.Add(factor);
+                    Generate(value / factor, factor);
+                    factors.RemoveAt(factors.Count - 1);
+                }
             }
         }
     }
