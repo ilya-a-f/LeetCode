@@ -3,30 +3,42 @@ public class Solution
     public int ClosestCost(int[] baseCosts, int[] toppingCosts, int target)
     {
         var result = int.MaxValue;
-        var m = toppingCosts.Length;
-        var totalStates = 1 << 2 * m;
-        var dp = new int[totalStates];
+        var maxBase = baseCosts.Max();
+        var maxTopping = toppingCosts.Max();
+        var max = Math.Max(maxBase, 2 * maxTopping);
+        var totalStates = target + max + 1;
+        var dp = new bool[totalStates];
 
-        for (var topping = 1; topping < totalStates; topping++)
+        foreach (var baseCost in baseCosts)
+            dp[baseCost] = true;
+
+        foreach (var toppingCost in toppingCosts)
         {
-            var toppingIndex = int.TrailingZeroCount(topping);
-            var toppingPrev = topping ^ 1 << toppingIndex;
-            var cost = toppingCosts[toppingIndex % m];
-            dp[topping] = dp[toppingPrev] + cost;
+            var snapshot = dp.ToArray();
+
+            for (var i = 0; i < snapshot.Length; i++)
+            {
+                if (snapshot[i] && i + toppingCost < dp.Length)
+                    dp[i + toppingCost] = true;
+
+                if (snapshot[i] && i + 2 * toppingCost < dp.Length)
+                    dp[i + 2 * toppingCost] = true;
+            }
         }
 
-        foreach (var toppingsCost in dp)
-        foreach (var baseCost in baseCosts)
+        for (var i = 0; i < dp.Length; i++)
         {
-            var current = baseCost + toppingsCost;
-            var resDiff = Math.Abs(result - target);
-            var curDiff = Math.Abs(current - target);
+            if (dp[i])
+            {
+                var curDiff = Math.Abs(i - target);
+                var resDiff = Math.Abs(result - target);
 
-            if (curDiff == resDiff)
-                result = Math.Min(current, result);
+                if (curDiff == resDiff)
+                    result = Math.Min(i, result);
 
-            if (curDiff < resDiff)
-                result = current;
+                if (curDiff < resDiff)
+                    result = i;
+            }
         }
 
         return result;
