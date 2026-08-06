@@ -3,26 +3,26 @@ public class Solution
     public bool CanPartitionKSubsets(int[] nums, int k)
     {
         var sum = nums.Sum();
-        var partitionSum = sum / k;
         if (sum % k != 0)
             return false;
 
-        var n = nums.Length;
-        var totalMasks = 1 << n;
+        var totalMasks = 1 << nums.Length;
         var dp = new int[totalMasks];
-        Array.Fill(dp, partitionSum);
+        var targetSum = sum / k;
+
+        Array.Fill(dp, targetSum);
         dp[0] = 0;
 
-        for (var mask = 1; mask < totalMasks; mask++)
-        for (var tmp = mask; tmp > 0; tmp = tmp & (tmp - 1))
+        for (var currMask = 1; currMask < totalMasks; currMask++)
+        for (var tmp = currMask; tmp > 0; tmp = tmp & (tmp - 1))
         {
-            var lowest = int.TrailingZeroCount(tmp);
-            var others = mask ^ 1 << lowest;
-            var curSum = dp[others] + nums[lowest];
+            var currNum = int.TrailingZeroCount(tmp);
+            var prevMask = currMask ^ 1 << currNum;
+            var currSum = dp[prevMask] + nums[currNum];
 
-            if (curSum <= partitionSum)
+            if (currSum <= targetSum)
             {
-                dp[mask] = curSum % partitionSum;
+                dp[currMask] = currSum % targetSum;
                 break;
             }
         }
