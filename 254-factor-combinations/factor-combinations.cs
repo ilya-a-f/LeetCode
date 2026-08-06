@@ -16,12 +16,11 @@ public class Solution
 
             for (; factor <= maxFactor; factor++)
             {
-                var (nextValue, rem) = int.DivRem(value, factor);
-                if (rem != 0)
+                if (value % factor != 0)
                     continue;
 
                 factors.Add(factor);
-                Generate(nextValue, factor);
+                Generate(value / factor, factor);
                 factors.RemoveAt(factors.Count - 1);
             }
         }
