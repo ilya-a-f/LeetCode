@@ -9,17 +9,15 @@ public class Solution
 
         void Generate(int value, int factor)
         {
+            if (current.Count > 0)
+                result.Add([..current, value]);
+
             if (value == 1)
             {
                 if (current.Count > 1)
                     result.Add([..current]);
 
                 return;
-            }
-
-            if (current.Count > 0)
-            {
-                result.Add([..current, value]);
             }
 
             for (var i = factor; i <= Math.Sqrt(value); i++)
