@@ -2,10 +2,7 @@ public class Solution
 {
     public int ClosestCost(int[] baseCosts, int[] toppingCosts, int target)
     {
-        var result = baseCosts.Max();
-
-        foreach (var toppingCost in toppingCosts)
-            result += 2 * toppingCost;
+        var result = int.MaxValue;
 
         foreach (var baseCost in baseCosts)
             Search(baseCost, topping: 0);
