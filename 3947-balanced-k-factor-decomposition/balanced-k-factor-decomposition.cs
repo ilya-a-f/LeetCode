@@ -12,21 +12,23 @@ public class Solution
 
         void Search(int factor, List<int> factors)
         {
+            var maxDifference = factors[^1] - factors[0];
+            var resDifference = result[^1] - result[0];
+            var curDifference = factor - factors[0];
+
             if (factors.Count == k)
             {
-                var curDifference = factors[^1] - factors[0];
-                var resDifference = result[^1] - result[0];
-
-                if (resDifference > curDifference)
+                if (resDifference > maxDifference)
                 {
-                    resDifference = curDifference;
+                    resDifference = maxDifference;
                     result = [..factors];
                 }
             }
 
             var remaining = factors[^1];
             factors.RemoveAt(factors.Count - 1);
-            if (factors.Count == k)
+
+            if (factors.Count == k || curDifference > resDifference)
                 return;
 
             for (; factor * factor <= remaining; factor++)
