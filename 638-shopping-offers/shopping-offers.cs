@@ -1,66 +1,78 @@
 public class Solution
 {
     public int ShoppingOffers(
-        IList<int> price, IList<IList<int>> specials, IList<int> needs)
+        IList<int> price,
+        IList<IList<int>> special,
+        IList<int> needs)
     {
         var n = price.Count;
-        var cache = new Dictionary<string, int>();
+        var cache = new Dictionary<int, int>();
         return GetMinPayment();
 
         int GetMinPayment()
         {
-            var key = string.Concat(needs);
+            var key = GetNeedsKey();
 
             if (cache.TryGetValue(key, out var result))
                 return result;
 
             var minPayment = GetFullPayment();
 
-            foreach (var special in specials)
+            foreach (var offer in special)
             {
-                if (IsValid(special))
+                if (IsValid(offer))
                 {
-                    ApplySpecial(special);
-                    var payment = GetMinPayment() + special[n];
+                    ApplySpecial(offer);
+                    var payment = GetMinPayment() + offer[n];
                     minPayment = Math.Min(payment, minPayment);
-                    CancelSpecial(special);
+                    CancelSpecial(offer);
                 }
             }
 
             return cache[key] = minPayment;
         }
 
-        int GetFullPayment()
+        int GetNeedsKey()
         {
-            var payment = 0;
+            var key = 0;
 
-            for (var i = 0; i < n; i++)
-                payment += needs[i] * price[i];
+            foreach (var need in needs)
+                key = (key << 4) + need;
 
-            return payment;
+            return key;
         }
 
-        bool IsValid(IList<int> special)
+        int GetFullPayment()
+        {
+            var fullPayment = 0;
+
+            for (var i = 0; i < n; i++)
+                fullPayment += needs[i] * price[i];
+
+            return fullPayment;
+        }
+
+        bool IsValid(IList<int> offer)
         {
             for (var j = 0; j < n; j++)
             {
-                if (needs[j] < special[j])
+                if (needs[j] < offer[j])
                     return false;
             }
 
             return true;
         }
 
-        void ApplySpecial(IList<int> special)
+        void ApplySpecial(IList<int> offer)
         {
             for (var j = 0; j < n; j++)
-                needs[j] -= special[j];
+                needs[j] -= offer[j];
         }
 
-        void CancelSpecial(IList<int> special)
+        void CancelSpecial(IList<int> offer)
         {
             for (var j = 0; j < n; j++)
-                needs[j] += special[j];
+                needs[j] += offer[j];
         }
     }
 }
