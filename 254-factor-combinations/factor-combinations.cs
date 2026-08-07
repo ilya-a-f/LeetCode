@@ -11,14 +11,15 @@ public class Solution
         {
             for (; factor * factor <= value; factor++)
             {
-                if (value % factor == 0)
-                {
-                    factors.Add(factor);
-                    var remaining = value / factor;
-                    Factorize(remaining, factor);
-                    result.Add([..factors, remaining]);
-                    factors.RemoveAt(factors.Count - 1);
-                }
+                var (quotient, remainder) = int.DivRem(value, factor);
+                if (remainder != 0)
+                    continue;
+                
+                factors.Add(factor);
+                //var remainder = value / factor;
+                result.Add([..factors, quotient]);
+                Factorize(quotient, factor);
+                factors.RemoveAt(factors.Count - 1);
             }
         }
     }
