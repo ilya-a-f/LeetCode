@@ -4,33 +4,32 @@ public class Solution
         IList<int> price, IList<IList<int>> special, IList<int> needs)
     {
         var n = price.Count;
-        var result = int.MaxValue;
-        Search(index: 0, payment: 0);
-        return result;
+        return Search(index: 0, payment: 0);
 
-        void Search(int index, int payment)
+        int Search(int index, int payment)
         {
             if (index == special.Count)
             {
                 for (var i = 0; i < n; i++)
                     payment += needs[i] * price[i];
 
-                result = Math.Min(result, payment);
-                return;
+                return payment;
             }
 
             var valid = true;
+            var result = int.MaxValue;
 
             for (var j = 0; j < n; j++)
                 valid &= ((needs[j] -= special[index][j]) >= 0);
 
             if (valid)
-                Search(index, payment + special[index][n]);
+                result = Math.Min(result, Search(index, payment + special[index][n]));
 
             for (var j = 0; j < n; j++)
                 needs[j] += special[index][j];
 
-            Search(index + 1, payment);
+            result = Math.Min(Search(index + 1, payment), result);
+            return result;
         }
     }
 }
