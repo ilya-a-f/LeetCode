@@ -3,34 +3,34 @@ public class Solution
     public int ShoppingOffers(
         IList<int> price, IList<IList<int>> specials, IList<int> needs)
     {
-        var cache = new Dictionary<string, int>();
         var n = price.Count;
-        return Search();
+        var cache = new Dictionary<string, int>();
+        return GetMinPayment();
 
-        int Search()
+        int GetMinPayment()
         {
             var key = string.Concat(needs);
 
             if (cache.TryGetValue(key, out var result))
                 return result;
 
-            result = FullPayment();
+            var minPayment = GetFullPayment();
 
             foreach (var special in specials)
             {
                 if (IsValid(special))
                 {
                     ApplySpecial(special);
-                    var payment = Search() + special[n];
-                    result = Math.Min(result, payment);
+                    var payment = GetMinPayment() + special[n];
+                    minPayment = Math.Min(payment, minPayment);
                     CancelSpecial(special);
                 }
             }
 
-            return cache[key] = result;
+            return cache[key] = minPayment;
         }
 
-        int FullPayment()
+        int GetFullPayment()
         {
             var payment = 0;
 
