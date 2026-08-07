@@ -3,22 +3,22 @@ public class Solution
     public IList<IList<int>> GetFactors(int n)
     {
         var result = new List<IList<int>>();
-        var current = new Stack<int>();
+        var path = new Stack<int>();
         Factorize(n, factor: 2);
         return result;
 
-        void Factorize(int value, int factor)
+        void Factorize(int remaining, int factor)
         {
-            for (; factor * factor <= value; factor++)
+            for (; factor * factor <= remaining; factor++)
             {
-                var (quotient, remainder) = int.DivRem(value, factor);
+                var (quotient, remainder) = int.DivRem(remaining, factor);
 
                 if (remainder == 0)
                 {
-                    current.Push(factor);
-                    result.Add([..current, quotient]);
+                    path.Push(factor);
+                    result.Add([..path, quotient]);
                     Factorize(quotient, factor);
-                    current.Pop();
+                    path.Pop();
                 }
             }
         }
