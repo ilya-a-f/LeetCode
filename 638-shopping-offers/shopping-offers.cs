@@ -11,7 +11,7 @@ public class Solution
 
         int GetMinPayment()
         {
-            var key = GetNeedsKey();
+            var key = GetKey();
 
             if (cache.TryGetValue(key, out var result))
                 return result;
@@ -32,7 +32,7 @@ public class Solution
             return cache[key] = minPayment;
         }
 
-        int GetNeedsKey()
+        int GetKey()
         {
             var key = 0;
 
