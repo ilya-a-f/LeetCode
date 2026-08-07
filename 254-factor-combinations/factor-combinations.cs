@@ -2,8 +2,8 @@ public class Solution
 {
     public IList<IList<int>> GetFactors(int n)
     {
-        var currentFactors = new Stack<int>();
         var result = new List<IList<int>>();
+        var current = new Stack<int>();
         Factorize(n, factor: 2);
         return result;
 
@@ -15,10 +15,10 @@ public class Solution
 
                 if (remainder == 0)
                 {
-                    currentFactors.Push(factor);
-                    result.Add([..currentFactors, quotient]);
+                    current.Push(factor);
+                    result.Add([..current, quotient]);
                     Factorize(quotient, factor);
-                    currentFactors.Pop();
+                    current.Pop();
                 }
             }
         }
