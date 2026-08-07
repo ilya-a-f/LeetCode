@@ -9,14 +9,13 @@ public class Solution
 
         void Factorize(int remaining, int factor)
         {
-            if (factors.Count > 0)
-                result.Add([..factors, remaining]);
 
             for (; factor * factor <= remaining; factor++)
             {
                 if (remaining % factor == 0)
                 {
                     factors.Add(factor);
+                    result.Add([..factors, remaining / factor]);
                     Factorize(remaining / factor, factor);
                     factors.RemoveAt(factors.Count - 1);
                 }
