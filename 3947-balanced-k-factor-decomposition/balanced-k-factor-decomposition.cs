@@ -6,7 +6,7 @@ public class Solution
         Array.Fill(result, 1);
         result[^1] = n;
 
-        var factors = new List<int>();
+        var factors = new List<int>(k);
         Search(n, factor: 1);
         return result;
 
