@@ -16,8 +16,8 @@ public class Solution
                 if (remainder == 0)
                 {
                     path.Push(factor);
-                    Factorize(quotient, factor);
                     result.Add([quotient, ..path]);
+                    Factorize(quotient, factor);
                     path.Pop();
                 }
             }
