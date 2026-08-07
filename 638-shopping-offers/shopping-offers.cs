@@ -4,10 +4,15 @@ public class Solution
         IList<int> price, IList<IList<int>> special, IList<int> needs)
     {
         var n = price.Count;
+        var cache = new Dictionary<(int, string), int>();
         return Search(index: 0);
 
         int Search(int index)
         {
+            var key = (index, string.Concat(needs));
+            if (cache.TryGetValue(key, out var result))
+                return result;
+
             if (index == special.Count)
             {
                 var payment = 0;
@@ -15,10 +20,10 @@ public class Solution
                 for (var i = 0; i < n; i++)
                     payment += needs[i] * price[i];
 
-                return payment;
+                return cache[key] = payment;
             }
 
-            var result = Search(index + 1);
+            result = Search(index + 1);
 
             if (IsValid(special[index], needs))
             {
@@ -28,7 +33,7 @@ public class Solution
                 CancelSpecial(special[index], needs);
             }
 
-            return result;
+            return cache[key] = result;
         }
 
         void ApplySpecial(IList<int> special, IList<int> needs)
