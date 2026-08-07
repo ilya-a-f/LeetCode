@@ -16,8 +16,8 @@ public class Solution
                 if (remainder == 0)
                 {
                     currentFactors.Push(factor);
-                    Factorize(quotient, factor);
                     result.Add([..currentFactors, quotient]);
+                    Factorize(quotient, factor);
                     currentFactors.Pop();
                 }
             }
