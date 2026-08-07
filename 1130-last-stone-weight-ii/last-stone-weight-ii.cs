@@ -2,22 +2,33 @@ public class Solution
 {
     public int LastStoneWeightII(int[] stones)
     {
-        var dp = new HashSet<int>();
-        dp.Add(0);
+        var dp1 = new HashSet<int>();
+        var dp2 = new HashSet<int>();
+        var result = int.MaxValue;
+        dp1.Add(0);
 
         foreach (var stone in stones)
         {
-            var newDp = new HashSet<int>();
+            dp2.Clear();
+            result = int.MaxValue;
 
-            foreach (var existing in dp)
+            foreach (var existing in dp1)
             {
-                newDp.Add(stone - existing);
-                newDp.Add(existing - stone);
+                var stone1 = stone - existing;
+                var stone2 = existing - stone;
+
+                if (stone1 >= 0)
+                    result = Math.Min(stone1, result);
+                if (stone2 >= 0)
+                    result = Math.Min(stone2, result);
+
+                dp2.Add(stone1);
+                dp2.Add(stone2);
             }
 
-            dp = newDp;
+            (dp1, dp2) = (dp2, dp1);
         }
 
-        return dp.Where(s => s >= 0).DefaultIfEmpty(0).Min();
+        return result;
     }
 }
