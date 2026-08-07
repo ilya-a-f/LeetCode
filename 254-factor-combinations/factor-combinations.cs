@@ -15,8 +15,8 @@ public class Solution
                 {
                     factors.Add(factor);
                     var remaining = value / factor;
-                    result.Add([..factors, remaining]);
                     Factorize(remaining, factor);
+                    result.Add([..factors, remaining]);
                     factors.RemoveAt(factors.Count - 1);
                 }
             }
