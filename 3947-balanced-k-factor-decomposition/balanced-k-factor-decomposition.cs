@@ -2,12 +2,12 @@ public class Solution
 {
     public int[] MinDifference(int n, int k)
     {
-        var resDifference = int.MaxValue;
-        var factors = new List<int>();
         var result = new int[k];
         Array.Fill(result, 1);
         result[^1] = n;
-        Search(n, 1);
+
+        var factors = new List<int>();
+        Search(n, factor: 1);
         return result;
 
         void Search(int remaining, int factor)
@@ -16,18 +16,15 @@ public class Solution
             {
                 factors.Add(remaining);
 
-                if (resDifference > factors[^1] - factors[0])
-                {
-                    resDifference = factors[^1] - factors[0];
+                var resDifference = result[^1] - result[0];
+                var curDifference = factors[^1] - factors[0];
+
+                if (resDifference > curDifference)
                     result = [..factors];
-                }
 
                 factors.RemoveAt(factors.Count - 1);
                 return;
             }
-
-            if (factors.Count > 0 && factor - factors[0] > resDifference)
-                return;
 
             for (; factor * factor <= remaining; factor++)
             {
