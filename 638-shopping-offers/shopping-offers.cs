@@ -20,7 +20,7 @@ public class Solution
 
             foreach (var offer in special)
             {
-                if (IsValid(offer))
+                if (IsValidSpecial(offer))
                 {
                     ApplySpecial(offer);
                     var payment = GetMinPayment() + offer[n];
@@ -52,7 +52,7 @@ public class Solution
             return fullPayment;
         }
 
-        bool IsValid(IList<int> offer)
+        bool IsValidSpecial(IList<int> offer)
         {
             for (var j = 0; j < n; j++)
             {
