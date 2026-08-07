@@ -3,37 +3,41 @@ public class Solution
     public int ShoppingOffers(
         IList<int> price, IList<IList<int>> special, IList<int> needs)
     {
+        var cache = new Dictionary<string, int>();
         var n = price.Count;
-        var cache = new Dictionary<(int, string), int>();
-        return Search(index: 0);
+        return Search();
 
-        int Search(int index)
+        int Search()
         {
-            var key = (index, string.Concat(needs));
+            var key = string.Concat(needs);
+
             if (cache.TryGetValue(key, out var result))
                 return result;
 
-            if (index == special.Count)
+            result = GetDirectPayment(needs);
+
+            foreach (var spec in special)
             {
-                var payment = 0;
-
-                for (var i = 0; i < n; i++)
-                    payment += needs[i] * price[i];
-
-                return cache[key] = payment;
-            }
-
-            result = Search(index + 1);
-
-            if (IsValid(special[index], needs))
-            {
-                ApplySpecial(special[index], needs);
-                var payment = Search(index) + special[index][n];
+                if (!IsValid(spec, needs))
+                    continue;
+                
+                ApplySpecial(spec, needs);
+                var payment = Search() + spec[n];
                 result = Math.Min(result, payment);
-                CancelSpecial(special[index], needs);
+                CancelSpecial(spec, needs);
             }
 
             return cache[key] = result;
+        }
+
+        int GetDirectPayment(IList<int> needs)
+        {
+            var payment = 0;
+
+            for (var i = 0; i < n; i++)
+                payment += needs[i] * price[i];
+
+            return payment;
         }
 
         void ApplySpecial(IList<int> special, IList<int> needs)
