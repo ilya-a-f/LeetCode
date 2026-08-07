@@ -6,6 +6,7 @@ public class Solution
         IList<int> needs)
     {
         var n = price.Count;
+        var useful = GetUsefulSpecials();
         var cache = new Dictionary<int, int>();
         return GetMinPayment();
 
@@ -18,7 +19,7 @@ public class Solution
 
             var minPayment = GetFullPayment();
 
-            foreach (var offer in special)
+            foreach (var offer in useful)
             {
                 if (IsValidSpecial(offer))
                 {
@@ -30,6 +31,24 @@ public class Solution
             }
 
             return cache[key] = minPayment;
+        }
+
+        List<IList<int>> GetUsefulSpecials()
+        {
+            var usefulSpecials = new List<IList<int>>();
+
+            foreach (var offer in special)
+            {
+                var individualPrice = 0;
+
+                for (var i = 0; i < n; i++)
+                    individualPrice += offer[i] * price[i];
+
+                if (offer[n] < individualPrice)
+                    usefulSpecials.Add(offer);
+            }
+
+            return usefulSpecials;
         }
 
         int GetKey()
