@@ -2,9 +2,11 @@ public class Solution
 {
     public int[] MinDifference(int n, int k)
     {
-        var result = new int[] { 1, n };
-        var factors = new List<int>(k);
-        factors.Add(n);
+        var result = new int[k];
+        Array.Fill(result, 1);
+        result[^1] = n;
+
+        var factors = new List<int>([n]);
         Search(factor: 1, factors);
         return result;
 
