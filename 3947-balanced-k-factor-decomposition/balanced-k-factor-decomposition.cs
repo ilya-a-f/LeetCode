@@ -19,7 +19,7 @@ public class Solution
                 var resDifference = result[^1] - result[0];
                 var curDifference = factors[^1] - factors[0];
 
-                if (resDifference > curDifference)
+                if (curDifference < resDifference)
                     factors.CopyTo(result);
 
                 factors.RemoveAt(factors.Count - 1);
