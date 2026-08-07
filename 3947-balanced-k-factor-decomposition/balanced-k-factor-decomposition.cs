@@ -12,7 +12,7 @@ public class Solution
 
         void Search(int remaining, int factor)
         {
-            if (factors.Count == k - 1)
+            if (factors.Count + 1 == k)
             {
                 factors.Add(remaining);
 
@@ -20,7 +20,7 @@ public class Solution
                 var curDifference = factors[^1] - factors[0];
 
                 if (resDifference > curDifference)
-                    result = [..factors];
+                    factors.CopyTo(result);
 
                 factors.RemoveAt(factors.Count - 1);
                 return;
