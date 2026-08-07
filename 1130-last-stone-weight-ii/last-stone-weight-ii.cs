@@ -2,44 +2,22 @@ public class Solution
 {
     public int LastStoneWeightII(int[] stones)
     {
-        var sum = stones.Sum();
-        var dp1 = new BitArray(sum + 1);
-        var dp2 = new BitArray(sum + 1);
-        var result = int.MaxValue;
-        dp1[0] = true;
+        var total = stones.Sum();
+        var cache = new Dictionary<(int, int), int>();
+        return Search(0, 0);
 
-        foreach (var stone in stones)
+        int Search(int index, int sum)
         {
-            dp2.SetAll(false);
-            result = int.MaxValue;
+            var key = (index, sum);
+            if (cache.TryGetValue(key, out var result))
+                return result;
 
-            for (var i = 0; i < dp1.Length; i++)
-            {
-                var stone1 = stone - i;
-                if (dp1[i] && stone1 >= 0)
-                {
-                    result = Math.Min(stone1, result);
-                    dp2[stone1] = true;
-                }
-                
-                var stone2 = i - stone;
-                if (dp1[i] && stone2 >= 0)
-                {
-                    result = Math.Min(stone2, result);
-                    dp2[stone2] = true;
-                }
+            if (index == stones.Length)
+                return cache[key] = Math.Abs(2 * sum - total);
 
-                var stone3 = i + stone;
-                if (dp1[i] && stone3 <= sum)
-                {
-                    result = Math.Min(stone3, result);
-                    dp2[stone3] = true;
-                }
-            }
-
-            (dp1, dp2) = (dp2, dp1);
+            var op1 = Search(index + 1, sum + stones[index]);
+            var op2 = Search(index + 1, sum);
+            return cache[key] = Math.Min(op1, op2);
         }
-
-        return result;
     }
 }
