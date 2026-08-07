@@ -6,8 +6,8 @@ public class Solution
         var cache = new Dictionary<(int, int), int>();        
         Search(index: 0, currentSum: 0);
 
-        foreach (var kv in cache.OrderBy(kv => kv.Key))
-            Console.WriteLine(kv);
+        //foreach (var kv in cache.OrderBy(kv => kv.Key))
+        //    Console.WriteLine(kv);
 
         return cache[(0, 0)];
 
