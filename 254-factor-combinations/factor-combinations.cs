@@ -12,14 +12,14 @@ public class Solution
             for (; factor * factor <= value; factor++)
             {
                 var (quotient, remainder) = int.DivRem(value, factor);
-                if (remainder != 0)
-                    continue;
-                
-                factors.Add(factor);
-                //var remainder = value / factor;
-                result.Add([..factors, quotient]);
-                Factorize(quotient, factor);
-                factors.RemoveAt(factors.Count - 1);
+
+                if (remainder == 0)
+                {
+                    factors.Add(factor);
+                    Factorize(quotient, factor);
+                    result.Add([..factors, quotient]);
+                    factors.RemoveAt(factors.Count - 1);
+                }
             }
         }
     }
