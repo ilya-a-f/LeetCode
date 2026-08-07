@@ -16,11 +16,9 @@ public class Solution
             {
                 factors.Add(remaining);
 
-                var maxDifference = factors[^1] - factors[0];
-
-                if (resDifference > maxDifference)
+                if (resDifference > factors[^1] - factors[0])
                 {
-                    resDifference = maxDifference;
+                    resDifference = factors[^1] - factors[0];
                     result = [..factors];
                 }
 
@@ -28,8 +26,8 @@ public class Solution
                 return;
             }
 
-            //if (curDifference > resDifference)
-              //  return;
+            if (factors.Count > 0 && factor - factors[0] > resDifference)
+                return;
 
             for (; factor * factor <= remaining; factor++)
             {
