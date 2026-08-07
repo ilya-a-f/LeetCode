@@ -7,16 +7,16 @@ public class Solution
         Factorize(n, factor: 2);
         return result;
 
-        void Factorize(int remaining, int factor)
+        void Factorize(int value, int factor)
         {
-
-            for (; factor * factor <= remaining; factor++)
+            for (; factor * factor <= value; factor++)
             {
-                if (remaining % factor == 0)
+                if (value % factor == 0)
                 {
                     factors.Add(factor);
-                    result.Add([..factors, remaining / factor]);
-                    Factorize(remaining / factor, factor);
+                    var remaining = value / factor;
+                    result.Add([..factors, remaining]);
+                    Factorize(remaining, factor);
                     factors.RemoveAt(factors.Count - 1);
                 }
             }
