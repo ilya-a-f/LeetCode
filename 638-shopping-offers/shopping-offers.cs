@@ -1,7 +1,7 @@
 public class Solution
 {
     public int ShoppingOffers(
-        IList<int> price, IList<IList<int>> special, IList<int> needs)
+        IList<int> price, IList<IList<int>> specials, IList<int> needs)
     {
         var cache = new Dictionary<string, int>();
         var n = price.Count;
@@ -14,23 +14,23 @@ public class Solution
             if (cache.TryGetValue(key, out var result))
                 return result;
 
-            result = GetDirectPayment(needs);
+            result = FullPayment();
 
-            foreach (var spec in special)
+            foreach (var special in specials)
             {
-                if (!IsValid(spec, needs))
-                    continue;
-                
-                ApplySpecial(spec, needs);
-                var payment = Search() + spec[n];
-                result = Math.Min(result, payment);
-                CancelSpecial(spec, needs);
+                if (IsValid(special))
+                {
+                    ApplySpecial(special);
+                    var payment = Search() + special[n];
+                    result = Math.Min(result, payment);
+                    CancelSpecial(special);
+                }
             }
 
             return cache[key] = result;
         }
 
-        int GetDirectPayment(IList<int> needs)
+        int FullPayment()
         {
             var payment = 0;
 
@@ -40,19 +40,7 @@ public class Solution
             return payment;
         }
 
-        void ApplySpecial(IList<int> special, IList<int> needs)
-        {
-            for (var j = 0; j < n; j++)
-                needs[j] -= special[j];
-        }
-
-        void CancelSpecial(IList<int> special, IList<int> needs)
-        {
-            for (var j = 0; j < n; j++)
-                needs[j] += special[j];
-        }
-
-        bool IsValid(IList<int> special, IList<int> needs)
+        bool IsValid(IList<int> special)
         {
             for (var j = 0; j < n; j++)
             {
@@ -61,6 +49,18 @@ public class Solution
             }
 
             return true;
+        }
+
+        void ApplySpecial(IList<int> special)
+        {
+            for (var j = 0; j < n; j++)
+                needs[j] -= special[j];
+        }
+
+        void CancelSpecial(IList<int> special)
+        {
+            for (var j = 0; j < n; j++)
+                needs[j] += special[j];
         }
     }
 }
