@@ -6,7 +6,7 @@ public class Solution
         var n = aliceArrows.Length;
         var current = new int[n];
         var result = new int[n];
-        Search(0, 0, numArrows);
+        Search(1, 0, numArrows);
         return result;
 
         void Search(int section, int bobPoints, int bobArrows)
