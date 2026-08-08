@@ -6,32 +6,38 @@ public class Solution
     {
         var length = aliceArrows.Length;
         var totalStates = 1 << length;
-        var dp = new State[totalStates];
-        dp[0] = new (0, numArrows);
         var maxBobPoints = 0;
         var winningMask = 0;
 
-        for (var mask = 1; mask < totalStates; mask++)
+        for (var mask = 0; mask < totalStates; mask++)
         {
-            var section = int.TrailingZeroCount(mask);
-            var needArrows = aliceArrows[section] + 1;
-            var prevState = dp[mask ^ 1 << section];
+            var (curBobPoints, leftArrows) = GetState(mask);
 
-            if (prevState.LeftArrows >= needArrows)
+            if (maxBobPoints < curBobPoints && leftArrows >= 0)
             {
-                var curBobPoints = prevState.Points + section;
-                var leftArrows = prevState.LeftArrows - needArrows;
-                dp[mask] = new (curBobPoints, leftArrows);
-
-                if (maxBobPoints < curBobPoints)
-                {
-                    maxBobPoints = curBobPoints;
-                    winningMask = mask;
-                }
+                maxBobPoints = curBobPoints;
+                winningMask = mask;
             }
         }
 
         return BuildResult(winningMask);
+
+        (int Points, int LeftArrows) GetState(int mask)
+        {
+            var bobArrows = numArrows;
+            var points = 0;
+
+            while (mask > 0)
+            {
+                var section = int.TrailingZeroCount(mask);
+                bobArrows -= aliceArrows[section] + 1;
+                points += section;
+                mask ^= 1 << section;
+            }
+
+            return (points, bobArrows);
+        }
+
 
         int[] BuildResult(int winningMask)
         {
