@@ -2,28 +2,25 @@ public class Solution
 {
     public int[] MaximumBobPoints(int numArrows, int[] aliceArrows)
     {
-        var length = aliceArrows.Length;
-        var current = new int[length];
-        var result = new int[length];
         var maxBobPoints = 0;
+        var n = aliceArrows.Length;
+        var current = new int[n];
+        var result = new int[n];
         Search(0, 0, numArrows);
         return result;
 
         void Search(int section, int bobPoints, int bobArrows)
         {
-            if (section == length)
+            if (section == n)
             {
-                if (maxBobPoints < bobPoints)
-                {
-                    maxBobPoints = bobPoints;
-                    current.CopyTo(result);
-                    result[0] += bobArrows;
-                }
+                if (maxBobPoints >= bobPoints)
+                    return;
 
+                maxBobPoints = bobPoints;
+                current.CopyTo(result);
+                result[0] += bobArrows;
                 return;
             }
-
-            Search(section + 1, bobPoints, bobArrows);
 
             if (bobArrows > aliceArrows[section])
             {
@@ -33,6 +30,8 @@ public class Solution
                 Search(section + 1, nextPoints, nextArrows);
                 current[section] = 0;
             }
+
+            Search(section + 1, bobPoints, bobArrows);
         }
     }
 }
