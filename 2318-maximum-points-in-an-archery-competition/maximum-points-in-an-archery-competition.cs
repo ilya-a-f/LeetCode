@@ -25,33 +25,31 @@ public class Solution
 
                 if (maxBobPoints >= points)
                     continue;
-                
+
                 maxBobPoints = points;
                 winningMask = mask;
             }
         }
 
-        // build result
-        var bobArrows = numArrows;
-        var result = new int[length];
+        return BuildResult(winningMask);
 
-        for (var i = 0; i < length; i++)
+        int[] BuildResult(int winningMask)
         {
-            if ((winningMask & 1 << i) != 0)
+            var bobArrows = numArrows;
+            var result = new int[length];
+
+            while (winningMask > 0)
             {
+                var i = int.TrailingZeroCount(winningMask);
                 result[i] = aliceArrows[i] + 1;
                 bobArrows -= result[i];
+                winningMask ^= 1 << i;
+
+                if (winningMask == 0)
+                    result[i] += bobArrows;
             }
-        }
 
-        if (bobArrows > 0)
-        {
-            var lowest = int.TrailingZeroCount(winningMask);
-            result[lowest] += bobArrows;
+            return result;
         }
-
-        //Console.WriteLine(maxBobPoints);
-        //Console.WriteLine(Convert.ToString(winningMask, 2));
-        return result;
     }
 }
