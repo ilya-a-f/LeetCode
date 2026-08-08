@@ -1,6 +1,6 @@
 public class Solution
 {
-    record struct State(int Points, int ArrowsLeft);
+    record struct State(int Points, int LeftArrows);
 
     public int[] MaximumBobPoints(int numArrows, int[] aliceArrows)
     {
@@ -17,11 +17,11 @@ public class Solution
             var needArrows = aliceArrows[section] + 1;
             var prevState = dp[mask ^ 1 << section];
 
-            if (prevState.ArrowsLeft >= needArrows)
+            if (prevState.LeftArrows >= needArrows)
             {
                 var curBobPoints = prevState.Points + section;
-                var arrowsLeft = prevState.ArrowsLeft - needArrows;
-                dp[mask] = new (curBobPoints, arrowsLeft);
+                var leftArrows = prevState.LeftArrows - needArrows;
+                dp[mask] = new (curBobPoints, leftArrows);
 
                 if (maxBobPoints < curBobPoints)
                 {
@@ -40,10 +40,10 @@ public class Solution
 
             while (winningMask > 0)
             {
-                var i = int.TrailingZeroCount(winningMask);
-                result[i] = aliceArrows[i] + 1;
-                bobArrows -= result[i];
-                winningMask ^= 1 << i;
+                var section = int.TrailingZeroCount(winningMask);
+                result[section] = aliceArrows[section] + 1;
+                bobArrows -= result[section];
+                winningMask ^= 1 << section;
             }
 
             result[0] += bobArrows;
