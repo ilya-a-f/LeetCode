@@ -20,6 +20,9 @@ public class Solution
             if (span.IsEmpty)
                 return true;
 
+            if (expect < 0)
+                return false;
+
             for (var i = 1; i <= span.Length; i++)
             {
                 if (!long.TryParse(span[..i], out var curr) || curr > expect)
