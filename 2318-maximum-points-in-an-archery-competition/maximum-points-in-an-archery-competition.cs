@@ -11,10 +11,6 @@ public class Solution
 
         void Search(int section, int bobPoints, int bobArrows)
         {
-            var additionalPoints = (section + n - 1) * (n - section) / 2;
-            if (bobPoints + additionalPoints <= maximumBobPoints)
-                return;
-
             if (section == n || bobArrows == 0)
             {
                 if (maximumBobPoints >= bobPoints)
@@ -25,6 +21,10 @@ public class Solution
                 current.CopyTo(result);
                 return;
             }
+
+            var additionalPoints = (section + n - 1) * (n - section) / 2;
+            if (bobPoints + additionalPoints <= maximumBobPoints)
+                return;
 
             if (bobArrows > aliceArrows[section])
             {
