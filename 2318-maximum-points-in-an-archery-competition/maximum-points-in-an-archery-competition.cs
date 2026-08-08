@@ -22,9 +22,9 @@ public class Solution
                 return;
             }
 
-            //var maxAddPoints = (a1 + an) / 2 * n;
-            //if (bobPoints + maxAddPoints <= maxBobPoints)
-              //  return;
+            var maxAddPoints = (section + n - 1) * (n - section) / 2;
+            if (bobPoints + maxAddPoints <= maxBobPoints)
+                return;
 
             if (bobArrows > aliceArrows[section])
             {
