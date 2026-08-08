@@ -22,8 +22,8 @@ public class Solution
                 return;
             }
 
-            var maxAddPoints = (section + n - 1) * (n - section) / 2;
-            if (bobPoints + maxAddPoints <= maximumBobPoints)
+            var additionalPoints = (section + n - 1) * (n - section) / 2;
+            if (bobPoints + additionalPoints <= maximumBobPoints)
                 return;
 
             if (bobArrows > aliceArrows[section])
