@@ -17,8 +17,8 @@ public class Solution
                     return;
 
                 maximumBobPoints = bobPoints;
+                current[0] = bobArrows;
                 current.CopyTo(result);
-                result[0] += bobArrows;
                 return;
             }
 
