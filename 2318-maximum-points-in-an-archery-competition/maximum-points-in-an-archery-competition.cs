@@ -3,39 +3,40 @@ public class Solution
     public int[] MaximumBobPoints(int numArrows, int[] aliceArrows)
     {
         var n = aliceArrows.Length;
-        var maximumBobPoints = 0;
         var current = new int[n];
         var result = new int[n];
-        Search(1, 0, numArrows);
+        var maximumPoints = 0;
+        Dfs(1, 0, numArrows);
         return result;
 
-        void Search(int section, int bobPoints, int bobArrows)
+        void Dfs(int section, int currentPoints, int leftArrows)
         {
-            if (section == n || bobArrows == 0)
+            if (section == n || leftArrows == 0)
             {
-                if (maximumBobPoints >= bobPoints)
-                    return;
+                if (maximumPoints < currentPoints)
+                {
+                    maximumPoints = currentPoints;
+                    current[0] = leftArrows;
+                    current.CopyTo(result);
+                }
 
-                maximumBobPoints = bobPoints;
-                current[0] = bobArrows;
-                current.CopyTo(result);
                 return;
             }
 
-            var additionalPoints = (section + n - 1) * (n - section) / 2;
-            if (bobPoints + additionalPoints <= maximumBobPoints)
+            var possiblePoints = (section + n - 1) * (n - section) / 2;
+            if (currentPoints + possiblePoints <= maximumPoints)
                 return;
 
-            if (bobArrows > aliceArrows[section])
+            if (leftArrows > aliceArrows[section])
             {
                 current[section] = aliceArrows[section] + 1;
-                var nextPoints = bobPoints + section;
-                var nextArrows = bobArrows - current[section];
-                Search(section + 1, nextPoints, nextArrows);
+                var nextArrows = leftArrows - current[section];
+                var nextPoints = currentPoints + section;
+                Dfs(section + 1, nextPoints, nextArrows);
                 current[section] = 0;
             }
 
-            Search(section + 1, bobPoints, bobArrows);
+            Dfs(section + 1, currentPoints, leftArrows);
         }
     }
 }
