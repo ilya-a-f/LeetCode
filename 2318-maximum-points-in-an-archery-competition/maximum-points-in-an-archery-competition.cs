@@ -25,11 +25,12 @@ public class Solution
 
             Search(section + 1, bobPoints, bobArrows);
 
-            var needArrows = aliceArrows[section] + 1;
-            if (bobArrows >= needArrows)
+            if (bobArrows > aliceArrows[section])
             {
-                current[section] = needArrows;
-                Search(section + 1, bobPoints + section, bobArrows - needArrows);
+                current[section] = aliceArrows[section] + 1;
+                var nextPoints = bobPoints + section;
+                var nextArrows = bobArrows - current[section];
+                Search(section + 1, nextPoints, nextArrows);
                 current[section] = 0;
             }
         }
