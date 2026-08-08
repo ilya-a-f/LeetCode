@@ -46,7 +46,7 @@ public class Solution
                 winningMask ^= 1 << i;
             }
 
-            result[0] = bobArrows;
+            result[0] += bobArrows;
             return result;
         }
     }
