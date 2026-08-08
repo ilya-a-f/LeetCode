@@ -1,59 +1,37 @@
 public class Solution
 {
-    record struct State(int Points, int LeftArrows);
-
     public int[] MaximumBobPoints(int numArrows, int[] aliceArrows)
     {
         var length = aliceArrows.Length;
-        var totalStates = 1 << length;
+        var current = new int[length];
+        var result = new int[length];
         var maxBobPoints = 0;
-        var winningMask = 0;
+        Search(0, 0, numArrows);
+        return result;
 
-        for (var mask = 0; mask < totalStates; mask++)
+        void Search(int section, int bobPoints, int bobArrows)
         {
-            var (curBobPoints, leftArrows) = GetState(mask);
-
-            if (maxBobPoints < curBobPoints && leftArrows >= 0)
+            if (section == length)
             {
-                maxBobPoints = curBobPoints;
-                winningMask = mask;
-            }
-        }
+                if (maxBobPoints < bobPoints)
+                {
+                    maxBobPoints = bobPoints;
+                    current.CopyTo(result);
+                    result[0] += bobArrows;
+                }
 
-        return BuildResult(winningMask);
-
-        (int Points, int LeftArrows) GetState(int mask)
-        {
-            var bobArrows = numArrows;
-            var points = 0;
-
-            while (mask > 0)
-            {
-                var section = int.TrailingZeroCount(mask);
-                bobArrows -= aliceArrows[section] + 1;
-                points += section;
-                mask ^= 1 << section;
+                return;
             }
 
-            return (points, bobArrows);
-        }
+            Search(section + 1, bobPoints, bobArrows);
 
-
-        int[] BuildResult(int winningMask)
-        {
-            var bobArrows = numArrows;
-            var result = new int[length];
-
-            while (winningMask > 0)
+            var needArrows = aliceArrows[section] + 1;
+            if (bobArrows >= needArrows)
             {
-                var section = int.TrailingZeroCount(winningMask);
-                result[section] = aliceArrows[section] + 1;
-                bobArrows -= result[section];
-                winningMask ^= 1 << section;
+                current[section] = needArrows;
+                Search(section + 1, bobPoints + section, bobArrows - needArrows);
+                current[section] = 0;
             }
-
-            result[0] += bobArrows;
-            return result;
         }
     }
 }
