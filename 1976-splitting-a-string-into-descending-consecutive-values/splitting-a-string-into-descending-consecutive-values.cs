@@ -19,7 +19,7 @@ public class Solution
         {
             if (span.IsEmpty)
                 return true;
-            
+
             for (var i = 1; i <= span.Length; i++)
             {
                 if (!long.TryParse(span[..i], out var curr))
