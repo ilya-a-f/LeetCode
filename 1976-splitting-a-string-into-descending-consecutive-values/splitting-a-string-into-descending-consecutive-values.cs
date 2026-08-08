@@ -9,29 +9,24 @@ public class Solution
             if (!long.TryParse(span[..i], out var first))
                 return false;
 
-            if (TrySplit(span[i..], first))
+            if (TrySplit(span[i..], first - 1))
                 return true;
         }
 
         return false;
 
-        bool TrySplit(ReadOnlySpan<char> span, long prev)
+        bool TrySplit(ReadOnlySpan<char> span, long expect)
         {
             if (span.IsEmpty)
                 return true;
 
             for (var i = 1; i <= span.Length; i++)
             {
-                if (!long.TryParse(span[..i], out var curr))
+                if (!long.TryParse(span[..i], out var curr) || curr > expect)
                     return false;
 
-                switch (prev - curr)
-                {
-                    case   1: if (TrySplit(span[i..], curr)) return true;
-                            else continue;
-                    case < 1: return false;
-                    case > 1: continue;
-                }
+                if (curr == expect && TrySplit(span[i..], curr - 1))
+                    return true;
             }
 
             return false;
