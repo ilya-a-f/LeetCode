@@ -6,29 +6,29 @@ public class Solution
 
         for (var i = 1; i < s.Length; i++)
         {
-            if (!long.TryParse(span[..i], out var value))
+            if (!long.TryParse(span[..i], out var first))
                 return false;
 
-            if (TrySplit(span[i..], value))
+            if (TrySplit(span[i..], first))
                 return true;
         }
 
         return false;
 
-        bool TrySplit(ReadOnlySpan<char> span, long value)
+        bool TrySplit(ReadOnlySpan<char> span, long prev)
         {
             if (span.IsEmpty)
                 return true;
             
             for (var i = 1; i <= span.Length; i++)
             {
-                if (!long.TryParse(span[..i], out var next))
+                if (!long.TryParse(span[..i], out var curr))
                     return false;
 
-                if (next >= value)
+                if (curr >= prev)
                     return false;
 
-                if (next == value - 1 && TrySplit(span[i..], next))
+                if (curr == prev - 1 && TrySplit(span[i..], curr))
                     return true;
             }
 
