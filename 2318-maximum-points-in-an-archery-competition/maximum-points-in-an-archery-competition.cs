@@ -16,8 +16,8 @@ public class Solution
                 if (maxBobPoints < bobPoints)
                 {
                     maxBobPoints = bobPoints;
+                    current[0] = bobArrows;
                     current.CopyTo(result);
-                    result[0] += bobArrows;
                 }
 
                 return;
