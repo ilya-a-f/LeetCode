@@ -4,7 +4,7 @@ public class Solution
     {
         var span = s.AsSpan();
 
-        for (var i = 1; i < s.Length; i++)
+        for (var i = 1; i < span.Length; i++)
         {
             if (!long.TryParse(span[..i], out var first))
                 return false;
