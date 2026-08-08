@@ -22,11 +22,16 @@ public class Solution
 
             for (var i = 1; i <= span.Length; i++)
             {
-                if (!long.TryParse(span[..i], out var curr) || curr >= prev)
+                if (!long.TryParse(span[..i], out var curr))
                     return false;
 
-                if (curr == prev - 1 && TrySplit(span[i..], curr))
-                    return true;
+                switch (prev - curr)
+                {
+                    case   1: if (TrySplit(span[i..], curr)) return true;
+                            else continue;
+                    case < 1: return false;
+                    case > 1: continue;
+                }
             }
 
             return false;
