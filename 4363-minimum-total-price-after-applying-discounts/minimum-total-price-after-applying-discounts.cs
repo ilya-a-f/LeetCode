@@ -7,10 +7,8 @@ public class Solution
         var n = discounts.Length;
         var min = Math.Min(m, n);
 
-        Array.Sort(prices);
-        Array.Reverse(prices);
-        Array.Sort(discounts);
-        Array.Reverse(discounts);
+        Array.Sort(prices, (a, b) => b - a);
+        Array.Sort(discounts, (a, b) => b - a);
 
         for (var i = 0; i < min; i++)
         {
