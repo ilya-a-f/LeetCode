@@ -7,7 +7,7 @@ public class Solution
         var (minRow, minCol) = (int.MaxValue, int.MaxValue);
         var (maxRow, maxCol) = (int.MinValue, int.MinValue);
 
-        for (var side = buckets.Length - 1; side >= 0; side--)
+        for (var side = buckets.Length - 1; side > 0; side--)
         {
             if (buckets[side] == null)
                 continue;
