@@ -20,9 +20,9 @@ public class Solution
 
             for (var x = 1; x <= canTake; x++)
             {
-                m = Math.Max(m, x);
+                var nextM = Math.Max(m, x);
                 curAlice += piles[pile + x - 1];
-                var (restBob, restAlice) = MaxStones(pile + x, m);
+                var (restBob, restAlice) = MaxStones(pile + x, nextM);
 
                 if (maxAlice < curAlice + restAlice)
                 {
