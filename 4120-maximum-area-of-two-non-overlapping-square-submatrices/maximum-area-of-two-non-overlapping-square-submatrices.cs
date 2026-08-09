@@ -24,16 +24,19 @@ public class Solution
             if (mat[row][col] == 0)
                 continue;
 
+            // maximal square dp
             var side = DP(row - 1, col - 1);
             side = Math.Min(side, DP(row, col - 1));
             side = Math.Min(side, DP(row - 1, col));
             dp[row, col] = side += 1;
 
+            // boundaries of 'side' size squares
             minRow[side] = Math.Min(row, minRow[side]);
             maxRow[side] = Math.Max(row, maxRow[side]);
             minCol[side] = Math.Min(col, minCol[side]);
             maxCol[side] = Math.Max(col, maxCol[side]);
 
+            // non-overlapping check
             if (minRow[side] + side <= maxRow[side] ||
                 minCol[side] + side <= maxCol[side])
                 result = Math.Max(result, side * side);
