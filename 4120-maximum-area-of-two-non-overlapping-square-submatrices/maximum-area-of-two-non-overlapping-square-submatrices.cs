@@ -5,8 +5,8 @@ public class Solution
         var result = 0;
         var m = mat.Length;
         var n = mat[0].Length;
-        var maxSide = Math.Min(m, n);
         var dp = new int[m, n];
+        var maxSide = Math.Min(m, n);
 
         var minRow = new int[maxSide + 1];
         var maxRow = new int[maxSide + 1];
@@ -29,10 +29,10 @@ public class Solution
             side = Math.Min(side, DP(row - 1, col));
             dp[row, col] = side += 1;
 
-            minRow[side] = Math.Min(minRow[side], row);
-            maxRow[side] = Math.Max(maxRow[side], row);
-            minCol[side] = Math.Min(minCol[side], col);
-            maxCol[side] = Math.Max(maxCol[side], col);
+            minRow[side] = Math.Min(row, minRow[side]);
+            maxRow[side] = Math.Max(row, maxRow[side]);
+            minCol[side] = Math.Min(col, minCol[side]);
+            maxCol[side] = Math.Max(col, maxCol[side]);
 
             if (minRow[side] + side <= maxRow[side] ||
                 minCol[side] + side <= maxCol[side])
