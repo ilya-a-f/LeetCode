@@ -5,7 +5,6 @@ public class Solution
         var result = 0;
         var m = mat.Length;
         var n = mat[0].Length;
-        var dp = new int[m, n];
         var maxSide = Math.Min(m, n);
 
         var minRow = new int[maxSide + 1];
@@ -25,10 +24,10 @@ public class Solution
                 continue;
 
             // maximal square dp
-            var side = DP(row - 1, col - 1);
-            side = Math.Min(side, DP(row, col - 1));
-            side = Math.Min(side, DP(row - 1, col));
-            dp[row, col] = side += 1;
+            var side = Get(row - 1, col - 1);
+            side = Math.Min(side, Get(row, col - 1));
+            side = Math.Min(side, Get(row - 1, col));
+            mat[row][col] = side += 1;
 
             // boundaries of 'side' size squares
             minRow[side] = Math.Min(row, minRow[side]);
@@ -44,9 +43,9 @@ public class Solution
 
         return result;
 
-        int DP(int row, int col) =>
+        int Get(int row, int col) =>
             row >= 0 && row < m &&
             col >= 0 && col < n ?
-            dp[row, col] : 0;
+            mat[row][col] : 0;
     }
 }
