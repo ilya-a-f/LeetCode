@@ -2,8 +2,8 @@ public class Solution
 {
     public long WeightedSum(int[] parent, int[] nums)
     {
-        var result = 0L;
         var height = 0;
+        var result = 0L;
         var depths = new int[nums.Length];
 
         for (var i = 0; i < nums.Length; i++)
@@ -26,7 +26,6 @@ public class Solution
             }
 
             return depths[node];
-
         }
     }
 }
