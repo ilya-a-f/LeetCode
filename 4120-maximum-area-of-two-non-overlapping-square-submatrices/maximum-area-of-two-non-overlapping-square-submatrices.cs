@@ -32,7 +32,7 @@ public class Solution
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            if (dp[row][col] < side)
+            if (dp[row][col] != side)
                 continue;
 
             minRow = Math.Min(row, minRow);
