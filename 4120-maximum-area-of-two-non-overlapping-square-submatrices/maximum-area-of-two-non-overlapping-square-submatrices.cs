@@ -21,7 +21,7 @@ public class Solution
         return right * right;
     }
 
-    static bool IsPossible(int[][] dp, int side)
+    bool IsPossible(int[][] dp, int side)
     {
         var m = dp.Length;
         var n = dp[0].Length;
@@ -48,7 +48,7 @@ public class Solution
         return false;
     }
 
-    static int[][] BuildMaxSquareDP(int[][] mat)
+    int[][] BuildMaxSquareDP(int[][] mat)
     {
         var m = mat.Length;
         var n = mat[0].Length;
