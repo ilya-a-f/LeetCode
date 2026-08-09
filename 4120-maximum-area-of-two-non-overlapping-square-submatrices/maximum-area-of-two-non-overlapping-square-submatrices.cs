@@ -2,86 +2,48 @@ public class Solution
 {
     public int MaxArea(int[][] mat)
     {
+        var result = 0;
         var m = mat.Length;
         var n = mat[0].Length;
         var maxSide = Math.Min(m, n);
-        var dp = BuildMaxSquareDP(mat);
+        var dp = new int[m, n];
 
-        // Track bounding box per dp value — avoids repeated full scans in binary search
-        var minRowByDp = new int[maxSide + 1];
-        var maxRowByDp = new int[maxSide + 1];
-        var minColByDp = new int[maxSide + 1];
-        var maxColByDp = new int[maxSide + 1];
-        var hasCell = new bool[maxSide + 1];
+        var minRow = new int[maxSide + 1];
+        var maxRow = new int[maxSide + 1];
+        var minCol = new int[maxSide + 1];
+        var maxCol = new int[maxSide + 1];
 
-        Array.Fill(minRowByDp, int.MaxValue);
-        Array.Fill(minColByDp, int.MaxValue);
-        Array.Fill(maxRowByDp, int.MinValue);
-        Array.Fill(maxColByDp, int.MinValue);
+        Array.Fill(minRow, int.MaxValue);
+        Array.Fill(minCol, int.MaxValue);
+        Array.Fill(maxRow, int.MinValue);
+        Array.Fill(maxCol, int.MinValue);
 
-        // Single pass: record min/max row/col for each dp value
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            var v = dp[row][col];
-            if (v == 0) continue;
-            hasCell[v] = true;
-            minRowByDp[v] = Math.Min(minRowByDp[v], row);
-            maxRowByDp[v] = Math.Max(maxRowByDp[v], row);
-            minColByDp[v] = Math.Min(minColByDp[v], col);
-            maxColByDp[v] = Math.Max(maxColByDp[v], col);
+            if (mat[row][col] == 0)
+                continue;
+
+            var side = DP(row - 1, col - 1);
+            side = Math.Min(side, DP(row, col - 1));
+            side = Math.Min(side, DP(row - 1, col));
+            dp[row, col] = side += 1;
+
+            minRow[side] = Math.Min(minRow[side], row);
+            maxRow[side] = Math.Max(maxRow[side], row);
+            minCol[side] = Math.Min(minCol[side], col);
+            maxCol[side] = Math.Max(maxCol[side], col);
+
+            if (minRow[side] + side <= maxRow[side] ||
+                minCol[side] + side <= maxCol[side])
+                result = Math.Max(result, side * side);
         }
 
-        // Accumulate bounding box from largest side downward — replaces binary search
-        var (minRow, minCol) = (int.MaxValue, int.MaxValue);
-        var (maxRow, maxCol) = (int.MinValue, int.MinValue);
-
-        for (var side = maxSide; side >= 1; side--)
-        {
-            if (hasCell[side])
-            {
-                minRow = Math.Min(minRow, minRowByDp[side]);
-                maxRow = Math.Max(maxRow, maxRowByDp[side]);
-                minCol = Math.Min(minCol, minColByDp[side]);
-                maxCol = Math.Max(maxCol, maxColByDp[side]);
-            }
-
-            if (minRow == int.MaxValue) continue;
-
-            // Bounding box spans enough in one dimension for two non-overlapping squares
-            if (minRow + side <= maxRow || minCol + side <= maxCol)
-                return side * side;
-        }
-
-        return 0;
-    }
-
-    int[][] BuildMaxSquareDP(int[][] mat)
-    {
-        var m = mat.Length;
-        var n = mat[0].Length;
-        var dp = new int[m][];
-
-        for (var row = 0; row < m; row++)
-        {
-            dp[row] = new int[n]; // Allocate once per row, not per cell
-            for (var col = 0; col < n; col++)
-            {
-                if (mat[row][col] != 1)
-                    continue;
-
-                var side = DP(row - 1, col - 1);
-                side = Math.Min(side, DP(row, col - 1));
-                side = Math.Min(side, DP(row - 1, col));
-                dp[row][col] = side + 1;
-            }
-        }
-
-        return dp;
+        return result;
 
         int DP(int row, int col) =>
             row >= 0 && row < m &&
             col >= 0 && col < n ?
-            dp[row][col] : 0;
+            dp[row, col] : 0;
     }
 }
