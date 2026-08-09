@@ -6,7 +6,7 @@ public class Solution
         var m = mat.Length;
         var n = mat[0].Length;
         var right = Math.Min(m, n);
-        var dp = BuildMaxLengthDP(mat);
+        var dp = BuildMaxSideDP(mat);
 
         while (left <= right)
         {
@@ -45,7 +45,7 @@ public class Solution
         }
     }
 
-    static int[,] BuildMaxLengthDP(int[][] mat)
+    static int[,] BuildMaxSideDP(int[][] mat)
     {
         var m = mat.Length;
         var n = mat[0].Length;
@@ -56,10 +56,10 @@ public class Solution
         {
             if (mat[row][col] == 1)
             {
-                var min = DP(row - 1, col - 1);
-                min = Math.Min(min, DP(row, col - 1));
-                min = Math.Min(min, DP(row - 1, col));
-                dp[row, col] = min + 1;
+                var side = DP(row - 1, col - 1);
+                side = Math.Min(side, DP(row, col - 1));
+                side = Math.Min(side, DP(row - 1, col));
+                dp[row, col] = side + 1;
             }
         }
 
