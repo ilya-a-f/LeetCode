@@ -10,7 +10,7 @@ public class Solution
         while (queue.TryDequeue(out var curr))
         {
             result -= 1L * nums[curr.Node] * curr.Depth;
-            maxDepth = Math.Max(curr.Depth, maxDepth);
+            maxDepth = Math.Max(maxDepth, curr.Depth);
             totalSum += nums[curr.Node];
 
             foreach (var child in children[curr.Node])
@@ -27,10 +27,15 @@ public class Solution
         var arr = new List<int>[n];
 
         for (var i = 0; i < n; i++)
-            arr[i] = new();
-
-        for (var i = 1; i < n; i++)
-            arr[parent[i]].Add(i);
+        {
+            var p = parent[i];
+            arr[i] ??= new();
+            if (p != -1)
+            {
+                arr[p] ??= new();
+                arr[p].Add(i);
+            }
+        }
 
         return arr;
     }
