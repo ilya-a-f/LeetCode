@@ -40,8 +40,8 @@ public class Solution
             maxRow = Math.Max(row, maxRow);
             maxCol = Math.Max(col, maxCol);
 
-            if (maxRow - minRow >= side ||
-                maxCol - minCol >= side)
+            if (minRow <= maxRow - side ||
+                minCol <= maxCol - side)
                 return true;
         }
 
