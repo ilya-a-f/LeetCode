@@ -2,41 +2,35 @@ public class Solution
 {
     public long WeightedSum(int[] parent, int[] nums)
     {
-        var result = 0L;
-        var maxDepth = 0;
-        var sum = 0L;
-        var children = BuildAdjacencyArr(parent);
-        var stack = new Stack<(int Node, int Depth)>();
-        stack.Push((0, 0));
+        var (result, maxDepth, totalSum) = (0L, 0L, 0L);
+        var queue = new Queue<(int Node, int Depth)>();
+        var children = BuildChildrenArr(parent);
+        queue.Enqueue((0, 0));
 
-        while (stack.Count > 0)
+        while (queue.TryDequeue(out var curr))
         {
-            var (node, depth) = stack.Pop();
-            sum += nums[node];
-            result -= 1L * nums[node] * depth;
-            maxDepth = Math.Max(depth, maxDepth);
+            result -= 1L * nums[curr.Node] * curr.Depth;
+            maxDepth = Math.Max(curr.Depth, maxDepth);
+            totalSum += nums[curr.Node];
 
-            foreach (var child in children[node])
-                stack.Push((child, depth + 1));
+            foreach (var child in children[curr.Node])
+                queue.Enqueue((child, curr.Depth + 1));
         }
 
-        result += (maxDepth + 1) * sum;
+        result += (maxDepth + 1) * totalSum;
         return result;
     }
 
-    List<int>[] BuildAdjacencyArr(int[] parent)
+    List<int>[] BuildChildrenArr(int[] parent)
     {
         var n = parent.Length;
         var arr = new List<int>[n];
 
         for (var i = 0; i < n; i++)
-            arr[i] = new List<int>();
-        
-        for (var i = 0; i < n; i++)
-        {
-            if (parent[i] != -1)
-                arr[parent[i]].Add(i);
-        }
+            arr[i] = new();
+
+        for (var i = 1; i < n; i++)
+            arr[parent[i]].Add(i);
 
         return arr;
     }
