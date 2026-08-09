@@ -59,7 +59,7 @@ public class Solution
         {
             dp[row] ??= new int[n];
 
-            if (mat[row][col] == 0)
+            if (mat[row][col] != 1)
                 continue;
 
             var side = DP(row - 1, col - 1);
