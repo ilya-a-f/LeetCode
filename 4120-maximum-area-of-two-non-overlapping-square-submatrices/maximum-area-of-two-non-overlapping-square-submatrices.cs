@@ -13,8 +13,8 @@ public class Solution
         Span<int> maxCol = stackalloc int[maxSide + 1];
 
         minRow.Fill(int.MaxValue);
-        minCol.Fill(int.MaxValue);
         maxRow.Fill(int.MinValue);
+        minCol.Fill(int.MaxValue);
         maxCol.Fill(int.MinValue);
 
         for (var row = 0; row < m; row++)
