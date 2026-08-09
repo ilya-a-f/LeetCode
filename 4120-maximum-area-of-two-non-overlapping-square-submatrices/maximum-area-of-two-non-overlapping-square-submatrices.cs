@@ -7,15 +7,15 @@ public class Solution
         var n = mat[0].Length;
         var maxSide = Math.Min(m, n);
 
-        var minRow = new int[maxSide + 1];
-        var maxRow = new int[maxSide + 1];
-        var minCol = new int[maxSide + 1];
-        var maxCol = new int[maxSide + 1];
+        Span<int> minRow = stackalloc int[maxSide + 1];
+        Span<int> maxRow = stackalloc int[maxSide + 1];
+        Span<int> minCol = stackalloc int[maxSide + 1];
+        Span<int> maxCol = stackalloc int[maxSide + 1];
 
-        Array.Fill(minRow, int.MaxValue);
-        Array.Fill(minCol, int.MaxValue);
-        Array.Fill(maxRow, int.MinValue);
-        Array.Fill(maxCol, int.MinValue);
+        minRow.Fill(int.MaxValue);
+        minCol.Fill(int.MaxValue);
+        maxRow.Fill(int.MinValue);
+        maxCol.Fill(int.MinValue);
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
