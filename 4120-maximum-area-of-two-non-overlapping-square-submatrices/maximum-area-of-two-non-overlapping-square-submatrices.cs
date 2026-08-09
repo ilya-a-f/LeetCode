@@ -2,7 +2,7 @@ public class Solution
 {
     public int MaxArea(int[][] mat)
     {
-        var left = 1;
+        var left = 0;
         var m = mat.Length;
         var n = mat[0].Length;
         var right = Math.Min(m, n);
