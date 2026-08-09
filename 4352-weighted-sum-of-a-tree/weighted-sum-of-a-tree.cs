@@ -2,36 +2,31 @@ public class Solution
 {
     public long WeightedSum(int[] parent, int[] nums)
     {
-        var (result, maxDepth, totalSum) = (0L, 0L, 0L);
-        var queue = new Queue<(int Node, int Depth)>();
-        var children = BuildChildrenArr(parent);
-        queue.Enqueue((0, 0));
+        var result = 0L;
+        var height = 0;
+        var depths = new int[nums.Length];
 
-        while (queue.TryDequeue(out var curr))
-        {
-            result -= 1L * nums[curr.Node] * curr.Depth;
-            maxDepth = Math.Max(maxDepth, curr.Depth);
-            totalSum += nums[curr.Node];
+        for (var i = 0; i < nums.Length; i++)
+            height = Math.Max(GetDepth(i), height);    
 
-            foreach (var child in children[curr.Node])
-                queue.Enqueue((child, curr.Depth + 1));
-        }
-
-        result += (maxDepth + 1) * totalSum;
+        for (var i = 0; i < nums.Length; i++)
+            result += 1L * nums[i] * (height - depths[i] + 1);
+        
         return result;
-    }
 
-    List<int>[] BuildChildrenArr(int[] parent)
-    {
-        var n = parent.Length;
-        var arr = new List<int>[n];
+        int GetDepth(int node)
+        {
+            if (node == -1)
+                return 0;
 
-        for (var i = 0; i < n; i++)
-            arr[i] = new();
+            if (depths[node] == 0)
+            {
+                var p = parent[node];
+                depths[node] = GetDepth(p) + 1;
+            }
 
-        for (var i = 1; i < n; i++)
-            arr[parent[i]].Add(i);
+            return depths[node];
 
-        return arr;
+        }
     }
 }
