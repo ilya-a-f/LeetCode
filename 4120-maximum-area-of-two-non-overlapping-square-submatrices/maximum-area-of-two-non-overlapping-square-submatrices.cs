@@ -25,36 +25,23 @@ public class Solution
         }
 
         var (minRow, minCol) = (int.MaxValue, int.MaxValue);
-        var (maxRowValue, maxColValue) = (int.MinValue, int.MinValue);
-        var hasEligible = false;
+        var (maxRow, maxCol) = (int.MinValue, int.MinValue);
 
-        // Sweep side lengths from largest to smallest in a single O(1)-amortized pass,
-        // replacing the O(log(min(m,n))) repeated full-grid scans of the binary search.
         for (var side = maxSide; side >= 1; side--)
         {
-            if (buckets[side] != null)
+            if (buckets[side] == null)
+                continue;
+            
+            foreach (var (row, col) in buckets[side])
             {
-                foreach (var (row, col) in buckets[side])
-                {
-                    // Cells that qualify for "side" also qualify for every smaller side,
-                    // so they are added once and kept for all subsequent iterations.
-                    minRow = Math.Min(minRow, row - side);
-                    minCol = Math.Min(minCol, col - side);
-                    maxRowValue = Math.Max(maxRowValue, row);
-                    maxColValue = Math.Max(maxColValue, col);
-                    hasEligible = true;
-                }
+                minRow = Math.Min(minRow, row - side);
+                minCol = Math.Min(minCol, col - side);
+                maxRow = Math.Max(maxRow, row);
+                maxCol = Math.Max(maxCol, col);
             }
 
-            if (!hasEligible)
-                continue;
-
-            // maxRow/maxCol only depend on "side" as a constant offset, so they can be
-            // derived in O(1) instead of recomputing "row - side" for every cell.
-            var maxRow = maxRowValue - side;
-            var maxCol = maxColValue - side;
-
-            if (maxRow - minRow >= side || maxCol - minCol >= side)
+            if (maxRow - side - minRow >= side ||
+                maxCol - side - minCol >= side)
                 return side * side; // first (largest) satisfying side found is the answer
         }
 
