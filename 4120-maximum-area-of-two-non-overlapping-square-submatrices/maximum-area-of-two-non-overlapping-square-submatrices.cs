@@ -24,9 +24,9 @@ public class Solution
                 continue;
 
             // maximal square dp
-            var side = mat.Get(row - 1, col - 1);
-            side = Math.Min(side, mat.Get(row, col - 1));
-            side = Math.Min(side, mat.Get(row - 1, col));
+            var side = Get(row - 1, col - 1);
+            side = Math.Min(side, Get(row, col - 1));
+            side = Math.Min(side, Get(row - 1, col));
             mat[row][col] = side += 1;
 
             // boundaries of 'side' size squares
@@ -42,13 +42,10 @@ public class Solution
         }
 
         return result;
-    }
-}
 
-public static class Extensions
-{
-    public static int Get(this int[][] mat, int row, int col) =>
-        col >= 0 && col < mat[0].Length &&
-        row >= 0 && row < mat.Length ?
-        mat[row][col] : 0;
+        int Get(int row, int col) =>
+            row >= 0 && row < m &&
+            col >= 0 && col < n ?
+            mat[row][col] : 0;
+    }
 }
