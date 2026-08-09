@@ -35,10 +35,10 @@ public class Solution
             if (dp[row][col] < side)
                 continue;
 
-            minRow = Math.Min(minRow, row - dp[row][col]);
-            minCol = Math.Min(minCol, col - dp[row][col]);
-            maxRow = Math.Max(maxRow, row - side);
-            maxCol = Math.Max(maxCol, col - side);
+            minRow = Math.Min(minRow, row);
+            minCol = Math.Min(minCol, col);
+            maxRow = Math.Max(maxRow, row);
+            maxCol = Math.Max(maxCol, col);
 
             if (maxRow - minRow >= side ||
                 maxCol - minCol >= side)
