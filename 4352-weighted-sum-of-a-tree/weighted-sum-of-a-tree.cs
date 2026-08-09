@@ -27,15 +27,10 @@ public class Solution
         var arr = new List<int>[n];
 
         for (var i = 0; i < n; i++)
-        {
-            var p = parent[i];
-            arr[i] ??= new();
-            if (p != -1)
-            {
-                arr[p] ??= new();
-                arr[p].Add(i);
-            }
-        }
+            arr[i] = new();
+
+        for (var i = 1; i < n; i++)
+            arr[parent[i]].Add(i);
 
         return arr;
     }
