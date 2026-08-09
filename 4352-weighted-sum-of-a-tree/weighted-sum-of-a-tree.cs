@@ -4,14 +4,15 @@ public class Solution
     {
         var height = 0;
         var result = 0L;
-        var depths = new int[nums.Length];
+        var n = nums.Length;
+        var depths = new int[n];
 
-        for (var i = 0; i < nums.Length; i++)
-            height = Math.Max(GetDepth(i), height);    
+        for (var i = 0; i < n; i++)
+            height = Math.Max(height, GetDepth(i));
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < n; i++)
             result += 1L * nums[i] * (height - depths[i] + 1);
-        
+
         return result;
 
         int GetDepth(int node)
