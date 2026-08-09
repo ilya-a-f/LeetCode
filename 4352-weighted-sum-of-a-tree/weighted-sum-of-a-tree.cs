@@ -4,9 +4,8 @@ public class Solution
     {
         var result = 0L;
         var maxDepth = 0;
-        var n = parent.Length;
         var sum = 0L;
-        var children = parent.Index().ToLookup(a => a.Item, a => a.Index);
+        var children = BuildAdjacencyArr(parent);
         var stack = new Stack<(int Node, int Depth)>();
         stack.Push((0, 0));
 
@@ -23,5 +22,22 @@ public class Solution
 
         result += (maxDepth + 1) * sum;
         return result;
+    }
+
+    List<int>[] BuildAdjacencyArr(int[] parent)
+    {
+        var n = parent.Length;
+        var arr = new List<int>[n];
+
+        for (var i = 0; i < n; i++)
+            arr[i] = new List<int>();
+        
+        for (var i = 0; i < n; i++)
+        {
+            if (parent[i] != -1)
+                arr[parent[i]].Add(i);
+        }
+
+        return arr;
     }
 }
