@@ -10,12 +10,12 @@ public class Solution
 
         while (left <= right)
         {
-            var mid = left + (right - left) / 2;
+            var mid = (left + right) / 2;
 
-            if (IsPossible(dp, mid))
-                left = mid + 1;
-            else
+            if (!IsPossible(dp, mid))
                 right = mid - 1;
+            else
+                left = mid + 1;
         }
 
         return right * right;
@@ -40,8 +40,8 @@ public class Solution
             maxRow = Math.Max(row, maxRow);
             maxCol = Math.Max(col, maxCol);
 
-            if (minRow <= maxRow - side ||
-                minCol <= maxCol - side)
+            if (minRow + side <= maxRow ||
+                minCol + side <= maxCol)
                 return true;
         }
 
