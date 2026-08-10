@@ -1,10 +1,10 @@
 public class Solution
 {
-    static BitArray result = InitResult(maxN: 100_000);
+    static BitArray results = InitResults(maxN: 100_000);
 
-    public bool WinnerSquareGame(int n) => result[n];
+    public bool WinnerSquareGame(int n) => results[n];
 
-    public static BitArray InitResult(int maxN)
+    public static BitArray InitResults(int maxN)
     {
         var arr = new BitArray(maxN + 1);
 
