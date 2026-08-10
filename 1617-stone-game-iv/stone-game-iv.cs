@@ -1,36 +1,19 @@
 public class Solution
 {
-    static List<int> Squares = new();
-
-    static Solution()
-    {
-        for (var i = 1; i * i <= 100_000; i++)
-            Squares.Add(i * i);
-    }
-
     public bool WinnerSquareGame(int n)
     {
-        var cache = new Dictionary<int, bool>();
-        return CanWin(n);
+        var dp = new bool[n + 1];
 
-        bool CanWin(int n)
+        for (var i = 1; i <= n; i++)
+        for (var j = 1; i - j * j >= 0; j++)
         {
-            if (n == 0)
-                return false;
-
-            if (cache.TryGetValue(n, out var result))
-                return result;
-
-            foreach (var square in Squares)
+            if (dp[i - j * j] == false)
             {
-                if (square > n)
-                    break;
-
-                if (!CanWin(n - square))
-                    return cache[n] = true;
+                dp[i] = true;
+                break;
             }
-
-            return cache[n] = false;
         }
+
+        return dp[n];
     }
 }
