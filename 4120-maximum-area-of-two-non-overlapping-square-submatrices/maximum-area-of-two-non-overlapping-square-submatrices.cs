@@ -2,7 +2,7 @@ public class Solution
 {
     public int MaxArea(int[][] mat)
     {
-        var result = 0;
+        var area = 0;
         var m = mat.Length;
         var n = mat[0].Length;
         var maxSide = Math.Min(m, n);
@@ -29,19 +29,19 @@ public class Solution
             side = Math.Min(side, Get(row - 1, col));
             mat[row][col] = side += 1;
 
-            // boundaries of 'side' size squares
+            // boundaries of 'side'-sized squares
             minRow[side] = Math.Min(row, minRow[side]);
             maxRow[side] = Math.Max(row, maxRow[side]);
             minCol[side] = Math.Min(col, minCol[side]);
             maxCol[side] = Math.Max(col, maxCol[side]);
 
             // non-overlapping check
-            if (minRow[side] + side <= maxRow[side] ||
-                minCol[side] + side <= maxCol[side])
-                result = Math.Max(result, side * side);
+            if (maxRow[side] - minRow[side] >= side ||
+                maxCol[side] - minCol[side] >= side)
+                area = Math.Max(area, side * side);
         }
 
-        return result;
+        return area;
 
         int Get(int row, int col) =>
             row >= 0 && row < m &&
