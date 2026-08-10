@@ -5,7 +5,7 @@ public class Solution
         var dp = new bool[n + 1];
 
         for (var i = 1; i <= n; i++)
-        for (var j = 1; i - j * j >= 0; j++)
+        for (var j = 1; j * j <= i; j++)
         {
             if (dp[i - j * j] == false)
             {
