@@ -2,7 +2,13 @@ public class Solution
 {
     public int StoneGameII(int[] piles)
     {
-        var cache = new Dictionary<(int, int), int>();
+        var n = piles.Length;
+        var cache = new int[n, n + 1];
+
+        for (var i = 0; i < n; i++)
+        for (var j = 0; j <= n; j++)
+            cache[i, j] = int.MinValue;
+
         var balance = Balance(pile: 0, m: 1);
         return (piles.Sum() + balance) / 2;
 
@@ -11,8 +17,7 @@ public class Solution
             if (pile == piles.Length)
                 return 0;
 
-            var key = (pile, m);
-            var result = cache.GetValueOrDefault(key, int.MinValue);
+            var result = cache[pile, m];
             if (result != int.MinValue)
                 return result;
 
@@ -28,7 +33,7 @@ public class Solution
                 result = Math.Max(result, taken - balance);
             }
 
-            return cache[key] = result;
+            return cache[pile, m] = result;
         }
     }
 }
