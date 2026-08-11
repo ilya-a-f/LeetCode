@@ -3,25 +3,17 @@ public class Solution
     public bool StoneGame(int[] piles)
     {
         var n = piles.Length;
-        var cache = new int[n][];
+        var dp = new int[n];
+        dp[^1] = piles[^1];
 
         for (var left = n - 1; left >= 0; left--)
-        for (var right = left; right < n; right++)
+        for (var right = left + 1; right < n; right++)
         {
-            cache[left] ??= new int[n];
-
-            if (left != right)
-            {
-                var op1 = piles[left] - cache[left + 1][right];
-                var op2 = piles[right] - cache[left][right - 1];
-                cache[left][right] = Math.Max(op1, op2);
-            }
-            else
-            {
-                cache[left][right] = piles[left];
-            }
+            var op1 = piles[right] - dp[right - 1];
+            var op2 = piles[left] - dp[right];
+            dp[right] = Math.Max(op1, op2);
         }
 
-        return cache[0][^1] > 0;
+        return dp[^1] > 0;
     }
 }
