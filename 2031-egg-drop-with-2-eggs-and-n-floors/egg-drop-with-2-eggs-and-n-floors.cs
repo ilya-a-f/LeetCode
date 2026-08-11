@@ -8,9 +8,6 @@ public class Solution
 
         int EggDrop(int curr, int eggs)
         {
-            if (eggs == 1)
-                return curr;
-
             var res = cache[curr];
             if (res != int.MaxValue)
                 return res;
