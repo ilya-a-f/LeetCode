@@ -3,10 +3,11 @@ public class Solution
     public int TwoEggDrop(int n)
     {
         var minMoves = new int[n + 1];
-        minMoves.AsSpan(1..).Fill(n);
 
         for (var floor = 1; floor <= n; floor++)
         {
+            minMoves[floor] = int.MaxValue;
+
             for (var first = 1; first <= floor; first++)
             {
                 var movesIfSurvives = 1 + minMoves[floor - first];
