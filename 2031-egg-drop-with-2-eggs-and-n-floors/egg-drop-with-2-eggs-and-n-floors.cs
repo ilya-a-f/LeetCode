@@ -6,12 +6,10 @@ public class Solution
         Array.Fill(cache, int.MaxValue);
 
         for (var curr = 0; curr <= n; curr++)
+        for (var prev = 1; prev <= curr; prev++)
         {
-            for (var i = 1; i <= curr; i++)
-            {
-                var op = Math.Max(i, cache[curr - i] + 1);
-                cache[curr] = Math.Min(cache[curr], op);
-            }
+            var op = Math.Max(prev, cache[curr - prev] + 1);
+            cache[curr] = Math.Min(cache[curr], op);
         }
 
         return cache[n];
