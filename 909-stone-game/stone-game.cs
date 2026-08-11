@@ -6,22 +6,19 @@ public class Solution
         var cache = new int[n][];
 
         for (var left = n - 1; left >= 0; left--)
+        for (var right = left; right < n; right++)
         {
-            cache[left] = new int[n];
-            Array.Fill(cache[left], int.MinValue);
+            cache[left] ??= new int[n];
 
-            for (var right = left; right < n; right++)
+            if (left != right)
             {
-                if (left != right)
-                {
-                    var op1 = piles[left] - cache[left + 1][right];
-                    var op2 = piles[right] - cache[left][right - 1];
-                    cache[left][right] = Math.Max(op1, op2);
-                }
-                else
-                {
-                    cache[left][right] = piles[left];
-                }
+                var op1 = piles[left] - cache[left + 1][right];
+                var op2 = piles[right] - cache[left][right - 1];
+                cache[left][right] = Math.Max(op1, op2);
+            }
+            else
+            {
+                cache[left][right] = piles[left];
             }
         }
 
