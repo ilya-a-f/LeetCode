@@ -2,16 +2,17 @@ public class Solution
 {
     public int TwoEggDrop(int n)
     {
-        var cache = new int[n + 1];
-        Array.Fill(cache, int.MaxValue);
+        var dp = new int[n + 1];
+        Array.Fill(dp, int.MaxValue);
 
-        for (var curr = 0; curr <= n; curr++)
-        for (var prev = 1; prev <= curr; prev++)
+        for (var i = 0; i <= n; i++)
+        for (var j = 1; j <= i; j++)
         {
-            var op = Math.Max(prev, cache[curr - prev] + 1);
-            cache[curr] = Math.Min(cache[curr], op);
+            var prev = dp[i - j] + 1;
+            var op = Math.Max(j, prev);
+            dp[i] = Math.Min(dp[i], op);
         }
 
-        return cache[n];
+        return dp[n];
     }
 }
