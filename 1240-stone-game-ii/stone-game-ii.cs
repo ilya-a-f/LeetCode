@@ -12,20 +12,20 @@ public class Solution
                 return 0;
 
             var key = (pile, m);
-            if (cache.TryGetValue(key, out var result))
+            var result = cache.GetValueOrDefault(key, int.MinValue);
+            if (result != int.MinValue)
                 return result;
 
-            result = int.MinValue;
+            var taken = 0;
             var restPiles = piles.Length - pile;
             var canTake = Math.Min(2 * m, restPiles);
-            var (curAlice, maxAlice, maxBob) = (0, 0, 0);
 
             for (var x = 1; x <= canTake; x++)
             {
                 var nextM = Math.Max(m, x);
-                curAlice += piles[pile + x - 1];
+                taken += piles[pile + x - 1];
                 var balance = Balance(pile + x, nextM);
-                result = Math.Max(result, curAlice - balance);
+                result = Math.Max(result, taken - balance);
             }
 
             return cache[key] = result;
