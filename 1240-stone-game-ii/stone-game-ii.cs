@@ -2,18 +2,20 @@ public class Solution
 {
     public int StoneGameII(int[] piles)
     {
-        var cache = new Dictionary<(int, int), (int, int)>();
-        return MaxStones(pile: 0, m: 1).AliceStones;
+        var cache = new Dictionary<(int, int), int>();
+        var balance = Balance(pile: 0, m: 1);
+        return (piles.Sum() + balance) / 2;
 
-        (int AliceStones, int BobStones) MaxStones(int pile, int m)
+        int Balance(int pile, int m)
         {
             if (pile == piles.Length)
-                return (0, 0);
+                return 0;
 
             var key = (pile, m);
             if (cache.TryGetValue(key, out var result))
                 return result;
 
+            result = int.MinValue;
             var restPiles = piles.Length - pile;
             var canTake = Math.Min(2 * m, restPiles);
             var (curAlice, maxAlice, maxBob) = (0, 0, 0);
@@ -22,16 +24,11 @@ public class Solution
             {
                 var nextM = Math.Max(m, x);
                 curAlice += piles[pile + x - 1];
-                var (restBob, restAlice) = MaxStones(pile + x, nextM);
-
-                if (maxAlice < curAlice + restAlice)
-                {
-                    maxAlice = curAlice + restAlice;
-                    maxBob = restBob;
-                }
+                var balance = Balance(pile + x, nextM);
+                result = Math.Max(result, curAlice - balance);
             }
 
-            return cache[key] = (maxAlice, maxBob);
+            return cache[key] = result;
         }
     }
 }
