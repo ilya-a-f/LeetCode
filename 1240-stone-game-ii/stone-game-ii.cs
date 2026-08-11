@@ -18,8 +18,8 @@ public class Solution
                 {
                     var nextM = Math.Max(m, x);
                     taken += piles[pile + x - 1];
-                    var balance = dp[pile + x, nextM];
-                    dp[pile, m] = Math.Max(dp[pile, m], taken - balance);
+                    var current = taken - dp[pile + x, nextM];
+                    dp[pile, m] = Math.Max(dp[pile, m], current);
                 }
             }
         }
