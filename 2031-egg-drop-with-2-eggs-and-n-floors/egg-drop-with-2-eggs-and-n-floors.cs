@@ -7,9 +7,6 @@ public class Solution
 
         int EggDrop(int curr, int eggs)
         {
-            if (eggs == 0)
-                throw new Exception("invalid");
-
             if (eggs == 1)
                 return curr;
 
@@ -19,10 +16,8 @@ public class Solution
 
             for (var i = 1; i <= curr; i++)
             {
-                var op1 = 1 + EggDrop(i - 1, eggs - 1);
-                var op2 = 1 + EggDrop(curr - i, eggs);
-                var op = Math.Max(op1, op2);
-                res = Math.Min(res, op);
+                var op = EggDrop(curr - i, eggs) + 1;
+                res = Math.Min(res, Math.Max(i, op));
             }
 
             return cache[curr] = res;
