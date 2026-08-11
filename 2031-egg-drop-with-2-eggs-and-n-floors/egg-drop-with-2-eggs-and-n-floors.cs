@@ -3,7 +3,7 @@ public class Solution
     public int TwoEggDrop(int n)
     {
         var minMoves = new int[n + 1];
-        minMoves.AsSpan(1..).Fill(1_000_000);
+        minMoves.AsSpan(1..).Fill(100_000);
 
         for (var floor = 1; floor <= n; floor++)
         for (var first = 1; first <= floor; first++)
