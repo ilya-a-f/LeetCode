@@ -9,7 +9,7 @@ public class Solution
         for (var floor = 1; floor <= n; floor++)
         for (var first = 1; first <= floor; first++)
         {
-            var movesIfSurvives = minMoves[floor - first] + 1;
+            var movesIfSurvives = 1 + minMoves[floor - first];
             var movesWorstCase = Math.Max(movesIfSurvives, first);
             minMoves[floor] = Math.Min(minMoves[floor], movesWorstCase);
         }
