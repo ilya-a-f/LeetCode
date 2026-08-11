@@ -14,8 +14,8 @@ public class Solution
                 cache[i, j] = int.MinValue;
         }
 
-        var balance = Balance(pile: 0, m: 1);
-        return (piles.Sum() + balance) / 2;
+        Balance(pile: 0, m: 1);
+        return (piles.Sum() + cache[0, 1]) / 2;
 
         int Balance(int pile, int m)
         {
