@@ -22,6 +22,6 @@ public class Solution
             }
         }
 
-        return int.IsPositive(cache[0][^1]);
+        return cache[0][^1] > 0;
     }
 }
