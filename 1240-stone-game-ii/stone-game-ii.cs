@@ -3,20 +3,22 @@ public class Solution
     public int StoneGameII(int[] piles)
     {
         var n = piles.Length;
-        var cache = new int[n, n + 1];
+        var cache = new int[n + 1, n + 1];
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i <= n; i++)
         for (var j = 0; j <= n; j++)
-            cache[i, j] = int.MinValue;
+        {
+            if (i == n)
+                cache[i, j] = 0;
+            else
+                cache[i, j] = int.MinValue;
+        }
 
         var balance = Balance(pile: 0, m: 1);
         return (piles.Sum() + balance) / 2;
 
         int Balance(int pile, int m)
         {
-            if (pile == piles.Length)
-                return 0;
-
             var result = cache[pile, m];
             if (result != int.MinValue)
                 return result;
