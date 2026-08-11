@@ -2,8 +2,7 @@ public class Solution
 {
     public int TwoEggDrop(int n)
     {
-        var minMoves = new int[n + 1];
-        minMoves.AsSpan(1..).Fill(100_000);
+        var minMoves = Enumerable.Range(0, n + 1).ToArray();
 
         for (var floor = 1; floor <= n; floor++)
         for (var first = 1; first <= floor; first++)
