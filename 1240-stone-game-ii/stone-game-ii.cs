@@ -14,15 +14,9 @@ public class Solution
                 cache[i, j] = int.MinValue;
         }
 
-        Balance(pile: 0, m: 1);
-        return (piles.Sum() + cache[0, 1]) / 2;
-
-        int Balance(int pile, int m)
+        for (var pile = n - 1; pile >= 0; pile--)
+        for (var m = 1; m <= n; m++)
         {
-            var result = cache[pile, m];
-            if (result != int.MinValue)
-                return result;
-
             var taken = 0;
             var restPiles = piles.Length - pile;
             var canTake = Math.Min(2 * m, restPiles);
@@ -31,11 +25,11 @@ public class Solution
             {
                 var nextM = Math.Max(m, x);
                 taken += piles[pile + x - 1];
-                var balance = Balance(pile + x, nextM);
-                result = Math.Max(result, taken - balance);
+                var balance = cache[pile + x, nextM];
+                cache[pile, m] = Math.Max(cache[pile, m], taken - balance);
             }
-
-            return cache[pile, m] = result;
         }
+
+        return (piles.Sum() + cache[0, 1]) / 2;
     }
 }
