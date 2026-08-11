@@ -2,7 +2,8 @@ public class Solution
 {
     public int TwoEggDrop(int n)
     {
-        var cache = new Dictionary<int, int>();
+        var cache = new int[n + 1];
+        Array.Fill(cache, int.MaxValue);
         return EggDrop(n, eggs: 2);
 
         int EggDrop(int curr, int eggs)
@@ -10,7 +11,7 @@ public class Solution
             if (eggs == 1)
                 return curr;
 
-            var res = cache.GetValueOrDefault(curr, int.MaxValue);
+            var res = cache[curr];
             if (res != int.MaxValue)
                 return res;
 
