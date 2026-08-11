@@ -2,18 +2,18 @@ public class Solution
 {
     public int TwoEggDrop(int n)
     {
-        var dp = new int[n + 1];
-        Array.Fill(dp, int.MaxValue);
-        dp[0] = 0;
+        var minMoves = new int[n + 1];
+        Array.Fill(minMoves, int.MaxValue);
+        minMoves[0] = 0;
 
-        for (var i = 1; i <= n; i++)
-        for (var j = 1; j <= i; j++)
+        for (var floor = 1; floor <= n; floor++)
+        for (var first = 1; first <= floor; first++)
         {
-            var prev = dp[i - j] + 1;
-            var op = Math.Max(j, prev);
-            dp[i] = Math.Min(dp[i], op);
+            var movesIfSurvives = minMoves[floor - first] + 1;
+            var movesWorstCase = Math.Max(movesIfSurvives, first);
+            minMoves[floor] = Math.Min(minMoves[floor], movesWorstCase);
         }
 
-        return dp[n];
+        return minMoves[n];
     }
 }
