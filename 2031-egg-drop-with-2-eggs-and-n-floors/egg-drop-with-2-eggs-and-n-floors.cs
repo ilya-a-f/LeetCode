@@ -4,21 +4,16 @@ public class Solution
     {
         var cache = new int[n + 1];
         Array.Fill(cache, int.MaxValue);
-        return EggDrop(n, eggs: 2);
 
-        int EggDrop(int curr, int eggs)
+        for (var curr = 0; curr <= n; curr++)
         {
-            var res = cache[curr];
-            if (res != int.MaxValue)
-                return res;
-
             for (var i = 1; i <= curr; i++)
             {
-                var op = EggDrop(curr - i, eggs) + 1;
-                res = Math.Min(res, Math.Max(i, op));
+                var op = Math.Max(i, cache[curr - i] + 1);
+                cache[curr] = Math.Min(cache[curr], op);
             }
-
-            return cache[curr] = res;
         }
+
+        return cache[n];
     }
 }
