@@ -2,34 +2,30 @@ public class Solution
 {
     public bool StoneGame(int[] piles)
     {
-        var cache = InitCache(piles.Length);
-        var balance = Balance(0, piles.Length - 1);
-        return int.IsPositive(balance);
+        var n = piles.Length;
+        var cache = new int[n][];
 
-        int Balance(int left, int right)
+        for (var left = n - 1; left >= 0; left--)
+        for (var right = left; right < n; right++)
         {
-            if (cache[left][right] != int.MinValue)
-                return cache[left][right];
-
-            if (left == right)
-                return cache[left][right] = piles[left];
-
-            var op1 = -Balance(left + 1, right) + piles[left];
-            var op2 = -Balance(left, right - 1) + piles[right];
-            return cache[left][right] = Math.Max(op1, op2);
-        }
-
-        static int[][] InitCache(int n)
-        {
-            var cache = new int[n][];
-
-            for (var i = 0; i < n; i++)
+            if (cache[left] == null)
             {
-                cache[i] = new int[n];
-                Array.Fill(cache[i], int.MinValue);
+                cache[left] = new int[n];
+                Array.Fill(cache[left], int.MinValue);
             }
 
-            return cache;
+            if (left != right)
+            {
+                var op1 = piles[left] - cache[left + 1][right];
+                var op2 = piles[right] - cache[left][right - 1];
+                cache[left][right] = Math.Max(op1, op2);
+            }
+            else
+            {
+                cache[left][right] = piles[left];
+            }
         }
+
+        return int.IsPositive(cache[0][^1]);
     }
 }
