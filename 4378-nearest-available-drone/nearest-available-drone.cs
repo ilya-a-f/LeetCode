@@ -19,8 +19,8 @@ public class Solution
             if (distance <= range &&
                 distance < minDistance)
             {
-                resultIndex = i;
                 minDistance = distance;
+                resultIndex = i;
             }
         }
 
