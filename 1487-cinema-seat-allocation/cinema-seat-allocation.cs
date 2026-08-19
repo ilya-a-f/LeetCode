@@ -10,7 +10,7 @@ public class Solution
 
         foreach (var reservedSeat in reservedSeats)
         {
-            var row = reservedSeat[0] - 1;
+            var row = reservedSeat[0];
             var seat = reservedSeat[1];
             seats.TryAdd(row, 0);
             seats[row] |= 1 << seat;
