@@ -83,7 +83,7 @@ public class NumMatrix
             + block.Get(row - 1, col)
             + block.Get(row, col - 1)
             - block.Get(row, col);
-        
+
         for (var r = row; r <= block.RowEnd; r++)
         for (var c = col; c <= block.ColEnd; c++)
             matrix[r][c] += delta;
