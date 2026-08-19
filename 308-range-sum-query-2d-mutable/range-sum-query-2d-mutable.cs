@@ -41,11 +41,13 @@ public class NumMatrix
 
         for (var row = row1; row <= row2; row++)
         {
-            var i = row / mSqrt;
-            var blockRow = i * mSqrt;
+
 
             for (var col = col1; col <= col2; col++)
             {
+                var i = row / mSqrt;
+                var blockRow = i * mSqrt;
+
                 var j = col / nSqrt;
                 var blockCol = j * nSqrt;
 
