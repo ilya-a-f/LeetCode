@@ -13,14 +13,17 @@ public class NumMatrix
         this.colsPerBlock = (int)Math.Sqrt(n);
 
         for (var row = 0; row < m; row++)
-        for (var col = 0; col < n; col++)
         {
             var (rowStart, rowEnd) = RowBlock(row / rowsPerBlock);
-            var (colStart, colEnd) = ColBlock(col / colsPerBlock);
+        
+            for (var col = 0; col < n; col++)
+            {
+                var (colStart, colEnd) = ColBlock(col / colsPerBlock);
 
-            prefixSum[row][col] -= PrefixAt(rowStart, colStart, row - 1, col - 1);
-            prefixSum[row][col] += PrefixAt(rowStart, colStart, row - 1, col);
-            prefixSum[row][col] += PrefixAt(rowStart, colStart, row, col - 1);
+                prefixSum[row][col] -= PrefixAt(rowStart, colStart, row - 1, col - 1);
+                prefixSum[row][col] += PrefixAt(rowStart, colStart, row - 1, col);
+                prefixSum[row][col] += PrefixAt(rowStart, colStart, row, col - 1);
+            }
         }
     }
 
@@ -49,21 +52,23 @@ public class NumMatrix
         var bj2 = col2 / colsPerBlock;
 
         for (var bi = bi1; bi <= bi2; bi++)
-        for (var bj = bj1; bj <= bj2; bj++)
         {
             var (rowStart, rowEnd) = RowBlock(bi);
-            var (colStart, colEnd) = ColBlock(bj);
-
             var top = int.Clamp(row1, rowStart, rowEnd);
-            var left = int.Clamp(col1, colStart, colEnd);
-            var right = int.Clamp(col2, colStart, colEnd);
             var bottom = int.Clamp(row2, rowStart, rowEnd);
+        
+            for (var bj = bj1; bj <= bj2; bj++)
+            {
+                var (colStart, colEnd) = ColBlock(bj);
+                var left = int.Clamp(col1, colStart, colEnd);
+                var right = int.Clamp(col2, colStart, colEnd);
 
-            sum +=
-                + PrefixAt(rowStart, colStart, bottom, right)
-                - PrefixAt(rowStart, colStart, top - 1, right)
-                - PrefixAt(rowStart, colStart, bottom, left - 1)
-                + PrefixAt(rowStart, colStart, top - 1, left - 1);
+                sum +=
+                    + PrefixAt(rowStart, colStart, bottom, right)
+                    - PrefixAt(rowStart, colStart, top - 1, right)
+                    - PrefixAt(rowStart, colStart, bottom, left - 1)
+                    + PrefixAt(rowStart, colStart, top - 1, left - 1);
+            }
         }
 
         return sum;
