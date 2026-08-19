@@ -17,12 +17,12 @@ public class NumMatrix
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            var (rowStart, _) = RowBlock(row / mSqrt);
-            var (colStart, _) = ColBlock(col / nSqrt);
+            var (rowStart, rowEnd) = RowBlock(row / mSqrt);
+            var (colStart, colEnd) = ColBlock(col / nSqrt);
 
-            matrix[row][col] += Get(row - 1, col - 0, rowStart, colStart);
-            matrix[row][col] += Get(row - 0, col - 1, rowStart, colStart);
-            matrix[row][col] -= Get(row - 1, col - 1, rowStart, colStart);
+            matrix[row][col] -= Get(rowStart, colStart, row - 1, col - 1);
+            matrix[row][col] += Get(rowStart, colStart, row - 1, col);
+            matrix[row][col] += Get(rowStart, colStart, row, col - 1);
         }
     }
 
@@ -32,10 +32,10 @@ public class NumMatrix
         var (colStart, colEnd) = ColBlock(col / nSqrt);
 
         var delta = val
-            - Get(row - 1, col - 1, rowStart, colStart)
-            + Get(row - 1, col - 0, rowStart, colStart)
-            + Get(row, col - 1, rowStart, colStart)
-            - Get(row, col - 0, rowStart, colStart);
+            - Get(rowStart, colStart, row - 1, col - 1)
+            + Get(rowStart, colStart, row - 1, col)
+            + Get(rowStart, colStart, row, col - 1)
+            - Get(rowStart, colStart, row, col);
 
         for (var r = row; r <= rowEnd; r++)
         for (var c = col; c <= colEnd; c++)
@@ -62,16 +62,16 @@ public class NumMatrix
             var bottom = int.Clamp(row2, rowStart, rowEnd);
 
             result +=
-                + Get(bottom, right, rowStart, colStart)
-                - Get(top - 1, right, rowStart, colStart)
-                - Get(bottom, left - 1, rowStart, colStart)
-                + Get(top - 1, left - 1, rowStart, colStart);
+                + Get(rowStart, colStart, bottom, right)
+                - Get(rowStart, colStart, top - 1, right)
+                - Get(rowStart, colStart, bottom, left - 1)
+                + Get(rowStart, colStart, top - 1, left - 1);
         }
 
         return result;
     }
 
-    int Get(int row, int col, int rowStart, int colStart) =>
+    int Get(int rowStart, int colStart, int row, int col) =>
         row >= rowStart && col >= colStart ?
         matrix[row][col] : 0;
 
