@@ -38,34 +38,53 @@ public class NumMatrix
     public int SumRegion(int row1, int col1, int row2, int col2)
     {
         var sum = 0;
+        var row = row1;
 
-        for (var row = row1; row <= row2; row++)
+        while (row <= row2)
         {
-            var (i, iRem) = int.DivRem(row, mSqrt);
-            var blockRow = i * mSqrt;
+            var i = row / mSqrt;
+            var blockRowStart = i * mSqrt;
+            var blockRowEnd = Math.Min(m - 1, blockRowStart + mSqrt - 1);
 
-            for (var col = col1; col <= col2; col++)
+            if (blockRowStart >= row1 && blockRowEnd <= row2)
             {
-                var (j, jRem) = int.DivRem(col, nSqrt);
-                var blockCol = j * nSqrt;
+                // Whole row-block fits in [row1, row2]: scan column-blocks ONCE for all its rows.
+                var col = col1;
 
-                if (iRem == 0 && row + mSqrt < row2 &&
-                    jRem == 0 && col + nSqrt < col2)
+                while (col <= col2)
                 {
-                    sum += matrixSum[i][j];
-                    col += nSqrt - 1;
-                    continue;
+                    var j = col / nSqrt;
+                    var blockColStart = j * nSqrt;
+                    var blockColEnd = Math.Min(n - 1, blockColStart + nSqrt - 1);
+
+                    if (blockColStart >= col1 && blockColEnd <= col2)
+                    {
+                        // Full 2D block: O(1) lookup covers every row of the block at once.
+                        sum += matrixSum[i][j];
+                        col = blockColEnd + 1;
+                    }
+                    else
+                    {
+                        // Partial column range but full block height: sum this sub-rectangle
+                        // a single time (previously this repeated once per row in the block).
+                        var colEnd = Math.Min(col2, blockColEnd);
+                        for (var r = blockRowStart; r <= blockRowEnd; r++)
+                        for (var c = col; c <= colEnd; c++)
+                            sum += matrix[r][c];
+                        col = colEnd + 1;
+                    }
                 }
 
-                if (jRem == 0 &&
-                    blockRow >= row1 && blockRow + mSqrt < row2 &&
-                    blockCol >= col1 && blockCol + nSqrt < col2)
-                {
-                    col += nSqrt - 1;
-                    continue;
-                }
+                row = blockRowEnd + 1; // Skip the whole block in a single jump
+            }
+            else
+            {
+                // Boundary row-block only partially overlaps the query: its block sum would
+                // include out-of-range rows, so this single row must be summed cell by cell.
+                for (var col = col1; col <= col2; col++)
+                    sum += matrix[row][col];
 
-                sum += matrix[row][col];
+                row++;
             }
         }
 
