@@ -12,8 +12,9 @@ public class Solution
         {
             var row = reservedSeat[0];
             var seat = reservedSeat[1];
-            seats.TryAdd(row, 0);
-            seats[row] |= 1 << seat;
+
+            if (!seats.TryAdd(row, 1 << seat))
+                seats[row] |= 1 << seat;
         }
 
         var result = (n - seats.Count) * 2;
