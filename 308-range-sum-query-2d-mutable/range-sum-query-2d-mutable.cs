@@ -18,48 +18,12 @@ public class NumMatrix
         this.n = prefixSum[0].Length;
         this.rowsPerBlock = (int)Math.Sqrt(m);
         this.colsPerBlock = (int)Math.Sqrt(n);
-        this.rowBlocks = new Block[(int)Math.Ceiling(1.0 * m / rowsPerBlock)];
-        this.colBlocks = new Block[(int)Math.Ceiling(1.0 * n / colsPerBlock)];
+        this.rowBlocks = new Block[(int)Math.Ceiling(1d * m / rowsPerBlock)];
+        this.colBlocks = new Block[(int)Math.Ceiling(1d * n / colsPerBlock)];
 
         InitRowBlocks();
         InitColBlocks();
         InitPrefixSum();
-    }
-
-    void InitRowBlocks()
-    {
-        for (var bi = 0; bi < rowBlocks.Length; bi++)
-        {
-            var start = bi * rowsPerBlock;
-            var end = start + rowsPerBlock - 1;
-            var endClamped = Math.Min(end, m - 1);
-            rowBlocks[bi] = new (start, endClamped);
-        }
-    }
-
-    void InitColBlocks()
-    {
-        for (var bj = 0; bj < colBlocks.Length; bj++)
-        {
-            var start = bj * colsPerBlock;
-            var end = start + colsPerBlock - 1;
-            var endClamped = Math.Min(end, n - 1);
-            colBlocks[bj] = new (start, endClamped);
-        }
-    }
-
-    void InitPrefixSum()
-    {
-        for (var row = 0; row < m; row++)
-        for (var col = 0; col < n; col++)
-        {
-            var bi = row / rowsPerBlock;
-            var bj = col / colsPerBlock;
-
-            prefixSum[row][col] -= PrefixAt(bi, bj, row - 1, col - 1);
-            prefixSum[row][col] += PrefixAt(bi, bj, row - 1, col);
-            prefixSum[row][col] += PrefixAt(bi, bj, row, col - 1);
-        }
     }
 
     public void Update(int row, int col, int val)
@@ -103,6 +67,42 @@ public class NumMatrix
         }
 
         return sum;
+    }
+
+    void InitRowBlocks()
+    {
+        for (var bi = 0; bi < rowBlocks.Length; bi++)
+        {
+            var start = bi * rowsPerBlock;
+            var end = start + rowsPerBlock - 1;
+            var endClamped = Math.Min(end, m - 1);
+            rowBlocks[bi] = new (start, endClamped);
+        }
+    }
+
+    void InitColBlocks()
+    {
+        for (var bj = 0; bj < colBlocks.Length; bj++)
+        {
+            var start = bj * colsPerBlock;
+            var end = start + colsPerBlock - 1;
+            var endClamped = Math.Min(end, n - 1);
+            colBlocks[bj] = new (start, endClamped);
+        }
+    }
+
+    void InitPrefixSum()
+    {
+        for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
+        {
+            var bi = row / rowsPerBlock;
+            var bj = col / colsPerBlock;
+
+            prefixSum[row][col] -= PrefixAt(bi, bj, row - 1, col - 1);
+            prefixSum[row][col] += PrefixAt(bi, bj, row - 1, col);
+            prefixSum[row][col] += PrefixAt(bi, bj, row, col - 1);
+        }
     }
 
     int PrefixAt(int bi, int bj, int row, int col) =>
