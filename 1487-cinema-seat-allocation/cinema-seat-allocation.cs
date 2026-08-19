@@ -6,7 +6,6 @@ public class Solution
 
     public int MaxNumberOfFamilies(int n, int[][] reservedSeats)
     {
-        var result = 0;
         var seats = new Dictionary<int, int>();
 
         foreach (var reservedSeat in reservedSeats)
@@ -16,6 +15,8 @@ public class Solution
             seats.TryAdd(row, 0);
             seats[row] |= 1 << seat;
         }
+
+        var result = (n - seats.Count) * 2;
 
         foreach (var row in seats.Values)
         {
@@ -29,6 +30,6 @@ public class Solution
                 result += 1;
         }
 
-        return result + (n - seats.Count) * 2;
+        return result;
     }
 }
