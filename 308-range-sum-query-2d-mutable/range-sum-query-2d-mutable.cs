@@ -17,15 +17,12 @@ public class NumMatrix
         this.matrixSum = new int[mSum][];
 
         for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
         {
             var i = row / mSqrt;
+            var j = col / nSqrt;
             matrixSum[i] ??= new int[nSum];
-    
-            for (var col = 0; col < n; col++)
-            {            
-                var j = col / nSqrt;
-                matrixSum[i][j] += matrix[row][col];
-            }
+            matrixSum[i][j] += matrix[row][col];
         }
     }
 
