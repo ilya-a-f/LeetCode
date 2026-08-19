@@ -2,9 +2,9 @@ using static System.Runtime.InteropServices.CollectionsMarshal;
 
 public class Solution
 {
-    const int block1 = 1 << 2 | 1 << 3 | 1 << 4 | 1 << 5;
-    const int block2 = 1 << 4 | 1 << 5 | 1 << 6 | 1 << 7;
-    const int block3 = 1 << 6 | 1 << 7 | 1 << 8 | 1 << 9;
+    const int blockL = 1 << 2 | 1 << 3 | 1 << 4 | 1 << 5;
+    const int blockC = 1 << 4 | 1 << 5 | 1 << 6 | 1 << 7;
+    const int blockR = 1 << 6 | 1 << 7 | 1 << 8 | 1 << 9;
 
     public int MaxNumberOfFamilies(int n, int[][] reservedSeats)
     {
@@ -15,7 +15,9 @@ public class Solution
             var row = reservedSeat[0];
             var seat = reservedSeat[1];
 
-            ref var reserved = ref GetValueRefOrAddDefault(seats, row, out bool _);
+            ref var reserved = ref GetValueRefOrAddDefault(
+                seats, row, out bool exists);
+
             reserved |= 1 << seat;
         }
 
@@ -23,13 +25,13 @@ public class Solution
 
         foreach (var row in seats.Values)
         {
-            if ((row & (block1 | block3)) == 0)
+            if ((row & (blockL | blockR)) == 0)
                 result += 2;
-            else if ((row & block1) == 0)
+            else if ((row & blockL) == 0)
                 result += 1;
-            else if ((row & block2) == 0)
+            else if ((row & blockC) == 0)
                 result += 1;
-            else if ((row & block3) == 0)
+            else if ((row & blockR) == 0)
                 result += 1;
         }
 
