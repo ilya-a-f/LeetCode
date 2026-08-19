@@ -73,16 +73,16 @@ public class NumMatrix
         row >= rowStart && col >= colStart ?
         prefixSum[row][col] : 0;
 
-    (int Start, int End) RowBlock(int i)
+    (int Start, int End) RowBlock(int bi)
     {
-        var start = i * rowsPerBlock;
+        var start = bi * rowsPerBlock;
         var end = start + rowsPerBlock - 1;
         return (start, Math.Min(end, m - 1));
     }
 
-    (int Start, int End) ColBlock(int j)
+    (int Start, int End) ColBlock(int bj)
     {
-        var start = j * colsPerBlock;
+        var start = bj * colsPerBlock;
         var end = start + colsPerBlock - 1;
         return (start, Math.Min(end, n - 1));
     }
