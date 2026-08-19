@@ -1,8 +1,8 @@
 public class NumMatrix
 {
-    private int[][] prefixSum;
-    private int m, rowsPerBlock;
-    private int n, colsPerBlock;
+    int[][] prefixSum;
+    int m, rowsPerBlock;
+    int n, colsPerBlock;
 
     public NumMatrix(int[][] matrix)
     {
