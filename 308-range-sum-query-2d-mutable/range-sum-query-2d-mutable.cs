@@ -1,6 +1,7 @@
 public class NumMatrix
 {
     private int[][] matrix;
+    private int[][] blockSum; // NEW: precomputed sum per block, replaces per-cell local prefix sums
     private int m, mSqrt, mBlock;
     private int n, nSqrt, nBlock;
 
@@ -14,32 +15,21 @@ public class NumMatrix
         this.mBlock = (m + mSqrt - 1) / mSqrt;
         this.nBlock = (n + nSqrt - 1) / nSqrt;
 
+        // Allocate one running total per block instead of transforming every cell into a local prefix sum
+        blockSum = new int[mBlock][];
+        for (var i = 0; i < mBlock; i++)
+            blockSum[i] = new int[nBlock];
+
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
-        {
-            var (rowStart, rowEnd) = RowBlock(row / mSqrt);
-            var (colStart, colEnd) = ColBlock(col / nSqrt);
-
-            matrix[row][col] -= Get(rowStart, colStart, row - 1, col - 1);
-            matrix[row][col] += Get(rowStart, colStart, row - 1, col);
-            matrix[row][col] += Get(rowStart, colStart, row, col - 1);
-        }
+            blockSum[row / mSqrt][col / nSqrt] += matrix[row][col]; // O(1) accumulation per cell, raw values kept untouched
     }
 
     public void Update(int row, int col, int val)
     {
-        var (rowStart, rowEnd) = RowBlock(row / mSqrt);
-        var (colStart, colEnd) = ColBlock(col / nSqrt);
-
-        var delta = val
-            - Get(rowStart, colStart, row - 1, col - 1)
-            + Get(rowStart, colStart, row - 1, col)
-            + Get(rowStart, colStart, row, col - 1)
-            - Get(rowStart, colStart, row, col);
-
-        for (var r = row; r <= rowEnd; r++)
-        for (var c = col; c <= colEnd; c++)
-            matrix[r][c] += delta;
+        var delta = val - matrix[row][col]; // O(1): no need to rebuild local prefix sum via Get()
+        matrix[row][col] = val;
+        blockSum[row / mSqrt][col / nSqrt] += delta; // O(1) block total adjustment (was O(sqrt(m)*sqrt(n)) loop)
     }
 
     public int SumRegion(int row1, int col1, int row2, int col2)
@@ -56,24 +46,27 @@ public class NumMatrix
             var (rowStart, rowEnd) = RowBlock(i);
             var (colStart, colEnd) = ColBlock(j);
 
-            var top = int.Clamp(row1, rowStart, rowEnd);
-            var left = int.Clamp(col1, colStart, colEnd);
-            var right = int.Clamp(col2, colStart, colEnd);
-            var bottom = int.Clamp(row2, rowStart, rowEnd);
+            if (rowStart >= row1 && rowEnd <= row2 && colStart >= col1 && colEnd <= col2)
+            {
+                // Block fully inside the query rectangle: reuse the cached total in O(1)
+                result += blockSum[i][j];
+            }
+            else
+            {
+                // Block only partially overlaps: sum just the intersecting cells directly
+                var top = Math.Max(row1, rowStart);
+                var bottom = Math.Min(row2, rowEnd);
+                var left = Math.Max(col1, colStart);
+                var right = Math.Min(col2, colEnd);
 
-            result +=
-                + Get(rowStart, colStart, bottom, right)
-                - Get(rowStart, colStart, top - 1, right)
-                - Get(rowStart, colStart, bottom, left - 1)
-                + Get(rowStart, colStart, top - 1, left - 1);
+                for (var r = top; r <= bottom; r++)
+                for (var c = left; c <= right; c++)
+                    result += matrix[r][c];
+            }
         }
 
         return result;
     }
-
-    int Get(int rowStart, int colStart, int row, int col) =>
-        row >= rowStart && col >= colStart ?
-        matrix[row][col] : 0;
 
     (int Start, int End) RowBlock(int i)
     {
