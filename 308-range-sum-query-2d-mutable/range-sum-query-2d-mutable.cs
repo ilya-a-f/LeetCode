@@ -1,0 +1,75 @@
+public class NumMatrix
+{
+    private int[][] matrix;
+    private int[][] matrixSum;
+    private int m, mSqrt, mSum;
+    private int n, nSqrt, nSum;
+
+    public NumMatrix(int[][] matrix)
+    {
+        this.matrix = matrix;
+        this.m = matrix.Length;
+        this.n = matrix[0].Length;
+        this.mSqrt = (int)Math.Sqrt(m);
+        this.nSqrt = (int)Math.Sqrt(n);
+        this.mSum = (m + mSqrt - 1) / mSqrt;
+        this.nSum = (n + nSqrt - 1) / nSqrt;
+        this.matrixSum = new int[mSum][];
+
+
+        // foreach (var row in matrix)
+        //     Console.WriteLine(string.Join(",", row));
+        
+        // Console.WriteLine("========");
+
+        for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
+        {
+            var i = row / mSqrt;
+            var j = col / nSqrt;
+            matrixSum[i] ??= new int[nSum];
+            matrixSum[i][j] += matrix[row][col];
+        }
+
+        // foreach (var row in matrixSum)
+        //     Console.WriteLine(string.Join(",", row));
+    }
+
+    public void Update(int row, int col, int val)
+    {
+        var i = row / mSqrt;
+        var j = col / nSqrt;
+        matrixSum[i][j] -= matrix[row][col];
+        matrixSum[i][j] += val;
+        matrix[row][col] = val;
+    }
+
+    public int SumRegion(int row1, int col1, int row2, int col2)
+    {
+        var sum = 0;
+
+        for (var row = row1; row <= row2; row++)
+        for (var col = col1; col <= col2; col++)
+        {
+            var i = row / mSqrt;
+            var j = col / nSqrt;
+            var blockRow = i * mSqrt;
+            var blockCol = j * nSqrt;
+
+            if (blockRow >= row1 && blockRow + mSqrt - 1 <= row2 && 
+                blockCol >= col1 && blockCol + nSqrt - 1 <= col2)
+            {
+                if (row % mSqrt == 0 && col % nSqrt == 0)
+                {
+                    sum += matrixSum[i][j];
+                }
+            }
+            else
+            {
+                sum += matrix[row][col];
+            }
+        }
+
+        return sum;
+    }
+}
