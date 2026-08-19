@@ -51,9 +51,6 @@ public class NumMatrix
         sum += SumRegionDirect(row1, col1, i1 * mSqrt - 1, col2);
         sum += SumRegionDirect(i1 * mSqrt, col1, i2 * mSqrt - 1, j1 * nSqrt - 1);
         sum += SumRegionDirect(i1 * mSqrt, j2 * nSqrt, i2 * mSqrt - 1, col2);
-        // FIX: never let the bottom strip start before the top strip's natural boundary (i1 * mSqrt).
-        // Without this, when i1 > i2 (no full row-block in range), both strips get clamped to the
-        // full [row1,row2] range and the same rows get summed twice.
         sum += SumRegionDirect(Math.Max(i2 * mSqrt, i1 * mSqrt), col1, row2, col2);
 
         return sum;
