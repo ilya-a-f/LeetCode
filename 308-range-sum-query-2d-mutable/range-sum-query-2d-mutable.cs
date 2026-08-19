@@ -1,6 +1,7 @@
 public class NumMatrix
 {
     private int[][] matrix;
+    private int[,] blockSum;
     private int m, mSqrt, mBlock;
     private int n, nSqrt, nBlock;
 
@@ -13,33 +14,23 @@ public class NumMatrix
         this.nSqrt = (int)Math.Sqrt(n);
         this.mBlock = (m + mSqrt - 1) / mSqrt;
         this.nBlock = (n + nSqrt - 1) / nSqrt;
+        this.blockSum = new int[mBlock, nBlock];
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            var (rowStart, rowEnd) = RowBlock(row / mSqrt);
-            var (colStart, colEnd) = ColBlock(col / nSqrt);
-
-            matrix[row][col] -= Get(rowStart, colStart, row - 1, col - 1);
-            matrix[row][col] += Get(rowStart, colStart, row - 1, col);
-            matrix[row][col] += Get(rowStart, colStart, row, col - 1);
+            var i = row / mSqrt;
+            var j = col / nSqrt;
+            blockSum[i, j] += matrix[row][col];
         }
     }
 
     public void Update(int row, int col, int val)
     {
-        var (rowStart, rowEnd) = RowBlock(row / mSqrt);
-        var (colStart, colEnd) = ColBlock(col / nSqrt);
-
-        var delta = val
-            - Get(rowStart, colStart, row - 1, col - 1)
-            + Get(rowStart, colStart, row - 1, col)
-            + Get(rowStart, colStart, row, col - 1)
-            - Get(rowStart, colStart, row, col);
-
-        for (var r = row; r <= rowEnd; r++)
-        for (var c = col; c <= colEnd; c++)
-            matrix[r][c] += delta;
+        var i = row / mSqrt;
+        var j = col / nSqrt;
+        blockSum[i, j] += val - matrix[row][col];
+        matrix[row][col] = val;
     }
 
     public int SumRegion(int row1, int col1, int row2, int col2)
@@ -53,39 +44,29 @@ public class NumMatrix
         for (var i = i1; i <= i2; i++)
         for (var j = j1; j <= j2; j++)
         {
-            var (rowStart, rowEnd) = RowBlock(i);
-            var (colStart, colEnd) = ColBlock(j);
+            var rowStart = i * mSqrt;
+            var colStart = j * nSqrt;
+
+            var rowEnd = Math.Min(m - 1, rowStart + mSqrt - 1);
+            var colEnd = Math.Min(n - 1, colStart + nSqrt - 1);
+
+            if (rowStart >= row1 && rowEnd <= row2 &&
+                colStart >= col1 && colEnd <= col2)
+            {
+                result += blockSum[i, j];
+                continue;
+            }
 
             var top = int.Clamp(row1, rowStart, rowEnd);
             var left = int.Clamp(col1, colStart, colEnd);
             var right = int.Clamp(col2, colStart, colEnd);
             var bottom = int.Clamp(row2, rowStart, rowEnd);
 
-            result +=
-                + Get(rowStart, colStart, bottom, right)
-                - Get(rowStart, colStart, top - 1, right)
-                - Get(rowStart, colStart, bottom, left - 1)
-                + Get(rowStart, colStart, top - 1, left - 1);
+            for (var r = top; r <= bottom; r++)
+            for (var c = left; c <= right; c++)
+                result += matrix[r][c];
         }
 
         return result;
-    }
-
-    int Get(int rowStart, int colStart, int row, int col) =>
-        row >= rowStart && col >= colStart ?
-        matrix[row][col] : 0;
-
-    (int Start, int End) RowBlock(int i)
-    {
-        var start = i * mSqrt;
-        var end = Math.Min(m - 1, start + mSqrt - 1);
-        return (start, end);
-    }
-
-    (int Start, int End) ColBlock(int j)
-    {
-        var start = j * nSqrt;
-        var end = Math.Min(n - 1, start + nSqrt - 1);
-        return (start, end);
     }
 }
