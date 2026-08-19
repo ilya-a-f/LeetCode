@@ -20,19 +20,16 @@ public class NumMatrix
         this.nBlock = (n + nSqrt - 1) / nSqrt;
 
         for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
         {
             var i = row / mSqrt;
+            var j = col / nSqrt;
             var rowStart = i * mSqrt;
+            var colStart = j * nSqrt;
 
-            for (var col = 0; col < n; col++)
-            {
-                var j = col / nSqrt;
-                var colStart = j * nSqrt;
-
-                matrix[row][col] -= Get(row - 1, col - 1, rowStart, colStart);
-                matrix[row][col] += Get(row - 1, col, rowStart, colStart);
-                matrix[row][col] += Get(row, col - 1, rowStart, colStart);
-            }
+            matrix[row][col] -= Get(row - 1, col - 1, rowStart, colStart);
+            matrix[row][col] += Get(row - 1, col, rowStart, colStart);
+            matrix[row][col] += Get(row, col - 1, rowStart, colStart);
         }
     }
 
@@ -67,26 +64,24 @@ public class NumMatrix
         var j2 = col2 / nSqrt;
 
         for (var i = i1; i <= i2; i++)
+        for (var j = j1; j <= j2; j++)
         {
             var rowStart = i * mSqrt;
             var rowEnd = Math.Min(m - 1, rowStart + mSqrt - 1);
 
-            for (var j = j1; j <= j2; j++)
-            {
-                var colStart = j * nSqrt;
-                var colEnd = Math.Min(n - 1, colStart + nSqrt - 1);
+            var colStart = j * nSqrt;
+            var colEnd = Math.Min(n - 1, colStart + nSqrt - 1);
 
-                var top = int.Clamp(row1, rowStart, rowEnd);
-                var left = int.Clamp(col1, colStart, colEnd);
-                var right = int.Clamp(col2, colStart, colEnd);
-                var bottom = int.Clamp(row2, rowStart, rowEnd);
+            var top = int.Clamp(row1, rowStart, rowEnd);
+            var left = int.Clamp(col1, colStart, colEnd);
+            var right = int.Clamp(col2, colStart, colEnd);
+            var bottom = int.Clamp(row2, rowStart, rowEnd);
 
-                result +=
-                    + Get(bottom, right, rowStart, colStart)
-                    - Get(top - 1, right, rowStart, colStart)
-                    - Get(bottom, left - 1, rowStart, colStart)
-                    + Get(top - 1, left - 1, rowStart, colStart);
-            }
+            result +=
+                + Get(bottom, right, rowStart, colStart)
+                - Get(top - 1, right, rowStart, colStart)
+                - Get(bottom, left - 1, rowStart, colStart)
+                + Get(top - 1, left - 1, rowStart, colStart);
         }
 
         return result;
