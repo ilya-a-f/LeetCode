@@ -1,4 +1,4 @@
-public record struct Block(
+public record Block(
     int RowStart, int RowEnd,
     int ColStart, int ColEnd);
 
