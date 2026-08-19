@@ -1,6 +1,5 @@
 public class NumMatrix
 {
-
     private int[][] matrix;
 
     public NumMatrix(int[][] matrix)
