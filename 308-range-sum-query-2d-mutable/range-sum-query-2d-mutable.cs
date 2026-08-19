@@ -16,12 +16,6 @@ public class NumMatrix
         this.nSum = (n + nSqrt - 1) / nSqrt;
         this.matrixSum = new int[mSum][];
 
-
-        // foreach (var row in matrix)
-        //     Console.WriteLine(string.Join(",", row));
-        
-        // Console.WriteLine("========");
-
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
@@ -30,9 +24,6 @@ public class NumMatrix
             matrixSum[i] ??= new int[nSum];
             matrixSum[i][j] += matrix[row][col];
         }
-
-        // foreach (var row in matrixSum)
-        //     Console.WriteLine(string.Join(",", row));
     }
 
     public void Update(int row, int col, int val)
@@ -62,6 +53,7 @@ public class NumMatrix
                 if (row % mSqrt == 0 && col % nSqrt == 0)
                 {
                     sum += matrixSum[i][j];
+                    col += nSqrt - 1;
                 }
             }
             else
