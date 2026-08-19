@@ -1,7 +1,7 @@
 public class NumMatrix
 {
     private int[][] matrix;
-    private int[,] blockSum;
+    private int[,] sumBlock;
     private int m, mSqrt, mBlock;
     private int n, nSqrt, nBlock;
 
@@ -14,14 +14,14 @@ public class NumMatrix
         this.nSqrt = (int)Math.Sqrt(n);
         this.mBlock = (m + mSqrt - 1) / mSqrt;
         this.nBlock = (n + nSqrt - 1) / nSqrt;
-        this.blockSum = new int[mBlock, nBlock];
+        this.sumBlock = new int[mBlock, nBlock];
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
             var i = row / mSqrt;
             var j = col / nSqrt;
-            blockSum[i, j] += matrix[row][col];
+            sumBlock[i, j] += matrix[row][col];
         }
     }
 
@@ -29,7 +29,7 @@ public class NumMatrix
     {
         var i = row / mSqrt;
         var j = col / nSqrt;
-        blockSum[i, j] += val - matrix[row][col];
+        sumBlock[i, j] += val - matrix[row][col];
         matrix[row][col] = val;
     }
 
@@ -50,10 +50,10 @@ public class NumMatrix
             var rowEnd = Math.Min(m - 1, rowStart + mSqrt - 1);
             var colEnd = Math.Min(n - 1, colStart + nSqrt - 1);
 
-            if (rowStart >= row1 && rowEnd <= row2 &&
-                colStart >= col1 && colEnd <= col2)
+            if (row1 <= rowStart && rowEnd <= row2 &&
+                col1 <= colStart && colEnd <= col2)
             {
-                result += blockSum[i, j];
+                result += sumBlock[i, j];
                 continue;
             }
 
