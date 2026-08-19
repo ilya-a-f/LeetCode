@@ -6,7 +6,7 @@ public class NumMatrix
     int m, rowsPerBlock;
     int n, colsPerBlock;
 
-    record Block(int Start, int End)
+    record struct Block(int Start, int End)
     {
         public int Clamp(int row) => int.Clamp(row, Start, End);
     };
