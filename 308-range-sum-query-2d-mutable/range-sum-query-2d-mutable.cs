@@ -45,14 +45,21 @@ public class NumMatrix
             var blockRowStart = i * mSqrt;
             var blockRowEnd = Math.Min(m - 1, blockRowStart + mSqrt - 1);
 
+            if (blockRowStart < row1 || blockRowEnd > row2)
+            {
+                for (var col = col1; col <= col2; col++)
+                    sum += matrix[row][col];
+                
+                continue;
+            }
+
             for (var col = col1; col <= col2; col++)
             {
                 var (j, jRem) = int.DivRem(col, nSqrt);
                 var blockColStart = j * nSqrt;
                 var blockColEnd = Math.Min(n - 1, blockColStart + nSqrt - 1);
-
-                if (blockRowStart < row1 || blockRowEnd > row2 ||
-                    blockColStart < col1 || blockColEnd > col2)
+                
+                if (blockColStart < col1 || blockColEnd > col2)
                 {
                     sum += matrix[row][col];
                     continue;
