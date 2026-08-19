@@ -49,7 +49,7 @@ public class NumMatrix
             {
                 for (var col = col1; col <= col2; col++)
                     sum += matrix[row][col];
-                
+
                 continue;
             }
 
