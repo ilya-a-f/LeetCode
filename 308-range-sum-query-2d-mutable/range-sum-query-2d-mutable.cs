@@ -44,29 +44,34 @@ public class NumMatrix
         var j1 = (col1 + nSqrt - 1) / nSqrt;
         var j2 = (col2         + 1) / nSqrt;
 
+        // CHANGE: compute block-boundary values once instead of re-deriving i1*mSqrt / i2*mSqrt /
+        // j1*nSqrt / j2*nSqrt repeatedly across the four calls below.
+        var i1Block = i1 * mSqrt;
+        var i2Block = i2 * mSqrt;
+        var j1Block = j1 * nSqrt;
+        var j2Block = j2 * nSqrt;
+
         for (var i = i1; i < i2; i++)
         for (var j = j1; j < j2; j++)
             sum += matrixSum[i][j];
 
-        // CHANGE: pass row1/col1/row2/col2 explicitly instead of relying on closure capture
-        sum += SumRegionDirect(row1, col1, i1 * mSqrt - 1, col2, row1, col1, row2, col2);
-        sum += SumRegionDirect(i1 * mSqrt, col1, i2 * mSqrt - 1, j1 * nSqrt - 1, row1, col1, row2, col2);
-        sum += SumRegionDirect(i1 * mSqrt, j2 * nSqrt, i2 * mSqrt - 1, col2, row1, col1, row2, col2);
-        sum += SumRegionDirect(Math.Max(i2 * mSqrt, i1 * mSqrt), col1, row2, col2, row1, col1, row2, col2);
+        // CHANGE: only clamp the single bound that can actually go out of range per term;
+        // the other three are always within [row1,row2]/[col1,col2] by construction of i1/i2/j1/j2,
+        // so no Math.Max/Math.Min is needed for them at all (down from 16 clamp calls to 4).
+        sum += SumRegionDirect(row1, col1, Math.Min(row2, i1Block - 1), col2);
+        sum += SumRegionDirect(i1Block, col1, i2Block - 1, Math.Min(col2, j1Block - 1));
+        sum += SumRegionDirect(i1Block, Math.Max(col1, j2Block), i2Block - 1, col2);
+        sum += SumRegionDirect(Math.Max(i2Block, i1Block), col1, row2, col2);
 
         return sum;
     }
 
-    // CHANGE: plain private instance method (no captured variables, no closure indirection) —
-    // bounds to clamp against (row1, col1, row2, col2) are now explicit parameters.
-    private int SumRegionDirect(int top, int left, int bottom, int right, int row1, int col1, int row2, int col2)
+    // CHANGE: no clamping logic inside anymore — just the raw sum. Smaller IL body makes this
+    // far more likely to actually get inlined by the JIT (and AggressiveInlining nudges it further).
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+    private int SumRegionDirect(int top, int left, int bottom, int right)
     {
         var sum = 0;
-
-        top = Math.Max(top, row1);
-        left = Math.Max(left, col1);
-        right = Math.Min(right, col2);
-        bottom = Math.Min(bottom, row2);
 
         for (var row = top; row <= bottom; row++)
         for (var col = left; col <= right; col++)
