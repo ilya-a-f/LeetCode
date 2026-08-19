@@ -1,14 +1,14 @@
 public class NumMatrix
 {
-    private int[][] matrix;
+    private int[][] prefixSum;
     private int m, rowsPerBlock;
     private int n, colsPerBlock;
 
     public NumMatrix(int[][] matrix)
     {
-        this.matrix = matrix;
-        this.m = matrix.Length;
-        this.n = matrix[0].Length;
+        this.prefixSum = matrix;
+        this.m = prefixSum.Length;
+        this.n = prefixSum[0].Length;
         this.rowsPerBlock = (int)Math.Sqrt(m);
         this.colsPerBlock = (int)Math.Sqrt(n);
 
@@ -18,9 +18,9 @@ public class NumMatrix
             var (rowStart, rowEnd) = RowBlock(row / rowsPerBlock);
             var (colStart, colEnd) = ColBlock(col / colsPerBlock);
 
-            matrix[row][col] -= Get(rowStart, colStart, row - 1, col - 1);
-            matrix[row][col] += Get(rowStart, colStart, row - 1, col);
-            matrix[row][col] += Get(rowStart, colStart, row, col - 1);
+            prefixSum[row][col] -= PrefixAt(rowStart, colStart, row - 1, col - 1);
+            prefixSum[row][col] += PrefixAt(rowStart, colStart, row - 1, col);
+            prefixSum[row][col] += PrefixAt(rowStart, colStart, row, col - 1);
         }
     }
 
@@ -30,14 +30,14 @@ public class NumMatrix
         var (colStart, colEnd) = ColBlock(col / colsPerBlock);
 
         var delta = val
-            - Get(rowStart, colStart, row - 1, col - 1)
-            + Get(rowStart, colStart, row - 1, col)
-            + Get(rowStart, colStart, row, col - 1)
-            - Get(rowStart, colStart, row, col);
+            - PrefixAt(rowStart, colStart, row - 1, col - 1)
+            + PrefixAt(rowStart, colStart, row - 1, col)
+            + PrefixAt(rowStart, colStart, row, col - 1)
+            - PrefixAt(rowStart, colStart, row, col);
 
         for (var r = row; r <= rowEnd; r++)
         for (var c = col; c <= colEnd; c++)
-            matrix[r][c] += delta;
+            prefixSum[r][c] += delta;
     }
 
     public int SumRegion(int row1, int col1, int row2, int col2)
@@ -60,18 +60,18 @@ public class NumMatrix
             var bottom = int.Clamp(row2, rowStart, rowEnd);
 
             result +=
-                + Get(rowStart, colStart, bottom, right)
-                - Get(rowStart, colStart, top - 1, right)
-                - Get(rowStart, colStart, bottom, left - 1)
-                + Get(rowStart, colStart, top - 1, left - 1);
+                + PrefixAt(rowStart, colStart, bottom, right)
+                - PrefixAt(rowStart, colStart, top - 1, right)
+                - PrefixAt(rowStart, colStart, bottom, left - 1)
+                + PrefixAt(rowStart, colStart, top - 1, left - 1);
         }
 
         return result;
     }
 
-    int Get(int rowStart, int colStart, int row, int col) =>
+    int PrefixAt(int rowStart, int colStart, int row, int col) =>
         row >= rowStart && col >= colStart ?
-        matrix[row][col] : 0;
+        prefixSum[row][col] : 0;
 
     (int Start, int End) RowBlock(int i)
     {
