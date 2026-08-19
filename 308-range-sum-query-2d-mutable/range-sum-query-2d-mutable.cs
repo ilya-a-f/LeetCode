@@ -41,11 +41,12 @@ public class NumMatrix
 
         for (var row = row1; row <= row2; row++)
         {
+            var (i, iRem) = int.DivRem(row, mSqrt);
+            var blockRow = i * mSqrt;
+
             for (var col = col1; col <= col2; col++)
             {
-                var (i, iRem) = int.DivRem(row, mSqrt);
                 var (j, jRem) = int.DivRem(col, nSqrt);
-                var blockRow = i * mSqrt;
                 var blockCol = j * nSqrt;
 
                 if (iRem == 0 && row + mSqrt < row2 &&
