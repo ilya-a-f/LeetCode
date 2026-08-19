@@ -42,17 +42,15 @@ public class NumMatrix
         for (var row = row1; row <= row2; row++)
         {
 
-
             for (var col = col1; col <= col2; col++)
             {
-                var i = row / mSqrt;
+                var (i, iRem) = int.DivRem(row, mSqrt);
+                var (j, jRem) = int.DivRem(col, nSqrt);
                 var blockRow = i * mSqrt;
-
-                var j = col / nSqrt;
                 var blockCol = j * nSqrt;
 
-                if (row % mSqrt == 0 && row + mSqrt < row2 &&
-                    col % nSqrt == 0 && col + nSqrt < col2)
+                if (iRem == 0 && row + mSqrt < row2 &&
+                    jRem == 0 && col + nSqrt < col2)
                 {
                     sum += matrixSum[i][j];
                     col += nSqrt - 1;
