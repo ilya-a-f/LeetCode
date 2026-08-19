@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     const int block1 = 1 << 2 | 1 << 3 | 1 << 4 | 1 << 5;
@@ -13,8 +15,8 @@ public class Solution
             var row = reservedSeat[0];
             var seat = reservedSeat[1];
 
-            if (!seats.TryAdd(row, 1 << seat))
-                seats[row] |= 1 << seat;
+            ref var reserved = ref GetValueRefOrAddDefault(seats, row, out bool _);
+            reserved |= 1 << seat;
         }
 
         var result = (n - seats.Count) * 2;
