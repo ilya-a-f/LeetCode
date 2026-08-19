@@ -39,43 +39,38 @@ public class NumMatrix
     {
         var sum = 0;
 
-        for (var row = row1; row <= row2; row++)
-        {
-            var (i, iRem) = int.DivRem(row, mSqrt);
-            var blockRowStart = i * mSqrt;
-            var blockRowEnd = Math.Min(m - 1, blockRowStart + mSqrt - 1);
+        var i1 = (row1 + mSqrt - 1) / mSqrt;
+        var i2 = (row2         + 1) / mSqrt;
+        var j1 = (col1 + nSqrt - 1) / nSqrt;
+        var j2 = (col2         + 1) / nSqrt;
 
-            if (blockRowStart < row1 || blockRowEnd > row2)
-            {
-                for (var col = col1; col <= col2; col++)
-                    sum += matrix[row][col];
+        for (var i = i1; i < i2; i++)
+        for (var j = j1; j < j2; j++)
+            sum += matrixSum[i][j];
 
-                continue;
-            }
+        // CHANGE: pass row1/col1/row2/col2 explicitly instead of relying on closure capture
+        sum += SumRegionDirect(row1, col1, i1 * mSqrt - 1, col2, row1, col1, row2, col2);
+        sum += SumRegionDirect(i1 * mSqrt, col1, i2 * mSqrt - 1, j1 * nSqrt - 1, row1, col1, row2, col2);
+        sum += SumRegionDirect(i1 * mSqrt, j2 * nSqrt, i2 * mSqrt - 1, col2, row1, col1, row2, col2);
+        sum += SumRegionDirect(Math.Max(i2 * mSqrt, i1 * mSqrt), col1, row2, col2, row1, col1, row2, col2);
 
-            for (var col = col1; col <= col2; col++)
-            {
-                var (j, jRem) = int.DivRem(col, nSqrt);
-                var blockColStart = j * nSqrt;
-                var blockColEnd = Math.Min(n - 1, blockColStart + nSqrt - 1);
-                
-                if (blockColStart < col1 || blockColEnd > col2)
-                {
-                    var colEnd = Math.Min(col2, blockColEnd);
-                    for (var r = blockRowStart; r <= blockRowEnd; r++)
-                    for (var c = col; c <= colEnd; c++)
-                        sum += matrix[r][c];
+        return sum;
+    }
 
-                    col = colEnd;
-                    continue;
-                }
+    // CHANGE: plain private instance method (no captured variables, no closure indirection) —
+    // bounds to clamp against (row1, col1, row2, col2) are now explicit parameters.
+    private int SumRegionDirect(int top, int left, int bottom, int right, int row1, int col1, int row2, int col2)
+    {
+        var sum = 0;
 
-                sum += matrixSum[i][j];
-                col = blockColEnd;
-            }
+        top = Math.Max(top, row1);
+        left = Math.Max(left, col1);
+        right = Math.Min(right, col2);
+        bottom = Math.Min(bottom, row2);
 
-            row = blockRowEnd;
-        }
+        for (var row = top; row <= bottom; row++)
+        for (var col = left; col <= right; col++)
+            sum += matrix[row][col];
 
         return sum;
     }
