@@ -61,15 +61,20 @@ public class NumMatrix
                 
                 if (blockColStart < col1 || blockColEnd > col2)
                 {
-                    sum += matrix[row][col];
+                    var colEnd = Math.Min(col2, blockColEnd);
+                    for (var r = blockRowStart; r <= blockRowEnd; r++)
+                    for (var c = col; c <= colEnd; c++)
+                        sum += matrix[r][c];
+
+                    col = colEnd;
                     continue;
                 }
 
-                if (iRem == 0 && jRem == 0)
-                    sum += matrixSum[i][j];
-
+                sum += matrixSum[i][j];
                 col = blockColEnd;
             }
+
+            row = blockRowEnd;
         }
 
         return sum;
