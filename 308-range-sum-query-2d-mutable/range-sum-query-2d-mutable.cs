@@ -47,19 +47,23 @@ public class NumMatrix
             var blockRow = i * mSqrt;
             var blockCol = j * nSqrt;
 
-            if (blockRow >= row1 && blockRow + mSqrt - 1 <= row2 && 
-                blockCol >= col1 && blockCol + nSqrt - 1 <= col2)
+            if (row % mSqrt == 0 && row + mSqrt < row2 &&
+                col % nSqrt == 0 && col + nSqrt < col2)
             {
-                if (row % mSqrt == 0 && col % nSqrt == 0)
-                {
-                    sum += matrixSum[i][j];
-                    col += nSqrt - 1;
-                }
+                sum += matrixSum[i][j];
+                col += nSqrt - 1;
+                continue;
             }
-            else
+
+            if (col % nSqrt == 0 &&
+                blockRow >= row1 && blockRow + mSqrt < row2 &&
+                blockCol >= col1 && blockCol + nSqrt < col2)
             {
-                sum += matrix[row][col];
+                col += nSqrt - 1;
+                continue;
             }
+
+            sum += matrix[row][col];
         }
 
         return sum;
