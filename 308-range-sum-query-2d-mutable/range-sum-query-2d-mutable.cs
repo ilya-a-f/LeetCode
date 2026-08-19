@@ -4,27 +4,6 @@ public class NumMatrix
     private int m, mSqrt, mBlock;
     private int n, nSqrt, nBlock;
 
-    int Get(int row, int col,
-        int rowStart, int colStart) =>
-        row >= rowStart && col >= colStart ?
-        matrix[row][col] : 0;
-    
-    (int Index, int Start, int End) RowBlock(int row)
-    {
-        var i = row / mSqrt;
-        var rowStart = i * mSqrt;
-        var rowEnd = Math.Min(m - 1, rowStart + mSqrt - 1);
-        return (i, rowStart, rowEnd);
-    }
-
-    (int Index, int Start, int End) ColBlock(int col)
-    {
-        var j = col / nSqrt;
-        var colStart = j * nSqrt;
-        var colEnd = Math.Min(n - 1, colStart + nSqrt - 1);
-        return (j, colStart, colEnd);
-    }
-
     public NumMatrix(int[][] matrix)
     {
         this.matrix = matrix;
@@ -38,25 +17,25 @@ public class NumMatrix
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            var (i, rowStart, _) = RowBlock(row);
-            var (j, colStart, _) = ColBlock(col);
+            var (rowStart, _) = RowBlock(row / mSqrt);
+            var (colStart, _) = ColBlock(col / nSqrt);
 
+            matrix[row][col] += Get(row - 1, col - 0, rowStart, colStart);
+            matrix[row][col] += Get(row - 0, col - 1, rowStart, colStart);
             matrix[row][col] -= Get(row - 1, col - 1, rowStart, colStart);
-            matrix[row][col] += Get(row - 1, col, rowStart, colStart);
-            matrix[row][col] += Get(row, col - 1, rowStart, colStart);
         }
     }
 
     public void Update(int row, int col, int val)
     {
-        var (i, rowStart, rowEnd) = RowBlock(row);
-        var (j, colStart, colEnd) = ColBlock(col);
+        var (rowStart, rowEnd) = RowBlock(row / mSqrt);
+        var (colStart, colEnd) = ColBlock(col / nSqrt);
 
         var delta = val
             - Get(row - 1, col - 1, rowStart, colStart)
-            + Get(row - 1, col, rowStart, colStart)
+            + Get(row - 1, col - 0, rowStart, colStart)
             + Get(row, col - 1, rowStart, colStart)
-            - Get(row, col, rowStart, colStart);
+            - Get(row, col - 0, rowStart, colStart);
 
         for (var r = row; r <= rowEnd; r++)
         for (var c = col; c <= colEnd; c++)
@@ -74,11 +53,8 @@ public class NumMatrix
         for (var i = i1; i <= i2; i++)
         for (var j = j1; j <= j2; j++)
         {
-            var rowStart = i * mSqrt;
-            var rowEnd = Math.Min(m - 1, rowStart + mSqrt - 1);
-
-            var colStart = j * nSqrt;
-            var colEnd = Math.Min(n - 1, colStart + nSqrt - 1);
+            var (rowStart, rowEnd) = RowBlock(i);
+            var (colStart, colEnd) = ColBlock(j);
 
             var top = int.Clamp(row1, rowStart, rowEnd);
             var left = int.Clamp(col1, colStart, colEnd);
@@ -93,5 +69,23 @@ public class NumMatrix
         }
 
         return result;
+    }
+
+    int Get(int row, int col, int rowStart, int colStart) =>
+        row >= rowStart && col >= colStart ?
+        matrix[row][col] : 0;
+
+    (int Start, int End) RowBlock(int i)
+    {
+        var start = i * mSqrt;
+        var end = Math.Min(m - 1, start + mSqrt - 1);
+        return (start, end);
+    }
+
+    (int Start, int End) ColBlock(int j)
+    {
+        var start = j * nSqrt;
+        var end = Math.Min(n - 1, start + nSqrt - 1);
+        return (start, end);
     }
 }
