@@ -17,6 +17,8 @@ public class Solution
         return operations;
     }
 
+    // calculates the operations needed to transform
+    // 'curr' to 'target' using 'neighbor' if needed
     int Transform(ref char curr, char target, char neighbor)
     {
         var (ops, next) = (curr, target, neighbor) switch
