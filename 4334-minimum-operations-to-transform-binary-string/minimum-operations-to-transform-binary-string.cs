@@ -11,13 +11,14 @@ public class Solution
         for (var i = 0; i < s1.Length - 1; i++)
             Transform(ref curr, s2[i], s1[i + 1]);
 
+        // fix last two positions
         Transform(ref curr, s2[^1], s2[^2]);
         Transform(ref curr, s2[^2], s2[^1]);
         return result;
 
-        void Transform(ref char curr, char need, char next)
+        void Transform(ref char curr, char target, char next)
         {
-            var (ops, newNext) = (curr, need, next) switch
+            var (ops, newNext) = (curr, target, next) switch
             {
                 ('0', '0', '0') => (+0, '0'),
                 ('0', '0', '1') => (+0, '1'),
