@@ -9,16 +9,15 @@ public class Solution
         var curr = s1[0];
 
         for (var i = 0; i < s1.Length - 1; i++)
-            curr = Transform(curr, s2[i], s1[i + 1]);
+            Transform(ref curr, s2[i], s1[i + 1]);
 
-        var prev = s2[^2];
-        prev = Transform(curr, s2[^1], prev);
-        curr = Transform(prev, s2[^2], curr);
+        Transform(ref curr, s2[^1], s2[^2]);
+        Transform(ref curr, s2[^2], s2[^1]);
         return result;
 
-        char Transform(char curr, char need, char next)
+        void Transform(ref char curr, char need, char next)
         {
-            var (ops, res) = (curr, need, next) switch
+            (var ops, curr) = (curr, need, next) switch
             {
                 ('0', '0', '0') => (+0, '0'),
                 ('0', '0', '1') => (+0, '1'),
@@ -31,7 +30,6 @@ public class Solution
             };
 
             result += ops;
-            return res;
         }
     }
 }
