@@ -2,38 +2,39 @@ public class Solution
 {
     public int MinOperations(string s1, string s2)
     {
-        if (s1.Length == 1)
+        var n = s1.Length;
+
+        if (n == 1)
             return s2[0] - s1[0];
 
         var curr = s1[0];
         var operations = 0;
 
-        for (var i = 0; i < s1.Length - 1; i++)
+        for (var i = 0; i < n - 1; i++)
             operations += Transform(ref curr, s2[i], s1[i + 1]);
 
-        // fix possible discrepancy in last two positions
-        operations += Transform(ref curr, s2[^1], s2[^2]);
-        operations += Transform(ref curr, s2[^2], s2[^1]);
+        // Resolve the final position, then revalidate the previous one.
+        operations += Transform(ref curr, s2[n - 1], s2[n - 2]);
+        operations += Transform(ref curr, s2[n - 2], s2[n - 1]);
+
         return operations;
     }
 
-    // calculates the operations needed to transform
-    // 'curr' to 'target' using 'neighbor' if needed
     int Transform(ref char curr, char target, char neighbor)
     {
-        var (ops, next) = (curr, target, neighbor) switch
+        if (curr == target)
         {
-            ('0', '0', '0') => (+0, '0'),
-            ('0', '0', '1') => (+0, '1'),
-            ('0', '1', '0') => (+1, '0'),
-            ('0', '1', '1') => (+1, '1'),
-            ('1', '0', '0') => (+2, '0'),
-            ('1', '0', '1') => (+1, '0'),
-            ('1', '1', '0') => (+0, '0'),
-            ('1', '1', '1') => (+0, '1'),
-        };
+            curr = neighbor; // Next state simply becomes the untouched neighbor.
+            return 0;
+        }
 
-        curr = next;
-        return ops;
+        if (curr == '0')
+        {
+            curr = neighbor; // 0 -> 1 always costs one flip.
+            return 1;
+        }
+
+        curr = '0'; // 1 -> 0 must use the pair operation.
+        return neighbor == '1' ? 1 : 2; // If neighbor is 0, flip it first.
     }
 }
