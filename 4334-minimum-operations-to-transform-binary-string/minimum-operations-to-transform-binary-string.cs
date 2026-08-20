@@ -17,7 +17,7 @@ public class Solution
 
         void Transform(ref char curr, char need, char next)
         {
-            (var ops, curr) = (curr, need, next) switch
+            var (ops, newNext) = (curr, need, next) switch
             {
                 ('0', '0', '0') => (+0, '0'),
                 ('0', '0', '1') => (+0, '1'),
@@ -29,6 +29,7 @@ public class Solution
                 ('1', '1', '1') => (+0, '1'),
             };
 
+            curr = newNext;
             result += ops;
         }
     }
