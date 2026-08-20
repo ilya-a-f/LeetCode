@@ -5,15 +5,16 @@ public class Solution
         if (s1.Length == 1)
             return s2[0] - s1[0];
 
-        var result = 0;
         var curr = s1[0];
+        var operations = 0;
 
         for (var i = 0; i < s1.Length - 1; i++)
-            result += Transform(ref curr, s2[i], s1[i + 1]);
+            operations += Transform(ref curr, s2[i], s1[i + 1]);
 
-        result += Transform(ref curr, s2[^1], s2[^2]);
-        result += Transform(ref curr, s2[^2], s2[^1]);
-        return result;
+        // fix possible discrepancy in last two positions
+        operations += Transform(ref curr, s2[^1], s2[^2]);
+        operations += Transform(ref curr, s2[^2], s2[^1]);
+        return operations;
 
         int Transform(ref char curr, char target, char next)
         {
