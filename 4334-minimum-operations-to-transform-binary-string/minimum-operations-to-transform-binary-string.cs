@@ -15,23 +15,23 @@ public class Solution
         operations += Transform(ref curr, s2[^1], s2[^2]);
         operations += Transform(ref curr, s2[^2], s2[^1]);
         return operations;
+    }
 
-        static int Transform(ref char curr, char target, char neighbor)
+    int Transform(ref char curr, char target, char neighbor)
+    {
+        var (ops, next) = (curr, target, neighbor) switch
         {
-            var (ops, next) = (curr, target, neighbor) switch
-            {
-                ('0', '0', '0') => (+0, '0'),
-                ('0', '0', '1') => (+0, '1'),
-                ('0', '1', '0') => (+1, '0'),
-                ('0', '1', '1') => (+1, '1'),
-                ('1', '0', '0') => (+2, '0'),
-                ('1', '0', '1') => (+1, '0'),
-                ('1', '1', '0') => (+0, '0'),
-                ('1', '1', '1') => (+0, '1'),
-            };
+            ('0', '0', '0') => (+0, '0'),
+            ('0', '0', '1') => (+0, '1'),
+            ('0', '1', '0') => (+1, '0'),
+            ('0', '1', '1') => (+1, '1'),
+            ('1', '0', '0') => (+2, '0'),
+            ('1', '0', '1') => (+1, '0'),
+            ('1', '1', '0') => (+0, '0'),
+            ('1', '1', '1') => (+0, '1'),
+        };
 
-            curr = next;
-            return ops;
-        }
+        curr = next;
+        return ops;
     }
 }
