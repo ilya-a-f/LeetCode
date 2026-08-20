@@ -6,18 +6,19 @@ public class Solution
             return s2[0] - s1[0];
 
         var result = 0;
-        var buf = s1.ToCharArray();
+        var curr = s1[0];
 
         for (var i = 0; i < s1.Length - 1; i++)
-            Transform(ref buf[i], s2[i], ref buf[i + 1]);
+            curr = Transform(curr, s2[i], s1[i + 1]);
 
-        Transform(ref buf[^1], s2[^1], ref buf[^2]);
-        Transform(ref buf[^2], s2[^2], ref buf[^1]);
+        var prev = s2[^2];
+        prev = Transform(curr, s2[^1], prev);
+        curr = Transform(prev, s2[^2], curr);
         return result;
 
-        void Transform(ref char curr, char need, ref char next)
+        char Transform(char curr, char need, char next)
         {
-            (var ops, next) = (curr, need, next) switch
+            var (ops, res) = (curr, need, next) switch
             {
                 ('0', '0', '0') => (+0, '0'),
                 ('0', '0', '1') => (+0, '1'),
@@ -30,7 +31,7 @@ public class Solution
             };
 
             result += ops;
-            curr = need;
+            return res;
         }
     }
 }
