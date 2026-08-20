@@ -16,9 +16,9 @@ public class Solution
         operations += Transform(ref curr, s2[^2], s2[^1]);
         return operations;
 
-        int Transform(ref char curr, char target, char next)
+        static int Transform(ref char curr, char target, char neighbor)
         {
-            var (ops, newNext) = (curr, target, next) switch
+            var (ops, next) = (curr, target, neighbor) switch
             {
                 ('0', '0', '0') => (+0, '0'),
                 ('0', '0', '1') => (+0, '1'),
@@ -30,7 +30,7 @@ public class Solution
                 ('1', '1', '1') => (+0, '1'),
             };
 
-            curr = newNext;
+            curr = next;
             return ops;
         }
     }
