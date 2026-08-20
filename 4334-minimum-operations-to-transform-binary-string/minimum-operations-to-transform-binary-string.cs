@@ -9,13 +9,13 @@ public class Solution
         var buf = s1.ToCharArray();
 
         for (var i = 0; i < s1.Length - 1; i++)
-            result += Transform(ref buf[i], ref buf[i + 1], s2[i]);
+            Transform(ref buf[i], s2[i], ref buf[i + 1]);
 
-        result += Transform(ref buf[^1], ref buf[^2], s2[^1]);
-        result += Transform(ref buf[^2], ref buf[^1], s2[^2]);
+        Transform(ref buf[^1], s2[^1], ref buf[^2]);
+        Transform(ref buf[^2], s2[^2], ref buf[^1]);
         return result;
 
-        int Transform(ref char curr, ref char next, char need)
+        void Transform(ref char curr, char need, ref char next)
         {
             (var ops, next) = (curr, need, next) switch
             {
@@ -29,8 +29,8 @@ public class Solution
                 ('1', '1', '1') => (+0, '1'),
             };
 
+            result += ops;
             curr = need;
-            return ops;
         }
     }
 }
