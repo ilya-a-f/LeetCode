@@ -18,9 +18,10 @@ public class NumMatrix
             var (rowStart, rowEnd) = RowBlock(row / rowsPerBlock);
             var (colStart, colEnd) = ColBlock(col / colsPerBlock);
 
-            prefixSum[row][col] += PrefixAt(rowStart, colStart, row, col - 1);
-            prefixSum[row][col] += PrefixAt(rowStart, colStart, row - 1, col);
-            prefixSum[row][col] -= PrefixAt(rowStart, colStart, row - 1, col - 1);
+            prefixSum[row][col] +=
+                - PrefixAt(rowStart, colStart, row - 1, col - 1)
+                + PrefixAt(rowStart, colStart, row - 1, col)
+                + PrefixAt(rowStart, colStart, row, col - 1);
         }
     }
 
