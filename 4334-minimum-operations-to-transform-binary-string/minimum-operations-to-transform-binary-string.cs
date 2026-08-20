@@ -9,16 +9,13 @@ public class Solution
         var curr = s1[0];
 
         for (var i = 0; i < s1.Length - 1; i++)
-            Transform(ref curr, ref result, s2[i], s1[i + 1]); // result now passed explicitly instead of captured
+            result += Transform(ref curr, s2[i], s1[i + 1]);
 
-        // fix last two positions
-        Transform(ref curr, ref result, s2[^1], s2[^2]);
-        Transform(ref curr, ref result, s2[^2], s2[^1]);
+        result += Transform(ref curr, s2[^1], s2[^2]);
+        result += Transform(ref curr, s2[^2], s2[^1]);
         return result;
 
-        // marking the local function 'static' prevents the compiler from generating
-        // a heap-allocated display class to capture 'result', saving an allocation per call
-        static void Transform(ref char curr, ref int result, char target, char next)
+        int Transform(ref char curr, char target, char next)
         {
             var (ops, newNext) = (curr, target, next) switch
             {
@@ -33,7 +30,7 @@ public class Solution
             };
 
             curr = newNext;
-            result += ops;
+            return ops;
         }
     }
 }
