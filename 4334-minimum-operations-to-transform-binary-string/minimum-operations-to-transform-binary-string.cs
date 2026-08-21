@@ -8,20 +8,18 @@ public class Solution
         var curr = s1[0];
         var operations = 0;
 
-        for (var i = 0; i < s1.Length - 1; i++)
-            operations += Transform(ref curr, s2[i], s1[i + 1]);
+        for (var i = 0; i < s1.Length; i++)
+        {
+            var next = i + 1 < s1.Length ? s1[i + 1] : '0';
+            operations += Transform(ref curr, s2[i], next);
+        }
 
-        // fix possible discrepancy in last two positions
-        operations += Transform(ref curr, s2[^1], s2[^2]);
-        operations += Transform(ref curr, s2[^2], s2[^1]);
         return operations;
     }
 
-    // calculates the operations needed to transform
-    // 'curr' to 'target' using 'neighbor' if needed
-    int Transform(ref char curr, char target, char neighbor)
+    int Transform(ref char curr, char target, char next)
     {
-        var (next, ops) = (curr, target, neighbor) switch
+        (curr, var ops) = (curr, target, next) switch
         {
             ('0', '0', '0') => ('0', +0),
             ('0', '0', '1') => ('1', +0),
@@ -33,7 +31,6 @@ public class Solution
             ('1', '1', '1') => ('1', +0),
         };
 
-        curr = next;
         return ops;
     }
 }
