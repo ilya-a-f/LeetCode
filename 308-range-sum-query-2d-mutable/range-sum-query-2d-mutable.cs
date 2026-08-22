@@ -18,10 +18,9 @@ public class NumMatrix
             var (rowStart, rowEnd) = RowBlock(row / rowsPerBlock);
             var (colStart, colEnd) = ColBlock(col / colsPerBlock);
 
-            prefixSum[row][col] +=
-                - PrefixAt(rowStart, colStart, row - 1, col - 1)
-                + PrefixAt(rowStart, colStart, row - 1, col)
-                + PrefixAt(rowStart, colStart, row, col - 1);
+            prefixSum[row][col] += PrefixAt(rowStart, colStart, row, col - 1);
+            prefixSum[row][col] += PrefixAt(rowStart, colStart, row - 1, col);
+            prefixSum[row][col] -= PrefixAt(rowStart, colStart, row - 1, col - 1);
         }
     }
 
@@ -30,15 +29,14 @@ public class NumMatrix
         var (rowStart, rowEnd) = RowBlock(row / rowsPerBlock);
         var (colStart, colEnd) = ColBlock(col / colsPerBlock);
 
-        var delta = val
-            - PrefixAt(rowStart, colStart, row - 1, col - 1)
-            + PrefixAt(rowStart, colStart, row - 1, col)
-            + PrefixAt(rowStart, colStart, row, col - 1)
-            - PrefixAt(rowStart, colStart, row, col);
+        val -= PrefixAt(rowStart, colStart, row - 1, col - 1);
+        val += PrefixAt(rowStart, colStart, row - 1, col);
+        val += PrefixAt(rowStart, colStart, row, col - 1);
+        val -= PrefixAt(rowStart, colStart, row, col);
 
         for (var r = row; r <= rowEnd; r++)
         for (var c = col; c <= colEnd; c++)
-            prefixSum[r][c] += delta;
+            prefixSum[r][c] += val;
     }
 
     public int SumRegion(int row1, int col1, int row2, int col2)
@@ -60,11 +58,10 @@ public class NumMatrix
             var right = int.Clamp(col2, colStart, colEnd);
             var bottom = int.Clamp(row2, rowStart, rowEnd);
 
-            sum +=
-                + PrefixAt(rowStart, colStart, bottom, right)
-                - PrefixAt(rowStart, colStart, top - 1, right)
-                - PrefixAt(rowStart, colStart, bottom, left - 1)
-                + PrefixAt(rowStart, colStart, top - 1, left - 1);
+            sum += PrefixAt(rowStart, colStart, bottom, right);
+            sum -= PrefixAt(rowStart, colStart, top - 1, right);
+            sum -= PrefixAt(rowStart, colStart, bottom, left - 1);
+            sum += PrefixAt(rowStart, colStart, top - 1, left - 1);
         }
 
         return sum;
