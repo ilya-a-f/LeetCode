@@ -5,14 +5,15 @@ public class NumArray
 
     public NumArray(int[] nums)
     {
-        this.n = nums.Length;
         this.prefixSum = nums;
+        this.n = prefixSum.Length;
         this.numsPerBlock = (int)Math.Sqrt(n);
 
-        for (var index = 0; index < n; index++)
+        for (var i = 0; i < n; i++)
         {
-            var blockStart = BlockStart(index / numsPerBlock);
-            prefixSum[index] += GetPrefix(blockStart, index - 1);
+            var block = i / numsPerBlock;
+            var blockStart = BlockStart(block);
+            prefixSum[i] += GetPrefix(blockStart, i - 1);
         }
     }
 
@@ -22,12 +23,11 @@ public class NumArray
         var blockStart = BlockStart(block);
         var blockEnd = BlockEnd(block);
 
-        var delta = val
-            + GetPrefix(blockStart, index - 1)
-            - GetPrefix(blockStart, index);
+        val += GetPrefix(blockStart, index - 1);
+        val -= GetPrefix(blockStart, index);
 
         for (; index <= blockEnd; index++)
-            prefixSum[index] += delta;
+            prefixSum[index] += val;
     }
 
     public int SumRange(int left, int right)
