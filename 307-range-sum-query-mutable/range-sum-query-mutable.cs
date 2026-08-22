@@ -9,11 +9,14 @@ public class NumArray
         this.n = nums.Length;
         this.numsPerBlock = (int)Math.Sqrt(n);
 
+        var prev = 0;
+
         for (var index = 0; index < n; index++)
         {
-            var block = index / numsPerBlock;
-            var blockStart = block * numsPerBlock;
-            nums[index] += GetPrefix(blockStart, index - 1);
+            if (index % numsPerBlock == 0)
+                prev = 0;
+
+            prev = nums[index] += prev;
         }
     }
 
