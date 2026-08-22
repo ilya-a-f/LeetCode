@@ -39,11 +39,10 @@ public class NumArray
         for (var block = leftBlock; block <= rightBlock; block++)
         {
             var (blockStart, blockEnd) = GetBlock(block);
-            var start = Math.Max(blockStart, left);
+            var start = Math.Max(blockStart, left) - 1;
             var end = Math.Min(blockEnd, right);
-
+            sum -= GetPrefix(blockStart, start);
             sum += GetPrefix(blockStart, end);
-            sum -= GetPrefix(blockStart, start - 1);
         }
 
         return sum;
