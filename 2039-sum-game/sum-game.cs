@@ -4,15 +4,18 @@ public class Solution
     {
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
+        if (int.IsOddInteger(quesL + quesR))
+            return true;
+
         var cache = new Dictionary<(int, int), bool>();
         var sign = quesL > quesR ? +1 : -1;
         var diff = Math.Abs(quesL - quesR);
-        return CanWin(isAlice: true, sumL - sumR, diff);
+        return CanWin(sumL - sumR, diff);
 
-        bool CanWin(bool isAlice, int balance, int remaining)
+        bool CanWin(int balance, int remaining)
         {
             if (remaining == 0)
-                return isAlice && balance != 0;
+                return balance != 0;
 
             var key = (balance, remaining);
             if (cache.TryGetValue(key, out var result))
@@ -20,7 +23,7 @@ public class Solution
 
             for (var i = 0; i <= 9; i++)
             {
-                if (!CanWin(!isAlice, balance + sign * i, remaining - 1))
+                if (!CanWin(balance + sign * i, remaining - 1))
                     return cache[key] = true;
             }
 
