@@ -13,29 +13,21 @@ public class Solution
             if (quesL == 0 && quesR == 0)
                 return isAlice && diff != 0;
 
-            if (quesL == 1 && quesR == 0)
-               return !isAlice && -9 <= diff && diff <= 0 || isAlice;
-
-            if (quesL == 0 && quesR == 1)
-               return !isAlice && 0 <= diff && diff <= 9 || isAlice;
-
             var key = (isAlice, diff, quesL, quesR);
             if (cache.TryGetValue(key, out var result))
                 return result;
 
-            if (quesL != 0 && !CanWin(!isAlice, diff + 0, quesL - 1, quesR))
-                return cache[key] = true;
+            for (var i = 0; i <= 9; i++)
+            {
+                if (quesL != 0 && !CanWin(!isAlice, diff + i, quesL - 1, quesR))
+                    return cache[key] = true;
 
-            if (quesL != 0 && !CanWin(!isAlice, diff + 9, quesL - 1, quesR))
-                return cache[key] = true;
-
-            if (quesR != 0 && !CanWin(!isAlice, diff - 0, quesL, quesR - 1))
-                return cache[key] = true;
-
-            if (quesR != 0 && !CanWin(!isAlice, diff - 9, quesL, quesR - 1))
-                return cache[key] = true;
+                if (quesR != 0 && !CanWin(!isAlice, diff - i, quesL, quesR - 1))
+                    return cache[key] = true;
+            }
 
             return cache[key] = false;
+
         }
 
         (int Questions, int DigitsSum) Scan(ReadOnlySpan<char> span)
