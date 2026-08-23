@@ -6,12 +6,12 @@ public class Solution
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
         var pairs = Math.Min(quesR, quesL);
-        return CanWin(isAlice: true, sumL - sumR, quesL - pairs, quesR - pairs);
+        return CanWin(true, sumL - sumR, quesL - pairs, quesR - pairs);
 
         bool CanWin(bool isAlice, int diff, int quesL, int quesR)
         {
             if (quesL == 0 && quesR == 0)
-                return isAlice && diff != 0;
+                return isAlice && diff != 0 || !isAlice && diff == 0;
 
             var key = (isAlice, diff, quesL, quesR);
             if (cache.TryGetValue(key, out var result))
@@ -27,7 +27,6 @@ public class Solution
             }
 
             return cache[key] = false;
-
         }
 
         (int Questions, int DigitsSum) Scan(ReadOnlySpan<char> span)
