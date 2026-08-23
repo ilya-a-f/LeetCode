@@ -4,7 +4,7 @@ public class Solution
     {
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
-        var cache = new Dictionary<long, bool>();
+        var cache = new Dictionary<(bool, int, int), bool>();
         return CanWin(true, sumL - sumR, quesL - quesR);
 
         bool CanWin(bool isAlice, int balance, int remaining)
@@ -15,7 +15,7 @@ public class Solution
                    || !isAlice && balance == 0;
             }
 
-            var key = ((long)balance << 32) | (uint)remaining;
+            var key = (isAlice, balance, remaining);
             if (cache.TryGetValue(key, out var result))
                 return result;
 
