@@ -13,10 +13,7 @@ public class Solution
         bool CanWin(int diff, int remaining)
         {
             if (remaining == 0)
-            {
-                var isAlice = int.IsEvenInteger(ques);
-                return isAlice && diff != 0;
-            }
+                return int.IsEvenInteger(ques) && diff != 0;
 
             var key = (diff, remaining);
             if (cache.TryGetValue(key, out var result))
