@@ -13,7 +13,8 @@ public class Solution
         bool CanWin(int balance, int remaining)
         {
             if (remaining == 0)
-                return aliceIsLast && balance != 0;
+                return aliceIsLast && balance != 0 ||
+                    !aliceIsLast && balance == 0;
 
             var key = (balance, remaining);
             if (cache.TryGetValue(key, out var result))
