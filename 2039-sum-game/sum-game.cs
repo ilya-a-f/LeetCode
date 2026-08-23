@@ -8,7 +8,7 @@ public class Solution
         var pairs = Math.Min(quesR, quesL);
         quesL -= pairs;
         quesR -= pairs;
-        var isLeft = quesL > 0;
+        var isLeft = quesL > 0 ? +1 : -1;
         return CanWin(true, sumL - sumR, quesL + quesR);
 
         bool CanWin(bool isAlice, int diff, int ques)
@@ -22,10 +22,7 @@ public class Solution
 
             for (var i = 0; i <= 9; i++)
             {
-                if (isLeft && !CanWin(!isAlice, diff + i, ques - 1))
-                    return cache[key] = true;
-
-                if (!isLeft && !CanWin(!isAlice, diff - i, ques - 1))
+                if (!CanWin(!isAlice, diff + isLeft * i, ques - 1))
                     return cache[key] = true;
             }
 
