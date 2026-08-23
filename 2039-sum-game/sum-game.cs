@@ -11,7 +11,7 @@ public class Solution
         bool CanWin(bool isAlice, int diff, int quesL, int quesR)
         {
             if (quesL == 0 && quesR == 0)
-                return diff != 0;
+                return isAlice && diff != 0;
 
             if (quesL == 1 && quesR == 0)
                return !isAlice && -9 <= diff && diff <= 0 || isAlice;
