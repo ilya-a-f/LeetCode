@@ -4,9 +4,7 @@ public class Solution
     {
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
-        if (int.IsOddInteger(quesL + quesR))
-            return true;
-
+        var aliceIsLast = int.IsOddInteger(quesL + quesR);
         var cache = new Dictionary<(int, int), bool>();
         var sign = quesL > quesR ? +1 : -1;
         var diff = Math.Abs(quesL - quesR);
@@ -15,7 +13,7 @@ public class Solution
         bool CanWin(int balance, int remaining)
         {
             if (remaining == 0)
-                return balance != 0;
+                return !aliceIsLast && balance != 0;
 
             var key = (balance, remaining);
             if (cache.TryGetValue(key, out var result))
