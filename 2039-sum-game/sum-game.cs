@@ -4,7 +4,7 @@ public class Solution
     {
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
-        var cache = new Dictionary<(bool, int, int), bool>();
+        var cache = new Dictionary<(int, int), bool>();
         return CanWin(true, sumL - sumR, quesL - quesR);
 
         bool CanWin(bool isAlice, int balance, int remaining)
@@ -15,14 +15,15 @@ public class Solution
                    || !isAlice && balance == 0;
             }
 
-            var key = (isAlice, balance, remaining);
+            var key = (balance, remaining);
             if (cache.TryGetValue(key, out var result))
                 return result;
 
             for (var i = 0; i <= 9; i++)
             {
-                var nextBalance = balance + Math.Sign(remaining) * i;
+                var nextBalance = balance + i * Math.Sign(remaining);
                 var nextRemaining = remaining - Math.Sign(remaining);
+
                 if (!CanWin(!isAlice, nextBalance, nextRemaining))
                     return cache[key] = true;
             }
