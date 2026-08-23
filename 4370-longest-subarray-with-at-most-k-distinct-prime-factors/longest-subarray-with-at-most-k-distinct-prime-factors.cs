@@ -4,15 +4,37 @@ public class Solution
     {
         var result = 0;
         var dict = new Dictionary<int, int>();
+        var factors = new Dictionary<int, List<int>>();
+
+        foreach (var num in nums)
+        {
+            if (factors.ContainsKey(num))
+                continue;
+            
+            var list = factors[num] = new();
+            var curr = num;
+            
+            for (var i = 2; i * i <= curr; i++)
+            {
+                while (curr % i == 0)
+                {
+                    list.Add(i);                    
+                    curr /= i;
+                }
+            }
+
+            if (curr != 1)
+                list.Add(curr);
+        }
 
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            foreach (var prime in PrimeFactors(nums[right]))
+            foreach (var prime in factors[nums[right]])
                 dict[prime] = dict.GetValueOrDefault(prime) + 1;
 
             while (dict.Count > k)
             {
-                foreach (var prime in PrimeFactors(nums[left]))
+                foreach (var prime in factors[nums[left]])
                 {
                     if (--dict[prime] == 0)
                         dict.Remove(prime);
@@ -25,20 +47,5 @@ public class Solution
         }
 
         return result;
-
-        IEnumerable<int> PrimeFactors(int num)
-        {
-            for (var i = 2; i * i <= num; i++)
-            {
-                while (num % i == 0)
-                {
-                    yield return i;
-                    num /= i;
-                }
-            }
-
-            if (num != 1)
-                yield return num;
-        }
     }
 }
