@@ -5,10 +5,12 @@ public class Solution
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
 
-        var sign = quesL > quesR ? +1 : -1;
         var cache = new Dictionary<(int, int), bool>();
         var aliceIsLast = int.IsEvenInteger(quesL - quesR);
-        return CanWin(sumL - sumR, Math.Abs(quesL - quesR));
+        var diff = quesL > quesR ? sumL - sumR : sumR - sumL;
+        if (diff > 0)
+            return true;
+        return CanWin(diff, Math.Abs(quesL - quesR));
 
         bool CanWin(int diff, int remaining)
         {
@@ -21,7 +23,7 @@ public class Solution
 
             for (var i = 0; i <= 9; i++)
             {
-                if (!CanWin(diff + sign * i, remaining - 1))
+                if (!CanWin(diff + i, remaining - 1))
                     return cache[key] = true;
             }
 
