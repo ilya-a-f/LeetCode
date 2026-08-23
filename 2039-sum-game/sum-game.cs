@@ -14,7 +14,7 @@ public class Solution
         {
             if (remaining == 0)
             {
-                var isAlice = (remaining % 2) == (ques % 2);
+                var isAlice = int.IsEvenInteger(ques);
                 return isAlice && diff != 0;
             }
 
