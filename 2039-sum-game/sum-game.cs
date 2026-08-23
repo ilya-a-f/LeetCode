@@ -5,11 +5,11 @@ public class Solution
         var cache = new Dictionary<(int, int), bool>();
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
-        var pairs = Math.Min(quesR, quesL);
-        quesL -= pairs;
-        quesR -= pairs;
-        var isLeft = quesL > 0 ? +1 : -1;
-        return CanWin(true, sumL - sumR, quesL + quesR);
+
+        var dir = quesL > quesR ? +1 : -1;
+        var pairs = Math.Min(quesL, quesR);
+        var ques = quesL + quesR - 2 * pairs;
+        return CanWin(true, sumL - sumR, ques);
 
         bool CanWin(bool isAlice, int diff, int ques)
         {
@@ -22,7 +22,7 @@ public class Solution
 
             for (var i = 0; i <= 9; i++)
             {
-                if (!CanWin(!isAlice, diff + isLeft * i, ques - 1))
+                if (!CanWin(!isAlice, diff + dir * i, ques - 1))
                     return cache[key] = true;
             }
 
