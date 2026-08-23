@@ -5,17 +5,18 @@ public class Solution
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
 
-        var dir = quesL > quesR ? +1 : -1;
-        var ques = Math.Abs(quesL - quesR);
         var cache = new Dictionary<(int, int), bool>();
-        return CanWin(sumL - sumR, ques);
+        return CanWin(sumL - sumR, Math.Abs(quesL - quesR));
 
         bool CanWin(int diff, int remaining)
         {
-            if (remaining == 0)
-                return int.IsEvenInteger(ques) && diff != 0;
-
             var key = (diff, remaining);
+            var dir = quesL > quesR ? +1 : -1;
+            var isAlice = (quesL % 2 == quesR % 2);
+
+            if (remaining == 0)
+                return isAlice && diff != 0;
+
             if (cache.TryGetValue(key, out var result))
                 return result;
 
