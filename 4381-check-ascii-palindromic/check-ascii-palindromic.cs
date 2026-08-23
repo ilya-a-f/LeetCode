@@ -11,18 +11,18 @@ public class Solution
         }
 
         return true;
+    }
 
-        bool IsPalindromic(char a, char b)
+    public bool IsPalindromic(char a, char b)
+    {
+        for (var i = 0; i < 8; i++)
         {
-            for (var i = 0; i < 8; i++)
-            {
-                var j = 8 - i - 1;
+            var j = 7 - i;
 
-                if (((a >> i) & 1) != ((b >> j) & 1))
-                    return false;
-            }
-
-            return true;
+            if (((a >> i) & 1) != ((b >> j) & 1))
+                return false;
         }
+
+        return true;
     }
 }
