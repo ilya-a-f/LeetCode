@@ -10,7 +10,7 @@ public class Solution
         {
             if (factors.ContainsKey(num))
                 continue;
-            
+
             var list = factors[num] = new();
             var curr = num;
             
@@ -27,17 +27,24 @@ public class Solution
                 list.Add(curr);
         }
 
+        var count = 0;
+
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
             foreach (var prime in factors[nums[right]])
-                dict[prime] = dict.GetValueOrDefault(prime) + 1;
+            {
+                dict.TryAdd(prime, 0);
+                
+                if (dict[prime]++ == 0)
+                    count++;
+            }
 
-            while (dict.Count > k)
+            while (count > k)
             {
                 foreach (var prime in factors[nums[left]])
                 {
                     if (--dict[prime] == 0)
-                        dict.Remove(prime);
+                        count--;
                 }
 
                 left += 1;
