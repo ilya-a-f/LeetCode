@@ -14,7 +14,7 @@ public class Solution
         bool CanWin(bool isAlice, int diff, int ques)
         {
             if (ques == 0)
-                return isAlice && diff != 0 || !isAlice && diff == 0;
+                return isAlice && diff != 0;
 
             var key = (diff, ques);
             if (cache.TryGetValue(key, out var result))
