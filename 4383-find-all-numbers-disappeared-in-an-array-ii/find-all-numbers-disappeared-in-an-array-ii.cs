@@ -4,20 +4,24 @@ public class Solution
     {
         var result = new List<IList<int>>();
         var set = nums.ToHashSet();
-        set.Add(upper + 1);
         var last = lower - 1;
 
-        for (var num = lower; num <= upper + 1; num++)
+        for (var num = lower; num <= upper; num++)
         {
             if (set.Contains(num))
             {
-                if (last + 1 <= num - 1)
-                    result.Add([last + 1, num - 1]);
-
+                TryAdd(last + 1, num - 1);
                 last = num;
             }
         }
 
+        TryAdd(last + 1, upper);
         return result;
+
+        void TryAdd(int from, int to)
+        {
+            if (from <= to)
+                result.Add([from, to]);
+        }
     }
 }
