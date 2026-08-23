@@ -4,24 +4,26 @@ public class Solution
     {
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
         var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
-        var aliceIsLast = int.IsOddInteger(quesL + quesR);
-        var cache = new Dictionary<(int, int), bool>();
-        var sign = quesL > quesR ? +1 : -1;
-        var diff = Math.Abs(quesL - quesR);
-        return CanWin(sumL - sumR, diff);
+        var cache = new Dictionary<(bool, int, int), bool>();
+        return CanWin(true, sumL - sumR, quesL - quesR);
 
-        bool CanWin(int balance, int remaining)
+        bool CanWin(bool isAlice, int balance, int remaining)
         {
             if (remaining == 0)
-                return !aliceIsLast && balance != 0;
+            {
+                return isAlice && balance != 0
+                   || !isAlice && balance == 0;
+            }
 
-            var key = (balance, remaining);
+            var key = (isAlice, balance, remaining);
             if (cache.TryGetValue(key, out var result))
                 return result;
 
             for (var i = 0; i <= 9; i++)
             {
-                if (!CanWin(balance + sign * i, remaining - 1))
+                var nextBalance = balance + Math.Sign(remaining) * i;
+                var nextRemaining = remaining - Math.Sign(remaining);
+                if (!CanWin(!isAlice, nextBalance, nextRemaining))
                     return cache[key] = true;
             }
 
