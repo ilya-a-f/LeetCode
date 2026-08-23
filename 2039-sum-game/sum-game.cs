@@ -2,28 +2,26 @@ public class Solution
 {
     public bool SumGame(string num)
     {
-        var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
         var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
-
-        var cache = new Dictionary<(int, int), bool>();
+        var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
         var aliceIsLast = int.IsEvenInteger(quesL - quesR);
-        var diff = quesL > quesR ? sumL - sumR : sumR - sumL;
-        if (diff > 0)
-            return true;
-        return CanWin(diff, Math.Abs(quesL - quesR));
+        var cache = new Dictionary<(int, int), bool>();
+        var sign = quesL > quesR ? +1 : -1;
+        var diff = Math.Abs(quesL - quesR);
+        return CanWin(sumL - sumR, diff);
 
-        bool CanWin(int diff, int remaining)
+        bool CanWin(int balance, int remaining)
         {
             if (remaining == 0)
-                return aliceIsLast && diff != 0;
+                return aliceIsLast && balance != 0;
 
-            var key = (diff, remaining);
+            var key = (balance, remaining);
             if (cache.TryGetValue(key, out var result))
                 return result;
 
             for (var i = 0; i <= 9; i++)
             {
-                if (!CanWin(diff + i, remaining - 1))
+                if (!CanWin(balance + sign * i, remaining - 1))
                     return cache[key] = true;
             }
 
