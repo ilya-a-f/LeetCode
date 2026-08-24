@@ -14,7 +14,8 @@ public class MRUQueue
         for (var i = 1; i <= n; i++)
         {
             var node = linkedList.AddLast(i);
-            var (block, offset) = int.DivRem(i - 1, blockWidth);
+            var block = (i - 1) / blockWidth;
+            var offset = (i - 1) % blockWidth;
 
             if (offset == 0)
                 blockHeads[block] = node;
