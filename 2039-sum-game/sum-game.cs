@@ -2,9 +2,10 @@ public class Solution
 {
     public bool SumGame(string num)
     {
-        var cache = new Dictionary<int, bool>();
-        var (quesR, sumR) = Scan(num.AsSpan(num.Length / 2));
-        var (quesL, sumL) = Scan(num.AsSpan(0, num.Length / 2));
+        var half = num.Length / 2;
+        var (quesL, sumL) = Scan(num.AsSpan(0, half));
+        var (quesR, sumR) = Scan(num.AsSpan(half, half));
+        var cache = new Dictionary<(bool, int, int), bool>();
         return CanWin(isAlice: true, sumL - sumR, quesL - quesR);
 
         bool CanWin(bool isAlice, int balance, int remaining)
@@ -15,7 +16,7 @@ public class Solution
                    || !isAlice && balance == 0;
             }
 
-            var key = remaining * 100_000 + balance;
+            var key = (isAlice, balance, remaining);
             if (cache.TryGetValue(key, out var result))
                 return result;
 
