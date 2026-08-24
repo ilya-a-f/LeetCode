@@ -26,8 +26,8 @@ public class MRUQueue
     {
         var block = (k - 1) / blockWidth;
         var offset = (k - 1) % blockWidth;
-        var node = blockHeads[block];
 
+        var node = blockHeads[block];
         for (var i = offset; i > 0; i--)
             node = node.Next;
 
