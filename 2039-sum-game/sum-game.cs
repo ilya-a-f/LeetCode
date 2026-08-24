@@ -15,7 +15,7 @@ public class Solution
                    || !isAlice && balance == 0;
             }
 
-            var key = remaining * 1_000_000 + balance;
+            var key = remaining * 100_000 + balance;
             if (cache.TryGetValue(key, out var result))
                 return result;
 
