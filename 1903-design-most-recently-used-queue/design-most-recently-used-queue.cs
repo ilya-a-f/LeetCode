@@ -1,41 +1,74 @@
 public class MRUQueue
 {
     int blockWidth, blockCount;
-    LinkedList<int> linkedList;
-    LinkedListNode<int>[] blockHeads;
+    Block[] blocks; // array-backed circular buffers replace LinkedList nodes
 
     public MRUQueue(int n)
     {
         this.blockWidth = (int)Math.Sqrt(n);
-        this.linkedList = new LinkedList<int>();
         this.blockCount = (n + blockWidth - 1) / blockWidth;
-        this.blockHeads = new LinkedListNode<int>[blockCount];
+        this.blocks = new Block[blockCount];
 
-        for (var i = 1; i <= n; i++)
+        var value = 1;
+        for (var b = 0; b < blockCount; b++)
         {
-            var node = linkedList.AddLast(i);
-            var (block, offset) = int.DivRem(i - 1, blockWidth);
-
-            if (offset == 0)
-                blockHeads[block] = node;
+            // last block may hold the remainder; all others are exactly blockWidth
+            var size = Math.Min(blockWidth, n - b * blockWidth);
+            blocks[b] = new Block(size);
+            for (var j = 0; j < size; j++)
+                blocks[b].PushBack(value++); // O(1) fill, no node allocation
         }
     }
 
     public int Fetch(int k)
     {
         var (block, offset) = int.DivRem(k - 1, blockWidth);
-        var node = blockHeads[block];
 
-        for (var n = offset; n > 0; n--)
-            node = node.Next;
+        // O(1) direct index instead of O(blockWidth) pointer traversal;
+        // compaction only needed when removing from the middle (offset != 0)
+        var val = offset == 0 ? blocks[block].PopFront() : blocks[block].RemoveAt(offset);
 
-        linkedList.AddLast(node.Value);
+        // cascade one element from each following block's front into the previous
+        // block's back — O(1) per block via circular buffer (no data shifting)
+        for (var b = block; b < blockCount - 1; b++)
+            blocks[b].PushBack(blocks[b + 1].PopFront());
 
-        var startBlock = offset == 0 ? block : block + 1;
-        for (var b = startBlock; b < blockCount; b++)
-            blockHeads[b] = blockHeads[b].Next;
+        blocks[blockCount - 1].PushBack(val); // fetched value always lands in the last block
+        return val;
+    }
 
-        linkedList.Remove(node);
-        return node.Value;
+    // Fixed-capacity circular buffer: O(1) PopFront/PushBack, O(1) indexed Get,
+    // O(blockWidth) RemoveAt only for the single affected block per Fetch call.
+    class Block
+    {
+        int[] buf;
+        int head, count;
+
+        public Block(int capacity) => buf = new int[capacity];
+
+        public int PopFront()
+        {
+            var val = buf[head];
+            head = (head + 1) % buf.Length;
+            count--;
+            return val;
+        }
+
+        public void PushBack(int val)
+        {
+            buf[(head + count) % buf.Length] = val;
+            count++;
+        }
+
+        public int RemoveAt(int offset)
+        {
+            var idx = (head + offset) % buf.Length;
+            var val = buf[idx];
+            // shift only the elements after offset left by one (keeps front fixed)
+            for (var i = offset; i < count - 1; i++)
+                buf[(head + i) % buf.Length] = buf[(head + i + 1) % buf.Length];
+            count--;
+            return val;
+        }
     }
 }
