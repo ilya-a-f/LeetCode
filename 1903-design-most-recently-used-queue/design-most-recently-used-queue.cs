@@ -28,7 +28,7 @@ public class MRUQueue
         var offset = (k - 1) % blockWidth;
 
         var node = blockHeads[block];
-        for (var i = offset; i > 0; i--)
+        for (var i = 0; i < offset; i++)
             node = node.Next;
 
         linkedList.AddLast(node.Value);
