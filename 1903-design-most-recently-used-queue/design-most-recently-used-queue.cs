@@ -1,0 +1,41 @@
+public class MRUQueue
+{
+    int blockWidth, blockCount;
+    LinkedList<int> linkedList;
+    LinkedListNode<int>[] blocks;
+
+    public MRUQueue(int n)
+    {
+        this.blockWidth = (int)Math.Sqrt(n);
+        this.linkedList = new LinkedList<int>();
+        this.blockCount = (n + blockWidth - 1) / blockWidth;
+        this.blocks = new LinkedListNode<int>[blockCount];
+
+        for (var i = 1; i <= n; i++)
+        {
+            var node = linkedList.AddLast(i);
+            var (block, offset) = int.DivRem(i - 1, blockWidth);
+
+            if (offset == 0)
+                blocks[block] = node;
+        }
+    }
+
+    public int Fetch(int k)
+    {
+        var (block, offset) = int.DivRem(k - 1, blockWidth);
+        var node = blocks[block];
+
+        for (var n = offset; n > 0; n--)
+            node = node.Next;
+
+        linkedList.AddLast(node.Value);
+
+        var startBlock = offset == 0 ? block : block + 1;
+        for (var b = startBlock; b < blocks.Length; b++)
+            blocks[b] = blocks[b].Next;
+
+        linkedList.Remove(node);
+        return node.Value;
+    }
+}
