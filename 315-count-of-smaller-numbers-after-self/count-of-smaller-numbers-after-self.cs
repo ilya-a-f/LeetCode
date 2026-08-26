@@ -2,46 +2,46 @@ public class Solution
 {
     public IList<int> CountSmaller(int[] nums)
     {
-        var mapping = new Dictionary<int, int>();
+        var mapping = CalculateMapping();
+        var counts = new int[nums.Length];
+        var freqSum = new int[mapping.Count + 1];
 
-        foreach (var num in nums.Order())
+        for (var i = 1; i <= nums.Length; i++)
         {
-            if (!mapping.ContainsKey(num))
-                mapping[num] = mapping.Count + 1;
+            var mapped = mapping[nums[^i]];
+            counts[^i] = Count(mapped - 1);
+            Increment(mapped);
         }
 
-        var n = nums.Length;
-        var count = mapping.Count;
-        var prefixSum = new int[count + 1];
-        var result = new int[n];
+        return counts;
 
-        for (var i = nums.Length - 1; i >= 0; i--)
+        void Increment(int index)
         {
-            result[i] = Count(nums[i]);
-            Append(nums[i]);
+            for (var i = index; i < freqSum.Length; i += i & -i)
+                freqSum[i] += 1;
         }
 
-        return result;
-
-        void Append(int value)
+        int Count(int index)
         {
-            var mapped = mapping[value];
-
-            for (var i = mapped; i < count; i += i & -i)
-                prefixSum[i] += 1;
-        }
-
-        int Count(int limit)
-        {
-            var mapped = mapping.GetValueOrDefault(limit) - 1;
             var count = 0;
-            if (mapped == 0)
-                return 0;
 
-            for (var i = mapped; i > 0; i -= i & -i)
-                count += prefixSum[i];
-            
+            for (var i = index; i > 0; i -= i & -i)
+                count += freqSum[i];
+
             return count;
+        }
+
+        Dictionary<int, int> CalculateMapping()
+        {
+            var mapping = new Dictionary<int, int>();
+
+            foreach (var num in nums.Order())
+            {
+                if (!mapping.ContainsKey(num))
+                    mapping[num] = mapping.Count + 1;
+            }
+
+            return mapping;
         }
     }
 }
