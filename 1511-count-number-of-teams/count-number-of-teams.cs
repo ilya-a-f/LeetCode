@@ -4,16 +4,24 @@ public class Solution
     {
         var result = 0;
         var n = rating.Length;
+        var leftLT  = new int[n];
+        var leftGT  = new int[n];
+        var rightLT = new int[n];
+        var rightGT = new int[n];
 
-        for (var i = 0    ; i < n; i++)
-        for (var j = i + 1; j < n; j++)
-        for (var k = j + 1; k < n; k++)
+        for (var r = 0; r < n; r++)
+        for (var l = 0; l < r; l++)
         {
-            if (rating[i] < rating[j] && rating[j] < rating[k])
-                result += 1;
+            leftLT[r]  += rating[l] < rating[r] ? 1 : 0;
+            leftGT[r]  += rating[l] > rating[r] ? 1 : 0;
+            rightGT[l] += rating[l] < rating[r] ? 1 : 0;
+            rightLT[l] += rating[l] > rating[r] ? 1 : 0;
+        }
 
-            if (rating[i] > rating[j] && rating[j] > rating[k])
-                result += 1;
+        for (var i = 0; i < n; i++)
+        {
+            result += leftLT[i] * rightGT[i];
+            result += leftGT[i] * rightLT[i];
         }
 
         return result;
