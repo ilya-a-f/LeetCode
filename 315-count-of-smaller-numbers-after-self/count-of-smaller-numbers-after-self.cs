@@ -4,7 +4,7 @@ public class Solution
     {
         var mapping = CalculateMapping();
         var counts = new int[nums.Length];
-        var freqSum = new int[mapping.Count + 1];
+        var freqSum = new int[mapping.Count];
 
         for (var i = 1; i <= nums.Length; i++)
         {
@@ -34,11 +34,12 @@ public class Solution
         Dictionary<int, int> CalculateMapping()
         {
             var mapping = new Dictionary<int, int>();
+            mapping.Add(int.MinValue, 0);
 
             foreach (var num in nums.Order())
             {
                 if (!mapping.ContainsKey(num))
-                    mapping[num] = mapping.Count + 1;
+                    mapping[num] = mapping.Count;
             }
 
             return mapping;
