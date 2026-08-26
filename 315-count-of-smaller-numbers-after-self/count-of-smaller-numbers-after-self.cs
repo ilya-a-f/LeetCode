@@ -15,17 +15,17 @@ public class Solution
 
         return counts;
 
-        void Increment(int index)
+        void Increment(int val)
         {
-            for (var i = index; i < freqSum.Length; i += i & -i)
+            for (var i = val; i < freqSum.Length; i += i & -i)
                 freqSum[i] += 1;
         }
 
-        int Count(int index)
+        int Count(int val)
         {
             var count = 0;
 
-            for (var i = index; i > 0; i -= i & -i)
+            for (var i = val; i > 0; i -= i & -i)
                 count += freqSum[i];
 
             return count;
