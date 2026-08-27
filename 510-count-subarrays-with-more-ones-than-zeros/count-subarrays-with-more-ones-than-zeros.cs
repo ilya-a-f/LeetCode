@@ -20,7 +20,7 @@ public class Solution
         return result;
     }
 
-    (int Min, int Max) GetBalanceMinMax(int[] nums)
+    public (int Min, int Max) GetBalanceMinMax(int[] nums)
     {
         var balance = 0;
         var (min, max) = (0, 0);
