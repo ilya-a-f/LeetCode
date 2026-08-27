@@ -13,7 +13,7 @@ public class Solution
         {
             switch (query[0], query[1], query[2])
             {
-                case (1, var l, var r) when r - 1 > l:
+                case (1, var l, var r) when l < r - 1:
                     var sumR = tree.PrefixSum(r - 1);
                     var sumL = tree.PrefixSum(l);
                     result.Add(sumR - sumL);
@@ -40,7 +40,7 @@ public class Solution
         return result;
 
         int IsPeak(int index) => 
-            index - 1 >= 0 && index + 1 < n &&
+            index > 0 && index + 1 < n &&
             nums[index] > nums[index - 1] &&
             nums[index] > nums[index + 1] ? 1 : 0;
     }
@@ -48,16 +48,18 @@ public class Solution
 
 public class FenwickTree
 {
-    public int[] treeArray;
+    int size;
+    int[] treeArray;
 
-    public FenwickTree(int n)
+    public FenwickTree(int size)
     {
-        this.treeArray = new int[n + 1];
+        this.size = size;
+        this.treeArray = new int[size + 1];
     }
 
     public void Update(int index, int delta)
     {
-        if (index < 0 || delta == 0)
+        if (index < 0 || index >= size || delta == 0)
             return;
 
         for (var i = ++index; i < treeArray.Length; i += i & -i)
