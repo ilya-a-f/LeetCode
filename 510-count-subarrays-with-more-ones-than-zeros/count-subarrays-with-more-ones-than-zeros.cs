@@ -4,50 +4,63 @@ public class Solution
     {
         var diff = 0;
         var result = 0;
-        var offset = CalcOffset();
-        var tree = new int[nums.Length + 1];
+        var (min, max) = GetMinMax();
+        var offset = Math.Abs(min);
+        var tree = new FenwickTree(max - min);
 
-        Increase(offset);
+        tree.Increase(offset);
 
         foreach (var num in nums)
         {
             diff += num == 1 ? 1 : -1;
-            Increase(diff + offset);
+            tree.Increase(diff + offset);
 
             var index = diff + offset - 1;
-            result += PrefixSum(index);
+            result += tree.PrefixSum(index);
             result %= 1_000_000_007;
         }
 
         return result;
 
-        void Increase(int index)
+        (int Min, int Max) GetMinMax()
         {
-            for (var i = index; i < tree.Length; i += i & -i)
-                tree[i]++;
-        }
-
-        int PrefixSum(int index)
-        {
-            var sum = 0;
-
-            for (var i = index; i > 0; i -= i & -i)
-                sum += tree[i];
-
-            return sum;
-        }
-
-        int CalcOffset()
-        {
-            int min = 0, diff = 0;
+            var diff = 0;
+            var (min, max) = (0, 0);
 
             foreach (var num in nums)
             {
                 diff += num == 1 ? 1 : -1;
+                max = Math.Max(max, diff);
                 min = Math.Min(min, diff);
             }
 
-            return Math.Abs(min) + 1;
+            return (min, max);
         }
+    }
+}
+
+public class FenwickTree
+{
+    int[] tree;
+
+    public FenwickTree(int n)
+    {
+        this.tree = new int[n + 1];
+    }
+
+    public void Increase(int index)
+    {
+        for (var i = ++index; i < tree.Length; i += i & -i)
+            tree[i]++;
+    }
+
+    public int PrefixSum(int index)
+    {
+        var sum = 0;
+
+        for (var i = ++index; i > 0; i -= i & -i)
+            sum += tree[i];
+
+        return sum;
     }
 }
