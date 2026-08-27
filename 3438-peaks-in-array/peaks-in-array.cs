@@ -13,14 +13,14 @@ public class Solution
         {
             switch (query[0], query[1], query[2])
             {
-                case (1, var l, var r) when r - l < 2:
-                    result.Add(0);
-                    break;
-
-                case (1, var l, var r):
+                case (1, var l, var r) when l < r - 1:
                     var sumR = tree.PrefixSum(r - 1);
                     var sumL = tree.PrefixSum(l);
                     result.Add(sumR - sumL);
+                    break;
+
+                case (1, var l, var r):
+                    result.Add(0);
                     break;
 
                 case (2, var index, var val):
