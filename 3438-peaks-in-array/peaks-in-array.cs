@@ -57,7 +57,7 @@ public class FenwickTree
 
     public void Update(int index, int delta)
     {
-        if (delta == 0 || index < 0 || index + 1 > treeArray.Length)
+        if (delta == 0 || index < 0 || index > treeArray.Length)
             return;
 
         for (var i = ++index; i < treeArray.Length; i += i & -i)
@@ -66,7 +66,7 @@ public class FenwickTree
 
     public int PrefixSum(int index)
     {
-        if (index < 0 || index + 1 > treeArray.Length)
+        if (index < 0 || index > treeArray.Length)
             return 0;
 
         var sum = 0;
