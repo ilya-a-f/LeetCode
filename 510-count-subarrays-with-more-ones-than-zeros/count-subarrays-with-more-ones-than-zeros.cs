@@ -47,7 +47,7 @@ public class Solution
             }
 
             var offset = Math.Abs(min) + 1;
-            var tree = new int[max + offset + 1];
+            var tree = new int[max + offset];
             return (tree, offset);
         }
     }
