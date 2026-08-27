@@ -7,15 +7,13 @@ public class Solution
         var tree = new FenwickTree(n);
 
         for (var i = 0; i < n; i++)
-        {
             tree.Update(i, IsPeak(i));
-        }
 
         foreach (var query in queries)
         {
             switch (query[0], query[1], query[2])
             {
-                case (1, var l, var r) when r - l + 1 >= 3:
+                case (1, var l, var r) when r - 1 > l:
                     var sumR = tree.PrefixSum(r - 1);
                     var sumL = tree.PrefixSum(l);
                     result.Add(sumR - sumL);
@@ -26,15 +24,15 @@ public class Solution
                     break;
 
                 case (2, var index, var val):
-                    tree.Update(index - 1, -IsPeak(index - 1));
-                    tree.Update(index    , -IsPeak(index    ));
-                    tree.Update(index + 1, -IsPeak(index + 1));
+                    var peak1 = IsPeak(index - 1);
+                    var peak2 = IsPeak(index    );
+                    var peak3 = IsPeak(index + 1);
 
                     nums[index] = val;
 
-                    tree.Update(index - 1, +IsPeak(index - 1));
-                    tree.Update(index    , +IsPeak(index    ));
-                    tree.Update(index + 1, +IsPeak(index + 1));
+                    tree.Update(index - 1, IsPeak(index - 1) - peak1);
+                    tree.Update(index    , IsPeak(index    ) - peak2);
+                    tree.Update(index + 1, IsPeak(index + 1) - peak3);
                     break;
             }
         }
