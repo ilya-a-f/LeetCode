@@ -2,39 +2,37 @@ public class Solution
 {
     public int SubarraysWithMoreOnesThanZeroes(int[] nums)
     {
-        var diff = 0;
-        var result = 0;
-        var (min, max) = GetMinMax();
+        var (min, max) = GetBalanceMinMax(nums);
         var tree = new FenwickTree(max - min + 1);
-
-        tree.Increase(-min);
+        int result = 0, balance = 0, offset = -min;
+        tree.Update(offset, +1);
 
         foreach (var num in nums)
         {
-            diff += num == 1 ? 1 : -1;
-            tree.Increase(diff - min);
+            balance += num == 1 ? +1 : -1;
+            tree.Update(balance + offset, +1);
 
-            var index = diff - min - 1;
-            result += tree.PrefixSum(index);
+            var less = balance + offset - 1;
+            result += tree.PrefixSum(less);
             result %= 1_000_000_007;
         }
 
         return result;
+    }
 
-        (int Min, int Max) GetMinMax()
+    (int Min, int Max) GetBalanceMinMax(int[] nums)
+    {
+        var balance = 0;
+        var (min, max) = (0, 0);
+
+        foreach (var num in nums)
         {
-            var diff = 0;
-            var (min, max) = (0, 0);
-
-            foreach (var num in nums)
-            {
-                diff += num == 1 ? 1 : -1;
-                max = Math.Max(max, diff);
-                min = Math.Min(min, diff);
-            }
-
-            return (min, max);
+            balance += num == 1 ? +1 : -1;
+            max = Math.Max(max, balance);
+            min = Math.Min(min, balance);
         }
+
+        return (min, max);
     }
 }
 
@@ -47,10 +45,10 @@ public class FenwickTree
         this.tree = new int[n + 1];
     }
 
-    public void Increase(int index)
+    public void Update(int index, int delta)
     {
         for (var i = ++index; i < tree.Length; i += i & -i)
-            tree[i]++;
+            tree[i] += delta;
     }
 
     public int PrefixSum(int index)
