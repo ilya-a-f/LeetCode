@@ -2,17 +2,19 @@ public class Solution
 {
     public int SubarraysWithMoreOnesThanZeroes(int[] nums)
     {
-        var sum = 0;
+        var diff = 0;
         var result = 0;
         var (tree, offset) = BuildTree();
         Increase(offset);
 
         foreach (var num in nums)
         {
-            sum += num == 1 ? +1 : -1;
-            result += Query(sum + offset - 1);
+            diff += num == 1 ? 1 : -1;
+            Increase(diff + offset);
+
+            var index = diff + offset - 1;
+            result += PrefixSum(index);
             result %= 1_000_000_007;
-            Increase(sum + offset);
         }
 
         return result;
@@ -23,7 +25,7 @@ public class Solution
                 tree[i]++;
         }
 
-        int Query(int index)
+        int PrefixSum(int index)
         {
             var sum = 0;
 
@@ -35,15 +37,13 @@ public class Solution
 
         (int[] tree, int offset) BuildTree()
         {
-            var max = 0;
-            var min = 0;
-            var sum = 0;
+            int max = 0, min = 0, diff = 0;
 
             foreach (var num in nums)
             {
-                sum += num == 1 ? +1 : -1;
-                max = Math.Max(max, sum);
-                min = Math.Min(min, sum);
+                diff += num == 1 ? 1 : -1;
+                max = Math.Max(max, diff);
+                min = Math.Min(min, diff);
             }
 
             var offset = Math.Abs(min) + 1;
