@@ -15,7 +15,7 @@ public class Solution
         {
             switch (query[0], query[1], query[2])
             {
-                case (1, var l, var r) when r - 1 > l:
+                case (1, var l, var r) when r - l + 1 >= 3:
                     var sumR = tree.PrefixSum(r - 1);
                     var sumL = tree.PrefixSum(l);
                     result.Add(sumR - sumL);
