@@ -70,6 +70,9 @@ public class FenwickTree
     {
         var sum = 0;
 
+        if (index < 0 || index >= size)
+            return sum;
+
         for (var i = ++index; i > 0; i -= i & -i)
             sum += treeArray[i];
 
