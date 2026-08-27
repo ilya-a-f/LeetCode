@@ -5,16 +5,17 @@ public class Solution
         var diff = 0;
         var result = 0;
         var (min, max) = GetMinMax();
-        var tree = new FenwickTree(max - min);
+        var tree = new FenwickTree(max - min + 1);
+        var offset = -min;
 
-        tree.Increase(-min);
+        tree.Increase(offset);
 
         foreach (var num in nums)
         {
             diff += num == 1 ? 1 : -1;
-            tree.Increase(diff - min);
+            tree.Increase(diff + offset);
 
-            var index = diff - min - 1;
+            var index = diff + offset - 1;
             result += tree.PrefixSum(index);
             result %= 1_000_000_007;
         }
