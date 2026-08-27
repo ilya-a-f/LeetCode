@@ -57,7 +57,7 @@ public class FenwickTree
 
     public void Update(int index, int delta)
     {
-        if (delta == 0 || index < 0 || index > treeArray.Length)
+        if (index < 0 || delta == 0)
             return;
 
         for (var i = ++index; i < treeArray.Length; i += i & -i)
