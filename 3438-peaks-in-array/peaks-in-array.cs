@@ -13,26 +13,26 @@ public class Solution
         {
             switch (query[0], query[1], query[2])
             {
-                case (1, var l, var r) when l < r - 1:
+                case (1, var l, var r) when r - l <= 1:
+                    result.Add(0);
+                    break;
+
+                case (1, var l, var r):
                     var sumR = tree.PrefixSum(r - 1);
                     var sumL = tree.PrefixSum(l);
                     result.Add(sumR - sumL);
                     break;
 
-                case (1, var l, var r):
-                    result.Add(0);
-                    break;
-
                 case (2, var index, var val):
-                    var peak1 = IsPeak(index - 1);
-                    var peak2 = IsPeak(index    );
-                    var peak3 = IsPeak(index + 1);
+                    var peakL = IsPeak(index - 1);
+                    var peakM = IsPeak(index    );
+                    var peakR = IsPeak(index + 1);
 
                     nums[index] = val;
 
-                    tree.Update(index - 1, IsPeak(index - 1) - peak1);
-                    tree.Update(index    , IsPeak(index    ) - peak2);
-                    tree.Update(index + 1, IsPeak(index + 1) - peak3);
+                    tree.Update(index - 1, IsPeak(index - 1) - peakL);
+                    tree.Update(index    , IsPeak(index    ) - peakM);
+                    tree.Update(index + 1, IsPeak(index + 1) - peakR);
                     break;
             }
         }
@@ -40,7 +40,8 @@ public class Solution
         return result;
 
         int IsPeak(int index) => 
-            index > 0 && index + 1 < n &&
+            index > 0 &&
+            index < n - 1 &&
             nums[index] > nums[index - 1] &&
             nums[index] > nums[index + 1] ? 1 : 0;
     }
