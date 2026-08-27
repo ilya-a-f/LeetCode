@@ -13,7 +13,7 @@ public class Solution
         {
             switch (query[0], query[1], query[2])
             {
-                case (1, var l, var r) when r - l <= 1:
+                case (1, var l, var r) when r - l < 2:
                     result.Add(0);
                     break;
 
