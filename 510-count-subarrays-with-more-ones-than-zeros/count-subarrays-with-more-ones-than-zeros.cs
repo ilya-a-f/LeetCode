@@ -4,7 +4,8 @@ public class Solution
     {
         var diff = 0;
         var result = 0;
-        var (tree, offset) = BuildTree();
+        var tree = new int[nums.Length + 1];
+        var offset = CalcOffset();
         Increase(offset);
 
         foreach (var num in nums)
@@ -35,7 +36,7 @@ public class Solution
             return sum;
         }
 
-        (int[] tree, int offset) BuildTree()
+        int CalcOffset()
         {
             int max = 0, min = 0, diff = 0;
 
@@ -46,9 +47,7 @@ public class Solution
                 min = Math.Min(min, diff);
             }
 
-            var offset = Math.Abs(min) + 1;
-            var tree = new int[max + offset];
-            return (tree, offset);
+            return Math.Abs(min) + 1;
         }
     }
 }
