@@ -4,8 +4,9 @@ public class Solution
     {
         var diff = 0;
         var result = 0;
-        var tree = new int[nums.Length + 1];
         var offset = CalcOffset();
+        var tree = new int[nums.Length + 1];
+
         Increase(offset);
 
         foreach (var num in nums)
