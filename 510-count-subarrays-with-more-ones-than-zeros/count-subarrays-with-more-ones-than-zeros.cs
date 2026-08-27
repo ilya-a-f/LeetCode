@@ -39,12 +39,11 @@ public class Solution
 
         int CalcOffset()
         {
-            int max = 0, min = 0, diff = 0;
+            int min = 0, diff = 0;
 
             foreach (var num in nums)
             {
                 diff += num == 1 ? 1 : -1;
-                max = Math.Max(max, diff);
                 min = Math.Min(min, diff);
             }
 
