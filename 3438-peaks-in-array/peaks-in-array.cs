@@ -25,13 +25,13 @@ public class Solution
 
                 case (2, var index, var val):
                     var peakL = IsPeak(index - 1);
-                    var peakM = IsPeak(index    );
+                    var peakM = IsPeak(index + 0);
                     var peakR = IsPeak(index + 1);
 
                     nums[index] = val;
 
                     tree.Update(index - 1, IsPeak(index - 1) - peakL);
-                    tree.Update(index    , IsPeak(index    ) - peakM);
+                    tree.Update(index + 0, IsPeak(index + 0) - peakM);
                     tree.Update(index + 1, IsPeak(index + 1) - peakR);
                     break;
             }
