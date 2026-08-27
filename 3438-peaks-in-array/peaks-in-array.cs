@@ -66,9 +66,6 @@ public class FenwickTree
 
     public int PrefixSum(int index)
     {
-        //if (index > treeArray.Length)
-          //  return 0;
-
         var sum = 0;
 
         for (var i = ++index; i > 0; i -= i & -i)
