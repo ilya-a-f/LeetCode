@@ -9,9 +9,9 @@ public class Solution
         for (var i = 0; i < n; i++)
             tree.Update(i, IsPeak(i));
 
-        foreach (var query in queries)
+        foreach (var q in queries)
         {
-            switch (query[0], query[1], query[2])
+            switch (q[0], q[1], q[2])
             {
                 case (1, var l, var r) when l < r - 1:
                     var sumR = tree.PrefixSum(r - 1);
@@ -40,8 +40,7 @@ public class Solution
         return result;
 
         int IsPeak(int index) => 
-            index > 0 &&
-            index < n - 1 &&
+            index > 0 && index + 1 < n &&
             nums[index] > nums[index - 1] &&
             nums[index] > nums[index + 1] ? 1 : 0;
     }
