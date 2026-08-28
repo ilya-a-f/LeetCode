@@ -3,10 +3,10 @@ public class Solution
     public int ReversePairs(int[] nums)
     {
         var result = 0;
-        MergeSort(nums, ref result);
+        MergeSort(nums);
         return result;
 
-        static void MergeSort(Span<int> span, ref int result)
+        void MergeSort(Span<int> span)
         {
             var n = span.Length;
             if (n <= 1)
@@ -15,10 +15,14 @@ public class Solution
             var mid = n / 2;
             var left = span[..mid];
             var right = span[mid..];
-            MergeSort(left, ref result);
-            MergeSort(right, ref result);
-            result += CountReversePairs(left, right);
+            MergeSort(left);
+            MergeSort(right);
+            CountReversePairs(left, right);
+            MergeSorted(span, left, right);
+        }
 
+        void MergeSorted(Span<int> span, Span<int> left, Span<int> right)
+        {
             var i = 0;
             var j = 0;
             var index = 0;
@@ -37,23 +41,22 @@ public class Solution
             buffer.CopyTo(span);
         }
 
-        static int CountReversePairs(Span<int> left, Span<int> right)
+        void CountReversePairs(Span<int> left, Span<int> right)
         {
             if (left.Length == 0 || right.Length == 0)
-                return 0;
+                return;
 
-            var i = 0;
-            var count = 0;
-            
-            for (var j = 0; j < right.Length; j++)
+            var j = 0;
+
+            for (var i = 0; i < left.Length; i++)
             {
-                while (i < left.Length && left[i] <= 2L * right[j])
-                    i++;
-                
-                count += left.Length - i;
-            }
+                while (j < right.Length && left[i] > 2L * right[j])
+                {
+                    j++;
+                }
 
-            return count;
+                result += j;
+            }
         }
     }
 }
