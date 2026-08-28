@@ -5,15 +5,6 @@ public class Solution
         if (nums.Length <= 1)
             return 0;
 
-        Span<int> buffer = stackalloc int[nums.Length]; // single shared scratch buffer allocated once for the whole run
-        return ReversePairs(nums, buffer);
-    }
-
-    int ReversePairs(Span<int> nums, Span<int> buffer)
-    {
-        if (nums.Length <= 1)
-            return 0;
-
         var result = 0;
         var mid = nums.Length / 2;
         var left = nums[..mid];
