@@ -1,24 +1,19 @@
 public class Solution
 {
-    public int ReversePairs(int[] nums)
+    public int ReversePairs(Span<int> nums)
     {
-        var result = 0;
-        MergeSort(nums);
+        int result = 0;
+        if (nums.Length <= 1)
+            return result;
+
+        var mid = nums.Length / 2;
+        var left = nums[..mid];
+        var right = nums[mid..];
+        result += ReversePairs(left);
+        result += ReversePairs(right);
+        CountReversePairs(left, right);
+        MergeSortedHalfs(nums, left, right);
         return result;
-
-        void MergeSort(Span<int> span)
-        {
-            if (span.Length <= 1)
-                return;
-
-            var mid = span.Length / 2;
-            var left = span[..mid];
-            var right = span[mid..];
-            MergeSort(left);
-            MergeSort(right);
-            CountReversePairs(left, right);
-            MergeSortedHalfs(span, left, right);
-        }
 
         void CountReversePairs(Span<int> left, Span<int> right)
         {
