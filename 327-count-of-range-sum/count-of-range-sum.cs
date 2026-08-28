@@ -20,7 +20,7 @@ public class Solution
             sum += nums[i];
 
             var indexLower = sums.BinarySearch(sum - lower);
-            var valueLower = Math.Abs(indexLower + 1) - 1;
+            var valueLower = Math.Max(indexLower, ~indexLower - 1);
             var countLower = tree.Query(valueLower);
 
             var indexUpper = sums.BinarySearch(sum - upper);
