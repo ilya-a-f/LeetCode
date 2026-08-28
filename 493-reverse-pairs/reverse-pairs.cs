@@ -8,7 +8,7 @@ public class Solution
 
         void MergeSort(Span<int> span)
         {
-            if (span.Length == 1)
+            if (span.Length <= 1)
                 return;
 
             var mid = span.Length / 2;
