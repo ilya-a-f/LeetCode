@@ -8,26 +8,26 @@ public class Solution
         for (var i = 0; i < n; i++)
             prefixSum[i + 1] = nums[i] + prefixSum[i];
 
-        var sums = prefixSum.Distinct().Order().ToArray();
+        Array.Sort(prefixSum);
 
         var sum = 0L;
         var result = 0;
-        var tree = new FenwickTree(sums.Length);
-        tree.Update(sums.BinarySearch(sum), +1);
+        var tree = new FenwickTree(prefixSum.Length);
+        tree.Update(prefixSum.BinarySearch(sum), +1);
 
         for (var i = 0; i < n; i++)
         {
             sum += nums[i];
 
-            var indexLower = sums.BinarySearch(sum - lower);
+            var indexLower = prefixSum.BinarySearch(sum - lower);
             var valueLower = Math.Abs(indexLower + 1) - 1;
             var countLower = tree.Query(valueLower);
 
-            var indexUpper = sums.BinarySearch(sum - upper);
+            var indexUpper = prefixSum.BinarySearch(sum - upper);
             var valueUpper = indexUpper < 0 ? ~indexUpper : indexUpper;
             var countUpper = tree.Query(valueUpper - 1);
 
-            tree.Update(sums.BinarySearch(sum), +1);
+            tree.Update(prefixSum.BinarySearch(sum), +1);
             result += countLower - countUpper;
         }
 
