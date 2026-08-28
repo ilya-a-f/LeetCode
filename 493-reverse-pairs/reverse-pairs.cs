@@ -4,7 +4,6 @@ public class Solution
     {
         var result = 0;
         MergeSort(nums, ref result);
-        Console.WriteLine(string.Join(",", nums));
         return result;
 
         static void MergeSort(Span<int> span, ref int result)
