@@ -3,31 +3,31 @@ public class Solution
     public int CountRangeSum(int[] nums, int lower, int upper)
     {
         var n = nums.Length;
-        var prefixSum = new long[n + 1];
+        var sums = new long[n + 1];
 
         for (var i = 0; i < n; i++)
-            prefixSum[i + 1] = nums[i] + prefixSum[i];
+            sums[i + 1] = sums[i] + nums[i];
 
-        Array.Sort(prefixSum);
+        Array.Sort(sums);
 
         var sum = 0L;
         var result = 0;
-        var tree = new FenwickTree(prefixSum.Length);
-        tree.Update(prefixSum.BinarySearch(sum), +1);
+        var tree = new FenwickTree(sums.Length);
+        tree.Update(sums.BinarySearch(sum), +1);
 
         for (var i = 0; i < n; i++)
         {
             sum += nums[i];
 
-            var indexLower = prefixSum.BinarySearch(sum - lower);
+            var indexLower = sums.BinarySearch(sum - lower);
             var valueLower = Math.Abs(indexLower + 1) - 1;
             var countLower = tree.Query(valueLower);
 
-            var indexUpper = prefixSum.BinarySearch(sum - upper);
-            var valueUpper = indexUpper < 0 ? ~indexUpper : indexUpper;
+            var indexUpper = sums.BinarySearch(sum - upper);
+            var valueUpper = Math.Max(indexUpper, ~indexUpper);
             var countUpper = tree.Query(valueUpper - 1);
 
-            tree.Update(prefixSum.BinarySearch(sum), +1);
+            tree.Update(sums.BinarySearch(sum), +1);
             result += countLower - countUpper;
         }
 
