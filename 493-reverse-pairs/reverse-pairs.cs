@@ -43,9 +43,6 @@ public class Solution
 
         void CountReversePairs(Span<int> left, Span<int> right)
         {
-            if (left.Length == 0 || right.Length == 0)
-                return;
-
             var j = 0;
 
             for (var i = 0; i < left.Length; i++)
