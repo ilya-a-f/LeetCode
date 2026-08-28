@@ -19,10 +19,12 @@ public class Solution
         {
             sum += nums[i];
 
+            // count sums less or equal (sum - lower)
             var indexLower = sums.BinarySearch(sum - lower);
             var valueLower = Math.Max(indexLower, ~indexLower - 1);
             var countLower = tree.Query(valueLower);
 
+            // count sums less than (sum - upper)
             var indexUpper = sums.BinarySearch(sum - upper);
             var valueUpper = Math.Max(indexUpper, ~indexUpper);
             var countUpper = tree.Query(valueUpper - 1);
