@@ -17,27 +17,7 @@ public class Solution
             MergeSort(left);
             MergeSort(right);
             CountReversePairs(left, right);
-            MergeSorted(span, left, right);
-        }
-
-        void MergeSorted(Span<int> span, Span<int> left, Span<int> right)
-        {
-            var i = 0;
-            var j = 0;
-            var index = 0;
-            var buffer = new int[span.Length];
-
-            while (index < buffer.Length)
-            {
-                if (i < left.Length && (
-                        j == right.Length ||
-                        left[i] <= right[j]))
-                    buffer[index++] = left[i++];
-                else
-                    buffer[index++] = right[j++];
-            }
-
-            buffer.CopyTo(span);
+            MergeSortedHalfs(span, left, right);
         }
 
         void CountReversePairs(Span<int> left, Span<int> right)
@@ -49,6 +29,28 @@ public class Solution
 
                 result += j;
             }
+        }
+
+        void MergeSortedHalfs(Span<int> span, Span<int> left, Span<int> right)
+        {
+            int i = 0, j = 0, index = 0;
+            Span<int> buffer = stackalloc int[span.Length];
+
+            while (i < left.Length && j < right.Length)
+            {
+                if (left[i] <= right[j])
+                    buffer[index++] = left[i++];
+                else
+                    buffer[index++] = right[j++];
+            }
+
+            while (i < left.Length)
+                buffer[index++] = left[i++];
+
+            while (j < right.Length)
+                buffer[index++] = right[j++];
+
+            buffer.CopyTo(span);
         }
     }
 }
