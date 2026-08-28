@@ -8,11 +8,11 @@ public class Solution
         for (var i = 0; i < n; i++)
             prefixSum[i + 1] = nums[i] + prefixSum[i];
 
-        var sums = prefixSum.Distinct().Order().ToList();
+        var sums = prefixSum.Distinct().Order().ToArray();
 
         var sum = 0L;
         var result = 0;
-        var tree = new FenwickTree(sums.Count);
+        var tree = new FenwickTree(sums.Length);
         tree.Update(sums.BinarySearch(sum), +1);
 
         for (var i = 0; i < n; i++)
