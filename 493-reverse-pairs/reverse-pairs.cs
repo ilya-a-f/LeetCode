@@ -8,11 +8,10 @@ public class Solution
 
         void MergeSort(Span<int> span)
         {
-            var n = span.Length;
-            if (n <= 1)
+            if (span.Length == 1)
                 return;
-            
-            var mid = n / 2;
+
+            var mid = span.Length / 2;
             var left = span[..mid];
             var right = span[mid..];
             MergeSort(left);
@@ -43,14 +42,10 @@ public class Solution
 
         void CountReversePairs(Span<int> left, Span<int> right)
         {
-            var j = 0;
-
-            for (var i = 0; i < left.Length; i++)
+            for (int i = 0, j = 0; i < left.Length; i++)
             {
                 while (j < right.Length && left[i] > 2L * right[j])
-                {
                     j++;
-                }
 
                 result += j;
             }
