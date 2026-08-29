@@ -2,7 +2,7 @@ public class Solution
 {
     public string[] LargestString(int[] nums)
     {
-        var buf = new List<char>();
+        var buf = new StringBuilder();
 
         return Array.ConvertAll(nums, num =>
         {
@@ -12,11 +12,11 @@ public class Solution
             {
                 var h = int.Log2(num);
                 h = Math.Min(h, 'z' - 'a');
-                buf.Add((char)(h + 'a'));
+                buf.Append((char)(h + 'a'));
                 num -= 1 << h;
             }
 
-            return string.Concat(buf);
+            return buf.ToString();
         });
     }
 }
