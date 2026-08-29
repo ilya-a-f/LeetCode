@@ -2,19 +2,20 @@ public class Solution
 {
     public string[] LargestString(int[] nums)
     {
+        var buf = new StringBuilder();
         return Array.ConvertAll(nums, num =>
         {
-            var res = string.Empty;
+            buf.Clear();
 
             while (num > 0)
             {
                 var h = int.Log2(num);
                 h = Math.Min(h, 'z' - 'a');
-                res += (char)('a' + h);
+                buf.Append((char)('a' + h));
                 num -= 1 << h;
             }
 
-            return res;
+            return buf.ToString();
         });
     }
 }
