@@ -11,55 +11,41 @@ public class Solution
             span[..i].CopyTo(buffer);
             var dest = buffer.AsSpan(i..);
             span[(i + 1)..].CopyTo(dest);
-
             var count = CountSplits(buffer);
             result = Math.Max(result, count);
         }
 
         return result;
+    }
 
-        static int CountSplits(int[] span)
+    int CountSplits(int[] buf)
+    {
+        var count = 0;
+        var right2left = new int[buf.Length];
+        var left2right = new int[buf.Length];
+        right2left[^1] = buf[^1];
+        left2right[0] = buf[0];
+
+        for (var i = buf.Length - 2; i >= 0; i--)
+            right2left[i] = GCD(right2left[i + 1], buf[i]);
+
+        for (var i = 1; i < buf.Length; i++)
+            left2right[i] = GCD(left2right[i - 1], buf[i]);
+
+        for (var i = 0; i < buf.Length - 1; i++)
         {
-            //Console.WriteLine(string.Join(", ", span));
-            //if (span.Length <= 1)
-            //    return 0;
-
-            var left2right = new int[span.Length];
-            var right2left = new int[span.Length];
-
-            {
-                var gcd1 = span[0];            
-                for (var i = 0; i < span.Length; i++)
-                    gcd1 = left2right[i] = GCD(gcd1, span[i]);
-            }
-
-            {
-                var gcd2 = span[^1];
-                for (var i = 1; i <= span.Length; i++)
-                    gcd2 = right2left[^i] = GCD(gcd2, span[^i]);
-            }
-
-            //Console.WriteLine($"l2r={string.Join(",", left2right)}");
-            //Console.WriteLine($"r2l={string.Join(",", right2left)}");
-
-            var count = 0;
-
-            for (var i = 0; i < span.Length - 1; i++)
-            {
-                if (left2right[i] == right2left[i + 1])
-                    count += 1;
-            }
-
-            //Console.WriteLine($"count={count}");
-            return count;
+            if (left2right[i] == right2left[i + 1])
+                count += 1;
         }
 
-        static int GCD(int a, int b)
-        {
-            while (b != 0)
-                (a, b) = (b, a % b);
+        return count;
+    }
 
-            return a;
-        }
+    int GCD(int a, int b)
+    {
+        while (b != 0)
+            (a, b) = (b, a % b);
+
+        return a;
     }
 }
