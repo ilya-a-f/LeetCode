@@ -4,17 +4,17 @@ public class Solution
     {
         return Array.ConvertAll(nums, num =>
         {
-            var buf = new StringBuilder();
+            var res = string.Empty;
 
             while (num > 0)
             {
                 var h = int.Log2(num);
                 h = Math.Min(h, 'z' - 'a');
-                buf.Append((char)('a' + h));
+                res += (char)('a' + h);
                 num -= 1 << h;
             }
 
-            return buf.ToString();
+            return res;
         });
     }
 }
