@@ -1,22 +1,29 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int CountSpecialIntegers(int[] nums)
     {
-        var isSpecial = new Dictionary<int, bool>();
-        isSpecial[nums[0]] = true;
+        var dict = new Dictionary<int, bool>();
+        dict[nums[0]] = true;
         var result = 1;
 
         for (var i = 1; i < nums.Length; i++)
         {
-            if (isSpecial.TryAdd(nums[i], true))
-            {
-                result += 1;
-                continue;
-            }
+            ref var isSpecial = ref GetValueRefOrAddDefault(
+                dict, nums[i], out var exists);
+            
+            //isSpecial = !exists || nums[i] == nums[i - 1];
+            //result += !exists && 
 
-            if (nums[i] != nums[i - 1] && isSpecial[nums[i]])
+            if (!exists)
             {
-                isSpecial[nums[i]] = false;
+                isSpecial = true;
+                result += 1;
+            }
+            else if (nums[i] != nums[i - 1] && isSpecial)
+            {
+                isSpecial = false;
                 result -= 1;
             }
         }
