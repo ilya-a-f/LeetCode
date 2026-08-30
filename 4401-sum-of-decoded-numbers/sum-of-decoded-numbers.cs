@@ -3,6 +3,7 @@ public class Solution
     public int SumDecoded(long[] nums)
     {
         var result = 0;
+
         foreach (var num in nums)
         {
             result += Decode(num);
@@ -15,17 +16,18 @@ public class Solution
     int Decode(long num)
     {
         var width = (int)(num % 10);
-        var d = (num / 10).ToString();
+        Span<char> buf = stackalloc char[20];
+        (num / 10).TryFormat(buf, out var length);
 
         var x = 0;
         var y = 0;
 
         for (var i = 0; i < width; i++)
-            x = x * 10 + d[i] - '0';
+            x = x * 10 + buf[i] - '0';
 
-        for (var i = width; i < d.Length; i++)
-            y = y * 10 + d[i] - '0';
-        
+        for (var i = width; i < length; i++)
+            y = y * 10 + buf[i] - '0';
+
         return (int)BigInteger.ModPow(x, y, 1_000_000_007);
     }
 }
