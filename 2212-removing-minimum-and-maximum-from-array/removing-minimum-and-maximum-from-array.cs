@@ -16,12 +16,13 @@ public class Solution
         var left = Math.Min(indexOfMin, indexOfMax);
         var right = Math.Max(indexOfMin, indexOfMax);
 
-        // remove both from left
-        var result = left + 1 + nums.Length - right;
-        // remove both from right
-        result = Math.Min(result, nums.Length - left);
         // remove from nearest end
-        result = Math.Min(result, right + 1);
-        return result;
+        var op1 = left + 1 + nums.Length - right;
+        // remove both from back
+        var op2 = nums.Length - left;
+        // remove both from front
+        var op3 = right + 1;
+
+        return Math.Min(op1, Math.Min(op2, op3));
     }
 }
