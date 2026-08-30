@@ -4,7 +4,7 @@ public class Solution
 
     public int SumDecoded(long[] nums)
     {
-        var result = BigInteger.Zero;
+        var result = 0L;
 
         foreach (var num in nums)
             result += Decode(num);
@@ -12,12 +12,28 @@ public class Solution
         return (int)(result % Modulus);
     }
 
-    BigInteger Decode(long num)
+    long Decode(long num)
     {
         var (d, width) = long.DivRem(num, 10);
-        var length = (int)Math.Log10(d) + 1;
-        var power = (int)Math.Pow(10, length - width);
-        var (x, y) = BigInteger.DivRem(d, power);
-        return BigInteger.ModPow(x, y, Modulus);
+        var length = (long)Math.Log10(d) + 1;
+        var power = (long)Math.Pow(10, length - width);
+        var (x, y) = long.DivRem(d, power);
+        return ModPow(x, y, Modulus);
+    }
+
+    long ModPow(long x, long y, int mod)
+    {
+        var res = 1L;
+
+        while (y > 0)
+        {
+            if ((y & 1) != 0)
+                res = (res * x) % mod;
+
+            x = (x * x) % mod;
+            y = y >> 1;
+        }
+
+        return res;
     }
 }
