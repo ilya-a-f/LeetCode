@@ -2,21 +2,14 @@ public class Solution
 {
     const int Modulus = 1_000_000_007;
 
-    public int SumDecoded(long[] nums)
-    {
-        var result = 0L;
-
-        foreach (var num in nums)
-            result += Decode(num);
-
-        return (int)(result % Modulus);
-    }
+    public int SumDecoded(long[] nums) =>
+        (int)(nums.Sum(Decode) % Modulus);
 
     long Decode(long num)
     {
         var (d, width) = long.DivRem(num, 10);
-        var length = (int)Math.Log10(d) + 1;
-        var power = (int)Math.Pow(10, length - width);
+        var length = (long)Math.Log10(d) + 1;
+        var power = ModPow(10, length - width, Modulus);
         var (x, y) = long.DivRem(d, power);
         return ModPow(x, y, Modulus);
     }
