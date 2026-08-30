@@ -10,10 +10,10 @@ public class Solution
 
         foreach (var num in nums)
         {
-            if (prev == (prev = num))
+            if (prev == num)
                 continue;
 
-            result += freq[num]++ switch
+            result += freq[prev = num]++ switch
             {
                 0 => +1,
                 1 => -1,
