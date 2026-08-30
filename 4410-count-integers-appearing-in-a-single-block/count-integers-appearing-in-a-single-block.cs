@@ -14,9 +14,12 @@ public class Solution
 
             if (i == 0 || nums[i] != nums[i - 1])
             {
-                freq++;
-                result += freq == 1 ? 1 : 0;
-                result -= freq == 2 ? 1 : 0;
+                result += ++freq switch
+                {
+                    1 => +1,
+                    2 => -1,
+                    _ => 0,
+                };
             }
         }
 
