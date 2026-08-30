@@ -4,25 +4,19 @@ public class Solution
 {
     public int CountSpecialIntegers(int[] nums)
     {
-        var dict = new Dictionary<int, bool>();
-        dict[nums[0]] = true;
-        var result = 1;
+        var result = 0;
+        var dict = new Dictionary<int, int>();
 
-        for (var i = 1; i < nums.Length; i++)
+        for (var i = 0; i < nums.Length; i++)
         {
-            ref var isSpecial = ref GetValueRefOrAddDefault(
-                dict, nums[i], out var exists);
+            ref var freq = ref GetValueRefOrAddDefault(
+                dict, nums[i], out var _);
 
-            if (isSpecial && nums[i] != nums[i - 1])
+            if (i == 0 || nums[i] != nums[i - 1])
             {
-                isSpecial = false;
-                result -= 1;
-            }
-
-            if (!exists)
-            {
-                isSpecial = true;
-                result += 1;
+                freq++;
+                result += freq == 1 ? 1 : 0;
+                result -= freq == 2 ? 1 : 0;
             }
         }
 
