@@ -8,7 +8,7 @@ public class Solution
         {
             if (nums[i] < nums[indexOfMin])
                 indexOfMin = i;
-            
+
             if (nums[i] > nums[indexOfMax])
                 indexOfMax = i;
         }
@@ -17,9 +17,8 @@ public class Solution
         var right = Math.Max(indexOfMin, indexOfMax);
 
         var result = left + 1 + nums.Length - right;
-
-        result = Math.Min(result, Math.Max(indexOfMin + 1, indexOfMax + 1));
-        result = Math.Min(result, Math.Max(nums.Length - indexOfMin, nums.Length - indexOfMax));
+        result = Math.Min(result, nums.Length - left);
+        result = Math.Min(result, right + 1);
         return result;
     }
 }
