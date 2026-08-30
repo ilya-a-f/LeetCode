@@ -1,20 +1,17 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class Solution
 {
+    const int MaxNum = 100;
+
     public int CountSpecialIntegers(int[] nums)
     {
         var result = 0;
-        var dict = new Dictionary<int, int>();
+        Span<int> freq = stackalloc int[MaxNum + 1];
 
         for (var i = 0; i < nums.Length; i++)
         {
-            ref var freq = ref GetValueRefOrAddDefault(
-                dict, nums[i], out var _);
-
             if (i == 0 || nums[i] != nums[i - 1])
             {
-                result += ++freq switch
+                result += ++freq[nums[i]] switch
                 {
                     1 => +1,
                     2 => -1,
