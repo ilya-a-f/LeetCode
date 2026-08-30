@@ -16,7 +16,7 @@ public class Solution
         var left = Math.Min(indexOfMin, indexOfMax);
         var right = Math.Max(indexOfMin, indexOfMax);
 
-        // remove from nearest end
+        // remove each from nearest end
         var op1 = left + 1 + nums.Length - right;
         // remove both from back
         var op2 = nums.Length - left;
