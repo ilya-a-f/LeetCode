@@ -5,15 +5,15 @@ public class Solution
     public int CountSpecialIntegers(int[] nums)
     {
         var dict = new Dictionary<int, bool>();
-        dict[nums[0]] = true;
-        var result = 1;
+        var result = 0;
+        var prev = int.MaxValue;
 
-        for (var i = 1; i < nums.Length; i++)
+        foreach (var num in nums)
         {
             ref var isSpecial = ref GetValueRefOrAddDefault(
-                dict, nums[i], out var exists);
+                dict, num, out var exists);
 
-            if (isSpecial && nums[i] != nums[i - 1])
+            if (isSpecial && num != prev)
             {
                 isSpecial = false;
                 result -= 1;
@@ -24,6 +24,8 @@ public class Solution
                 isSpecial = true;
                 result += 1;
             }
+
+            prev = num;
         }
 
         return result;
