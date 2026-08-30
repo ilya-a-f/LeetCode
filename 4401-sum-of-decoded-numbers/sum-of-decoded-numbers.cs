@@ -11,7 +11,7 @@ public class Solution
         var length = (long)Math.Log10(d) + 1;
         var power = (long)Math.Pow(10, length - width);
         var (x, y) = long.DivRem(d, power);
-        return ModPow(x, y, Modulus);
+        return (long)BigInteger.ModPow(x, y, Modulus);
     }
 
     long ModPow(long x, long y, int mod)
