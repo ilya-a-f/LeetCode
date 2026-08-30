@@ -12,21 +12,18 @@ public class Solution
         {
             ref var isSpecial = ref GetValueRefOrAddDefault(
                 dict, nums[i], out var exists);
-            
-            result += !exists ? +1 : 0;
-            result += isSpecial && nums[i] != nums[i - 1] ? -1 : 0;
-            isSpecial = !exists || (nums[i] == nums[i - 1] && isSpecial);
 
-            // if (!exists)
-            // {
-            //     isSpecial = true;
-            //     result += 1;
-            // }
-            // else if (nums[i] != nums[i - 1] && isSpecial)
-            // {
-            //     isSpecial = false;
-            //     result -= 1;
-            // }
+            if (isSpecial && nums[i] != nums[i - 1])
+            {
+                isSpecial = false;
+                result -= 1;
+            }
+
+            if (!exists)
+            {
+                isSpecial = true;
+                result += 1;
+            }
         }
 
         return result;
