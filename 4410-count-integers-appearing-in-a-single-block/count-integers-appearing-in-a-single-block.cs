@@ -2,21 +2,21 @@ public class Solution
 {
     public int CountSpecialIntegers(int[] nums)
     {
-        var dict = new Dictionary<int, bool>();
-        dict.Add(nums[0], true);
+        var isSpecial = new Dictionary<int, bool>();
+        isSpecial[nums[0]] = true;
         var result = 1;
 
         for (var i = 1; i < nums.Length; i++)
         {
-            if (dict.TryAdd(nums[i], true))
+            if (isSpecial.TryAdd(nums[i], true))
             {
                 result += 1;
                 continue;
             }
 
-            if (nums[i] != nums[i - 1] && dict[nums[i]])
+            if (nums[i] != nums[i - 1] && isSpecial[nums[i]])
             {
-                dict[nums[i]] = false;
+                isSpecial[nums[i]] = false;
                 result -= 1;
             }
         }
