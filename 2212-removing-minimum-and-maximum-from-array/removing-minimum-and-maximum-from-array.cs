@@ -8,8 +8,9 @@ public class Solution
         var (minLeft, minRight) = (indexOfMin + 1, nums.Length - indexOfMin);
         var (maxLeft, maxRight) = (indexOfMax + 1, nums.Length - indexOfMax);
 
-        if (indexOfMin == indexOfMax)
-            return Math.Min(minLeft, minRight);
+        // // single element
+        // if (indexOfMin == indexOfMax)
+        //     return Math.Min(minLeft, minRight);
 
         var mostLeft = Math.Min(minLeft, maxLeft);
         var mostRight = Math.Min(minRight, maxRight);
