@@ -2,22 +2,24 @@ public class Solution
 {
     public int MinimumDeletions(int[] nums)
     {
-        var indexOfMin = nums.IndexOf(nums.Min());
-        var indexOfMax = nums.IndexOf(nums.Max());
+        var (indexOfMin, indexOfMax) = (0, 0);
 
-        var (minLeft, minRight) = (indexOfMin + 1, nums.Length - indexOfMin);
-        var (maxLeft, maxRight) = (indexOfMax + 1, nums.Length - indexOfMax);
+        for (var i = 0; i < nums.Length; i++)
+        {
+            if (nums[i] < nums[indexOfMin])
+                indexOfMin = i;
+            
+            if (nums[i] > nums[indexOfMax])
+                indexOfMax = i;
+        }
 
-        // // single element
-        // if (indexOfMin == indexOfMax)
-        //     return Math.Min(minLeft, minRight);
+        var left = Math.Min(indexOfMin, indexOfMax);
+        var right = Math.Max(indexOfMin, indexOfMax);
 
-        var mostLeft = Math.Min(minLeft, maxLeft);
-        var mostRight = Math.Min(minRight, maxRight);
-        var result = mostLeft + mostRight;
+        var result = left + 1 + nums.Length - right;
 
-        result = Math.Min(result, Math.Max(minLeft, maxLeft));
-        result = Math.Min(result, Math.Max(minRight, maxRight));
+        result = Math.Min(result, Math.Max(indexOfMin + 1, indexOfMax + 1));
+        result = Math.Min(result, Math.Max(nums.Length - indexOfMin, nums.Length - indexOfMax));
         return result;
     }
 }
