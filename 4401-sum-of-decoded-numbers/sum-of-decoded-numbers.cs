@@ -13,24 +13,4 @@ public class Solution
         var (x, y) = long.DivRem(d, power);
         return (long)BigInteger.ModPow(x, y, Modulus);
     }
-
-    long ModPow(long x, long y, int mod)
-    {
-        var res = 1L;
-
-        while (y > 0)
-        {
-            if ((y & 1) != 0)
-            {
-                res *= x;
-                res %= mod;
-            }
-
-            x *= x;
-            x %= mod;
-            y >>= 1;
-        }
-
-        return res;
-    }
 }
