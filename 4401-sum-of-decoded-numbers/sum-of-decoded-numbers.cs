@@ -9,7 +9,7 @@ public class Solution
     {
         var (d, width) = long.DivRem(num, 10);
         var length = (long)Math.Log10(d) + 1;
-        var power = ModPow(10, length - width, int.MaxValue);
+        var power = ModPow(10, length - width, Modulus);
         var (x, y) = long.DivRem(d, power);
         return ModPow(x, y, Modulus);
     }
@@ -21,10 +21,14 @@ public class Solution
         while (y > 0)
         {
             if ((y & 1) != 0)
-                res = (res * x) % mod;
+            {
+                res *= x;
+                res %= mod;
+            }
 
-            x = (x * x) % mod;
-            y = y >> 1;
+            x *= x;
+            x %= mod;
+            y >>= 1;
         }
 
         return res;
