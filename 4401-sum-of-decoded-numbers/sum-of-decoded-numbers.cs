@@ -8,14 +8,15 @@ public class Solution
     long Decode(long num)
     {
         var (x, y) = (0, 0);
-        var width = (int)(num % 10);
-        Span<char> buf = stackalloc char[20];
-        (num / 10).TryFormat(buf, out var length);
+        var (d, width) = long.DivRem(num, 10);
+        var length = (int)Math.Log10(d) + 1;
+        Span<char> buf = stackalloc char[length];
+        (num / 10).TryFormat(buf, out _);
 
-        for (var i = 0; i < width; i++)
+        for (int i = 0; i < width; i++)
             x = x * 10 + buf[i] - '0';
 
-        for (var i = width; i < length; i++)
+        for (int i = (int)width; i < length; i++)
             y = y * 10 + buf[i] - '0';
 
         return (long)BigInteger.ModPow(x, y, Modulus);
