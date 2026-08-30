@@ -15,8 +15,8 @@ public class Solution
     long Decode(long num)
     {
         var (d, width) = long.DivRem(num, 10);
-        var length = (long)Math.Log10(d) + 1;
-        var power = (long)Math.Pow(10, length - width);
+        var length = (int)Math.Log10(d) + 1;
+        var power = (int)Math.Pow(10, length - width);
         var (x, y) = long.DivRem(d, power);
         return ModPow(x, y, Modulus);
     }
