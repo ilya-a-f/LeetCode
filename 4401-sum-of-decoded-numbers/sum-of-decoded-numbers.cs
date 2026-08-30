@@ -2,15 +2,22 @@ public class Solution
 {
     const int Modulus = 1_000_000_007;
 
-    public int SumDecoded(long[] nums) =>
-        (int)(nums.Sum(Decode) % Modulus);
+    public int SumDecoded(long[] nums)
+    {
+        var result = BigInteger.Zero;
 
-    long Decode(long num)
+        foreach (var num in nums)
+            result += Decode(num);
+
+        return (int)(result % Modulus);
+    }
+
+    BigInteger Decode(long num)
     {
         var (d, width) = long.DivRem(num, 10);
-        var length = (long)Math.Log10(d) + 1;
-        var power = (long)Math.Pow(10, length - width);
-        var (x, y) = long.DivRem(d, power);
-        return (long)BigInteger.ModPow(x, y, Modulus);
+        var length = (int)Math.Log10(d) + 1;
+        var power = (int)Math.Pow(10, length - width);
+        var (x, y) = BigInteger.DivRem(d, power);
+        return BigInteger.ModPow(x, y, Modulus);
     }
 }
