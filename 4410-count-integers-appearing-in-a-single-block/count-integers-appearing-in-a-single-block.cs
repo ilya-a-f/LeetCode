@@ -4,18 +4,18 @@ public class Solution
 
     public int CountSpecialIntegers(int[] nums)
     {
-        var result = 0;
+        int result = 0, prev = 0;
         Span<int> freq = stackalloc int[MaxNum + 1];
 
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
-            if (i == 0 || nums[i] != nums[i - 1])
+            if (prev != (prev = num))
             {
-                result += ++freq[nums[i]] switch
+                result += freq[num]++ switch
                 {
-                    1 => +1,
-                    2 => -1,
-                    _ => 0,
+                    0 => +1,
+                    1 => -1,
+                    _ =>  0,
                 };
             }
         }
