@@ -8,7 +8,7 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var operations = GetOperations(num);
+            var operations = GetOperations(num).ToArray();
 
             for (var s = 0; s <= sum; s++)
             {
