@@ -5,20 +5,21 @@ public class Solution
         var minOps = new int[sum + 1];
         Array.Fill(minOps, int.MaxValue);
         minOps[sum] = 0;
-        var reachableValues = Array.ConvertAll(nums, GetReachableValues);
 
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
+            var reachableValues = GetReachableValues(num);
+
             for (var remain = 1; remain <= sum; remain++)
             {
-                if (minOps[remain] != int.MaxValue)
+                if (minOps[remain] == int.MaxValue) continue;
+
+                foreach (var (val, ops) in reachableValues)
                 {
-                    foreach (var (val, cost) in reachableValues[i])
-                    {
-                        if (remain - val >= 0 &&
-                            minOps[remain - val] > minOps[remain] + cost)
-                            minOps[remain - val] = minOps[remain] + cost;
-                    }
+                    if (remain - val < 0) continue;
+
+                    if (minOps[remain - val] > minOps[remain] + ops)
+                        minOps[remain - val] = minOps[remain] + ops;
                 }
             }
         }
@@ -28,16 +29,16 @@ public class Solution
         // reachable value -> minimum needed operations
         KeyValuePair<int, int>[] GetReachableValues(int x)
         {
-            var dict = new Dictionary<int, int>();
+            var values = new Dictionary<int, int>();
 
             for (var ops = 0; x > 0; x /= 2, ops++)
-                TryAddMultiplications(x, ops);
+                AddMultiplicationChain(x, ops);
 
-            return dict.ToArray();
+            return values.ToArray();
 
-            void TryAddMultiplications(int x, int ops)
+            void AddMultiplicationChain(int x, int ops)
             {
-                while (x <= sum && dict.TryAdd(x, ops))
+                while (x <= sum && values.TryAdd(x, ops))
                 {
                     x *= 2;
                     ops++;
