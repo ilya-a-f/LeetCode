@@ -26,8 +26,8 @@ public class Solution
 
         return minOps[0] == int.MaxValue ? -1 : minOps[0];
 
-        // pairs of (reachable value, minimum operations)
-        // ordered by ascending 'reachable value'
+        // reachable values in ascending order
+        // paired with minimum needed operations
         KeyValuePair<int, int>[] GetOperations(int num)
         {
             var dict = new Dictionary<int, int>();
