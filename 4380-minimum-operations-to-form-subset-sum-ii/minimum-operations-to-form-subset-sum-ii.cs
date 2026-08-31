@@ -36,10 +36,12 @@ public class Solution
             AddMultiplications(num, 0);
 
             for (int x = num, ops = 0; x > 0; x /= 2, ops++)
-            {
                 list.Add((x, ops));
-                if ((x & 1) != 0)
-                    AddMultiplications(x / 2, ops + 1);
+
+            for (var i = 0; i < int.Log2(num); i++)
+            {
+                if (((num >> i) & 1) != 0)
+                    AddMultiplications(num >> (i + 1), i + 1);
             }
 
             return list.ToArray();
