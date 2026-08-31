@@ -28,6 +28,7 @@ public class Solution
 
         KeyValuePair<int, int>[] GetOperations(int num)
         {
+            // value -> amount of needed operations
             var dict = new Dictionary<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
