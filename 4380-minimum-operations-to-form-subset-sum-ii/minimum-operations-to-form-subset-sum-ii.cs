@@ -24,11 +24,12 @@ public class Solution
             }
         }
 
-        return minOps[0] != int.MaxValue ? minOps[0] : -1;
+        return minOps[0] == int.MaxValue ? -1 : minOps[0];
 
+        // pairs of (reachable value, minimum operations)
+        // sorted ascending by 'reachable value'
         KeyValuePair<int, int>[] GetOperations(int num)
         {
-            // reachable value -> min amount of operations
             var list = new SortedList<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
