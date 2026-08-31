@@ -4,16 +4,11 @@ public class Solution
     {
         var minOps = new int[sum + 1];
         Array.Fill(minOps, int.MaxValue);
-        var cache = new Dictionary<int, KeyValuePair<int, int>[]>();
         minOps[sum] = 0;
 
         foreach (var num in nums)
         {
-            if (!cache.TryGetValue(num, out var operations))
-            {
-                operations = GetOperations(num);
-                cache[num] = operations; // reuse for repeated values in nums
-            }
+            var operations = GetOperations(num);
 
             for (var s = 1; s <= sum; s++)
             {
