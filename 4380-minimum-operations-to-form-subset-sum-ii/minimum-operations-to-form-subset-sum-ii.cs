@@ -28,19 +28,19 @@ public class Solution
 
         return minOps[0] != int.MaxValue ? minOps[0] : -1;
 
-        KeyValuePair<int, int>[] GetOperations(int num)
+        SortedList<int, int> GetOperations(int num)
         {
             // value -> amount of needed operations
-            var dict = new SortedList<int, int>();
+            var list = new SortedList<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return dict.ToArray();
+            return list;
 
             void TryAddMultiplications(int num, int ops)
             {
-                while (num <= sum && dict.TryAdd(num, ops))
+                while (num <= sum && list.TryAdd(num, ops))
                 {
                     num *= 2;
                     ops += 1;
