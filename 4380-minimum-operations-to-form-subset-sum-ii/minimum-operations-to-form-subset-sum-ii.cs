@@ -14,11 +14,11 @@ public class Solution
             {
                 if (minOps[s] != int.MaxValue)
                 {
-                    foreach (var (x, ops) in operations)
+                    foreach (var (val, ops) in operations)
                     {
-                        if (s >= x &&
-                            minOps[s - x] > minOps[s] + ops)
-                            minOps[s - x] = minOps[s] + ops;
+                        if (s >= val &&
+                            minOps[s - val] > minOps[s] + ops)
+                            minOps[s - val] = minOps[s] + ops;
                     }
                 }
             }
@@ -26,14 +26,14 @@ public class Solution
 
         return minOps[0] != int.MaxValue ? minOps[0] : -1;
 
-        KeyValuePair<int, int>[] GetOperations(int num)
+        (int Val, int Ops)[] GetOperations(int num)
         {
             var dict = new Dictionary<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return dict.ToArray();
+            return dict.Select(kv => (kv.Key, kv.Value)).ToArray();
 
             void TryAddMultiplications(int num, int ops)
             {
