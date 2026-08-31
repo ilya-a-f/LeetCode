@@ -10,15 +10,15 @@ public class Solution
         {
             var operations = GetOperations(num);
 
-            for (var r = 0; r <= sum; r++)
+            for (var s = 0; s <= sum; s++)
             {
-                if (minOps[r] != int.MaxValue)
+                if (minOps[s] != int.MaxValue)
                 {
                     foreach (var (x, ops) in operations)
                     {
-                        if (r >= x &&
-                            minOps[r - x] > minOps[r] + ops)
-                            minOps[r - x] = minOps[r] + ops;
+                        if (s >= x &&
+                            minOps[s - x] > minOps[s] + ops)
+                            minOps[s - x] = minOps[s] + ops;
                     }
                 }
             }
