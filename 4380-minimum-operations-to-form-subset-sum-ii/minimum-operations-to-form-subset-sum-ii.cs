@@ -31,12 +31,12 @@ public class Solution
         KeyValuePair<int, int>[] GetOperations(int num)
         {
             // value -> amount of needed operations
-            var dict = new Dictionary<int, int>();
+            var dict = new SortedList<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return dict.OrderBy(kv => kv.Key).ToArray();
+            return dict.ToArray();
 
             void TryAddMultiplications(int num, int ops)
             {
