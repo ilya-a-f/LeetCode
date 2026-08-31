@@ -16,9 +16,9 @@ public class Solution
                 {
                     foreach (var (val, ops) in operations)
                     {
-                        if (val > s)
+                        if (s < val)
                             break;
-                        
+
                         if (minOps[s - val] > minOps[s] + ops)
                             minOps[s - val] = minOps[s] + ops;
                     }
