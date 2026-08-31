@@ -29,7 +29,6 @@ public class Solution
         KeyValuePair<int, int>[] GetOperations(int num)
         {
             var dict = new Dictionary<int, int>();
-            TryAddMultiplications(num, ops: 0);
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
