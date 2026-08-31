@@ -2,28 +2,29 @@ public class Solution
 {
     public int MinOperations(int[] nums, int sum)
     {
-        var dp = new int[sum + 1];
-        Array.Fill(dp, int.MaxValue);
-        dp[sum] = 0;
+        var minOps = new int[sum + 1];
+        Array.Fill(minOps, int.MaxValue);
+        minOps[sum] = 0;
 
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
-            var operations = GetOperations(nums[i]);
+            var operations = GetOperations(num);
 
             for (var r = 0; r <= sum; r++)
             {
-                if (dp[r] != int.MaxValue)
+                if (minOps[r] != int.MaxValue)
                 {
-                    foreach (var (x, cost) in operations)
+                    foreach (var (x, ops) in operations)
                     {
-                        if (r >= x && dp[r - x] > dp[r] + cost)
-                            dp[r - x] = dp[r] + cost;
+                        if (r >= x &&
+                            minOps[r - x] > minOps[r] + ops)
+                            minOps[r - x] = minOps[r] + ops;
                     }
                 }
             }
         }
 
-        return dp[0] != int.MaxValue ? dp[0] : -1;
+        return minOps[0] != int.MaxValue ? minOps[0] : -1;
 
         KeyValuePair<int, int>[] GetOperations(int num)
         {
