@@ -33,14 +33,14 @@ public class Solution
         KeyValuePair<int, int>[] GetOperations(int num)
         {
             var dict = new Dictionary<int, int>();
-            AddMult(num, 0);
+            TryAddMultiplications(num, 0);
 
             for (int x = num, ops = 0; x > 0; x /= 2, ops++)
-                AddMult(x, ops);
+                TryAddMultiplications(x, ops);
 
             return dict.ToArray();
 
-            void AddMult(int num, int ops)
+            void TryAddMultiplications(int num, int ops)
             {
                 while (0 < num && num <= sum && dict.TryAdd(num, ops))
                 {
