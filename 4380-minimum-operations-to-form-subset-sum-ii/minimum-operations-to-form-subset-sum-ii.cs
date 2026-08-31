@@ -12,13 +12,13 @@ public class Solution
 
             for (var r = 0; r <= sum; r++)
             {
-                if (dp[r] == int.MaxValue)
-                    continue;
-
-                foreach (var (x, cost) in operations)
+                if (dp[r] != int.MaxValue)
                 {
-                    if (r >= x)
-                        dp[r - x] = Math.Min(dp[r - x], dp[r] + cost);
+                    foreach (var (x, cost) in operations)
+                    {
+                        if (r >= x && dp[r - x] > dp[r] + cost)
+                            dp[r - x] = dp[r] + cost;
+                    }
                 }
             }
         }
