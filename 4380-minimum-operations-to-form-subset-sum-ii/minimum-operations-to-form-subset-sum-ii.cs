@@ -6,12 +6,6 @@ public class Solution
         var next = new int[sum + 1];
         var operations = Array.ConvertAll(nums, GetOperations);
 
-        // for (var i = 0; i < nums.Length; i++)
-        // {
-        //     var ops = string.Join(",", operations[i]);
-        //     Console.WriteLine($"i={i} num={nums[i]} ops={ops}");
-        // }
-
         Array.Fill(curr, int.MaxValue);
         curr[sum] = 0;
 
@@ -52,9 +46,10 @@ public class Solution
 
             void AddMultiplications(int num, int ops)
             {
-                ops += 1;
                 if (num == 0)
                     return;
+
+                ops += 1;
 
                 for (int x = num * 2; x <= sum; x *= 2, ops++)
                     list.Add((x, ops));
