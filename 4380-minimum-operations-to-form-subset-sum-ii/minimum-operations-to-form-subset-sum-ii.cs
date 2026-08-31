@@ -26,10 +26,10 @@ public class Solution
 
         return minOps[0] != int.MaxValue ? minOps[0] : -1;
 
-        Dictionary<int, int> GetOperations(int num)
+        SortedDictionary<int, int> GetOperations(int num)
         {
             // value -> amount of needed operations
-            var dict = new Dictionary<int, int>();
+            var dict = new SortedDictionary<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
