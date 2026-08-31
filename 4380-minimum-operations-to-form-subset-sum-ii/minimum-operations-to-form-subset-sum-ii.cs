@@ -26,7 +26,7 @@ public class Solution
 
         return minOps[0] != int.MaxValue ? minOps[0] : -1;
 
-        KeyValuePair<int, int>[] GetOperations(int num)
+        Dictionary<int, int> GetOperations(int num)
         {
             // value -> amount of needed operations
             var dict = new Dictionary<int, int>();
@@ -34,7 +34,7 @@ public class Solution
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return dict.ToArray();
+            return dict;
 
             void TryAddMultiplications(int num, int ops)
             {
