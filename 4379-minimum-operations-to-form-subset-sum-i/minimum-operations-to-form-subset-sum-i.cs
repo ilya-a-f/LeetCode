@@ -3,6 +3,7 @@ public class Solution
     public int MinOperations(int[] nums, int sum)
     {
         var n = nums.Length;
+        var result = int.MaxValue;
         var cache = new int[nums.Length + 1, sum + 1];
         var options = Array.ConvertAll(nums, GetOptions);
 
@@ -26,13 +27,10 @@ public class Solution
 
                 ref var next = ref cache[i + 1, r - x];
                 next = Math.Min(next, cache[i, r] + ops);
+                if (r - x == 0)
+                    result = Math.Min(result, cache[i + 1, 0]);
             }
         }
-
-        var result = int.MaxValue;
-
-        for (var i = 0; i <= n; i++)
-            result = Math.Min(result, cache[i, 0]);
 
         return result != int.MaxValue ? result : -1;
 
