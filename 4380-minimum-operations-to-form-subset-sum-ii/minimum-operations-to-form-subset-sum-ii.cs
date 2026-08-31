@@ -43,7 +43,10 @@ public class Solution
             void AddMult(int num, int ops)
             {
                 for (int x = num; x <= sum; x *= 2, ops++)
-                    dict.TryAdd(x, ops);
+                {
+                    if (!dict.TryAdd(x, ops))
+                        break;
+                }
             }
         }
     } 
