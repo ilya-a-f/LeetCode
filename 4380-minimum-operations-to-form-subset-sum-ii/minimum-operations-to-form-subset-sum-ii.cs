@@ -12,16 +12,14 @@ public class Solution
 
             for (var s = 0; s <= sum; s++)
             {
-                if (minOps[s] != int.MaxValue)
-                {
-                    foreach (var (val, ops) in operations)
-                    {
-                        if (s < val)
-                            break;
+                if (minOps[s] == int.MaxValue) continue;
 
-                        if (minOps[s - val] > minOps[s] + ops)
-                            minOps[s - val] = minOps[s] + ops;
-                    }
+                foreach (var (val, ops) in operations)
+                {
+                    if (s < val) break;
+
+                    if (minOps[s - val] > minOps[s] + ops)
+                        minOps[s - val] = minOps[s] + ops;
                 }
             }
         }
