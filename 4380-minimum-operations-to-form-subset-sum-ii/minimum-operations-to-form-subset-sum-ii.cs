@@ -30,12 +30,12 @@ public class Solution
         // sorted ascending by 'reachable value'
         KeyValuePair<int, int>[] GetOperations(int num)
         {
-            var list = new SortedList<int, int>();
+            var list = new Dictionary<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return list.ToArray();
+            return list.OrderBy(kv => kv.Key).ToArray();
 
             void TryAddMultiplications(int num, int ops)
             {
