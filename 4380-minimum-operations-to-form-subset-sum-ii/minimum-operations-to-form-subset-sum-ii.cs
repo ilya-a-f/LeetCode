@@ -30,7 +30,7 @@ public class Solution
 
         return curr[0] != int.MaxValue ? curr[0] : -1;
 
-        Dictionary<int, int> GetOperations(int num)
+        KeyValuePair<int, int>[] GetOperations(int num)
         {
             var dict = new Dictionary<int, int>();
             AddMult(num, 0);
@@ -38,7 +38,7 @@ public class Solution
             for (int x = num, ops = 0; x > 0; x /= 2, ops++)
                 AddMult(x, ops);
 
-            return dict;
+            return dict.ToArray();
 
             void AddMult(int num, int ops)
             {
