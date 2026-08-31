@@ -4,35 +4,35 @@ public class Solution
     {
         var n = nums.Length;
         var result = int.MaxValue;
-        var cache = new int[nums.Length + 1, sum + 1];
+        var curr = new int[sum + 1];
+        var next = new int[sum + 1];
         var options = Array.ConvertAll(nums, GetOptions);
 
-        for (var s = 0; s <= sum; s++)
-            cache[0, s] = int.MaxValue;
-
-        cache[0, sum] = 0;
+        Array.Fill(curr, int.MaxValue);
+        curr[sum] = 0;
 
         for (var i = 0; i < n; i++)
-        for (var r = 0; r <= sum; r++)
         {
-            cache[i + 1, r] = cache[i, r];
-
-            if (cache[i, r] == int.MaxValue)
-                continue;
-
-            foreach (var (x, ops) in options[i])
+            for (var r = 0; r <= sum; r++)
             {
-                if (r - x < 0)
+                next[r] = curr[r];
+
+                if (curr[r] == int.MaxValue)
                     continue;
 
-                ref var next = ref cache[i + 1, r - x];
-                next = Math.Min(next, cache[i, r] + ops);
-                if (r - x == 0)
-                    result = Math.Min(result, cache[i + 1, 0]);
+                foreach (var (x, ops) in options[i])
+                {
+                    if (r - x < 0)
+                        continue;
+
+                    next[r - x] = Math.Min(next[r - x], curr[r] + ops);
+                }
             }
+
+            (curr, next) = (next, curr);
         }
 
-        return result != int.MaxValue ? result : -1;
+        return curr[0] != int.MaxValue ? curr[0] : -1;
 
         List<(int Next, int Ops)> GetOptions(int num)
         {
