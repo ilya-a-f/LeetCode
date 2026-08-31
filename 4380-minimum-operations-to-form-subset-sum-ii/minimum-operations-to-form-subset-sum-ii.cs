@@ -27,19 +27,19 @@ public class Solution
         return minOps[0] == int.MaxValue ? -1 : minOps[0];
 
         // pairs of (reachable value, minimum operations)
-        // sorted ascending by 'reachable value'
+        // ordered by ascending 'reachable value'
         KeyValuePair<int, int>[] GetOperations(int num)
         {
-            var list = new Dictionary<int, int>();
+            var dict = new Dictionary<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return list.OrderBy(kv => kv.Key).ToArray();
+            return dict.OrderBy(kv => kv.Key).ToArray();
 
             void TryAddMultiplications(int num, int ops)
             {
-                while (num <= sum && list.TryAdd(num, ops))
+                while (num <= sum && dict.TryAdd(num, ops))
                 {
                     num *= 2;
                     ops += 1;
