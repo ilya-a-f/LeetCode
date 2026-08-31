@@ -32,29 +32,18 @@ public class Solution
 
         (int Next, int Cost)[] GetOperations(int num)
         {
-            var list = new List<(int, int)>();
-            AddMultiplications(num, 0);
+            var dict = new Dictionary<int, int>();
+            AddMult(num, 0);
 
             for (int x = num, ops = 0; x > 0; x /= 2, ops++)
-                list.Add((x, ops));
+                AddMult(x, ops);
 
-            for (var i = 0; i < int.Log2(num); i++)
+            return dict.Select(kv => (kv.Key, kv.Value)).ToArray();
+
+            void AddMult(int num, int ops)
             {
-                if (((num >> i) & 1) != 0)
-                    AddMultiplications(num >> (i + 1), i + 1);
-            }
-
-            return list.ToArray();
-
-            void AddMultiplications(int num, int ops)
-            {
-                if (num == 0)
-                    return;
-
-                ops += 1;
-
-                for (int x = num * 2; x <= sum; x *= 2, ops++)
-                    list.Add((x, ops));
+                for (int x = num; x <= sum; x *= 2, ops++)
+                    dict.TryAdd(x, ops);
             }
         }
     } 
