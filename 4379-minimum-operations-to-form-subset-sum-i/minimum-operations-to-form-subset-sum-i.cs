@@ -2,8 +2,6 @@ public class Solution
 {
     public int MinOperations(int[] nums, int sum)
     {
-        var n = nums.Length;
-        var result = int.MaxValue;
         var curr = new int[sum + 1];
         var next = new int[sum + 1];
         var operations = Array.ConvertAll(nums, GetOperations);
@@ -11,7 +9,7 @@ public class Solution
         Array.Fill(curr, int.MaxValue);
         curr[sum] = 0;
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < nums.Length; i++)
         {
             for (var r = 0; r <= sum; r++)
             {
