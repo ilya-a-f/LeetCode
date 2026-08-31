@@ -2,45 +2,43 @@ public class Solution
 {
     public int MinOperations(int[] nums, int sum)
     {
-        var curr = new int[sum + 1];
-        var next = new int[sum + 1];
-        var operations = Array.ConvertAll(nums, GetOperations);
+        var minOps = new int[sum + 1];
+        Array.Fill(minOps, int.MaxValue);
+        minOps[sum] = 0;
 
-        Array.Fill(curr, int.MaxValue);
-        curr[sum] = 0;
-
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
-            for (var r = 0; r <= sum; r++)
+            var reachableValues = GetReachableValues(num);
+
+            for (var remain = 1; remain <= sum; remain++)
             {
-                next[r] = curr[r];
+                if (minOps[remain] == int.MaxValue) continue;
 
-                if (curr[r] == int.MaxValue)
-                    continue;
-
-                foreach (var (x, cost) in operations[i])
+                foreach (var (val, ops) in reachableValues)
                 {
-                    if (r >= x)
-                        next[r - x] = Math.Min(next[r - x], curr[r] + cost);
+                    if (remain - val < 0) continue;
+
+                    if (minOps[remain - val] > minOps[remain] + ops)
+                        minOps[remain - val] = minOps[remain] + ops;
                 }
             }
-
-            (curr, next) = (next, curr);
         }
 
-        return curr[0] != int.MaxValue ? curr[0] : -1;
+        return minOps[0] == int.MaxValue ? -1 : minOps[0];
 
-        (int Next, int Cost)[] GetOperations(int num)
+        // reachable value -> minimum needed operations
+        List<(int Val, int Ops)> GetReachableValues(int num)
         {
-            var list = new List<(int, int)>();
+            var values = new List<(int, int)>();
+            values.Add((num, 0));
 
-            for (int x = num, ops = 0; x <= sum; x *= 2, ops++)
-                list.Add((x, ops));
+            for (int x = num * 2, ops = 1; x <= sum; x *= 2, ops++)
+                values.Add((x, ops));
 
             for (int x = num / 2, ops = 1; x > 0; x /= 2, ops++)
-                list.Add((x, ops));
+                values.Add((x, ops));
 
-            return list.ToArray();
+            return values;
         }
-    }
+    } 
 }
