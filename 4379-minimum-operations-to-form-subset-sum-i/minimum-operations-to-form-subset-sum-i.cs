@@ -14,13 +14,14 @@ public class Solution
             for (var r = 0; r <= sum; r++)
             {
                 next[r] = curr[r];
+
                 if (curr[r] == int.MaxValue)
                     continue;
 
-                foreach (var (x, ops) in operations[i])
+                foreach (var (x, cost) in operations[i])
                 {
                     if (r >= x)
-                        next[r - x] = Math.Min(next[r - x], curr[r] + ops);
+                        next[r - x] = Math.Min(next[r - x], curr[r] + cost);
                 }
             }
 
@@ -29,9 +30,9 @@ public class Solution
 
         return curr[0] != int.MaxValue ? curr[0] : -1;
 
-        (int Next, int Ops)[] GetOperations(int num)
+        (int Next, int Cost)[] GetOperations(int num)
         {
-            var list = new List<(int Next, int Ops)>();
+            var list = new List<(int, int)>();
 
             for (int x = num, ops = 0; x <= sum; x *= 2, ops++)
                 list.Add((x, ops));
