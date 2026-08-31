@@ -38,15 +38,15 @@ public class Solution
 
         List<(int Next, int Ops)> GetOptions(int num)
         {
-            var options = new List<(int Next, int Ops)>();
+            var list = new List<(int Next, int Ops)>();
 
             for (int x = num, ops = 0; x <= sum; x *= 2, ops++)
-                options.Add((x, ops));
+                list.Add((x, ops));
 
             for (int x = num / 2, ops = 1; x > 0; x /= 2, ops++)
-                options.Add((x, ops));
+                list.Add((x, ops));
 
-            return options;
+            return list;
         }
     }
 }
