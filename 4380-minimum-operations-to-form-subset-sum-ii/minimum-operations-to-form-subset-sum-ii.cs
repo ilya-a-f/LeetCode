@@ -26,15 +26,15 @@ public class Solution
 
         return minOps[0] != int.MaxValue ? minOps[0] : -1;
 
-        SortedDictionary<int, int> GetOperations(int num)
+        KeyValuePair<int, int>[] GetOperations(int num)
         {
             // value -> amount of needed operations
-            var dict = new SortedDictionary<int, int>();
+            var dict = new Dictionary<int, int>();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return dict;
+            return dict.OrderBy(kv => kv.Key).ToArray();
 
             void TryAddMultiplications(int num, int ops)
             {
