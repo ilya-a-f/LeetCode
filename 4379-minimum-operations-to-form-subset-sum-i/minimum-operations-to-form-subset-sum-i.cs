@@ -8,7 +8,7 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var reachableValues = GetReachableValues(num, sum);
+            var reachableValues = GetReachableValues(num);
 
             for (var remain = 1; remain <= sum; remain++)
             {
@@ -25,20 +25,20 @@ public class Solution
         }
 
         return minOps[0] == int.MaxValue ? -1 : minOps[0];
-    }
 
-    // reachable value -> minimum needed operations
-    List<(int Val, int Ops)> GetReachableValues(int num, int sum)
-    {
-        var values = new List<(int, int)>();
-        values.Add((num, 0));
+        // reachable value -> minimum needed operations
+        List<(int Val, int Ops)> GetReachableValues(int num)
+        {
+            var values = new List<(int, int)>();
+            values.Add((num, 0));
 
-        for (int x = num * 2, ops = 1; x <= sum; x *= 2, ops++)
-            values.Add((x, ops));
+            for (int x = num * 2, ops = 1; x <= sum; x *= 2, ops++)
+                values.Add((x, ops));
 
-        for (int x = num / 2, ops = 1; x >= 1  ; x /= 2, ops++)
-            values.Add((x, ops));
+            for (int x = num / 2, ops = 1; x >= 1  ; x /= 2, ops++)
+                values.Add((x, ops));
 
-        return values;
+            return values;
+        }
     }
 }
