@@ -29,7 +29,7 @@ public class Solution
 
         return curr[0] != int.MaxValue ? curr[0] : -1;
 
-        List<(int Next, int Ops)> GetOperations(int num)
+        (int Next, int Ops)[] GetOperations(int num)
         {
             var list = new List<(int Next, int Ops)>();
 
@@ -39,7 +39,7 @@ public class Solution
             for (int x = num / 2, ops = 1; x > 0; x /= 2, ops++)
                 list.Add((x, ops));
 
-            return list;
+            return list.ToArray();
         }
     }
 }
