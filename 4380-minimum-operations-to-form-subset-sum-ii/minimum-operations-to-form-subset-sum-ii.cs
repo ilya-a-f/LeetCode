@@ -4,13 +4,13 @@ public class Solution
     {
         var curr = new int[sum + 1];
         var next = new int[sum + 1];
-        var operations = Array.ConvertAll(nums, GetOperations);
-
         Array.Fill(curr, int.MaxValue);
         curr[sum] = 0;
 
         for (var i = 0; i < nums.Length; i++)
         {
+            var operations = GetOperations(nums[i]);
+
             for (var r = 0; r <= sum; r++)
             {
                 next[r] = curr[r];
@@ -18,7 +18,7 @@ public class Solution
                 if (curr[r] == int.MaxValue)
                     continue;
 
-                foreach (var (x, cost) in operations[i])
+                foreach (var (x, cost) in operations)
                 {
                     if (r >= x)
                         next[r - x] = Math.Min(next[r - x], curr[r] + cost);
