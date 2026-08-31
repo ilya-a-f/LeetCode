@@ -10,7 +10,7 @@ public class Solution
         {
             var operations = GetOperations(num);
 
-            for (var s = 0; s <= sum; s++)
+            for (var s = 1; s <= sum; s++)
             {
                 if (minOps[s] == int.MaxValue) continue;
 
