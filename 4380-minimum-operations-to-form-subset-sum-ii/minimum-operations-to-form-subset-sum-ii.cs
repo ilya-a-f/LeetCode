@@ -2,13 +2,14 @@ public class Solution
 {
     public int MinOperations(int[] nums, int sum)
     {
+        var operations = new SortedList<int, int>();
         var minOps = new int[sum + 1];
         Array.Fill(minOps, int.MaxValue);
         minOps[sum] = 0;
 
         foreach (var num in nums)
         {
-            var operations = GetOperations(num);
+            GetOperations(num);
 
             for (var s = 0; s <= sum; s++)
             {
@@ -26,19 +27,16 @@ public class Solution
 
         return minOps[0] != int.MaxValue ? minOps[0] : -1;
 
-        KeyValuePair<int, int>[] GetOperations(int num)
+        void GetOperations(int num)
         {
-            // value -> amount of needed operations
-            var list = new SortedList<int, int>();
+            operations.Clear();
 
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return list.ToArray();
-
             void TryAddMultiplications(int num, int ops)
             {
-                while (num <= sum && list.TryAdd(num, ops))
+                while (num <= sum && operations.TryAdd(num, ops))
                 {
                     num *= 2;
                     ops += 1;
