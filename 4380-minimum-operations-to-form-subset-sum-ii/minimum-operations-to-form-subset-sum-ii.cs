@@ -8,41 +8,40 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var operations = GetOperations(num);
+            var reachableValues = GetReachableValues(num);
 
-            for (var s = 1; s <= sum; s++)
+            for (var remain = 1; remain <= sum; remain++)
             {
-                if (minOps[s] == int.MaxValue) continue;
+                if (minOps[remain] == int.MaxValue) continue;
 
-                foreach (var (val, ops) in operations)
+                foreach (var (val, cost) in reachableValues)
                 {
-                    if (s < val) break;
-
-                    if (minOps[s - val] > minOps[s] + ops)
-                        minOps[s - val] = minOps[s] + ops;
+                    if (remain - val >= 0 &&
+                        minOps[remain - val] > minOps[remain] + cost)
+                        minOps[remain - val] = minOps[remain] + cost;
                 }
             }
         }
 
         return minOps[0] == int.MaxValue ? -1 : minOps[0];
 
-        // reachable values in ascending order
+        // reachable values in ascending order,
         // paired with minimum needed operations
-        KeyValuePair<int, int>[] GetOperations(int num)
+        KeyValuePair<int, int>[] GetReachableValues(int x)
         {
             var dict = new Dictionary<int, int>();
 
-            for (var ops = 0; num > 0; num /= 2, ops++)
-                TryAddMultiplications(num, ops);
+            for (var ops = 0; x > 0; x /= 2, ops++)
+                TryAddMultiplications(x, ops);
 
-            return dict.OrderBy(kv => kv.Key).ToArray();
+            return dict.ToArray();
 
-            void TryAddMultiplications(int num, int ops)
+            void TryAddMultiplications(int x, int ops)
             {
-                while (num <= sum && dict.TryAdd(num, ops))
+                while (x <= sum && dict.TryAdd(x, ops))
                 {
-                    num *= 2;
-                    ops += 1;
+                    x *= 2;
+                    ops++;
                 }
             }
         }
