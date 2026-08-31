@@ -8,7 +8,7 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var operations = GetOperations(num).ToArray();
+            var operations = GetOperations(num);
 
             for (var s = 0; s <= sum; s++)
             {
@@ -28,7 +28,7 @@ public class Solution
 
         return minOps[0] != int.MaxValue ? minOps[0] : -1;
 
-        SortedList<int, int> GetOperations(int num)
+        KeyValuePair<int, int>[] GetOperations(int num)
         {
             // value -> amount of needed operations
             var list = new SortedList<int, int>();
@@ -36,7 +36,7 @@ public class Solution
             for (var ops = 0; num > 0; num /= 2, ops++)
                 TryAddMultiplications(num, ops);
 
-            return list;
+            return list.ToArray();
 
             void TryAddMultiplications(int num, int ops)
             {
