@@ -30,7 +30,7 @@ public class Solution
 
         return curr[0] != int.MaxValue ? curr[0] : -1;
 
-        (int Next, int Cost)[] GetOperations(int num)
+        Dictionary<int, int> GetOperations(int num)
         {
             var dict = new Dictionary<int, int>();
             AddMult(num, 0);
@@ -38,14 +38,14 @@ public class Solution
             for (int x = num, ops = 0; x > 0; x /= 2, ops++)
                 AddMult(x, ops);
 
-            return dict.Select(kv => (kv.Key, kv.Value)).ToArray();
+            return dict;
 
             void AddMult(int num, int ops)
             {
-                for (int x = num; x <= sum; x *= 2, ops++)
+                while (0 < num && num <= sum && dict.TryAdd(num, ops))
                 {
-                    if (!dict.TryAdd(x, ops))
-                        break;
+                    num *= 2;
+                    ops += 1;
                 }
             }
         }
