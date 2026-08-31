@@ -5,20 +5,20 @@ public class Solution
         var minOps = new int[sum + 1];
         Array.Fill(minOps, int.MaxValue);
         minOps[sum] = 0;
+        var reachableValues = Array.ConvertAll(nums, GetReachableValues);
 
-        foreach (var num in nums)
+        for (var i = 0; i < nums.Length; i++)
         {
-            var reachableValues = GetReachableValues(num);
-
             for (var remain = 1; remain <= sum; remain++)
             {
-                if (minOps[remain] == int.MaxValue) continue;
-
-                foreach (var (val, cost) in reachableValues)
+                if (minOps[remain] != int.MaxValue)
                 {
-                    if (remain - val >= 0 &&
-                        minOps[remain - val] > minOps[remain] + cost)
-                        minOps[remain - val] = minOps[remain] + cost;
+                    foreach (var (val, cost) in reachableValues[i])
+                    {
+                        if (remain - val >= 0 &&
+                            minOps[remain - val] > minOps[remain] + cost)
+                            minOps[remain - val] = minOps[remain] + cost;
+                    }
                 }
             }
         }
