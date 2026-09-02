@@ -18,13 +18,15 @@ public class Solution
         {
             var next = SplitAfter(curr, blockSize);
             var rest = SplitAfter(next, blockSize);
-            curr = ref MergeSorted(curr, next, ref curr);
+            curr = ref MergeSorted(ref curr, next);
             curr = rest;
         }
     }
 
-    ref ListNode MergeSorted(ListNode list1, ListNode list2, ref ListNode merged)
+    ref ListNode MergeSorted(ref ListNode merged, ListNode list2)
     {
+        var list1 = merged;
+
         while (list1 != null && list2 != null)
         {
             if (list1.val <= list2.val)
