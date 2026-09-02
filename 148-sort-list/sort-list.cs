@@ -41,13 +41,13 @@ public static class ListNodeExtensions
 
     public static ListNode SplitAfter(this ListNode head, int count)
     {
-        var node = new ListNode(next: head);
+        ref var node = ref head;
 
         while (node != null && count --> 0)
-            node = node.next;
+            node = ref node.next;
 
-        var tail = node?.next;
-        node?.next = null;
+        var tail = node;
+        node = null;
         return tail;
     }
 
