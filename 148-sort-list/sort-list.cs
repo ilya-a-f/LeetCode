@@ -18,11 +18,7 @@ public class Solution
         {
             var next = curr.SplitAfter(blockSize);
             var rest = next.SplitAfter(blockSize);
-
-            curr = curr.MergeSorted(next);
-            var last = curr.GetLastNode();
-
-            curr = ref last.next;
+            curr = ref curr.MergeSorted(next, ref curr);
             curr = rest;
         }
     }
@@ -51,10 +47,10 @@ public static class ListNodeExtensions
         return remainder;
     }
 
-    public static ListNode MergeSorted(this ListNode list1, ListNode list2)
+    public static ref ListNode MergeSorted(
+        this ListNode list1, ListNode list2, ref ListNode merged)
     {
-        ListNode head = null;
-        ref var node = ref head;
+        ref var node = ref merged;
 
         while (list1 != null && list2 != null)
         {
@@ -67,16 +63,10 @@ public static class ListNodeExtensions
         }
 
         node = list1 ?? list2;
-        return head;
-    }
 
-    public static ListNode GetLastNode(this ListNode head)
-    {
-        var node = head;
+        while (node != null)
+            node = ref node.next;
 
-        while (node?.next != null)
-            node = node.next;
-
-        return node;
+        return ref node;
     }
 }
