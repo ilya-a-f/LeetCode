@@ -53,31 +53,32 @@ public static class ListNodeExtensions
 
     public static ListNode MergeSorted(this ListNode list1, ListNode list2)
     {
-        var dummy = new ListNode();
-        var tail = dummy;
+        ListNode head = null;
+        ref var tail = ref head;
 
         while (list1 != null && list2 != null)
         {
             if (list1.val <= list2.val)
-                AppendNode(ref tail, ref list1);
+            {
+                tail = list1;
+                list1 = list1.next;
+            }
             else
-                AppendNode(ref tail, ref list2);
+            {
+                tail = list2;
+                list2 = list2.next;
+            }
+
+            tail = ref tail.next;
         }
 
-        tail.next = list1 ?? list2;
-        return dummy.next;
-
-        void AppendNode(ref ListNode tail, ref ListNode node)
-        {
-            tail.next = node;
-            tail = tail.next;
-            node = node.next;
-        }
+        tail = list1 ?? list2;
+        return head;
     }
 
     public static ListNode FindLast(this ListNode head)
     {
-        while (head.next != null)
+        while (head?.next != null)
             head = head.next;
 
         return head;
