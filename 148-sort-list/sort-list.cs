@@ -5,20 +5,20 @@ public class Solution
         var length = GetLength(head);
 
         for (var blockSize = 1; blockSize < length; blockSize *= 2)
-            BottomUpMerge(ref head, blockSize);
+            BottomUpMergePass(ref head, blockSize);
 
         return head;
     }
 
-    void BottomUpMerge(ref ListNode head, int blockSize)
+    void BottomUpMergePass(ref ListNode head, int blockSize)
     {
         ref var curr = ref head;
 
         while (curr != null)
         {
             var block1 = curr;
-            var block2 = CutListAfter(curr, blockSize);
-            var rest = CutListAfter(block2, blockSize);
+            var block2 = SplitAfter(curr, blockSize);
+            var rest = SplitAfter(block2, blockSize);
 
             var (sortedHead, sortedTail) = MergeSortedLists(block1, block2);
 
@@ -32,22 +32,22 @@ public class Solution
     {
         var length = 0;
 
-        for (; head != null; head = head.next)
+        for (var node = head; node != null; node = node.next)
             length++;
             
         return length;
     }
 
-    ListNode CutListAfter(ListNode list, int take)
+    ListNode SplitAfter(ListNode list, int count)
     {
-        var tail = new ListNode(next: list);
+        var node = new ListNode(next: list);
 
-        while (take --> 0 && tail != null)
-            tail = tail.next;
+        while (count --> 0 && node != null)
+            node = node.next;
 
-        var head = tail?.next;
-        tail?.next = null;
-        return head;
+        var remainder = node?.next;
+        node?.next = null;
+        return remainder;
     }
 
     (ListNode Head, ListNode Tail) MergeSortedLists(ListNode list1, ListNode list2)
