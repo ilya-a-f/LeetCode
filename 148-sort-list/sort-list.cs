@@ -77,7 +77,7 @@ public static class ListNodeExtensions
 
     public static ListNode FindLast(this ListNode head)
     {
-        while (head?.next != null)
+        while (head.next != null)
             head = head.next;
         
         return head;
