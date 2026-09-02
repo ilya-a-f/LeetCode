@@ -8,7 +8,7 @@ public class Solution
         for (int beg = 0, end = 0; end < nums.Length; end++)
         {
             freq.TryAdd(nums[end], 0);
-            freq[nums[end]] += 1;
+            ++freq[nums[end]];
 
             for (; freq[nums[end]] > k; beg++)
             {
