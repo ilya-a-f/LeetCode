@@ -10,9 +10,11 @@ public class Solution
         for (int beg = 0, end = 0; end < nums.Length; end++)
         {
             var curr = nums[end];
+            var prev = nums[beg];
+
             ++GetValueRefOrAddDefault(freq, curr, out _);
 
-            for (var prev = nums[beg]; freq[curr] > k; prev = nums[++beg])
+            for (; freq[curr] > k; prev = nums[++beg])
             {
                 if (--GetValueRefOrAddDefault(freq, prev, out _) == 0)
                     freq.Remove(prev);
