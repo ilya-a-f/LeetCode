@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int MaxSubarrayLength(int[] nums, int k)
@@ -7,13 +9,13 @@ public class Solution
 
         for (int beg = 0, end = 0; end < nums.Length; end++)
         {
-            var num = nums[end];
-            freq[num] = freq.GetValueOrDefault(num) + 1;
+            var curr = nums[end];
+            ++GetValueRefOrAddDefault(freq, curr, out _);
 
-            for (; freq[num] > k; beg++)
+            for (var prev = nums[beg]; freq[curr] > k; prev = nums[++beg])
             {
-                if (--freq[nums[beg]] == 0)
-                    freq.Remove(nums[beg]);
+                if (--GetValueRefOrAddDefault(freq, prev, out _) == 0)
+                    freq.Remove(prev);
             }
 
             result = Math.Max(result, end - beg + 1);
