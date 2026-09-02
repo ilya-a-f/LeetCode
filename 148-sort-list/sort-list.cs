@@ -12,19 +12,19 @@ public class Solution
 
     void BottomUpMergePass(ref ListNode head, int blockSize)
     {
-        ref var curr = ref head;
+        ref var node = ref head;
 
-        while (curr != null)
+        while (node != null)
         {
-            var block1 = curr;
-            var block2 = curr.SplitAfter(blockSize);
+            var block1 = node;
+            var block2 = node.SplitAfter(blockSize);
             var rest = block2.SplitAfter(blockSize);
 
-            curr = block1.MergeSorted(block2);
+            node = block1.MergeSorted(block2);
 
-            var last = curr.FindLastNode();
-            curr = ref last.next;
-            curr = rest;
+            var last = node.FindLastNode();
+            node = ref last.next;
+            node = rest;
         }
     }
 }
@@ -41,48 +41,49 @@ public static class ListNodeExtensions
         return length;
     }
 
-    public static ListNode SplitAfter(this ListNode head, int count)
+    public static ListNode SplitAfter(this ListNode head, int size)
     {
         ref var node = ref head;
 
-        while (node != null && count --> 0)
+        while (node != null && size --> 0)
             node = ref node.next;
 
-        var tail = node;
-        node = null;
-        return tail;
+        (var remainder, node) = (node, null);
+        return remainder;
     }
 
     public static ListNode MergeSorted(this ListNode list1, ListNode list2)
     {
         ListNode head = null;
-        ref var tail = ref head;
+        ref var node = ref head;
 
         while (list1 != null && list2 != null)
         {
             if (list1.val <= list2.val)
             {
-                tail = list1;
+                node = list1;
                 list1 = list1.next;
             }
             else
             {
-                tail = list2;
+                node = list2;
                 list2 = list2.next;
             }
 
-            tail = ref tail.next;
+            node = ref node.next;
         }
 
-        tail = list1 ?? list2;
+        node = list1 ?? list2;
         return head;
     }
 
     public static ListNode FindLastNode(this ListNode head)
     {
-        while (head?.next != null)
-            head = head.next;
+        var node = head;
 
-        return head;
+        while (node?.next != null)
+            node = node.next;
+
+        return node;
     }
 }
