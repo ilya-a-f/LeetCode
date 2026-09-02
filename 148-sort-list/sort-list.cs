@@ -2,25 +2,28 @@ public class Solution
 {
     public ListNode SortList(ListNode head)
     {
-        var length = GetLength(head);
-
-        for (var blockSize = 1; blockSize < length; blockSize *= 2)
-            BottomUpMergePass(ref head, blockSize);
+        var blockSize = 1;
+        while (TryBottomUpMergePass(ref head, blockSize))
+            blockSize *= 2;
 
         return head;
     }
 
-    void BottomUpMergePass(ref ListNode head, int blockSize)
+    bool TryBottomUpMergePass(ref ListNode head, int blockSize)
     {
         ref var curr = ref head;
+        var needAtLeastOneMorePass = false;
 
         while (curr != null)
         {
             var next = SplitAfter(curr, blockSize);
             var rest = SplitAfter(next, blockSize);
+            needAtLeastOneMorePass |= rest != null;
             curr = ref MergeSorted(ref curr, next);
             curr = rest;
         }
+
+        return needAtLeastOneMorePass;
     }
 
     ref ListNode MergeSorted(ref ListNode merged, ListNode list2)
