@@ -12,19 +12,18 @@ public class Solution
 
     void BottomUpMergePass(ref ListNode head, int blockSize)
     {
-        ref var node = ref head;
+        ref var curr = ref head;
 
-        while (node != null)
+        while (curr != null)
         {
-            var block1 = node;
-            var block2 = node.SplitAfter(blockSize);
-            var rest = block2.SplitAfter(blockSize);
+            var next = curr.SplitAfter(blockSize);
+            var rest = next.SplitAfter(blockSize);
 
-            node = block1.MergeSorted(block2);
+            curr = curr.MergeSorted(next);
+            var last = curr.GetLastNode();
 
-            var last = node.FindLastNode();
-            node = ref last.next;
-            node = rest;
+            curr = ref last.next;
+            curr = rest;
         }
     }
 }
@@ -71,7 +70,7 @@ public static class ListNodeExtensions
         return head;
     }
 
-    public static ListNode FindLastNode(this ListNode head)
+    public static ListNode GetLastNode(this ListNode head)
     {
         var node = head;
 
