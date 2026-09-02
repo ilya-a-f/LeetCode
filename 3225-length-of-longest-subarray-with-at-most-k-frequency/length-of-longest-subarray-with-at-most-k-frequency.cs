@@ -7,10 +7,10 @@ public class Solution
 
         for (int beg = 0, end = 0; end < nums.Length; end++)
         {
-            var num = nums[end];
-            freq[num] = freq.GetValueOrDefault(num) + 1;
+            freq.TryAdd(nums[end], 0);
+            freq[nums[end]] += 1;
 
-            for (; freq[num] > k; beg++)
+            for (; freq[nums[end]] > k; beg++)
             {
                 if (--freq[nums[beg]] == 0)
                     freq.Remove(nums[beg]);
