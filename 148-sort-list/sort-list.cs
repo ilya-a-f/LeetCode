@@ -19,6 +19,7 @@ public class Solution
             var block1 = curr;
             var block2 = curr.SplitAfter(blockSize);
             var rest = block2.SplitAfter(blockSize);
+
             curr = block1.MergeSorted(block2);
 
             var last = curr.FindLastNode();
