@@ -2,7 +2,7 @@ public class Solution
 {
     public ListNode SortList(ListNode head)
     {
-        var length = head.GetLength();
+        var length = GetLength(head);
 
         for (var blockSize = 1; blockSize < length; blockSize *= 2)
             BottomUpMergePass(ref head, blockSize);
@@ -16,17 +16,34 @@ public class Solution
 
         while (curr != null)
         {
-            var next = curr.SplitAfter(blockSize);
-            var rest = next.SplitAfter(blockSize);
-            curr = ref curr.MergeSorted(next, ref curr);
+            var next = SplitAfter(curr, blockSize);
+            var rest = SplitAfter(next, blockSize);
+            curr = ref MergeSorted(curr, next, ref curr);
             curr = rest;
         }
     }
-}
 
-public static class ListNodeExtensions
-{
-    public static int GetLength(this ListNode head)
+    ref ListNode MergeSorted(ListNode list1, ListNode list2, ref ListNode merged)
+    {
+        while (list1 != null && list2 != null)
+        {
+            if (list1.val <= list2.val)
+                (merged, list1) = (list1, list1.next);
+            else
+                (merged, list2) = (list2, list2.next);
+
+            merged = ref merged.next;
+        }
+
+        merged = list1 ?? list2;
+
+        while (merged != null)
+            merged = ref merged.next;
+
+        return ref merged;
+    }
+
+    int GetLength(ListNode head)
     {
         var length = 0;
 
@@ -36,7 +53,7 @@ public static class ListNodeExtensions
         return length;
     }
 
-    public static ListNode SplitAfter(this ListNode head, int size)
+    ListNode SplitAfter(ListNode head, int size)
     {
         ref var node = ref head;
 
@@ -45,28 +62,5 @@ public static class ListNodeExtensions
 
         (var remainder, node) = (node, null);
         return remainder;
-    }
-
-    public static ref ListNode MergeSorted(
-        this ListNode list1, ListNode list2, ref ListNode merged)
-    {
-        ref var node = ref merged;
-
-        while (list1 != null && list2 != null)
-        {
-            if (list1.val <= list2.val)
-                (node, list1) = (list1, list1.next);
-            else
-                (node, list2) = (list2, list2.next);
-
-            node = ref node.next;
-        }
-
-        node = list1 ?? list2;
-
-        while (node != null)
-            node = ref node.next;
-
-        return ref node;
     }
 }
