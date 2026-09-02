@@ -2,7 +2,7 @@ public class Solution
 {
     public ListNode SortList(ListNode head)
     {
-        var length = GetLength(head);
+        var length = head.GetLength();
 
         for (var blockSize = 1; blockSize < length; blockSize *= 2)
             BottomUpMergePass(ref head, blockSize);
@@ -17,40 +17,41 @@ public class Solution
         while (curr != null)
         {
             var block1 = curr;
-            var block2 = SplitAfter(curr, blockSize);
-            var rest = SplitAfter(block2, blockSize);
-
-            var (sortedHead, sortedTail) = MergeSortedLists(block1, block2);
-
-            curr = sortedHead;
-            curr = ref sortedTail.next;
+            var block2 = curr.SplitAfter(blockSize);
+            var rest = block2.SplitAfter(blockSize);
+            curr = block1.Merge(block2);
+            var last = curr.FindLast();
+            curr = ref last.next;
             curr = rest;
         }
     }
+}
 
-    int GetLength(ListNode head)
+public static class ListNodeExtensions
+{
+    public static int GetLength(this ListNode head)
     {
         var length = 0;
 
         for (var node = head; node != null; node = node.next)
             length++;
-            
+
         return length;
     }
 
-    ListNode SplitAfter(ListNode list, int count)
+    public static ListNode SplitAfter(this ListNode head, int count)
     {
-        var node = new ListNode(next: list);
+        var node = new ListNode(next: head);
 
-        while (count --> 0 && node != null)
+        while (node != null && count --> 0)
             node = node.next;
 
-        var remainder = node?.next;
+        var tail = node?.next;
         node?.next = null;
-        return remainder;
+        return tail;
     }
 
-    (ListNode Head, ListNode Tail) MergeSortedLists(ListNode list1, ListNode list2)
+    public static ListNode Merge(this ListNode list1, ListNode list2)
     {
         var dummy = new ListNode();
         var tail = dummy;
@@ -63,13 +64,8 @@ public class Solution
                 AppendNode(ref tail, ref list2);
         }
 
-        while (list1 != null)
-            AppendNode(ref tail, ref list1);
-
-        while (list2 != null)
-            AppendNode(ref tail, ref list2);
-
-        return (dummy.next, tail);
+        tail.next = list1 ?? list2;
+        return dummy.next;
 
         void AppendNode(ref ListNode tail, ref ListNode node)
         {
@@ -77,5 +73,13 @@ public class Solution
             tail = tail.next;
             node = node.next;
         }
+    }
+
+    public static ListNode FindLast(this ListNode head)
+    {
+        while (head?.next != null)
+            head = head.next;
+        
+        return head;
     }
 }
