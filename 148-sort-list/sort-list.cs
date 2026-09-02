@@ -60,15 +60,9 @@ public static class ListNodeExtensions
         while (list1 != null && list2 != null)
         {
             if (list1.val <= list2.val)
-            {
-                node = list1;
-                list1 = list1.next;
-            }
+                (node, list1) = (list1, list1.next);
             else
-            {
-                node = list2;
-                list2 = list2.next;
-            }
+                (node, list2) = (list2, list2.next);
 
             node = ref node.next;
         }
