@@ -2,32 +2,43 @@ public class Solution
 {
     public ListNode SortList(ListNode head)
     {
-        var blockSize = 1;
-        while (TryMergeSort(ref head, blockSize))
-            blockSize *= 2;
+        var length = GetLength(head);
+
+        for (var blockSize = 1; blockSize < length; blockSize *= 2)
+            BottomUpMerge(ref head, blockSize);
 
         return head;
+    }
 
-        bool TryMergeSort(ref ListNode head, int size)
+    void BottomUpMerge(ref ListNode head, int blockSize)
+    {
+        ref var curr = ref head;
+
+        while (curr != null)
         {
-            var merged = false;
-            ref var curr = ref head;
+            var block1 = curr;
+            var block2 = CutListAfter(curr, blockSize);
+            var rest = CutListAfter(block2, blockSize);
 
-            while (curr != null)
-            {
-                var rest = CutList(curr, size);
-                var tail = CutList(rest, size);
-                merged |= tail != null;
-                (curr, var last) = MergeSortedLists(curr, rest);
-                curr = ref last.next;
-                curr = tail;
-            }
+            var (sortedHead, sortedTail) = MergeSortedLists(block1, block2);
 
-            return merged;
+            curr = sortedHead;
+            curr = ref sortedTail.next;
+            curr = rest;
         }
     }
 
-    ListNode CutList(ListNode list, int take)
+    int GetLength(ListNode head)
+    {
+        var length = 0;
+
+        for (; head != null; head = head.next)
+            length++;
+            
+        return length;
+    }
+
+    ListNode CutListAfter(ListNode list, int take)
     {
         var tail = new ListNode(next: list);
 
@@ -59,12 +70,12 @@ public class Solution
             AppendNode(ref tail, ref list2);
 
         return (dummy.next, tail);
-    }
 
-    void AppendNode(ref ListNode tail, ref ListNode node)
-    {
-        tail.next = node;
-        tail = tail.next;
-        node = node.next;
+        void AppendNode(ref ListNode tail, ref ListNode node)
+        {
+            tail.next = node;
+            tail = tail.next;
+            node = node.next;
+        }
     }
 }
