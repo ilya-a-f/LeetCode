@@ -19,7 +19,7 @@ public class Solution
             var block1 = curr;
             var block2 = curr.SplitAfter(blockSize);
             var rest = block2.SplitAfter(blockSize);
-            curr = block1.Merge(block2);
+            curr = block1.MergeSorted(block2);
             var last = curr.FindLast();
             curr = ref last.next;
             curr = rest;
@@ -51,7 +51,7 @@ public static class ListNodeExtensions
         return tail;
     }
 
-    public static ListNode Merge(this ListNode list1, ListNode list2)
+    public static ListNode MergeSorted(this ListNode list1, ListNode list2)
     {
         var dummy = new ListNode();
         var tail = dummy;
@@ -79,7 +79,7 @@ public static class ListNodeExtensions
     {
         while (head.next != null)
             head = head.next;
-        
+
         return head;
     }
 }
