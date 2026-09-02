@@ -3,6 +3,7 @@ public class Solution
     public ListNode SortList(ListNode head)
     {
         var blockSize = 1;
+
         while (DoBottomUpMergePass(ref head, blockSize))
             blockSize *= 2;
 
