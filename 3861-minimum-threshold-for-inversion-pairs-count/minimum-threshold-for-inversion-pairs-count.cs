@@ -2,16 +2,16 @@ public class Solution
 {
     public int MinThreshold(int[] nums, int k)
     {
+        var n = nums.Length;
         var max = nums.Max();
         var (left, right) = (0, max);
-        Span<int> span = stackalloc int[nums.Length];
+        Span<int> copy = stackalloc int[n];
 
         while (left < right)
         {
-            nums.CopyTo(span);
-
+            nums.CopyTo(copy);
             var mid = left + (right - left) / 2;
-            var count = CountPairs(span, mid);
+            var count = CountPairs(copy, mid);
 
             if (count >= k)
                 right = mid;
