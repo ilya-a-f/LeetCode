@@ -27,18 +27,18 @@ public class Solution
 
             foreach (var num in nums)
             {
-                // count seen sums less or equal (sum - lower)
-                var lowerIndex = rank.BinarySearch(num);
-                var lowerValue = Math.Max(lowerIndex, ~lowerIndex);
-                var lowerCount = tree.Query(lowerValue);
-
-                // count seen sums less than (sum - upper)
+                // count seen nums less or equal (num + x)
                 var upperIndex = rank.BinarySearch(num + x);
                 var upperValue = Math.Max(upperIndex, ~upperIndex - 1);
                 var upperCount = tree.Query(upperValue);
 
-                tree.Update(rank.BinarySearch(num), +1);
+                // count seen nums less than (num)
+                var lowerIndex = rank.BinarySearch(num);
+                var lowerValue = Math.Max(lowerIndex, ~lowerIndex - 1);
+                var lowerCount = tree.Query(lowerValue);
+
                 result += upperCount - lowerCount;
+                tree.Update(lowerIndex, +1);
             }
 
             return result;
