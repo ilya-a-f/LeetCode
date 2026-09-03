@@ -5,6 +5,7 @@ public class Solution
         var result = 0L;
         var n = nums.Length;
         var prefix = new long[n + 1];
+        var tree = new FenwickTree(n + 1);
 
         for (int i = 0, x = 0, y = 0; i < n; i++)
         {
@@ -13,8 +14,8 @@ public class Solution
             prefix[i + 1] = 1L * a * y - 1L * b * x;
         }
 
-        var rank = prefix.Order().ToArray();
-        var tree = new FenwickTree(rank.Length);
+        var rank = prefix.ToArray();
+        Array.Sort(rank);
 
         foreach (var sum in prefix)
         {
