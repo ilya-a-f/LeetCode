@@ -10,12 +10,11 @@ public class Solution
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var count = CountPairs(mid);
 
-            if (count >= k)
-                right = mid;
-            else
+            if (CountPairs(mid) < k)
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left != max ? left : -1;
