@@ -2,17 +2,18 @@ public class Solution
 {
     public int MinThreshold(int[] nums, int k)
     {
+        var max = int.MaxValue;
+        var left = 0;
+        var right = max;
         var rank = nums.ToArray();
         Array.Sort(rank);
-
-        var max = int.MaxValue;
-        var (left, right) = (0, max);
 
         while (left < right)
         {
             var mid = left + (right - left) / 2;
+            var count = CountPairs(mid);
 
-            if (CountPairs(mid, k))
+            if (count >= k)
                 right = mid;
             else
                 left = mid + 1;
@@ -20,7 +21,7 @@ public class Solution
 
         return left != max ? left : -1;
 
-        bool CountPairs(int x, int k)
+        int CountPairs(int x)
         {
             var count = 0;
             var tree = new FenwickTree(nums.Length);
@@ -37,13 +38,11 @@ public class Solution
                 var lowerValue = Math.Max(lowerIndex, ~lowerIndex - 1);
                 var lowerCount = tree.Query(lowerValue);
 
-                tree.Update(lowerIndex, +1);
                 count += upperCount - lowerCount;
-                if (count >= k)
-                    return true;
+                tree.Update(lowerIndex, +1);
             }
 
-            return false;
+            return count;
         }
     }
 }
