@@ -3,18 +3,16 @@ public class Solution
     public int MinThreshold(int[] nums, int k)
     {
         var n = nums.Length;
-        var max = nums.Max();
         Span<int> span = stackalloc int[n];
-        Span<int> buffer = stackalloc int[n];
 
         var left = 0;
-        var right = max;
+        var right = nums.Max();
 
         while (left < right)
         {
             nums.CopyTo(span);
             var mid = left + (right - left) / 2;
-            var count = CountPairs(span, buffer, mid);
+            var count = CountPairs(span, mid);
 
             if (count >= k)
                 right = mid;
@@ -22,10 +20,10 @@ public class Solution
                 left = mid + 1;
         }
 
-        return left != max ? left : -1;
+        return left != nums.Max() ? left : -1;
     }
 
-    int CountPairs(Span<int> span, Span<int> buffer, int threshold)
+    int CountPairs(Span<int> span, int threshold)
     {
         var count = 0;
         if (span.Length <= 1)
@@ -34,8 +32,8 @@ public class Solution
         var mid = span.Length / 2;
         var left = span[..mid];
         var right = span[mid..];
-        count += CountPairs(left, buffer, threshold);
-        count += CountPairs(right, buffer, threshold);
+        count += CountPairs(left, threshold);
+        count += CountPairs(right, threshold);
   
         for (int i = 0, j1 = 0, j2 = 0; i < left.Length; i++)
         {
@@ -48,13 +46,14 @@ public class Solution
             count += j1 - j2;
         }
 
-        MergeSortedHalfs(span, buffer, left, right);
+        MergeSortedHalfs(span, left, right);
         return count;
     }
 
-    void MergeSortedHalfs(Span<int> span, Span<int> buffer, Span<int> left, Span<int> right)
+    void MergeSortedHalfs(Span<int> span, Span<int> left, Span<int> right)
     {
         int i = 0, j = 0, index = 0;
+        Span<int> buffer = stackalloc int[span.Length];
 
         while (i < left.Length && j < right.Length)
         {
@@ -70,6 +69,6 @@ public class Solution
         while (j < right.Length)
             buffer[index++] = right[j++];
 
-        buffer[..index].CopyTo(span);
+        buffer.CopyTo(span);
     }
 }
