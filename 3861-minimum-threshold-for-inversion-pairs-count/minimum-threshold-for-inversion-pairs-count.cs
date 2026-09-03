@@ -4,8 +4,7 @@ public class Solution
     {
         var max = nums.Max();
         var (left, right) = (0, max);
-        var rank = nums.ToArray();
-        Array.Sort(rank);
+        var rank = nums.Order().ToArray();
 
         while (left < right)
         {
