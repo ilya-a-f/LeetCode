@@ -13,12 +13,12 @@ public class Solution
             prefix[i + 1] = 1L * a * y - 1L * b * x;
         }
 
-        var sorted = prefix.Order().ToArray();
+        var rank = prefix.Order().ToArray();
         var tree = new FenwickTree(prefix.Length);
 
         foreach (var sum in prefix)
         {
-            var index = sorted.BinarySearch(sum);
+            var index = rank.BinarySearch(sum);
             result += tree.Query(index);
             tree.Update(index, +1);
         }
