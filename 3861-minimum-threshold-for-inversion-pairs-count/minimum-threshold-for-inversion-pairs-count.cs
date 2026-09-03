@@ -4,6 +4,7 @@ public class Solution
     {
         var n = nums.Length;
         Span<int> span = stackalloc int[n];
+        Span<int> buffer = stackalloc int[n];
 
         var left = 0;
         var right = nums.Max();
@@ -12,7 +13,7 @@ public class Solution
         {
             nums.CopyTo(span);
             var mid = left + (right - left) / 2;
-            var count = CountPairs(span, mid);
+            var count = CountPairs(span, buffer, mid);
 
             if (count >= k)
                 right = mid;
@@ -23,7 +24,7 @@ public class Solution
         return left != nums.Max() ? left : -1;
     }
 
-    int CountPairs(Span<int> span, int threshold)
+    int CountPairs(Span<int> span, Span<int> buffer, int threshold)
     {
         var count = 0;
         if (span.Length <= 1)
@@ -32,8 +33,8 @@ public class Solution
         var mid = span.Length / 2;
         var left = span[..mid];
         var right = span[mid..];
-        count += CountPairs(left, threshold);
-        count += CountPairs(right, threshold);
+        count += CountPairs(left, buffer, threshold);
+        count += CountPairs(right, buffer, threshold);
   
         for (int i = 0, j1 = 0, j2 = 0; i < left.Length; i++)
         {
@@ -46,14 +47,13 @@ public class Solution
             count += j1 - j2;
         }
 
-        MergeSortedHalfs(span, left, right);
+        MergeSortedHalfs(span, buffer, left, right);
         return count;
     }
 
-    void MergeSortedHalfs(Span<int> span, Span<int> left, Span<int> right)
+    void MergeSortedHalfs(Span<int> span, Span<int> buffer, Span<int> left, Span<int> right)
     {
         int i = 0, j = 0, index = 0;
-        Span<int> buffer = stackalloc int[span.Length];
 
         while (i < left.Length && j < right.Length)
         {
@@ -69,6 +69,6 @@ public class Solution
         while (j < right.Length)
             buffer[index++] = right[j++];
 
-        buffer.CopyTo(span);
+        buffer[..index].CopyTo(span);
     }
 }
