@@ -3,8 +3,7 @@ public class Solution
     public int MinThreshold(int[] nums, int k)
     {
         var max = nums.Max();
-        var left = 0;
-        var right = max;
+        var (left, right) = (0, max);
         var rank = nums.ToArray();
         Array.Sort(rank);
 
