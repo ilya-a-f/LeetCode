@@ -5,11 +5,6 @@ public class Solution
         var left = 0;
         var right = int.MaxValue;
 
-        //var treshold = nums.Max() + nums.Min();
-
-        //for (var i = 0; i < treshold; i++)
-          //  Console.WriteLine($"i={i} count={CountInversionPairs([..nums], i)}");
-
         while (left < right)
         {
             var mid = left + (right - left) / 2;
@@ -36,15 +31,15 @@ public class Solution
         count += CountInversionPairs(left, x);
         count += CountInversionPairs(right, x);
   
-        for (int i = 0, j = 0, k = 0; i < left.Length; i++)
+        for (int i = 0, j1 = 0, j2 = 0; i < left.Length; i++)
         {
-            while (j < right.Length && left[i] > right[j])
-                j++;
+            while (j1 < right.Length && left[i] > right[j1])
+                j1++;
 
-            while (k < right.Length && left[i] > right[k] + x)
-                k++;
+            while (j2 < right.Length && left[i] > right[j2] + x)
+                j2++;
   
-            count += j - k;
+            count += j1 - j2;
         }
 
         MergeSortedHalfs(span, left, right);
