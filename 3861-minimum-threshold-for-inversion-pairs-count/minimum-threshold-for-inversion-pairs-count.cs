@@ -1,3 +1,5 @@
+using System.Buffers;
+
 public class Solution
 {
     public int MinThreshold(int[] nums, int k)
@@ -52,7 +54,7 @@ public class Solution
     void MergeSortedHalfs(Span<int> span, Span<int> left, Span<int> right)
     {
         int i = 0, j = 0, index = 0;
-        Span<int> buffer = stackalloc int[span.Length];
+        var buffer = ArrayPool<int>.Shared.Rent(span.Length);
 
         while (i < left.Length && j < right.Length)
         {
@@ -68,6 +70,7 @@ public class Solution
         while (j < right.Length)
             buffer[index++] = right[j++];
 
-        buffer.CopyTo(span);
+        buffer.AsSpan(..index).CopyTo(span);
+        ArrayPool<int>.Shared.Return(buffer);
     }
 }
