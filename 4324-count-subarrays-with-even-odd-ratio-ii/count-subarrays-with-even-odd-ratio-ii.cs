@@ -4,22 +4,22 @@ public class Solution
     {
         var prefix = new long[nums.Length + 1];
 
-        for (var i = 0; i < nums.Length; i++)
+        for (long i = 0, sum = 0; i < nums.Length; i++)
         {
-            var delta = int.IsOddInteger(nums[i]) ? +a : -b;
+            var isOdd = nums[i] % 2 != 0;
+            var delta = isOdd ? +a : -b;
             prefix[i + 1] = prefix[i] + delta;
         }
 
-        var sum = 0L;
         var result = 0L;
         var tree = new FenwickTree(prefix.Length);
 
         Array.Sort(prefix);
         tree.Update(prefix.BinarySearch(0L), +1);
 
-        foreach (var num in nums)
+        for (long i = 0, sum = 0; i < nums.Length; i++)
         {
-            sum += int.IsOddInteger(num) ? +a : -b;
+            sum += int.IsOddInteger(nums[i]) ? +a : -b;
             var index = prefix.BinarySearch(sum);
             result += tree.Query(index);
             tree.Update(index, +1);
