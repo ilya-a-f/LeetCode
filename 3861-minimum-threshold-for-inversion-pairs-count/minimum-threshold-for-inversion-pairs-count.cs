@@ -2,13 +2,17 @@ public class Solution
 {
     public int MinThreshold(int[] nums, int k)
     {
+        var n = nums.Length;
+        Span<int> span = stackalloc int[n];
+
         var left = 0;
         var right = int.MaxValue;
 
         while (left < right)
         {
+            nums.CopyTo(span);
             var mid = left + (right - left) / 2;
-            var count = CountInversionPairs([..nums], mid);
+            var count = CountPairs(span, mid);
 
             if (count >= k)
                 right = mid;
@@ -19,7 +23,7 @@ public class Solution
         return left != int.MaxValue ? left : -1;
     }
 
-    int CountInversionPairs(Span<int> span, int x)
+    int CountPairs(Span<int> span, int threshold)
     {
         if (span.Length <= 1)
             return 0;
@@ -28,15 +32,15 @@ public class Solution
         var mid = span.Length / 2;
         var left = span[..mid];
         var right = span[mid..];
-        count += CountInversionPairs(left, x);
-        count += CountInversionPairs(right, x);
+        count += CountPairs(left, threshold);
+        count += CountPairs(right, threshold);
   
         for (int i = 0, j1 = 0, j2 = 0; i < left.Length; i++)
         {
             while (j1 < right.Length && left[i] > right[j1])
                 j1++;
 
-            while (j2 < right.Length && left[i] > right[j2] + x)
+            while (j2 < right.Length && left[i] > right[j2] + threshold)
                 j2++;
   
             count += j1 - j2;
