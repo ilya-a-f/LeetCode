@@ -14,7 +14,7 @@ public class Solution
         }
 
         var rank = prefix.Order().ToArray();
-        var tree = new FenwickTree(prefix.Length);
+        var tree = new FenwickTree(rank.Length);
 
         foreach (var sum in prefix)
         {
