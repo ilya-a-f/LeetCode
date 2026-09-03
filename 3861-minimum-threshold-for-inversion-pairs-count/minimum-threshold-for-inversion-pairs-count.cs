@@ -2,7 +2,6 @@ public class Solution
 {
     public int MinThreshold(int[] nums, int k)
     {
-        var n = nums.Length;
         var max = nums.Max();
         var (left, right) = (0, max);
         var rank = nums.Order().ToArray();
@@ -22,26 +21,26 @@ public class Solution
 
         int CountPairs(int x)
         {
-            var result = 0;
-            var tree = new FenwickTree(n);
+            var count = 0;
+            var tree = new FenwickTree(nums.Length);
 
             foreach (var num in nums)
             {
-                // count seen nums less or equal (num + x)
+                // count seen nums less or equal num + x
                 var upperIndex = rank.BinarySearch(num + x);
-                var upperValue = Math.Abs(upperIndex + 1) - 1;
+                var upperValue = Math.Max(upperIndex, ~upperIndex - 1);
                 var upperCount = tree.Query(upperValue);
 
-                // count seen nums less or equal (num)
+                // count seen nums less or equal num
                 var lowerIndex = rank.BinarySearch(num);
-                var lowerValue = Math.Abs(lowerIndex + 1) - 1;
+                var lowerValue = Math.Max(lowerIndex, ~lowerIndex - 1);
                 var lowerCount = tree.Query(lowerValue);
 
-                result += upperCount - lowerCount;
+                count += upperCount - lowerCount;
                 tree.Update(lowerIndex, +1);
             }
 
-            return result;
+            return count;
         }
     }
 }
