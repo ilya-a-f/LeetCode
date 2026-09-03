@@ -18,7 +18,7 @@ public class Solution
             var x = prefix[j + 1] - prefix[i];
             var y = j - i + 1 - x;
 
-            if (y > 0 && x * b <= y * a)
+            if (x * b <= y * a)
                 result += 1;
         }
 
