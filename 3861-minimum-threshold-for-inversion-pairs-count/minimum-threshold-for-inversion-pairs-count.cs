@@ -4,10 +4,10 @@ public class Solution
     {
         var max = nums.Max();
         var (left, right) = (0, max);
+        Span<int> span = stackalloc int[nums.Length];
 
         while (left < right)
         {
-            Span<int> span = stackalloc int[nums.Length];
             nums.CopyTo(span);
 
             var mid = left + (right - left) / 2;
