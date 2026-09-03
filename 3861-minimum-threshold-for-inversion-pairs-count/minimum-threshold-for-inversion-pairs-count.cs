@@ -28,8 +28,8 @@ public class Solution
             foreach (var num in nums)
             {
                 // count seen sums less or equal (sum - lower)
-                var lowerIndex = rank.BinarySearch(num + 1);
-                var lowerValue = Math.Max(lowerIndex, ~lowerIndex) - 1;
+                var lowerIndex = rank.BinarySearch(num);
+                var lowerValue = Math.Max(lowerIndex, ~lowerIndex);
                 var lowerCount = tree.Query(lowerValue);
 
                 // count seen sums less than (sum - upper)
@@ -70,6 +70,4 @@ public class FenwickTree
 
         return sum;
     }
-
-    public void Clear() => Array.Clear(treeArray);
 }
