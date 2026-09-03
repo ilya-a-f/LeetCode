@@ -25,10 +25,10 @@ public class Solution
 
     int CountPairs(Span<int> span, int threshold)
     {
-        if (span.Length <= 1)
-            return 0;
-
         var count = 0;
+        if (span.Length <= 1)
+            return count;
+
         var mid = span.Length / 2;
         var left = span[..mid];
         var right = span[mid..];
