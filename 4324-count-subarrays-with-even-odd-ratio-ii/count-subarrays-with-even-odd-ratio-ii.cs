@@ -13,7 +13,7 @@ public class Solution
             prefix[i + 1] = 1L * a * y - 1L * b * x;
         }
 
-        var rank = prefix.Order().ToArray();
+        var rank = prefix.Distinct().Order().ToArray();
         var tree = new FenwickTree(rank.Length);
 
         foreach (var sum in prefix)
