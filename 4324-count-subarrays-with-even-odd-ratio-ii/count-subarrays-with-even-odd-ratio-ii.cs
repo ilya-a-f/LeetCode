@@ -8,8 +8,11 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            prefix[i + 1] = prefix[i] +
-                (nums[i] % 2 != 0 ? +a : -b);
+            if (int.IsOddInteger(nums[i]))
+                prefix[i + 1] = prefix[i] + a;
+
+            if (int.IsEvenInteger(nums[i]))
+                prefix[i + 1] = prefix[i] - b;
         }
 
         var sorted = prefix.Order().ToArray();
