@@ -6,7 +6,7 @@ public class Solution
         Span<int> span = stackalloc int[n];
 
         var left = 0;
-        var right = int.MaxValue;
+        var right = nums.Max();
 
         while (left < right)
         {
@@ -20,7 +20,7 @@ public class Solution
                 left = mid + 1;
         }
 
-        return left != int.MaxValue ? left : -1;
+        return left != nums.Max() ? left : -1;
     }
 
     int CountPairs(Span<int> span, int threshold)
