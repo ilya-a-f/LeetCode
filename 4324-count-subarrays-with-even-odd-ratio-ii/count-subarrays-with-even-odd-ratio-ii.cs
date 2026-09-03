@@ -5,6 +5,7 @@ public class Solution
         var result = 0L;
         var n = nums.Length;
         var prefix = new long[n + 1];
+        var sorted = new long[n + 1];
         var tree = new FenwickTree(n + 1);
 
         for (int i = 0, x = 0, y = 0; i < n; i++)
@@ -12,14 +13,14 @@ public class Solution
             x += int.IsEvenInteger(nums[i]) ? 1 : 0;
             y += int.IsOddInteger (nums[i]) ? 1 : 0;
             prefix[i + 1] = 1L * a * y - 1L * b * x;
+            sorted[i + 1] = 1L * a * y - 1L * b * x;
         }
 
-        var rank = prefix.ToArray();
-        Array.Sort(rank);
+        Array.Sort(sorted);
 
         foreach (var sum in prefix)
         {
-            var index = rank.BinarySearch(sum);
+            var index = sorted.BinarySearch(sum);
             result += tree.Query(index);
             tree.Update(index, +1);
         }
