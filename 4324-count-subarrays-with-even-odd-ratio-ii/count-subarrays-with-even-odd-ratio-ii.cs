@@ -4,23 +4,21 @@ public class Solution
     {
         var result = 0L;
         var n = nums.Length;
-        var tree = new FenwickTree(n + 1);
-        Span<long> prefix = stackalloc long[n + 1];
-        Span<long> sorted = stackalloc long[n + 1];
+        var prefix = new long[n + 1];
 
         for (int i = 0, x = 0, y = 0; i < n; i++)
         {
             x += int.IsEvenInteger(nums[i]) ? 1 : 0;
             y += int.IsOddInteger (nums[i]) ? 1 : 0;
             prefix[i + 1] = 1L * a * y - 1L * b * x;
-            sorted[i + 1] = 1L * a * y - 1L * b * x;
         }
 
-        sorted.Sort();
+        var rank = prefix.Order().ToArray();
+        var tree = new FenwickTree(rank.Length);
 
         foreach (var sum in prefix)
         {
-            var index = sorted.BinarySearch(sum);
+            var index = rank.BinarySearch(sum);
             result += tree.Query(index);
             tree.Update(index, +1);
         }
