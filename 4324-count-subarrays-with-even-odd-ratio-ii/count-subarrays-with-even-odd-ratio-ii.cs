@@ -3,29 +3,26 @@ public class Solution
     public long CountRatioSubarrays(int[] nums, int a, int b)
     {
         var result = 0L;
-        var prefix = PrefixSum().Order().ToArray();
+        var n = nums.Length;
+        var prefix = new long[n + 1];
+
+        for (var i = 0; i < n; i++)
+        {
+            prefix[i + 1] = prefix[i] +
+                (int.IsOddInteger(nums[i]) ? +a : -b);
+        }
+
+        var sorted = prefix.Order().ToArray();
         var tree = new FenwickTree(prefix.Length);
 
-        foreach (var sum in PrefixSum())
+        foreach (var sum in prefix)
         {
-            var index = prefix.BinarySearch(sum);
+            var index = sorted.BinarySearch(sum);
             result += tree.Query(index);
             tree.Update(index, +1);
         }
 
         return result;
-
-        IEnumerable<long> PrefixSum()
-        {
-            var sum = 0L;
-            yield return sum;
-
-            foreach (var num in nums)
-            {
-                sum += int.IsOddInteger(num) ? +a : -b;
-                yield return sum;
-            }
-        }
     }
 }
 
