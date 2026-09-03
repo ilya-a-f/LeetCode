@@ -9,7 +9,7 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             prefix[i + 1] = prefix[i] +
-                (int.IsOddInteger(nums[i]) ? +a : -b);
+                (nums[i] % 2 != 0 ? +a : -b);
         }
 
         var sorted = prefix.Order().ToArray();
