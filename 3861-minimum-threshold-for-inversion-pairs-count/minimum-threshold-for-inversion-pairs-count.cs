@@ -5,7 +5,6 @@ public class Solution
         var n = nums.Length;
         var max = nums.Max();
         var (left, right) = (0, max);
-        var tree = new FenwickTree(n);
         var rank = nums.Order().ToArray();
 
         while (left < right)
@@ -23,8 +22,8 @@ public class Solution
 
         int CountPairs(int x)
         {
-            tree.Clear();
             var result = 0;
+            var tree = new FenwickTree(n);
 
             foreach (var num in nums)
             {
