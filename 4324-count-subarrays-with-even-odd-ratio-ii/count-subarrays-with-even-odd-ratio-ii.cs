@@ -6,13 +6,11 @@ public class Solution
         var n = nums.Length;
         var prefix = new long[n + 1];
 
-        for (var i = 0; i < n; i++)
+        for (int i = 0, x = 0, y = 0; i < n; i++)
         {
-            if (int.IsOddInteger(nums[i]))
-                prefix[i + 1] = prefix[i] + a;
-
-            if (int.IsEvenInteger(nums[i]))
-                prefix[i + 1] = prefix[i] - b;
+            x += int.IsEvenInteger(nums[i]) ? 1 : 0;
+            y += int.IsOddInteger (nums[i]) ? 1 : 0;
+            prefix[i + 1] = 1L * a * y - 1L * b * x;
         }
 
         var sorted = prefix.Order().ToArray();
