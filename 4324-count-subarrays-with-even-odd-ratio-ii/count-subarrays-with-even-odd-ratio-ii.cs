@@ -2,24 +2,24 @@ public class Solution
 {
     public long CountRatioSubarrays(int[] nums, int a, int b)
     {
-        var result = 0L;
-        var n = nums.Length;
-        var prefix = new long[n + 1];
-        var tree = new FenwickTree(prefix.Length);
-        
-        for (var i = 0; i < n; i++)
+        var prefix = new long[nums.Length + 1];
+
+        for (var i = 0; i < nums.Length; i++)
         {
-            prefix[i + 1] = prefix[i];
-            prefix[i + 1] += nums[i] % 2 == 0 ? -b : +a;
+            var delta = int.IsOddInteger(nums[i]) ? +a : -b;
+            prefix[i + 1] = prefix[i] + delta;
         }
 
         var sum = 0L;
+        var result = 0L;
+        var tree = new FenwickTree(prefix.Length);
+
         Array.Sort(prefix);
         tree.Update(prefix.BinarySearch(0L), +1);
 
         foreach (var num in nums)
         {
-            sum += int.IsEvenInteger(num) ? -b : +a;
+            sum += int.IsOddInteger(num) ? +a : -b;
             var index = prefix.BinarySearch(sum);
             result += tree.Query(index);
             tree.Update(index, +1);
