@@ -8,14 +8,15 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            prefix[i + 1] = prefix[i] + nums[i] % 2;
+            var isEven = nums[i] % 2 == 0 ? 1 : 0;
+            prefix[i + 1] = prefix[i] + isEven;
         }
 
         for (var i = 0; i < n; i++)
         for (var j = i; j < n; j++)
         {
-            var y = prefix[j + 1] - prefix[i];
-            var x = j - i + 1 - y;
+            var x = prefix[j + 1] - prefix[i];
+            var y = j - i + 1 - x;
 
             if (y > 0 && x * b <= y * a)
                 result += 1;
