@@ -3,23 +3,19 @@ public class Solution
     public int CountRatioSubarrays(int[] nums, int a, int b)
     {
         var result = 0;
-        var n = nums.Length;
-        var prefix = new int[n + 1];
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < nums.Length; i++)
         {
-            var isEven = nums[i] % 2 == 0 ? 1 : 0;
-            prefix[i + 1] = prefix[i] + isEven;
-        }
+            var (x, y) = (0, 0);
 
-        for (var i = 0; i < n; i++)
-        for (var j = i; j < n; j++)
-        {
-            var x = prefix[j + 1] - prefix[i];
-            var y = j - i + 1 - x;
+            for (var j = i; j < nums.Length; j++)
+            {
+                x += int.IsEvenInteger(nums[j]) ? 1 : 0;
+                y += int.IsOddInteger (nums[j]) ? 1 : 0;
 
-            if (x * b <= y * a)
-                result += 1;
+                if (x * b <= y * a)
+                    result += 1;
+            }
         }
 
         return result;
