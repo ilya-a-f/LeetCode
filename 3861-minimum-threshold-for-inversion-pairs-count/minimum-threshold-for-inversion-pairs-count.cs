@@ -4,7 +4,7 @@ public class Solution
     {
         var max = nums.Max();
         var (left, right) = (0, max);
-        var rank = nums.Distinct().Order().ToArray();
+        var rank = nums.Order().ToArray();
         var tree = new FenwickTree(rank.Length);
 
         while (left < right)
