@@ -9,16 +9,16 @@ public class Solution
         for (var i = 0; i < n; i++)
             nums[i] = nums1[i] - nums2[i];
 
-        var ranks = nums.Order().ToArray();
-        var tree = new FenwickTree(ranks.Length);
+        var rank = nums.Order().ToArray();
+        var tree = new FenwickTree(rank.Length);
 
         foreach (var num in nums)
         {
-            var queryIndex = ranks.BinarySearch(num + diff);
+            var queryIndex = rank.BinarySearch(num + diff);
             var queryValue = Math.Max(queryIndex, ~queryIndex - 1);
             result += tree.Query(queryValue);
 
-            var updateIndex = ranks.BinarySearch(num);
+            var updateIndex = rank.BinarySearch(num);
             var updateValue = updateIndex;
             tree.Update(updateValue, +1);
         }
