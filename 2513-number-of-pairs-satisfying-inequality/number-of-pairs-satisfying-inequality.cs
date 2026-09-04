@@ -4,24 +4,23 @@ public class Solution
     {
         var result = 0L;
         var n = nums1.Length;
-        var ranks = new int[n];
-        var tree = new FenwickTree(n);
+        var nums = new int[n];
 
         for (var i = 0; i < n; i++)
-            ranks[i] = nums1[i] - nums2[i];
-        
-        Array.Sort(ranks);
+            nums[i] = nums1[i] - nums2[i];
 
-        for (var j = 0; j < n; j++)
+        var ranks = nums.Order().ToArray();
+        var tree = new FenwickTree(ranks.Length);
+
+        foreach (var num in nums)
         {
-            var target = nums1[j] - nums2[j] + diff;
-            var index = ranks.BinarySearch(target);
-            var value = Math.Abs(index + 1) - 1;
-            var count = tree.Query(value);
+            var queryIndex = ranks.BinarySearch(num + diff);
+            var queryValue = Math.Max(queryIndex, ~queryIndex - 1);
+            result += tree.Query(queryValue);
 
-            var updateIndex = ranks.BinarySearch(nums1[j] - nums2[j]);
-            tree.Update(updateIndex, +1);
-            result += count;
+            var updateIndex = ranks.BinarySearch(num);
+            var updateValue = updateIndex;
+            tree.Update(updateValue, +1);
         }
 
         return result;
