@@ -9,8 +9,8 @@ public class Solution
         for (var i = 0; i < n; i++)
             nums[i] = nums1[i] - nums2[i];
 
-        var rank = nums.Order().ToArray();
-        var tree = new FenwickTree(rank.Length);
+        var tree = new FenwickTree(nums1.Length);
+        var rank = nums.Distinct().Order().ToArray();
 
         foreach (var num in nums)
         {
