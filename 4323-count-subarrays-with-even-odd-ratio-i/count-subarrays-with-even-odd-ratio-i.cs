@@ -2,22 +2,16 @@ public class Solution
 {
     public int CountRatioSubarrays(int[] nums, int a, int b)
     {
-        var result = 0;
+        int n = 0, x = 0, y = 0;
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < nums.Length; i++, x = y = 0)
+        for (var j = i; j < nums.Length; j++)
         {
-            var (x, y) = (0, 0);
-
-            for (var j = i; j < nums.Length; j++)
-            {
-                x += int.IsEvenInteger(nums[j]) ? 1 : 0;
-                y += int.IsOddInteger (nums[j]) ? 1 : 0;
-
-                if (x * b <= y * a)
-                    result += 1;
-            }
+            x += nums[j] % 2 == 0 ? 1 : 0;
+            y += nums[j] % 2 != 0 ? 1 : 0;
+            n += (b * x <= a * y) ? 1 : 0;
         }
 
-        return result;
+        return n;
     }
 }
