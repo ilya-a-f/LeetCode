@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int CreateSortedArray(int[] instructions)
@@ -22,16 +24,19 @@ public class Solution
 
 public class FenwickTree
 {
-    int maxValue;
+    readonly int maxValue;
 
-    Dictionary<int, int> tree = new();
+    readonly Dictionary<int, int> tree = new();
 
     public FenwickTree(int maxValue) => this.maxValue = maxValue;
 
     public void Insert(int value)
     {
         for (value++; value <= maxValue + 1; value += value & -value)
-            tree[value] = tree.GetValueOrDefault(value) + 1;
+        {
+            ref var count = ref GetValueRefOrAddDefault(tree, value, out _);
+            count++;
+        }
     }
 
     public int Query(int value)
