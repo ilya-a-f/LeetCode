@@ -2,8 +2,9 @@ public class Solution
 {
     public int[] ResultArray(int[] nums)
     {
+        var distinct = new SortedSet<int>(nums);
         var rankOf = new Dictionary<int, int>();
-        foreach (var num in new SortedSet<int>(nums))
+        foreach (var num in distinct)
             rankOf[num] = rankOf.Count;
 
         var arr1 = new SpecialArray(rankOf.Count);
