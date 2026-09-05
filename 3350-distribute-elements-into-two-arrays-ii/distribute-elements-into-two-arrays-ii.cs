@@ -2,20 +2,22 @@ public class Solution
 {
     public int[] ResultArray(int[] nums)
     {
+        var rank = new Dictionary<int, int>();        
+        foreach (var num in nums.Distinct().Order())
+            rank[num] = rank.Count;
+
+        var tree1 = new FenwickTree(rank.Count);
+        var tree2 = new FenwickTree(rank.Count);
+
         var arr1 = new List<int>() { nums[0] };
         var arr2 = new List<int>() { nums[1] };
 
-        var rank = nums.Distinct().Order().ToArray();
-
-        var tree1 = new FenwickTree(rank.Length);
-        var tree2 = new FenwickTree(rank.Length);
-
-        tree1.Update(rank.BinarySearch(nums[0]), +1);
-        tree2.Update(rank.BinarySearch(nums[1]), +1);
+        tree1.Update(rank[nums[0]], +1);
+        tree2.Update(rank[nums[1]], +1);
 
         foreach (var num in nums.Skip(2))
         {
-            var index = rank.BinarySearch(num);
+            var index = rank[num];
             var gc1 = arr1.Count - tree1.Query(index);
             var gc2 = arr2.Count - tree2.Query(index);
 
@@ -34,6 +36,7 @@ public class Solution
         return arr1.Concat(arr2).ToArray();
     }
 }
+
 
 public class FenwickTree
 {
