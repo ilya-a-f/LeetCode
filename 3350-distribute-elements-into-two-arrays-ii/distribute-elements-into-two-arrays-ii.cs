@@ -30,8 +30,8 @@ public class Solution
 
 public class SpecialArray
 {
-    int[] tree;
-    List<int> values;
+    readonly int[] tree;
+    readonly List<int> values;
 
     public SpecialArray(int size)
     {
