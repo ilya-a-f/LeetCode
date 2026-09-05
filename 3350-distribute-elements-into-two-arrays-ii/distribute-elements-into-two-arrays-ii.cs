@@ -2,9 +2,9 @@ public class Solution
 {
     public int[] ResultArray(int[] nums)
     {
-        var rankOf = nums.Distinct().Order().ToArray();
-        var arr1 = new SpecialArray(rankOf);
-        var arr2 = new SpecialArray(rankOf);
+        var rank = nums.Order().ToArray();
+        var arr1 = new SpecialArray(rank);
+        var arr2 = new SpecialArray(rank);
 
         arr1.Add(nums[0]);
         arr2.Add(nums[1]);
