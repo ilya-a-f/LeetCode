@@ -2,51 +2,57 @@ public class Solution
 {
     public int[] ResultArray(int[] nums)
     {
-        var n = nums.Length;
-        var ranks = new Dictionary<int, int>(n);
-        foreach (var num in nums.Order())
-            ranks.TryAdd(num, ranks.Count);
+        var ranks = new Dictionary<int, int>();
+        foreach (var num in nums.Distinct().Order())
+            ranks[num] = ranks.Count;
 
-        var arr1 = new List<int>();
-        var tree1 = new FenwickTree(n);
-        AddToArray(arr1, tree1, nums[0]);
+        var arr1 = new SpecialArray(ranks);
+        arr1.AddToArray(nums[0]);
 
-        var arr2 = new List<int>();
-        var tree2 = new FenwickTree(n);
-        AddToArray(arr2, tree2, nums[1]);
+        var arr2 = new SpecialArray(ranks);
+        arr2.AddToArray(nums[1]);
 
         for (var i = 2; i < nums.Length; i++)
         {
-            var gc1 = GreaterCount(arr1, tree1, nums[i]);
-            var gc2 = GreaterCount(arr2, tree2, nums[i]);
+            var gc1 = arr1.GreaterCount(nums[i]);
+            var gc2 = arr2.GreaterCount(nums[i]);
 
             if (gc1 > gc2 || gc1 == gc2 && arr1.Count <= arr2.Count)
-                AddToArray(arr1, tree1, nums[i]);
+                arr1.AddToArray(nums[i]);
             else
-                AddToArray(arr2, tree2, nums[i]);
+                arr2.AddToArray(nums[i]);
         }
 
         return arr1.Concat(arr2).ToArray();
-
-        int GreaterCount(IList<int> arr, FenwickTree tree, int val) =>
-            arr.Count - tree.Query(ranks[val]);
-        
-        void AddToArray(IList<int> arr, FenwickTree tree, int val)
-        {
-            arr.Add(val);
-            tree.Update(ranks[val], +1);
-        }
     }
 }
 
-public class FenwickTree
+public class SpecialArray : IEnumerable<int>
 {
     int[] treeArray;
+    List<int> arr = [];
+    IReadOnlyDictionary<int, int> ranks;
 
-    public FenwickTree(int size)
+    public SpecialArray(IReadOnlyDictionary<int, int> ranks)
     {
-        this.treeArray = new int[size + 1];
+        this.ranks = ranks;
+        this.treeArray = new int[ranks.Count + 1];
     }
+
+    public IEnumerator<int> GetEnumerator() => arr.GetEnumerator();
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    public int GreaterCount(int val) =>
+        arr.Count - Query(ranks[val]);
+
+    public void AddToArray(int val)
+    {
+        arr.Add(val);
+        Update(ranks[val], +1);
+    }
+
+    public int Count => arr.Count;
 
     public void Update(int index, int delta)
     {
