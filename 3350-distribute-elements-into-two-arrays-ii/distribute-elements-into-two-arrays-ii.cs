@@ -6,58 +6,58 @@ public class Solution
         foreach (var num in nums.Distinct().Order())
             ranks[num] = ranks.Count;
 
-        var arr1 = new SpecialArray(ranks) { nums[0] };
-        var arr2 = new SpecialArray(ranks) { nums[1] };
+        var arr1 = new SpecialArray(ranks.Count);
+        var arr2 = new SpecialArray(ranks.Count);
+
+        arr1.Add(nums[0], ranks[nums[0]]);
+        arr2.Add(nums[1], ranks[nums[1]]);
 
         for (var i = 2; i < nums.Length; i++)
         {
-            var gc1 = arr1.GreaterCount(nums[i]);
-            var gc2 = arr2.GreaterCount(nums[i]);
+            var rank = ranks[nums[i]];
+            var gc1 = arr1.GreaterCount(nums[i], rank);
+            var gc2 = arr2.GreaterCount(nums[i], rank);
 
             if (gc1 > gc2 || gc1 == gc2 && arr1.Count <= arr2.Count)
-                arr1.Add(nums[i]);
+                arr1.Add(nums[i], rank);
             else
-                arr2.Add(nums[i]);
+                arr2.Add(nums[i], rank);
         }
 
-        return arr1.Concat(arr2).ToArray();
+        return arr1.Values.Concat(arr2.Values).ToArray();
     }
 }
 
-public class SpecialArray : IEnumerable<int>
+public class SpecialArray
 {
     int[] treeArray;
     List<int> valuesList;
-    IReadOnlyDictionary<int, int> ranks;
 
-    public SpecialArray(IReadOnlyDictionary<int, int> ranks)
+    public SpecialArray(int size)
     {
-        this.ranks = ranks;
         this.valuesList = new List<int>();
-        this.treeArray = new int[ranks.Count + 1];
+        this.treeArray = new int[size + 1];
     }
 
-    public void Add(int val)
+    public void Add(int val, int rank)
     {
         valuesList.Add(val);
 
-        for (var i = ranks[val] + 1; i < treeArray.Length; i += i & -i)
+        for (var i = rank + 1; i < treeArray.Length; i += i & -i)
             treeArray[i]++;
     }
 
-    public int GreaterCount(int val)
+    public int GreaterCount(int val, int rank)
     {
         var lessOrEqual = 0;
 
-        for (var i = ranks[val] + 1; i > 0; i -= i & -i)
+        for (var i = rank + 1; i > 0; i -= i & -i)
             lessOrEqual += treeArray[i];
 
         return valuesList.Count - lessOrEqual;
     }
 
+    public IReadOnlyList<int> Values => valuesList;
+
     public int Count => valuesList.Count;
-
-    public IEnumerator<int> GetEnumerator() => valuesList.GetEnumerator();
-
-    IEnumerator IEnumerable.GetEnumerator() => valuesList.GetEnumerator();
 }
