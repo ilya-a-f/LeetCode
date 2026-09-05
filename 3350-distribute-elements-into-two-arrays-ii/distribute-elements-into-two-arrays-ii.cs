@@ -37,37 +37,27 @@ public class SpecialArray : IEnumerable<int>
         this.treeArray = new int[ranks.Count + 1];
     }
 
-    public int GreaterCount(int val)
-    {
-        var lessOrEqual = Query(ranks[val]);
-        return valuesList.Count - lessOrEqual;
-    }
-
     public void Add(int val)
     {
         valuesList.Add(val);
-        Update(ranks[val], +1);
+
+        for (var i = ranks[val] + 1; i < treeArray.Length; i += i & -i)
+            treeArray[i]++;
     }
 
-    public IEnumerator<int> GetEnumerator() => valuesList.GetEnumerator();
+    public int GreaterCount(int val)
+    {
+        var lessOrEqual = 0;
 
-    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        for (var i = ranks[val] + 1; i > 0; i -= i & -i)
+            lessOrEqual += treeArray[i];
+
+        return valuesList.Count - lessOrEqual;
+    }
 
     public int Count => valuesList.Count;
 
-    void Update(int index, int delta)
-    {
-        for (var i = ++index; i < treeArray.Length; i += i & -i)
-            treeArray[i] += delta;
-    }
+    public IEnumerator<int> GetEnumerator() => valuesList.GetEnumerator();
 
-    int Query(int index)
-    {
-        var sum = 0;
-
-        for (var i = ++index; i > 0; i -= i & -i)
-            sum += treeArray[i];
-
-        return sum;
-    }
+    IEnumerator IEnumerable.GetEnumerator() => valuesList.GetEnumerator();
 }
