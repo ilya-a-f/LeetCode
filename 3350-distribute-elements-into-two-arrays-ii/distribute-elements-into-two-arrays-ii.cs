@@ -30,7 +30,7 @@ public class Solution
 public class SpecialArray : IEnumerable<int>
 {
     int[] treeArray;
-    List<int> arr = [];
+    List<int> valuesList = [];
     IReadOnlyDictionary<int, int> ranks;
 
     public SpecialArray(IReadOnlyDictionary<int, int> ranks)
@@ -39,20 +39,20 @@ public class SpecialArray : IEnumerable<int>
         this.treeArray = new int[ranks.Count + 1];
     }
 
-    public IEnumerator<int> GetEnumerator() => arr.GetEnumerator();
+    public IEnumerator<int> GetEnumerator() => valuesList.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
     public int GreaterCount(int val) =>
-        arr.Count - Query(ranks[val]);
+        valuesList.Count - Query(ranks[val]);
 
     public void AddToArray(int val)
     {
-        arr.Add(val);
+        valuesList.Add(val);
         Update(ranks[val], +1);
     }
 
-    public int Count => arr.Count;
+    public int Count => valuesList.Count;
 
     public void Update(int index, int delta)
     {
