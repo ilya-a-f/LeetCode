@@ -2,9 +2,12 @@ public class Solution
 {
     public int[] ResultArray(int[] nums)
     {
-        var values = nums.Distinct().Order().ToList();
-        var arr1 = new SpecialArray(values) { nums[0] };
-        var arr2 = new SpecialArray(values) { nums[1] };
+        var ranks = new Dictionary<int, int>();
+        foreach (var num in nums.Distinct().Order())
+            ranks[num] = ranks.Count;
+
+        var arr1 = new SpecialArray(ranks) { nums[0] };
+        var arr2 = new SpecialArray(ranks) { nums[1] };
 
         for (var i = 2; i < nums.Length; i++)
         {
@@ -23,40 +26,38 @@ public class Solution
 
 public class SpecialArray : IEnumerable<int>
 {
-    int[] tree;
-    List<int> values;
-    List<int> domain;
+    int[] treeArray;
+    List<int> valuesList;
+    IReadOnlyDictionary<int, int> ranks;
 
-    public SpecialArray(List<int> domain)
+    public SpecialArray(IReadOnlyDictionary<int, int> ranks)
     {
-        this.domain = domain;
-        this.values = new List<int>();
-        this.tree = new int[domain.Count + 1];
+        this.ranks = ranks;
+        this.valuesList = new List<int>();
+        this.treeArray = new int[ranks.Count + 1];
     }
 
     public void Add(int val)
     {
-        values.Add(val);
-        var index = domain.BinarySearch(val);
+        valuesList.Add(val);
 
-        for (var i = index + 1; i < tree.Length; i += i & -i)
-            tree[i]++;
+        for (var i = ranks[val] + 1; i < treeArray.Length; i += i & -i)
+            treeArray[i]++;
     }
 
     public int GreaterCount(int val)
     {
         var lessOrEqual = 0;
-        var index = domain.BinarySearch(val);
 
-        for (var i = index + 1; i > 0; i -= i & -i)
-            lessOrEqual += tree[i];
+        for (var i = ranks[val] + 1; i > 0; i -= i & -i)
+            lessOrEqual += treeArray[i];
 
-        return values.Count - lessOrEqual;
+        return valuesList.Count - lessOrEqual;
     }
 
-    public int Count => values.Count;
+    public int Count => valuesList.Count;
 
-    public IEnumerator<int> GetEnumerator() => values.GetEnumerator();
+    public IEnumerator<int> GetEnumerator() => valuesList.GetEnumerator();
 
-    IEnumerator IEnumerable.GetEnumerator() => values.GetEnumerator();
+    IEnumerator IEnumerable.GetEnumerator() => valuesList.GetEnumerator();
 }
