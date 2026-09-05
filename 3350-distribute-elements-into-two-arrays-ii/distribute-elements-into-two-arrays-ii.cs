@@ -2,19 +2,19 @@ public class Solution
 {
     public int[] ResultArray(int[] nums)
     {
-        var ranks = new Dictionary<int, int>();
+        var rankOf = new Dictionary<int, int>();
         foreach (var num in nums.Distinct().Order())
-            ranks[num] = ranks.Count;
+            rankOf[num] = rankOf.Count;
 
-        var arr1 = new FenwickArray(ranks.Count);
-        var arr2 = new FenwickArray(ranks.Count);
+        var arr1 = new SpecialArray(rankOf.Count);
+        var arr2 = new SpecialArray(rankOf.Count);
 
-        arr1.Add(ranks[nums[0]], nums[0]);
-        arr2.Add(ranks[nums[1]], nums[1]);
+        arr1.Add(rankOf[nums[0]], nums[0]);
+        arr2.Add(rankOf[nums[1]], nums[1]);
 
         for (var i = 2; i < nums.Length; i++)
         {
-            var rank = ranks[nums[i]];
+            var rank = rankOf[nums[i]];
             var gc1 = arr1.GreaterCount(rank);
             var gc2 = arr2.GreaterCount(rank);
 
@@ -28,23 +28,23 @@ public class Solution
     }
 }
 
-public class FenwickArray
+public class SpecialArray
 {
-    int[] treeArray;
-    List<int> valuesList;
+    int[] tree;
+    List<int> values;
 
-    public FenwickArray(int size)
+    public SpecialArray(int size)
     {
-        this.valuesList = new List<int>();
-        this.treeArray = new int[size + 1];
+        this.tree = new int[size + 1];
+        this.values = new List<int>();
     }
 
     public void Add(int rank, int val)
     {
-        valuesList.Add(val);
+        values.Add(val);
 
-        for (var i = rank + 1; i < treeArray.Length; i += i & -i)
-            treeArray[i]++;
+        for (var i = rank + 1; i < tree.Length; i += i & -i)
+            tree[i]++;
     }
 
     public int GreaterCount(int rank)
@@ -52,12 +52,12 @@ public class FenwickArray
         var lessOrEqual = 0;
 
         for (var i = rank + 1; i > 0; i -= i & -i)
-            lessOrEqual += treeArray[i];
+            lessOrEqual += tree[i];
 
-        return valuesList.Count - lessOrEqual;
+        return values.Count - lessOrEqual;
     }
 
-    public IReadOnlyList<int> Values => valuesList;
+    public IReadOnlyList<int> Values => values;
 
-    public int Count => valuesList.Count;
+    public int Count => values.Count;
 }
