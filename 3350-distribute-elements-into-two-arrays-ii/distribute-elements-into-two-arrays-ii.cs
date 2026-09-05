@@ -7,9 +7,9 @@ public class Solution
             ranks[num] = ranks.Count;
 
         var arr1 = new SpecialArray(ranks);
-        arr1.AddToArray(nums[0]);
-
         var arr2 = new SpecialArray(ranks);
+
+        arr1.AddToArray(nums[0]);
         arr2.AddToArray(nums[1]);
 
         for (var i = 2; i < nums.Length; i++)
@@ -23,25 +23,25 @@ public class Solution
                 arr2.AddToArray(nums[i]);
         }
 
-        return arr1.Concat(arr2).ToArray();
+        var values1 = arr1.GetValues();
+        var values2 = arr2.GetValues();
+        return values1.Concat(values2).ToArray();
     }
 }
 
-public class SpecialArray : IEnumerable<int>
+public class SpecialArray
 {
     int[] treeArray;
     List<int> valuesList = [];
-    Dictionary<int, int> ranks;
+    IReadOnlyDictionary<int, int> ranks;
 
-    public SpecialArray(Dictionary<int, int> ranks)
+    public SpecialArray(IReadOnlyDictionary<int, int> ranks)
     {
         this.ranks = ranks;
         this.treeArray = new int[ranks.Count + 1];
     }
 
-    public IEnumerator<int> GetEnumerator() => valuesList.GetEnumerator();
-
-    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+    public IList<int> GetValues() => valuesList;
 
     public int GreaterCount(int val) =>
         valuesList.Count - Query(ranks[val]);
