@@ -26,32 +26,31 @@ public class Solution
 
 public class SpecialArray
 {
-    readonly int[] ranks;
+    readonly int[] rank;
     readonly int[] tree;
-    readonly List<int> values;
+    readonly List<int> values = [];
 
-    public SpecialArray(int[] ranks)
+    public SpecialArray(int[] rank)
     {
-        this.ranks = ranks;
-        this.tree = new int[ranks.Length + 1];
-        this.values = new List<int>();
+        this.rank = rank;
+        this.tree = new int[rank.Length + 1];
     }
 
     public void Add(int val)
     {
         values.Add(val);
-        var rank = ranks.BinarySearch(val);
+        var index = rank.BinarySearch(val);
 
-        for (var i = rank + 1; i < tree.Length; i += i & -i)
+        for (var i = index + 1; i < tree.Length; i += i & -i)
             tree[i]++;
     }
 
     public int GreaterCount(int val)
     {
         var lessOrEqual = 0;
-        var rank = ranks.BinarySearch(val);
+        var index = rank.BinarySearch(val);
 
-        for (var i = rank + 1; i > 0; i -= i & -i)
+        for (var i = index + 1; i > 0; i -= i & -i)
             lessOrEqual += tree[i];
 
         return values.Count - lessOrEqual;
