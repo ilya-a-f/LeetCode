@@ -23,28 +23,28 @@ public class Solution
                 arr2.AddToArray(nums[i]);
         }
 
-        var values1 = arr1.GetValues();
-        var values2 = arr2.GetValues();
-        return values1.Concat(values2).ToArray();
+        return arr1.Concat(arr2).ToArray();
     }
 }
 
-public class SpecialArray
+public class SpecialArray : IEnumerable<int>
 {
     int[] treeArray;
-    List<int> valuesList = [];
+    List<int> valuesList;
     IReadOnlyDictionary<int, int> ranks;
 
     public SpecialArray(IReadOnlyDictionary<int, int> ranks)
     {
         this.ranks = ranks;
+        this.valuesList = new List<int>();
         this.treeArray = new int[ranks.Count + 1];
     }
 
-    public IList<int> GetValues() => valuesList;
-
-    public int GreaterCount(int val) =>
-        valuesList.Count - Query(ranks[val]);
+    public int GreaterCount(int val)
+    {
+        var lessOrEqual = Query(ranks[val]);
+        return valuesList.Count - lessOrEqual;
+    }
 
     public void AddToArray(int val)
     {
@@ -52,15 +52,19 @@ public class SpecialArray
         Update(ranks[val], +1);
     }
 
+    public IEnumerator<int> GetEnumerator() => valuesList.GetEnumerator();
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
     public int Count => valuesList.Count;
 
-    public void Update(int index, int delta)
+    void Update(int index, int delta)
     {
         for (var i = ++index; i < treeArray.Length; i += i & -i)
             treeArray[i] += delta;
     }
 
-    public int Query(int index)
+    int Query(int index)
     {
         var sum = 0;
 
