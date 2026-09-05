@@ -2,40 +2,42 @@ public class Solution
 {
     public int[] ResultArray(int[] nums)
     {
-        var ranks = new Dictionary<int, int>();
-        foreach (var num in nums.Distinct().Order())
-            ranks[num] = ranks.Count;
+        var n = nums.Length;
+        var ranks = new Dictionary<int, int>(n);
+        foreach (var num in nums.Order())
+            ranks.TryAdd(num, ranks.Count);
 
-        var tree1 = new FenwickTree(ranks.Count);
-        var arr1 = new List<int>() { nums[0] };
-        tree1.Update(ranks[nums[0]], +1);
+        var arr1 = new List<int>();
+        var tree1 = new FenwickTree(n);
+        AddToArray(arr1, tree1, nums[0]);
 
-        var tree2 = new FenwickTree(ranks.Count);
-        var arr2 = new List<int>() { nums[1] };
-        tree2.Update(ranks[nums[1]], +1);
+        var arr2 = new List<int>();
+        var tree2 = new FenwickTree(n);
+        AddToArray(arr2, tree2, nums[1]);
 
         for (var i = 2; i < nums.Length; i++)
         {
-            var rank = ranks[nums[i]];
-            var gc1 = arr1.Count - tree1.Query(rank);
-            var gc2 = arr2.Count - tree2.Query(rank);
+            var gc1 = GreaterCount(arr1, tree1, nums[i]);
+            var gc2 = GreaterCount(arr2, tree2, nums[i]);
 
             if (gc1 > gc2 || gc1 == gc2 && arr1.Count <= arr2.Count)
-            {
-                arr1.Add(nums[i]);
-                tree1.Update(rank, +1);
-            }
+                AddToArray(arr1, tree1, nums[i]);
             else
-            {
-                arr2.Add(nums[i]);
-                tree2.Update(rank, +1);
-            }
+                AddToArray(arr2, tree2, nums[i]);
         }
 
         return arr1.Concat(arr2).ToArray();
+
+        int GreaterCount(IList<int> arr, FenwickTree tree, int val) =>
+            arr.Count - tree.Query(ranks[val]);
+        
+        void AddToArray(IList<int> arr, FenwickTree tree, int val)
+        {
+            arr.Add(val);
+            tree.Update(ranks[val], +1);
+        }
     }
 }
-
 
 public class FenwickTree
 {
