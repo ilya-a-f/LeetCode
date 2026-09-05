@@ -6,11 +6,8 @@ public class Solution
         foreach (var num in nums.Distinct().Order())
             ranks[num] = ranks.Count;
 
-        var arr1 = new SpecialArray(ranks);
-        var arr2 = new SpecialArray(ranks);
-
-        arr1.AddToArray(nums[0]);
-        arr2.AddToArray(nums[1]);
+        var arr1 = new SpecialArray(ranks) { nums[0] };
+        var arr2 = new SpecialArray(ranks) { nums[1] };
 
         for (var i = 2; i < nums.Length; i++)
         {
@@ -18,9 +15,9 @@ public class Solution
             var gc2 = arr2.GreaterCount(nums[i]);
 
             if (gc1 > gc2 || gc1 == gc2 && arr1.Count <= arr2.Count)
-                arr1.AddToArray(nums[i]);
+                arr1.Add(nums[i]);
             else
-                arr2.AddToArray(nums[i]);
+                arr2.Add(nums[i]);
         }
 
         return arr1.Concat(arr2).ToArray();
@@ -46,7 +43,7 @@ public class SpecialArray : IEnumerable<int>
         return valuesList.Count - lessOrEqual;
     }
 
-    public void AddToArray(int val)
+    public void Add(int val)
     {
         valuesList.Add(val);
         Update(ranks[val], +1);
