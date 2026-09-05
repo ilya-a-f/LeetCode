@@ -31,9 +31,9 @@ public class SpecialArray : IEnumerable<int>
 {
     int[] treeArray;
     List<int> valuesList = [];
-    IReadOnlyDictionary<int, int> ranks;
+    Dictionary<int, int> ranks;
 
-    public SpecialArray(IReadOnlyDictionary<int, int> ranks)
+    public SpecialArray(Dictionary<int, int> ranks)
     {
         this.ranks = ranks;
         this.treeArray = new int[ranks.Count + 1];
