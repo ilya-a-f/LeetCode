@@ -3,7 +3,7 @@ public class Solution
     public int[] ResultArray(int[] nums)
     {
         var rankOf = new Dictionary<int, int>();
-        foreach (var num in nums.Distinct().Order())
+        foreach (var num in new SortedSet<int>(nums))
             rankOf[num] = rankOf.Count;
 
         var arr1 = new SpecialArray(rankOf.Count);
