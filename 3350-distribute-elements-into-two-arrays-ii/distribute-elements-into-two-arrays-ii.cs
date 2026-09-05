@@ -6,16 +6,19 @@ public class Solution
         foreach (var num in nums.Distinct().Order())
             ranks[num] = ranks.Count;
 
-        var arr1 = new SpecialArray(ranks.Count);
-        var arr2 = new SpecialArray(ranks.Count);
+        var arr1 = new FenwickArray(ranks.Count);
+        var arr2 = new FenwickArray(ranks.Count);
 
-        for (var i = 0; i < nums.Length; i++)
+        arr1.Add(nums[0], ranks[nums[0]]);
+        arr2.Add(nums[1], ranks[nums[1]]);
+
+        for (var i = 2; i < nums.Length; i++)
         {
             var rank = ranks[nums[i]];
             var gc1 = arr1.GreaterCount(nums[i], rank);
             var gc2 = arr2.GreaterCount(nums[i], rank);
 
-            if (i != 1 && (gc1 > gc2 || gc1 == gc2 && arr1.Count <= arr2.Count))
+            if (gc1 > gc2 || gc1 == gc2 && arr1.Count <= arr2.Count)
                 arr1.Add(nums[i], rank);
             else
                 arr2.Add(nums[i], rank);
@@ -25,12 +28,12 @@ public class Solution
     }
 }
 
-public class SpecialArray
+public class FenwickArray
 {
     int[] treeArray;
     List<int> valuesList;
 
-    public SpecialArray(int size)
+    public FenwickArray(int size)
     {
         this.valuesList = new List<int>();
         this.treeArray = new int[size + 1];
