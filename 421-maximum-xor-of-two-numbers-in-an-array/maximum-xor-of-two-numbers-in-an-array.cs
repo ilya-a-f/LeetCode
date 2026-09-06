@@ -2,9 +2,9 @@ public class Solution
 {
     public int FindMaximumXOR(int[] nums)
     {
-        var result = 0;
-        var trie = new Node();
+        var trie = new TrieNode();
         trie.Add(nums[0]);
+        var result = 0;
 
         for (var i = 1; i < nums.Length; i++)
         {
@@ -17,26 +17,27 @@ public class Solution
     }
 }
 
-public class Node
+public class TrieNode
 {
-    public Node Zero { get; set; }
+    const int FirstBit = sizeof(int) * 8 - 1;
 
-    public Node One { get; set; }
+    public TrieNode Zero { get; set; }
+
+    public TrieNode One { get; set; }
 
     public int GetMaximum(int num)
     {
         var node = this;
 
-        for (var i = sizeof(int) * 8 - 1; i >= 0; i--)
+        for (var i = FirstBit; i >= 0; i--)
         {
-            var mask = 1 << i;
             var digit = num >> i & 1;
 
             if (digit == 0)
             {
                 if (node.One != null)
                 {
-                    num ^= mask;
+                    num ^= 1 << i;
                     node = node.One;
                 }
                 else
@@ -53,7 +54,7 @@ public class Node
                 }
                 else
                 {
-                    num ^= mask;
+                    num ^= 1 << i;
                     node = node.One;
                 }
             }
@@ -66,7 +67,7 @@ public class Node
     {
         var node = this;
 
-        for (var i = sizeof(int) * 8 - 1; i >= 0; i--)
+        for (var i = FirstBit; i >= 0; i--)
         {
             var digit = num >> i & 1;
 
