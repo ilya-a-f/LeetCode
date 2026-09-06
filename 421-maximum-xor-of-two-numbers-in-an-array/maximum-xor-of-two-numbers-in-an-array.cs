@@ -5,21 +5,21 @@ public class Solution
         var result = 0;
         var max = nums.Max();
         var trie = new TrieNode();
-        var firstBit = int.Log2(max);
-        trie.Insert(nums[0], firstBit);
+        var highestBit = int.Log2(max);
+        trie.Insert(nums[0], highestBit);
 
         for (var i = 1; i < nums.Length; i++)
         {
-            var maximum = GetMaximum(trie, nums[i]);
+            var maximum = MaximizeXOR(trie, nums[i]);
             result = Math.Max(result, maximum);
-            trie.Insert(nums[i], firstBit);
+            trie.Insert(nums[i], highestBit);
         }
 
         return result;
 
-        int GetMaximum(TrieNode node, int candidate)
+        int MaximizeXOR(TrieNode node, int candidate)
         {
-            for (var i = firstBit; i >= 0; i--)
+            for (var i = highestBit; i >= 0; i--)
             {
                 if ((candidate & 1 << i) == 0 && node.One != null ||
                     (candidate & 1 << i) != 0 && node.Zero == null)
@@ -44,11 +44,11 @@ public class TrieNode
 
     public TrieNode Zero { get; set; }
 
-    public void Insert(int num, int firstBit)
+    public void Insert(int num, int highestBit)
     {
         var node = this;
 
-        for (var i = firstBit; i >= 0; i--)
+        for (var i = highestBit; i >= 0; i--)
         {
             if ((num & 1 << i) != 0)
                 node = node.One ??= new();
