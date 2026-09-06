@@ -26,33 +26,40 @@ public class Node
     public int GetMaximum(int num)
     {
         var node = this;
-        var maximum = new char[32];
-        var str = Convert.ToString(num, 2);
-        Array.Fill(maximum, '0');
-        var target = maximum.AsSpan(maximum.Length - str.Length);
-        str.CopyTo(target);
 
-        foreach (ref var digit in maximum.AsSpan())
+        for (var i = sizeof(int) * 8 - 1; i >= 0; i--)
         {
-            if (digit == '0' && node.One != null)
+            var mask = 1 << i;
+            var digit = (num >> i) & 1;
+
+            if (digit == 0)
             {
-                node = node.One;
-                digit = '1';
+                if (node.One != null)
+                {
+                    num ^= mask;
+                    node = node.One;
+                }
+                else
+                {
+                    node = node.Zero;
+                }
             }
-            else if (digit == '1' && node.Zero != null)
+
+            if (digit == 1)
             {
-                node = node.Zero;
-                continue;
-            }
-            else
-            {
-                digit = '0';
-                node = node.Zero ?? node.One;
+                if (node.Zero != null)
+                {
+                    node = node.Zero;
+                }
+                else
+                {
+                    num ^= mask;
+                    node = node.One;
+                }
             }
         }
 
-        var result = new string(maximum);
-        return Convert.ToInt32(result, 2);
+        return num;
     }
 
     public void Add(int num)
