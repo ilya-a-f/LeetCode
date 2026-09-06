@@ -10,12 +10,31 @@ public class Solution
 
         for (var i = 1; i < nums.Length; i++)
         {
-            var maximum = trie.GetMaximum(nums[i], firstBit);
+            var maximum = GetMaximum(trie, nums[i]);
             result = Math.Max(result, maximum);
             trie.Insert(nums[i], firstBit);
         }
 
         return result;
+
+        int GetMaximum(TrieNode node, int candidate)
+        {
+            for (var i = firstBit; i >= 0; i--)
+            {
+                if ((candidate & 1 << i) == 0 && node.One != null ||
+                    (candidate & 1 << i) != 0 && node.Zero == null)
+                {
+                    candidate ^= 1 << i;
+                    node = node.One;
+                }
+                else
+                {
+                    node = node.Zero;
+                }
+            }
+
+            return candidate;
+        }
     }
 }
 
@@ -24,27 +43,6 @@ public class TrieNode
     public TrieNode One { get; set; }
 
     public TrieNode Zero { get; set; }
-
-    public int GetMaximum(int candidate, int firstBit)
-    {
-        var node = this;
-
-        for (var i = firstBit; i >= 0; i--)
-        {
-            if ((candidate & 1 << i) == 0 && node.One != null ||
-                (candidate & 1 << i) != 0 && node.Zero == null)
-            {
-                candidate ^= 1 << i;
-                node = node.One;
-            }
-            else
-            {
-                node = node.Zero;
-            }
-        }
-
-        return candidate;
-    }
 
     public void Insert(int num, int firstBit)
     {
