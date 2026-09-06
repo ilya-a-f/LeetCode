@@ -10,10 +10,12 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            var j = (i + n / 2) % n;
+            var j = (i + mid) % n;
             sum1 += nums[j] - nums[i];
             sum2 += nums[i] - nums[j];
-            result += sum1 > sum2 ? 1 : 0;
+
+            if (sum1 > sum2)
+                result++;
         }
 
         return result;
