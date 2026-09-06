@@ -30,7 +30,7 @@ public class Node
         for (var i = sizeof(int) * 8 - 1; i >= 0; i--)
         {
             var mask = 1 << i;
-            var digit = (num >> i) & 1;
+            var digit = num >> i & 1;
 
             if (digit == 0)
             {
@@ -65,13 +65,15 @@ public class Node
     public void Add(int num)
     {
         var node = this;
-        var str = Convert.ToString(num, 2).PadLeft(32, '0');
 
-        foreach (var digit in str)
+        for (var i = sizeof(int) * 8 - 1; i >= 0; i--)
         {
-            if (digit == '0')
+            var digit = num >> i & 1;
+
+            if (digit == 0)
                 node = node.Zero ??= new();
-            else
+
+            if (digit == 1)
                 node = node.One ??= new();
         }
     }
