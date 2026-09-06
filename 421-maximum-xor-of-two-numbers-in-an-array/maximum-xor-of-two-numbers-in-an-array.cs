@@ -31,29 +31,19 @@ public class TrieNode
 
         for (var i = FirstBit; i >= 0; i--)
         {
-            if ((num & 1 << i) == 0)
+            if ((num & 1 << i) == 0 && node.One != null)
             {
-                if (node.One != null)
-                {
-                    num ^= 1 << i;
-                    node = node.One;
-                }
-                else
-                {
-                    node = node.Zero;
-                }
+                num ^= 1 << i;
+                node = node.One;
+            }
+            else if ((num & 1 << i) != 0 && node.Zero == null)
+            {
+                num ^= 1 << i;
+                node = node.One;
             }
             else
             {
-                if (node.Zero != null)
-                {
-                    node = node.Zero;
-                }
-                else
-                {
-                    num ^= 1 << i;
-                    node = node.One;
-                }
+                node = node.Zero ?? node.One;
             }
         }
 
