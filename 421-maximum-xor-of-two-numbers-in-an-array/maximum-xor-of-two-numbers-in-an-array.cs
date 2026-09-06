@@ -66,12 +66,9 @@ public class TrieNode
 
         for (var i = FirstBit; i >= 0; i--)
         {
-            var digit = num >> i & 1;
-
-            if (digit == 0)
+            if ((num & 1 << i) == 0)
                 node = node.Zero ??= new();
-
-            if (digit == 1)
+            else
                 node = node.One ??= new();
         }
     }
