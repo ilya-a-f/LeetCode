@@ -39,7 +39,7 @@ public class TrieNode
             }
             else
             {
-                node = node.Zero ?? node.One;
+                node = node.Zero;
             }
         }
 
