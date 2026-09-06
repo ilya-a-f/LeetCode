@@ -33,12 +33,16 @@ public class TrieNode
         {
             if ((num & 1 << i) == 0)
             {
-                num ^= node.One != null ? 1 << i : 0;
+                if (node.One != null)
+                    num ^= 1 << i;
+
                 node = node.One ?? node.Zero;
             }
             else
             {
-                num ^= node.Zero == null ? 1 << i : 0;
+                if (node.Zero == null)
+                    num ^= 1 << i;
+                    
                 node = node.Zero ?? node.One;
             }
         }
@@ -52,9 +56,12 @@ public class TrieNode
 
         for (var i = FirstBit; i >= 0; i--)
         {
-            if ((num & 1 << i) == 0)
+            var digit = num >> i & 1;
+
+            if (digit == 0)
                 node = node.Zero ??= new();
-            else
+
+            if (digit == 1)
                 node = node.One ??= new();
         }
     }
