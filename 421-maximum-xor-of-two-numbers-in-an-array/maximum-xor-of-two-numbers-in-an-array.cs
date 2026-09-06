@@ -31,9 +31,7 @@ public class TrieNode
 
         for (var i = FirstBit; i >= 0; i--)
         {
-            var digit = num >> i & 1;
-
-            if (digit == 0)
+            if ((num & 1 << i) == 0)
             {
                 if (node.One != null)
                 {
@@ -45,8 +43,7 @@ public class TrieNode
                     node = node.Zero;
                 }
             }
-
-            if (digit == 1)
+            else
             {
                 if (node.Zero != null)
                 {
