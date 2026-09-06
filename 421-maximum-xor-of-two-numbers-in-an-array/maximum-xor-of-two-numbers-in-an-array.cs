@@ -34,16 +34,26 @@ public class TrieNode
             if ((num & 1 << i) == 0)
             {
                 if (node.One != null)
+                {
                     num ^= 1 << i;
-
-                node = node.One ?? node.Zero;
+                    node = node.One;
+                }
+                else
+                {
+                    node = node.Zero;
+                }
             }
             else
             {
-                if (node.Zero == null)
+                if (node.Zero != null)
+                {
+                    node = node.Zero;
+                }
+                else
+                {
                     num ^= 1 << i;
-                    
-                node = node.Zero ?? node.One;
+                    node = node.One;
+                }
             }
         }
 
