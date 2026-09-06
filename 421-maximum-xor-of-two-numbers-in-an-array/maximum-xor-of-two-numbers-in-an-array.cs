@@ -2,29 +2,30 @@ public class Solution
 {
     public int FindMaximumXOR(int[] nums)
     {
-        var firstBit = int.Log2(nums.Max());
-        var trie = new TrieNode(firstBit);
-        trie.Add(nums[0]);
         var result = 0;
+        var max = nums.Max();
+        var trie = new TrieNode();
+        var firstBit = int.Log2(max);
+        trie.Insert(nums[0], firstBit);
 
         for (var i = 1; i < nums.Length; i++)
         {
-            var maximum = trie.GetMaximum(nums[i]);
+            var maximum = trie.GetMaximum(nums[i], firstBit);
             result = Math.Max(result, maximum);
-            trie.Add(nums[i]);
+            trie.Insert(nums[i], firstBit);
         }
 
         return result;
     }
 }
 
-public class TrieNode(int firstBit = 0)
+public class TrieNode
 {
-    public TrieNode Zero { get; set; }
-
     public TrieNode One { get; set; }
 
-    public int GetMaximum(int candidate)
+    public TrieNode Zero { get; set; }
+
+    public int GetMaximum(int candidate, int firstBit)
     {
         var node = this;
 
@@ -45,16 +46,16 @@ public class TrieNode(int firstBit = 0)
         return candidate;
     }
 
-    public void Add(int num)
+    public void Insert(int num, int firstBit)
     {
         var node = this;
 
         for (var i = firstBit; i >= 0; i--)
         {
-            if ((num & 1 << i) == 0)
-                node = node.Zero ??= new();
-            else
+            if ((num & 1 << i) != 0)
                 node = node.One ??= new();
+            else
+                node = node.Zero ??= new();
         }
     }
 }
