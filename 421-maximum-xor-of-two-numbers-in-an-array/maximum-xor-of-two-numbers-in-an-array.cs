@@ -31,12 +31,8 @@ public class TrieNode
 
         for (var i = FirstBit; i >= 0; i--)
         {
-            if ((num & 1 << i) == 0 && node.One != null)
-            {
-                num ^= 1 << i;
-                node = node.One;
-            }
-            else if ((num & 1 << i) != 0 && node.Zero == null)
+            if ((num & 1 << i) == 0 && node.One != null ||
+                (num & 1 << i) != 0 && node.Zero == null)
             {
                 num ^= 1 << i;
                 node = node.One;
