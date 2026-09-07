@@ -1,22 +1,23 @@
 public class Solution
 {
+    static readonly Dictionary<int, string> digits = new()
+    {
+        [0] = "zero",
+        [1] = "one",
+        [2] = "two",
+        [3] = "three",
+        [4] = "four",
+        [5] = "five",
+        [6] = "six",
+        [7] = "seven",
+        [8] = "eight",
+        [9] = "nine",
+    };
+
     public string ConvertNumber(string s)
     {
         var trie = new TrieNode();
         var result = new StringBuilder();
-        var digits = new Dictionary<int, string>()
-        {
-            [0] = "zero",
-            [1] = "one",
-            [2] = "two",
-            [3] = "three",
-            [4] = "four",
-            [5] = "five",
-            [6] = "six",
-            [7] = "seven",
-            [8] = "eight",
-            [9] = "nine",
-        };
 
         foreach (var (digit, word) in digits)
             trie.Add(word, digit);
