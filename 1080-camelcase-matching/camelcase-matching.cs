@@ -34,12 +34,9 @@ public class TrieNode
 
         foreach (var c in s)
         {
-            var next = node.Children.GetValueOrDefault(c);
-            if (next == null && char.IsLower(c))
-                next = node;
-
-            node = next;
-            if (node == null)
+            if (node.Children.TryGetValue(c, out var child))
+                node = child;
+            else if (!char.IsLower(c))
                 return false;
         }
 
