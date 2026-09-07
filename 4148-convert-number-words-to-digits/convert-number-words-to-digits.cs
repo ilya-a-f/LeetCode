@@ -77,7 +77,7 @@ public class TrieNode
                 break;
         }
 
-        digit = node?.Digit ?? int.MinValue;
-        return digit != int.MinValue;
+        digit = node?.Digit ?? 0;
+        return node?.Digit != null;
     }
 }
