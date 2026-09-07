@@ -60,6 +60,7 @@ public class TrieNode : IEnumerable
         for (var i = 0; i < span.Length && node != null; i++)
         {
             node = node.Children[span[i] - 'a'];
+
             if (node?.Digit != null)
             {
                 digit = node.Digit.Value;
