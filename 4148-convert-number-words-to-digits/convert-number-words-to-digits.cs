@@ -4,24 +4,30 @@ public class Solution
     {
         var trie = new TrieNode();
         var result = new StringBuilder();
+        var digits = new Dictionary<int, string>()
+        {
+            [0] = "zero",
+            [1] = "one",
+            [2] = "two",
+            [3] = "three",
+            [4] = "four",
+            [5] = "five",
+            [6] = "six",
+            [7] = "seven",
+            [8] = "eight",
+            [9] = "nine",
+        };
 
-        trie.Add("zero" , 0);
-        trie.Add("one"  , 1);
-        trie.Add("two"  , 2);
-        trie.Add("three", 3);
-        trie.Add("four" , 4);
-        trie.Add("five" , 5);
-        trie.Add("six"  , 6);
-        trie.Add("seven", 7);
-        trie.Add("eight", 8);
-        trie.Add("nine" , 9);
+        foreach (var (digit, word) in digits)
+            trie.Add(word, digit);
 
         for (var i = 0; i < s.Length; i++)
         {
-            if (trie.TryFind(s.AsSpan(i..), out var digit, out var length))
+            if (trie.TryFind(s.AsSpan(i..), out var digit))
             {
+                var word = digits[digit];
                 result.Append(digit);
-                i += length;
+                i += word.Length - 1;
             }
         }
 
@@ -48,10 +54,9 @@ public class TrieNode
         node.Digit = digit;
     }
 
-    public bool TryFind(ReadOnlySpan<char> span, out int digit, out int length)
+    public bool TryFind(ReadOnlySpan<char> span, out int digit)
     {
         var node = this;
-        length = 0;
 
         foreach (var c in span)
         {
@@ -59,8 +64,6 @@ public class TrieNode
 
             if (node == null || node.Digit.HasValue)
                 break;
-            else
-                length += 1;
         }
 
         digit = node?.Digit ?? int.MinValue;
