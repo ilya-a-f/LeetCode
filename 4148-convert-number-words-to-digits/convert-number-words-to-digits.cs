@@ -41,8 +41,6 @@ public class TrieNode : IEnumerable
     int Length, Digit;
     ArrayOfLetters Children;
 
-    public IEnumerator GetEnumerator() => throw new NotImplementedException();
-
     [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
     struct ArrayOfLetters { TrieNode _element; }
 
@@ -78,4 +76,7 @@ public class TrieNode : IEnumerable
         length = int.MinValue;
         return false;
     }
+
+    public IEnumerator GetEnumerator() =>
+        throw new NotImplementedException();
 }
