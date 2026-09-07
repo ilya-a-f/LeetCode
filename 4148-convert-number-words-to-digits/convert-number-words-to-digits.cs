@@ -18,12 +18,16 @@ public class Solution
     {
         var result = new StringBuilder();
 
-        for (var i = 0; i < s.Length; i++)
+        for (var i = 0; i < s.Length;)
         {
             if (Trie.TryFind(s.AsSpan(i..), out var digit, out var length))
             {
                 result.Append(digit);
-                i += length - 1;
+                i += length;
+            }
+            else
+            {
+                i += 1;
             }
         }
 
@@ -33,8 +37,8 @@ public class Solution
 
 public class TrieNode : IEnumerable
 {
-    int Length;
-    int? Digit;
+    bool IsEnd;
+    int Length, Digit;
     ArrayOfLetters Children;
 
     public IEnumerator GetEnumerator() => throw new NotImplementedException();
@@ -51,6 +55,7 @@ public class TrieNode : IEnumerable
 
         node.Length = span.Length;
         node.Digit = digit;
+        node.IsEnd = true;
     }
 
     public bool TryFind(ReadOnlySpan<char> span, out int digit, out int length)
@@ -61,9 +66,9 @@ public class TrieNode : IEnumerable
         {
             node = node.Children[span[i] - 'a'];
 
-            if (node?.Digit != null)
+            if (node?.IsEnd == true)
             {
-                digit = node.Digit.Value;
+                digit = node.Digit;
                 length = node.Length;
                 return true;
             }
