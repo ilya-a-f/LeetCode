@@ -39,10 +39,7 @@ public class TrieNode : IEnumerable
 {
     bool IsEnd;
     int Length, Digit;
-    ArrayOfLetters Children;
-
-    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
-    struct ArrayOfLetters { TrieNode _element; }
+    LowercaseEnglishLetters Children;
 
     public void Add(ReadOnlySpan<char> span, int digit)
     {
@@ -77,6 +74,9 @@ public class TrieNode : IEnumerable
         return false;
     }
 
-    public IEnumerator GetEnumerator() =>
+    IEnumerator IEnumerable.GetEnumerator() =>
         throw new NotImplementedException();
+
+    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
+    struct LowercaseEnglishLetters { TrieNode _element; }
 }
