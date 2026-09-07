@@ -4,7 +4,6 @@ public class Solution
     {
         var trie = new TrieNode();
         trie.Add(pattern);
-
         return Array.ConvertAll(queries, trie.TryFind);
     }
 }
@@ -38,12 +37,12 @@ public class TrieNode
             var next = node.Children.GetValueOrDefault(c);
             if (next == null && char.IsLower(c))
                 next = node;
-            
+
             node = next;
             if (node == null)
-                break;
+                return false;
         }
 
-        return node?.IsEnd == true;
+        return node.IsEnd;
     }
 }
