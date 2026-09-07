@@ -1,26 +1,11 @@
 public class Solution
 {
-    static readonly Dictionary<int, string> digits = new()
-    {
-        [0] = "zero",
-        [1] = "one",
-        [2] = "two",
-        [3] = "three",
-        [4] = "four",
-        [5] = "five",
-        [6] = "six",
-        [7] = "seven",
-        [8] = "eight",
-        [9] = "nine",
-    };
+    static readonly TrieNode trie;
+    static readonly Dictionary<int, string> digits;
 
     public string ConvertNumber(string s)
     {
-        var trie = new TrieNode();
         var result = new StringBuilder();
-
-        foreach (var (digit, word) in digits)
-            trie.Add(word, digit);
 
         for (var span = s.AsSpan(); !span.IsEmpty;)
         {
@@ -37,6 +22,27 @@ public class Solution
         }
 
         return result.ToString();
+    }
+
+    static Solution()
+    {
+        trie = new();
+        digits = new()
+        {
+            [0] = "zero",
+            [1] = "one",
+            [2] = "two",
+            [3] = "three",
+            [4] = "four",
+            [5] = "five",
+            [6] = "six",
+            [7] = "seven",
+            [8] = "eight",
+            [9] = "nine",
+        };
+
+        foreach (var (digit, word) in digits)
+            trie.Add(word, digit);
     }
 }
 
