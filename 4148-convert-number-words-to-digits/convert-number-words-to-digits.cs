@@ -21,13 +21,17 @@ public class Solution
         foreach (var (digit, word) in digits)
             trie.Add(word, digit);
 
-        for (var i = 0; i < s.Length; i++)
+        for (var span = s.AsSpan(); !span.IsEmpty;)
         {
-            if (trie.TryFind(s.AsSpan(i..), out var digit))
+            if (trie.TryFind(span, out var digit))
             {
-                var word = digits[digit];
+                var length = digits[digit].Length;
+                span = span.Slice(length);
                 result.Append(digit);
-                i += word.Length - 1;
+            }
+            else
+            {
+                span = span.Slice(1);
             }
         }
 
@@ -37,12 +41,12 @@ public class Solution
 
 public class TrieNode
 {
-    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
-    struct ArrayOfLetters { TrieNode _element; }
+    int? Digit;
 
     ArrayOfLetters Children;
 
-    int? Digit;
+    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
+    struct ArrayOfLetters { TrieNode _element; }
 
     public void Add(ReadOnlySpan<char> span, int digit)
     {
@@ -62,7 +66,7 @@ public class TrieNode
         {
             node = node.Children[c - 'a'];
 
-            if (node == null || node.Digit.HasValue)
+            if (node == null || node.Digit != null)
                 break;
         }
 
