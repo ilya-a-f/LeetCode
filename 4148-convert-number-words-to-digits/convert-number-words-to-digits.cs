@@ -30,9 +30,8 @@ public class Solution
 
         for (var span = s.AsSpan(); !span.IsEmpty;)
         {
-            if (Trie.TryFind(span, out var digit))
+            if (Trie.TryFind(span, out var digit, out var length))
             {
-                var length = Digits[digit].Length;
                 span = span.Slice(length);
                 result.Append(digit);
             }
@@ -48,6 +47,7 @@ public class Solution
 
 public class TrieNode
 {
+    int Length;
     int? Digit;
 
     ArrayOfLetters Children;
@@ -62,10 +62,11 @@ public class TrieNode
         foreach (var c in span)
             node = node.Children[c - 'a'] ??= new();
 
+        node.Length = span.Length;
         node.Digit = digit;
     }
 
-    public bool TryFind(ReadOnlySpan<char> span, out int digit)
+    public bool TryFind(ReadOnlySpan<char> span, out int digit, out int length)
     {
         var node = this;
 
@@ -78,6 +79,7 @@ public class TrieNode
         }
 
         digit = node?.Digit ?? 0;
+        length = node?.Length ?? 0;
         return node?.Digit != null;
     }
 }
