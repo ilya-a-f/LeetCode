@@ -4,8 +4,9 @@ public class Solution
     {
         var result = 0;
         var trie = new TrieNode();
+        Array.Sort(words, (a, b) => b.Length - a.Length);
 
-        foreach (var word in words.OrderByDescending(w => w.Length))
+        foreach (var word in words)
         {
             if (trie.TryAddBackwards(word))
                 result += word.Length + 1;
