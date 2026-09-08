@@ -17,12 +17,8 @@ public class Solution
 
             for (var i = 1; i <= word.Length; i++)
             {
-                if (node.IsEnd == true)
-                {
-                    result -= length + 1;
-                    node.IsEnd = false;
-                }
-
+                result -= node.IsEnd ? length + 1 : 0;
+                node.IsEnd = false;
                 length += 1;
                 var index = word[^i] - 'a';
                 ref var child = ref node.Children[index];
