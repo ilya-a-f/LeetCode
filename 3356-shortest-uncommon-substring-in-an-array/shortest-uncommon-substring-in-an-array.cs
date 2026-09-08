@@ -5,27 +5,21 @@ public class Solution
     public string[] ShortestSubstrings(string[] arr)
     {
         var trie = new TrieNode();
-        foreach (var word in arr)
-            trie.AddAllSuffixes(word);
+        Array.ForEach(arr, word =>
+            AddAllSuffixes(trie, word));
 
         return Array.ConvertAll(arr, word =>
         {
-            trie.RemoveAllSuffixes(word);
-            var answer = GetAnswer(word);
-            trie.AddAllSuffixes(word);
-            return answer;
-        });
-
-        string GetAnswer(ReadOnlySpan<char> span)
-        {
             var answer = "".AsSpan();
+            var span = word.AsSpan();
+            RemoveAllSuffixes(trie, word);
 
             for (; !span.IsEmpty; span = span[1..])
                 answer = TryPrefixes(span, answer);
 
+            AddAllSuffixes(trie, word);
             return new string(answer);
-
-        }
+        });
 
         ReadOnlySpan<char> TryPrefixes(ReadOnlySpan<char> span, ReadOnlySpan<char> answer)
         {
@@ -49,6 +43,18 @@ public class Solution
         }
     }
 
+    public void AddAllSuffixes(TrieNode trie, ReadOnlySpan<char> span)
+    {
+        for (; !span.IsEmpty; span = span[1..])
+            trie.Add(span);
+    }
+
+    public void RemoveAllSuffixes(TrieNode trie, ReadOnlySpan<char> span)
+    {
+        for (; !span.IsEmpty; span = span[1..])
+            trie.Remove(span);
+    }
+
     bool ShortestOrSmallest(ReadOnlySpan<char> candidate, ReadOnlySpan<char> current) =>
         current.Length == 0 ||
         current.Length > candidate.Length ||
@@ -60,24 +66,6 @@ public class TrieNode
     public int PrefixEndCount;
 
     public LowercaseEnglishLetters Children;
-
-    public void AddAllSuffixes(ReadOnlySpan<char> span)
-    {
-        while (!span.IsEmpty)
-        {
-            this.Add(span);
-            span = span[1..];
-        }
-    }
-
-    public void RemoveAllSuffixes(ReadOnlySpan<char> span)
-    {
-        while (!span.IsEmpty)
-        {
-            this.Remove(span);
-            span = span[1..];
-        }
-    }
 
     public void Add(ReadOnlySpan<char> word)
     {
