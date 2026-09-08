@@ -1,18 +1,18 @@
 public class Trie
 {
     int WordsEndedHere;
-    int PrefixEndedHere;
+    int PrefixesEndedHere;
     LowercaseEnglishLetters Children;
 
     public void Insert(string word)
     {
         var node = this;
-        node.PrefixEndedHere++;
+        node.PrefixesEndedHere++;
 
         foreach (var c in word)
         {
             node = node.Children[c - 'a'] ??= new();
-            node.PrefixEndedHere++;
+            node.PrefixesEndedHere++;
         }
 
         node.WordsEndedHere++;
@@ -43,18 +43,18 @@ public class Trie
                 break;
         }
 
-        return node?.PrefixEndedHere ?? 0;
+        return node?.PrefixesEndedHere ?? 0;
     }
 
     public void Erase(string word)
     {
         var node = this;
-        node.PrefixEndedHere--;
+        node.PrefixesEndedHere--;
 
         foreach (var c in word)
         {
             node = node.Children[c - 'a'];
-            node.PrefixEndedHere--;
+            node.PrefixesEndedHere--;
         }
 
         node.WordsEndedHere--;
