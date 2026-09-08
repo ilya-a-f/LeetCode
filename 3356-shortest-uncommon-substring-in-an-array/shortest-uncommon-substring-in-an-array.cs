@@ -33,8 +33,8 @@ public class Solution
                     break;
 
                 var candidate = span[..len];
-                var lastLetter = candidate[len - 1];
-                node = node.Children[lastLetter - 'a'];
+                var nextLetter = candidate[len - 1];
+                node = node.Children[nextLetter - 'a'];
 
                 if (node.PrefixEndCount == 0 &&
                     ShortestOrSmallest(candidate, answer))
