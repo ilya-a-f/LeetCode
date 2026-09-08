@@ -7,8 +7,6 @@ public class Solution
         var stack = new Stack<(TrieNode, int)>();
         stack.Push((trie, 0));
 
-        trie.Children = new TrieNode.LowercaseEnglishLetters();
-
         foreach (var word in words)
             trie.AddBackwards(word);
 
