@@ -53,11 +53,16 @@ public class Trie
 
         foreach (var c in word)
         {
+            var child = node.Children[c - 'a'];
+            if (--child.PrefixesEndedHere == 0)
+                node.Children[c - 'a'] = null;
+
             node = node.Children[c - 'a'];
-            node.PrefixesEndedHere--;
+            if (node == null)
+                break;
         }
 
-        node.WordsEndedHere--;
+        node?.WordsEndedHere -= 1;
     }
 
     [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
