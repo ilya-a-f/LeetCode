@@ -12,7 +12,6 @@ public class Solution
 
         void TryAddBackwards(TrieNode node, string word)
         {
-            var balance = 0;
             var lastNodeCreated = false;
 
             for (var i = 1; i <= word.Length; i++)
