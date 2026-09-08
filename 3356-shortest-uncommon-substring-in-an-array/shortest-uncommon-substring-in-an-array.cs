@@ -50,9 +50,9 @@ public class Solution
             var nextLetter = prefix[len - 1];
             node = node.Children[nextLetter - 'a'];
 
-            if (node.DistinctWordCount == 1 && ShorterSmaller(answer, prefix))
+            if (node.DistinctWordCount == 1)
             {
-                answer = prefix;
+                answer = ShorterSmaller(answer, prefix);
                 break;
             }
         }
@@ -60,11 +60,11 @@ public class Solution
         return answer;
     }
 
-    bool ShorterSmaller(CharSpan current, CharSpan candidate) =>
+    CharSpan ShorterSmaller(CharSpan current, CharSpan candidate) =>
         current.Length == 0 ||
         current.Length > candidate.Length ||
         current.Length == candidate.Length &&
-        candidate.CompareTo(current, Ordinal) < 0;
+        candidate.CompareTo(current, Ordinal) < 0 ? candidate : current;
 }
 
 public class TrieNode
