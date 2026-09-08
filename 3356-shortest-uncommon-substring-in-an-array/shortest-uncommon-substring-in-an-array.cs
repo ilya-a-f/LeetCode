@@ -18,36 +18,45 @@ public class Solution
 
         string GetAnswer(string word)
         {
-            var answer = "";
+            var answer = "".AsSpan();
             var span = word.AsSpan();
 
             while (!span.IsEmpty)
             {
-                TryPrefix(span, ref answer);
+                answer = TryPrefix(span, answer);
                 span = span.Slice(1);
             }
 
-            return answer;
+            return new string(answer);
         }
 
-        void TryPrefix(ReadOnlySpan<char> span, ref string answer)
+        ReadOnlySpan<char> TryPrefix(ReadOnlySpan<char> span, ReadOnlySpan<char> answer)
         {
             var node = trie;
 
             for (var i = 1; i <= span.Length; i++)
             {
-                if (answer != "" && i > answer.Length)
+                var candidate = span[..i];
+                if (!answer.IsEmpty && candidate.Length > answer.Length)
                     break;
 
                 node = node.Children[span[i - 1] - 'a'];
                 if (node.PrefixEndCount != 0)
                     continue;
 
-                if (answer == "" || i < answer.Length ||
-                    span[..i].CompareTo(answer, Ordinal) < 0 && i == answer.Length)
-                    answer = new string(span[..i]);
+                if (answer.IsEmpty || ShortestOrSmallest(candidate, answer))
+                    answer = candidate;
             }
+
+            return answer;
         }
+
+        static bool ShortestOrSmallest(
+            ReadOnlySpan<char> candidate,
+            ReadOnlySpan<char> answer) =>
+            candidate.Length < answer.Length ||
+            candidate.Length == answer.Length &&
+            candidate.CompareTo(answer, Ordinal) < 0;
     }
 }
 
