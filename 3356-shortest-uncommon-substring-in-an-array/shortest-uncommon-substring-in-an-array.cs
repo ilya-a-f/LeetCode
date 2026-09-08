@@ -20,23 +20,20 @@ public class Solution
         {
             var answer = "".AsSpan();
 
-            while (!span.IsEmpty)
-            {
-                answer = TryPrefix(span, answer);
-                span = span.Slice(1);
-            }
+            for (; !span.IsEmpty; span = span[1..])
+                answer = TryPrefixes(span, answer);
 
             return new string(answer);
 
         }
 
-        ReadOnlySpan<char> TryPrefix(ReadOnlySpan<char> span, ReadOnlySpan<char> answer)
+        ReadOnlySpan<char> TryPrefixes(ReadOnlySpan<char> span, ReadOnlySpan<char> answer)
         {
             var node = trie;
 
             for (var len = 1; len <= span.Length; len++)
             {
-                if (!answer.IsEmpty && len > answer.Length)
+                if (!answer.IsEmpty && answer.Length < len)
                     break;
 
                 var candidate = span[..len];
