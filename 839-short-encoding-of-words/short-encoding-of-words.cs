@@ -4,37 +4,42 @@ public class Solution
     {
         var result = 0;
         var trie = new TrieNode();
-        Array.Sort(words, (a, b) => b.Length - a.Length);
 
         foreach (var word in words)
-        {
-            if (trie.TryAddBackwards(word))
-                result += word.Length + 1;
-        }
+            TryAddBackwards(trie, word);
 
         return result;
+
+        void TryAddBackwards(TrieNode node, string word)
+        {
+            var length = 0;
+            var added = false;
+
+            for (var i = 1; i <= word.Length; i++)
+            {
+                if (node?.IsEnd == true)
+                {
+                    result -= length + 1;
+                    node.IsEnd = false;
+                }
+
+                length += 1;
+                var index = word[^i] - 'a';
+                added = node.Children[index] == null;
+                node = node.Children[index] ??= new();
+            }
+
+            result += added ? word.Length + 1 : 0;
+            node.IsEnd = added;
+        }
     }
 }
 
 public class TrieNode
 {
+    public bool IsEnd;
+
     public LowercaseEnglishLetters Children;
-
-    public bool TryAddBackwards(string word)
-    {
-        var node = this;
-        var added = false;
-
-        for (var i = 1; i <= word.Length; i++)
-        {
-            var index = word[^i] - 'a';
-            ref var child = ref node.Children[index];
-            added |= child == null;
-            node = child ??= new();
-        }
-
-        return added;
-    }
 
     [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
     public struct LowercaseEnglishLetters { TrieNode _elements; }
