@@ -51,14 +51,17 @@ public class Solution
             node = node.Children[nextLetter - 'a'];
 
             if (node.DistinctWordCount == 1 &&
-                ShortestOrSmallest(answer, prefix))
+                ShorterSmaller(answer, prefix))
+            {
                 answer = prefix;
+                break;
+            }
         }
 
         return answer;
     }
 
-    bool ShortestOrSmallest(CharSpan current, CharSpan candidate) =>
+    bool ShorterSmaller(CharSpan current, CharSpan candidate) =>
         current.Length == 0 ||
         current.Length > candidate.Length ||
         current.Length == candidate.Length &&
