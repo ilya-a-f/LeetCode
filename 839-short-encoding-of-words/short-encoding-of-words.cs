@@ -12,22 +12,22 @@ public class Solution
 
             for (var i = 1; i <= word.Length; i++)
             {
-                if (node.IsEnd)
+                if (node.IsUniquePrefixEnd)
                 {
                     result -= i;
-                    node.IsEnd = false;
+                    node.IsUniquePrefixEnd = false;
                 }
 
                 var index = word[^i] - 'a';
                 ref var child = ref node.Children[index];
-                lastNodeJustCreated = child == null;
+                lastNodeJustCreated = child is null;
                 node = child ??= new();
             }
 
             if (lastNodeJustCreated)
             {
                 result += word.Length + 1;
-                node.IsEnd = true;
+                node.IsUniquePrefixEnd = true;
             }
         }
 
@@ -37,7 +37,7 @@ public class Solution
 
 public class TrieNode
 {
-    public bool IsEnd;
+    public bool IsUniquePrefixEnd;
 
     public LowercaseEnglishLetters Children;
 
