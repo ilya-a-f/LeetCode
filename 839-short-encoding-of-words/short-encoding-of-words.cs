@@ -4,9 +4,8 @@ public class Solution
     {
         var result = 0;
         var trie = new TrieNode();
-        Array.Sort(words, (a, b) => b.Length - a.Length);
 
-        foreach (var word in words)
+        foreach (var word in words.OrderByDescending(w => w.Length))
         {
             if (trie.TryAddBackwards(word))
                 result += word.Length + 1;
@@ -18,8 +17,6 @@ public class Solution
 
 public class TrieNode
 {
-    public int Count { get; private set; }
-    public bool IsEnd { get; private set; }
     public LowercaseEnglishLetters Children;
 
     public bool TryAddBackwards(string word)
@@ -31,12 +28,10 @@ public class TrieNode
         {
             var index = word[^i] - 'a';
             ref var child = ref node.Children[index];
-            node.Count += child == null ? 1 : 0;
             added |= child == null;
             node = child ??= new();
         }
 
-        node.IsEnd = true;
         return added;
     }
 
