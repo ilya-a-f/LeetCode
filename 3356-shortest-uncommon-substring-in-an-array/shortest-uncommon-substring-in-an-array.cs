@@ -13,7 +13,7 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var span = arr[i].AsSpan();
-            
+
             while (!span.IsEmpty)
             {
                 trie.Add(span, i);
