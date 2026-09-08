@@ -16,46 +16,46 @@ public class Solution
             return answer;
         });
 
-        string GetAnswer(string word)
+        string GetAnswer(ReadOnlySpan<char> span)
         {
             var answer = "".AsSpan();
 
-            for (var i = 0; i < word.Length; i++)
-            for (var j = i + 1; j <= word.Length; j++)
+            while (!span.IsEmpty)
             {
-                var prefix = word.AsSpan(i..j);
-
-                if (!answer.IsEmpty && prefix.Length > answer.Length)
-                    break;
-
-                answer = TryPrefix(prefix, answer);
+                answer = TryPrefix(span, answer);
+                span = span.Slice(1);
             }
 
             return new string(answer);
+
         }
 
-        ReadOnlySpan<char> TryPrefix(ReadOnlySpan<char> prefix, ReadOnlySpan<char> answer)
+        ReadOnlySpan<char> TryPrefix(ReadOnlySpan<char> span, ReadOnlySpan<char> answer)
         {
             var node = trie;
 
-            foreach (var c in prefix)
+            for (var len = 1; len <= span.Length; len++)
             {
-                node = node.Children[c - 'a'];
+                if (!answer.IsEmpty && len > answer.Length)
+                    break;
+
+                var candidate = span[..len];
+                node = node.Children[span[len - 1] - 'a'];
                 if (node.PrefixEndCount != 0)
                     continue;
 
-                if (ShortestOrSmallest(prefix, answer))
-                    answer = prefix;
+                if (ShortestOrSmallest(candidate, answer))
+                    answer = candidate;
             }
 
             return answer;
         }
     }
 
-    bool ShortestOrSmallest(ReadOnlySpan<char> candidate, ReadOnlySpan<char> answer) =>
-        answer.Length == 0 ||
-        answer.Length > candidate.Length ||
-        answer.Length == candidate.Length && candidate.CompareTo(answer, Ordinal) < 0;
+    bool ShortestOrSmallest(ReadOnlySpan<char> candidate, ReadOnlySpan<char> current) =>
+        current.Length == 0 ||
+        current.Length > candidate.Length ||
+        current.Length == candidate.Length && candidate.CompareTo(current, Ordinal) < 0;
 }
 
 public class TrieNode
