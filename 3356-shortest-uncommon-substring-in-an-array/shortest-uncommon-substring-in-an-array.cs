@@ -30,9 +30,6 @@ public class Solution
             while (!span.IsEmpty)
             {
                 answer = TryPrefixes(trie, span, answer, i);
-                if (answer.Length == 1 && answer[0] == 'a')
-                    break;
-
                 span = span[1..];
             }
 
