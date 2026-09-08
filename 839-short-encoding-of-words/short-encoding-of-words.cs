@@ -13,7 +13,7 @@ public class Solution
         void TryAddBackwards(TrieNode node, string word)
         {
             var length = 0;
-            var added = false;
+            var lastNodeCreated = false;
 
             for (var i = 1; i <= word.Length; i++)
             {
@@ -25,12 +25,13 @@ public class Solution
 
                 length += 1;
                 var index = word[^i] - 'a';
-                added = node.Children[index] == null;
-                node = node.Children[index] ??= new();
+                ref var child = ref node.Children[index];
+                lastNodeCreated = child == null;
+                node = child ??= new();
             }
 
-            result += added ? word.Length + 1 : 0;
-            node.IsEnd = added;
+            result += lastNodeCreated ? word.Length + 1 : 0;
+            node.IsEnd = lastNodeCreated;
         }
     }
 }
