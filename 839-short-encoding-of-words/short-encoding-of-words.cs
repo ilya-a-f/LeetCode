@@ -3,16 +3,12 @@ public class Solution
     public int MinimumLengthEncoding(string[] words)
     {
         var result = 0;
-        var trie = new TrieNode();
+        var root = new TrieNode();
 
         foreach (var word in words)
-            TryAddBackwards(trie, word);
-
-        return result;
-
-        void TryAddBackwards(TrieNode node, string word)
         {
-            var lastNodeCreated = false;
+            var node = root;
+            var lastNodeJustCreated = false;
 
             for (var i = 1; i <= word.Length; i++)
             {
@@ -22,21 +18,20 @@ public class Solution
                     node.IsEnd = false;
                 }
 
-                if (!node.Children.TryGetValue(word[^i], out var child))
-                {
-                    node.Children[word[^i]] = child = new();
-                    lastNodeCreated = true;
-                }
-
-                node = child;
+                var index = word[^i] - 'a';
+                ref var child = ref node.Children[index];
+                lastNodeJustCreated = child == null;
+                node = child ??= new();
             }
 
-            if (lastNodeCreated)
+            if (lastNodeJustCreated)
             {
                 result += word.Length + 1;
                 node.IsEnd = true;
             }
         }
+
+        return result;
     }
 }
 
@@ -44,5 +39,8 @@ public class TrieNode
 {
     public bool IsEnd;
 
-    public readonly Dictionary<char, TrieNode> Children = [];
+    public LowercaseEnglishLetters Children;
+
+    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
+    public struct LowercaseEnglishLetters { TrieNode _elements; }
 }
