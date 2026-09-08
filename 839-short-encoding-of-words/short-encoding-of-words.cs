@@ -17,7 +17,7 @@ public class Solution
 
             for (var i = 1; i <= word.Length; i++)
             {
-                if (node?.IsEnd == true)
+                if (node.IsEnd == true)
                 {
                     result -= length + 1;
                     node.IsEnd = false;
