@@ -38,7 +38,7 @@ public class Solution
             {
                 var candidate = span[..i];
                 if (!answer.IsEmpty && candidate.Length > answer.Length)
-                    break;
+                    return answer;
 
                 node = node.Children[span[i - 1] - 'a'];
                 if (node.PrefixEndCount != 0)
