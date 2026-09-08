@@ -23,13 +23,9 @@ public class TrieNode
 
         foreach (var c in span)
         {
-            if (node.Children[c - 'a'] == null)
-            {
-                node.Children[c - 'a'] = new();
-                added += 1;
-            }
-
-            node = node.Children[c - 'a'];
+            ref var child = ref node.Children[c - 'a'];
+            added += child == null ? 1 : 0;
+            node = child ??= new();
         }
 
         return added;
