@@ -8,23 +8,7 @@ public class Solution
         foreach (var word in words)
             trie.AddBackwards(word);
 
-        var stack = new Stack<(TrieNode, int)>();
-        stack.Push((trie, 0));
-
-        while (stack.Count > 0)
-        {
-            var (node, depth) = stack.Pop();
-            if (node.Count == 0 && node.IsEnd)
-                result += depth + 1;
-
-            foreach (var child in node.Children)
-            {
-                if (child != null)                
-                    stack.Push((child, depth + 1));
-            }
-        }
-
-        return result;
+        return trie.MinimumLengthEncoding();
     }
 }
 
@@ -33,6 +17,22 @@ public class TrieNode
     public int Count { get; private set; }
     public bool IsEnd { get; private set; }
     public LowercaseEnglishLetters Children;
+
+    public int MinimumLengthEncoding(int depth = 0)
+    {
+        if (this.Count == 0 && this.IsEnd)
+            return depth + 1;
+        
+        var count = 0;
+
+        foreach (var child in this.Children)
+        {
+            if (child != null)                
+                count += child.MinimumLengthEncoding(depth + 1);
+        }
+
+        return count;
+    }
 
     public void AddBackwards(string word)
     {
