@@ -5,14 +5,16 @@ public class Solution
     public string[] ShortestSubstrings(string[] arr)
     {
         var trie = new TrieNode();
-        Array.ForEach(arr, word =>
-            AddAllSuffixes(trie, word));
+
+        foreach (var word in arr)
+            AddAllSuffixes(trie, word);
 
         return Array.ConvertAll(arr, word =>
         {
+            RemoveAllSuffixes(trie, word);
+
             var answer = "".AsSpan();
             var span = word.AsSpan();
-            RemoveAllSuffixes(trie, word);
 
             for (; !span.IsEmpty; span = span[1..])
                 answer = TryPrefixes(span, answer);
