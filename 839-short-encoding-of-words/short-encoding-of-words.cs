@@ -16,7 +16,7 @@ public class Solution
 
             if (node.Count == 0)
             {
-                result += node.IsEnd ? depth + 1 : 0;
+                result += depth + 1;
                 continue;
             }
 
