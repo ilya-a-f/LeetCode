@@ -48,19 +48,18 @@ public class Trie
 
     public void Erase(string word)
     {
-        var node = this;
+        var @this = this;
+        ref var node = ref @this;
         node.PrefixesEndedHere -= 1;
 
         foreach (var c in word)
         {
-            ref var child = ref node.Children[c - 'a'];
-            if (--child.PrefixesEndedHere == 0)
+            node = ref node.Children[c - 'a'];
+            if (--node.PrefixesEndedHere == 0)
             {
-                node = child = null;
+                node = null;
                 break;
             }
-
-            node = child;
         }
 
         node?.WordsEndedHere -= 1;
