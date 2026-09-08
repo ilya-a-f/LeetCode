@@ -6,24 +6,25 @@ public class Solution
     {
         var trie = new TrieNode();
 
-        foreach (var word in arr)
-            AddAllSuffixes(trie, word);
+        for (var i = 0; i < arr.Length; i++)
+            AddAllSuffixes(trie, arr[i], i);
 
-        return Array.ConvertAll(arr, word =>
+        var result = new string[arr.Length];
+
+        for (var i = 0; i < arr.Length; i++)
         {
-            RemoveAllSuffixes(trie, word);
-
             var answer = "".AsSpan();
-            var span = word.AsSpan();
+            var span = arr[i].AsSpan();
 
             for (; !span.IsEmpty; span = span[1..])
-                answer = TryPrefixes(span, answer);
+                answer = TryPrefixes(span, answer, i);
 
-            AddAllSuffixes(trie, word);
-            return new string(answer);
-        });
+            result[i] = new string(answer);
+        }
 
-        ReadOnlySpan<char> TryPrefixes(ReadOnlySpan<char> span, ReadOnlySpan<char> answer)
+        return result;
+
+        ReadOnlySpan<char> TryPrefixes(ReadOnlySpan<char> span, ReadOnlySpan<char> answer, int wordId)
         {
             var node = trie;
 
@@ -36,8 +37,10 @@ public class Solution
                 var nextLetter = candidate[len - 1];
                 node = node.Children[nextLetter - 'a'];
 
-                if (node.PrefixEndCount == 0 &&
-                    ShortestOrSmallest(candidate, answer))
+                var isUncommon = node.DistinctWordCount == 0 ||
+                    (node.DistinctWordCount == 1 && node.LastWordId == wordId);
+
+                if (isUncommon && ShortestOrSmallest(candidate, answer))
                     answer = candidate;
             }
 
@@ -45,16 +48,10 @@ public class Solution
         }
     }
 
-    public void AddAllSuffixes(TrieNode trie, ReadOnlySpan<char> span)
+    public void AddAllSuffixes(TrieNode trie, ReadOnlySpan<char> span, int wordId)
     {
         for (; !span.IsEmpty; span = span[1..])
-            trie.Add(span);
-    }
-
-    public void RemoveAllSuffixes(TrieNode trie, ReadOnlySpan<char> span)
-    {
-        for (; !span.IsEmpty; span = span[1..])
-            trie.Remove(span);
+            trie.Add(span, wordId);
     }
 
     bool ShortestOrSmallest(ReadOnlySpan<char> candidate, ReadOnlySpan<char> current) =>
@@ -65,29 +62,24 @@ public class Solution
 
 public class TrieNode
 {
-    public int PrefixEndCount;
+    public int DistinctWordCount;
+    public int LastWordId = -1;
 
     public LowercaseEnglishLetters Children;
 
-    public void Add(ReadOnlySpan<char> word)
+    public void Add(ReadOnlySpan<char> word, int wordId)
     {
         var node = this;
 
         foreach (var c in word)
         {
             node = node.Children[c - 'a'] ??= new();
-            node.PrefixEndCount += 1;
-        }
-    }
 
-    public void Remove(ReadOnlySpan<char> word)
-    {
-        var node = this;
-
-        foreach (var c in word)
-        {
-            node = node.Children[c - 'a'];
-            node.PrefixEndCount -= 1;
+            if (node.LastWordId != wordId)
+            {
+                node.DistinctWordCount += 1;
+                node.LastWordId = wordId;
+            }
         }
     }
 
