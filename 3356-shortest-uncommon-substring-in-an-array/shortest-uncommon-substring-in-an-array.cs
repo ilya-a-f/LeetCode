@@ -37,8 +37,8 @@ public class Solution
                 var nextLetter = candidate[len - 1];
                 node = node.Children[nextLetter - 'a'];
 
-                var isUncommon = node.DistinctWordCount == 0 ||
-                    (node.DistinctWordCount == 1 && node.LastWordId == wordId);
+                var isUncommon = node.DistinctWordCount == 1 &&
+                    node.LastWordId == wordId;
 
                 if (isUncommon && ShortestOrSmallest(candidate, answer))
                     answer = candidate;
