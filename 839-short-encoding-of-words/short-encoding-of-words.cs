@@ -4,35 +4,38 @@ public class Solution
     {
         var result = 0;
         var trie = new TrieNode();
+        var stack = new Stack<(TrieNode, int)>();
+        stack.Push((trie, 0));
 
         foreach (var word in words)
             trie.AddBackwards(word);
 
-        return trie.MinimumLengthEncoding();
+        while (stack.Count > 0)
+        {
+            var (node, depth) = stack.Pop();
+
+            if (node.Count == 0)
+            {
+                result += node.IsEnd ? depth + 1 : 0;
+                continue;
+            }
+
+            foreach (var child in node.Children)
+            {
+                if (child != null)
+                    stack.Push((child, depth + 1));
+            }
+        }
+
+        return result;
     }
 }
 
 public class TrieNode
 {
-    int Count;
-    bool IsEnd;
-    LowercaseEnglishLetters Children;
-
-    public int MinimumLengthEncoding(int depth = 0)
-    {
-        if (this.Count == 0 && this.IsEnd)
-            return depth + 1;
-        
-        var count = 0;
-
-        foreach (var child in this.Children)
-        {
-            if (child != null)                
-                count += child.MinimumLengthEncoding(depth + 1);
-        }
-
-        return count;
-    }
+    public int Count { get; private set; }
+    public bool IsEnd { get; private set; }
+    public LowercaseEnglishLetters Children;
 
     public void AddBackwards(string word)
     {
