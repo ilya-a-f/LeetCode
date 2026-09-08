@@ -24,6 +24,7 @@ public class Solution
             for (var j = i + 1; j <= word.Length; j++)
             {
                 var prefix = word.AsSpan(i..j);
+
                 if (!answer.IsEmpty && prefix.Length > answer.Length)
                     break;
 
@@ -43,20 +44,18 @@ public class Solution
                 if (node.PrefixEndCount != 0)
                     continue;
 
-                if (answer.IsEmpty || ShortestOrSmallest(prefix, answer))
+                if (ShortestOrSmallest(prefix, answer))
                     answer = prefix;
             }
 
             return answer;
         }
-
-        static bool ShortestOrSmallest(
-            ReadOnlySpan<char> candidate,
-            ReadOnlySpan<char> answer) =>
-            candidate.Length < answer.Length ||
-            candidate.Length == answer.Length &&
-            candidate.CompareTo(answer, Ordinal) < 0;
     }
+
+    bool ShortestOrSmallest(ReadOnlySpan<char> candidate, ReadOnlySpan<char> answer) =>
+        answer.Length == 0 ||
+        answer.Length > candidate.Length ||
+        answer.Length == candidate.Length && candidate.CompareTo(answer, Ordinal) < 0;
 }
 
 public class TrieNode
@@ -65,32 +64,27 @@ public class TrieNode
 
     public LowercaseEnglishLetters Children;
 
-    public void AddAllSuffixes(string word)
+    public void AddAllSuffixes(ReadOnlySpan<char> span)
     {
-        var span = word.AsSpan();
-
         while (!span.IsEmpty)
         {
             this.Add(span);
-            span = span.Slice(1);
+            span = span[1..];
         }
     }
 
-    public void RemoveAllSuffixes(string word)
+    public void RemoveAllSuffixes(ReadOnlySpan<char> span)
     {
-        var span = word.AsSpan();
-
         while (!span.IsEmpty)
         {
             this.Remove(span);
-            span = span.Slice(1);
+            span = span[1..];
         }
     }
 
     public void Add(ReadOnlySpan<char> word)
     {
         var node = this;
-        node.PrefixEndCount += 1;
 
         foreach (var c in word)
         {
@@ -102,7 +96,6 @@ public class TrieNode
     public void Remove(ReadOnlySpan<char> word)
     {
         var node = this;
-        node.PrefixEndCount -= 1;
 
         foreach (var c in word)
         {
