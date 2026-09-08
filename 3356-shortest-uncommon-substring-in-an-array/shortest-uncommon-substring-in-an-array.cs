@@ -12,12 +12,12 @@ public class Solution
         // fill trie
         for (var i = 0; i < n; i++)
         {
-            var span = arr[i].AsSpan();
+            var suffix = arr[i].AsSpan();
 
-            while (!span.IsEmpty)
+            while (!suffix.IsEmpty)
             {
-                trie.Add(span, i);
-                span = span[1..];
+                trie.Add(suffix, i);
+                suffix = suffix[1..];
             }
         }
 
@@ -25,12 +25,12 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var answer = "".AsSpan();
-            var span = arr[i].AsSpan();
+            var suffix = arr[i].AsSpan();
 
-            while (!span.IsEmpty)
+            while (!suffix.IsEmpty)
             {
-                answer = TryPrefixes(trie, span, answer, i);
-                span = span[1..];
+                answer = TryPrefixes(trie, suffix, answer, i);
+                suffix = suffix[1..];
             }
 
             result[i] = new string(answer);
@@ -39,26 +39,26 @@ public class Solution
         return result;
     }
 
-    CharSpan TryPrefixes(TrieNode node, CharSpan span, CharSpan answer, int wordId)
+    CharSpan TryPrefixes(TrieNode node, CharSpan suffix, CharSpan answer, int wordId)
     {
-        for (var len = 1; len <= span.Length; len++)
+        for (var len = 1; len <= suffix.Length; len++)
         {
             if (!answer.IsEmpty && answer.Length < len)
                 break;
 
-            var candidate = span[..len];
-            var nextLetter = candidate[len - 1];
+            var prefix = suffix[..len];
+            var nextLetter = prefix[len - 1];
             node = node.Children[nextLetter - 'a'];
 
             if (node.DistinctWordCount == 1 &&
-                ShortestOrSmallest(candidate, answer))
-                answer = candidate;
+                ShortestOrSmallest(answer, prefix))
+                answer = prefix;
         }
 
         return answer;
     }
 
-    bool ShortestOrSmallest(CharSpan candidate, CharSpan current) =>
+    bool ShortestOrSmallest(CharSpan current, CharSpan candidate) =>
         current.Length == 0 ||
         current.Length > candidate.Length ||
         current.Length == candidate.Length &&
