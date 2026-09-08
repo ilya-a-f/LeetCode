@@ -23,14 +23,14 @@ public class Solution
 
             while (!span.IsEmpty)
             {
-                answer = TryPrefix(span, answer);
+                TryPrefix(span, ref answer);
                 span = span.Slice(1);
             }
 
             return answer;
         }
 
-        string TryPrefix(ReadOnlySpan<char> span, string answer)
+        void TryPrefix(ReadOnlySpan<char> span, ref string answer)
         {
             var node = trie;
 
@@ -43,13 +43,10 @@ public class Solution
                 if (node.PrefixEndCount != 0)
                     continue;
 
-                if (answer == "" ||
-                    i < answer.Length ||
-                    i == answer.Length && span[..i].CompareTo(answer, Ordinal) < 0)
+                if (answer == "" || i < answer.Length ||
+                    span[..i].CompareTo(answer, Ordinal) < 0 && i == answer.Length)
                     answer = new string(span[..i]);
             }
-
-            return answer;
         }
     }
 }
