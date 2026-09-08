@@ -7,15 +7,15 @@ public class Trie
     public void Insert(string word)
     {
         var node = this;
-        node.PrefixesEndedHere++;
+        node.PrefixesEndedHere += 1;
 
         foreach (var c in word)
         {
             node = node.Children[c - 'a'] ??= new();
-            node.PrefixesEndedHere++;
+            node.PrefixesEndedHere += 1;
         }
 
-        node.WordsEndedHere++;
+        node.WordsEndedHere += 1;
     }
 
     public int CountWordsEqualTo(string word)
@@ -49,17 +49,18 @@ public class Trie
     public void Erase(string word)
     {
         var node = this;
-        node.PrefixesEndedHere--;
+        node.PrefixesEndedHere -= 1;
 
         foreach (var c in word)
         {
-            var child = node.Children[c - 'a'];
+            ref var child = ref node.Children[c - 'a'];
             if (--child.PrefixesEndedHere == 0)
-                node.Children[c - 'a'] = null;
-
-            node = node.Children[c - 'a'];
-            if (node == null)
+            {
+                node = child = null;
                 break;
+            }
+
+            node = child;
         }
 
         node?.WordsEndedHere -= 1;
