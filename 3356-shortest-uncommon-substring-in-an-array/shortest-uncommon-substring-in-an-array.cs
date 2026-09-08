@@ -50,8 +50,7 @@ public class Solution
             var nextLetter = prefix[len - 1];
             node = node.Children[nextLetter - 'a'];
 
-            if (node.DistinctWordCount == 1 &&
-                ShorterSmaller(answer, prefix))
+            if (node.DistinctWordCount == 1 && ShorterSmaller(answer, prefix))
             {
                 answer = prefix;
                 break;
