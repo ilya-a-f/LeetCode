@@ -60,11 +60,11 @@ public class Solution
         return answer;
     }
 
-    CharSpan ShorterSmaller(CharSpan current, CharSpan candidate) =>
-        current.Length == 0 ||
-        current.Length > candidate.Length ||
-        current.Length == candidate.Length &&
-        candidate.CompareTo(current, Ordinal) < 0 ? candidate : current;
+    CharSpan ShorterSmaller(CharSpan bestSoFar, CharSpan candidate) =>
+        bestSoFar.Length == 0 ||
+        bestSoFar.Length > candidate.Length ||
+        bestSoFar.Length == candidate.Length &&
+        candidate.CompareTo(bestSoFar, Ordinal) < 0 ? candidate : bestSoFar;
 }
 
 public class TrieNode
