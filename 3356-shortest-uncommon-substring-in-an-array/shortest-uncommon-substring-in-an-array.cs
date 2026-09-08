@@ -50,9 +50,13 @@ public class Solution
             var nextLetter = candidate[len - 1];
             node = node.Children[nextLetter - 'a'];
 
-            if (node.DistinctWordCount == 1 &&
-                ShortestOrSmallest(candidate, answer))
-                answer = candidate;
+            if (node.DistinctWordCount == 1)
+            {
+                if (ShortestOrSmallest(candidate, answer))
+                    answer = candidate;
+
+                break;
+            }
         }
 
         return answer;
