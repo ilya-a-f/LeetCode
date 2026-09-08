@@ -22,10 +22,13 @@ public class Solution
                     node.IsEnd = false;
                 }
 
-                var index = word[^i] - 'a';
-                ref var child = ref node.Children[index];
-                lastNodeCreated = child == null;
-                node = child ??= new();
+                if (!node.Children.TryGetValue(word[^i], out var child))
+                {
+                    node.Children[word[^i]] = child = new();
+                    lastNodeCreated = true;
+                }
+
+                node = child;
             }
 
             if (lastNodeCreated)
@@ -41,8 +44,5 @@ public class TrieNode
 {
     public bool IsEnd;
 
-    public LowercaseEnglishLetters Children;
-
-    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
-    public struct LowercaseEnglishLetters { TrieNode _elements; }
+    public readonly Dictionary<char, TrieNode> Children = [];
 }
