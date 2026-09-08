@@ -10,17 +10,17 @@ public class Solution
             var node = root;
             var isUniqueSuffix = false;
 
-            for (var suffix = 1; suffix <= word.Length; suffix++)
+            for (var suffixLen = 1; suffixLen <= word.Length; suffixLen++)
             {
                 if (node.IsWordEnd)
                 {
-                    resultLength -= suffix;
+                    resultLength -= suffixLen;
                     node.IsWordEnd = false;
                 }
 
-                var letter = word[^suffix] - 'a';
+                var letter = word[^suffixLen] - 'a';
                 ref var child = ref node.Children[letter];
-                isUniqueSuffix = child is null;
+                isUniqueSuffix |= child is null;
                 node = child ??= new();
             }
 
