@@ -39,12 +39,13 @@ public class Solution
                 if (!answer.IsEmpty && len > answer.Length)
                     break;
 
-                node = node.Children[span[len - 1] - 'a'];
-                if (node.PrefixEndCount != 0)
-                    continue;
+                var candidate = span[..len];
+                var lastLetter = candidate[len - 1];
+                node = node.Children[lastLetter - 'a'];
 
-                if (ShortestOrSmallest(span[..len], answer))
-                    answer = span[..len];
+                if (node.PrefixEndCount == 0 &&
+                    ShortestOrSmallest(candidate, answer))
+                    answer = candidate;
             }
 
             return answer;
