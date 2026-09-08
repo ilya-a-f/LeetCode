@@ -2,42 +2,42 @@ public class Solution
 {
     public int MinimumLengthEncoding(string[] words)
     {
-        var result = 0;
+        var resultLength = 0;
         var root = new TrieNode();
 
         foreach (var word in words)
         {
             var node = root;
-            var lastNodeJustCreated = false;
+            var isUniqueSuffix = false;
 
-            for (var i = 1; i <= word.Length; i++)
+            for (var suffix = 1; suffix <= word.Length; suffix++)
             {
-                if (node.IsUniquePrefixEnd)
+                if (node.IsWordEnd)
                 {
-                    result -= i;
-                    node.IsUniquePrefixEnd = false;
+                    resultLength -= suffix;
+                    node.IsWordEnd = false;
                 }
 
-                var index = word[^i] - 'a';
-                ref var child = ref node.Children[index];
-                lastNodeJustCreated = child is null;
+                var letter = word[^suffix] - 'a';
+                ref var child = ref node.Children[letter];
+                isUniqueSuffix = child is null;
                 node = child ??= new();
             }
 
-            if (lastNodeJustCreated)
+            if (isUniqueSuffix)
             {
-                result += word.Length + 1;
-                node.IsUniquePrefixEnd = true;
+                resultLength += word.Length + 1;
+                node.IsWordEnd = true;
             }
         }
 
-        return result;
+        return resultLength;
     }
 }
 
 public class TrieNode
 {
-    public bool IsUniquePrefixEnd;
+    public bool IsWordEnd;
 
     public LowercaseEnglishLetters Children;
 
