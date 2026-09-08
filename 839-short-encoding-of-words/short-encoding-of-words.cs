@@ -8,7 +8,8 @@ public class Solution
 
         foreach (var word in words)
         {
-            result += trie.AddBackwards(word);
+            if (trie.TryAddBackwards(word))
+                result += word.Length + 1;
         }
 
         return result;
@@ -21,22 +22,22 @@ public class TrieNode
     public bool IsEnd { get; private set; }
     public LowercaseEnglishLetters Children;
 
-    public int AddBackwards(string word)
+    public bool TryAddBackwards(string word)
     {
-        var added = 0;
         var node = this;
+        var added = false;
 
         for (var i = 1; i <= word.Length; i++)
         {
             var index = word[^i] - 'a';
             ref var child = ref node.Children[index];
             node.Count += child == null ? 1 : 0;
-            added += child == null ? 1 : 0;
+            added |= child == null;
             node = child ??= new();
         }
 
         node.IsEnd = true;
-        return added > 0 ? word.Length + 1 : 0;
+        return added;
     }
 
     [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
