@@ -5,10 +5,9 @@ public class Solution
     public string[] ShortestSubstrings(string[] arr)
     {
         var trie = new TrieNode();
-
         foreach (var word in arr)
             trie.AddAllSuffixes(word);
-        
+
         return Array.ConvertAll(arr, word =>
         {
             trie.RemoveAllSuffixes(word);
@@ -24,22 +23,30 @@ public class Solution
 
             while (!span.IsEmpty)
             {
-                var node = trie;
-
-                for (var i = 1; i <= span.Length; i++)
-                {
-                    node = node.Children[span[i - 1] - 'a'];
-
-                    if (node.PrefixEndCount == 0)
-                    {
-                        if (answer == "" ||
-                            i < answer.Length ||
-                            i == answer.Length && span[..i].CompareTo(answer, Ordinal) < 0)
-                            answer = new string(span[..i]);
-                    }
-                }
-
+                answer = TryPrefix(span, answer);
                 span = span.Slice(1);
+            }
+
+            return answer;
+        }
+
+        string TryPrefix(ReadOnlySpan<char> span, string answer)
+        {
+            var node = trie;
+
+            for (var i = 1; i <= span.Length; i++)
+            {
+                if (answer != "" && i > answer.Length)
+                    break;
+
+                node = node.Children[span[i - 1] - 'a'];
+                if (node.PrefixEndCount != 0)
+                    continue;
+
+                if (answer == "" ||
+                    i < answer.Length ||
+                    i == answer.Length && span[..i].CompareTo(answer, Ordinal) < 0)
+                    answer = new string(span[..i]);
             }
 
             return answer;
