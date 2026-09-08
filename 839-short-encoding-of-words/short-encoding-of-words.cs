@@ -14,9 +14,9 @@ public class Solution
 
 public class TrieNode
 {
-    public int Count { get; private set; }
-    public bool IsEnd { get; private set; }
-    public LowercaseEnglishLetters Children;
+    int Count;
+    bool IsEnd;
+    LowercaseEnglishLetters Children;
 
     public int MinimumLengthEncoding(int depth = 0)
     {
