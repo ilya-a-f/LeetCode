@@ -1,5 +1,5 @@
 using static System.StringComparison;
-using CharSpan = System.ReadOnlySpan<char>;
+using SpanChar = System.ReadOnlySpan<char>;
 
 public class Solution
 {
@@ -9,19 +9,9 @@ public class Solution
         var trie = new TrieNode();
         var result = new string[n];
 
-        // fill trie
         for (var i = 0; i < n; i++)
-        {
-            var suffix = arr[i].AsSpan();
+            trie.AddSuffixes(arr[i], i);
 
-            while (!suffix.IsEmpty)
-            {
-                trie.Add(suffix, i);
-                suffix = suffix[1..];
-            }
-        }
-
-        // build result
         for (var i = 0; i < n; i++)
         {
             var answer = "".AsSpan();
@@ -39,7 +29,7 @@ public class Solution
         return result;
     }
 
-    CharSpan TryPrefixes(TrieNode node, CharSpan suffix, CharSpan answer, int wordId)
+    SpanChar TryPrefixes(TrieNode node, SpanChar suffix, SpanChar answer, int wordId)
     {
         for (var len = 1; len <= suffix.Length; len++)
         {
@@ -60,7 +50,7 @@ public class Solution
         return answer;
     }
 
-    CharSpan ShorterSmaller(CharSpan bestSoFar, CharSpan candidate) =>
+    SpanChar ShorterSmaller(SpanChar bestSoFar, SpanChar candidate) =>
         bestSoFar.Length == 0 ||
         candidate.Length < bestSoFar.Length ||
         candidate.Length == bestSoFar.Length &&
@@ -73,11 +63,20 @@ public class TrieNode
     public int DistinctWordCount = 0;
     public LowercaseEnglishLetters Children;
 
-    public void Add(CharSpan word, int wordId)
+    public void AddSuffixes(SpanChar suffix, int wordId)
+    {
+        while (!suffix.IsEmpty)
+        {
+            Add(suffix, wordId);
+            suffix = suffix[1..];
+        }
+    }
+
+    public void Add(SpanChar span, int wordId)
     {
         var node = this;
 
-        foreach (var c in word)
+        foreach (var c in span)
         {
             node = node.Children[c - 'a'] ??= new();
 
