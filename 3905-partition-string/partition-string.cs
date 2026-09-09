@@ -2,40 +2,29 @@ public class Solution
 {
     public IList<string> PartitionString(string s)
     {
-        var trie = new TrieNode() { IsEnd = true };
         var result = new List<string>();
+        var trie = new TrieNode();
         var node = trie;
         var start = 0;
-        
+
         for (var i = 0; i < s.Length; i++)
         {
-            var letter = s[i];
-            node = node.Children[letter - 'a'] ??= new();
-            (start, node) = TryAddSegment(node, i, start);
+            if (!node.Children.TryGetValue(s[i], out var child))
+            {
+                node.Children[s[i]] = child = new();
+                result.Add(s[start..(i + 1)]);
+                start = i + 1;
+                child = trie;
+            }
+
+            node = child;
         }
 
-        TryAddSegment(node, s.Length, start);
         return result;
-
-        (int, TrieNode) TryAddSegment(TrieNode node, int i, int start)
-        {
-            if (node.IsEnd)
-                return (start, node);
-
-            var end = Math.Min(i + 1, s.Length);
-            result.Add(s[start..end]);
-            node.IsEnd = true;
-            return (end, trie);
-        }
     }
 }
 
 public class TrieNode
 {
-    public bool IsEnd;
-
-    public LowercaseEnglishLetters Children;
-
-    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
-    public struct LowercaseEnglishLetters { TrieNode _elements; }
+    public Dictionary<char, TrieNode> Children = [];
 }
