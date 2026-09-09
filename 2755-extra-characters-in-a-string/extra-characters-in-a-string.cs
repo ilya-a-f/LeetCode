@@ -3,18 +3,15 @@ public class Solution
     public int MinExtraChar(string s, string[] dictionary)
     {
         var n = s.Length;
+        var bestSoFar = 0;
         var dp = new int[n];
         var trie = new TrieNode();
-        Array.Fill(dp, int.MaxValue);
-        var bestSoFar = 0;
 
-        foreach (var word in dictionary)
-            trie.Insert(word);
+        Array.Fill(dp, int.MaxValue);
+        Array.ForEach(dictionary, trie.Insert);
 
         for (var i = 0; i < n; i++)
         {
-            dp[i] = Math.Min(dp[i], bestSoFar + 1);
-
             var node = trie;
 
             for (var j = i; j < n; j++)
@@ -26,7 +23,7 @@ public class Solution
                     dp[j] = Math.Min(dp[j], bestSoFar);
             }
 
-            bestSoFar = dp[i];
+            dp[i] = bestSoFar = Math.Min(dp[i], bestSoFar + 1);
         }
 
         return bestSoFar;
