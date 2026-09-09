@@ -4,7 +4,6 @@ public class Solution
     {
         var trie = new TrieNode();
         var cache = new Dictionary<int, int>();
-        cache[s.Length] = 0;
 
         foreach (var word in dictionary)
             trie.Insert(word);
@@ -13,16 +12,18 @@ public class Solution
 
         int MinExtraChar(int index)
         {
+            if (index == s.Length)
+                return 0;
+
             if (cache.TryGetValue(index, out var result))
                 return result;
 
-            result = MinExtraChar(index + 1) + 1;
             var node = trie;
+            result = MinExtraChar(index + 1) + 1;
 
             for (var i = index; i < s.Length; i++)
             {
-                node = node.Children.GetValueOrDefault(s[i]);
-                if (node == null)
+                if (!node.Children.TryGetValue(s[i], out node))
                     break;
 
                 if (node.IsWordEnd)
