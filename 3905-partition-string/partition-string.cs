@@ -3,17 +3,20 @@ public class Solution
     public IList<string> PartitionString(string s)
     {
         var result = new List<string>();
+        var buffer = new StringBuilder();
         var trie = new TrieNode();
         var node = trie;
         var start = 0;
 
-        for (var i = 0; i < s.Length; i++)
+        foreach (var c in s)
         {
-            if (!node.Children.TryGetValue(s[i], out var child))
+            buffer.Append(c);
+
+            if (!node.Children.TryGetValue(c, out var child))
             {
-                node.Children[s[i]] = child = new();
-                result.Add(s[start..(i + 1)]);
-                start = i + 1;
+                node.Children[c] = child = new();
+                result.Add(buffer.ToString());
+                buffer.Clear();
                 child = trie;
             }
 
