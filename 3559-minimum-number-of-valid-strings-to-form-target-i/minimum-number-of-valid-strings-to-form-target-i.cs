@@ -13,9 +13,10 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            var node = trie;
             if (bestSoFar == int.MaxValue)
                 break;
+
+            var node = trie;
 
             for (var j = i; j < n; j++)
             {
