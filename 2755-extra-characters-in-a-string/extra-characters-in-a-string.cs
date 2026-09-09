@@ -2,36 +2,32 @@ public class Solution
 {
     public int MinExtraChar(string s, string[] dictionary)
     {
+        var n = s.Length;
+        var dp = new int[n];
         var trie = new TrieNode();
-        var cache = new Dictionary<int, int>();
+        Array.Fill(dp, int.MaxValue);
 
         foreach (var word in dictionary)
             trie.Insert(word);
 
-        return MinExtraChar(index: 0);
-
-        int MinExtraChar(int index)
+        for (var i = 0; i < n; i++)
         {
-            if (index == s.Length)
-                return 0;
-
-            if (cache.TryGetValue(index, out var result))
-                return result;
+            var prev = dp.ElementAtOrDefault(i - 1);
+            dp[i] = Math.Min(dp[i], prev + 1);
 
             var node = trie;
-            result = MinExtraChar(index + 1) + 1;
 
-            for (var i = index; i < s.Length; i++)
+            for (var j = i; j < n; j++)
             {
-                if (!node.Children.TryGetValue(s[i], out node))
+                if (!node.Children.TryGetValue(s[j], out node))
                     break;
 
                 if (node.IsWordEnd)
-                    result = Math.Min(result, MinExtraChar(i + 1));
+                    dp[j] = Math.Min(dp[j], prev);
             }
-
-            return cache[index] = result;
         }
+
+        return dp[^1];
     }
 }
 
