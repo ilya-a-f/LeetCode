@@ -11,15 +11,18 @@ public class Solution
         {
             buffer.Append(c);
 
-            if (!node.Children.TryGetValue(c, out var child))
-            {
-                node.Children[c] = child = new();
-                result.Add(buffer.ToString());
-                buffer.Clear();
-                child = trie;
-            }
+            ref var child = ref node.Children[c - 'a'];
 
-            node = child;
+            if (child != null)
+            {
+                node = child;
+                continue;
+            }
+            
+            result.Add(buffer.ToString());
+            buffer.Clear();
+            child = new();
+            node = trie;
         }
 
         return result;
@@ -28,5 +31,9 @@ public class Solution
 
 public class TrieNode
 {
-    public Dictionary<char, TrieNode> Children = [];
+    public LowercaseEnglishLetters Children;
+
+    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
+    public struct LowercaseEnglishLetters { TrieNode _elements; }
+
 }
