@@ -19,7 +19,7 @@ public class Solution
 
             while (!suffix.IsEmpty)
             {
-                answer = TryPrefixes(trie, suffix, answer, i);
+                answer = CheckPrefixes(trie, suffix, answer, i);
                 suffix = suffix[1..];
             }
 
@@ -29,7 +29,7 @@ public class Solution
         return result;
     }
 
-    SpanChar TryPrefixes(TrieNode node, SpanChar suffix, SpanChar answer, int wordId)
+    SpanChar CheckPrefixes(TrieNode node, SpanChar suffix, SpanChar answer, int wordId)
     {
         for (var len = 1; len <= suffix.Length; len++)
         {
