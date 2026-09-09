@@ -1,5 +1,10 @@
 public class Solution
 {
+    public class TrieNode
+    {
+        public readonly Dictionary<char, TrieNode> Children = [];
+    }
+
     public IList<string> PartitionString(string s)
     {
         var result = new List<string>();
@@ -11,22 +16,17 @@ public class Solution
         {
             buffer.Append(c);
 
-            if (!node.Children.TryGetValue(c, out var child))
+            if (!node.Children.TryGetValue(c, out var next))
             {
-                node.Children[c] = child = new();
+                node.Children[c] = next = new();
                 result.Add(buffer.ToString());
                 buffer.Clear();
-                child = trie;
+                next = trie;
             }
 
-            node = child;
+            node = next;
         }
 
         return result;
     }
-}
-
-public class TrieNode
-{
-    public Dictionary<char, TrieNode> Children = [];
 }
