@@ -4,40 +4,37 @@ public class Solution
     {
         var trie = new TrieNode();
         var result = new StringBuilder();
-        var inBlock = new bool[s.Length];
+        var inBlock = false;
         var blockEnd = 0;
-        var isBlock = false;
 
         foreach (var word in words)
             trie.Insert(word);
 
         for (var i = 0; i < s.Length; i++)
         {
-            var len = trie.Find(s[i..]);
-            blockEnd = Math.Max(blockEnd, i + len);
-
-            if (len > 0 && !isBlock)
-            {
-                result.Append("<b>");
-                isBlock = true;
-            }
-
-            if (blockEnd == i && isBlock)
-            {
-                result.Append("</b>");
-                isBlock = false;
-            }
-
+            var blockNext = i + trie.Find(s[i..]);
+            blockEnd = Math.Max(blockEnd, blockNext);
+            InsertBlockTags(i, blockEnd, ref inBlock);
             result.Append(s[i]);
         }
 
-        if (isBlock)
-        {
-            result.Append("</b>");
-            isBlock = false;
-        }
-
+        InsertBlockTags(s.Length, blockEnd, ref inBlock);
         return result.ToString();
+
+        void InsertBlockTags(int i, int blockEnd, ref bool InBlock)
+        {
+            if (i < blockEnd && !inBlock)
+            {
+                result.Append("<b>");
+                inBlock = true;
+            }
+
+            if (i == blockEnd && inBlock)
+            {
+                result.Append("</b>");
+                inBlock = false;
+            }
+        }
     }
 }
 
