@@ -1,23 +1,15 @@
 public class Solution
 {
-    static readonly long[] commas = new[]
-    {
-        999L,
-        999_000L,
-        999_000_000L,
-        999_000_000_000L,
-        999_000_000_000_000L,
-        999_000_000_000_000_000L
-    };
-
     public long CountCommas(long n)
     {
         var result = 0L;
+        var commas = 999L;
 
-        for (var i = 0; i < commas.Length; i++)
+        for (var i = 0; n > 0; i++)
         {
-            var count = Math.Min(n, commas[i]);
+            var count = Math.Min(n, commas);
             result += count * i;
+            commas *= 1000;
             n -= count;
         }
 
