@@ -16,14 +16,15 @@ public class Solution
 
             for (var j = i; j < n; j++)
             {
-                if (!node.Children.TryGetValue(s[j], out node))
+                node = node.Children[s[j] - 'a'];
+                if (node is null)
                     break;
 
                 if (node.IsWordEnd)
                     dp[j] = Math.Min(dp[j], bestSoFar);
             }
 
-            dp[i] = bestSoFar = Math.Min(dp[i], bestSoFar + 1);
+            bestSoFar = dp[i] = Math.Min(dp[i], bestSoFar + 1);
         }
 
         return bestSoFar;
@@ -34,20 +35,18 @@ public class TrieNode
 {
     public bool IsWordEnd;
 
-    public readonly Dictionary<char, TrieNode> Children = [];
+    public LowercaseEnglishLetters Children;
 
     public void Insert(string word)
     {
         var node = this;
 
         foreach (var c in word)
-        {
-            if (!node.Children.TryGetValue(c, out var child))
-                node.Children[c] = child = new();
-            
-            node = child;
-        }
+            node = node.Children[c - 'a'] ??= new();
 
         node.IsWordEnd = true;
     }
+
+    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
+    public struct LowercaseEnglishLetters { TrieNode _elements; }
 }
