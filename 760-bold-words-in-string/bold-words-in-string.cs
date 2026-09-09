@@ -2,37 +2,37 @@ public class Solution
 {
     public string BoldWords(string[] words, string s)
     {
-        var trie = new TrieNode();
         var result = new StringBuilder();
-        var inBlock = false;
-        var blockEnd = 0;
+        var trie = new TrieNode();
+        var isBoldOpen = false;
+        var boldEnd = 0;
 
         foreach (var word in words)
             trie.Insert(word);
 
         for (var i = 0; i < s.Length; i++)
         {
-            var blockNext = i + trie.Find(s[i..]);
-            blockEnd = Math.Max(blockEnd, blockNext);
-            InsertBlockTags(i);
+            var length = trie.LongestMatchLength(s[i..]);
+            boldEnd = Math.Max(boldEnd, i + length);
+            ToggleBoldTagAtPosition(i);
             result.Append(s[i]);
         }
 
-        InsertBlockTags(s.Length);
+        ToggleBoldTagAtPosition(s.Length);
         return result.ToString();
 
-        void InsertBlockTags(int i)
+        void ToggleBoldTagAtPosition(int i)
         {
-            if (i < blockEnd && !inBlock)
+            if (i < boldEnd && !isBoldOpen)
             {
                 result.Append("<b>");
-                inBlock = true;
+                isBoldOpen = true;
             }
 
-            if (i == blockEnd && inBlock)
+            if (i == boldEnd && isBoldOpen)
             {
                 result.Append("</b>");
-                inBlock = false;
+                isBoldOpen = false;
             }
         }
     }
@@ -54,7 +54,7 @@ public class TrieNode
         node.IsWordEnd = true;
     }
 
-    public int Find(ReadOnlySpan<char> span)
+    public int LongestMatchLength(ReadOnlySpan<char> span)
     {
         var length = 0;
         var node = this;
