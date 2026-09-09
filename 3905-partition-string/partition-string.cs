@@ -6,7 +6,6 @@ public class Solution
         var buffer = new StringBuilder();
         var trie = new TrieNode();
         var node = trie;
-        var start = 0;
 
         foreach (var c in s)
         {
