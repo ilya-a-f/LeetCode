@@ -3,23 +3,25 @@ public class Solution
     public IList<string> PartitionString(string s)
     {
         var result = new List<string>();
-        var buffer = new StringBuilder();
         var trie = new TrieNode();
         var node = trie;
+        var start = 0; // track segment start index instead of rebuilding via StringBuilder
 
-        foreach (var c in s)
+        for (var i = 0; i < s.Length; i++)
         {
-            buffer.Append(c);
+            var idx = s[i] - 'a'; // map lowercase letter to array index (0-25)
 
-            if (!node.Children.TryGetValue(c, out var child))
+            if (node.Children[idx] == null)
             {
-                node.Children[c] = child = new();
-                result.Add(buffer.ToString());
-                buffer.Clear();
-                child = trie;
+                node.Children[idx] = new TrieNode();
+                result.Add(s.Substring(start, i - start + 1)); // slice directly from s, avoids StringBuilder alloc/copy
+                start = i + 1;
+                node = trie;
             }
-
-            node = child;
+            else
+            {
+                node = node.Children[idx];
+            }
         }
 
         return result;
@@ -28,5 +30,5 @@ public class Solution
 
 public class TrieNode
 {
-    public Dictionary<char, TrieNode> Children = [];
+    public TrieNode[] Children = new TrieNode[26]; // fixed-size array replaces Dictionary<char,TrieNode> for direct O(1) indexing, less per-node overhead
 }
