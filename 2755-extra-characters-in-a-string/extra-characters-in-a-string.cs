@@ -21,14 +21,14 @@ public class Solution
             result = MinExtraChar(index + 1) + 1;
             var node = trie;
 
-            for (var next = index; next < s.Length; next++)
+            for (var i = index; i < s.Length; i++)
             {
-                node = node.Children.GetValueOrDefault(s[next]);
+                node = node.Children.GetValueOrDefault(s[i]);
                 if (node == null)
                     break;
 
                 if (node.IsWordEnd)
-                    result = Math.Min(result, MinExtraChar(next + 1));
+                    result = Math.Min(result, MinExtraChar(i + 1));
             }
 
             return cache[index] = result;
