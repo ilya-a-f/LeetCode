@@ -17,7 +17,8 @@ public class Solution
             for (var j = i; j < n; j++)
             {
                 node = node.Children[s[j] - 'a'];
-                if (node is null)
+
+                if (node == null)
                     break;
 
                 if (node.IsWordEnd)
