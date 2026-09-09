@@ -36,13 +36,12 @@ public class Solution
             if (!answer.IsEmpty && answer.Length < len)
                 break;
 
-            var prefix = suffix[..len];
-            var nextLetter = prefix[len - 1];
+            var nextLetter = suffix[len - 1];
             node = node.Children[nextLetter - 'a'];
 
             if (node.DistinctWordCount == 1)
             {
-                answer = GetShorterSmaller(answer, prefix);
+                answer = GetShorterSmaller(answer, suffix[..len]);
                 break;
             }
         }
@@ -50,11 +49,11 @@ public class Solution
         return answer;
     }
 
-    SpanChar GetShorterSmaller(SpanChar bestSoFar, SpanChar candidate) =>
-        bestSoFar.Length == 0 ||
-        candidate.Length < bestSoFar.Length ||
-        candidate.Length == bestSoFar.Length &&
-        candidate.CompareTo(bestSoFar, Ordinal) < 0 ? candidate : bestSoFar;
+    SpanChar GetShorterSmaller(SpanChar answer, SpanChar candidate) =>
+        answer.Length == 0 ||
+        candidate.Length < answer.Length ||
+        candidate.Length == answer.Length &&
+        candidate.CompareTo(answer, Ordinal) < 0 ? candidate : answer;
 }
 
 public class TrieNode
