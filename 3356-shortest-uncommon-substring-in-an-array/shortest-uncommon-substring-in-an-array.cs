@@ -10,7 +10,7 @@ public class Solution
         var result = new string[n];
 
         for (var i = 0; i < n; i++)
-            trie.AddSuffixes(arr[i], i);
+            trie.InsertSuffixes(arr[i], i);
 
         for (var i = 0; i < n; i++)
         {
@@ -42,7 +42,7 @@ public class Solution
 
             if (node.DistinctWordCount == 1)
             {
-                answer = ShorterSmaller(answer, prefix);
+                answer = GetShorterSmaller(answer, prefix);
                 break;
             }
         }
@@ -50,7 +50,7 @@ public class Solution
         return answer;
     }
 
-    SpanChar ShorterSmaller(SpanChar bestSoFar, SpanChar candidate) =>
+    SpanChar GetShorterSmaller(SpanChar bestSoFar, SpanChar candidate) =>
         bestSoFar.Length == 0 ||
         candidate.Length < bestSoFar.Length ||
         candidate.Length == bestSoFar.Length &&
@@ -63,16 +63,16 @@ public class TrieNode
     public int DistinctWordCount = 0;
     public LowercaseEnglishLetters Children;
 
-    public void AddSuffixes(SpanChar suffix, int wordId)
+    public void InsertSuffixes(SpanChar suffix, int wordId)
     {
         while (!suffix.IsEmpty)
         {
-            Add(suffix, wordId);
+            Insert(suffix, wordId);
             suffix = suffix[1..];
         }
     }
 
-    public void Add(SpanChar span, int wordId)
+    public void Insert(SpanChar span, int wordId)
     {
         var node = this;
 
