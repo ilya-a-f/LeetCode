@@ -7,20 +7,20 @@ public class Solution
 
     public IList<string> PartitionString(string s)
     {
+        var segment = new StringBuilder();
         var result = new List<string>();
-        var buffer = new StringBuilder();
         var trie = new TrieNode();
         var node = trie;
 
         foreach (var c in s)
         {
-            buffer.Append(c);
+            segment.Append(c);
 
             if (!node.Children.TryGetValue(c, out var next))
             {
                 node.Children[c] = next = new();
-                result.Add(buffer.ToString());
-                buffer.Clear();
+                result.Add(segment.ToString());
+                segment.Clear();
                 next = trie;
             }
 
