@@ -14,14 +14,14 @@ public class Solution
         {
             var blockNext = i + trie.Find(s[i..]);
             blockEnd = Math.Max(blockEnd, blockNext);
-            InsertBlockTags(i, blockEnd, ref inBlock);
+            InsertBlockTags(i);
             result.Append(s[i]);
         }
 
-        InsertBlockTags(s.Length, blockEnd, ref inBlock);
+        InsertBlockTags(s.Length);
         return result.ToString();
 
-        void InsertBlockTags(int i, int blockEnd, ref bool InBlock)
+        void InsertBlockTags(int i)
         {
             if (i < blockEnd && !inBlock)
             {
