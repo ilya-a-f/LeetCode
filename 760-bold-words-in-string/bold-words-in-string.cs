@@ -12,7 +12,7 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            var length = trie.LongestMatchLength(s[i..]);
+            var length = trie.LongestMatchLength(s.AsSpan(i));
             boldEnd = Math.Max(boldEnd, i + length);
             ToggleBoldTagAtPosition(i);
             result.Append(s[i]);
