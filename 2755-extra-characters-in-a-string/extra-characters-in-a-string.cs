@@ -4,6 +4,7 @@ public class Solution
     {
         var trie = new TrieNode();
         var cache = new Dictionary<int, int>();
+        cache[s.Length] = 0;
 
         foreach (var word in dictionary)
             trie.Insert(word);
@@ -12,9 +13,6 @@ public class Solution
 
         int MinExtraChar(int index)
         {
-            if (index == s.Length)
-                return 0;
-
             if (cache.TryGetValue(index, out var result))
                 return result;
 
