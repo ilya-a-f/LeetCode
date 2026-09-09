@@ -6,13 +6,13 @@ public class Solution
         var dp = new int[n];
         var trie = new TrieNode();
         Array.Fill(dp, int.MaxValue);
+        var prev = 0;
 
         foreach (var word in dictionary)
             trie.Insert(word);
 
         for (var i = 0; i < n; i++)
         {
-            var prev = dp.ElementAtOrDefault(i - 1);
             dp[i] = Math.Min(dp[i], prev + 1);
 
             var node = trie;
@@ -25,6 +25,8 @@ public class Solution
                 if (node.IsWordEnd)
                     dp[j] = Math.Min(dp[j], prev);
             }
+
+            prev = dp[i];
         }
 
         return dp[^1];
