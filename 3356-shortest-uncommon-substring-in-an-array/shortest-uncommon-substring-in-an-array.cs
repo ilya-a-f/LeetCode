@@ -62,8 +62,8 @@ public class Solution
 
     CharSpan ShorterSmaller(CharSpan bestSoFar, CharSpan candidate) =>
         bestSoFar.Length == 0 ||
-        bestSoFar.Length > candidate.Length ||
-        bestSoFar.Length == candidate.Length &&
+        candidate.Length < bestSoFar.Length ||
+        candidate.Length == bestSoFar.Length &&
         candidate.CompareTo(bestSoFar, Ordinal) < 0 ? candidate : bestSoFar;
 }
 
