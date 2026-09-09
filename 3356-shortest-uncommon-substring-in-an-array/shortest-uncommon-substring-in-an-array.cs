@@ -40,10 +40,7 @@ public class Solution
             node = node.Children[nextLetter - 'a'];
 
             if (node.DistinctWordCount == 1)
-            {
-                answer = GetShorterSmaller(answer, suffix[..len]);
-                break;
-            }
+                return GetShorterSmaller(answer, suffix[..len]);
         }
 
         return answer;
