@@ -2,15 +2,11 @@ public class Solution
 {
     public long NumberOfSubstrings(string s)
     {
-        var dict = new Dictionary<char, int>();
+        var result = 1L * s.Length;
+        Span<int> freq = stackalloc int['z' - 'a' + 1];
 
         foreach (var c in s)
-            dict[c] = dict.GetValueOrDefault(c) + 1;
-
-        long result = s.Length;
-
-        foreach (var count in dict.Values)
-            result += 1L * count * (count - 1) / 2;
+            result += freq[c - 'a']++;
 
         return result;
     }
