@@ -36,8 +36,11 @@ public class Solution
 
             for (var i = 0; i < m; i++)
             for (var j = 0; j < n; j++)
-                count += matrix[i][j] >= val ? 1 : 0;
-            
+            {
+                if (matrix[i][j] >= val)
+                    count++;
+            }
+
             return count;
         }
 
