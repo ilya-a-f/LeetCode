@@ -5,7 +5,6 @@ public class Solution
         var max = 0;
         var m = matrix.Length;
         var n = matrix[0].Length;
-        var values = new List<int>();
 
         for (var i = 0; i < m; i++)
         for (var j = 0; j < n; j++)
@@ -14,11 +13,7 @@ public class Solution
             matrix[i][j] ^= Get(i, j - 1);
             matrix[i][j] ^= Get(i - 1, j - 1);
             max = Math.Max(matrix[i][j], max);
-            values.Add(matrix[i][j]);
         }
-
-        values.Sort();
-        //return values[values.Count - k];
 
         var left = 0;
         var right = max;
@@ -27,15 +22,24 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            var count = values.Count(val => val >= mid);
-
-            if (count < k)
+            if (CountGE(mid) < k)
                 right = mid - 1;
             else
                 left = mid + 1;
         }
 
         return right;
+
+        int CountGE(int val)
+        {
+            var count = 0;
+
+            for (var i = 0; i < m; i++)
+            for (var j = 0; j < n; j++)
+                count += matrix[i][j] >= val ? 1 : 0;
+            
+            return count;
+        }
 
         int Get(int row, int col) =>
             row >= 0 && row < m &&
