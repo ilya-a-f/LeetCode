@@ -18,25 +18,24 @@ public class Solution
         }
 
         values.Sort();
-        return values[values.Count - k];
-/*
+        //return values[values.Count - k];
+
         var left = 0;
         var right = max;
 
-        while (left < right)
+        while (left <= right)
         {
             var mid = left + (right - left) / 2;
 
-            var count = matrix.Sum(row => row.Count(val => val < mid));
+            var count = values.Count(val => val >= mid);
 
-            if (count >= k)
-                right = mid;
+            if (count < k)
+                right = mid - 1;
             else
                 left = mid + 1;
         }
 
-        return left;
-    */
+        return right;
 
         int Get(int row, int col) =>
             row >= 0 && row < m &&
