@@ -2,10 +2,9 @@ public class Solution
 {
     public long[] FindPrefixScore(int[] nums)
     {
-        var max = 0L;
-        var sum = 0L;
         var n = nums.Length;
         var ans = new long[n];
+        long max = 0L, sum = 0L;
 
         for (var i = 0; i < n; i++)
         {
