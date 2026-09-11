@@ -22,7 +22,7 @@ public class Solution
         {
             var mid = left + (right - left) / 2;
 
-            if (CountGE(mid) < k)
+            if (CountGreaterOrEqual(mid) < k)
                 right = mid - 1;
             else
                 left = mid + 1;
@@ -30,7 +30,7 @@ public class Solution
 
         return right;
 
-        int CountGE(int val)
+        int CountGreaterOrEqual(int val)
         {
             var count = 0;
 
