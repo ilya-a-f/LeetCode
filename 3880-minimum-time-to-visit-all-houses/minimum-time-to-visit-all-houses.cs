@@ -5,25 +5,20 @@ public class Solution
         var result = 0L;
         var current = 0;
         var n = forward.Length;
-        var forwardSums = new long[n + 1];
-        var backwardSums = new long[n + 1];
+        var prefixF = new long[n + 1];
+        var prefixB = new long[n + 1];
 
-        for (var i = 1; i < forwardSums.Length; i++)
+        for (var i = 1; i <= n; i++)
         {
-            var j = (i - 1); 
-            forwardSums[i] = forward[j] + forwardSums[i - 1];
-            backwardSums[i] = backward[j] + backwardSums[i - 1];
+            prefixF[i] = forward [i - 1] + prefixF[i - 1];
+            prefixB[i] = backward[i - 1] + prefixB[i - 1];
         }
-
-        //Console.WriteLine(string.Join(",", forwardSums));
-        //Console.WriteLine(string.Join(",", backwardSums));
-
 
         foreach (var next in queries)
         {
-            var op1 = MoveForward(current, next);
-            var op2 = MoveBackward(current, next);
-            result += Math.Min(op1, op2);
+            var timeF = MoveForward (current, next);
+            var timeB = MoveBackward(current, next);
+            result += Math.Min(timeF, timeB);
             current = next;
         }
 
@@ -32,17 +27,17 @@ public class Solution
         long MoveForward(int current, int next)
         {
             if (next > current)
-                return forwardSums[next] - forwardSums[current];
-            else           
-                return forwardSums[^1] - forwardSums[current] + forwardSums[next];
+                return prefixF[next] - prefixF[current];
+
+            return prefixF[^1] - prefixF[current] + prefixF[next];
         }
 
         long MoveBackward(int current, int next)
         {
             if (next < current)
-                return backwardSums[current + 1] - backwardSums[next + 1];
-            else
-                return backwardSums[current + 1] + backwardSums[^1] - backwardSums[next + 1];
+                return prefixB[current + 1] - prefixB[next + 1];
+
+            return prefixB[current + 1] + prefixB[^1] - prefixB[next + 1];
         }
     }
 }
