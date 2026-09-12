@@ -2,6 +2,7 @@ public class Solution
 {
     public long MinTotalTime(int[] forward, int[] backward, int[] queries)
     {
+        var curr = 0;
         var result = 0L;
         var n = forward.Length;
         var prefixF = new long[n + 1];
@@ -9,26 +10,24 @@ public class Solution
 
         for (var i = 1; i <= n; i++)
         {
-            prefixF[i] = forward [i - 1] + prefixF[i - 1];
-            prefixB[i] = backward[i - 1] + prefixB[i - 1];
+            prefixF[i] = prefixF[i - 1] + forward[i - 1];
+            prefixB[i] = prefixB[i - 1] + backward[i - 1];
         }
 
-        for (int prev = 0, i = 0; i < queries.Length; i++)
+        foreach (var next in queries)
         {
-            var timeF = MoveForward (prev, queries[i]);
-            var timeB = MoveBackward(prev, queries[i]);
+            var timeF = prefixF[next] - prefixF[curr];
+            var timeB = prefixB[curr + 1] - prefixB[next + 1];
+
+            if (next < curr)
+                timeF += prefixF[^1];
+            else
+                timeB += prefixB[^1];
+
             result += Math.Min(timeF, timeB);
-            prev = queries[i];
+            curr = next;
         }
 
         return result;
-
-        long MoveForward(int from, int to) =>
-            to > from ? prefixF[to] - prefixF[from] :
-            prefixF[^1] - prefixF[from] + prefixF[to];
-
-        long MoveBackward(int from, int to) =>
-            to < from ? prefixB[from + 1] - prefixB[to + 1] :
-            prefixB[from + 1] + prefixB[^1] - prefixB[to + 1];
     }
 }
