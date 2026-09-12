@@ -24,20 +24,12 @@ public class Solution
 
         return result;
 
-        long MoveForward(int current, int next)
-        {
-            if (next > current)
-                return prefixF[next] - prefixF[current];
+        long MoveForward(int current, int next) => next < current
+            ? prefixF[^1] - prefixF[current] + prefixF[next]
+            : prefixF[next] - prefixF[current];
 
-            return prefixF[^1] - prefixF[current] + prefixF[next];
-        }
-
-        long MoveBackward(int current, int next)
-        {
-            if (next < current)
-                return prefixB[current + 1] - prefixB[next + 1];
-
-            return prefixB[current + 1] + prefixB[^1] - prefixB[next + 1];
-        }
+        long MoveBackward(int current, int next) => next > current
+            ? prefixB[current + 1] + prefixB[^1] - prefixB[next + 1]
+            : prefixB[current + 1] - prefixB[next + 1];
     }
 }
