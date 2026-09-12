@@ -13,24 +13,22 @@ public class Solution
             prefixB[i] = backward[i - 1] + prefixB[i - 1];
         }
 
-        for (int curr = 0, i = 0; i < queries.Length; i++)
+        for (int prev = 0, i = 0; i < queries.Length; i++)
         {
-            var timeF = MoveForward (curr, queries[i]);
-            var timeB = MoveBackward(curr, queries[i]);
+            var timeF = MoveForward (prev, queries[i]);
+            var timeB = MoveBackward(prev, queries[i]);
             result += Math.Min(timeF, timeB);
-            curr = queries[i];
+            prev = queries[i];
         }
 
         return result;
 
-        long MoveForward(int curr, int next) =>
-            next > curr ?
-            prefixF[next] - prefixF[curr] :
-            prefixF[^1] - prefixF[curr] + prefixF[next];
+        long MoveForward(int from, int to) =>
+            to > from ? prefixF[to] - prefixF[from] :
+            prefixF[^1] - prefixF[from] + prefixF[to];
 
-        long MoveBackward(int curr, int next) =>
-            next < curr ?
-            prefixB[curr + 1] - prefixB[next + 1] :
-            prefixB[curr + 1] + prefixB[^1] - prefixB[next + 1];
+        long MoveBackward(int from, int to) =>
+            to < from ? prefixB[from + 1] - prefixB[to + 1] :
+            prefixB[from + 1] + prefixB[^1] - prefixB[to + 1];
     }
 }
