@@ -2,20 +2,15 @@ public class Solution
 {
     public long MaximumSumScore(int[] nums)
     {
-        var sum = 0L;
-
-        foreach (var num in nums)
-            sum += num;
-
         var maxScore = long.MinValue;
-        var (first, last) = (0L, sum);
+        var (first, last) = (0L, 0L);
 
-        foreach (var num in nums)
+        for (var i = 0; i < nums.Length; i++)
         {
-            first += num;
+            first += nums[i];
+            last += nums[nums.Length - i - 1];
             var score = Math.Max(first, last);
             maxScore = Math.Max(score, maxScore);
-            last -= num;
         }
 
         return maxScore;
