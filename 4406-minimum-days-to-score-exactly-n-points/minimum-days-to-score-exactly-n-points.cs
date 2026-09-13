@@ -2,7 +2,6 @@ public class Solution
 {
     public int MinDays(int n)
     {
-        var cache = new Dictionary<int, int>();
         var dp = new int[n + 1];
         Array.Fill(dp, int.MaxValue);
         dp[0] = -1;
