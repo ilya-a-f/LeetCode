@@ -6,27 +6,25 @@ public class Solution
 
         foreach (var light in lights)
         {
-            var from = light[0] - light[1];
-            var to = light[0] + light[1];
-            positions[from] = positions.GetValueOrDefault(from) + 1;
-            positions[to + 1] = positions.GetValueOrDefault(to + 1) - 1;
+            var beg = light[0] - light[1];
+            var end = light[0] + light[1] + 1;
+            positions[beg] = positions.GetValueOrDefault(beg) + 1;
+            positions[end] = positions.GetValueOrDefault(end) - 1;
         }
 
-        var resultPosition = 0;
-        var resultBrightness = int.MinValue;
-        var currentBrightness = 0;
+        var (resPos, resBright, curBright) = (0, 0, 0);
 
-        foreach (var (position, delta) in positions)
+        foreach (var (curPos, deltaBright) in positions)
         {
-            currentBrightness += delta;
+            curBright += deltaBright;
 
-            if (resultBrightness < currentBrightness)
+            if (resBright < curBright)
             {
-                resultBrightness = currentBrightness;
-                resultPosition = position;
+                resBright = curBright;
+                resPos = curPos;
             }
         }
 
-        return resultPosition;
+        return resPos;
     }
 }
