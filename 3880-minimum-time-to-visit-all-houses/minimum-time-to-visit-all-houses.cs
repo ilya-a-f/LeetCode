@@ -7,8 +7,8 @@ public class Solution
         var result = 0L;
         var curr = StartHouse;
         var n = forward.Length;
-        Span<long> prefixF = stackalloc long[n + 1];
-        Span<long> prefixB = stackalloc long[n + 1];
+        var prefixF = new long[n + 1];
+        var prefixB = new long[n + 1];
 
         for (var i = 1; i <= n; i++)
         {
