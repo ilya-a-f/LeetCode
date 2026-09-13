@@ -1,10 +1,13 @@
 public class Solution
 {
-    static readonly List<int> odds = [];
-    static readonly List<int> even = [];
+    static readonly int[] odds;
+    static readonly int[] even;
 
     static Solution()
     {
+        var oddsList = new List<int>();
+        var evenList = new List<int>();
+
         for (var i = 0; i <= 9_999; i++)
         {
             MakePalindrome(i, i);
@@ -13,8 +16,8 @@ public class Solution
                 MakePalindrome(i * 10 + j, i);
         }
 
-        odds.Sort();
-        even.Sort();
+        odds = oddsList.Order().ToArray();
+        even = evenList.Order().ToArray();
 
         void MakePalindrome(int palindrome, int num)
         {
@@ -22,10 +25,10 @@ public class Solution
                 palindrome = palindrome * 10 + num % 10;
 
             if (int.IsEvenInteger(palindrome))
-                even.Add(palindrome);
+                evenList.Add(palindrome);
 
             if (int.IsOddInteger(palindrome))
-                odds.Add(palindrome);
+                oddsList.Add(palindrome);
         }
     }
 
@@ -49,7 +52,7 @@ public class Solution
         var upperBound = Math.Abs(index + 1);
 
         var op1 = (num - list[upperBound - 1]) / 2;
-        if (upperBound == list.Count)
+        if (upperBound == list.Length)
             return op1;
 
         var op2 = (list[upperBound] - num) / 2;
