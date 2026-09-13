@@ -36,15 +36,18 @@ public class Solution
 
     public static long GetAnswer(int num)
     {
-        var arr = num % 2 == 0 ? even : odds;
-        var index = Array.BinarySearch(arr, num);
+        var list = num % 2 == 0 ? even : odds;
+        var index = list.BinarySearch(num);
+        if (index > 0)
+            return 0;
+
         var upperBound = Math.Abs(index + 1);
 
-        var op1 = (num - arr[upperBound - 1]) / 2;
-        if (upperBound == arr.Length)
+        var op1 = (num - list[upperBound - 1]) / 2;
+        if (upperBound == list.Length)
             return op1;
 
-        var op2 = (arr[upperBound] - num) / 2;
+        var op2 = (list[upperBound] - num) / 2;
         return Math.Min(op1, op2);
     }
 }
