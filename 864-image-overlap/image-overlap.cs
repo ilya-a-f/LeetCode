@@ -5,8 +5,8 @@ public class Solution
         var result = 0;
         var n = img1.Length;
 
-        for (var dr = -n - 1; dr <= n; dr++)
-        for (var dc = -n - 1; dc <= n; dc++)
+        for (var dr = -n; dr < n; dr++)
+        for (var dc = -n; dc < n; dc++)
         {
             var current = 0;
 
