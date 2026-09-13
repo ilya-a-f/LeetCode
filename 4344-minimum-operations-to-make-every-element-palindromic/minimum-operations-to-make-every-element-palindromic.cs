@@ -1,50 +1,114 @@
-public class Solution
-{
-    static readonly List<int> odds = [];
-    static readonly List<int> even = [];
+public class Solution {
+
+    private static readonly int[] evenPalindromes;
+    private static readonly int[] oddPalindromes;
 
     static Solution()
     {
-        for (var i = 0; i <= 9_999; i++)
-        {
-            MakePalindrome(i, i);
+        List<int> even = new List<int>();
+        List<int> odd = new List<int>();
 
-            for (var j = 0; j <= 9; j++)
-                MakePalindrome(i * 10 + j, i);
+        // Generate all palindromes within int range.
+        for (int prefix = 1; prefix <= 99999; prefix++)
+        {
+            // Odd length palindrome
+            long p1 = MakePalindrome(prefix, true);
+
+            if (p1 <= int.MaxValue)
+            {
+                if ((p1 & 1) == 0)
+                    even.Add((int)p1);
+                else
+                    odd.Add((int)p1);
+            }
+
+            // Even length palindrome
+            long p2 = MakePalindrome(prefix, false);
+
+            if (p2 <= int.MaxValue)
+            {
+                if ((p2 & 1) == 0)
+                    even.Add((int)p2);
+                else
+                    odd.Add((int)p2);
+            }
         }
 
-        odds.Sort();
         even.Sort();
+        odd.Sort();
 
-        void MakePalindrome(int palindrome, int num)
-        {
-            for (; num > 0; num /= 10)
-                palindrome = palindrome * 10 + num % 10;
-
-            if (int.IsEvenInteger(palindrome))
-                even.Add(palindrome);
-
-            if (int.IsOddInteger(palindrome))
-                odds.Add(palindrome);
-        }
+        evenPalindromes = even.ToArray();
+        oddPalindromes = odd.ToArray();
     }
 
-    public long MinOperations(int[] nums) => nums.Sum(GetAnswer);
-
-    public static long GetAnswer(int num)
+    public long MinOperations(int[] nums)
     {
-        var list = num % 2 == 0 ? even : odds;
-        var index = list.BinarySearch(num);
-        if (index > 0)
-            return 0;
+        long answer = 0;
 
-        var upperBound = Math.Abs(index + 1);
+        foreach (int num in nums)
+        {
+            int[] arr = (num & 1) == 0
+                ? evenPalindromes
+                : oddPalindromes;
 
-        var op1 = (num - list[upperBound - 1]) / 2;
-        if (upperBound == list.Count)
-            return op1;
+            int pos = LowerBound(arr, num);
 
-        var op2 = (list[upperBound] - num) / 2;
-        return Math.Min(op1, op2);
+            long minDiff = long.MaxValue;
+
+            if (pos < arr.Length)
+            {
+                minDiff = Math.Min(
+                    minDiff,
+                    (long)arr[pos] - num
+                );
+            }
+
+            if (pos > 0)
+            {
+                minDiff = Math.Min(
+                    minDiff,
+                    (long)num - arr[pos - 1]
+                );
+            }
+
+            answer += minDiff / 2;
+        }
+
+        return answer;
+    }
+
+    private static long MakePalindrome(int prefix, bool oddLength)
+    {
+        long result = prefix;
+
+        int x = oddLength
+            ? prefix / 10
+            : prefix;
+
+        while (x > 0)
+        {
+            result = result * 10 + (x % 10);
+            x /= 10;
+        }
+
+        return result;
+    }
+
+    private int LowerBound(int[] arr, int target)
+    {
+        int left = 0;
+        int right = arr.Length;
+
+        while (left < right)
+        {
+            int mid = left + (right - left) / 2;
+
+            if (arr[mid] < target)
+                left = mid + 1;
+            else
+                right = mid;
+        }
+
+        return left;
     }
 }
