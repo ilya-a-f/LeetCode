@@ -13,8 +13,6 @@ public class Solution
             prefixB[i] = prefixB[i - 1] + backward[i % n];
         }
 
-        Console.WriteLine(string.Join(",", prefixB));
-
         foreach (var (curr, next) in queries.Prepend(0).Zip(queries))
         {
             var timeF = prefixF[next] - prefixF[curr];
