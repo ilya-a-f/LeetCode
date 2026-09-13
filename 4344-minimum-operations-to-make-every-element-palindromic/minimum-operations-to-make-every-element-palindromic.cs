@@ -35,6 +35,9 @@ public class Solution
     {
         var list = num % 2 == 0 ? even : odds;
         var index = list.BinarySearch(num);
+        if (index > 0)
+            return 0;
+
         var upperBound = Math.Abs(index + 1);
 
         var op1 = (num - list[upperBound - 1]) / 2;
