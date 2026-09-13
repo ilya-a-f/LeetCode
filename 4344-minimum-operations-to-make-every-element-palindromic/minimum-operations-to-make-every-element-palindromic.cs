@@ -32,15 +32,7 @@ public class Solution
         }
     }
 
-    public long MinOperations(int[] nums)
-    {
-        var result = 0L;
-
-        foreach (var num in nums)
-            result += GetAnswer(num);
-
-        return result;
-    }
+    public long MinOperations(int[] nums) => nums.Sum(GetAnswer);
 
     public static long GetAnswer(int num)
     {
