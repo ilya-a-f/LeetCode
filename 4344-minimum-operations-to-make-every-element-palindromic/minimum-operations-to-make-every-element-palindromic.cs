@@ -1,7 +1,7 @@
 public class Solution
 {
-    static readonly List<int> odds = new List<int>();
-    static readonly List<int> even = new List<int>();
+    static readonly List<int> odds = [];
+    static readonly List<int> even = [];
 
     static Solution()
     {
@@ -23,45 +23,25 @@ public class Solution
 
             if (int.IsEvenInteger(palindrome))
                 even.Add(palindrome);
-            else
+
+            if (int.IsOddInteger(palindrome))
                 odds.Add(palindrome);
         }
     }
 
-    public long MinOperations(int[] nums)
-    {
-        var result = 0L;
+    public long MinOperations(int[] nums) => nums.Sum(GetAnswer);
 
-        foreach (var num in nums)
-        {
-            var ans = GetAnswer(num, out var t1, out var t2);
-            //Console.WriteLine($"num={num} t1={t1} t2={t2} ans={ans}");
-            result += ans;
-        }
-
-        return result;
-    }
-    
-    long GetAnswer(int num, out int t1, out int t2)
+    public static long GetAnswer(int num)
     {
-        var list = int.IsEvenInteger(num) ? even : odds;
+        var list = num % 2 == 0 ? even : odds;
         var index = list.BinarySearch(num);
         var upperBound = Math.Abs(index + 1);
-        var (op1, op2) = (int.MaxValue, int.MaxValue);
-        (t1, t2) = (int.MaxValue, int.MaxValue);
 
-        if (upperBound < list.Count)
-        {
-            t2 = list[upperBound];
-            op1 = (t2 - num) / 2;
-        }
-            
-        if (upperBound > 0)
-        {
-            t1 = list[upperBound - 1];
-            op2 = (num - t1) / 2;
-        }
+        var op1 = (num - list[upperBound - 1]) / 2;
+        if (upperBound == list.Count)
+            return op1;
 
+        var op2 = (list[upperBound] - num) / 2;
         return Math.Min(op1, op2);
     }
 }
