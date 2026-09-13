@@ -11,10 +11,10 @@ public class Solution
         {
             var arr = num % 2 == 0 ? evens : odds;
             var index = arr.BinarySearch(num);
-            var upperBound = Math.Abs(index + 1);
+            var upperBound = Math.Max(index, ~index);
 
-            var diff1 = arr[upperBound] - num;
-            var diff2 = num - arr[upperBound - 1];
+            var diff1 = num - arr[upperBound - 1];
+            var diff2 = arr[upperBound] - num;
             result += Math.Min(diff1, diff2) / 2;
         }
 
@@ -23,8 +23,8 @@ public class Solution
 
     static Solution()
     {
-        var oddsList  = new List<int>() { int.MinValue, int.MaxValue };
-        var evensList = new List<int>() { int.MinValue, int.MaxValue };
+        var oddsList  = new List<int>() { 0, int.MaxValue };
+        var evensList = new List<int>() { 0, int.MaxValue };
 
         for (var i = 0; i <= 9_999; i++)
         {
