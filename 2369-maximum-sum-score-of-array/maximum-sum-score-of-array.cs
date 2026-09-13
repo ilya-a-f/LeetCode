@@ -8,13 +8,14 @@ public class Solution
             sum += num;
 
         var maxScore = long.MinValue;
-        var curSum = 0L;
+        var (first, last) = (0L, sum);
 
         foreach (var num in nums)
         {
-            curSum += num;
-            var score = Math.Max(curSum, sum - curSum + num);
+            first += num;
+            var score = Math.Max(first, last);
             maxScore = Math.Max(score, maxScore);
+            last -= num;
         }
 
         return maxScore;
