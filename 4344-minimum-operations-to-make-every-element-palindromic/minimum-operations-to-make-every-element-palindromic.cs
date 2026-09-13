@@ -47,10 +47,10 @@ public class Solution
 
         void AddPalindrome(int palindrome)
         {
-            if (palindrome != 0 && int.IsOddInteger(palindrome))
+            if (palindrome > 0 && int.IsOddInteger(palindrome))
                 oddsList.Add(palindrome);
 
-            if (palindrome != 0 && int.IsEvenInteger(palindrome))
+            if (palindrome > 0 && int.IsEvenInteger(palindrome))
                 evensList.Add(palindrome);
         }
     }
