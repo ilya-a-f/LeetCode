@@ -1,7 +1,7 @@
 public class Solution
 {
-    static readonly int[] odds;
-    static readonly int[] evens;
+    static readonly List<int> odds;
+    static readonly List<int> evens;
 
     public long MinOperations(int[] nums)
     {
@@ -34,8 +34,8 @@ public class Solution
                 MakeAndAddPalindrome(i * 10 + j, i);
         }
 
-        odds = oddsList.Order().ToArray();
-        evens = evensList.Order().ToArray();
+        odds = oddsList.Order().ToList();
+        evens = evensList.Order().ToList();
 
         void MakeAndAddPalindrome(int palindrome, int rev)
         {
