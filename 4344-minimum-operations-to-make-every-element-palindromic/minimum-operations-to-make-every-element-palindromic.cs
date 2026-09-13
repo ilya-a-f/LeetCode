@@ -28,20 +28,26 @@ public class Solution
 
         for (var i = 0; i <= 9_999; i++)
         {
-            MakeAndAddPalindrome(i, i);
+            var rev = 0;
+            var rank = 1;
+
+            for (var tmp = i; tmp > 0; tmp /= 10)
+            {
+                rank = rank * 10;
+                rev = rev * 10 + tmp % 10;
+            }
+
+            AddPalindrome(i * rank + rev);
 
             for (var j = 0; j <= 9; j++)
-                MakeAndAddPalindrome(i * 10 + j, i);
+                AddPalindrome((i * 10 + j) * rank + rev);
         }
 
         odds = oddsList.Order().ToArray();
         evens = evensList.Order().ToArray();
 
-        void MakeAndAddPalindrome(int palindrome, int rev)
+        void AddPalindrome(int palindrome)
         {
-            for (; rev > 0; rev /= 10)
-                palindrome = palindrome * 10 + rev % 10;
-
             if (palindrome != 0 && int.IsOddInteger(palindrome))
                 oddsList.Add(palindrome);
 
