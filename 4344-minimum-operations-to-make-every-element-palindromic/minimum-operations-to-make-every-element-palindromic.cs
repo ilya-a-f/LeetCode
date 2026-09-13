@@ -7,34 +7,24 @@ public class Solution
     {
         for (var i = 0; i <= 9_999; i++)
         {
-            var digits = (int)Math.Log10(i) + 1;
-            var reverse1 = i;
-
-            for (var tmp = i; tmp > 0; tmp /= 10)
-                reverse1 = reverse1 * 10 + tmp % 10;
-            
-            Add(reverse1);
+            MakePalindrome(i, i);
 
             for (var j = 0; j <= 9; j++)
-            {
-                var reverse2 = i * 10 + j;
-
-                for (var tmp = i; tmp > 0; tmp /= 10)
-                    reverse2 = reverse2 * 10 + tmp % 10;
-            
-                Add(reverse2);
-            }            
+                MakePalindrome(i * 10 + j, i);
         }
 
         odds.Sort();
         even.Sort();
 
-        void Add(int num)
+        void MakePalindrome(int palindrome, int num)
         {
-            if (int.IsEvenInteger(num))
-                even.Add(num);
+            for (; num > 0; num /= 10)
+                palindrome = palindrome * 10 + num % 10;
+
+            if (int.IsEvenInteger(palindrome))
+                even.Add(palindrome);
             else
-                odds.Add(num);
+                odds.Add(palindrome);
         }
     }
 
