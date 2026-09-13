@@ -24,10 +24,10 @@ public class Solution
             for (; num > 0; num /= 10)
                 palindrome = palindrome * 10 + num % 10;
 
-            if (int.IsEvenInteger(palindrome))
+            if (palindrome != 0 && int.IsEvenInteger(palindrome))
                 evenList.Add(palindrome);
 
-            if (int.IsOddInteger(palindrome))
+            if (palindrome != 0 && int.IsOddInteger(palindrome))
                 oddsList.Add(palindrome);
         }
     }
@@ -40,11 +40,11 @@ public class Solution
         var index = arr.BinarySearch(num);
         var upperBound = Math.Abs(index + 1);
 
-        var op1 = (num - arr[upperBound - 1]) / 2;
+        var diff1 = num - arr[upperBound - 1];
         if (upperBound == arr.Length)
-            return op1;
+            return diff1 / 2;
 
-        var op2 = (arr[upperBound] - num) / 2;
-        return Math.Min(op1, op2);
+        var diff2 = arr[upperBound] - num;
+        return Math.Min(diff1, diff2) / 2;
     }
 }
