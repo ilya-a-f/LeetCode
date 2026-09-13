@@ -28,13 +28,12 @@ public class Solution
 
         for (var i = 0; i <= 9_999; i++)
         {
-            var rev = 0;
-            var rank = 1;
+            int rank = 1, rev = 0;
 
             for (var tmp = i; tmp > 0; tmp /= 10)
             {
-                rank = rank * 10;
                 rev = rev * 10 + tmp % 10;
+                rank = rank * 10;
             }
 
             AddPalindrome(i * rank + rev);
