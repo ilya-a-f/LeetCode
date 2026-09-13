@@ -12,7 +12,7 @@ public class Solution
             var day = dp[score] + 1;
             var streak = 0;
 
-            for (var index = 1; score + streak < dp.Length; index++)
+            for (var index = 1;; index++)
             {
                 streak += index;
                 var nextScore = score + streak;
