@@ -37,7 +37,7 @@ public class Solution
     public static long GetAnswer(int num)
     {
         var arr = num % 2 == 0 ? even : odds;
-        var index = arr.BinarySearch(num);
+        var index = Array.BinarySearch(arr, num);
         var upperBound = Math.Abs(index + 1);
 
         var op1 = (num - arr[upperBound - 1]) / 2;
