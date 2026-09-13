@@ -17,12 +17,10 @@ public class Solution
         foreach (var next in queries)
         {
             var timeF = prefixF[next] - prefixF[curr];
-            var timeB = prefixB[curr + 1] - prefixB[next + 1];
+            timeF = (timeF + prefixF[^1]) % prefixF[^1];
 
-            if (next < curr)
-                timeF += prefixF[^1];
-            else
-                timeB += prefixB[^1];
+            var timeB = prefixB[curr + 1] - prefixB[next + 1];
+            timeB = (timeB + prefixB[^1]) % prefixB[^1];
 
             result += Math.Min(timeF, timeB);
             curr = next;
