@@ -9,8 +9,8 @@ public class Solution
 
         for (var score = 0; score <= n; score++)
         {
-            var day = dp[score] + 1;
             var streak = 0;
+            var day = dp[score] + 1;
 
             for (var index = 1;; index++)
             {
