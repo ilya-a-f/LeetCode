@@ -1,12 +1,10 @@
 public class Solution
 {
-    const int StartHouse = 0;
-
     public long MinTotalTime(int[] forward, int[] backward, int[] queries)
     {
         var result = 0L;
-        var curr = StartHouse;
         var n = forward.Length;
+        var curr = 0; // start house
         var prefixF = new long[n + 1];
         var prefixB = new long[n + 1];
 
@@ -18,9 +16,11 @@ public class Solution
 
         foreach (var next in queries)
         {
+            // time may be negative here
             var timeF = prefixF[next] - prefixF[curr];
             var timeB = prefixB[curr] - prefixB[next];
 
+            // fix possible negative time
             timeF = (timeF + prefixF[^1]) % prefixF[^1];
             timeB = (timeB + prefixB[^1]) % prefixB[^1];
 
