@@ -8,12 +8,11 @@ public class Solution
 
         for (var score = 0; score <= n; score++)
         {
-            var streak = 0;
             var day = dp[score] + 1;
 
             for (var index = 1;; index++)
             {
-                streak += index;
+                var streak = index * (index + 1) / 2;
                 var nextScore = score + streak;
                 var nextDay = day + index;
 
