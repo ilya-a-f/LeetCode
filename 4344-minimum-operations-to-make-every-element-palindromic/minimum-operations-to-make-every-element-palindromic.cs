@@ -39,7 +39,7 @@ public class Solution
             AddPalindrome(i * rank + rev);
 
             for (var j = 0; j <= 9; j++)
-                AddPalindrome(i * 10 * rank + j * rank + rev);
+                AddPalindrome((i * 10 + j) * rank + rev);
         }
 
         odds = oddsList.Order().ToArray();
