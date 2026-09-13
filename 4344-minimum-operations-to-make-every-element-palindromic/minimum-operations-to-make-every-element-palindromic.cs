@@ -1,50 +1,52 @@
 public class Solution
 {
     static readonly int[] odds;
-    static readonly int[] even;
+    static readonly int[] evens;
+
+    public long MinOperations(int[] nums)
+    {
+        var result = 0L;
+
+        foreach (var num in nums)
+        {
+            var arr = num % 2 == 0 ? evens : odds;
+            var index = arr.BinarySearch(num);
+            var upperBound = Math.Abs(index + 1);
+
+            var diff1 = arr[upperBound] - num;
+            var diff2 = num - arr[upperBound - 1];
+            result += Math.Min(diff1, diff2) / 2;
+        }
+
+        return result;
+    }
 
     static Solution()
     {
-        var oddsList = new List<int>();
-        var evenList = new List<int>();
+        var oddsList = new List<int>() { int.MaxValue };
+        var evensList = new List<int>() { int.MaxValue };
 
         for (var i = 0; i <= 9_999; i++)
         {
-            MakePalindrome(i, i);
+            MakeAndAddPalindrome(i, i);
 
             for (var j = 0; j <= 9; j++)
-                MakePalindrome(i * 10 + j, i);
+                MakeAndAddPalindrome(i * 10 + j, i);
         }
 
         odds = oddsList.Order().ToArray();
-        even = evenList.Order().ToArray();
+        evens = evensList.Order().ToArray();
 
-        void MakePalindrome(int palindrome, int num)
+        void MakeAndAddPalindrome(int palindrome, int rev)
         {
-            for (; num > 0; num /= 10)
-                palindrome = palindrome * 10 + num % 10;
-
-            if (palindrome != 0 && int.IsEvenInteger(palindrome))
-                evenList.Add(palindrome);
+            for (; rev > 0; rev /= 10)
+                palindrome = palindrome * 10 + rev % 10;
 
             if (palindrome != 0 && int.IsOddInteger(palindrome))
                 oddsList.Add(palindrome);
+
+            if (palindrome != 0 && int.IsEvenInteger(palindrome))
+                evensList.Add(palindrome);
         }
-    }
-
-    public long MinOperations(int[] nums) => nums.Sum(GetAnswer);
-
-    public static long GetAnswer(int num)
-    {
-        var arr = num % 2 == 0 ? even : odds;
-        var index = arr.BinarySearch(num);
-        var upperBound = Math.Abs(index + 1);
-
-        var diff1 = num - arr[upperBound - 1];
-        if (upperBound == arr.Length)
-            return diff1 / 2;
-
-        var diff2 = arr[upperBound] - num;
-        return Math.Min(diff1, diff2) / 2;
     }
 }
