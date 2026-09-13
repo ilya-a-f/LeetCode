@@ -9,17 +9,12 @@ public class Solution
         foreach (var num in nums)
         {
             while (stack.TryPeek(out var peek) && peek > num)
-            {
-                var pop = stack.Pop();
-                dict.Remove(pop);
-            }
-
-            var equals = dict.GetValueOrDefault(num);
-            result += stack.Count - equals;
+                dict.Remove(stack.Pop());
 
             dict.TryAdd(num, 0);
+            result += stack.Count - dict[num];
             stack.Push(num);
-            dict[num] += 1;
+            dict[num]++;
         }
 
         return result;
