@@ -11,11 +11,8 @@ public class Solution
         for (var i = 1; i <= n; i++)
         {
             prefixF[i] = prefixF[i - 1] + forward[i - 1];
-            //prefixB[i] = prefixB[i - 1] + backward[i - 1];
-
-            prefixB[i] = prefixB[i - 1] + (i < n ? backward[i] : backward[0]);
+            prefixB[i] = prefixB[i - 1] + backward[i % n];
         }
-
 
         foreach (var next in queries)
         {
