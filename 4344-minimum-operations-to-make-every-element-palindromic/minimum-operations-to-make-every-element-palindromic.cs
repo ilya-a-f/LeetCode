@@ -23,8 +23,8 @@ public class Solution
 
     static Solution()
     {
-        var oddsList  = new List<int>() { 0, int.MaxValue };
-        var evensList = new List<int>() { 0, int.MaxValue };
+        var oddsList  = new List<int>() { int.MinValue, int.MaxValue };
+        var evensList = new List<int>() { int.MinValue, int.MaxValue };
 
         for (var i = 0; i <= 9_999; i++)
         {
