@@ -11,12 +11,15 @@ public class Solution
         for (var i = 1; i <= n; i++)
         {
             prefixF[i] = prefixF[i - 1] + forward[i - 1];
-            prefixB[i] = prefixB[i - 1] + backward[i - 1];
+            //prefixB[i] = prefixB[i - 1] + backward[i - 1];
+
+            prefixB[i] = prefixB[i - 1] + (i < n ? backward[i] : backward[0]);
         }
+
 
         foreach (var next in queries)
         {
-            var timeB = prefixB[curr + 1] - prefixB[next + 1];
+            var timeB = prefixB[curr] - prefixB[next];
             var timeF = prefixF[next] - prefixF[curr];
 
             timeB = (timeB + prefixB[^1]) % prefixB[^1];
