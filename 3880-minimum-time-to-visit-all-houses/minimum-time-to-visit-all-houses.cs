@@ -21,8 +21,8 @@ public class Solution
             var timeB = prefixB[curr] - prefixB[next];
 
             // fix possible negative time
-            timeF = timeF < 0 ? timeF + prefixF[^1] : timeF;
-            timeB = timeB < 0 ? timeB + prefixB[^1] : timeB;
+            timeF += timeF < 0 ? prefixF[^1] : 0;
+            timeB += timeB < 0 ? prefixB[^1] : 0;
 
             result += Math.Min(timeF, timeB);
             curr = next;
