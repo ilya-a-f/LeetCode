@@ -5,10 +5,7 @@ public class Solution
 
     static Solution()
     {
-        for (var i = 1; i <= 9; i++)
-            Add(i);
-
-        for (var i = 1; i <= 9_999; i++)
+        for (var i = 0; i <= 9_999; i++)
         {
             var digits = (int)Math.Log10(i) + 1;
             var reverse1 = i;
