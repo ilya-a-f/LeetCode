@@ -2,32 +2,17 @@ public class Solution
 {
     public int[][] CyclicShift(int n, int[][] grid, int[] rowShift, int[] colShift)
     {
-        RotateRows(rowShift);
-        TransposeMatrix();
-        RotateRows(colShift);
-        TransposeMatrix();
-        return grid;
+        var result = new int[n][];
 
-        void RotateRows(int[] shifts)
+        for (var i = 0; i < n; i++)
+        for (var j = 0; j < n; j++)
         {
-            for (var i = 0; i < n; i++)
-            {
-                var p = shifts[i] % n;
-                Array.Reverse(grid[i]);
-                Array.Reverse(grid[i], 0, n - p);
-                Array.Reverse(grid[i], n - p, p);
-            }
+            result[i] ??= new int[n];
+            var r = (i + colShift[j]) % n;
+            var c = (j + rowShift[r]) % n;
+            result[i][j] = grid[r][c];
         }
 
-        void TransposeMatrix()
-        {
-            for (var i = 0; i < n - 1; i++)
-            for (var j = i + 1; j < n; j++)
-            {
-                ref var a = ref grid[i][j];
-                ref var b = ref grid[j][i];
-                (a, b) = (b, a);
-            }
-        }
+        return result;
     }
 }
