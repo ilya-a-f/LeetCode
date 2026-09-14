@@ -2,7 +2,7 @@ public class Solution
 {
     public string LongestPalindrome(string s)
     {
-        var result = ReadOnlySpan<char>.Empty;
+        ReadOnlySpan<char> result = default;
 
         for (var i = 0; i < s.Length; i++)
         {
@@ -19,9 +19,9 @@ public class Solution
 
         ReadOnlySpan<char> LongestPalindromeAt(int beg, int end)
         {
-            if (beg < 0   || beg >= s.Length ||
-                end < 0   || end >= s.Length ||
-                beg > end || s[beg] != s[end])
+            if (beg < 0 || beg >= s.Length ||
+                end < 0 || end >= s.Length ||
+                s[beg] != s[end])
                 return default;
 
             while (beg - 1 >= 0
