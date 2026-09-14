@@ -27,9 +27,9 @@ public class Solution
             for (var i = 0; i < n; i++)
             for (var j = i; j < n; j++)
             {
-                var tmp = grid[i][j];
-                grid[i][j] = grid[j][i];
-                grid[j][i] = tmp;
+                ref var a = ref grid[i][j];
+                ref var b = ref grid[j][i];
+                (a, b) = (b, a);
             }
         }
     }
