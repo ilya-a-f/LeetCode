@@ -9,7 +9,7 @@ public class Solution
             var palOdd = LongestPalindromeFrom(i, i);
             if (result.Length < palOdd.Length)
                 result = palOdd;
-            
+
             var palEven = LongestPalindromeFrom(i, i + 1);
             if (result.Length < palEven.Length)
                 result = palEven;
