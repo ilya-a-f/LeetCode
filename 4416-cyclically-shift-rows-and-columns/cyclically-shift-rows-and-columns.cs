@@ -7,9 +7,10 @@ public class Solution
         for (var i = 0; i < n; i++)
         for (var j = 0; j < n; j++)
         {
-            result[i] ??= new int[n];
             var r = (i + colShift[j]) % n;
             var c = (j + rowShift[r]) % n;
+
+            result[i]  ??= new int[n];
             result[i][j] = grid[r][c];
         }
 
