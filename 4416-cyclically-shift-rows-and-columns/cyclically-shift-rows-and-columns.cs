@@ -12,7 +12,7 @@ public class Solution
         {
             for (var i = 0; i < n; i++)
             {
-                var p = shifts[i];
+                var p = shifts[i] % n;
                 grid[i].AsSpan(..p).Reverse();
                 grid[i].AsSpan(p..).Reverse();
                 grid[i].AsSpan(   ).Reverse();
