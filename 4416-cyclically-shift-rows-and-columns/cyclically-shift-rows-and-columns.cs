@@ -13,9 +13,9 @@ public class Solution
             for (var i = 0; i < n; i++)
             {
                 var p = shifts[i] % n;
-                Array.Reverse(grid[i], 0, p);
-                Array.Reverse(grid[i], p, n - p);
-                Array.Reverse(grid[i], 0, n);
+                Array.Reverse(grid[i]);
+                Array.Reverse(grid[i], 0, n - p);
+                Array.Reverse(grid[i], n - p, p);
             }
         }
 
