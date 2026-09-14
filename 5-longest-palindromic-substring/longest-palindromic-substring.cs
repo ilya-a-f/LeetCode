@@ -6,18 +6,18 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            var palOdd = LongestPalindromeAt(i, i);
+            var palOdd = LongestPalindromeFrom(i, i);
             if (result.Length < palOdd.Length)
                 result = palOdd;
             
-            var palEven = LongestPalindromeAt(i, i + 1);
+            var palEven = LongestPalindromeFrom(i, i + 1);
             if (result.Length < palEven.Length)
                 result = palEven;
         }
 
         return new string(result);
 
-        ReadOnlySpan<char> LongestPalindromeAt(int beg, int end)
+        ReadOnlySpan<char> LongestPalindromeFrom(int beg, int end)
         {
             if (beg < 0 || beg >= s.Length ||
                 end < 0 || end >= s.Length ||
