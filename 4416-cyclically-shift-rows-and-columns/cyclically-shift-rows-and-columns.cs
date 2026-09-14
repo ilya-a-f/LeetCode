@@ -24,8 +24,8 @@ public class Solution
 
         void Transpose()
         {
-            for (var i = 0; i < n; i++)
-            for (var j = i; j < n; j++)
+            for (var i = 0; i < n - 1; i++)
+            for (var j = i + 1; j < n; j++)
             {
                 ref var a = ref grid[i][j];
                 ref var b = ref grid[j][i];
