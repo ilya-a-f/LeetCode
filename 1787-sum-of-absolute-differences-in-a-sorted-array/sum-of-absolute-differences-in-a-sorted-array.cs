@@ -2,10 +2,9 @@ public class Solution
 {
     public int[] GetSumAbsoluteDifferences(int[] nums)
     {
-        var sumL = 0;
-        var sumR = 0;
         var n = nums.Length;
         var result = new int[n];
+        var (sumL, sumR) = (0, 0);
 
         for (var i = 0; i < n; i++)
         {
