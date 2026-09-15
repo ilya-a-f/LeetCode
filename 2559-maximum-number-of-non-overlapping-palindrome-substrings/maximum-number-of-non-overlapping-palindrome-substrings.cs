@@ -2,32 +2,32 @@ public class Solution
 {
     public int MaxPalindromes(string s, int k)
     {
-        var n = s.Length;
-        var dp = new int[n + 1];
-        var oddLen = k % 2 != 0 ? k : k + 1;
-        var evnLen = k % 2 == 0 ? k : k + 1;
+        var result = 0;
 
-        for (var i = 0; i < n; i++)
+        for (var index = 0; index < s.Length; index++)
         {
-            dp[i + 1] = Math.Max(dp[i + 1], dp[i]);
-
-            if (IsPalindrome(i, i + oddLen))
-                dp[i + oddLen] = Math.Max(dp[i + oddLen], dp[i] + 1);
-
-            if (IsPalindrome(i, i + evnLen))
-                dp[i + evnLen] = Math.Max(dp[i + evnLen], dp[i] + 1);
+            if (IsPalindrome(index, index + k - 1))
+            {
+                index += k - 1;
+                result += 1;
+            }
+            else if (IsPalindrome(index, index + k))
+            {
+                index += k;
+                result += 1;
+            }
         }
 
-        return dp[n];
+        return result;
 
         bool IsPalindrome(int start, int end)
         {
-            if (end > s.Length)
+            if (end >= s.Length)
                 return false;
 
             for (; start < end; start++, end--)
             {
-                if (s[start] != s[end - 1])
+                if (s[start] != s[end])
                     return false;
             }
 
