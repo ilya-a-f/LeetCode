@@ -4,14 +4,18 @@ public class Solution
     {
         var n = s.Length;
         var dp = new int[n + 1];
+        var oddLen = k % 2 != 0 ? k : k + 1;
+        var evnLen = k % 2 == 0 ? k : k + 1;
 
         for (var i = 0; i < n; i++)
-        for (var j = i + k; j <= i + k + 1; j++)
         {
             dp[i + 1] = Math.Max(dp[i + 1], dp[i]);
 
-            if (IsPalindrome(i, j))
-                dp[j] = Math.Max(dp[j], dp[i] + 1);
+            if (IsPalindrome(i, i + oddLen))
+                dp[i + oddLen] = Math.Max(dp[i + oddLen], dp[i] + 1);
+
+            if (IsPalindrome(i, i + evnLen))
+                dp[i + evnLen] = Math.Max(dp[i + evnLen], dp[i] + 1);
         }
 
         return dp[n];
