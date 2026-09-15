@@ -26,10 +26,8 @@ public class Solution
                 return false;
 
             for (; start < end; start++, end--)
-            {
                 if (s[start] != s[end])
                     return false;
-            }
 
             return true;
         }
