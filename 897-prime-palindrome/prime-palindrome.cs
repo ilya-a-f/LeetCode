@@ -1,23 +1,42 @@
 public class Solution
 {
     const int MaxN = 200_000_000;
-    static List<int> primePalindromes = InitPrimePalindromes(MaxN);
+    static readonly BitArray IsPrime;
+    static readonly List<int> PrimePalindromes;
 
-    static List<int> InitPrimePalindromes(int n)
+    static Solution()
     {
-        var prime = new BitArray(n + 1, true);
-        prime[0] = false;
-        prime[1] = false;
+        IsPrime = BuildIsPrime(MaxN);
+        PrimePalindromes = BuildPalindromes(MaxN);
+    }
+
+    public int PrimePalindrome(int n)
+    {
+        var index = PrimePalindromes.BinarySearch(n);
+        var lowerBound = Math.Max(index, ~index);
+        return PrimePalindromes[lowerBound];
+    }
+
+    static BitArray BuildIsPrime(int n)
+    {
+        var isPrime = new BitArray(n + 1, true);
+        isPrime[0] = false;
+        isPrime[1] = false;
 
         for (var i = 2; i * i <= n; i += 1)
         {
-            if (prime[i])
+            if (isPrime[i])
             {
                 for (var j = i * i; j <= n; j += i)
-                    prime[j] = false;
+                    isPrime[j] = false;
             }
         }
 
+        return isPrime;
+    }
+
+    static List<int> BuildPalindromes(int n)
+    {
         var primePalindromes = new List<int>();
 
         for (var i = 0; i <= 9_999; i++)
@@ -30,26 +49,19 @@ public class Solution
                 rank = rank * 10;
             }
 
-            AddPrimePalindrome(i * rank + rev);
+            var palindrome = i * rank + rev;
+            if (palindrome <= n && IsPrime[palindrome])
+                primePalindromes.Add(palindrome);
 
             for (var j = 0; j <= 9; j++)
-                AddPrimePalindrome((i * 10 + j) * rank + rev);
+            {
+                palindrome = (i * 10 + j) * rank + rev;
+                if (palindrome <= n && IsPrime[palindrome])
+                    primePalindromes.Add(palindrome);
+            }
         }
 
         primePalindromes.Sort();
         return primePalindromes;
-
-        void AddPrimePalindrome(int palindrome)
-        {
-            if (palindrome <= n && prime[palindrome])
-                primePalindromes.Add(palindrome);
-        }
-    }
-
-    public int PrimePalindrome(int n)
-    {
-        var index = primePalindromes.BinarySearch(n);
-        var lowerBound = Math.Max(index, ~index);
-        return primePalindromes[lowerBound];
     }
 }
