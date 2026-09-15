@@ -25,13 +25,13 @@ public class Solution
             }
 
             var palindrome = i * rank + rev;
-            if (palindrome <= n && IsPrime(palindrome))
+            if (IsPrime(palindrome))
                 primePalindromes.Add(palindrome);
 
             for (var j = 0; j <= 9; j++)
             {
                 palindrome = (i * 10 + j) * rank + rev;
-                if (palindrome <= n && IsPrime(palindrome))
+                if (IsPrime(palindrome))
                     primePalindromes.Add(palindrome);
             }
         }
