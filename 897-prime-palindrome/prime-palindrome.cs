@@ -1,55 +1,13 @@
 public class Solution
 {
     const int MaxN = 200_000_000;
-    //static readonly BitArray IsPrime;
-    static readonly List<int> PrimePalindromes;
-
-    static Solution()
-    {
-        //IsPrime = BuildIsPrime(MaxN);
-        PrimePalindromes = BuildPalindromes(MaxN);
-    }
+    static List<int> PrimePalindromes = BuildPalindromes(MaxN);
 
     public int PrimePalindrome(int n)
     {
         var index = PrimePalindromes.BinarySearch(n);
         var lowerBound = Math.Max(index, ~index);
         return PrimePalindromes[lowerBound];
-    }
-
-    static BitArray BuildIsPrime(int n)
-    {
-        var isPrime = new BitArray(n + 1, true);
-        isPrime[0] = false;
-        isPrime[1] = false;
-
-        for (var i = 2; i * i <= n; i += 1)
-        {
-            if (isPrime[i])
-            {
-                for (var j = i * i; j <= n; j += i)
-                    isPrime[j] = false;
-            }
-        }
-
-        return isPrime;
-    }
-
-    static bool IsPrime(int n)
-    {
-        if (n == 2)
-            return true;
-
-        if (n == 1 || n % 2 == 0)
-            return false;
-
-        for (var i = 3; i * i <= n; i += 2)
-        {
-            if (n % i == 0)
-                return false;        
-        }
-
-        return true;
     }
 
     static List<int> BuildPalindromes(int n)
@@ -80,5 +38,19 @@ public class Solution
 
         primePalindromes.Sort();
         return primePalindromes;
+    }
+
+    static bool IsPrime(int n)
+    {
+        if (n <= 2 || n % 2 == 0) 
+            return n == 2;
+
+        for (var i = 3; i * i <= n; i += 2)
+        {
+            if (n % i == 0)
+                return false;
+        }
+
+        return true;
     }
 }
