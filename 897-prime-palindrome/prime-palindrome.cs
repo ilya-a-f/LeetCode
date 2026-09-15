@@ -1,7 +1,7 @@
 public class Solution
 {
     const int MaxN = 200_000_000;
-    static List<int> PrimePalindromes = BuildPalindromes(MaxN);
+    static int[] PrimePalindromes = BuildPalindromes();
 
     public int PrimePalindrome(int n)
     {
@@ -10,7 +10,7 @@ public class Solution
         return PrimePalindromes[lowerBound];
     }
 
-    static List<int> BuildPalindromes(int n)
+    static int[] BuildPalindromes()
     {
         var primePalindromes = new List<int>();
 
@@ -25,19 +25,18 @@ public class Solution
             }
 
             var palindrome = i * rank + rev;
-            if (IsPrime(palindrome))
+            if (palindrome <= MaxN && IsPrime(palindrome))
                 primePalindromes.Add(palindrome);
 
             for (var j = 0; j <= 9; j++)
             {
                 palindrome = (i * 10 + j) * rank + rev;
-                if (IsPrime(palindrome))
+                if (palindrome <= MaxN && IsPrime(palindrome))
                     primePalindromes.Add(palindrome);
             }
         }
 
-        primePalindromes.Sort();
-        return primePalindromes;
+        return primePalindromes.Order().ToArray();
     }
 
     static bool IsPrime(int n)
