@@ -11,7 +11,7 @@ public class Solution
             var max = 0;
             var minIdx = 1;
             Array.Clear(freq);
-            Array.Clear(freqOfFreq); // FIX: reset freqOfFreq for each new starting index i
+            Array.Clear(freqOfFreq);
 
             for (var j = i; j < s.Length; j++)
             {
@@ -23,11 +23,8 @@ public class Solution
 
                 if (f == 1)
                     minIdx = 1;
-                else
-                {
-                    while (freqOfFreq[minIdx] <= 0)
-                        minIdx += 1;
-                }
+                else if (freqOfFreq[minIdx] <= 0)
+                    minIdx += 1;
 
                 result += max - minIdx;
             }
