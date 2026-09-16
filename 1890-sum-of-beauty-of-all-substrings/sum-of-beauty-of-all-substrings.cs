@@ -11,10 +11,10 @@ public class Solution
             var min = 0;
             var max = 0;
             freq.Clear();
-            freqOfFreq.Clear();
 
             for (var j = i; j < s.Length; j++)
             {
+                freqOfFreq[j - i + 1] = 0;
                 var c = s[j] - 'a';
                 var prevF = freq[c];
                 var currF = ++freq[c];
