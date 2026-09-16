@@ -8,10 +8,10 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             first += nums[i];
-            last += nums[nums.Length - i - 1];
+            maxScore = Math.Max(first, maxScore);
 
-            var score = Math.Max(first, last);
-            maxScore = Math.Max(score, maxScore);
+            last += nums[nums.Length - i - 1];
+            maxScore = Math.Max(last, maxScore);
         }
 
         return maxScore;
