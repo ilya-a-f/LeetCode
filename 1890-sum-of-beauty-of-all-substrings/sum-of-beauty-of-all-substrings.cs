@@ -4,31 +4,27 @@ public class Solution
     {
         var result = 0;
         var freq = new int['z' - 'a' + 1];
+        var set = new SortedSet<(int F, char C)>();
 
-        for (var i = 0; i < s.Length; i++, Array.Clear(freq))
+        for (var i = 0; i < s.Length; i++, Clear())
         for (var j = i; j < s.Length; j++)
         {
-            freq[s[j] - 'a']++;
-            result += Beauty();
+            ref var f = ref freq[s[j] - 'a'];
+           
+            if (f != 0)
+                set.Remove((f, s[j]));
+
+            set.Add((++f, s[j]));
+
+            result += set.Max.F - set.Min.F;
         }
 
         return result;
 
-        int Beauty()
+        void Clear()
         {
-            var max = int.MinValue;
-            var min = int.MaxValue;
-
-            foreach (var f in freq)
-            {
-                if (f != 0)
-                {
-                    max = Math.Max(f, max);
-                    min = Math.Min(f, min);
-                }
-            }
-
-            return max - min;
+            Array.Clear(freq);
+            set.Clear();
         }
     }
 }
