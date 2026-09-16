@@ -18,8 +18,10 @@ public class Solution
                 freqOfFreq[j - i + 1] = 0;
 
                 var index = s[j] - 'a';
-                var prevF = freq[index];
-                var currF = ++freq[index];
+                ref var f = ref freq[index];
+
+                var prevF = f;
+                var currF = ++f;
                 maxF = Math.Max(maxF, currF);
 
                 freqOfFreq[prevF] -= 1;
