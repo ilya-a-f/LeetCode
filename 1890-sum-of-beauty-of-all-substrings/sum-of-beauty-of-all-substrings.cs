@@ -9,7 +9,7 @@ public class Solution
         for (var i = 0; i < s.Length; i++)
         {
             var max = 0;
-            var minIdx = 1;
+            var min = 0;
             Array.Clear(freq);
             Array.Clear(freqOfFreq);
 
@@ -22,11 +22,11 @@ public class Solution
                 max = Math.Max(max, f);
 
                 if (f == 1)
-                    minIdx = 1;
-                else if (freqOfFreq[minIdx] <= 0)
-                    minIdx += 1;
+                    min = 1;
+                else if (freqOfFreq[min] == 0)
+                    min += 1;
 
-                result += max - minIdx;
+                result += max - min;
             }
         }
 
