@@ -27,8 +27,7 @@ public class Solution
 
                 if (freqOfFreq[minF] == 0)
                     minF += 1;
-
-                if (currF == 1)
+                else if (currF == 1)
                     minF = 1;
 
                 result += maxF - minF;
