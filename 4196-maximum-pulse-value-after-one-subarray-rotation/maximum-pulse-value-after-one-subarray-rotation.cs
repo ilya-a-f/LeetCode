@@ -8,8 +8,8 @@ public class Solution
 
         for (var i = 0; i < nums.Length; i++)
         {
-            pulseDir += i % 2 == 0 ? +nums[i] : -nums[i];
-            pulseInv += i % 2 == 0 ? -nums[i] : +nums[i];
+            pulseDir += (i & 1) == 0 ? +nums[i] : -nums[i];
+            pulseInv += (i & 1) == 0 ? -nums[i] : +nums[i];
 
             ref var minDiff = ref minDiffs[i & 1];
             var diff = pulseInv - pulseDir;
