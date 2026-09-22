@@ -8,13 +8,13 @@ public class Solution
         for (var i = 0; i < n - 1; i++)
         for (var j = i + 1; j < n; j++)
         {
-            if (IsIntersecting(intervals[i], intervals[j]))
+            var a = intervals[i];
+            var b = intervals[j];
+
+            if (a[0] <= b[1] && b[0] <= a[1])
                 result += 1;
         }
 
         return result;
     }
-
-    bool IsIntersecting(int[] a, int[] b) =>
-        a[0] <= b[1] && b[0] <= a[1];
 }
