@@ -4,7 +4,7 @@ public class Solution
     {
         long maxGain = 0;
         long pulseDir = 0, pulseInv = 0;
-        Span<long> minDiffs = [int.MaxValue, 0];
+        Span<long> minDiffs = stackalloc long[] { int.MaxValue, 0 };
 
         for (var i = 0; i < nums.Length; i++)
         {
