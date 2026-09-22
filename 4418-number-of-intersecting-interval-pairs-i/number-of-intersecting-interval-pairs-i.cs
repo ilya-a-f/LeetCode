@@ -11,7 +11,8 @@ public class Solution
             var a = intervals[i];
             var b = intervals[j];
 
-            if (a[0] <= b[1] && b[0] <= a[1])
+            if (a[0] <= b[1] &&
+                b[0] <= a[1])
                 result += 1;
         }
 
