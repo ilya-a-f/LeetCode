@@ -2,8 +2,8 @@ public class Solution
 {
     public long MaxValue(int[] nums)
     {
-        long maxGain = 0;
-        long pulseDir = 0, pulseInv = 0;
+        long maxGain = 0L;
+        long pulseDir = 0L, pulseInv = 0L;
         Span<long> minDiffs = stackalloc[] { int.MaxValue, 0L };
 
         for (var i = 0; i < nums.Length; i++)
