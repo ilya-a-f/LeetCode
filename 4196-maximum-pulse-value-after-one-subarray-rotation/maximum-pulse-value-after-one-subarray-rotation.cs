@@ -4,7 +4,7 @@ public class Solution
     {
         long maxGain = 0;
         long pulseDir = 0, pulseInv = 0;
-        long[] minDiffs = [int.MaxValue, 0L];
+        long[] minDiffs = [int.MaxValue, 0];
 
         for (var i = 0; i < nums.Length; i++)
         {
@@ -15,8 +15,8 @@ public class Solution
             var diff = pulseInv - pulseDir;
             var gain = diff - minDiff;
 
-            maxGain = Math.Max(gain, maxGain);
             minDiff = Math.Min(diff, minDiff);
+            maxGain = Math.Max(gain, maxGain);
         }
 
         return pulseDir + maxGain;
