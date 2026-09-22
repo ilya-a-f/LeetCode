@@ -2,8 +2,9 @@ public class Solution
 {
     public long MaxValue(int[] nums)
     {
-        var minDiffs = new long[] { int.MaxValue, 0L };
-        long pulseDir = 0L, pulseInv = 0L, maxGain = 0L;
+        long maxGain = 0;
+        long pulseDir = 0, pulseInv = 0;
+        long[] minDiffs = [int.MaxValue, 0L];
 
         for (var i = 0; i < nums.Length; i++)
         {
