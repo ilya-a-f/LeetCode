@@ -21,7 +21,7 @@ public class Solution
         {
             sum += nums[right];
 
-            while (sum > target && left < nums.Length)
+            while (sum > target)
                 sum -= nums[left++];
 
             if (sum == target)
