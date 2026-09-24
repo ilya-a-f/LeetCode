@@ -3,10 +3,11 @@ public class Solution
     public int MinOperations(int[] nums, int x)
     {
         long sum = -x;
-        var result = int.MaxValue;
 
         foreach (var num in nums)
             sum += num;
+
+        var result = int.MaxValue;
 
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
