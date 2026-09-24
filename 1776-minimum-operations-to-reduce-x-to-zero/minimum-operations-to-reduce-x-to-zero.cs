@@ -3,7 +3,7 @@ public class Solution
     public int MinOperations(int[] nums, int x)
     {
         long sum = -x;
-        var maxLength = int.MinValue;
+        var result = int.MaxValue;
 
         foreach (var num in nums)
             sum += num;
@@ -12,13 +12,16 @@ public class Solution
         {
             sum -= nums[right];
 
-            while (sum < 0 && left <= right)
-                sum += nums[left++];
+            for (; sum < 0 && left <= right; left++)
+                sum += nums[left];
 
-            if (sum == 0)
-                maxLength = Math.Max(right - left + 1, maxLength);
+            if (sum != 0)
+                continue;
+
+            var length = right - left + 1;
+            result = Math.Min(result, nums.Length - length);
         }
 
-        return maxLength >= 0 ? nums.Length - maxLength : -1;
+        return result == int.MaxValue ? -1 : result;
     }
 }
