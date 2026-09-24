@@ -8,14 +8,11 @@ public class Solution
         foreach (var num in nums)
             sum += num;
 
-        if (sum < 0)
-            return -1;
-
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
             sum -= nums[right];
 
-            while (sum < 0)
+            while (sum < 0 && left <= right)
                 sum += nums[left++];
 
             if (sum == 0)
