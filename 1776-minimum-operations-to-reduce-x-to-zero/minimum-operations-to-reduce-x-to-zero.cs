@@ -9,11 +9,8 @@ public class Solution
 
         if (sum < x)
             return -1;
-        
-        if (sum == x)
-            return nums.Length;
 
-        var maxLength = int.MinValue;
+        var maxLength = -1;
         var target = sum - x;
         sum = 0;
 
@@ -28,7 +25,7 @@ public class Solution
                 maxLength = Math.Max(right - left + 1, maxLength);
         }
 
-        if (maxLength == int.MinValue)
+        if (maxLength == -1)
             return -1;
 
         return nums.Length - maxLength;
