@@ -15,11 +15,8 @@ public class Solution
             for (; sum < 0 && left <= right; left++)
                 sum += nums[left];
 
-            if (sum != 0)
-                continue;
-
-            var length = right - left + 1;
-            result = Math.Min(result, nums.Length - length);
+            if (sum == 0)
+                result = Math.Min(result, nums.Length - (right - left + 1));
         }
 
         return result == int.MaxValue ? -1 : result;
