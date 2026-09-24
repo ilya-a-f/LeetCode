@@ -2,26 +2,23 @@ public class Solution
 {
     public int MinOperations(int[] nums, int x)
     {
-        var sum = 0L;
+        long sum = -x;
+        var maxLength = -1;
 
         foreach (var num in nums)
             sum += num;
 
-        if (sum < x)
+        if (sum < 0)
             return -1;
-
-        var maxLength = -1;
-        var target = sum - x;
-        sum = 0;
 
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            sum += nums[right];
+            sum -= nums[right];
 
-            while (sum > target)
-                sum -= nums[left++];
+            while (sum < 0)
+                sum += nums[left++];
 
-            if (sum == target)
+            if (sum == 0)
                 maxLength = Math.Max(right - left + 1, maxLength);
         }
 
