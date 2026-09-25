@@ -17,7 +17,7 @@ public class Solution
                 sum += nums[left];
 
             if (sum == 0)
-                result = Math.Min(result, nums.Length - right + left - 1);
+                result = Math.Min(result, nums.Length + left - right - 1);
         }
 
         return result == int.MaxValue ? -1 : result;
