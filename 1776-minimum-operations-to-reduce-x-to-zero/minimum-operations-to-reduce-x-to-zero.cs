@@ -2,35 +2,24 @@ public class Solution
 {
     public int MinOperations(int[] nums, int x)
     {
-        int n = nums.Length;
-        long prefixSum = 0, suffixSum = 0;
-        int r = 0;
-        int best = int.MaxValue;
+        long sum = -x;
 
-        // Build the largest possible suffix window for l = 0
-        while (r < n && suffixSum + nums[n - r - 1] <= x)
+        foreach (var num in nums)
+            sum += num;
+
+        var result = int.MaxValue;
+
+        for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            suffixSum += nums[n - r - 1];
-            r++;
-        }
-        if (prefixSum + suffixSum == x)
-            best = r;
+            sum -= nums[right];
 
-        for (int l = 1; l <= n; l++)
-        {
-            prefixSum += nums[l - 1];
+            for (; sum < 0 && left <= right; left++)
+                sum += nums[left];
 
-            // Shrink suffix window if it overlaps the prefix or sum exceeds x
-            while (r > 0 && (l + r > n || prefixSum + suffixSum > x))
-            {
-                suffixSum -= nums[n - r];
-                r--;
-            }
-
-            if (prefixSum + suffixSum == x)
-                best = Math.Min(best, l + r);
+            if (sum == 0)
+                result = Math.Min(result, nums.Length + left - right - 1);
         }
 
-        return best == int.MaxValue ? -1 : best;
+        return result == int.MaxValue ? -1 : result;
     }
 }
