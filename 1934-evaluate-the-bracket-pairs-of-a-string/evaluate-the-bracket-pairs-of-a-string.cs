@@ -6,7 +6,10 @@ public class Solution
     {
         var values = knowledge.ToDictionary(p => p[0], p => p[1]);
 
-        return Regex.Replace(s, @"\((\w+)\)", match =>
-            values.GetValueOrDefault(match.Groups[1].Value) ?? "?");
+        return Regex.Replace(s, @"\((?<key>\w+)\)", match =>
+        {
+            var key = match.Groups["key"].Value;
+            return values.GetValueOrDefault(key, "?");
+        });
     }
 }
