@@ -2,7 +2,7 @@ public class Solution
 {
     public int MinOperations(int[] nums, int x)
     {
-        long sum = -x;
+        var sum = 0;
 
         foreach (var num in nums)
             sum += num;
@@ -13,10 +13,10 @@ public class Solution
         {
             sum -= nums[right];
 
-            for (; sum < 0 && left <= right; left++)
+            for (; sum < x && left <= right; left++)
                 sum += nums[left];
 
-            if (sum == 0)
+            if (sum == x)
                 result = Math.Min(result, nums.Length + left - right - 1);
         }
 
