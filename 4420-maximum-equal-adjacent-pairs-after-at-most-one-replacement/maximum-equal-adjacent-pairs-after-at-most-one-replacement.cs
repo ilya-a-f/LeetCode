@@ -18,8 +18,8 @@ public class Solution
 
             var max = Math.Max(nums[i], nums[i - 1]);
             var min = Math.Min(nums[i], nums[i - 1]);
-            ref var count = ref GetValueRefOrAddDefault(dict, (max, min), out _);
-            maxCreatedPairs = Math.Max(count += 1, maxCreatedPairs);
+            ref var pairs = ref GetValueRefOrAddDefault(dict, (max, min), out _);
+            maxCreatedPairs = Math.Max(pairs += 1, maxCreatedPairs);
         }
 
         return existedPairs + maxCreatedPairs;
