@@ -20,7 +20,7 @@ public class Solution
 
             long max = Math.Max(nums[i], nums[i - 1]);
             long min = Math.Min(nums[i], nums[i - 1]);
-            var pair = ((max ^ mask1) << 32) + (min ^ mask2);
+            var pair = (max << 32) + (min ^ mask2);
             ref var count = ref GetValueRefOrAddDefault(dict, pair, out _);
             maxCreatedPairs = Math.Max(count += 1, maxCreatedPairs);
         }
