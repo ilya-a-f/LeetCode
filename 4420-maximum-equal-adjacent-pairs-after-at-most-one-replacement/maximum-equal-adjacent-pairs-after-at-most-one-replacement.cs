@@ -4,10 +4,11 @@ public class Solution
 {
     public int MaxEqualAdjacentPairs(int[] nums)
     {
-        int existedPairs = 0, maxCreatedPairs = 0;
-        var dict = new Dictionary<long, int>();
+        var existedPairs = 0;
+        var maxCreatedPairs = 0;
         var mask1 = Random.Shared.Next();
         var mask2 = Random.Shared.Next();
+        var dict = new Dictionary<long, int>();
 
         for (var i = 1; i < nums.Length; i++)
         {
