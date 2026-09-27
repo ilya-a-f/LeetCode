@@ -2,25 +2,25 @@ public class Solution
 {
     public int MaxEqualAdjacentPairs(int[] nums)
     {
-        var pairs = 0;
-        var result = 0;
-        var dict = new Dictionary<(int F, int S), int>();
+        var createdPairs = 0;
+        var existingPairs = 0;
+        var dict = new Dictionary<(int, int), int>();
 
         for (var i = 1; i < nums.Length; i++)
         {
             if (nums[i] == nums[i - 1])
             {
-                pairs += 1;
+                existingPairs += 1;
                 continue;
             }
 
-            var min = Math.Min(nums[i], nums[i - 1]);
             var max = Math.Max(nums[i], nums[i - 1]);
-            var pair = (min, max);
+            var min = Math.Min(nums[i], nums[i - 1]);
+            var pair = (max, min);
             var count = dict[pair] = dict.GetValueOrDefault(pair) + 1;
-            result = Math.Max(result, count);
+            createdPairs = Math.Max(createdPairs, count);
         }
 
-        return result + pairs;
+        return createdPairs + existingPairs;
     }
 }
