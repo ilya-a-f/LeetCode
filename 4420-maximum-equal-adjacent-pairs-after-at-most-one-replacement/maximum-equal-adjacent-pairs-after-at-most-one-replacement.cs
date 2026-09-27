@@ -5,7 +5,7 @@ public class Solution
     public int MaxEqualAdjacentPairs(int[] nums)
     {
         int existedPairs = 0, maxCreatedPairs = 0;
-        var dict = new Dictionary<(int, int), int>();
+        var dict = new Dictionary<long, int>();
 
         for (var i = 1; i < nums.Length; i++)
         {
@@ -17,7 +17,8 @@ public class Solution
 
             var max = Math.Max(nums[i], nums[i - 1]);
             var min = Math.Min(nums[i], nums[i - 1]);
-            ref var count = ref GetValueRefOrAddDefault(dict, (max, min), out _);
+            var pair = (1L * max << 32) + min ^ 0x55555555;
+            ref var count = ref GetValueRefOrAddDefault(dict, pair, out _);
             maxCreatedPairs = Math.Max(count += 1, maxCreatedPairs);
         }
 
