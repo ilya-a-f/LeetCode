@@ -8,18 +8,18 @@ public class Solution
 
         for (var i = 1; i < nums.Length; i++)
         {
-            var pair = (nums[i], nums[i - 1]);
-
-            if (nums[i] != nums[i - 1])
-                dict[pair] = dict.GetValueOrDefault(pair) + 1;
-            else
+            if (nums[i] == nums[i - 1])
+            {
                 pairs += 1;
-        }
+                continue;
 
-        foreach (var (pair, count) in dict)
-        {
-            var reverse = dict.GetValueOrDefault((pair.S, pair.F));
-            result = Math.Max(result, count + reverse);
+            }
+
+            var pair = (nums[i], nums[i - 1]);
+            var count = dict[pair] = dict.GetValueOrDefault(pair) + 1;
+            var reversePair = (nums[i - 1], nums[i]);
+            var reverseCount = dict.GetValueOrDefault(reversePair);
+            result = Math.Max(result, count + reverseCount);
         }
 
         return result + pairs;
