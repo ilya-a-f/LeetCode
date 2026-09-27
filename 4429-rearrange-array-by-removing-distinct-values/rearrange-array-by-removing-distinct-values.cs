@@ -1,25 +1,26 @@
 public class Solution
 {
+    const int MaxNum = 100;
+
     public int[] RearrangeArray(int[] nums)
     {
-        var freq = new Dictionary<int, int>();
+        Span<int> freq = stackalloc int[MaxNum + 1];
 
         foreach (var num in nums)
-            freq[num] = freq.GetValueOrDefault(num) + 1;
+            freq[num] += 1;
+
+        var ans = new int[nums.Length];
         
-        var ans = new List<int>();
-
-        while (freq.Count > 0)
+        for (var index = 0; index < nums.Length; )
+        for (var i = 0; i < freq.Length; i++)
         {
-            foreach (var key in freq.Keys.Order())
+            if (freq[i] > 0)
             {
-                ans.Add(key);
-
-                if (--freq[key] == 0)
-                    freq.Remove(key);
+                ans[index++] = i;
+                freq[i] -= 1;
             }
         }
 
-        return ans.ToArray();
+        return ans;
     }
 }
