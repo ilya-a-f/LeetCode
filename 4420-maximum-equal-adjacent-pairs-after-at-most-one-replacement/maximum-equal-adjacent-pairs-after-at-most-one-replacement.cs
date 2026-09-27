@@ -2,13 +2,12 @@ using static System.Runtime.InteropServices.CollectionsMarshal;
 
 public class Solution
 {
-    static readonly int mask = Random.Shared.Next();
-
     public int MaxEqualAdjacentPairs(int[] nums)
     {
-        var existedPairs = 0;
-        var maxCreatedPairs = 0;
+        int existedPairs = 0, maxCreatedPairs = 0;
         var dict = new Dictionary<long, int>();
+        var mask1 = Random.Shared.Next();
+        var mask2 = Random.Shared.Next();
 
         for (var i = 1; i < nums.Length; i++)
         {
@@ -18,9 +17,9 @@ public class Solution
                 continue;
             }
 
-            long max = Math.Max(nums[i], nums[i - 1]);
-            long min = Math.Min(nums[i], nums[i - 1]);
-            var pair = (max << 32) + (min ^ mask);
+            var max = Math.Max(nums[i], nums[i - 1]);
+            var min = Math.Min(nums[i], nums[i - 1]);
+            var pair = (1L * max << 32) ^ mask1 + min ^ mask2;
             ref var count = ref GetValueRefOrAddDefault(dict, pair, out _);
             maxCreatedPairs = Math.Max(count += 1, maxCreatedPairs);
         }
