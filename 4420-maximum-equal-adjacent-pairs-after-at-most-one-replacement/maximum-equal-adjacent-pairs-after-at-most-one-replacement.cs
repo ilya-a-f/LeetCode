@@ -6,8 +6,8 @@ public class Solution
     {
         var existedPairs = 0;
         var maxCreatedPairs = 0;
-        var mask1 = 0x33333333;
-        var mask2 = 0x55555555;
+        var mask1 = Random.Shared.Next();
+        var mask2 = Random.Shared.Next();
         var dict = new Dictionary<long, int>();
 
         for (var i = 1; i < nums.Length; i++)
