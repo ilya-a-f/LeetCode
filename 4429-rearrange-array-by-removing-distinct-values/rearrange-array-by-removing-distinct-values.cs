@@ -10,14 +10,14 @@ public class Solution
             freq[num] += 1;
 
         var ans = new int[nums.Length];
-        
+
         for (var index = 0; index < nums.Length; )
-        for (var i = 0; i < freq.Length; i++)
+        for (var num = 0; num < freq.Length; num++)
         {
-            if (freq[i] > 0)
+            if (freq[num] > 0)
             {
-                ans[index++] = i;
-                freq[i] -= 1;
+                ans[index++] = num;
+                freq[num] -= 1;
             }
         }
 
