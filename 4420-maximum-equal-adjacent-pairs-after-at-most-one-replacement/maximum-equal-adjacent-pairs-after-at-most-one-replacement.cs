@@ -8,7 +8,7 @@ public class Solution
         var existedPairs = 0;
         var maxCreatedPairs = 0;
         var seed = Random.Shared.NextInt64();
-        var dict = new Dictionary<ulong, int>();
+        var dict = new Dictionary<(int, int), int>();
 
         for (var i = 1; i < nums.Length; i++)
         {
@@ -20,7 +20,7 @@ public class Solution
 
             var max = Math.Max(nums[i], nums[i - 1]);
             var min = Math.Min(nums[i], nums[i - 1]);
-            var key = GenerateKey(max, min, seed);
+            var key = (max, min);
             ref var count = ref GetValueRefOrAddDefault(dict, key, out _);
             maxCreatedPairs = Math.Max(count += 1, maxCreatedPairs);
         }
