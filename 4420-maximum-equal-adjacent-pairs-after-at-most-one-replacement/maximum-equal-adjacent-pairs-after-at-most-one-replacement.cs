@@ -1,5 +1,5 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
 using static System.Runtime.Intrinsics.X86.Bmi2.X64;
+using static System.Runtime.InteropServices.CollectionsMarshal;
 
 public class Solution
 {
@@ -19,20 +19,20 @@ public class Solution
 
             var max = Math.Max(nums[i], nums[i - 1]);
             var min = Math.Min(nums[i], nums[i - 1]);
-            var key = GenerateKey(max, min);
+            var key = GenerateKey((ulong)max, (ulong)min);
             ref var count = ref GetValueRefOrAddDefault(dict, key, out _);
             maxCreatedPairs = Math.Max(count += 1, maxCreatedPairs);
         }
 
         return existedPairs + maxCreatedPairs;
 
-        ulong GenerateKey(int a, int b)
+        ulong GenerateKey(ulong a, ulong b)
         {
-            ulong maskEvn = 0x5555555555555555UL;
-            ulong maskOdd = 0xAAAAAAAAAAAAAAAAUL;
+            var maskEvn = 0x5555555555555555UL;
+            var maskOdd = 0xAAAAAAAAAAAAAAAAUL;
 
-            ulong deposit1 = ParallelBitDeposit((ulong)a, maskEvn);
-            ulong deposit2 = ParallelBitDeposit((ulong)b, maskOdd);
+            var deposit1 = ParallelBitDeposit(a, maskEvn);
+            var deposit2 = ParallelBitDeposit(b, maskOdd);
 
             return deposit1 | deposit2;
         }
