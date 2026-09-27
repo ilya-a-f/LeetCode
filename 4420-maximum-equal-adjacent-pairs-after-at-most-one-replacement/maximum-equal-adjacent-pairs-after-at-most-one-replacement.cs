@@ -12,14 +12,13 @@ public class Solution
             {
                 pairs += 1;
                 continue;
-
             }
 
-            var pair = (nums[i], nums[i - 1]);
+            var min = Math.Min(nums[i], nums[i - 1]);
+            var max = Math.Max(nums[i], nums[i - 1]);
+            var pair = (min, max);
             var count = dict[pair] = dict.GetValueOrDefault(pair) + 1;
-            var reversePair = (nums[i - 1], nums[i]);
-            var reverseCount = dict.GetValueOrDefault(reversePair);
-            result = Math.Max(result, count + reverseCount);
+            result = Math.Max(result, count);
         }
 
         return result + pairs;
