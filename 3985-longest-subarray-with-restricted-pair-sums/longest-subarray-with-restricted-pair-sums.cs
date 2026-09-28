@@ -3,45 +3,38 @@ public class Solution
     public int MaxSubarray(int[] nums)
     {
         var result = 0;
-        var maxNum = nums.Max();
-        Span<int> freq = stackalloc int[maxNum + 1];
+        var freq = new Dictionary<int, int>();
 
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            for (; !IsExpandPossible(nums[right], freq); left++)
+            for (; !IsExpandPossible(nums[right]); left++)
                 freq[nums[left]] -= 1;
 
             result = Math.Max(result, right - left + 1);
+            freq.TryAdd(nums[right], 0);
             freq[nums[right]] += 1;
         }
 
         return result;
 
-        bool IsExpandPossible(int num, Span<int> freq)
+        bool IsExpandPossible(int num)
         {
-            for (var i = 1; i < freq.Length; i++)
+            var count = 0;
+
+            foreach (var (a, f) in freq)
             {
-                if (freq[i] <= 0)
-                    continue;
-
-                if (i + num > 0 && i + num < freq.Length && freq[i + num] > 0)
-                    return false;
-
-                if (num - i > 0 && num - i < freq.Length)
-                {
-                    if (num - i == i)
-                    {
-                        if (freq[i] >= 2)
-                            return false;
-                    }
-                    else if (freq[num - i] > 0)
-                    {
-                        return false;
-                    }
-                }
+                count += f * GetCount(a, num - a);
+                count += f * GetCount(a, a - num);
+                count += f * GetCount(a, a + num);
             }
 
-            return true;
+            return count == 0;
+
+            int GetCount(int a, int b)
+            {
+                var c = freq.GetValueOrDefault(b);
+                return (a == b) ? c - 1 : c;
+            }
         }
     }
 }
