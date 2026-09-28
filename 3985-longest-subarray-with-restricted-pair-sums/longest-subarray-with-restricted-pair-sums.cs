@@ -7,15 +7,15 @@ public class Solution
 
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            var next = nums[right];
+            var num = nums[right];
 
-            for (; !IsExpandPossible(next); left++)
+            for (; !IsExpandPossible(num); left++)
             {
                 if (--freq[nums[left]] == 0)
                     freq.Remove(nums[left]);
             }
 
-            freq[next] = freq.GetValueOrDefault(next) + 1;
+            freq[num] = freq.GetValueOrDefault(num) + 1;
             result = Math.Max(result, right - left + 1);
         }
 
@@ -23,12 +23,11 @@ public class Solution
 
         bool IsExpandPossible(int num)
         {
-            foreach (var (a, f) in freq)
+            foreach (var a in freq.Keys)
             {
-                var ff = freq.GetValueOrDefault(num - a);
+                var f = freq.GetValueOrDefault(num - a);
 
-                if (a + a == num && ff >= 2 ||
-                    a + a != num && ff > 0)
+                if (f > (a + a == num ? 1 : 0))
                     return false;
 
                 if (freq.GetValueOrDefault(a + num) > 0)
