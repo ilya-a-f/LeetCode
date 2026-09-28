@@ -27,14 +27,8 @@ public class Solution
                 if (i + num > 0 && i + num < freq.Length && freq[i + num] > 0)
                     return false;
 
-                //if (i - num > 0 && i - num < freq.Length && freq[i - num] > 0)
-                //    return false;
-
                 if (num - i > 0 && num - i < freq.Length)
                 {
-                    // FIX: when num-i equals i, we need two distinct occurrences of i (i.e., freq[i] >= 2)
-                    // instead of just freq[num - i] > 0, otherwise a single occurrence is wrongly
-                    // counted as forming i + i == num.
                     if (num - i == i)
                     {
                         if (freq[i] >= 2)
