@@ -3,7 +3,7 @@ public class Solution
     public int MaxSubarray(int[] nums)
     {
         var result = 0;
-        var freq = new Dictionary<int, int>();
+        var freq = new Dictionary<int, int>(500);
 
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
