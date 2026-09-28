@@ -7,24 +7,22 @@ public class Solution
 
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            var count = CountInvalidPairs(nums[right]);
-            freq.TryAdd(nums[right], 0);
-            freq[nums[right]] += 1;
-
-            for (; count > 0; left++)
+            while (!PossibleToAdd(nums[right]))
             {
                 if (--freq[nums[left]] == 0)
                     freq.Remove(nums[left]);
 
-                count -= CountInvalidPairs(nums[left]);
+                left += 1;
             }
 
+            freq.TryAdd(nums[right], 0);
+            freq[nums[right]] += 1;
             result = Math.Max(result, right - left + 1);
         }
 
         return result;
 
-        int CountInvalidPairs(int num)
+        bool PossibleToAdd(int num)
         {
             var count = 0;
 
@@ -35,7 +33,7 @@ public class Solution
                 count += f * GetCount(a, a + num);
             }
 
-            return count;
+            return count == 0;
 
             int GetCount(int a, int b)
             {
