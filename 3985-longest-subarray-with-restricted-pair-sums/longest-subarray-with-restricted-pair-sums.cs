@@ -25,7 +25,7 @@ public class Solution
         {
             foreach (var a in freq.Keys)
             {
-                var p = freq.GetValueOrDefault(a + num);
+                var p = freq.GetValueOrDefault(num + a);
                 var q = freq.GetValueOrDefault(num - a);
 
                 if (p > 0 || q > (a + a == num ? 1 : 0))
