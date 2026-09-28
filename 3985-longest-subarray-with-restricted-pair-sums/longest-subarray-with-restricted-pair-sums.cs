@@ -27,8 +27,8 @@ public class Solution
                 if (i + num > 0 && i + num < freq.Length && freq[i + num] > 0)
                     return false;
 
-                if (i - num > 0 && i - num < freq.Length && freq[i - num] > 0)
-                    return false;
+                //if (i - num > 0 && i - num < freq.Length && freq[i - num] > 0)
+                //    return false;
 
                 if (num - i > 0 && num - i < freq.Length)
                 {
