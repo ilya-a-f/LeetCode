@@ -9,10 +9,12 @@ public class Solution
         {
             var num = nums[right];
 
-            for (; !IsExpandPossible(num); left++)
+            while (!CanExpand(num))
             {
                 if (--freq[nums[left]] == 0)
                     freq.Remove(nums[left]);
+
+                left += 1;
             }
 
             freq[num] = freq.GetValueOrDefault(num) + 1;
@@ -21,7 +23,7 @@ public class Solution
 
         return result;
 
-        bool IsExpandPossible(int num)
+        bool CanExpand(int num)
         {
             foreach (var key in freq.Keys)
             {
