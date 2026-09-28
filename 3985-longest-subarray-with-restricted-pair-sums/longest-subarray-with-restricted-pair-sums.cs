@@ -25,12 +25,10 @@ public class Solution
         {
             foreach (var a in freq.Keys)
             {
-                if (freq.GetValueOrDefault(a + num) > 0)
-                    return false;
+                var p = freq.GetValueOrDefault(a + num);
+                var q = freq.GetValueOrDefault(num - a);
 
-                var f = freq.GetValueOrDefault(num - a);
-
-                if (f > (a + a == num ? 1 : 0))
+                if (p > 0 || q > (a + a == num ? 1 : 0))
                     return false;
             }
 
