@@ -8,7 +8,10 @@ public class Solution
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
             for (; !IsExpandPossible(nums[right]); left++)
-                freq[nums[left]] -= 1;
+            {
+                if (--freq[nums[left]] == 0)
+                    freq.Remove(nums[left]);
+            }
 
             result = Math.Max(result, right - left + 1);
             freq.TryAdd(nums[right], 0);
