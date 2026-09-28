@@ -40,8 +40,7 @@ public class Solution
             int GetCount(int a, int b)
             {
                 var c = freq.GetValueOrDefault(b);
-                c = (a == b) ? c - 1 : c;
-                return Math.Max(c, 0);
+                return (a == b) ? c - 1 : c;
             }
         }
     }
