@@ -25,6 +25,9 @@ public class Solution
         {
             foreach (var (a, f) in freq)
             {
+                if ((num - a) * 2 == num && freq.GetValueOrDefault(num - a) >= 2)
+                    return false;
+
                 if (GetCount(a, num - a) > 0)
                     return false;
 
