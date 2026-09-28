@@ -23,12 +23,12 @@ public class Solution
 
         bool IsExpandPossible(int num)
         {
-            foreach (var a in freq.Keys)
+            foreach (var key in freq.Keys)
             {
-                var m = freq.GetValueOrDefault(num + a);
-                var n = freq.GetValueOrDefault(num - a);
+                var m = freq.GetValueOrDefault(num + key);
+                var n = freq.GetValueOrDefault(num - key);
 
-                if (m > 0 || n > (a + a == num ? 1 : 0))
+                if (m > 0 || n > (key * 2 == num ? 1 : 0))
                     return false;
             }
 
