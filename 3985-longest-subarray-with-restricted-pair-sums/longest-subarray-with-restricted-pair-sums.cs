@@ -23,15 +23,16 @@ public class Solution
 
         bool IsExpandPossible(int num)
         {
-            var count = 0;
-
             foreach (var (a, f) in freq)
             {
-                count += f * GetCount(a, num - a);
-                count += f * GetCount(a, a + num);
+                if (GetCount(a, num - a) > 0)
+                    return false;
+
+                if (GetCount(a, a + num) > 0)
+                    return false;
             }
 
-            return count == 0;
+            return true;
 
             int GetCount(int a, int b)
             {
