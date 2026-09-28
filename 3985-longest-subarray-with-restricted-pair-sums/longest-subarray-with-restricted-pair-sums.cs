@@ -28,7 +28,6 @@ public class Solution
             foreach (var (a, f) in freq)
             {
                 count += f * GetCount(a, num - a);
-                count += f * GetCount(a, a - num);
                 count += f * GetCount(a, a + num);
             }
 
