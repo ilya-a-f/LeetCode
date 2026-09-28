@@ -25,23 +25,17 @@ public class Solution
         {
             foreach (var (a, f) in freq)
             {
-                if ((num - a) * 2 == num && freq.GetValueOrDefault(num - a) >= 2)
+                var ff = freq.GetValueOrDefault(num - a);
+
+                if (a + a == num && ff >= 2 ||
+                    a + a != num && ff > 0)
                     return false;
 
-                if (GetCount(a, num - a) > 0)
-                    return false;
-
-                if (GetCount(a, a + num) > 0)
+                if (freq.GetValueOrDefault(a + num) > 0)
                     return false;
             }
 
             return true;
-
-            int GetCount(int a, int b)
-            {
-                var c = freq.GetValueOrDefault(b);
-                return (a == b) ? c - 1 : c;
-            }
         }
     }
 }
