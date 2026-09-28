@@ -7,15 +7,16 @@ public class Solution
 
         for (int left = 0, right = 0; right < nums.Length; right++)
         {
-            for (; !IsExpandPossible(nums[right]); left++)
+            var next = nums[right];
+
+            for (; !IsExpandPossible(next); left++)
             {
                 if (--freq[nums[left]] == 0)
                     freq.Remove(nums[left]);
             }
 
+            freq[next] = freq.GetValueOrDefault(next) + 1;
             result = Math.Max(result, right - left + 1);
-            freq.TryAdd(nums[right], 0);
-            freq[nums[right]] += 1;
         }
 
         return result;
