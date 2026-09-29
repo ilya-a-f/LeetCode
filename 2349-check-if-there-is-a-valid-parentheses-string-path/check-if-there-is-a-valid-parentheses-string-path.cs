@@ -18,6 +18,6 @@ public class Solution
             prevCol  = dp[col];
         }
 
-        return (dp[^1] & 1) != 0;
+        return UInt128.IsOddInteger(dp[^1]);
     }
 }
