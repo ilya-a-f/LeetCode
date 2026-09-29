@@ -4,11 +4,11 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var dp = new Int128[n];
-        var prevCol = Int128.Zero;
+        var dp = new UInt128[n];
+        var prevCol = UInt128.Zero;
         dp[0] |= 1;
 
-        for (var row = 0; row < m; row++, prevCol = Int128.Zero)
+        for (var row = 0; row < m; row++, prevCol = UInt128.Zero)
         for (var col = 0; col < n; col++)
         {
             var open = grid[row][col] == '(';
