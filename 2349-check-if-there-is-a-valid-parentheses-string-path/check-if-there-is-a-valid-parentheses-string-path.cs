@@ -4,22 +4,15 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var dp = new Int128[n];
-        dp[0] |= 1;
+        var dp = new Int128[n + 1];
+        dp[1] |= 1;
 
         for (var row = 0; row < m; row++)
-        for (var col = 0; col < n; col++)
+        for (var col = 1; col <= n; col++)
         {
-            var increase = grid[row][col] == '(';
-
-            dp[col] = increase
-                ? dp[col] << 1
-                : dp[col] >> 1;
-
-            if (col > 0)
-                dp[col] |= increase
-                    ? dp[col - 1] << 1
-                    : dp[col - 1] >> 1;
+            var left = grid[row][col - 1] == '(';
+            dp[col] = left ? dp[col] << 1 : dp[col] >> 1;
+            dp[col] |= left ? dp[col - 1] << 1 : dp[col - 1] >> 1;
         }
 
         return (dp[^1] & 1) != 0;
