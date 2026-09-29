@@ -35,31 +35,25 @@ public class Solution
                 return;
             }
 
-            var bit = 1U << (31 - prefix);
-            Dfs(addr      , prefix + 1);
-            Dfs(addr | bit, prefix + 1);
+            var nextBit = 1U << (31 - prefix);
+            Dfs(addr          , prefix + 1);
+            Dfs(addr | nextBit, prefix + 1);
         }
 
         string Format(uint addr, int prefix)
         {
-            var index = 0;
-            Span<char> buffer = stackalloc char[20];
+            var buffer = new StringBuilder();
 
             for (var i = 3; i >= 0; i--)
             {
-                var octet = (addr >> i * 8) % 256;
-                octet.TryFormat(buffer[index..], out var len);
-                index += len;
-                buffer[index++] = '.';
+                var octet = (addr >> (8 * i)) % 256;
+                buffer.Append(octet);
+                buffer.Append('.');
             }
 
-            {
-                buffer[index - 1] = '/';
-                prefix.TryFormat(buffer[index..], out var len);
-                index += len;
-            }
-
-            return new string(buffer[..index]);
+            buffer[^1] = '/';
+            buffer.Append(prefix);
+            return buffer.ToString();
         }
     }
 }
