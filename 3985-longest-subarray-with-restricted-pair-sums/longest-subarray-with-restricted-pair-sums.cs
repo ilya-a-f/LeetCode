@@ -9,7 +9,7 @@ public class Solution
         {
             var num = nums[right];
 
-            while (!CanExpand(num))
+            while (left < right && !CanExpand(num))
             {
                 if (--freq[nums[left]] == 0)
                     freq.Remove(nums[left]);
