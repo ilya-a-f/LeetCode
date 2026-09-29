@@ -21,12 +21,12 @@ public class Solution
             var min = addr;
             var max = addr | ~mask;
 
-            if (min > addrLast || addrFirst > max)
+            if (addrLast < min || max < addrFirst)
                 return;
-            
+
             if (addrFirst <= min && max <= addrLast)
             {
-                result.Add(ToCIDR(addr, mask));
+                result.Add(Format(addr, mask));
                 return;
             }
 
@@ -34,18 +34,27 @@ public class Solution
             Dfs(addr | nextBit, mask | nextBit, nextBit >> 1);
         }
 
-        string ToCIDR(uint addr, uint mask)
+        string Format(uint addr, uint mask)
         {
-            var buffer = "";
+            var index = 0;
+            Span<char> buffer = stackalloc char[20];
 
             for (var i = 3; i >= 0; i--)
             {
-                var octet = (addr >> (8 * i)) % 256;
-                buffer += octet.ToString() + '.';
+                var octet = (addr >> i * 8) % 256;
+                octet.TryFormat(buffer[index..], out var len);
+                index += len;
+                buffer[index++] = '.';
             }
 
-            buffer = buffer[..^1] + '/' + uint.PopCount(mask);
-            return buffer;
+            {
+                buffer[index - 1] = '/';
+                var count = uint.PopCount(mask);
+                count.TryFormat(buffer[index..], out var len);
+                index += len;
+            }
+
+            return new string(buffer[..index]);
         }
     }
 }
