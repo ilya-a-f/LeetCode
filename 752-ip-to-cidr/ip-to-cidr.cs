@@ -14,7 +14,7 @@ public class Solution
 
         void ScanBlocksDfs(int prefixLen, uint addr)
         {
-            var currentBit = 1UL << 32 - prefixLen;
+            var currentBit = 1UL << (32 - prefixLen);
             var suffixMask = (uint)(currentBit - 1);
             var blockStart = addr & ~suffixMask;
             var blockEnd   = addr |  suffixMask;
@@ -29,7 +29,7 @@ public class Solution
             // block range overlapping with address range
             if (blockStart <= addrEnd && addrStart <= blockEnd)
             {
-                var nextBit = (uint)(currentBit >> 1);
+                var nextBit = 1U << (31 - prefixLen);
                 ScanBlocksDfs(prefixLen + 1, blockStart);
                 ScanBlocksDfs(prefixLen + 1, blockStart | nextBit);
             }
