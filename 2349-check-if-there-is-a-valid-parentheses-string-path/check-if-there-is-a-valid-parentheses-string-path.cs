@@ -4,22 +4,20 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        UInt128 prevCol = UInt128.Zero;
-        Span<UInt128> dp = stackalloc UInt128[n];
 
+        Span<UInt128> dp = stackalloc UInt128[n];
         dp[0] = UInt128.One;
 
-        for (var row = 0; row < m; row++, prevCol = 0)
+        for (var row = 0; row < m; row++)
         for (var col = 0; col < n; col++)
         {
-            dp[col] |= prevCol;
+            if (col > 0)
+                dp[col] |= dp[col - 1];
 
             if (grid[row][col] == '(')
                 dp[col] <<= 1;
             else
                 dp[col] >>= 1;
-
-            prevCol = dp[col];
         }
 
         return UInt128.IsOddInteger(dp[^1]);
