@@ -7,15 +7,17 @@ public class Solution
 
         var addrStart = ParseIP(ip);
         var addrEnd = (uint)(addrStart + n - 1);
+        var commonPrefix = BitOperations.LeadingZeroCount(addrStart ^ addrEnd);
 
-        Dfs(prefixLen: 0, blockStart: 0);
+        Dfs(prefixLen: commonPrefix, blockAddr: addrStart);
         return result;
 
-        void Dfs(int prefixLen, uint blockStart)
+        void Dfs(int prefixLen, uint blockAddr)
         {
             var suffixLen = sizeof(uint) * 8 - prefixLen;
             var suffixMask = (uint)((1UL << suffixLen) - 1);
-            var blockEnd = blockStart | suffixMask;
+            var blockStart = blockAddr & ~suffixMask;
+            var blockEnd = blockAddr | suffixMask;
 
             // block range fully covered by address range
             if (addrStart <= blockStart && blockEnd <= addrEnd)
