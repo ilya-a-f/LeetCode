@@ -2,18 +2,12 @@ public class Solution
 {
     public IList<string> IpToCIDR(string ip, int n)
     {
-        var addrStart = 0U;
-        var span = ip.AsSpan();
         var result = new List<string>();
         var buffer = new StringBuilder();
 
-        foreach (var range in span.Split('.'))
-        {
-            var octet = uint.Parse(span[range]);
-            addrStart = (addrStart << 8) | octet;
-        }
-
+        var addrStart = ParseAsIP(ip);
         var addrEnd = addrStart + n - 1;
+
         Dfs(networkLen: 0, blockStart: 0);
         return result;
 
@@ -36,6 +30,16 @@ public class Solution
                 Dfs(networkLen + 1, blockStart);
                 Dfs(networkLen + 1, blockStart | 1U << hostLen - 1);
             }
+        }
+
+        uint ParseAsIP(ReadOnlySpan<char> span)
+        {
+            var addr = 0U;
+
+            foreach (var range in span.Split('.'))
+                addr = addr << 8 | uint.Parse(span[range]);
+
+            return addr;
         }
 
         string FormatAsCIDR(uint addr, int prefix)
