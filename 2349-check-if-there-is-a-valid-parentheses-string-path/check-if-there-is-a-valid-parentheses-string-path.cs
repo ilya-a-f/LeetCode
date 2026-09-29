@@ -4,8 +4,8 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var dp = new UInt128[n];
         var prevCol = UInt128.Zero;
+        Span<UInt128> dp = stackalloc UInt128[n];
 
         dp[0] |= 1;
 
