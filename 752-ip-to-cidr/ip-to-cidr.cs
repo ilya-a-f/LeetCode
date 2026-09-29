@@ -7,9 +7,8 @@ public class Solution
 
         var addrStart = ParseIP(ip);
         var addrEnd = (uint)(addrStart + n - 1);
-        var commonPrefix = BitOperations.LeadingZeroCount(addrStart ^ addrEnd);
-        ScanBlocksDfs(prefixLen: commonPrefix, addr: addrStart);
 
+        ScanBlocksDfs(prefixLen: 0, addr: addrStart);
         return result;
 
         void ScanBlocksDfs(int prefixLen, uint addr)
