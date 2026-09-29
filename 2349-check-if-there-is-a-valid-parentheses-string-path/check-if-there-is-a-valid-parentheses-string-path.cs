@@ -11,8 +11,9 @@ public class Solution
 
         Span<UInt128> dp = stackalloc UInt128[n];
         dp[0] = UInt128.One;
+        var rowValue = UInt128.Zero;
 
-        for (var row = 0; row < m; row++)
+        for (var row = 0; row < m; row++, rowValue = 0)
         for (var col = 0; col < n; col++)
         {
             if (col > 0)
@@ -22,6 +23,10 @@ public class Solution
                 dp[col] <<= 1;
             else
                 dp[col] >>= 1;
+            
+            rowValue |= dp[col];
+            if (col + 1 == n && rowValue == 0)
+                return false;
         }
 
         return UInt128.IsOddInteger(dp[^1]);
