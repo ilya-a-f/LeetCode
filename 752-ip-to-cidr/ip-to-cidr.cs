@@ -8,16 +8,16 @@ public class Solution
         var addrStart = ParseIP(ip);
         var addrEnd = (uint)(addrStart + n - 1);
         var commonPrefix = BitOperations.LeadingZeroCount(addrStart ^ addrEnd);
-        Dfs(prefixLen: commonPrefix, blockAddr: addrStart);
+        ScanBlocksDfs(prefixLen: commonPrefix, addr: addrStart);
 
         return result;
 
-        void Dfs(int prefixLen, uint blockAddr)
+        void ScanBlocksDfs(int prefixLen, uint addr)
         {
             var suffixLen = sizeof(uint) * 8 - prefixLen;
             var suffixMask = (uint)((1UL << suffixLen) - 1);
-            var blockStart = blockAddr & ~suffixMask;
-            var blockEnd = blockAddr | suffixMask;
+            var blockStart = addr & ~suffixMask;
+            var blockEnd = addr | suffixMask;
 
             // block range fully covered by address range
             if (addrStart <= blockStart && blockEnd <= addrEnd)
@@ -29,8 +29,9 @@ public class Solution
             // block range overlapping with address range
             if (blockStart <= addrEnd && addrStart <= blockEnd)
             {
-                Dfs(prefixLen + 1, blockStart);
-                Dfs(prefixLen + 1, blockStart | 1U << (suffixLen - 1));
+                var nextBit = 1U << (suffixLen - 1);
+                ScanBlocksDfs(prefixLen + 1, blockStart);
+                ScanBlocksDfs(prefixLen + 1, addr | nextBit);
             }
         }
 
