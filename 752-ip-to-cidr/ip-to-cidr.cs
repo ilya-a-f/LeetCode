@@ -47,7 +47,7 @@ public class Solution
 
             for (var i = 3; i >= 0; i--)
             {
-                var octet = (addr >> (8 * i)) % 256;
+                var octet = (addr >> i * 8) % 256;
                 buffer.Append(octet);
                 buffer.Append('.');
             }
