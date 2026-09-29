@@ -6,7 +6,7 @@ public class Solution
         var buffer = new StringBuilder();
 
         var addrStart = ParseAsIP(ip);
-        var addrEnd = addrStart + n - 1;
+        var addrEnd = (uint)(addrStart + n - 1);
 
         Dfs(networkLen: 0, blockStart: 0);
         return result;
@@ -14,7 +14,7 @@ public class Solution
         void Dfs(int networkLen, uint blockStart)
         {
             var hostLen = sizeof(uint) * 8 - networkLen;
-            var hostMask = (uint)(1UL << hostLen) - 1;
+            var hostMask = (uint)((1UL << hostLen) - 1);
             var blockEnd = blockStart | hostMask;
 
             // block range fully covered by address range
