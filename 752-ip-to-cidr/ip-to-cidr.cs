@@ -1,5 +1,7 @@
 public class Solution
 {
+    const uint FullMask = 0xFFFFFFFFU;
+
     public IList<string> IpToCIDR(string ip, int n)
     {
         var addrFirst = 0U;
@@ -13,11 +15,12 @@ public class Solution
         }
 
         var addrLast = addrFirst + n - 1;
-        Dfs(mask: 0, addr: 0);
+        Dfs(addr: 0, prefix: 0);
         return result;
 
-        void Dfs(uint mask, uint addr)
+        void Dfs(uint addr, int prefix)
         {
+            var mask = prefix == 0 ? 0U : 0xFFFFFFFFU << (32 - prefix);
             var addrMin = addr;
             var addrMax = addr | ~mask;
 
@@ -28,16 +31,16 @@ public class Solution
             // full covered
             if (addrFirst <= addrMin && addrMax <= addrLast)
             {
-                result.Add(Format(addr, mask));
+                result.Add(Format(addr, prefix));
                 return;
             }
 
-            var bit = 1U << (31 - (int)uint.PopCount(mask));
-            Dfs(mask | bit, addr);
-            Dfs(mask | bit, addr | bit);
+            var bit = 1U << (31 - prefix);
+            Dfs(addr      , prefix + 1);
+            Dfs(addr | bit, prefix + 1);
         }
 
-        string Format(uint addr, uint mask)
+        string Format(uint addr, int prefix)
         {
             var index = 0;
             Span<char> buffer = stackalloc char[20];
@@ -52,8 +55,7 @@ public class Solution
 
             {
                 buffer[index - 1] = '/';
-                var count = uint.PopCount(mask);
-                count.TryFormat(buffer[index..], out var len);
+                prefix.TryFormat(buffer[index..], out var len);
                 index += len;
             }
 
