@@ -12,10 +12,12 @@ public class Solution
         for (var row = 0; row < m; row++, prevCol = 0)
         for (var col = 0; col < n; col++)
         {
-            var open = grid[row][col] == '(';
-            dp[col]  = open ? dp[col] << 1 : dp[col] >> 1;
-            dp[col] |= open ? prevCol << 1 : prevCol >> 1;
-            prevCol  = dp[col];
+            dp[col] |= prevCol;
+
+            if (grid[row][col] == '(')
+                prevCol = dp[col] <<= 1;
+            else
+                prevCol = dp[col] >>= 1;
         }
 
         return UInt128.IsOddInteger(dp[^1]);
