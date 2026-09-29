@@ -1,7 +1,5 @@
 public class Solution
 {
-    const uint FullMask = 0xFFFFFFFFU;
-
     public IList<string> IpToCIDR(string ip, int n)
     {
         var addrFirst = 0U;
