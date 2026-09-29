@@ -13,7 +13,8 @@ public class Solution
 
         void ScanBlocksDfs(int prefixLen, uint blockStart)
         {
-            var suffixMask = prefixLen == 32 ? 0u : uint.MaxValue >> prefixLen;
+            var currentBit = 1UL << (32 - prefixLen);
+            var suffixMask = (uint)(currentBit - 1);
             var blockEnd = blockStart | suffixMask;
 
             // block range fully covered by address range
