@@ -9,12 +9,10 @@ public class Solution
         {
             var num = nums[right];
 
-            while (left < right && !CanExpand(num))
+            for (; left < right && !CanExpand(num); left++)
             {
                 if (--freq[nums[left]] == 0)
                     freq.Remove(nums[left]);
-
-                left += 1;
             }
 
             freq[num] = freq.GetValueOrDefault(num) + 1;
