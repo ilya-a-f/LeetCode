@@ -2,7 +2,7 @@ public class Solution
 {
     public IList<string> IpToCIDR(string ip, int n)
     {
-        var addrMin = 0U;
+        var addrStart = 0U;
         var span = ip.AsSpan();
         var result = new List<string>();
         var buffer = new StringBuilder();
@@ -10,35 +10,35 @@ public class Solution
         foreach (var range in span.Split('.'))
         {
             var octet = uint.Parse(span[range]);
-            addrMin = (addrMin << 8) | octet;
+            addrStart = (addrStart << 8) | octet;
         }
 
-        var addrMax = addrMin + n - 1;
-        Dfs(networkLen: 0, addrStart: 0);
+        var addrEnd = addrStart + n - 1;
+        Dfs(networkLen: 0, blockStart: 0);
         return result;
 
-        void Dfs(int networkLen, uint addrStart)
+        void Dfs(int networkLen, uint blockStart)
         {
-            var hostLen = 32 - networkLen;
-            var hostMask = (1UL << hostLen) - 1;
-            var addrEnd = addrStart | (uint)hostMask;
+            var hostLen = sizeof(uint) * 8 - networkLen;
+            var hostMask = (uint)(1UL << hostLen) - 1;
+            var blockEnd = blockStart | hostMask;
 
-            // non overlapping
-            if (addrMax < addrStart || addrEnd < addrMin)
-                return;
-
-            // full covered
-            if (addrMin <= addrStart && addrEnd <= addrMax)
+            // block range fully covered by address range
+            if (addrStart <= blockStart && blockEnd <= addrEnd)
             {
-                result.Add(Format(addrStart, networkLen));
+                result.Add(FormatAsCIDR(blockStart, networkLen));
                 return;
             }
 
-            Dfs(networkLen + 1, addrStart);
-            Dfs(networkLen + 1, addrStart | 1U << hostLen - 1);
+            // block range overlapping with address range
+            if (blockStart <= addrEnd && addrStart <= blockEnd)
+            {
+                Dfs(networkLen + 1, blockStart);
+                Dfs(networkLen + 1, blockStart | 1U << hostLen - 1);
+            }
         }
 
-        string Format(uint addr, int prefix)
+        string FormatAsCIDR(uint addr, int prefix)
         {
             buffer.Clear();
 
