@@ -5,6 +5,10 @@ public class Solution
         var m = grid.Length;
         var n = grid[0].Length;
 
+        if (int.IsOddInteger(m + n - 1) ||
+            grid[0][0] == ')')
+            return false;
+
         Span<UInt128> dp = stackalloc UInt128[n];
         dp[0] = UInt128.One;
 
