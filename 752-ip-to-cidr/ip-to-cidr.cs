@@ -3,7 +3,7 @@ public class Solution
     public IList<string> IpToCIDR(string ip, int n)
     {
         var result = new List<string>();
-        var buffer = new StringBuilder();
+        var formatBuffer = new StringBuilder();
 
         var addrStart = ParseIP(ip);
         var addrEnd = (uint)(addrStart + n - 1);
@@ -22,7 +22,7 @@ public class Solution
             // block range fully covered by address range
             if (addrStart <= blockStart && blockEnd <= addrEnd)
             {
-                result.Add(FormatCIDR(blockStart, prefixLen));
+                result.Add(FormatCIDR(prefixLen, blockStart));
                 return;
             }
 
@@ -31,7 +31,7 @@ public class Solution
             {
                 var nextBit = 1U << (suffixLen - 1);
                 ScanBlocksDfs(prefixLen + 1, blockStart);
-                ScanBlocksDfs(prefixLen + 1, addr | nextBit);
+                ScanBlocksDfs(prefixLen + 1, blockStart | nextBit);
             }
         }
 
@@ -45,20 +45,20 @@ public class Solution
             return addr;
         }
 
-        string FormatCIDR(uint blockAddr, int prefixLen)
+        string FormatCIDR(int prefixLen, uint addr)
         {
-            buffer.Clear();
+            formatBuffer.Clear();
 
             for (var i = 3; i >= 0; i--)
             {
-                var octet = (blockAddr >> i * 8) % 256;
-                buffer.Append(octet);
-                buffer.Append('.');
+                var octet = (addr >> i * 8) % 256;
+                formatBuffer.Append(octet);
+                formatBuffer.Append('.');
             }
 
-            buffer[^1] = '/';
-            buffer.Append(prefixLen);
-            return buffer.ToString();
+            formatBuffer[^1] = '/';
+            formatBuffer.Append(prefixLen);
+            return formatBuffer.ToString();
         }
     }
 }
