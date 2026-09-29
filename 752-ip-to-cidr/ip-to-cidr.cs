@@ -18,13 +18,15 @@ public class Solution
 
         void Dfs(uint addr, uint mask, uint nextBit)
         {
-            var min = addr;
-            var max = addr | ~mask;
+            var addrMin = addr;
+            var addrMax = addr | ~mask;
 
-            if (addrLast < min || max < addrFirst)
+            // non overlapping
+            if (addrLast < addrMin || addrMax < addrFirst)
                 return;
 
-            if (addrFirst <= min && max <= addrLast)
+            // full covered
+            if (addrFirst <= addrMin && addrMax <= addrLast)
             {
                 result.Add(Format(addr, mask));
                 return;
