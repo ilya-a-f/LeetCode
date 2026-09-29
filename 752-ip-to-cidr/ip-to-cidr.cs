@@ -8,8 +8,8 @@ public class Solution
         var addrStart = ParseIP(ip);
         var addrEnd = (uint)(addrStart + n - 1);
         var commonPrefix = BitOperations.LeadingZeroCount(addrStart ^ addrEnd);
-
         Dfs(prefixLen: commonPrefix, blockAddr: addrStart);
+
         return result;
 
         void Dfs(int prefixLen, uint blockAddr)
