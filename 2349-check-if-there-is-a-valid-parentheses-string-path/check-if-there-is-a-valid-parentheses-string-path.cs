@@ -15,9 +15,11 @@ public class Solution
             dp[col] |= prevCol;
 
             if (grid[row][col] == '(')
-                prevCol = dp[col] <<= 1;
+                dp[col] <<= 1;
             else
-                prevCol = dp[col] >>= 1;
+                dp[col] >>= 1;
+
+            prevCol = dp[col];
         }
 
         return UInt128.IsOddInteger(dp[^1]);
