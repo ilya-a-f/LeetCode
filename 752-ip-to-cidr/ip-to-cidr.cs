@@ -19,9 +19,8 @@ public class Solution
 
         void Dfs(uint addr, int prefix)
         {
-            var mask = prefix == 0 ? 0U : 0xFFFFFFFFU << (32 - prefix);
             var addrMin = addr;
-            var addrMax = addr | ~mask;
+            var addrMax = addr | (uint)((1UL << (32 - prefix)) - 1);
 
             // non overlapping
             if (addrLast < addrMin || addrMax < addrFirst)
