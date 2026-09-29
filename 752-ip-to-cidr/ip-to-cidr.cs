@@ -8,15 +8,14 @@ public class Solution
         var addrStart = ParseIP(ip);
         var addrEnd = (uint)(addrStart + n - 1);
 
-        ScanBlocksDfs(prefixLen: 0, addr: addrStart);
+        ScanBlocksDfs(prefixLen: 0, blockStart: 0);
         return result;
 
-        void ScanBlocksDfs(int prefixLen, uint addr)
+        void ScanBlocksDfs(int prefixLen, uint blockStart)
         {
             var currentBit = 1UL << (32 - prefixLen);
             var suffixMask = (uint)(currentBit - 1);
-            var blockStart = addr & ~suffixMask;
-            var blockEnd = addr | suffixMask;
+            var blockEnd = blockStart | suffixMask;
 
             // block range fully covered by address range
             if (addrStart <= blockStart && blockEnd <= addrEnd)
