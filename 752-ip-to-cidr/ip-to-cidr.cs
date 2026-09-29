@@ -13,10 +13,10 @@ public class Solution
         }
 
         var addrLast = addrFirst + n - 1;
-        Dfs(addr: 0, mask: 0, nextBit: 1U << 31);
+        Dfs(mask: 0, addr: 0);
         return result;
 
-        void Dfs(uint addr, uint mask, uint nextBit)
+        void Dfs(uint mask, uint addr)
         {
             var addrMin = addr;
             var addrMax = addr | ~mask;
@@ -32,8 +32,9 @@ public class Solution
                 return;
             }
 
-            Dfs(addr          , mask | nextBit, nextBit >> 1);
-            Dfs(addr | nextBit, mask | nextBit, nextBit >> 1);
+            var bit = 1U << (31 - (int)uint.PopCount(mask));
+            Dfs(mask | bit, addr);
+            Dfs(mask | bit, addr | bit);
         }
 
         string Format(uint addr, uint mask)
