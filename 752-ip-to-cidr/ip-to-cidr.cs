@@ -14,7 +14,7 @@ public class Solution
 
         void ScanBlocksDfs(int prefixLen, uint addr)
         {
-            var suffixMask = (uint)((1UL << 32 - prefixLen) - 1);
+            var suffixMask = (uint)((1UL << (32 - prefixLen)) - 1);
             var blockStart = addr & ~suffixMask;
             var blockEnd = addr | suffixMask;
 
