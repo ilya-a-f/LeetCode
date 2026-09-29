@@ -2,7 +2,7 @@ public class Solution
 {
     public IList<string> IpToCIDR(string ip, int n)
     {
-        var addrFirst = 0U;
+        var addrMin = 0U;
         var span = ip.AsSpan();
         var result = new List<string>();
         var buffer = new StringBuilder();
@@ -10,32 +10,32 @@ public class Solution
         foreach (var range in span.Split('.'))
         {
             var octet = uint.Parse(span[range]);
-            addrFirst = (addrFirst << 8) | octet;
+            addrMin = (addrMin << 8) | octet;
         }
 
-        var addrLast = addrFirst + n - 1;
-        Dfs(addr: 0, prefix: 0);
+        var addrMax = addrMin + n - 1;
+        Dfs(networkLen: 0, addrStart: 0);
         return result;
 
-        void Dfs(uint addr, int prefix)
+        void Dfs(int networkLen, uint addrStart)
         {
-            var addrMin = addr;
-            var addrMax = addr | (uint)((1UL << (32 - prefix)) - 1);
+            var hostLen = 32 - networkLen;
+            var hostMask = (1UL << hostLen) - 1;
+            var addrEnd = addrStart | (uint)hostMask;
 
             // non overlapping
-            if (addrLast < addrMin || addrMax < addrFirst)
+            if (addrMax < addrStart || addrEnd < addrMin)
                 return;
 
             // full covered
-            if (addrFirst <= addrMin && addrMax <= addrLast)
+            if (addrMin <= addrStart && addrEnd <= addrMax)
             {
-                result.Add(Format(addr, prefix));
+                result.Add(Format(addrStart, networkLen));
                 return;
             }
 
-            var nextBit = 1U << (31 - prefix);
-            Dfs(addr          , prefix + 1);
-            Dfs(addr | nextBit, prefix + 1);
+            Dfs(networkLen + 1, addrStart);
+            Dfs(networkLen + 1, addrStart | 1U << hostLen - 1);
         }
 
         string Format(uint addr, int prefix)
