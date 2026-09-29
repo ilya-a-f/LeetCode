@@ -4,6 +4,10 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
+
+        if (grid[0][0] == ')' || int.IsOddInteger(m + n - 1))
+            return false;
+
         var dp = new UInt128[n];
         var prevCol = UInt128.Zero;
 
