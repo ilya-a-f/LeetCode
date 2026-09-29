@@ -4,10 +4,10 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var prevCol = UInt128.Zero;
+        UInt128 prevCol = UInt128.Zero;
         Span<UInt128> dp = stackalloc UInt128[n];
 
-        dp[0] |= 1;
+        dp[0] = UInt128.One;
 
         for (var row = 0; row < m; row++, prevCol = 0)
         for (var col = 0; col < n; col++)
