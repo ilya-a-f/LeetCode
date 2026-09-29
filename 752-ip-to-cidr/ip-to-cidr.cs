@@ -17,7 +17,7 @@ public class Solution
             var currentBit = 1UL << (32 - prefixLen);
             var suffixMask = (uint)(currentBit - 1);
             var blockStart = addr & ~suffixMask;
-            var blockEnd   = addr |  suffixMask;
+            var blockEnd = addr | suffixMask;
 
             // block range fully covered by address range
             if (addrStart <= blockStart && blockEnd <= addrEnd)
