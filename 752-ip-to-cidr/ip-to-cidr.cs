@@ -5,34 +5,34 @@ public class Solution
         var result = new List<string>();
         var buffer = new StringBuilder();
 
-        var addrStart = ParseAsIP(ip);
+        var addrStart = ParseIP(ip);
         var addrEnd = (uint)(addrStart + n - 1);
 
-        Dfs(networkLen: 0, blockStart: 0);
+        Dfs(prefixLen: 0, blockStart: 0);
         return result;
 
-        void Dfs(int networkLen, uint blockStart)
+        void Dfs(int prefixLen, uint blockStart)
         {
-            var hostLen = sizeof(uint) * 8 - networkLen;
-            var hostMask = (uint)((1UL << hostLen) - 1);
-            var blockEnd = blockStart | hostMask;
+            var suffixLen = sizeof(uint) * 8 - prefixLen;
+            var suffixMask = (uint)((1UL << suffixLen) - 1);
+            var blockEnd = blockStart | suffixMask;
 
             // block range fully covered by address range
             if (addrStart <= blockStart && blockEnd <= addrEnd)
             {
-                result.Add(FormatAsCIDR(blockStart, networkLen));
+                result.Add(FormatCIDR(blockStart, prefixLen));
                 return;
             }
 
             // block range overlapping with address range
             if (blockStart <= addrEnd && addrStart <= blockEnd)
             {
-                Dfs(networkLen + 1, blockStart);
-                Dfs(networkLen + 1, blockStart | 1U << hostLen - 1);
+                Dfs(prefixLen + 1, blockStart);
+                Dfs(prefixLen + 1, blockStart | 1U << (suffixLen - 1));
             }
         }
 
-        uint ParseAsIP(ReadOnlySpan<char> span)
+        uint ParseIP(ReadOnlySpan<char> span)
         {
             var addr = 0U;
 
@@ -42,19 +42,19 @@ public class Solution
             return addr;
         }
 
-        string FormatAsCIDR(uint addr, int prefix)
+        string FormatCIDR(uint blockAddr, int prefixLen)
         {
             buffer.Clear();
 
             for (var i = 3; i >= 0; i--)
             {
-                var octet = (addr >> i * 8) % 256;
+                var octet = (blockAddr >> i * 8) % 256;
                 buffer.Append(octet);
                 buffer.Append('.');
             }
 
             buffer[^1] = '/';
-            buffer.Append(prefix);
+            buffer.Append(prefixLen);
             return buffer.ToString();
         }
     }
