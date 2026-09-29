@@ -7,6 +7,7 @@ public class Solution
         var addrFirst = 0U;
         var span = ip.AsSpan();
         var result = new List<string>();
+        var buffer = new StringBuilder();
 
         foreach (var range in span.Split('.'))
         {
@@ -42,7 +43,7 @@ public class Solution
 
         string Format(uint addr, int prefix)
         {
-            var buffer = new StringBuilder();
+            buffer.Clear();
 
             for (var i = 3; i >= 0; i--)
             {
