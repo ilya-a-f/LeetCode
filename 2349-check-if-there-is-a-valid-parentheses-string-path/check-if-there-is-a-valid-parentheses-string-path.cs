@@ -5,7 +5,7 @@ public class Solution
         var m = grid.Length;
         var n = grid[0].Length;
 
-        if (int.IsOddInteger(m + n - 1) ||
+        if (int.IsOddInteger(m + n + 1) ||
             grid[^1][^1] == '(' ||
             grid[0][0] == ')')
             return false;
