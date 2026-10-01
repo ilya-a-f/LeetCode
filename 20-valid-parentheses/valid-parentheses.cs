@@ -19,7 +19,7 @@ public class Solution
                 case ']' when peek == '[':
                     stack.Pop();
                     break;
-                
+
                 default:
                     return false;
             }
