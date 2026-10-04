@@ -18,22 +18,14 @@ public class Solution
             if (cache.TryGetValue(key, out var result))
                 return result;
 
-            if (s[index] == '*' && CheckValidString(index + 1, balance))
-                return true;
-
-            if (s[index] == '*' && CheckValidString(index + 1, balance + 1))
-                return true;
-
-            if (s[index] == '*' && CheckValidString(index + 1, balance - 1))
-                return true;
-
-            if (s[index] == '(' && CheckValidString(index + 1, balance + 1))
-                return true;
-
-            if (s[index] == ')' && CheckValidString(index + 1, balance - 1))
-                return true;
-
-            return cache[key] = false;
+            return cache[key] = s[index] switch
+            {
+                '*' => CheckValidString(index + 1, balance)
+                    || CheckValidString(index + 1, balance + 1)
+                    || CheckValidString(index + 1, balance - 1),
+                '(' => CheckValidString(index + 1, balance + 1),
+                ')' => CheckValidString(index + 1, balance - 1),
+            };
         }
     }
 }
