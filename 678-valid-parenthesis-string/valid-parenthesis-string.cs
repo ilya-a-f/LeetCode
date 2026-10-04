@@ -20,7 +20,7 @@ public class Solution
 
             return cache[key] = s[index] switch
             {
-                '*' => CheckValidString(index + 1, balance)
+                '*' => CheckValidString(index + 1, balance + 0)
                     || CheckValidString(index + 1, balance + 1)
                     || CheckValidString(index + 1, balance - 1),
                 '(' => CheckValidString(index + 1, balance + 1),
