@@ -14,6 +14,7 @@ public class Solution
                 return balance == 0;
 
             var key = (index, balance);
+
             if (cache.TryGetValue(key, out var result))
                 return result;
 
@@ -22,7 +23,7 @@ public class Solution
 
             if (s[index] == '*' && CheckValidString(index + 1, balance + 1))
                 return true;
-            
+
             if (s[index] == '*' && CheckValidString(index + 1, balance - 1))
                 return true;
 
@@ -34,6 +35,5 @@ public class Solution
 
             return cache[key] = false;
         }
-        
     }
 }
