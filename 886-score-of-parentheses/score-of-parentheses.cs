@@ -16,8 +16,8 @@ public class Solution
 
             if (c == ')')
             {
-                score += added ? 0 : 1 << level - 1;
                 level -= 1;
+                score += added ? 0 : 1 << level;
                 added = true;
             }
         }
