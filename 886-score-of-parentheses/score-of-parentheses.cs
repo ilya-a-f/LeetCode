@@ -20,8 +20,8 @@ public class Solution
 
                 case ')' when !skipScoring:
                     depth -= 1;
-                    skipScoring = true;
                     score += 1 << depth;
+                    skipScoring = true;
                     break;
             }
         }
