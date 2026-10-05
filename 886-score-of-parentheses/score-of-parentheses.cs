@@ -8,17 +8,22 @@ public class Solution
 
         foreach (var c in s)
         {
-            if (c == '(')
+            switch (c)
             {
-                added = false;
-                level += 1;
-            }
+                case '(':
+                    added = false;
+                    level += 1;
+                    break;
 
-            if (c == ')')
-            {
-                level -= 1;
-                score += added ? 0 : 1 << level;
-                added = true;
+                case ')' when added:
+                    level -= 1;
+                    break;
+
+                case ')' when !added:
+                    added = true;
+                    level -= 1;
+                    score += 1 << level;
+                    break;
             }
         }
 
