@@ -4,7 +4,9 @@ public class Solution
     {
         var n = regular.Length;
         var result = new long[n];
-        long regularCurr = 0, expressCurr = expressCost;
+
+        long regularCurr = 0;
+        long expressCurr = expressCost;
 
         for (var i = 0; i < n; i++)
         {
