@@ -4,23 +4,23 @@ public class Solution
     {
         var score = 0;
         var level = 0;
-        var added = false;
+        var closed = false;
 
         foreach (var c in s)
         {
             switch (c)
             {
                 case '(':
-                    added = false;
+                    closed = false;
                     level += 1;
                     break;
 
-                case ')' when added:
+                case ')' when closed:
                     level -= 1;
                     break;
 
-                case ')' when !added:
-                    added = true;
+                case ')' when !closed:
+                    closed = true;
                     level -= 1;
                     score += 1 << level;
                     break;
