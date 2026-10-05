@@ -2,30 +2,32 @@ public class Solution
 {
     public bool CheckValidString(string s)
     {
-        var cache = new Dictionary<(int, int), bool>();
-        return CheckValidString(index: 0, balance: 0);
+        var balanceMax = 0;
+        var balanceMin = 0;
 
-        bool CheckValidString(int index, int balance)
+        foreach (var c in s)
         {
-            if (balance < 0)
+            balanceMax += c switch
+            {
+                '(' => +1,
+                ')' => -1,
+                '*' => +1,
+            };
+
+            balanceMin += c switch
+            {
+                '(' => +1,
+                ')' => -1,
+                '*' => -1,
+            };
+
+            if (balanceMax < 0)
                 return false;
 
-            if (index == s.Length)
-                return balance == 0;
-
-            var key = (index, balance);
-
-            if (cache.TryGetValue(key, out var result))
-                return result;
-
-            return cache[key] = s[index] switch
-            {
-                '*' => CheckValidString(index + 1, balance + 0)
-                    || CheckValidString(index + 1, balance + 1)
-                    || CheckValidString(index + 1, balance - 1),
-                '(' => CheckValidString(index + 1, balance + 1),
-                ')' => CheckValidString(index + 1, balance - 1),
-            };
+            if (balanceMin < 0)
+                balanceMin = 0;
         }
+
+        return balanceMin == 0;
     }
 }
