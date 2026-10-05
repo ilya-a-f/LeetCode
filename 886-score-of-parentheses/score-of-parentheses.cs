@@ -3,7 +3,7 @@ public class Solution
     public int ScoreOfParentheses(string s)
     {
         var score = 0;
-        var level = 0;
+        var depth = 0;
         var closed = false;
 
         foreach (var c in s)
@@ -11,18 +11,18 @@ public class Solution
             switch (c)
             {
                 case '(':
+                    depth += 1;
                     closed = false;
-                    level += 1;
                     break;
 
                 case ')' when closed:
-                    level -= 1;
+                    depth -= 1;
                     break;
 
                 case ')' when !closed:
+                    depth -= 1;
                     closed = true;
-                    level -= 1;
-                    score += 1 << level;
+                    score += 1 << depth;
                     break;
             }
         }
