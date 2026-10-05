@@ -4,24 +4,14 @@ public class Solution
     {
         var n = regular.Length;
         var result = new long[n];
-        var expressCosts = new long[n + 1];
-        var regularCosts = new long[n + 1];
-        Array.Fill(expressCosts, long.MaxValue);
-        Array.Fill(regularCosts, long.MaxValue);
-        expressCosts[0] = expressCost;
-        regularCosts[0] = 0;
+        long regCostMin = 0, expCostMin = expressCost;
 
-        for (var i = 1; i <= n; i++)
+        for (var i = 0; i < n; i++)
         {
-            var r1 = regularCosts[i - 1] + regular[i - 1];
-            var r2 = expressCosts[i - 1] + regular[i - 1];
-            regularCosts[i] = Math.Min(r1, r2);
-
-            var e1 = expressCosts[i - 1] + express[i - 1];
-            var e2 = regularCosts[i - 1] + express[i - 1] + expressCost;
-            expressCosts[i] = Math.Min(e1, e2);
-
-            result[i - 1] = Math.Min(regularCosts[i], expressCosts[i]);
+            var nextR = Math.Min(expCostMin, regCostMin) + regular[i];
+            var nextE = Math.Min(expCostMin, regCostMin + expressCost) + express[i];
+            (regCostMin, expCostMin) = (nextR, nextE);
+            result[i] = Math.Min(regCostMin, expCostMin);
         }
 
         return result;
