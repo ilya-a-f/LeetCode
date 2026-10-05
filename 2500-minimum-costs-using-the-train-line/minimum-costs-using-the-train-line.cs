@@ -4,14 +4,17 @@ public class Solution
     {
         var n = regular.Length;
         var result = new long[n];
-        long regCostMin = 0, expCostMin = expressCost;
+        long regularCurr = 0, expressCurr = expressCost;
 
         for (var i = 0; i < n; i++)
         {
-            var nextR = Math.Min(expCostMin, regCostMin) + regular[i];
-            var nextE = Math.Min(expCostMin, regCostMin + expressCost) + express[i];
-            (regCostMin, expCostMin) = (nextR, nextE);
-            result[i] = Math.Min(regCostMin, expCostMin);
+            var regularPrev = Math.Min(expressCurr, regularCurr);
+            var expressPrev = Math.Min(expressCurr, regularCurr + expressCost);
+
+            regularCurr = regularPrev + regular[i];
+            expressCurr = expressPrev + express[i];
+
+            result[i] = Math.Min(regularCurr, expressCurr);
         }
 
         return result;
