@@ -2,9 +2,8 @@ public class Solution
 {
     public int ScoreOfParentheses(string s)
     {
-        var score = 0;
-        var depth = 0;
-        var closed = false;
+        int score = 0, depth = 0;
+        bool skipScoring = false;
 
         foreach (var c in s)
         {
@@ -12,16 +11,16 @@ public class Solution
             {
                 case '(':
                     depth += 1;
-                    closed = false;
+                    skipScoring = false;
                     break;
 
-                case ')' when closed:
+                case ')' when skipScoring:
                     depth -= 1;
                     break;
 
-                case ')' when !closed:
+                case ')' when !skipScoring:
                     depth -= 1;
-                    closed = true;
+                    skipScoring = true;
                     score += 1 << depth;
                     break;
             }
