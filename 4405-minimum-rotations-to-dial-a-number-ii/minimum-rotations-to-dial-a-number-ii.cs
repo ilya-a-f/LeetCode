@@ -2,25 +2,25 @@ public class Solution
 {
     public int MinRotations(int n, string s)
     {
-        var result = 0;
         var prev = '0';
-        var diff = 0;
+        var result = 0;
+        var maxDiff = 0;
 
         foreach (var curr in s)
         {
-            var rot = GetRotation(curr, prev);
-            var alt = GetRotation(s[^1], prev);
-            diff = Math.Max(rot - alt, diff);
+            var rot = GetRotation(prev, curr);
+            var alt = GetRotation(prev, s[^1]);
+            maxDiff = Math.Max(rot - alt, maxDiff);
             result += rot;
             prev = curr;
         }
 
-        return result - diff;
+        return result - maxDiff;
 
-        int GetRotation(int curr, int prev)
+        static int GetRotation(int prev, int curr)
         {
-            var diff = Math.Abs(curr - prev);
-            return Math.Min(diff, 10 - diff);
+            var abs = Math.Abs(prev - curr);
+            return Math.Min(abs, 10 - abs);
         }
     }
 }
