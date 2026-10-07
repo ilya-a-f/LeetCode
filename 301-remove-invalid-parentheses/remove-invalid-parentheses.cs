@@ -4,12 +4,14 @@ public class Solution
 
     public IList<string> RemoveInvalidParentheses(string s)
     {
-        var parenthesises = string.Concat(s.Where("()".Contains));
+        var parenthesis = string.Concat(s.Where("()".Contains));
         var letters = string.Concat(s.Where(char.IsLetter));
-        var totalMasks = 1 << parenthesises.Length;
+
+        var totalMasks = 1 << parenthesis.Length;
         var balance = new int[totalMasks];
-        var result = new List<string>();
         var parenthesisMax = 0;
+
+        var result = new List<string>();
         result.Add(letters);
 
         for (var mask = 1; mask < totalMasks; mask++)
@@ -17,13 +19,13 @@ public class Solution
             var parenthesisIndex = int.Log2(mask);
             var parenthesisCount = int.PopCount(mask);
             var prevMask = mask ^ 1 << parenthesisIndex;
-            var balanceDelta = parenthesises[parenthesisIndex] switch
+            var delta = parenthesis[parenthesisIndex] switch
             {
                 '(' => +1,
                 ')' => -1,
             };
 
-            balance[mask] = balance[prevMask] + balanceDelta;
+            balance[mask] = balance[prevMask] + delta;
 
             if (balance[mask] < 0) balance[mask] = InvalidBalance;
 
@@ -45,13 +47,13 @@ public class Solution
         {
             var length = letters.Length + int.PopCount(mask);
             Span<char> buffer = stackalloc char[length];
-            int bufferIndex = 0, parenthesisIndex = 0;
+            int bufferIndex = 0, maskIndex = 0;
 
             foreach (var c in s)
             {
                 if (char.IsLetter(c))
                     buffer[bufferIndex++] = c;
-                else if ((mask >> parenthesisIndex++) % 2 != 0)
+                else if ((mask >> maskIndex++) % 2 != 0)
                     buffer[bufferIndex++] = c;
             }
 
