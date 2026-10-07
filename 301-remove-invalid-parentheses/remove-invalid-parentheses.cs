@@ -8,7 +8,7 @@ public class Solution
         var totalMasks = 1 << s.Length;
         var balance = new int[totalMasks];
         var buffer = new StringBuilder();
-        var result = new HashSet<string>();
+        var result = new List<string>();
         result.Add(string.Empty);
 
         for (var mask = 1; mask < totalMasks; mask++)
@@ -43,6 +43,6 @@ public class Solution
             }
         }
 
-        return result.ToList();
+        return result.Distinct().ToList();
     }
 }
