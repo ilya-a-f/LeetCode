@@ -4,66 +4,58 @@ public class Solution
 
     public IList<string> RemoveInvalidParentheses(string s)
     {
-        // Collect parenthesis positions; letters are always kept.
-        var parens = new List<int>();
-        var letterCount = 0;
-        for (var i = 0; i < s.Length; i++)
-        {
-            if (s[i] == '(' || s[i] == ')') parens.Add(i);
-            else letterCount++;
-        }
-
-        var n = parens.Count;
-        var totalMasks = 1 << n;             // at most 2^20
+        var parenthesis = string.Concat(s.Where("()".Contains));
+        var letters = string.Concat(s.Where(char.IsLetter));
+        var totalMasks = 1 << parenthesis.Length;
         var balance = new int[totalMasks];
-
-        var maxKept = 0;
         var result = new List<string>();
+        result.Add(letters);
+        var maxLength = 0;
 
-        for (var mask = 0; mask < totalMasks; mask++)
+        for (var mask = 1; mask < totalMasks; mask++)
         {
-            if (mask > 0)
+            var upper = int.Log2(mask);
+            var other = mask ^ 1 << upper;
+            var delta = parenthesis[upper] switch
             {
-                var upper = int.Log2(mask);
-                var other = mask ^ (1 << upper);
-                var delta = s[parens[upper]] == '(' ? 1 : -1;
+                '(' => +1,
+                ')' => -1,
+            };
 
-                balance[mask] = balance[other] + delta;
-                if (balance[mask] < 0) balance[mask] = Invalid;
-            }
+            balance[mask] = balance[other] + delta;
 
-            if (balance[mask] != 0) continue;
+            if (balance[mask] < 0) balance[mask] = Invalid;
 
-            var kept = letterCount + int.PopCount(mask);
-            if (kept < maxKept) continue;
-
-            // Build candidate: all letters + parentheses selected by the mask.
-            Span<char> buffer = stackalloc char[kept];
-            var idx = 0;
-            var parenIdx = 0;
-            for (var i = 0; i < s.Length; i++)
+            if (balance[mask] == 0 && maxLength <= int.PopCount(mask))
             {
-                var c = s[i];
-                if (c == '(' || c == ')')
+                if (maxLength < int.PopCount(mask))
                 {
-                    if ((mask & (1 << parenIdx)) != 0) buffer[idx++] = c;
-                    parenIdx++;
+                    maxLength = int.PopCount(mask);
+                    result.Clear();
                 }
-                else
-                {
-                    buffer[idx++] = c;
-                }
-            }
 
-            if (kept > maxKept)
-            {
-                maxKept = kept;
-                result.Clear();
+                result.Add(BuildCandidate(mask));
             }
-
-            result.Add(new string(buffer));
         }
 
         return result.Distinct().ToList();
+
+        string BuildCandidate(int mask)
+        {
+            var length = letters.Length + int.PopCount(mask);
+            Span<char> buffer = stackalloc char[length];
+            var index = 0;
+            var parenIdx = 0;
+
+            for (var i = 0; i < s.Length; i++)
+            {
+                if (char.IsLetter(s[i]))
+                    buffer[index++] = s[i];
+                else if ((mask & (1 << parenIdx++)) != 0)
+                    buffer[index++] = s[i];
+            }
+
+            return new string(buffer);
+        }
     }
 }
