@@ -2,65 +2,46 @@ public class Solution
 {
     public IList<string> RemoveInvalidParentheses(string s)
     {
-        var resultLength = 0;
-        var result = new HashSet<string>();
-        var n = s.Length;
-        var len = 1 << n;
+        var len = 1 << s.Length;
         var arr = new int[len];
-        
-        for (var i = 0; i < arr.Length; i++)
-            arr[i] = i;
+        var maxLength = 0;
 
-        var buffer = new StringBuilder();
-        Search(index: 0, balance: 0);
-        return result.ToList();
-
-        void Search(int index, int balance)
+        for (var mask = 1; mask < arr.Length; mask++)
         {
-            if (index == s.Length)
-            {
-                if (balance == 0)
-                    CollectResult();
-
-                return;
-            }
-
-            if (char.IsLetter(s[index]))
-            {
-                buffer.Append(s[index]);
-                Search(index + 1, balance);
-                buffer.Length -= 1;
-                return;
-            }
-
-            Search(index + 1, balance);
-
-            balance += s[index] switch
+            var upper = int.Log2(mask);
+            var other = mask ^ 1 << upper;
+            var delta = s[upper] switch
             {
                 '(' => +1,
                 ')' => -1,
+                 _  =>  0,
             };
 
-            if (balance >= 0)
-            {
-                buffer.Append(s[index]);
-                Search(index + 1, balance);
-                buffer.Length -= 1;
-            }
+            arr[mask] = arr[other] + delta;
+
+            if (arr[mask] < 0)
+                arr[mask] = -1000;
+
+            if (arr[mask] == 0)
+                maxLength = Math.Max(int.PopCount(mask), maxLength);
         }
 
-        void CollectResult()
+        var buffer = new StringBuilder();
+        var result = new HashSet<string>();
+
+        for (var mask = 0; mask < arr.Length; mask++)
         {
-            if (resultLength < buffer.Length)
-            {
-                resultLength = buffer.Length;
-                result.Clear();
-            }
+            if (arr[mask] != 0 || int.PopCount(mask) != maxLength)
+                continue;
 
-            if (resultLength == buffer.Length)
-            {
-                result.Add(buffer.ToString());
-            }
+            buffer.Clear();
+
+            for (var tmp = mask; tmp != 0; tmp &= tmp - 1)
+                buffer.Append(s[int.TrailingZeroCount(tmp)]);
+
+            result.Add(buffer.ToString());
         }
+
+        return result.ToList();
     }
 }
