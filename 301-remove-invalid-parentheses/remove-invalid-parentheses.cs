@@ -7,7 +7,6 @@ public class Solution
         var maxLength = 0;
         var totalMasks = 1 << s.Length;
         var balance = new int[totalMasks];
-        var buffer = new StringBuilder();
         var result = new List<string>();
         result.Add(string.Empty);
 
@@ -28,8 +27,11 @@ public class Solution
 
             if (balance[mask] == 0 && maxLength <= int.PopCount(mask))
             {
-                for (var tmp = mask; tmp != 0; tmp &= tmp - 1)
-                    buffer.Append(s[int.TrailingZeroCount(tmp)]);
+                var length = int.PopCount(mask);
+                Span<char> buffer = stackalloc char[length];
+
+                for (int i = 0, tmp = mask; tmp != 0; tmp &= tmp - 1)
+                    buffer[i++] = s[int.TrailingZeroCount(tmp)];
 
                 if (maxLength < int.PopCount(mask))
                 {
@@ -37,8 +39,7 @@ public class Solution
                     result.Clear();
                 }
 
-                result.Add(buffer.ToString());
-                buffer.Clear();
+                result.Add(new string(buffer));
             }
         }
 
