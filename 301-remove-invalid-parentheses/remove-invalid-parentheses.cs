@@ -10,9 +10,6 @@ public class Solution
 
         void Search(int index, int balance)
         {
-            if (balance < 0)
-                return;
-
             if (index == s.Length)
             {
                 if (balance == 0)
@@ -20,6 +17,9 @@ public class Solution
 
                 return;
             }
+
+            if (balance < 0)
+                return;
 
             if (char.IsLetter(s[index]))
             {
@@ -31,7 +31,12 @@ public class Solution
 
             Search(index + 1, balance);
 
-            balance += s[index] == '(' ? +1 : -1;
+            balance += s[index] switch
+            {
+                '(' => +1,
+                ')' => -1,
+            };
+
             buffer.Append(s[index]);
             Search(index + 1, balance);
             buffer.Length -= 1;
