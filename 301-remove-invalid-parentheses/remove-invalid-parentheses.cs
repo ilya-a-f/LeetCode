@@ -28,16 +28,16 @@ public class Solution
             if (arr[mask] != 0)
                 continue;
 
-            if (maxLength < int.PopCount(mask))
-            {
-                maxLength = int.PopCount(mask);
-                result.Clear();
-            }
-
-            if (maxLength == int.PopCount(mask))
+            if (maxLength <= int.PopCount(mask))
             {
                 for (var tmp = mask; tmp != 0; tmp &= tmp - 1)
                     buffer.Append(s[int.TrailingZeroCount(tmp)]);
+
+                if (maxLength < int.PopCount(mask))
+                {
+                    maxLength = int.PopCount(mask);
+                    result.Clear();
+                }
 
                 result.Add(buffer.ToString());
                 buffer.Clear();
