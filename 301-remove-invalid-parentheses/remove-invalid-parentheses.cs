@@ -7,7 +7,9 @@ public class Solution
         var n = s.Length;
         var len = 1 << n;
         var arr = new int[len];
-        Array.Fill(arr, int.MinValue);
+        
+        for (var i = 0; i < arr.Length; i++)
+            arr[i] = i;
 
         var buffer = new StringBuilder();
         Search(index: 0, balance: 0);
