@@ -20,7 +20,7 @@ public class Solution
             arr[mask] = arr[other] + delta;
 
             if (arr[mask] < 0)
-                arr[mask] = int.MinValue;
+                arr[mask] = -1000;
 
             if (arr[mask] == 0)
                 maxLength = Math.Max(int.PopCount(mask), maxLength);
