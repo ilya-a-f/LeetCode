@@ -2,9 +2,9 @@ public class Solution
 {
     public IList<string> RemoveInvalidParentheses(string s)
     {
+        var len = 1 << s.Length;
+        var arr = new int[len];
         var maxLength = 0;
-        var totalMasks = 1 << s.Length;
-        var arr = new int[totalMasks];
 
         for (var mask = 1; mask < arr.Length; mask++)
         {
@@ -20,7 +20,7 @@ public class Solution
             arr[mask] = arr[other] + delta;
 
             if (arr[mask] < 0)
-                arr[mask] = -1000;
+                arr[mask] = int.MinValue;
 
             if (arr[mask] == 0)
                 maxLength = Math.Max(int.PopCount(mask), maxLength);
