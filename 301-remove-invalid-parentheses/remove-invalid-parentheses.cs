@@ -3,10 +3,10 @@ public class Solution
     public IList<string> RemoveInvalidParentheses(string s)
     {
         var resultLength = 0;
-        var result = new HashSet<string>();
+        var result = new List<string>();
         var buffer = new StringBuilder();
         Search(index: 0, balance: 0);
-        return result.ToList();
+        return result.Distinct().ToList();
 
         void Search(int index, int balance)
         {
