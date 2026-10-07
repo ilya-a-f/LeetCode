@@ -13,13 +13,10 @@ public class Solution
             if (index == s.Length)
             {
                 if (balance == 0)
-                    AddResult();
+                    CollectResult();
 
                 return;
             }
-
-            if (balance < 0)
-                return;
 
             if (char.IsLetter(s[index]))
             {
@@ -37,12 +34,15 @@ public class Solution
                 ')' => -1,
             };
 
-            buffer.Append(s[index]);
-            Search(index + 1, balance);
-            buffer.Length -= 1;
+            if (balance >= 0)
+            {
+                buffer.Append(s[index]);
+                Search(index + 1, balance);
+                buffer.Length -= 1;
+            }
         }
 
-        void AddResult()
+        void CollectResult()
         {
             if (resultLength < buffer.Length)
             {
