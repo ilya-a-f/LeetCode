@@ -24,8 +24,7 @@ public class Solution
 
             balance[mask] = balance[other] + delta;
 
-            if (balance[mask] < 0)
-                balance[mask] = Invalid;
+            if (balance[mask] < 0) balance[mask] = Invalid;
 
             if (balance[mask] == 0 && maxLength <= int.PopCount(mask))
             {
