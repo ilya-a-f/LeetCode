@@ -1,63 +1,56 @@
 public class Solution
 {
-    const int InvalidBalance = -1_000_000;
-
     public IList<string> RemoveInvalidParentheses(string s)
     {
-        var parenthesis = string.Concat(s.Where("()".Contains));
-        var letters = string.Concat(s.Where(char.IsLetter));
+        int n = s.Length;
 
-        var totalMasks = 1 << parenthesis.Length;
-        var balance = new int[totalMasks];
-        var parenthesisMax = 0;
-
-        var result = new List<string>();
-        result.Add(letters);
-
-        for (var mask = 1; mask < totalMasks; mask++)
+        // minimum number of removals
+        int open = 0, minR = 0;
+        foreach (char x in s)
         {
-            var parenthesisIndex = int.Log2(mask);
-            var parenthesisCount = int.PopCount(mask);
-            var prevMask = mask ^ 1 << parenthesisIndex;
-            var delta = parenthesis[parenthesisIndex] switch
+            if (x == '(') open++;
+            else if (x == ')')
             {
-                '(' => +1,
-                ')' => -1,
-            };
+                if (open > 0) open--;
+                else minR++;
+            }
+        }
+        minR += open;
 
-            balance[mask] = balance[prevMask] + delta;
+        if (minR == 0) return new List<string> { s };   // also avoids mask == 0 in Gosper (divide by zero)
 
-            if (balance[mask] < 0) balance[mask] = InvalidBalance;
+        uint paren = 0;                                 // bit i set if s[i] is a parenthesis
+        for (int i = 0; i < n; i++)
+            if (s[i] == '(' || s[i] == ')') paren |= 1u << i;
 
-            if (balance[mask] == 0 && parenthesisMax <= parenthesisCount)
+        var ans = new HashSet<string>();                // different masks can give the same string
+        uint mask = (1u << minR) - 1, limit = 1u << n;
+
+        while (mask < limit)
+        {
+            if ((mask & ~paren) == 0u)                  // only drop parentheses, never letters
             {
-                if (parenthesisMax < parenthesisCount)
+                var t = new StringBuilder(n);
+                int bal = 0;
+                bool ok = true;
+                for (int i = 0; i < n && ok; i++)
                 {
-                    parenthesisMax = parenthesisCount;
-                    result.Clear();
+                    if (((mask >> i) & 1u) != 0u) continue;   // bit set -> discarded
+                    t.Append(s[i]);
+                    if (s[i] == '(') bal++;
+                    else if (s[i] == ')' && --bal < 0) ok = false;
                 }
-
-                result.Add(BuildCandidate(mask));
-            }
-        }
-
-        return result.Distinct().ToList();
-
-        string BuildCandidate(int mask)
-        {
-            var length = letters.Length + int.PopCount(mask);
-            Span<char> buffer = stackalloc char[length];
-            int bufferIndex = 0, maskIndex = 0;
-
-            foreach (var c in s)
-            {
-                if (char.IsLetter(c))
-                    buffer[bufferIndex++] = c;
-                else if ((mask >> maskIndex++) % 2 != 0)
-                    buffer[bufferIndex++] = c;
+                if (ok && bal == 0) ans.Add(t.ToString());
             }
 
-            return new string(buffer);
+            // Gosper's hack: next integer with the same popcount.
+            // C# has no unary minus for uint (it promotes to long), so build the
+            // two's-complement negation explicitly:  c = mask & -mask  ->  mask & (~mask + 1)
+            uint c = mask & (~mask + 1u);
+            uint r = mask + c;
+            mask = (((r ^ mask) >> 2) / c) | r;
         }
+
+        return ans.ToList();
     }
 }
