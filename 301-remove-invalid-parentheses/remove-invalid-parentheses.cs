@@ -23,7 +23,7 @@ public class Solution
         for (int i = 0; i < n; i++)
             if (s[i] == '(' || s[i] == ')') paren |= 1u << i;
 
-        var ans = new HashSet<string>();                // different masks can give the same string
+        var ans = new List<string>();                // different masks can give the same string
         uint mask = (1u << minR) - 1, limit = 1u << n;
 
         while (mask < limit)
@@ -51,6 +51,6 @@ public class Solution
             mask = (((r ^ mask) >> 2) / c) | r;
         }
 
-        return ans.ToList();
+        return ans.Distinct().ToList();
     }
 }
