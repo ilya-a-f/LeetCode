@@ -1,15 +1,17 @@
 public class Solution
 {
+    const int Invalid = -1000;
+
     public IList<string> RemoveInvalidParentheses(string s)
     {
         var maxLength = 0;
-        var len = 1 << s.Length;
-        var arr = new int[len];
-        var buffer = new StringBuilder();
+        var totalMasks = 1 << s.Length;
+        var balance = new int[totalMasks];
         var result = new HashSet<string>();
+        var buffer = new StringBuilder();
         result.Add(string.Empty);
 
-        for (var mask = 1; mask < arr.Length; mask++)
+        for (var mask = 1; mask < totalMasks; mask++)
         {
             var upper = int.Log2(mask);
             var other = mask ^ 1 << upper;
@@ -20,18 +22,17 @@ public class Solution
                  _  =>  0,
             };
 
-            arr[mask] = arr[other] + delta;
+            balance[mask] = balance[other] + delta;
 
-            if (arr[mask] < 0)
-                arr[mask] = -1000;
+            if (balance[mask] < 0)
+                balance[mask] = Invalid;
 
-            if (arr[mask] != 0)
-                continue;
-
-            if (maxLength <= int.PopCount(mask))
+            if (balance[mask] == 0 && maxLength <= int.PopCount(mask))
             {
+                var str = "";
+
                 for (var tmp = mask; tmp != 0; tmp &= tmp - 1)
-                    buffer.Append(s[int.TrailingZeroCount(tmp)]);
+                    str += s[int.TrailingZeroCount(tmp)];
 
                 if (maxLength < int.PopCount(mask))
                 {
@@ -39,7 +40,7 @@ public class Solution
                     result.Clear();
                 }
 
-                result.Add(buffer.ToString());
+                result.Add(str);
                 buffer.Clear();
             }
         }
