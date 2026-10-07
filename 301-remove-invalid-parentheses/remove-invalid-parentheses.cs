@@ -27,11 +27,10 @@ public class Solution
 
             if (balance[mask] == 0 && maxLength <= int.PopCount(mask))
             {
-                var length = int.PopCount(mask);
-                Span<char> buffer = stackalloc char[length];
+                Span<char> buffer = stackalloc char[int.PopCount(mask)];
 
-                for (int i = 0, tmp = mask; tmp != 0; tmp &= tmp - 1)
-                    buffer[i++] = s[int.TrailingZeroCount(tmp)];
+                for (int index = 0, tmp = mask; tmp != 0; tmp &= tmp - 1)
+                    buffer[index++] = s[int.TrailingZeroCount(tmp)];
 
                 if (maxLength < int.PopCount(mask))
                 {
