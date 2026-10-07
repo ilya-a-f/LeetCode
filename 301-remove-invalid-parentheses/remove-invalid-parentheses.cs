@@ -7,8 +7,8 @@ public class Solution
         var maxLength = 0;
         var totalMasks = 1 << s.Length;
         var balance = new int[totalMasks];
-        var result = new HashSet<string>();
         var buffer = new StringBuilder();
+        var result = new HashSet<string>();
         result.Add(string.Empty);
 
         for (var mask = 1; mask < totalMasks; mask++)
