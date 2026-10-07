@@ -4,6 +4,11 @@ public class Solution
     {
         var resultLength = 0;
         var result = new HashSet<string>();
+        var n = s.Length;
+        var len = 1 << n;
+        var arr = new int[len];
+        Array.Fill(arr, int.MinValue);
+
         var buffer = new StringBuilder();
         Search(index: 0, balance: 0);
         return result.ToList();
