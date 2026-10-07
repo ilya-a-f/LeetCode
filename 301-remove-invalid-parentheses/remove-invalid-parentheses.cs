@@ -29,10 +29,8 @@ public class Solution
 
             if (balance[mask] == 0 && maxLength <= int.PopCount(mask))
             {
-                var str = "";
-
                 for (var tmp = mask; tmp != 0; tmp &= tmp - 1)
-                    str += s[int.TrailingZeroCount(tmp)];
+                    buffer.Append(s[int.TrailingZeroCount(tmp)]);
 
                 if (maxLength < int.PopCount(mask))
                 {
@@ -40,7 +38,7 @@ public class Solution
                     result.Clear();
                 }
 
-                result.Add(str);
+                result.Add(buffer.ToString());
                 buffer.Clear();
             }
         }
