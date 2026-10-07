@@ -51,7 +51,9 @@ public class Solution
             }
 
             if (resultLength == buffer.Length)
+            {
                 result.Add(buffer.ToString());
+            }
         }
     }
 }
