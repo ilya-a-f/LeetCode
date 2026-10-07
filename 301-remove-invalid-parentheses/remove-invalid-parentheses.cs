@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int Invalid = -1000;
+    const int Invalid = -1_000_000;
 
     public IList<string> RemoveInvalidParentheses(string s)
     {
