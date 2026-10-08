@@ -7,15 +7,12 @@ public class Solution
         var parenthesis = string.Concat(s.Where("()".Contains));
         var letters = string.Concat(s.Where(char.IsLetter));
         var maxLength = MinRemovals(parenthesis);
+        if (maxLength == 0)
+            return [letters];
 
         var totalMasks = 1 << parenthesis.Length;
         var balance = new int[totalMasks];
-
         var result = new List<string>();
-        // FIX: only add the letters-only candidate when it actually represents
-        // the optimal (zero parentheses kept) solution.
-        if (maxLength == 0)
-            result.Add(letters);
 
         for (var mask = 1; mask < totalMasks; mask++)
         {
@@ -64,13 +61,10 @@ public class Solution
             {
                 if (c == '(')
                     balance++;
+                else if (balance > 0)
+                    balance--;
                 else
-                {
-                    if (balance > 0)
-                        balance--;
-                    else
-                        removals++;
-                }
+                    removals++;
             }
 
             return parenthesis.Length - removals - balance;
