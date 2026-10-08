@@ -45,7 +45,7 @@ public class Solution
 
         string BuildCandidate(int mask)
         {
-            var length = letters.Length + int.PopCount(mask);
+            var length = int.PopCount(mask) + letters.Length;
             Span<char> buffer = stackalloc char[length];
             int bufferIndex = 0, maskIndex = 0;
 
