@@ -4,20 +4,19 @@ public class Solution
 
     public IList<string> RemoveInvalidParentheses(string s)
     {
-        var parenthesis = string.Concat(s.Where("()".Contains));
         var letters = string.Concat(s.Where(char.IsLetter));
-        var maxLength = MinRemovals(parenthesis);
-        if (maxLength == 0)
+        var parenthesis = string.Concat(s.Where("()".Contains));
+        var parenthesisMaxCount = GetParenthesisMaxCount(parenthesis);
+        if (parenthesisMaxCount == 0)
             return [letters];
 
         var totalMasks = 1 << parenthesis.Length;
-        var balance = new int[totalMasks];
-        var result = new List<string>();
+        var balances = new int[totalMasks];
+        var result = new HashSet<string>();
 
         for (var mask = 1; mask < totalMasks; mask++)
         {
             var parenthesisIndex = int.Log2(mask);
-            var parenthesisCount = int.PopCount(mask);
             var prevMask = mask ^ 1 << parenthesisIndex;
             var delta = parenthesis[parenthesisIndex] switch
             {
@@ -25,17 +24,17 @@ public class Solution
                 ')' => -1,
             };
 
-            balance[mask] = balance[prevMask] + delta;
+            balances[mask] = balances[prevMask] + delta;
 
-            if (balance[mask] < 0) balance[mask] = InvalidBalance;
+            if (balances[mask] < 0) balances[mask] = InvalidBalance;
 
-            if (balance[mask] == 0 && maxLength == parenthesisCount)
-                result.Add(BuildCandidate(mask));
+            if (balances[mask] == 0 && int.PopCount(mask) == parenthesisMaxCount)
+                result.Add(BuildResult(mask));
         }
 
-        return result.Distinct().ToList();
+        return result.ToList();
 
-        string BuildCandidate(int mask)
+        string BuildResult(int mask)
         {
             var length = int.PopCount(mask) + letters.Length;
             Span<char> buffer = stackalloc char[length];
@@ -52,22 +51,22 @@ public class Solution
             return new string(buffer);
         }
 
-        int MinRemovals(string parenthesis)
+        int GetParenthesisMaxCount(string parenthesis)
         {
             var balance = 0;
-            var removals = 0;
+            var count = parenthesis.Length;
 
-            foreach (char c in parenthesis)
+            foreach (char p in parenthesis)
             {
-                if (c == '(')
+                if (p == '(')
                     balance++;
                 else if (balance > 0)
                     balance--;
                 else
-                    removals++;
+                    count--;
             }
 
-            return parenthesis.Length - removals - balance;
+            return count - balance;
         }
     }
 }
