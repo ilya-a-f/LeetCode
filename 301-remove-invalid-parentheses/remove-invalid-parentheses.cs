@@ -1,6 +1,6 @@
 public class Solution
 {
-    const int InvalidBalance = -1_000_000;
+    const int InvalidBalance = -100;
 
     public IList<string> RemoveInvalidParentheses(string s)
     {
@@ -12,7 +12,7 @@ public class Solution
             return [letters];
 
         var totalMasks = 1 << parentheses.Length;
-        var balances = new int[totalMasks];
+        var balances = new sbyte[totalMasks];
         var result = new HashSet<string>();
 
         for (var mask = 1; mask < totalMasks; mask++)
@@ -21,7 +21,7 @@ public class Solution
             var delta = parentheses[topBitIndex] == '(' ? +1 : -1;
 
             var maskPrev = mask ^ 1 << topBitIndex;
-            balances[mask] = balances[maskPrev] + delta;
+            balances[mask] = (sbyte)(balances[maskPrev] + delta);
 
             if (balances[mask] < 0)
                 balances[mask] = InvalidBalance;
