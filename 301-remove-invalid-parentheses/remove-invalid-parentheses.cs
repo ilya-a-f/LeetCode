@@ -5,36 +5,34 @@ public class Solution
     public IList<string> RemoveInvalidParentheses(string s)
     {
         var letters = string.Concat(s.Where(char.IsLetter));
-        var parenthesis = string.Concat(s.Where("()".Contains));
-        var parenthesisMaxCount = GetParenthesisMaxCount(parenthesis);
-        if (parenthesisMaxCount == 0)
+        var parentheses = string.Concat(s.Where("()".Contains));
+        var maxCount = GetParenthesesMaxCount(parentheses);
+
+        if (maxCount == 0)
             return [letters];
 
-        var totalMasks = 1 << parenthesis.Length;
+        var totalMasks = 1 << parentheses.Length;
         var balances = new int[totalMasks];
         var result = new HashSet<string>();
 
         for (var mask = 1; mask < totalMasks; mask++)
         {
-            var parenthesisIndex = int.Log2(mask);
-            var prevMask = mask ^ 1 << parenthesisIndex;
-            var delta = parenthesis[parenthesisIndex] switch
-            {
-                '(' => +1,
-                ')' => -1,
-            };
+            var topBitIndex = int.Log2(mask);
+            var delta = parentheses[topBitIndex] == '(' ? +1 : -1;
 
-            balances[mask] = balances[prevMask] + delta;
+            var maskPrev = mask ^ 1 << topBitIndex;
+            balances[mask] = balances[maskPrev] + delta;
 
-            if (balances[mask] < 0) balances[mask] = InvalidBalance;
+            if (balances[mask] < 0)
+                balances[mask] = InvalidBalance;
 
-            if (balances[mask] == 0 && int.PopCount(mask) == parenthesisMaxCount)
-                result.Add(BuildResult(mask));
+            if (balances[mask] == 0 && int.PopCount(mask) == maxCount)
+                result.Add(BuildStringFromMask(mask));
         }
 
         return result.ToList();
 
-        string BuildResult(int mask)
+        string BuildStringFromMask(int mask)
         {
             var length = int.PopCount(mask) + letters.Length;
             Span<char> buffer = stackalloc char[length];
@@ -51,22 +49,22 @@ public class Solution
             return new string(buffer);
         }
 
-        int GetParenthesisMaxCount(string parenthesis)
+        int GetParenthesesMaxCount(string parentheses)
         {
-            var balance = 0;
-            var count = parenthesis.Length;
+            var openCount = 0;
+            var keepableCount = parentheses.Length;
 
-            foreach (char p in parenthesis)
+            foreach (char p in parentheses)
             {
                 if (p == '(')
-                    balance++;
-                else if (balance > 0)
-                    balance--;
+                    openCount++;
+                else if (openCount > 0)
+                    openCount--;
                 else
-                    count--;
+                    keepableCount--;
             }
 
-            return count - balance;
+            return keepableCount - openCount;
         }
     }
 }
