@@ -2,8 +2,7 @@ public class Solution
 {
     public int MinInsertions(string s)
     {
-        var result = 0;
-        var balance = 0;
+        int result = 0, balance = 0;
 
         for (var i = 0; i < s.Length; i++)
         {
@@ -12,34 +11,22 @@ public class Solution
             switch (s[i])
             {
                 case '(':
-                    balance += 2;
+                    balance += 1;
                     break;
 
                 case ')' when next == ')':
-                    balance -= 2;
+                    result += balance > 0 ? 0 : 1;
+                    balance -= balance > 0 ? 1 : 0;
                     i += 1;
-
-                    if (balance < 0)
-                    {
-                        balance = 0;
-                        result += 1;
-                    }
-
                     break;
 
                 case ')' when next != ')':
-                    if (balance > 0)
-                    {
-                        result += 1;
-                        balance -= 2;
-                    }
-                    else
-                        result += 2;
-
+                    result += balance > 0 ? 1 : 2;
+                    balance -= balance > 0 ? 1 : 0;
                     break;
             }
         }
 
-        return result + balance;
+        return result + balance * 2;
     }
 }
