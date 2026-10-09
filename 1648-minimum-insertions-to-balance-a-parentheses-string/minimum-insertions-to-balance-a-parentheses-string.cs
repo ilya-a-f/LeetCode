@@ -7,14 +7,16 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
+            var next = i + 1 < s.Length ? s[i + 1] : '\0';
+
             switch (s[i])
             {
                 case '(':
-                    balance += 1;
+                    balance += 2;
                     break;
 
-                case ')' when i + 1 < s.Length && s[i + 1] == ')':
-                    balance -= 1;
+                case ')' when next == ')':
+                    balance -= 2;
                     i += 1;
 
                     if (balance < 0)
@@ -25,11 +27,11 @@ public class Solution
 
                     break;
 
-                case ')':
+                case ')' when next != ')':
                     if (balance > 0)
                     {
                         result += 1;
-                        balance -= 1;
+                        balance -= 2;
                     }
                     else
                         result += 2;
@@ -38,6 +40,6 @@ public class Solution
             }
         }
 
-        return result + balance * 2;
+        return result + balance;
     }
 }
