@@ -5,16 +5,17 @@ public class Solution
         var result = 0;
         var balance = 0;
 
-        foreach (var c in Map(s))
+        for (var i = 0; i < s.Length; i++)
         {
-            switch (c)
+            switch (s[i])
             {
                 case '(':
                     balance += 1;
                     break;
 
-                case ')':
+                case ')' when i + 1 < s.Length && s[i + 1] == ')':
                     balance -= 1;
+                    i += 1;
 
                     if (balance < 0)
                     {
@@ -24,7 +25,7 @@ public class Solution
 
                     break;
 
-                case ']':
+                case ')':
                     if (balance > 0)
                     {
                         result += 1;
@@ -38,25 +39,5 @@ public class Solution
         }
 
         return result + balance * 2;
-
-        IEnumerable<char> Map(string s)
-        {
-            for (var i = 0; i < s.Length; i++)
-            {
-                if (s[i] == '(')
-                    yield return '(';
-                
-                if (s[i] == ')')
-                {
-                    if (i + 1 < s.Length && s[i + 1] == ')')
-                    {
-                        i += 1;
-                        yield return ')';
-                    }
-                    else
-                        yield return ']';
-                }
-            }
-        }
     }
 }
