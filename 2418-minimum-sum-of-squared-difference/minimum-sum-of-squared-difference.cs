@@ -22,8 +22,7 @@ public class Solution
             {
                 k -= 1;
                 diff -= 1;
-                if (diff != 0)
-                    pq.Enqueue(diff, -diff);
+                pq.Enqueue(diff, -diff);
             }
             else
             {
