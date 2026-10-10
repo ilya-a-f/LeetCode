@@ -2,14 +2,14 @@ public class Solution
 {
     public long MinSumSquareDiff(int[] nums1, int[] nums2, int k1, int k2)
     {
-        var diffs = nums1.Zip(nums2, (a, b) => 1L * Math.Abs(a - b))
+        var diffs = nums1.Zip(nums2, (a, b) => Math.Abs(a - b))
             .OrderDescending()
             .ToArray();
 
         var result = 0L;
         var k = (long)k1 + k2;
         var maxDiff = FindMaxDiff();
-        var pq = new PriorityQueue<long, long>(diffs.Select(d => (d, -d)));
+        var pq = new PriorityQueue<int, int>(diffs.Select(d => (d, -d)));
 
         while (pq.TryDequeue(out var diff, out var _))
         {
@@ -21,9 +21,11 @@ public class Solution
             else if (k > 0 && diff > 0)
             {
                 k -= 1;
-                pq.Enqueue(diff - 1, 1 - diff);
+                diff -= 1;
+                if (diff != 0)
+                    pq.Enqueue(diff, -diff);
             }
-            else if (diff > 0)
+            else
             {
                 result += 1L * diff * diff;
             }
@@ -38,13 +40,13 @@ public class Solution
 
             while (left < right)
             {
+                var budget = k1 + k2;
                 var isPossible = true;
-                var budget = (long)k1 + k2;
                 var mid = left + (right - left) / 2;
 
                 foreach (var diff in diffs)
                 {
-                    budget -= Math.Max(0L, diff - mid);
+                    budget -= Math.Max(0, diff - mid);
                     isPossible &= budget >= 0;
                     if (!isPossible)
                         break;
