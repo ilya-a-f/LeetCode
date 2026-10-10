@@ -6,10 +6,9 @@ public class Solution
             .OrderDescending()
             .ToArray();
 
-        var maxDiff = FindMaxDiff();
-
         var result = 0L;
-        long k = k1 + k2;
+        var k = (long)k1 + k2;
+        var maxDiff = FindMaxDiff();
         var pq = new PriorityQueue<int, int>(diffs.Select(d => (d, -d)));
 
         while (pq.TryDequeue(out var elem, out var _))
@@ -39,8 +38,17 @@ public class Solution
 
             while (left < right)
             {
+                var budget = k1 + k2;
+                var isPossible = true;
                 var mid = left + (right - left) / 2;
-                var isPossible = IsPossible(mid, k1 + k2);
+
+                foreach (var diff in diffs)
+                {
+                    budget -= Math.Max(0, diff - mid);
+                    isPossible &= budget >= 0;
+                    if (!isPossible)
+                        break;
+                }
 
                 if (isPossible)
                     right = mid;
@@ -49,19 +57,6 @@ public class Solution
             }
 
             return left;
-        }
-
-        bool IsPossible(int maxDiff, long k)
-        {
-            foreach (var diff in diffs)
-            {
-                k -= Math.Max(0, diff - maxDiff);
-
-                if (k < 0)
-                    return false;
-            }
-
-            return true;
         }
     }
 }
