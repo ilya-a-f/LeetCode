@@ -1,34 +1,36 @@
-public class Solution {
-    public int[] MaxProductPair(int[] nums, int target) {
-        int n = nums.Length;
-        var arr = new (int val, int idx)[n];
-        for (int i = 0; i < n; i++) arr[i] = (nums[i], i);
-        Array.Sort(arr, (a, b) => a.val.CompareTo(b.val));
+public class Solution
+{
+    public int[] MaxProductPair(int[] nums, int target)
+    {
+        var left = 0;
+        var right = nums.Length - 1;
+        var result = new[] { -1, -1 };
+        var indices = new int[nums.Length];
 
-        int lo = 0, hi = n - 1;
-        long bestProduct = long.MinValue;
-        int bi = -1, bj = -1;
+        for (var i = 0; i < nums.Length; i++)
+            indices[i] = i;
 
-        while (lo < hi) {
-            int sum = arr[lo].val + arr[hi].val;
-            if (sum == target) {
-                if (arr[hi].val > arr[lo].val) {
-                    long product = (long)arr[lo].val * arr[hi].val;
-                    if (product > bestProduct) {
-                        bestProduct = product;
-                        bi = arr[hi].idx; // larger value -> i
-                        bj = arr[lo].idx; // smaller value -> j
-                    }
-                }
-                lo++;
-                hi--;
-            } else if (sum < target) {
-                lo++;
-            } else {
-                hi--;
+        Array.Sort(nums, indices);
+
+        while (left < right && nums[left] != nums[right])
+        {
+            if (nums[left] + nums[right] > target)
+            {
+                right--;
+                continue;
             }
+
+            if (nums[left] + nums[right] < target)
+            {
+                left++;
+                continue;
+            }
+
+            var i = indices[right--];
+            var j = indices[left++];
+            result = [i, j];
         }
 
-        return new int[] { bi, bj };
+        return result;
     }
 }
