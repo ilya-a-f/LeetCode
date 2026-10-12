@@ -2,35 +2,24 @@ public class Solution
 {
     public int[] MaxProductPair(int[] nums, int target)
     {
-        var n = nums.Length;
-        var indices = new int[n];
-
-        for (var i = 0; i < n; i++)
-            indices[i] = i;
-
-        Array.Sort(nums, indices);
-
         var left = 0;
-        var right = n - 1;
-        var result = new[] {-1, -1};
+        var right = nums.Length - 1;
+        var result = new[] { -1, -1 };
+        var keys = new int[nums.Length];
+
+        for (var i = 0; i < nums.Length; i++)
+            keys[i] = i;
+
+        Array.Sort(nums, keys);
 
         while (left < right && nums[left] != nums[right])
         {
-            if (nums[left] + nums[right] > target)
-            {
-                right -= 1;
-                continue;
-            }
-
-            if (nums[left] + nums[right] < target)
-            {
-                left += 1;
-                continue;
-            }
-
-            result = [indices[right], indices[left]];
-            right -= 1;
-            left += 1;
+            if (nums[left] + nums[right] == target)
+                result = [keys[right--], keys[left++]];
+            else if (nums[left] + nums[right] > target)
+                right--;
+            else if (nums[left] + nums[right] < target)
+                left++;
         }
 
         return result;
