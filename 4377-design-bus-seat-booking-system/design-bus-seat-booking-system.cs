@@ -1,38 +1,41 @@
 public class BusBooking
 {
+    int totalTime;
+    int totalBooked;
     byte[,] seatTimes;
-    int minTime, totalTime;
 
-    const byte MIN_BOOK_TIME = 1;
-    const byte EXTRA_BOOK_TIME = 2;
+    const byte MinBookTime = 1;
+    const byte ExtraBookTime = 2;
+    const int A = 0, B = 1, C = 2, D = 3;
 
     public BusBooking(int n) => seatTimes = new byte[n, 4];
 
-    public int GetTotalTime() => totalTime;
+    public int GetMinTime() => totalBooked * MinBookTime;
 
-    public int GetMinTime() => minTime;
+    public int GetTotalTime() => totalTime;
 
     public void Toggle(string seat)
     {
+        var seatLabel = seat[0] - 'A';
         var row = int.Parse(seat[1..]) - 1;
-        ref var seatTime = ref seatTimes[row, seat[0] - 'A'];
+        ref var seatTime = ref seatTimes[row, seatLabel];
 
-        if (seatTime != 0)
+        if (seatTime == 0)
         {
-            minTime -= MIN_BOOK_TIME;
-            totalTime -= seatTime;
-            seatTime = 0;
-        }
-        else
-        {
-            minTime += MIN_BOOK_TIME;
-            seatTime = MIN_BOOK_TIME;
+            totalBooked += 1;
+            seatTime = MinBookTime;
 
-            if (seat[0] == 'A' && seatTimes[row, 1] != 0 ||
-                seat[0] == 'D' && seatTimes[row, 2] != 0)
-                seatTime += EXTRA_BOOK_TIME;
+            if (seatLabel == A && seatTimes[row, B] > 0 ||
+                seatLabel == D && seatTimes[row, C] > 0)
+                seatTime += ExtraBookTime;
 
             totalTime += seatTime;
+        }
+        else // seatTime > 0
+        {
+            totalTime -= seatTime;
+            totalBooked -= 1;
+            seatTime = 0;
         }
     }
 }
