@@ -1,14 +1,16 @@
 public class Solution
 {
+    const int Size = sizeof(int) * 8;
+
     public int MaxSum(IList<int> nums, int k)
     {
-        Span<int> freq = stackalloc int[32];
+        Span<int> freq = stackalloc int[Size];
 
         foreach (var num in nums)
         {
             var tmp = num;
 
-            for (var i = 0; i < 32; i++)
+            for (var i = 0; i < Size; i++)
             {
                 if ((tmp & 1 << i) != 0)
                     freq[i] += 1;
@@ -21,9 +23,8 @@ public class Solution
         {
             var num = 0;
 
-            for (var i = 0; i < 32; i++)
+            for (var i = 0; i < Size; i++)
             {
-            
                 if (freq[i] > 0)
                 {
                     num |= 1 << i;
