@@ -12,8 +12,6 @@ public class Solution
             ValidSums.Add(f1 + f2);
             (f1, f2) = (f2, f1 + f2);
         }
-
-        Console.WriteLine(ValidSums.Count);
     }
 
     public bool ThreeFibonacciSum(int n) =>
