@@ -1,53 +1,39 @@
 public class BusBooking
 {
-    int[][] rows;
+    int[,] seatTimes;
     int minTime, totalTime;
+
+    const int BOOK_TIME = 1;
+    const int EXTRA_TIME = 2;
+
+    public int GetMinTime() => minTime;
+    public int GetTotalTime() => totalTime;
 
     public BusBooking(int n)
     {
-        this.minTime = 0;
-        this.totalTime = 0;
-        this.rows = new int[n][];
-
-        foreach (ref var row in rows.AsSpan())
-            row = new int[4];
-    }
-
-    public int GetMinTime() => minTime;
-
-    public int GetTotalTime() => totalTime;
-
-    public int GetMinTime(ReadOnlySpan<int> row)
-    {
-        var time = 0;
-
-        foreach (var seat in row)
-            time += seat > 0 ? 1 : 0;
-
-        return time;
-    }
-
-    public int GetBookTime(ReadOnlySpan<int> row, int seat)
-    {
-        var time = 1;
-        time += seat == 0 && row[1] != 0 ? 2 : 0;
-        time += seat == 3 && row[2] != 0 ? 2 : 0;
-        return time;
+        minTime = totalTime = 0;
+        seatTimes = new int[n, 4];
     }
 
     public void Toggle(string seat)
     {
-        var row = rows[int.Parse(seat[1..]) - 1];
+        var row = int.Parse(seat[1..]) - 1;
         var seatNumber = seat[0] - 'A';
-        ref var rowSeat = ref row[seatNumber];
-        //Console.WriteLine($"befor {seat} = " + string.Join(",", row));
+        ref var rowSeat = ref seatTimes[row, seatNumber];
 
-        minTime -= GetMinTime(row);
-        totalTime -= rowSeat;
-        rowSeat = rowSeat == 0 ? GetBookTime(row, seatNumber) : 0;
-        totalTime += rowSeat;
-        minTime += GetMinTime(row);
-
-        //Console.WriteLine($"after {seat} = " + string.Join(",", row));
+        if (rowSeat != 0)
+        {
+            totalTime -= rowSeat;
+            minTime -= 1;
+            rowSeat = 0;
+        }
+        else
+        {
+            rowSeat = 1;
+            rowSeat += seatNumber == 0 && seatTimes[row, 1] != 0 ? EXTRA_TIME : 0;
+            rowSeat += seatNumber == 3 && seatTimes[row, 2] != 0 ? EXTRA_TIME : 0;
+            minTime += 1;
+            totalTime += rowSeat;
+        }
     }
 }
