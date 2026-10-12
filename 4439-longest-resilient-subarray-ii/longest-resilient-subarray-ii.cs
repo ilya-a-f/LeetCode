@@ -9,8 +9,8 @@ public class Solution
             if (nums[beg] % k != nums[end] % k)
                 beg = end;
 
-            if (1L * (end - beg) * nums[end] % k == 0)
-                result = Math.Max(result, end - beg + 1);
+            if (1L * nums[end] * (end - beg) % k == 0)
+                result = Math.Max(end - beg + 1, result);
         }
 
         return result;
