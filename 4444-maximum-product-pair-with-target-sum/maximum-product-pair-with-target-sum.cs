@@ -5,21 +5,30 @@ public class Solution
         var left = 0;
         var right = nums.Length - 1;
         var result = new[] { -1, -1 };
-        var keys = new int[nums.Length];
+        var indices = new int[nums.Length];
 
         for (var i = 0; i < nums.Length; i++)
-            keys[i] = i;
+            indices[i] = i;
 
-        Array.Sort(nums, keys);
+        Array.Sort(nums, indices);
 
         while (left < right && nums[left] != nums[right])
         {
-            if (nums[left] + nums[right] == target)
-                result = [keys[right--], keys[left++]];
-            else if (nums[left] + nums[right] > target)
+            if (nums[left] + nums[right] > target)
+            {
                 right--;
-            else if (nums[left] + nums[right] < target)
+                continue;
+            }
+
+            if (nums[left] + nums[right] < target)
+            {
                 left++;
+                continue;
+            }
+
+            var i = indices[right--];
+            var j = indices[left++];
+            result = [i, j];
         }
 
         return result;
