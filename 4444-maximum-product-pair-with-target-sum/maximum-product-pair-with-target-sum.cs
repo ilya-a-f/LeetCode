@@ -5,12 +5,12 @@ public class Solution
         var left = 0;
         var right = nums.Length - 1;
         var result = new[] { -1, -1 };
-        Span<int> keys = stackalloc int[nums.Length];
+        var keys = new int[nums.Length];
 
         for (var i = 0; i < nums.Length; i++)
             keys[i] = i;
 
-        nums.Sort(keys);
+        Array.Sort(nums, keys);
 
         while (left < right && nums[left] != nums[right])
         {
