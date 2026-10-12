@@ -5,11 +5,11 @@ public class Solution
         if (int.IsOddInteger(n))
             return false;
 
-        var (f1, f2) = (0, 2);
+        var (f1, f2) = (0, 1);
 
-        while (f1 + f2 < n)
+        while (f1 + f2 < n / 2)
             (f1, f2) = (f2, f1 + f2);
 
-        return f1 + f2 == n;
+        return f1 + f2 == n / 2;
     }
 }
