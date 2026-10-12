@@ -2,11 +2,11 @@ public class Solution
 {
     public bool ThreeFibonacciSum(int n)
     {
-        var (f1, f2) = (0, 1);
+        var (f1, f2) = (0, 2);
 
-        while ((f1 + f2) * 2 < n)
+        while (f1 + f2 < n)
             (f1, f2) = (f2, f1 + f2);
 
-        return (f1 + f2) * 2 == n;
+        return f1 + f2 == n;
     }
 }
