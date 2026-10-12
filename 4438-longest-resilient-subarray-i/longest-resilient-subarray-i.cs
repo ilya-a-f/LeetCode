@@ -6,11 +6,11 @@ public class Solution
 
         for (int beg = 0, end = 0; end < nums.Length; end++)
         {
-            if (nums[end] % k != nums[beg] % k)
+            if (nums[beg] % k != nums[end] % k)
                 beg = end;
 
             if (1L * nums[end] * (end - beg) % k == 0)
-                result = Math.Max(result, end - beg + 1);
+                result = Math.Max(end - beg + 1, result);
         }
 
         return result;
