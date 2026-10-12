@@ -13,7 +13,6 @@ public class Solution
         var left = 0;
         var right = n - 1;
         var result = new[] {-1, -1};
-        var product = int.MinValue;
 
         while (left < right && nums[left] != nums[right])
         {
