@@ -1,39 +1,38 @@
 public class BusBooking
 {
-    int[,] seatTimes;
+    byte[,] seatTimes;
     int minTime, totalTime;
 
-    const int BOOK_TIME = 1;
-    const int EXTRA_TIME = 2;
+    const byte MIN_BOOK_TIME = 1;
+    const byte EXTRA_BOOK_TIME = 2;
 
-    public int GetMinTime() => minTime;
+    public BusBooking(int n) => seatTimes = new byte[n, 4];
+
     public int GetTotalTime() => totalTime;
 
-    public BusBooking(int n)
-    {
-        minTime = totalTime = 0;
-        seatTimes = new int[n, 4];
-    }
+    public int GetMinTime() => minTime;
 
     public void Toggle(string seat)
     {
         var row = int.Parse(seat[1..]) - 1;
-        var seatNumber = seat[0] - 'A';
-        ref var rowSeat = ref seatTimes[row, seatNumber];
+        ref var seatTime = ref seatTimes[row, seat[0] - 'A'];
 
-        if (rowSeat != 0)
+        if (seatTime != 0)
         {
-            totalTime -= rowSeat;
-            minTime -= 1;
-            rowSeat = 0;
+            minTime -= MIN_BOOK_TIME;
+            totalTime -= seatTime;
+            seatTime = 0;
         }
         else
         {
-            rowSeat = 1;
-            rowSeat += seatNumber == 0 && seatTimes[row, 1] != 0 ? EXTRA_TIME : 0;
-            rowSeat += seatNumber == 3 && seatTimes[row, 2] != 0 ? EXTRA_TIME : 0;
-            minTime += 1;
-            totalTime += rowSeat;
+            minTime += MIN_BOOK_TIME;
+            seatTime = MIN_BOOK_TIME;
+
+            if (seat[0] == 'A' && seatTimes[row, 1] != 0 ||
+                seat[0] == 'D' && seatTimes[row, 2] != 0)
+                seatTime += EXTRA_BOOK_TIME;
+
+            totalTime += seatTime;
         }
     }
 }
