@@ -2,14 +2,18 @@ public class Solution
 {
     public int[] MaxProductPair(int[] nums, int target)
     {
-        var indices = Enumerable.Range(0, nums.Length).ToArray();
+        var n = nums.Length;
+        var indices = new int[n];
+
+        for (var i = 0; i < n; i++)
+            indices[i] = i;
+
         Array.Sort(nums, indices);
 
-        int[] result = [-1, -1];
-        int product = int.MinValue;
-
         var left = 0;
-        var right = nums.Length - 1;
+        var right = n - 1;
+        var result = new[] {-1, -1};
+        var product = int.MinValue;
 
         while (left < right && nums[left] != nums[right])
         {
@@ -25,7 +29,7 @@ public class Solution
                 continue;
             }
 
-            if (nums[left] * nums[right] > product)
+            if (product < nums[left] * nums[right])
             {
                 product = nums[left] * nums[right];
                 result = [indices[right], indices[left]];
