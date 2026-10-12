@@ -6,7 +6,7 @@ public class BusBooking
 
     const byte MinBookTime = 1;
     const byte ExtraBookTime = 2;
-    const int A = 0, B = 1, C = 2, D = 3;
+    const byte A = 0, B = 1, C = 2, D = 3;
 
     public BusBooking(int n) => seatTimes = new byte[n, 4];
 
