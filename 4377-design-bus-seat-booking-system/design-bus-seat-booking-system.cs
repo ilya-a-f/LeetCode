@@ -17,7 +17,7 @@ public class BusBooking
     public void Toggle(string seat)
     {
         var seatLabel = seat[0] - 'A';
-        var row = int.Parse(seat.AsSpan(1..)) - 1;
+        var row = int.Parse(seat.AsSpan(1)) - 1;
         ref var seatTime = ref seatTimes[row, seatLabel];
 
         if (seatTime == 0)
