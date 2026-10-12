@@ -29,12 +29,7 @@ public class Solution
                 continue;
             }
 
-            if (product < nums[left] * nums[right])
-            {
-                product = nums[left] * nums[right];
-                result = [indices[right], indices[left]];
-            }
-
+            result = [indices[right], indices[left]];
             right -= 1;
             left += 1;
         }
