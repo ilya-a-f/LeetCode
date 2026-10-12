@@ -4,13 +4,13 @@ public class Solution
     {
         var result = 0;
 
-        for (int j = 0, i = 0; i < nums.Length; i++)
+        for (int beg = 0, end = 0; end < nums.Length; end++)
         {
-            if (nums[i] % k != nums[j] % k)
-                j = i;
+            if (nums[beg] % k != nums[end] % k)
+                beg = end;
 
-            if (1L * (i - j) * nums[i] % k == 0)
-                result = Math.Max(result, i - j + 1);
+            if (1L * (end - beg) * nums[end] % k == 0)
+                result = Math.Max(result, end - beg + 1);
         }
 
         return result;
