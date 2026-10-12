@@ -2,15 +2,15 @@ public class Solution
 {
     public int ResilientSubarray(int[] nums, int k)
     {
-        int length = 1, result = 1;
+        var result = 0;
 
-        for (var i = 1; i < nums.Length; i++)
+        for (int j = 0, i = 0; i < nums.Length; i++)
         {
-            if (nums[i] % k != nums[i - 1] % k)
-                length = 0;
+            if (nums[i] % k != nums[j] % k)
+                j = i;
 
-            if (1L * length++ * nums[i] % k == 0)
-                result = Math.Max(result, length);
+            if (1L * (i - j) * nums[i] % k == 0)
+                result = Math.Max(result, i - j + 1);
         }
 
         return result;
