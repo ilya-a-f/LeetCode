@@ -7,7 +7,7 @@ public class Solution
     {
         var result = 0L;
         var middle = nums.Length / 2;
-        Array.Sort(nums, Comparison);
+        nums = [..nums.OrderBy(Math.Abs)];
 
         for (var i = 0; i < nums.Length; i++)
         {
