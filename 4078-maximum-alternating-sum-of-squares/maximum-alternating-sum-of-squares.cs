@@ -6,10 +6,11 @@ public class Solution
             nums[i] *= nums[i];
 
         var result = 0L;
+        var mid = nums.Length / 2;
         Array.Sort(nums);
 
         for (var i = 0; i < nums.Length; i++)
-            result += i < nums.Length / 2 ? -nums[i] : nums[i];
+            result += i < mid ? -nums[i] : nums[i];
 
         return result;
     }
