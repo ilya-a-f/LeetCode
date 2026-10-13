@@ -7,13 +7,14 @@ public class Solution
     {
         var result = 0L;
         var middle = nums.Length / 2;
-        Array.Sort(nums, Comparison);
+
+        foreach (ref var num in nums.AsSpan())
+            num *= num;
+
+        Array.Sort(nums);
 
         for (var i = 0; i < nums.Length; i++)
-        {
-            var sign = i < middle ? -1L : +1L;
-            result += sign * nums[i] * nums[i];
-        }
+            result += i < middle ? -nums[i] : nums[i];
 
         return result;
     }
