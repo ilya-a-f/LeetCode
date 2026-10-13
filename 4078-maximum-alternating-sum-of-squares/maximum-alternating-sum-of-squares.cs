@@ -7,12 +7,12 @@ public class Solution
     {
         var result = 0L;
         var middle = nums.Length / 2;
-        var list = nums.OrderBy(Math.Abs).ToList();
+        Array.Sort(nums, Comparison);
 
-        for (var i = 0; i < list.Count; i++)
+        for (var i = 0; i < nums.Length; i++)
         {
             var sign = i < middle ? -1L : +1L;
-            result += sign * list[i] * list[i];
+            result += sign * nums[i] * nums[i];
         }
 
         return result;
