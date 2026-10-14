@@ -1,41 +1,53 @@
 public class Solution
 {
-    static readonly IEqualityComparer<int[]> comparer =
-	    EqualityComparer<int[]>.Create(
-		    (a, b) => a.AsSpan().SequenceEqual(b),
-		    a => HashCode.Combine(a[0], a[1], a[2]));
-
-
     public IList<IList<int>> ThreeSum(int[] nums)
     {
-        var result = new HashSet<int[]>(comparer);
-        var freq = new Dictionary<int, int>();
-
-        foreach (var num in nums)
-            freq[num] = freq.GetValueOrDefault(num) + 1;
+        Array.Sort(nums);
+        var result = new List<IList<int>>();
 
         for (var i = 0; i < nums.Length; i++)
-        for (var j = 0; j < nums.Length; j++)
         {
-            if (i == j)
-                continue;
-
-            var target = 0 - nums[i] - nums[j];
-
-            if (!freq.TryGetValue(target, out var count))
-                continue;
-            
-            count -= nums[i] == target ? 1 : 0;
-            count -= nums[j] == target ? 1 : 0;
-
-            if (count == 0)
-                continue;
-
-            var min = Math.Min(target, Math.Min(nums[i], nums[j]));
-            var max = Math.Max(target, Math.Max(nums[i], nums[j]));
-            result.Add([min, 0 - min - max, max]);
+            if (i == 0 || nums[i - 1] != nums[i])
+                TwoSum(nums[i], nums.AsSpan(i + 1));
         }
 
-        return result.ToList<IList<int>>();
+        return result;
+
+        void TwoSum(int target, ReadOnlySpan<int> span)
+        {
+            var left = 0;
+            var right = span.Length - 1;
+
+            while (left < right)
+            {
+                if (span[left] + span[right] > -target)
+                {
+                    right -= 1;
+
+                    while (left < right && span[right] == span[right + 1])
+                        right -= 1;
+
+                    continue;
+                }
+
+                if (span[left] + span[right] < -target)
+                {
+                    left += 1;
+
+                    while (left < right && span[left] == span[left - 1])
+                        left += 1;
+
+                    continue;
+                }
+
+                result.Add([target, span[left++], span[right--]]);
+
+                while (left < right && span[right] == span[right + 1])
+                    right -= 1;
+
+                while (left < right && span[left] == span[left - 1])
+                    left += 1;
+            }
+        }
     }
 }
