@@ -24,23 +24,17 @@ public class Solution
                 var sum = num + span[left] + span[right];
 
                 if (result == int.MaxValue ||
-                    Math.Abs(sum - target) < Math.Abs(result - target))
+                    (sum * sum - 2 * sum * target + target * target) <
+                    (result * result - 2 * result * target + target * target))
                     result = sum;
 
+                if (sum == target)
+                    return;
+
                 if (sum < target)
-                {
                     left += 1;
-                    continue;
-                }
-
-                if (sum > target)
-                {
+                else
                     right -= 1;
-                    continue;
-                }
-
-                left++;
-                right--;
             }
         }
     }
