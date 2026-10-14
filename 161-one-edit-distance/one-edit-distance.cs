@@ -4,28 +4,27 @@ public class Solution
     {
         var sIndex = 0;
         var tIndex = 0;
-        var foundEdit = false;
+        var distance = 0;
 
         while (sIndex < s.Length || tIndex < t.Length)
         {
-            var sChar = sIndex < s.Length ? s[sIndex] : '$';
-            var tChar = tIndex < t.Length ? t[tIndex] : '$';
-
-            if (sChar == tChar)
+            if (sIndex < s.Length &&
+                tIndex < t.Length &&
+                s[sIndex] == t[tIndex])
             {
-                sIndex += 1;
-                tIndex += 1;
+                sIndex++;
+                tIndex++;
                 continue;
             }
 
-            if (foundEdit)
+            if (distance > 0)
                 break;
 
-            foundEdit = true;
+            distance++;
             tIndex += s.Length <= t.Length ? 1 : 0;
             sIndex += s.Length >= t.Length ? 1 : 0;
         }
 
-        return foundEdit && sIndex == s.Length && tIndex == t.Length;
+        return distance == 1 && sIndex == s.Length && tIndex == t.Length;
     }
 }
