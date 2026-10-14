@@ -6,18 +6,18 @@ public class Solution
         var diff = int.MaxValue;
 
         for (var i = 0; i < nums.Length; i++)
-            TwoSum(nums[i], nums.AsSpan(i + 1));
+            TwoSumClosest(i);
 
         return target + diff;
 
-        void TwoSum(int num, ReadOnlySpan<int> span)
+        void TwoSumClosest(int i)
         {
-            var left = 0;
-            var right = span.Length - 1;
+            var left = i + 1;
+            var right = nums.Length - 1;
 
             while (left < right)
             {
-                var sum = num + span[left] + span[right];
+                var sum = nums[i] + nums[left] + nums[right];
 
                 if (Math.Abs(sum - target) < Math.Abs(diff))
                     diff = sum - target;
