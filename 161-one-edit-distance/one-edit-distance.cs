@@ -4,9 +4,9 @@ public class Solution
     {
         var sIndex = 0;
         var tIndex = 0;
-        var distance = 0;
+        var oneEdit = false;
 
-        while (distance <= 1)
+        while (sIndex < s.Length || tIndex < t.Length)
         {
             if (sIndex < s.Length &&
                 tIndex < t.Length &&
@@ -17,14 +17,14 @@ public class Solution
                 continue;
             }
 
-            if (distance > 0)
+            if (oneEdit)
                 break;
 
-            distance++;
+            oneEdit = true;
             tIndex += s.Length <= t.Length ? 1 : 0;
             sIndex += s.Length >= t.Length ? 1 : 0;
         }
 
-        return distance == 1 && sIndex == s.Length && tIndex == t.Length;
+        return oneEdit && sIndex == s.Length && tIndex == t.Length;
     }
 }
