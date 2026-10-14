@@ -5,7 +5,7 @@ public class Solution
         Array.Sort(nums);
         var diff = int.MaxValue;
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < nums.Length && diff != 0; i++)
             TwoSumClosest(i);
 
         return target + diff;
