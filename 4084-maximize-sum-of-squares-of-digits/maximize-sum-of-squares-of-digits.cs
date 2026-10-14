@@ -2,8 +2,7 @@ public class Solution
 {
     public string MaxSumOfSquares(int num, int sum)
     {
-        if (sum > 9 * num)
-            return string.Empty;
+        if (sum > 9 * num) return string.Empty;
 
         return string.Create(num, sum, (span, sum) =>
         {
