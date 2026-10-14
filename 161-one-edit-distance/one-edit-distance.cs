@@ -12,8 +12,11 @@ public class Solution
             if ((isOneEditDistance ^= true) != true)
                 break;
 
-            i -= s.Length < t.Length ? 1 : 0;
-            j -= s.Length > t.Length ? 1 : 0;
+            if (s.Length < t.Length)
+                i--;
+
+            if (s.Length > t.Length)
+                j--;
         }
 
         return isOneEditDistance;
