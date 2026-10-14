@@ -2,29 +2,23 @@ public class Solution
 {
     public bool IsOneEditDistance(string s, string t)
     {
-        var sIndex = 0;
-        var tIndex = 0;
+        var si = 0;
+        var ti = 0;
         var oneEdit = false;
 
-        while (sIndex < s.Length || tIndex < t.Length)
+        for (; si < s.Length || ti < t.Length; si++, ti++)
         {
-            if (sIndex < s.Length &&
-                tIndex < t.Length &&
-                s[sIndex] == t[tIndex])
+            if (si == s.Length || ti == t.Length || s[si] != t[ti])
             {
-                sIndex++;
-                tIndex++;
-                continue;
+                if (oneEdit)
+                    return false;
+
+                oneEdit = true;
+                ti += s.Length <= t.Length ? 0 : -1;
+                si += s.Length >= t.Length ? 0 : -1;
             }
-
-            if (oneEdit)
-                break;
-
-            oneEdit = true;
-            tIndex += s.Length <= t.Length ? 1 : 0;
-            sIndex += s.Length >= t.Length ? 1 : 0;
         }
 
-        return oneEdit && sIndex == s.Length && tIndex == t.Length;
+        return oneEdit && si == s.Length && ti == t.Length;
     }
 }
