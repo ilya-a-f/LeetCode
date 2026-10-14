@@ -4,7 +4,7 @@ public class Solution
     {
         Array.Sort(nums);
 
-        var res = int.MaxValue;
+        var res = 1_000_000;
 
         for (var i = 0; i < nums.Length; i++)
         {
@@ -23,18 +23,15 @@ public class Solution
             {
                 var sum = num + span[left] + span[right];
 
-                if (res == int.MaxValue ||
-                    sum * sum - 2 * sum * target <
-                    res * res - 2 * res * target)
+                if (Math.Abs(sum - target) < Math.Abs(res - target))
                     res = sum;
 
                 if (sum == target)
                     return;
-
-                if (sum < target)
-                    left += 1;
-                else
-                    right -= 1;
+                else if (sum > target)
+                    right--;
+                else if (sum < target)
+                    left++;
             }
         }
     }
