@@ -5,8 +5,8 @@ public class Solution
         if (sum > 9 * num)
             return string.Empty;
 
-        var result = new char[num];
         var (div, rem) = int.DivRem(sum, 9);
+        var result = new char[num];
         result.AsSpan(..div).Fill('9');
         result.AsSpan(div..).Fill('0');
 
