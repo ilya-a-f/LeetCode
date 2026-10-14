@@ -5,15 +5,14 @@ public class Solution
         var distance = 0;
         int i = 0, j = 0;
 
-        for (; i < s.Length && j < t.Length; i++, j++)
+        while (i < s.Length && j < t.Length)
         {
-            if (s[i] == t[j])
+            if (s[i++] == t[j++])
                 continue;
-            else
-                distance++;
 
             if (s.Length < t.Length) i--;
             if (s.Length > t.Length) j--;
+            distance++;
         }
 
         distance += s.Length - i;
