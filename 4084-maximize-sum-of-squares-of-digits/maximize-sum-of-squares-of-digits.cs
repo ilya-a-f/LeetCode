@@ -12,7 +12,7 @@ public class Solution
             if (div < span.Length)
                 span[div] = (char)(rem + '0');
 
-            if (div < span.Length - 1)
+            if (div + 1 < span.Length)
                 span.Slice(div + 1).Fill('0');
         });
     }
