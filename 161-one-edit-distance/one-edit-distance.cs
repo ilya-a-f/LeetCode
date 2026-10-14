@@ -26,7 +26,6 @@ public class Solution
             sIndex += s.Length >= t.Length ? 1 : 0;
         }
 
-        Console.WriteLine($"{sIndex}, {tIndex}");
         return foundEdit && sIndex == s.Length && tIndex == t.Length;
     }
 }
