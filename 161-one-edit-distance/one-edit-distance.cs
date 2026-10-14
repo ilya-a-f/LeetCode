@@ -6,7 +6,7 @@ public class Solution
         var tIndex = 0;
         var distance = 0;
 
-        while (sIndex < s.Length || tIndex < t.Length)
+        while (distance <= 1)
         {
             if (sIndex < s.Length &&
                 tIndex < t.Length &&
