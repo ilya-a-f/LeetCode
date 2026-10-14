@@ -21,25 +21,25 @@ public class Solution
 
             while (left < right)
             {
-                if (target + span[left] + span[right] > 0)
-                {
-                    right -= 1;
-                    continue;
-                }
-
                 if (target + span[left] + span[right] < 0)
                 {
                     left += 1;
                     continue;
                 }
 
-                result.Add([target, span[left++], span[right--]]);
-
-                while (left < right && span[right] == span[right + 1])
+                if (target + span[left] + span[right] > 0)
+                {
                     right -= 1;
+                    continue;
+                }
+
+                result.Add([target, span[left++], span[right--]]);
 
                 while (left < right && span[left] == span[left - 1])
                     left += 1;
+
+                while (left < right && span[right] == span[right + 1])
+                    right -= 1;
             }
         }
     }
