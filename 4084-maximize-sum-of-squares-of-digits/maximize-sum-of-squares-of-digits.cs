@@ -10,10 +10,10 @@ public class Solution
             span.Slice(0, div).Fill('9');
 
             if (div < span.Length)
-            {
                 span[div] = (char)(rem + '0');
+
+            if (div < span.Length - 1)
                 span.Slice(div + 1).Fill('0');
-            }
         });
     }
 }
