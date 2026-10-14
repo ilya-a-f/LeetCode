@@ -2,35 +2,34 @@ public class Solution
 {
     public bool IsOneEditDistance(string s, string t)
     {
-        if (Math.Abs(s.Length - t.Length) > 1 ||
-            s == t)
-            return false;
-
         if (s.Length == 0 || t.Length == 0)
             return s.Length != t.Length;
 
-        var foundEdit = false;
         var sIndex = 0;
         var tIndex = 0;
+        var foundEdit = false;
 
-        while (sIndex < s.Length && tIndex < t.Length)
+        while (sIndex < s.Length || tIndex < t.Length)
         {
-            if (s[sIndex] == t[tIndex])
+            var sChar = sIndex < s.Length ? s[sIndex] : '$';
+            var tChar = tIndex < t.Length ? t[tIndex] : '$';
+
+            if (sChar == tChar)
             {
                 sIndex += 1;
                 tIndex += 1;
                 continue;
             }
 
-            if (!foundEdit)
-                foundEdit = true;
-            else
-                return false;
+            if (foundEdit)
+                break;
 
+            foundEdit = true;
             tIndex += s.Length <= t.Length ? 1 : 0;
             sIndex += s.Length >= t.Length ? 1 : 0;
         }
 
-        return true;
+        Console.WriteLine($"{sIndex}, {tIndex}");
+        return foundEdit && sIndex == s.Length && tIndex == t.Length;
     }
 }
