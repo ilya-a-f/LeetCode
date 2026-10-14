@@ -6,7 +6,7 @@ public class Solution
 
         var result = new List<IList<int>>();
 
-        for (var i = 0; i < nums.Length && nums[i] <= 0; i++)
+        for (var i = 0; i < nums.Length; i++)
         {
             if (i == 0 || nums[i - 1] != nums[i])
                 TwoSum(nums[i], nums.AsSpan(i + 1));
