@@ -12,11 +12,11 @@ public class Solution
             for (var i = 0; i < div; i++)
                 span[i] = '9';
 
-            for (var i = div; i < span.Length; i++)
-                span[i] = '0';
-
-            if (rem != 0)
+            if (div < span.Length)
                 span[div] = (char)(rem + '0');
+
+            for (var i = div + 1; i < span.Length; i++)
+                span[i] = '0';
         });
     }
 }
