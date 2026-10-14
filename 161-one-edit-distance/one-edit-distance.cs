@@ -7,7 +7,7 @@ public class Solution
 
         for (; i < s.Length && j < t.Length; i++, j++)
         {
-            if (i < s.Length && j < t.Length && s[i] == t[j])
+            if (s[i] == t[j])
                 continue;
             else
                 distance++;
