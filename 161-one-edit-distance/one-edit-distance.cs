@@ -9,7 +9,7 @@ public class Solution
             if (i < s.Length && j < t.Length && s[i] == t[j])
                 continue;
 
-            if (!isOneEditDistance)
+            if (isOneEditDistance == false)
                 isOneEditDistance = true;
             else
                 return false;
