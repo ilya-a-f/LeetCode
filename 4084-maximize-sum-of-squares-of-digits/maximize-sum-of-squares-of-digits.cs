@@ -6,14 +6,14 @@ public class Solution
         if (sum > 9 * num)
             return string.Empty;
 
-        Span<char> result = stackalloc char[num];
-        var (div, rem) = int.DivRem(sum, 9);
-        result[..div].Fill('9');
-        result[div..].Fill('0');
+        return string.Create(num, sum, (span, sum) =>
+        {
+            var (div, rem) = int.DivRem(sum, 9);
+            span[..div].Fill('9');
+            span[div..].Fill('0');
 
-        if (rem != 0)
-            result[div] = (char)(rem + '0');
-
-        return new string(result);
+            if (rem != 0)
+                span[div] = (char)(rem + '0');
+        });
     }
 }
