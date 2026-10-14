@@ -3,6 +3,7 @@ public class Solution
     public IList<IList<int>> ThreeSum(int[] nums)
     {
         Array.Sort(nums);
+
         var result = new List<IList<int>>();
 
         for (var i = 0; i < nums.Length; i++)
