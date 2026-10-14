@@ -4,7 +4,7 @@ public class Solution
     {
         Array.Sort(nums);
 
-        var result = int.MaxValue;
+        var res = int.MaxValue;
 
         for (var i = 0; i < nums.Length; i++)
         {
@@ -12,7 +12,7 @@ public class Solution
                 TwoSum(nums[i], nums.AsSpan(i + 1));
         }
 
-        return result;
+        return res;
 
         void TwoSum(int num, ReadOnlySpan<int> span)
         {
@@ -23,10 +23,10 @@ public class Solution
             {
                 var sum = num + span[left] + span[right];
 
-                if (result == int.MaxValue ||
-                    (sum * sum - 2 * sum * target + target * target) <
-                    (result * result - 2 * result * target + target * target))
-                    result = sum;
+                if (res == int.MaxValue ||
+                    sum * sum - 2 * sum * target <
+                    res * res - 2 * res * target)
+                    res = sum;
 
                 if (sum == target)
                     return;
