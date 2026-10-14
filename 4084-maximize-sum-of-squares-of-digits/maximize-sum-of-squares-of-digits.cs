@@ -1,6 +1,5 @@
 public class Solution
 {
-    [System.Runtime.CompilerServices.SkipLocalsInit]
     public string MaxSumOfSquares(int num, int sum)
     {
         if (sum > 9 * num)
