@@ -6,7 +6,7 @@ public class Solution
 
         var result = new List<IList<int>>();
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < nums.Length && nums[i] <= 0; i++)
         {
             if (i == 0 || nums[i - 1] != nums[i])
                 TwoSum(nums[i], nums.AsSpan(i + 1));
@@ -21,13 +21,13 @@ public class Solution
 
             while (left < right)
             {
-                if (span[left] + span[right] + target > 0)
+                if (target + span[left] + span[right] > 0)
                 {
                     right -= 1;
                     continue;
                 }
 
-                if (span[left] + span[right] + target < 0)
+                if (target + span[left] + span[right] < 0)
                 {
                     left += 1;
                     continue;
