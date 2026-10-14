@@ -2,6 +2,9 @@ public class Solution
 {
     public string MaxSumOfSquares(int num, int sum)
     {
+        if (sum > 9 * num)
+            return string.Empty;
+
         var result = new char[num];
         Array.Fill(result, '0');
         var index = 0;
@@ -13,9 +16,6 @@ public class Solution
             sum -= digit;
         }
 
-        if (sum > 0)
-            return string.Empty;
-        else
-            return new string(result);
+        return new string(result);
     }
 }
