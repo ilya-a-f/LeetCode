@@ -14,8 +14,8 @@ public class Solution
             else
                 return false;
 
-            i -= s.Length < t.Length ? 1 : 0;
-            j -= s.Length > t.Length ? 1 : 0;
+            if (s.Length < t.Length) i--;
+            if (s.Length > t.Length) j--;
         }
 
         return isOneEditDistance;
