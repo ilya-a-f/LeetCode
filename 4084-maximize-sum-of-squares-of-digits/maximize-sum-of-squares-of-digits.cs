@@ -6,15 +6,12 @@ public class Solution
             return string.Empty;
 
         var result = new char[num];
-        Array.Fill(result, '0');
-        var index = 0;
+        var (div, rem) = int.DivRem(sum, 9);
+        result.AsSpan(..div).Fill('9');
+        result.AsSpan(div..).Fill('0');
 
-        while (sum > 0 && index < num)
-        {
-            var digit = Math.Min(9, sum);
-            result[index++] = (char)(digit + '0');
-            sum -= digit;
-        }
+        if (rem != 0)
+            result[div] = (char)(rem + '0');
 
         return new string(result);
     }
