@@ -10,23 +10,25 @@ public class Solution
             return s.Length != t.Length;
 
         var foundEdit = false;
+        var sIndex = 0;
+        var tIndex = 0;
 
-        for (int i = 0, j = 0; i < s.Length && j < t.Length; i++, j++)
+        while (sIndex < s.Length && tIndex < t.Length)
         {
-            if (s[i] == t[j])
+            if (s[sIndex] == t[tIndex])
+            {
+                sIndex += 1;
+                tIndex += 1;
                 continue;
+            }
 
             if (!foundEdit)
                 foundEdit = true;
             else
                 return false;
 
-            (i, j) = (s.Length - t.Length) switch
-            {
-                -1 => (i - 1, j),
-                 0 => (i, j),
-                +1 => (i, j - 1),
-            };
+            tIndex += s.Length <= t.Length ? 1 : 0;
+            sIndex += s.Length >= t.Length ? 1 : 0;
         }
 
         return true;
