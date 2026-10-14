@@ -4,16 +4,16 @@ public class Solution
     {
         if (sum > 9 * num) return string.Empty;
 
-        return string.Create(num, sum, (span, sum) =>
+        return string.Create(num, sum, (buf, sum) =>
         {
             var (div, rem) = int.DivRem(sum, 9);
-            span.Slice(0, div).Fill('9');
+            buf.Slice(0, div).Fill('9');
 
-            if (div < span.Length)
-                span[div] = (char)(rem + '0');
+            if (div < buf.Length)
+                buf[div] = (char)(rem + '0');
 
-            if (div + 1 < span.Length)
-                span.Slice(div + 1).Fill('0');
+            if (div + 1 < buf.Length)
+                buf.Slice(div + 1).Fill('0');
         });
     }
 }
