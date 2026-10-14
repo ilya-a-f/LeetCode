@@ -1,6 +1,14 @@
 public class Solution
 {
-    public string MaxSumOfSquares(int num, int sum)
+    static Solution()
+    {
+        var res = MaxSumOfSquaresInternal(2, 9);
+    }
+
+    public string MaxSumOfSquares(int num, int sum) =>
+        MaxSumOfSquaresInternal(num, sum);
+
+    public static string MaxSumOfSquaresInternal(int num, int sum)
     {
         if (sum > 9 * num) return string.Empty;
 
