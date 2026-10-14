@@ -20,13 +20,13 @@ public class Solution
 
             while (left < right)
             {
-                if (span[left] + span[right] > -target)
+                if (span[left] + span[right] + target > 0)
                 {
                     right -= 1;
                     continue;
                 }
 
-                if (span[left] + span[right] < -target)
+                if (span[left] + span[right] + target < 0)
                 {
                     left += 1;
                     continue;
