@@ -5,10 +5,10 @@ public class Solution
         if (sum > 9 * num)
             return string.Empty;
 
+        Span<char> result = stackalloc char[num];
         var (div, rem) = int.DivRem(sum, 9);
-        var result = new char[num];
-        result.AsSpan(..div).Fill('9');
-        result.AsSpan(div..).Fill('0');
+        result[..div].Fill('9');
+        result[div..].Fill('0');
 
         if (rem != 0)
             result[div] = (char)(rem + '0');
