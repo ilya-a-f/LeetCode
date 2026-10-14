@@ -4,7 +4,7 @@ public class Solution
     {
         Array.Sort(nums);
 
-        var res = 1_000_000;
+        var res = nums[0] + nums[1] + nums[2];
 
         for (var i = 0; i < nums.Length; i++)
         {
