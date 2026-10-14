@@ -2,9 +2,6 @@ public class Solution
 {
     public bool IsOneEditDistance(string s, string t)
     {
-        if (s.Length == 0 || t.Length == 0)
-            return s.Length != t.Length;
-
         var sIndex = 0;
         var tIndex = 0;
         var foundEdit = false;
