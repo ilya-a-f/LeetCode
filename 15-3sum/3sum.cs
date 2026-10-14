@@ -23,20 +23,12 @@ public class Solution
                 if (span[left] + span[right] > -target)
                 {
                     right -= 1;
-
-                    while (left < right && span[right] == span[right + 1])
-                        right -= 1;
-
                     continue;
                 }
 
                 if (span[left] + span[right] < -target)
                 {
                     left += 1;
-
-                    while (left < right && span[left] == span[left - 1])
-                        left += 1;
-
                     continue;
                 }
 
