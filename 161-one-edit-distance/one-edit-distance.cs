@@ -9,8 +9,8 @@ public class Solution
         {
             if (s[i++] != t[j++])
             {
-                i -= s.Length < t.Length ? 1 : 0;
-                j -= s.Length > t.Length ? 1 : 0;
+                i += s.Length < t.Length ? -1 : 0;
+                j += s.Length > t.Length ? -1 : 0;
                 distance++;
             }
         }
