@@ -50,8 +50,8 @@ public class Solution
 
         int[] Reverse(int[] nums, int len)
         {
-            int[] res = [..nums];
-            res.AsSpan(0, len).Reverse();
+            int[] res = nums.ToArray();
+            Array.Reverse(res, 0, len);
             return res;
         }
     }
