@@ -50,7 +50,7 @@ public class Solution
 
         int[] Reverse(int[] nums, int len)
         {
-            var res = nums.ToArray();
+            int[] res = [..nums];
             Array.Reverse(res, 0, len);
             return res;
         }
