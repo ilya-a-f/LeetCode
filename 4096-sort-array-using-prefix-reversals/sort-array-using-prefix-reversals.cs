@@ -24,7 +24,7 @@ public class Solution
                 if (!visited.Add(next))
                     continue;
 
-                if (next.IsSorted())
+                if (next.Equals(target))
                     return result;
 
                 queue.Enqueue(next);
@@ -40,17 +40,6 @@ public readonly struct State : IEquatable<State>
     private readonly int[] nums;
 
     public State(int[] nums) => this.nums = nums;
-
-    public bool IsSorted()
-    {
-        for (var i = 1; i < nums.Length; i++)
-        {
-            if (nums[i] < nums[i - 1])
-                return false;
-        }
-
-        return true;
-    }
 
     public State Reverse(int len)
     {
