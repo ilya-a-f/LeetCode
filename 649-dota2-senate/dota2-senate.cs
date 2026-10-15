@@ -17,17 +17,10 @@ public class Solution
         {
             var senator = queue.Dequeue();
 
-            if (current > 0 && senator > 0)
+            if (Math.Sign(current) == Math.Sign(senator))
             {
-                current -= 1;
-                balance -= 1;
-                continue;
-            }
-
-            if (current < 0 && senator < 0)
-            {
-                current += 1;
-                balance += 1;
+                current -= senator;
+                balance -= senator;
                 continue;
             }
 
