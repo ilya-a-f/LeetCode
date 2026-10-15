@@ -1,23 +1,23 @@
+using static System.Runtime.InteropServices.MemoryMarshal;
+
 public class Solution
 {
-    static readonly IEqualityComparer<byte[]> comparer =
-	    EqualityComparer<byte[]>.Create(
-		    (a, b) => a.AsSpan().SequenceEqual(b),
-		    a =>
+    static readonly IEqualityComparer<int[]> comparer =
+        EqualityComparer<int[]>.Create(
+            (a, b) => a.AsSpan().SequenceEqual(b),
+            a =>
             {
                 var hashCode = new HashCode();
-                hashCode.AddBytes(a);
+                hashCode.AddBytes(Cast<int, byte>(a));
                 return hashCode.ToHashCode();
             });
 
     public int SortArray(int[] nums, int[] pre)
     {
-        var n = nums.Length;
-        var queue = new Queue<byte[]>();
-        var visited = new HashSet<byte[]>(comparer);
-        var initState = Array.ConvertAll(nums, num => (byte)num);
-        queue.Enqueue(initState);
-        visited.Add(initState);
+        var visited = new HashSet<int[]>(comparer);
+        var queue = new Queue<int[]>();
+        queue.Enqueue(nums);
+        visited.Add(nums);
 
         for (var number = 0; queue.Count > 0; number++)
         for (var count = queue.Count; count > 0; count--)
@@ -37,9 +37,9 @@ public class Solution
 
         return -1;
 
-        bool IsSorted(byte[] nums)
+        bool IsSorted(int[] nums)
         {
-            for (var i = 1; i < n; i++)
+            for (var i = 1; i < nums.Length; i++)
             {
                 if (nums[i - 1] >= nums[i])
                     return false;
@@ -48,7 +48,7 @@ public class Solution
             return true;
         }
 
-        byte[] Reverse(byte[] nums, int len)
+        int[] Reverse(int[] nums, int len)
         {
             var res = nums.ToArray();
             Array.Reverse(res, 0, len);
