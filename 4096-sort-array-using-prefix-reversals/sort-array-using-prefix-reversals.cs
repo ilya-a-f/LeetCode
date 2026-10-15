@@ -34,7 +34,7 @@ public class Solution
     }
 }
 
-public readonly struct State
+public readonly struct State : IEquatable<State>
 {
     private readonly int[] nums;
 
@@ -66,6 +66,9 @@ public readonly struct State
         return hashCode.ToHashCode();
     }
 
-    public override bool Equals(object obj) => obj is State other &&
+    public bool Equals(State other) =>
         this.nums.AsSpan().SequenceEqual(other.nums);
+
+    public override bool Equals(object obj) =>
+        obj is State other && Equals(other);
 }
