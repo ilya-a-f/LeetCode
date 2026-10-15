@@ -11,7 +11,7 @@ public class Solution
         var queue = new Queue<State>([start]);
         var visited = new HashSet<State>([start]);
 
-        for (var number = 0; queue.Count > 0; number++)
+        for (var number = 1; queue.Count > 0; number++)
         for (var count = queue.Count; count > 0; count--)
         {
             var curr = queue.Dequeue();
@@ -21,7 +21,7 @@ public class Solution
                 var next = curr.Reverse(len);
 
                 if (next.IsSorted())
-                    return number + 1;
+                    return number;
 
                 if (visited.Add(next))
                     queue.Enqueue(next);
