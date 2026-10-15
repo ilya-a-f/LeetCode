@@ -6,7 +6,12 @@ public class Vector2D
 
     public Vector2D(int[][] vec)
     {
-        enumerator = Enumerate(vec).GetEnumerator();
+        var query = 
+            from row in vec
+            from col in row
+            select col;
+
+        enumerator = query.GetEnumerator();
     }
 
     public int Next()
@@ -21,11 +26,4 @@ public class Vector2D
     }
 
     public bool HasNext() => hasNext ??= enumerator.MoveNext();
-
-    private IEnumerable<int> Enumerate(int[][] vec)
-    {
-        foreach (var row in vec)
-        foreach (var col in row)
-            yield return col;
-    }
 }
