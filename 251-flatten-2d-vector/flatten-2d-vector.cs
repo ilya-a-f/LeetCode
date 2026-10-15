@@ -6,7 +6,7 @@ public class Vector2D
 
     public Vector2D(int[][] vec)
     {
-        this.rows = vec.AsEnumerable().GetEnumerator();
+        rows = vec.AsEnumerable().GetEnumerator();
     }
 
     public int Next()
