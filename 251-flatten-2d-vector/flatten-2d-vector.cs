@@ -9,21 +9,6 @@ public class Vector2D
         this.rows = vec.AsEnumerable().GetEnumerator();
     }
 
-    public bool MoveNext()
-    {
-        hasNext = null;
-
-        while (cols == null || !cols.MoveNext())
-        {
-            if (!rows.MoveNext())
-                return false;
-
-            cols = rows.Current.AsEnumerable().GetEnumerator();
-        }
-
-        return true;
-    }
-
     public int Next()
     {
         if (HasNext())
@@ -35,5 +20,19 @@ public class Vector2D
             throw new InvalidOperationException();
     }
 
-    public bool HasNext() => hasNext ??= MoveNext();
+    public bool HasNext()
+    {
+        if (hasNext != null)
+            return hasNext.Value;
+
+        while (cols == null || !cols.MoveNext())
+        {
+            if (!rows.MoveNext())
+                return (hasNext = false).Value;
+
+            cols = rows.Current.AsEnumerable().GetEnumerator();
+        }
+
+        return (hasNext = true).Value;
+    }
 }
