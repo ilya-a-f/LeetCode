@@ -6,7 +6,7 @@ public class Vector2D
 
     public Vector2D(int[][] vec)
     {
-        enumerator = vec.SelectMany(r => r).GetEnumerator();
+        enumerator = Enumerate(vec).GetEnumerator();
     }
 
     public bool HasNext() => hasNext ??= enumerator.MoveNext();
@@ -20,5 +20,12 @@ public class Vector2D
         }
 
         throw new InvalidOperationException();
+    }
+
+    IEnumerable<int> Enumerate(int[][] vec)
+    {
+        foreach (var row in vec)
+        foreach (var col in row)
+            yield return col;
     }
 }
