@@ -1,11 +1,21 @@
 public class Solution
 {
+    static readonly IEqualityComparer<byte[]> comparer =
+	    EqualityComparer<byte[]>.Create(
+		    (a, b) => a.AsSpan().SequenceEqual(b),
+		    a =>
+            {
+                var hashCode = new HashCode();
+                hashCode.AddBytes(a);
+                return hashCode.ToHashCode();
+            });
+
     public int SortArray(int[] nums, int[] pre)
     {
         var n = nums.Length;
-        var queue = new Queue<int>();
-        var visited = new HashSet<int>();
-        var initState = ToInt(nums);
+        var queue = new Queue<byte[]>();
+        var visited = new HashSet<byte[]>(comparer);
+        var initState = Array.ConvertAll(nums, num => (byte)num);
         queue.Enqueue(initState);
         visited.Add(initState);
 
@@ -27,44 +37,22 @@ public class Solution
 
         return -1;
 
-        int ToInt(int[] nums)
-        {
-            var state = 0;
-
-            for (var i = 0; i < n; i++)
-                state |= nums[i] << 4 * i;
-
-            return state;
-        }
-
-        bool IsSorted(int state)
+        bool IsSorted(byte[] nums)
         {
             for (var i = 1; i < n; i++)
             {
-                var a = 0xF & (state >> 4 * i);
-                var b = 0xF & (state >> 4 * (i - 1));
-
-                if (a < b)
+                if (nums[i - 1] >= nums[i])
                     return false;
             }
 
             return true;
         }
 
-        int Reverse(int state, int len)
+        byte[] Reverse(byte[] nums, int len)
         {
-            for (var i = 0; i < len / 2; i++)
-            {
-                var j = len - i - 1;
-                var a = 0xF & (state >> 4 * i);
-                var b = 0xF & (state >> 4 * j);
-
-                state &= ~(0xF << 4 * i);
-                state &= ~(0xF << 4 * j);
-                state |= (b << 4 * i) | (a << 4 * j);
-            }
-
-            return state;
+            var res = nums.ToArray();
+            Array.Reverse(res, 0, len);
+            return res;
         }
     }
 }
