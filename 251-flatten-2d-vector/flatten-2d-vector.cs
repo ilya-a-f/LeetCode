@@ -1,12 +1,11 @@
 public class Vector2D
 {
     bool? hasNext = null;
-    IEnumerator<int> cols;
-    IEnumerator<int[]> rows;
+    IEnumerator<int> enumerator;
 
     public Vector2D(int[][] vec)
     {
-        rows = vec.AsEnumerable().GetEnumerator();
+        enumerator = vec.SelectMany(row => row).GetEnumerator();
     }
 
     public int Next()
@@ -14,7 +13,7 @@ public class Vector2D
         if (HasNext())
         {
             hasNext = null;
-            return cols.Current;
+            return enumerator.Current;
         }
 
         throw new InvalidOperationException();
@@ -24,19 +23,7 @@ public class Vector2D
     {
         while (!hasNext.HasValue)
         {
-            // try advance to next col
-            hasNext = cols?.MoveNext();
-            if (hasNext == true)
-                break;
-
-            // try advance to next row
-            hasNext = rows.MoveNext();
-            if (hasNext == false)
-                break;
-
-            // restart from the beginning of a new row
-            cols = rows.Current.AsEnumerable().GetEnumerator();
-            hasNext = null;
+            hasNext = enumerator.MoveNext();
         }
 
         return hasNext.Value;
