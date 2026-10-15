@@ -9,15 +9,15 @@ public class Solution
         var result = 0L;
         var current = 0;
 
-        while (left <= right)
+        for (var i = 0; i < heights.Length; i++)
         {
-            if (left <= right)
+            if (int.IsEvenInteger(i))
             {
                 result += Square(current - heights[right]);
                 current = heights[right--];
             }
 
-            if (left <= right)
+            if (int.IsOddInteger(i))
             {
                 result += Square(current - heights[left]);
                 current = heights[left++];
