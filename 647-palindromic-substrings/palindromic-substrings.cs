@@ -14,10 +14,13 @@ public class Solution
 
         int CountPalindromes(int beg, int end)
         {
-            for (; beg >= 0 && end < s.Length; beg--, end++)
+            while (beg >= 0 && end < s.Length)
             {
                 if (s[beg] != s[end])
                     break;
+
+                beg -= 1;
+                end += 1;
             }
 
             return (end - beg) / 2;
