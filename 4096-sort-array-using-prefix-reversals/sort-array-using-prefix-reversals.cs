@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+using static System.Runtime.InteropServices.MemoryMarshal;
 
 public class Solution
 {
@@ -61,7 +61,7 @@ public readonly struct State : IEquatable<State>
     public override int GetHashCode()
     {
         var hashCode = new HashCode();
-        var bytes = MemoryMarshal.Cast<int, byte>(nums);
+        var bytes = Cast<int, byte>(nums);
         hashCode.AddBytes(bytes);
         return hashCode.ToHashCode();
     }
