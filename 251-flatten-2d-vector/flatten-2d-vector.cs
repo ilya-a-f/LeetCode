@@ -6,9 +6,9 @@ public class Vector2D
 
     public Vector2D(int[][] vec)
     {
-        enumerator = Enumerate().GetEnumerator();
+        enumerator = Enumerate(vec).GetEnumerator();
 
-        IEnumerable<int> Enumerate()
+        static IEnumerable<int> Enumerate(int[][] vec)
         {
             foreach (var row in vec)
             foreach (var col in row)
