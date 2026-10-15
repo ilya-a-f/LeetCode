@@ -1,6 +1,6 @@
 public class Vector2D
 {
-    int current = int.MinValue;
+    int? current = null;
     bool? hasNext = null;
     IEnumerator<int> cols;
     IEnumerator<int[]> rows;
@@ -13,6 +13,7 @@ public class Vector2D
     public bool MoveNext()
     {
         hasNext = null;
+        current = null;
 
         while (cols == null || !cols.MoveNext())
         {
@@ -31,7 +32,7 @@ public class Vector2D
         if (hasNext ?? MoveNext())
         {
             hasNext = null;
-            return current;
+            return current.Value;
         }
         else
             throw new InvalidOperationException();
