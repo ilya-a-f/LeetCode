@@ -24,14 +24,17 @@ public class Vector2D
     {
         while (!hasNext.HasValue)
         {
+            // try advance to next col
             hasNext = cols?.MoveNext();
             if (hasNext == true)
                 break;
 
+            // try advance to next row
             hasNext = rows.MoveNext();
             if (hasNext == false)
                 break;
 
+            // restart from the beginning of a new row
             cols = rows.Current.AsEnumerable().GetEnumerator();
             hasNext = null;
         }
