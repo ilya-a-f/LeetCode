@@ -11,11 +11,13 @@ public class Solution
             {
                 if (span[0] != span.Length)
                 {
+                    // bring to front
                     var index = span.IndexOf(span.Length) + 1;
                     span[..index].Reverse();
                     result.Add(index);
                 }
 
+                // send to back
                 result.Add(span.Length);
                 span.Reverse();
             }
