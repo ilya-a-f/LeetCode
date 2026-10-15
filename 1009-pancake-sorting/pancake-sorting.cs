@@ -7,9 +7,9 @@ public class Solution
 
         while (!span.IsEmpty)
         {
-            var index = span.IndexOf(span.Length) + 1;
-            if (index != span.Length)
+            if (span[^1] != span.Length)
             {
+                var index = span.IndexOf(span.Length) + 1;
                 span[..index].Reverse();
                 span.Reverse();
 
