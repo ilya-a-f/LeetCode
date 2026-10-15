@@ -2,15 +2,14 @@ public class Solution
 {
     public bool MakePalindrome(string s)
     {
-        var diff = 0;
-        var left = 0;
-        var right = s.Length - 1;
+        var ops = 0;
 
-        for (; left < right; left++, right--)
+        for (var i = 0; i < s.Length / 2; i++)
         {
-            diff += s[left] != s[right] ? 1 : 0;
+            var j = s.Length - i - 1;
+            ops += s[i] != s[j] ? 1 : 0;
         }
 
-        return diff <= 2;
+        return ops <= 2;
     }
 }
