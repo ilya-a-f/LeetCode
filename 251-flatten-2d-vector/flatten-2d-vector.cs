@@ -37,7 +37,7 @@ public class Vector2D
 
     public bool HasNext()
     {
-        hasNext ??= enumerator?.MoveNext();
+        hasNext ??= enumerator.MoveNext();
 
         if (hasNext == false && enumerator != null)
         {
