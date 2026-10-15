@@ -22,10 +22,10 @@ public class Solution
 
                 if (visited.Add(next))
                 {
-                    if (!next.IsSorted())
-                        queue.Enqueue(next);
-                    else
+                    if (next.IsSorted())
                         return result;
+
+                    queue.Enqueue(next);
                 }
             }
         }
