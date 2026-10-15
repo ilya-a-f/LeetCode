@@ -10,11 +10,14 @@ public class Solution
             if (span[^1] != span.Length)
             {
                 var index = span.IndexOf(span.Length) + 1;
-                span[..index].Reverse();
-                span.Reverse();
+                if (index != 0)
+                {
+                    span[..index].Reverse();
+                    result.Add(index);
+                }
 
-                result.Add(index);
                 result.Add(span.Length);
+                span.Reverse();
             }
 
             span = span[..^1];
