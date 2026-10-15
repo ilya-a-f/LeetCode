@@ -1,14 +1,42 @@
 public class Vector2D
 {
-    int index;
-    int[] elems;
+    int current = int.MinValue;
+    bool? hasNext = null;
+    IEnumerator<int> cols;
+    IEnumerator<int[]> rows;
 
     public Vector2D(int[][] vec)
     {
-        this.elems = vec.SelectMany(row => row).ToArray();
+        this.rows = vec.AsEnumerable().GetEnumerator();
     }
 
-    public int Next() => elems[index++];
+    public bool MoveNext()
+    {
+        hasNext = null;
 
-    public bool HasNext() => index < elems.Length;
+        while (cols == null || !cols.MoveNext())
+        {
+            if (!rows.MoveNext())
+                return (hasNext = false).Value;
+
+            cols = rows.Current.AsEnumerable().GetEnumerator();
+        }
+
+        current = cols.Current;
+        return true;
+    }
+
+    public int Next()
+    {
+        if (hasNext ?? MoveNext())
+        {
+            hasNext = null;
+            return current;
+        }
+        else
+            throw new InvalidOperationException();
+
+    }
+
+    public bool HasNext() => hasNext ??= MoveNext();
 }
