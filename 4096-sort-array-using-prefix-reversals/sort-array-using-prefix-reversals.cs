@@ -8,10 +8,8 @@ public class Solution
         if (start.IsSorted())
             return 0;
 
-        var visited = new HashSet<State>();
-        var queue = new Queue<State>();
-        queue.Enqueue(start);
-        visited.Add(start);
+        var visited = new HashSet<State>([start]);
+        var queue = new Queue<State>([start]);
 
         for (var number = 0; queue.Count > 0; number++)
         for (var count = queue.Count; count > 0; count--)
@@ -54,7 +52,7 @@ public sealed class State : IEquatable<State>
     public State Reverse(int len)
     {
         int[] reversed = [..nums];
-        reversed.AsSpan(0, len).Reverse();
+        Array.Reverse(reversed, 0, len);
         return new State(reversed);
     }
 
