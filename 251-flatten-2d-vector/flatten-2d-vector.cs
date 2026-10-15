@@ -9,13 +9,6 @@ public class Vector2D
         enumerator = Flatten(vec).GetEnumerator();
     }
 
-    private IEnumerable<int> Flatten(int[][] vec)
-    {
-        foreach (var row in vec)
-        foreach (var col in row)
-            yield return col;
-    }
-
     public int Next()
     {
         if (HasNext())
@@ -28,4 +21,11 @@ public class Vector2D
     }
 
     public bool HasNext() => hasNext ??= enumerator.MoveNext();
+
+    private static IEnumerable<int> Flatten(int[][] vec)
+    {
+        foreach (var row in vec)
+        foreach (var col in row)
+            yield return col;
+    }
 }
