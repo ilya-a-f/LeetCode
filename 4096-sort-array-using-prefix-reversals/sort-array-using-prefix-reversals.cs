@@ -5,7 +5,8 @@ public class Solution
     public int SortArray(int[] nums, int[] pre)
     {
         var start = new State(nums);
-        if (start.IsSorted())
+        var target = new State([..nums.Order()]);
+        if (start.Equals(target))
             return 0;
 
         var queue = new Queue<State>([start]);
