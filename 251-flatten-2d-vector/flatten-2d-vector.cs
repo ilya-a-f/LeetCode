@@ -1,12 +1,15 @@
 public class Vector2D
 {
     bool? hasNext = null;
+
     IEnumerator<int> enumerator;
 
     public Vector2D(int[][] vec)
     {
-        enumerator = vec.SelectMany(row => row).GetEnumerator();
+        enumerator = vec.SelectMany(r => r).GetEnumerator();
     }
+
+    public bool HasNext() => hasNext ??= enumerator.MoveNext();
 
     public int Next()
     {
@@ -17,15 +20,5 @@ public class Vector2D
         }
 
         throw new InvalidOperationException();
-    }
-
-    public bool HasNext()
-    {
-        while (!hasNext.HasValue)
-        {
-            hasNext = enumerator.MoveNext();
-        }
-
-        return hasNext.Value;
     }
 }
