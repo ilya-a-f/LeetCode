@@ -18,13 +18,11 @@ public class Vector2D
 
     public int Next()
     {
-        if (HasNext())
-        {
-            hasNext = null;
-            return enumerator.Current;
-        }
-
-        throw new InvalidOperationException();
+        if (hasNext == null)
+            enumerator.MoveNext();
+        
+        hasNext = null;
+        return enumerator.Current;
     }
 
     public bool HasNext() => hasNext ??= enumerator.MoveNext();
