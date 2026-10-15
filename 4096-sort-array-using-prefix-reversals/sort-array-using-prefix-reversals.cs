@@ -70,5 +70,5 @@ public readonly struct State : IEquatable<State>
         this.nums.AsSpan().SequenceEqual(other.nums);
 
     public override bool Equals(object obj) =>
-        obj is State other && Equals(other);
+        throw new NotImplementedException();
 }
