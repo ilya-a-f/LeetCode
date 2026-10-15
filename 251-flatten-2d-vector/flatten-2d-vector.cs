@@ -6,12 +6,12 @@ public class Vector2D
 
     public Vector2D(int[][] vec)
     {
-        var query = 
+        enumerator =
+        (
             from row in vec
             from col in row
-            select col;
-
-        enumerator = query.GetEnumerator();
+            select col
+        ).GetEnumerator();
     }
 
     public int Next()
