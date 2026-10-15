@@ -2,27 +2,25 @@ public class Solution
 {
     public string PredictPartyVictory(string senate)
     {
-        var balance = 0;
-        var repress = 0;
         var q = new Queue<int>();
+        int balance = 0, banned = 0;
 
         foreach (var senator in senate)
         {
-            var delta = senator == 'R' ? +1 : -1;
-            balance += delta;
-            q.Enqueue(delta);
+            balance += senator == 'R' ? +1 : -1;
+            q.Enqueue(senator == 'R' ? +1 : -1);
         }
 
         while (q.Count != Math.Abs(balance))
         {
             var senator = q.Dequeue();
 
-            if (Math.Sign(senator) != Math.Sign(repress))
+            if (Math.Sign(senator) != Math.Sign(banned))
                 q.Enqueue(senator);
             else
                 balance -= senator;
 
-            repress -= senator;
+            banned -= senator;
         }
 
         return balance > 0 ? "Radiant" : "Dire";
