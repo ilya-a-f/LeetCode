@@ -28,44 +28,42 @@ public class Solution
 
         return -1;
     }
+}
 
-    private sealed class State : IEquatable<State>
+public sealed class State : IEquatable<State>
+{
+    private readonly int[] nums;
+
+    public State(int[] nums) => this.nums = nums;
+
+    public bool IsSorted()
     {
-        private readonly int[] nums;
-
-        public State(int[] nums) => this.nums = nums;
-
-        public State(State other) => this.nums = [..other.nums];
-
-        public bool IsSorted()
+        for (var i = 1; i < nums.Length; i++)
         {
-            for (var i = 1; i < nums.Length; i++)
-            {
-                if (nums[i - 1] >= nums[i])
-                    return false;
-            }
-
-            return true;
+            if (nums[i - 1] >= nums[i])
+                return false;
         }
 
-        public State ReversePrefix(int len)
-        {
-            int[] reversed = [..nums];
-            Array.Reverse(reversed, 0, len);
-            return new State(reversed);
-        }
+        return true;
+    }
 
-        public bool Equals(State other) =>
-            other is not null && nums.AsSpan().SequenceEqual(other.nums);
+    public State ReversePrefix(int len)
+    {
+        int[] reversed = [..nums];
+        Array.Reverse(reversed, 0, len);
+        return new State(reversed);
+    }
 
-        public override bool Equals(object obj) => Equals(obj as State);
+    public override bool Equals(object obj) => Equals(obj as State);
 
-        public override int GetHashCode()
-        {
-            var hashCode = new HashCode();
-            var bytes = MemoryMarshal.Cast<int, byte>(nums);
-            hashCode.AddBytes(bytes);
-            return hashCode.ToHashCode();
-        }
+    public bool Equals(State other) => other is not null &&
+        nums.AsSpan().SequenceEqual(other.nums);
+
+    public override int GetHashCode()
+    {
+        var hashCode = new HashCode();
+        var bytes = MemoryMarshal.Cast<int, byte>(nums);
+        hashCode.AddBytes(bytes);
+        return hashCode.ToHashCode();
     }
 }
