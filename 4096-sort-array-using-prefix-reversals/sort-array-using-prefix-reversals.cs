@@ -20,11 +20,13 @@ public class Solution
             {
                 var next = curr.Reverse(len);
 
-                if (next.IsSorted())
-                    return result;
-
                 if (visited.Add(next))
-                    queue.Enqueue(next);
+                {
+                    if (!next.IsSorted())
+                        queue.Enqueue(next);
+                    else
+                        return result;
+                }
             }
         }
 
@@ -66,4 +68,7 @@ public readonly struct State : IEquatable<State>
 
     public bool Equals(State other) =>
         this.nums.AsSpan().SequenceEqual(other.nums);
+
+    public override bool Equals(object obj) =>
+        obj is State other && Equals(other);
 }
