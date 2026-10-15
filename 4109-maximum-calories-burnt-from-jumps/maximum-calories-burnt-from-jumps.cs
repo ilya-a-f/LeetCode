@@ -11,19 +11,13 @@ public class Solution
 
         for (var i = 0; i < heights.Length; i++)
         {
-            if (int.IsOddInteger(i))
-            {
-                var jump = cur - heights[left];
-                result += 1L * jump * jump;
-                cur = heights[left++];
-            }
+            var height = int.IsEvenInteger(i)
+                ? heights[right--]
+                : heights[left++];
 
-            if (int.IsEvenInteger(i))
-            {
-                var jump = cur - heights[right];
-                result += 1L * jump * jump;
-                cur = heights[right--];
-            }
+            long jump = cur - height;
+            result += jump * jump;
+            cur = height;
         }
 
         return result;
