@@ -9,9 +9,9 @@ public class Solution
         {
             if (span[^1] != span.Length)
             {
-                var index = span.IndexOf(span.Length) + 1;
-                if (index != 0)
+                if (span[0] != span.Length)
                 {
+                    var index = span.IndexOf(span.Length) + 1;
                     span[..index].Reverse();
                     result.Add(index);
                 }
