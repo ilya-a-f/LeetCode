@@ -2,9 +2,9 @@ public class Solution
 {
     public int MinFlips(int[][] grid)
     {
-        var m = grid.Length;
-        var n = grid[0].Length;
-        var (rowFlips, colFlips) = (0, 0);
+        int m = grid.Length;
+        int n = grid[0].Length;
+        int rowFlips = 0, colFlips = 0;
 
         for (var row = 0; row < m; row++)
         for (var col = 0; col < n / 2; col++)
