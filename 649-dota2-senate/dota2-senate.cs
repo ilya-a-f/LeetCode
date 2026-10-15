@@ -18,15 +18,11 @@ public class Solution
             var senator = q.Dequeue();
 
             if (Math.Sign(repress) == Math.Sign(senator))
-            {
-                repress -= senator;
                 balance -= senator;
-            }
             else
-            {
-                repress -= senator;
                 q.Enqueue(senator);
-            }
+
+            repress -= senator;
         }
 
         return balance > 0 ? "Radiant" : "Dire";
