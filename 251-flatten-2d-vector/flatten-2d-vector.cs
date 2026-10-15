@@ -6,12 +6,14 @@ public class Vector2D
 
     public Vector2D(int[][] vec)
     {
-        enumerator =
-        (
-            from row in vec
-            from col in row
-            select col
-        ).GetEnumerator();
+        enumerator = Enumerate().GetEnumerator();
+
+        IEnumerable<int> Enumerate()
+        {
+            foreach (var row in vec)
+            foreach (var col in row)
+                yield return col;
+        }
     }
 
     public int Next()
