@@ -9,12 +9,12 @@ public class Solution
         {
             if (span[^1] != span.Length)
             {
+                // bring to front
                 if (span[0] != span.Length)
                 {
-                    // bring to front
-                    var index = span.IndexOf(span.Length) + 1;
-                    span[..index].Reverse();
-                    result.Add(index);
+                    var k = span.IndexOf(span.Length) + 1;
+                    span[..k].Reverse();
+                    result.Add(k);
                 }
 
                 // send to back
