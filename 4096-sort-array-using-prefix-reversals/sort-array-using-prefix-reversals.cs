@@ -20,11 +20,13 @@ public class Solution
             {
                 var next = curr.Reverse(len);
 
+                if (!visited.Add(next))
+                    continue;
+
                 if (next.IsSorted())
                     return result;
 
-                if (visited.Add(next))
-                    queue.Enqueue(next);
+                queue.Enqueue(next);
             }
         }
 
