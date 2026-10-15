@@ -66,7 +66,6 @@ public readonly struct State
         return hashCode.ToHashCode();
     }
 
-    public override bool Equals(object obj) =>
-        obj is State other &&
+    public override bool Equals(object obj) => obj is State other &&
         this.nums.AsSpan().SequenceEqual(other.nums);
 }
