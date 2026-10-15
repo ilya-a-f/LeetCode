@@ -8,10 +8,8 @@ public class Solution
         if (start.IsSorted())
             return 0;
 
-        var visited = new HashSet<State>();
-        var queue = new Queue<State>();
-        queue.Enqueue(start);
-        visited.Add(start);
+        var queue = new Queue<State>([start]);
+        var visited = new HashSet<State>([start]);
 
         for (var result = 1; queue.Count > 0; result++)
         for (var count = queue.Count; count > 0; count--)
