@@ -17,10 +17,10 @@ public class Solution
         {
             var senator = q.Dequeue();
 
-            if (Math.Sign(repress) == Math.Sign(senator))
-                balance -= senator;
-            else
+            if (Math.Sign(senator) != Math.Sign(repress))
                 q.Enqueue(senator);
+            else
+                balance -= senator;
 
             repress -= senator;
         }
