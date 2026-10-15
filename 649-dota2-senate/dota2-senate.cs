@@ -3,29 +3,30 @@ public class Solution
     public string PredictPartyVictory(string senate)
     {
         var balance = 0;
-        var current = 0;
-        var queue = new Queue<int>();
+        var repress = 0;
+        var q = new Queue<int>();
 
         foreach (var senator in senate)
         {
             var delta = senator == 'R' ? +1 : -1;
-            queue.Enqueue(delta);
             balance += delta;
+            q.Enqueue(delta);
         }
 
-        while (queue.Count != Math.Abs(balance))
+        while (q.Count != Math.Abs(balance))
         {
-            var senator = queue.Dequeue();
+            var senator = q.Dequeue();
 
-            if (Math.Sign(current) == Math.Sign(senator))
+            if (Math.Sign(repress) == Math.Sign(senator))
             {
-                current -= senator;
+                repress -= senator;
                 balance -= senator;
-                continue;
             }
-
-            current -= senator;
-            queue.Enqueue(senator);
+            else
+            {
+                repress -= senator;
+                q.Enqueue(senator);
+            }
         }
 
         return balance > 0 ? "Radiant" : "Dire";
