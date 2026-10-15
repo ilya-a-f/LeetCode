@@ -22,17 +22,20 @@ public class Vector2D
 
     public bool HasNext()
     {
-        if (hasNext != null)
-            return hasNext.Value;
-
-        while (cols?.MoveNext() != true)
+        while (!hasNext.HasValue)
         {
-            if (!rows.MoveNext())
-                return (hasNext = false).Value;
+            hasNext = cols?.MoveNext();
+            if (hasNext == true)
+                break;
+
+            hasNext = rows.MoveNext();
+            if (hasNext == false)
+                break;
 
             cols = rows.Current.AsEnumerable().GetEnumerator();
+            hasNext = null;
         }
 
-        return (hasNext = true).Value;
+        return hasNext.Value;
     }
 }
