@@ -11,8 +11,8 @@ public class Vector2D
         static IEnumerable<int> Flatten(int[][] vec)
         {
             foreach (var row in vec)
-            foreach (var col in row)
-                yield return col;
+            foreach (var val in row)
+                yield return val;
         }
     }
 
