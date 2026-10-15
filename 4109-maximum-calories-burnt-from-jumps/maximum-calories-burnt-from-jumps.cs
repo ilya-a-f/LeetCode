@@ -13,19 +13,19 @@ public class Solution
         {
             if (left <= right)
             {
-                var diff = current - heights[right];
-                result += 1L * diff * diff;
+                result += Square(current - heights[right]);
                 current = heights[right--];
             }
 
             if (left <= right)
             {
-                var diff = current - heights[left];
-                result += 1L * diff * diff;
+                result += Square(current - heights[left]);
                 current = heights[left++];
             }
         }
 
         return result;
+
+        static long Square(long num) => num * num;
     }
 }
