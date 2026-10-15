@@ -10,9 +10,17 @@ public class Vector2D
 
         static IEnumerable<int> Flatten(int[][] vec)
         {
+            if (vec == null)
+                yield break;
+
             foreach (var row in vec)
-            foreach (var val in row)
-                yield return val;
+            {
+                if (row == null)
+                    continue;
+
+                foreach (var val in row)
+                    yield return val;
+            }
         }
     }
 
@@ -27,5 +35,16 @@ public class Vector2D
         throw new InvalidOperationException();
     }
 
-    public bool HasNext() => hasNext ??= enumerator.MoveNext();
+    public bool HasNext()
+    {
+        hasNext ??= enumerator?.MoveNext();
+
+        if (hasNext == false && enumerator != null)
+        {
+            enumerator.Dispose();
+            enumerator = null;
+        }
+
+        return hasNext.Value;
+    }
 }
