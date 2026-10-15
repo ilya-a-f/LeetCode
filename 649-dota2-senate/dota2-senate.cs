@@ -8,8 +8,9 @@ public class Solution
 
         foreach (var senator in senate)
         {
-            total += senator == 'R' ? -1 : +1;
-            queue.Enqueue(senator == 'R' ? +1 : -1);
+            var delta = senator == 'R' ? +1 : -1;
+            queue.Enqueue(delta);
+            total -= delta;
         }
 
         while (queue.Count != Math.Abs(total))
