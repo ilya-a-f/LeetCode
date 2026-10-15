@@ -32,7 +32,7 @@ public class Solution
     }
 }
 
-public sealed class State : IEquatable<State>
+public struct State : IEquatable<State>
 {
     private readonly int[] nums;
 
@@ -64,8 +64,8 @@ public sealed class State : IEquatable<State>
         return hashCode.ToHashCode();
     }
 
-    public override bool Equals(object obj) => Equals(obj as State);
+    public override bool Equals(object obj) => Equals((State)obj);
 
-    public bool Equals(State other) => other is not null &&
+    public bool Equals(State other) =>
         this.nums.AsSpan().SequenceEqual(other.nums);
 }
