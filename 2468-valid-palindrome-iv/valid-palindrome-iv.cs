@@ -7,9 +7,10 @@ public class Solution
         for (var i = 0; i < s.Length / 2; i++)
         {
             var j = s.Length - i - 1;
-            ops += s[i] != s[j] ? 1 : 0;
+            if (s[i] != s[j] && ++ops > 2)
+                return false;
         }
 
-        return ops <= 2;
+        return true;
     }
 }
