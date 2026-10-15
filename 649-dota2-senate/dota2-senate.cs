@@ -2,39 +2,39 @@ public class Solution
 {
     public string PredictPartyVictory(string senate)
     {
-        var total = 0;
         var balance = 0;
+        var current = 0;
         var queue = new Queue<int>();
 
         foreach (var senator in senate)
         {
             var delta = senator == 'R' ? +1 : -1;
             queue.Enqueue(delta);
-            total -= delta;
+            balance += delta;
         }
 
-        while (queue.Count != Math.Abs(total))
+        while (queue.Count != Math.Abs(balance))
         {
             var senator = queue.Dequeue();
 
-            if (balance > 0 && senator > 0)
+            if (current > 0 && senator > 0)
             {
+                current -= 1;
                 balance -= 1;
-                total += 1;
                 continue;
             }
 
-            if (balance < 0 && senator < 0)
+            if (current < 0 && senator < 0)
             {
+                current += 1;
                 balance += 1;
-                total -= 1;
                 continue;
             }
 
-            balance -= senator;
+            current -= senator;
             queue.Enqueue(senator);
         }
 
-        return total > 0 ? "Dire" : "Radiant";
+        return balance > 0 ? "Radiant" : "Dire";
     }
 }
