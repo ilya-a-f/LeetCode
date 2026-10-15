@@ -64,8 +64,6 @@ public struct State : IEquatable<State>
         return hashCode.ToHashCode();
     }
 
-    public override bool Equals(object obj) => Equals((State)obj);
-
     public bool Equals(State other) =>
         this.nums.AsSpan().SequenceEqual(other.nums);
 }
