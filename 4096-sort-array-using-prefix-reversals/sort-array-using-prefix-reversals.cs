@@ -4,8 +4,8 @@ public class Solution
 {
     public int SortArray(int[] nums, int[] pre)
     {
-        var start = new State(nums);
         var target = new State([..nums.Order()]);
+        var start = new State([..nums]);
         if (start.Equals(target))
             return 0;
 
