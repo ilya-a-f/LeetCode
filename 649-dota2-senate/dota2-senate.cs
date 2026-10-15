@@ -8,8 +8,8 @@ public class Solution
 
         foreach (var senator in senate)
         {
-            total += senator == 'R' ? +1 : -1;
-            queue.Enqueue(senator == 'R' ? -1 : +1);
+            total += senator == 'R' ? -1 : +1;
+            queue.Enqueue(senator == 'R' ? +1 : -1);
         }
 
         while (queue.Count != Math.Abs(total))
@@ -34,6 +34,6 @@ public class Solution
             queue.Enqueue(senator);
         }
 
-        return total > 0 ? "Radiant" : "Dire";
+        return total > 0 ? "Dire" : "Radiant";
     }
 }
