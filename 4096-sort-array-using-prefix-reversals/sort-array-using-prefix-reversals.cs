@@ -36,7 +36,7 @@ public readonly struct State : IEquatable<State>
 {
     private readonly int[] nums;
 
-    public State(int[] nums) => this.nums = nums;
+    public State(int[] nums) => this.nums = [..nums];
 
     public bool IsSorted()
     {
