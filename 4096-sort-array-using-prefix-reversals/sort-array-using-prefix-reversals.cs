@@ -32,7 +32,7 @@ public class Solution
     }
 }
 
-public struct State : IEquatable<State>
+public readonly struct State : IEquatable<State>
 {
     private readonly int[] nums;
 
