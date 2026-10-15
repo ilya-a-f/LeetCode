@@ -2,10 +2,10 @@ public class Solution
 {
     public int[] ReverseSubarrays(int[] nums, int k)
     {
-        var len = nums.Length / k;
+        var n = nums.Length / k;
 
-        for (var i = 0; i < nums.Length; i += len)
-            nums.AsSpan(i, len).Reverse();
+        for (var i = 0; i < nums.Length; i += n)
+            nums.AsSpan(i, n).Reverse();
 
         return nums;
     }
