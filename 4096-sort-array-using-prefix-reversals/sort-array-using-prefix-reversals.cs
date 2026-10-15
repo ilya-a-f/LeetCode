@@ -10,17 +10,21 @@ public class Solution
         queue.Enqueue(start);
         visited.Add(start);
 
+        if (start.IsSorted())
+            return 0;
+
         for (var number = 0; queue.Count > 0; number++)
         for (var count = queue.Count; count > 0; count--)
         {
             var curr = queue.Dequeue();
 
-            if (curr.IsSorted())
-                return number;
-
             foreach (var len in pre)
             {
                 var next = curr.ReversePrefix(len);
+
+                if (next.IsSorted())
+                    return number + 1;
+
                 if (visited.Add(next))
                     queue.Enqueue(next);
             }
