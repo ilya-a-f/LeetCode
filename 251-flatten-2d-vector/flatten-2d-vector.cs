@@ -7,13 +7,13 @@ public class Vector2D
     public Vector2D(int[][] vec)
     {
         enumerator = Enumerate(vec).GetEnumerator();
+    }
 
-        static IEnumerable<int> Enumerate(int[][] vec)
-        {
-            foreach (var row in vec)
-            foreach (var col in row)
-                yield return col;
-        }
+    static IEnumerable<int> Enumerate(int[][] vec)
+    {
+        foreach (var row in vec)
+        foreach (var col in row)
+            yield return col;
     }
 
     public int Next()
