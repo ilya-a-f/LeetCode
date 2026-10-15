@@ -16,8 +16,8 @@ public class Vector2D
             hasNext = null;
             return cols.Current;
         }
-        else
-            throw new InvalidOperationException();
+
+        throw new InvalidOperationException();
     }
 
     public bool HasNext()
@@ -25,12 +25,12 @@ public class Vector2D
         if (hasNext != null)
             return hasNext.Value;
 
-        while (cols == null || !cols.MoveNext())
+        while (cols?.MoveNext() != true)
         {
             if (!rows.MoveNext())
                 return (hasNext = false).Value;
-
-            cols = rows.Current.AsEnumerable().GetEnumerator();
+            else
+                cols = rows.Current.AsEnumerable().GetEnumerator();
         }
 
         return (hasNext = true).Value;
