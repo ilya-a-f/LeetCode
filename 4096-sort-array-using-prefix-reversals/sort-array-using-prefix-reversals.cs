@@ -43,7 +43,7 @@ public readonly struct State : IEquatable<State>
 
     public State Reverse(int len)
     {
-        int[] reversed = [..nums];
+        int[] reversed = [..this.nums];
         Array.Reverse(reversed, 0, len);
         return new State(reversed);
     }
