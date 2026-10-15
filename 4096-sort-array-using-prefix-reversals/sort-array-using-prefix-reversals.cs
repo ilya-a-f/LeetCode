@@ -1,20 +1,21 @@
-using static System.Runtime.InteropServices.MemoryMarshal;
+using System.Runtime.InteropServices;
 
 public class Solution
 {
     public int SortArray(int[] nums, int[] pre)
     {
-        var start = State.From(nums);
-        var visited = new HashSet<State> { start };
+        var visited = new HashSet<State>();
         var queue = new Queue<State>();
+        var start = new State(nums);
         queue.Enqueue(start);
+        visited.Add(start);
 
         for (var number = 0; queue.Count > 0; number++)
         for (var count = queue.Count; count > 0; count--)
         {
             var curr = queue.Dequeue();
 
-            if (curr.IsSorted)
+            if (curr.IsSorted())
                 return number;
 
             foreach (var len in pre)
@@ -32,37 +33,38 @@ public class Solution
     {
         private readonly int[] nums;
 
-        private State(int[] nums) => this.nums = nums;
+        public State(int[] nums) => this.nums = nums;
 
-        public static State From(int[] nums) => new State((int[])nums.Clone());
+        public State(State other) => this.nums = [..other.nums];
 
-        public bool IsSorted
+        public bool IsSorted()
         {
-            get
+            for (var i = 1; i < nums.Length; i++)
             {
-                for (var i = 1; i < nums.Length; i++)
-                    if (nums[i - 1] >= nums[i])
-                        return false;
-
-                return true;
+                if (nums[i - 1] >= nums[i])
+                    return false;
             }
+
+            return true;
         }
 
         public State ReversePrefix(int len)
         {
-            var reversed = (int[])nums.Clone();
+            int[] reversed = [..nums];
             Array.Reverse(reversed, 0, len);
             return new State(reversed);
         }
 
-        public bool Equals(State other) => other is not null && nums.AsSpan().SequenceEqual(other.nums);
+        public bool Equals(State other) =>
+            other is not null && nums.AsSpan().SequenceEqual(other.nums);
 
         public override bool Equals(object obj) => Equals(obj as State);
 
         public override int GetHashCode()
         {
             var hashCode = new HashCode();
-            hashCode.AddBytes(Cast<int, byte>(nums));
+            var bytes = MemoryMarshal.Cast<int, byte>(nums);
+            hashCode.AddBytes(bytes);
             return hashCode.ToHashCode();
         }
     }
