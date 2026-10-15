@@ -9,8 +9,6 @@ public class Vector2D
         enumerator = Enumerate(vec).GetEnumerator();
     }
 
-    public bool HasNext() => hasNext ??= enumerator.MoveNext();
-
     public int Next()
     {
         if (HasNext())
@@ -22,7 +20,9 @@ public class Vector2D
         throw new InvalidOperationException();
     }
 
-    IEnumerable<int> Enumerate(int[][] vec)
+    public bool HasNext() => hasNext ??= enumerator.MoveNext();
+
+    private IEnumerable<int> Enumerate(int[][] vec)
     {
         foreach (var row in vec)
         foreach (var col in row)
