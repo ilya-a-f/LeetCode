@@ -4,14 +4,14 @@ public class Solution
 {
     public int SortArray(int[] nums, int[] pre)
     {
-        var visited = new HashSet<State>();
-        var queue = new Queue<State>();
         var start = new State(nums);
-        queue.Enqueue(start);
-        visited.Add(start);
-
         if (start.IsSorted())
             return 0;
+
+        var visited = new HashSet<State>();
+        var queue = new Queue<State>();
+        queue.Enqueue(start);
+        visited.Add(start);
 
         for (var number = 0; queue.Count > 0; number++)
         for (var count = queue.Count; count > 0; count--)
@@ -20,7 +20,7 @@ public class Solution
 
             foreach (var len in pre)
             {
-                var next = curr.ReversePrefix(len);
+                var next = curr.Reverse(len);
 
                 if (next.IsSorted())
                     return number + 1;
@@ -51,10 +51,10 @@ public sealed class State : IEquatable<State>
         return true;
     }
 
-    public State ReversePrefix(int len)
+    public State Reverse(int len)
     {
         int[] reversed = [..nums];
-        Array.Reverse(reversed, 0, len);
+        reversed.AsSpan(0, len).Reverse();
         return new State(reversed);
     }
 
