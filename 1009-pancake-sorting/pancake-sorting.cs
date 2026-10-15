@@ -7,17 +7,18 @@ public class Solution
 
         while (!span.IsEmpty)
         {
-            if (span[^1] != span.Length)
-            {
-                var index = span.IndexOf(span.Length) + 1;
-                span[..index].Reverse();
-                span.Reverse();
+            while (!span.IsEmpty && span[^1] == span.Length)
+                span = span[..^1];
+            
+            if (span.IsEmpty)
+                break;
 
-                result.Add(index);
-                result.Add(span.Length);
-            }
+            var index = span.IndexOf(span.Length) + 1;
+            span[..index].Reverse();
+            span.Reverse();
 
-            span = span[..^1];
+            result.Add(index);
+            result.Add(span.Length);
         }
 
         return result;
