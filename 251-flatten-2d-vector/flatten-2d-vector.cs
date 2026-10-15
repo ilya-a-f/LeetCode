@@ -29,8 +29,8 @@ public class Vector2D
         {
             if (!rows.MoveNext())
                 return (hasNext = false).Value;
-            else
-                cols = rows.Current.AsEnumerable().GetEnumerator();
+
+            cols = rows.Current.AsEnumerable().GetEnumerator();
         }
 
         return (hasNext = true).Value;
