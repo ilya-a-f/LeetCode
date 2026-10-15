@@ -11,7 +11,7 @@ public class Solution
         var queue = new Queue<State>([start]);
         var visited = new HashSet<State>([start]);
 
-        for (var number = 1; queue.Count > 0; number++)
+        for (var result = 1; queue.Count > 0; result++)
         for (var count = queue.Count; count > 0; count--)
         {
             var curr = queue.Dequeue();
@@ -21,7 +21,7 @@ public class Solution
                 var next = curr.Reverse(len);
 
                 if (next.IsSorted())
-                    return number;
+                    return result;
 
                 if (visited.Add(next))
                     queue.Enqueue(next);
@@ -56,11 +56,6 @@ public sealed class State : IEquatable<State>
         return new State(reversed);
     }
 
-    public override bool Equals(object obj) => Equals(obj as State);
-
-    public bool Equals(State other) => other is not null &&
-        nums.AsSpan().SequenceEqual(other.nums);
-
     public override int GetHashCode()
     {
         var hashCode = new HashCode();
@@ -68,4 +63,9 @@ public sealed class State : IEquatable<State>
         hashCode.AddBytes(bytes);
         return hashCode.ToHashCode();
     }
+
+    public override bool Equals(object obj) => Equals(obj as State);
+
+    public bool Equals(State other) => other is not null &&
+        this.nums.AsSpan().SequenceEqual(other.nums);
 }
