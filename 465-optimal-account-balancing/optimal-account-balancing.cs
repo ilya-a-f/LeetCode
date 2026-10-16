@@ -1,14 +1,14 @@
-using System.Runtime.InteropServices;
+using static System.Runtime.InteropServices.MemoryMarshal;
 
 public class Solution
 {
     static readonly IEqualityComparer<int[]> comparer =
-	    EqualityComparer<int[]>.Create(
-		    (a, b) => a.AsSpan().SequenceEqual(b),
-		    a =>
+        EqualityComparer<int[]>.Create(
+            (a, b) => a.AsSpan().SequenceEqual(b),
+            a =>
             {
                 var hashCode = new HashCode();
-                hashCode.AddBytes(MemoryMarshal.Cast<int, byte>(a));
+                hashCode.AddBytes(Cast<int, byte>(a));
                 return hashCode.ToHashCode();
             });
 
@@ -32,7 +32,6 @@ public class Solution
         }
 
         var disbalance = balance.Where(int.IsPositive).Sum();
-
         var cache = new Dictionary<int[], int>(comparer);
         return MinTransfers(balance, disbalance);
 
@@ -40,7 +39,7 @@ public class Solution
         {
             if (disbalance == 0)
                 return 0;
-            
+
             if (cache.TryGetValue(balance, out var result))
                 return result;
 
@@ -55,7 +54,7 @@ public class Solution
                 {
                     if (balance[j] >= 0)
                         continue;
-                    
+
                     var amount = Math.Min(balance[i], -balance[j]);
                     balance[i] -= amount;
                     balance[j] += amount;
