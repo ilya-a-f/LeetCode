@@ -37,7 +37,7 @@ public class Solution
 
         int MinTransfers(int i, int[] balance, int disbalance)
         {
-            if (disbalance == 0)
+            if (i == balance.Length)
                 return 0;
 
             if (cache.TryGetValue(balance, out var result))
