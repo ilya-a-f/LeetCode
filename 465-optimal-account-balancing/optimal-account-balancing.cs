@@ -5,12 +5,15 @@ public class Solution
 {
     public int MinTransfers(int[][] transactions)
     {
-        var maxId = 0;
+        var maxPersonId = int.MinValue;
 
         foreach (var tx in transactions)
-            maxId = Math.Max(maxId, Math.Max(tx[0], tx[1]));
+        {
+            maxPersonId = Math.Max(tx[0], maxPersonId);
+            maxPersonId = Math.Max(tx[1], maxPersonId);
+        }
 
-        var balance = new int[maxId + 1];
+        var balance = new int[maxPersonId + 1];
 
         foreach (var tx in transactions)
         {
@@ -23,30 +26,33 @@ public class Solution
         }
 
         var cache = new Cache(comparer);
-        cache[new int[maxId + 1]] = 0;
+        cache[new int[maxPersonId + 1]] = 0;
         return MinTransfers(0, balance, cache);
 
-        static int MinTransfers(int i, int[] balance, Cache cache)
+        static int MinTransfers(int from, int[] balance, Cache cache)
         {
             if (!cache.TryGetValue(balance, out var result))
                 result = int.MaxValue;
             else
                 return result;
 
-            if (balance[i] <= 0)
-                return MinTransfers(i + 1, balance, cache);
+            while (balance[from] <= 0)
+                from += 1;
 
-            for (var j = 0; j < balance.Length; j++)
+            for (var to = 0; to < balance.Length; to++)
             {
-                if (balance[j] < 0)
+                if (balance[to] < 0)
                 {
-                    var amount = Math.Min(balance[i], -balance[j]);
-                    balance[i] -= amount;
-                    balance[j] += amount;
-                    var min = MinTransfers(i, balance, cache);
+                    var amount = Math.Min(balance[from], -balance[to]);
+
+                    balance[from] -= amount;
+                    balance[to] += amount;
+
+                    var min = MinTransfers(from, balance, cache);
                     result = Math.Min(result, min + 1);
-                    balance[i] += amount;
-                    balance[j] -= amount;
+
+                    balance[from] += amount;
+                    balance[to] -= amount;
                 }
             }
 
