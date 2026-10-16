@@ -7,6 +7,7 @@ public class Solution
 
         for (; !span.IsEmpty; span = span[..^1])
         {
+            // already in place
             if (span[^1] == span.Length)
                 continue;
 
