@@ -22,6 +22,7 @@ public class Solution
             balance[from] -= amount;
         }
 
+        Array.Sort(balance);
         var cache = new Cache(comparer);
         return MinTransfers(0, balance, cache);
 
@@ -38,7 +39,7 @@ public class Solution
             if (i == balance.Length)
                 return 0;
 
-            for (var j = 0; j < balance.Length; j++)
+            for (var j = 0; j < i; j++)
             {
                 if (balance[j] < 0)
                 {
