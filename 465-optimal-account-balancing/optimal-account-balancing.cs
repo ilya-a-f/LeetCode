@@ -44,21 +44,23 @@ public class Solution
 
             var min = int.MaxValue;
 
-            for (var i = 0; i < balance.Length; i++)                
-            for (var j = 0; j < balance.Length; j++)
+            for (var i = 0; i < balance.Length; i++)
             {
                 if (balance[i] <= 0)
                     continue;
 
-                if (balance[j] >= 0)
-                    continue;
+                for (var j = 0; j < balance.Length; j++)
+                {
+                    if (balance[j] >= 0)
+                        continue;
                     
-                var amount = Math.Min(balance[i], -balance[j]);
-                balance[i] -= amount;
-                balance[j] += amount;
-                min = Math.Min(min, MinTransfers(balance));
-                balance[i] += amount;
-                balance[j] -= amount;
+                    var amount = Math.Min(balance[i], -balance[j]);
+                    balance[i] -= amount;
+                    balance[j] += amount;
+                    min = Math.Min(min, MinTransfers(balance));
+                    balance[i] += amount;
+                    balance[j] -= amount;
+                }
             }
 
             var key = balance.ToArray();
