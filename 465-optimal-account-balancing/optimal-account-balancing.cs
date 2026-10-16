@@ -36,7 +36,7 @@ public class Solution
                 return result;
 
             if (balance[i] <= 0)
-                return cache[[..balance]] = MinTransfers(i + 1, balance, cache);
+                return MinTransfers(i + 1, balance, cache);
 
             for (var j = 0; j < balance.Length; j++)
             {
