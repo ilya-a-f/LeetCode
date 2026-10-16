@@ -2,29 +2,27 @@ public class Solution
 {
     public int[] SortTransformedArray(int[] nums, int a, int b, int c)
     {
-        var left = 0;
-        var right = nums.Length - 1;
-        var result = new int[nums.Length];
-        var reverse = a > 0 || a == 0 && b < 0;
-        var index = reverse ? nums.Length - 1 : 0;
-        var delta = reverse ? -1 : +1;
+        var n = nums.Length;
+        var result = new int[n];
+        var step = a > 0 ? -1 : +1;
+        var index = a > 0 ? n - 1 : 0;
 
-        while (left <= right)
+        for (int left = 0, right = n - 1; left <= right;)
         {
             var valL = Transform(nums[left]);
             var valR = Transform(nums[right]);
 
-            if (reverse && valL > valR ||
-                !reverse && valL < valR)
+            if (a >  0 && valL > valR ||
+                a <= 0 && valL < valR)
             {
                 result[index] = valL;
-                index += delta;
+                index += step;
                 left += 1;
             }
             else
             {
                 result[index] = valR;
-                index += delta;
+                index += step;
                 right -= 1;
             }
         }
