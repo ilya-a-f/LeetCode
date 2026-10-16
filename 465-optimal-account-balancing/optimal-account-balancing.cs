@@ -27,16 +27,17 @@ public class Solution
 
         static int MinTransfers(int i, int[] balance, Cache cache)
         {
-            if (!cache.TryGetValue(balance, out var result))
+            if (i == balance.Length)
+                return 0;
+
+            int[] key = [..balance];
+            if (!cache.TryGetValue(key, out var result))
                 result = int.MaxValue;
             else
                 return result;
 
-            if (i == balance.Length)
-                return 0;
-
             if (balance[i] <= 0)
-                return MinTransfers(i + 1, balance, cache);
+                return cache[key] = MinTransfers(i + 1, balance, cache);
 
             for (var j = 0; j < balance.Length; j++)
             {
@@ -52,7 +53,7 @@ public class Solution
                 }
             }
 
-            return cache[[..balance]] = result;
+            return cache[key] = result;
         }
     }
 
