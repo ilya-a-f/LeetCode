@@ -35,11 +35,11 @@ public class Solution
 
             while (i < balance.Length && balance[i] <= 0)
                 i += 1;
-            
+
             if (i == balance.Length)
                 return 0;
 
-            for (var j = 0; j < i; j++)
+            for (var j = 0; j < balance.Length; j++)
             {
                 if (balance[j] < 0)
                 {
