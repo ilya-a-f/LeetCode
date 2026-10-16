@@ -52,7 +52,7 @@ public class Solution
                 }
             }
 
-            return cache[balance] = result;
+            return cache[[..balance]] = result;
         }
     }
 
