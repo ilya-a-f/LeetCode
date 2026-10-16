@@ -22,72 +22,37 @@ public class Solution
             balance[from] -= amount;
         }
 
-        Array.Sort(balance);
-
-        // OPT: track how many balances are nonzero so we can cheaply
-        // compute a branch-and-bound lower bound without rescanning the array.
-        var nonZeroCount = 0;
-        foreach (var b in balance)
-            if (b != 0)
-                nonZeroCount++;
-
         var cache = new Cache(comparer);
-        return MinTransfers(0, balance, cache, nonZeroCount);
+        return MinTransfers(0, balance, cache);
 
-        static int MinTransfers(int i, int[] balance, Cache cache, int nonZeroCount)
+        static int MinTransfers(int i, int[] balance, Cache cache)
         {
+            if (i == balance.Length)
+                return 0;
+
             if (!cache.TryGetValue(balance, out var result))
                 result = int.MaxValue;
             else
                 return result;
 
-            while (i < balance.Length && balance[i] <= 0)
-                i += 1;
+            if (balance[i] <= 0)
+                return MinTransfers(i + 1, balance, cache);
 
-            if (i == balance.Length)
-                return 0;
-
-            // OPT: two passes — pass 0 only tries "exact match" pairs
-            // (balance[j] == -balance[i]), which fully settle two accounts
-            // in a single move. Trying these first tightens `result` early,
-            // making the lower-bound check below prune more branches in pass 1.
-            for (var pass = 0; pass < 2; pass++)
+            for (var j = 0; j < balance.Length; j++)
             {
-                for (var j = 0; j < i; j++)
+                if (balance[j] < 0)
                 {
-                    if (balance[j] >= 0)
-                        continue;
-
-                    var isExact = balance[j] == -balance[i];
-                    if (pass == 0 && !isExact) continue;
-                    if (pass == 1 && isExact) continue;
-
                     var amount = Math.Min(balance[i], -balance[j]);
-
-                    // OPT: derive the post-move nonzero count in O(1)
-                    // instead of rescanning the whole array.
-                    var iZero = amount == balance[i];
-                    var jZero = amount == -balance[j];
-                    var newNonZeroCount = nonZeroCount - (iZero ? 1 : 0) - (jZero ? 1 : 0);
-
-                    // OPT: branch-and-bound. Each transaction can zero out at most
-                    // 2 accounts, so settling `newNonZeroCount` accounts needs at
-                    // least ceil(newNonZeroCount / 2) more transactions, plus this
-                    // one. If that can't beat the current best, skip recursing.
-                    var lowerBound = 1 + (newNonZeroCount + 1) / 2;
-                    if (lowerBound >= result)
-                        continue;
-
                     balance[i] -= amount;
                     balance[j] += amount;
-                    var min = MinTransfers(i, balance, cache, newNonZeroCount);
+                    var min = MinTransfers(i, balance, cache);
                     result = Math.Min(result, min + 1);
                     balance[i] += amount;
                     balance[j] -= amount;
                 }
             }
 
-            return cache[[..balance]] = result;
+            return cache[balance] = result;
         }
     }
 
