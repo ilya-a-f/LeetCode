@@ -39,7 +39,7 @@ public class Solution
             if (i == balance.Length)
                 return 0;
 
-            for (var j = 0; j < balance.Length; j++)
+            for (var j = 0; j < i; j++)
             {
                 if (balance[j] < 0)
                 {
