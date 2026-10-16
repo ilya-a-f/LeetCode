@@ -23,6 +23,7 @@ public class Solution
         }
 
         var cache = new Cache(comparer);
+        cache[new int[maxId + 1]] = 0;
         return MinTransfers(0, balance, cache);
 
         static int MinTransfers(int i, int[] balance, Cache cache)
@@ -31,9 +32,6 @@ public class Solution
                 result = int.MaxValue;
             else
                 return result;
-
-            if (i == balance.Length)
-                return cache[[..balance]] = 0;
 
             if (balance[i] <= 0)
                 return MinTransfers(i + 1, balance, cache);
