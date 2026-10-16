@@ -1,17 +1,8 @@
 using static System.Runtime.InteropServices.MemoryMarshal;
+using Cache = System.Collections.Generic.Dictionary<int[], int>;
 
 public class Solution
 {
-    static readonly IEqualityComparer<int[]> comparer =
-        EqualityComparer<int[]>.Create(
-            (a, b) => a.AsSpan().SequenceEqual(b),
-            a =>
-            {
-                var hashCode = new HashCode();
-                hashCode.AddBytes(Cast<int, byte>(a));
-                return hashCode.ToHashCode();
-            });
-
     public int MinTransfers(int[][] transactions)
     {
         var maxId = 0;
@@ -31,37 +22,47 @@ public class Solution
             balance[from] -= amount;
         }
 
-        var cache = new Dictionary<int[], int>(comparer);
-        return MinTransfers(0, balance);
+        var cache = new Cache(comparer);
+        return MinTransfers(0, balance, cache);
 
-        int MinTransfers(int i, int[] balance)
+        static int MinTransfers(int i, int[] balance, Cache cache)
         {
             if (i == balance.Length)
                 return 0;
 
-            if (cache.TryGetValue(balance, out var result))
+            if (!cache.TryGetValue(balance, out var result))
+                result = int.MaxValue;
+            else
                 return result;
 
-            var min = int.MaxValue;
-
             if (balance[i] <= 0)
-                return MinTransfers(i + 1, balance);
+                return cache[[..balance]] = MinTransfers(i + 1, balance, cache);
 
             for (var j = 0; j < balance.Length; j++)
             {
-                if (balance[j] >= 0)
-                    continue;
-
-                var amount = Math.Min(balance[i], -balance[j]);
-                balance[i] -= amount;
-                balance[j] += amount;
-                min = Math.Min(min, MinTransfers(i, balance));
-                balance[i] += amount;
-                balance[j] -= amount;
+                if (balance[j] < 0)
+                {
+                    var amount = Math.Min(balance[i], -balance[j]);
+                    balance[i] -= amount;
+                    balance[j] += amount;
+                    var min = MinTransfers(i, balance, cache);
+                    result = Math.Min(result, min + 1);
+                    balance[i] += amount;
+                    balance[j] -= amount;
+                }
             }
 
-            var key = balance.ToArray();
-            return cache[key] = min + 1;
+            return cache[[..balance]] = result;
         }
     }
+
+    private static readonly IEqualityComparer<int[]> comparer =
+        EqualityComparer<int[]>.Create(
+            (a, b) => a.AsSpan().SequenceEqual(b),
+            a =>
+            {
+                var hashCode = new HashCode();
+                hashCode.AddBytes(Cast<int, byte>(a));
+                return hashCode.ToHashCode();
+            });
 }
