@@ -2,46 +2,34 @@ public class Solution
 {
     public int[] SortTransformedArray(int[] nums, int a, int b, int c)
     {
+        var left = 0;
+        var right = nums.Length - 1;
         var result = new List<int>();
-        var needReverse = a < 0 || a == 0 && b < 0;
+        var reverse = a > 0 || a == 0 && b < 0;
 
-        if (a != 0)
+        while (left <= right)
         {
-            var v = (-1 * b) / (2 * a);
-            var index = Array.FindIndex(nums, x => x >= v);
-            var right = index == -1 ? nums.Length : index;
-            var left = right > 0 ? right - 1 : -1;
+            var valL = Transform(nums[left]);
+            var valR = Transform(nums[right]);
 
-            var i = 0;
-
-            while (left >= 0 && right < nums.Length)
+            if (!reverse && valL < valR ||
+                reverse && valL > valR)
             {
-                if (!needReverse && Transform(nums[left]) < Transform(nums[right]) ||
-                    needReverse && Transform(nums[left]) > Transform(nums[right]))
-                    result.Add(Transform(nums[left--]));
-                else
-                    result.Add(Transform(nums[right++]));
+                result.Add(valL);
+                left += 1;
             }
-
-            while (left >= 0)
-                result.Add(Transform(nums[left--]));
-
-            while (right < nums.Length)
-                result.Add(Transform(nums[right++]));
+            else
+            {
+                result.Add(valR);
+                right -= 1;
+            }
         }
 
-        if (a == 0)
-        {
-            for (var i = 0; i < nums.Length; i++)
-                result.Add(Transform(nums[i]));
-        }
-
-        if (needReverse)
+        if (reverse)
             result.Reverse();
 
         return result.ToArray();
 
-        int Transform(int num) =>
-            a * num * num + b * num + c;
+        int Transform(int num) => a * num * num + b * num + c;
     }
 }
