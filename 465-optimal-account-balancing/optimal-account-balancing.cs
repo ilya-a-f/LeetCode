@@ -2,13 +2,16 @@ using static System.Runtime.InteropServices.MemoryMarshal;
 
 public class Solution
 {
-    static readonly IEqualityComparer<int[]> comparer =
-        EqualityComparer<int[]>.Create(
-            (a, b) => a.AsSpan().SequenceEqual(b),
+    static readonly IEqualityComparer<(int[], int[])> comparer =
+        EqualityComparer<(int[] Pos, int[] Neg)>.Create(
+            (a, b) =>
+                a.Pos.AsSpan().SequenceEqual(b.Pos) &&
+                a.Neg.AsSpan().SequenceEqual(b.Neg),
             a =>
             {
                 var hashCode = new HashCode();
-                hashCode.AddBytes(Cast<int, byte>(a));
+                hashCode.AddBytes(Cast<int, byte>(a.Pos));
+                hashCode.AddBytes(Cast<int, byte>(a.Neg));
                 return hashCode.ToHashCode();
             });
 
@@ -32,39 +35,47 @@ public class Solution
         }
 
         var disbalance = balance.Where(int.IsPositive).Sum();
-        var cache = new Dictionary<int[], int>(comparer);
-        return MinTransfers(balance, disbalance);
+        var balancePos = balance.Where(int.IsPositive).ToArray();
+        var balanceNeg = balance.Where(int.IsNegative).ToArray();
+        var cache = new Dictionary<(int[], int[]), int>(comparer);
+        return MinTransfers(balancePos, balanceNeg, disbalance);
 
-        int MinTransfers(int[] balance, int disbalance)
+        int MinTransfers(int[] balancePos, int[] balanceNeg, int disbalance)
         {
             if (disbalance == 0)
                 return 0;
 
-            if (cache.TryGetValue(balance, out var result))
+            var key = (balancePos, balanceNeg);
+            if (cache.TryGetValue(key, out var result))
                 return result;
 
             var min = int.MaxValue;
 
-            for (var i = 0; i < balance.Length; i++)
+            for (var i = 0; i < balancePos.Length; i++)
             {
-                if (balance[i] <= 0)
+                if (balancePos[i] == 0)
                     continue;
 
-                for (var j = 0; j < balance.Length; j++)
+                for (var j = 0; j < balanceNeg.Length; j++)
                 {
-                    if (balance[j] >= 0)
+                    if (balanceNeg[j] == 0)
                         continue;
 
-                    var amount = Math.Min(balance[i], -balance[j]);
-                    balance[i] -= amount;
-                    balance[j] += amount;
-                    min = Math.Min(min, MinTransfers(balance, disbalance - amount));
-                    balance[i] += amount;
-                    balance[j] -= amount;
+                    var amount = Math.Min(balancePos[i], -balanceNeg[j]);
+                    balancePos[i] -= amount;
+                    balanceNeg[j] += amount;
+
+                    var cand = MinTransfers(
+                        balancePos, balanceNeg,
+                        disbalance - amount);
+
+                    min = Math.Min(min, cand);
+                    balancePos[i] += amount;
+                    balanceNeg[j] -= amount;
                 }
             }
 
-            var key = balance.ToArray();
+            key = (balancePos.ToArray(), balanceNeg.ToArray());
             return cache[key] = min + 1;
         }
     }
