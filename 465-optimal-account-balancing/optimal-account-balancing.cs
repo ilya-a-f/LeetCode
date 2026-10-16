@@ -30,14 +30,13 @@ public class Solution
             if (i == balance.Length)
                 return 0;
 
-            int[] key = [..balance];
-            if (!cache.TryGetValue(key, out var result))
+            if (!cache.TryGetValue(balance, out var result))
                 result = int.MaxValue;
             else
                 return result;
 
             if (balance[i] <= 0)
-                return cache[key] = MinTransfers(i + 1, balance, cache);
+                return MinTransfers(i + 1, balance, cache);
 
             for (var j = 0; j < balance.Length; j++)
             {
@@ -53,7 +52,7 @@ public class Solution
                 }
             }
 
-            return cache[key] = result;
+            return cache[balance] = result;
         }
     }
 
