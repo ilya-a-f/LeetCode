@@ -27,16 +27,16 @@ public class Solution
 
         static int MinTransfers(int i, int[] balance, Cache cache)
         {
-            if (i == balance.Length)
-                return 0;
-
             if (!cache.TryGetValue(balance, out var result))
                 result = int.MaxValue;
             else
                 return result;
 
-            if (balance[i] <= 0)
-                return MinTransfers(i + 1, balance, cache);
+            while (i < balance.Length && balance[i] <= 0)
+                i += 1;
+            
+            if (i == balance.Length)
+                return 0;
 
             for (var j = 0; j < balance.Length; j++)
             {
