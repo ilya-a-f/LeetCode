@@ -33,9 +33,9 @@ public class Solution
 
         var disbalance = balance.Where(int.IsPositive).Sum();
         var cache = new Dictionary<int[], int>(comparer);
-        return MinTransfers(balance, disbalance);
+        return MinTransfers(0, balance, disbalance);
 
-        int MinTransfers(int[] balance, int disbalance)
+        int MinTransfers(int i, int[] balance, int disbalance)
         {
             if (disbalance == 0)
                 return 0;
@@ -45,23 +45,20 @@ public class Solution
 
             var min = int.MaxValue;
 
-            for (var i = 0; i < balance.Length; i++)
+            if (balance[i] <= 0)
+                return MinTransfers(i + 1, balance, disbalance);
+
+            for (var j = 0; j < balance.Length; j++)
             {
-                if (balance[i] <= 0)
+                if (balance[j] >= 0)
                     continue;
 
-                for (var j = 0; j < balance.Length; j++)
-                {
-                    if (balance[j] >= 0)
-                        continue;
-
-                    var amount = Math.Min(balance[i], -balance[j]);
-                    balance[i] -= amount;
-                    balance[j] += amount;
-                    min = Math.Min(min, MinTransfers(balance, disbalance - amount));
-                    balance[i] += amount;
-                    balance[j] -= amount;
-                }
+                var amount = Math.Min(balance[i], -balance[j]);
+                balance[i] -= amount;
+                balance[j] += amount;
+                min = Math.Min(min, MinTransfers(i, balance, disbalance - amount));
+                balance[i] += amount;
+                balance[j] -= amount;
             }
 
             var key = balance.ToArray();
