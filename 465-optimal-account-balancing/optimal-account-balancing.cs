@@ -31,12 +31,14 @@ public class Solution
             balance[from] -= amount;
         }
 
-        var cache = new Dictionary<int[], int>(comparer);
-        return MinTransfers(balance);
+        var disbalance = balance.Where(int.IsPositive).Sum();
 
-        int MinTransfers(int[] balance)
+        var cache = new Dictionary<int[], int>(comparer);
+        return MinTransfers(balance, disbalance);
+
+        int MinTransfers(int[] balance, int disbalance)
         {
-            if (balance.All(b => b == 0))
+            if (disbalance == 0)
                 return 0;
             
             if (cache.TryGetValue(balance, out var result))
@@ -57,7 +59,7 @@ public class Solution
                     var amount = Math.Min(balance[i], -balance[j]);
                     balance[i] -= amount;
                     balance[j] += amount;
-                    min = Math.Min(min, MinTransfers(balance));
+                    min = Math.Min(min, MinTransfers(balance, disbalance - amount));
                     balance[i] += amount;
                     balance[j] -= amount;
                 }
@@ -67,22 +69,4 @@ public class Solution
             return cache[key] = min + 1;
         }
     }
-
-/*
-    private readonly struct State : IEquatable<State>
-    {
-        private readonly int[] balance;
-
-        private State(int[] balance) => this.balance = balance;
-
-        public bool Equals(State other) => 
-
-        public override int GetHashCode()
-        {
-
-        }
-    }
-}
-*/
-
 }
