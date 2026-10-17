@@ -12,13 +12,14 @@ public class Solution
             var time2 = series2[i2][0];
             var timestamp = Math.Min(time1, time2);
             var value = series1[i1][1] + series2[i2][1];
-            result.Add([timestamp, value]);
 
             if (series1[i1][0] == timestamp)
                 i1 += 1;
 
             if (series2[i2][0] == timestamp)
                 i2 += 1;
+
+            result.Add([timestamp, value]);
         }
 
         while (i1 < series1.Length)
