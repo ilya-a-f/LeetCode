@@ -23,9 +23,9 @@ public class Solution
         {
             var i = 0;
 
-            foreach (var c in word)
+            for (var j = 0; j < word.Length; j++)
             {
-                while (i < s.Length && s[i] != c)
+                while (i < s.Length && s[i] != word[j])
                     i++;
                 
                 if (i == s.Length)
