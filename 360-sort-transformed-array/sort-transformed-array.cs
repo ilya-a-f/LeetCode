@@ -9,7 +9,7 @@ public class Solution
 
         for (int left = 0, right = n - 1; left <= right;)
         {
-            var transLeft = Transform(nums[left]);
+            var transLeft  = Transform(nums[left]);
             var transRight = Transform(nums[right]);
 
             if (transLeft > transRight == a > 0)
