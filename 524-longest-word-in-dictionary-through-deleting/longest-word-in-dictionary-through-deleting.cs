@@ -8,24 +8,21 @@ public class Solution
 
         foreach (var word in order)
         {
-            var i = 0;
+            int i=0;
+            int j=0;
+            int matchCount=0;
+
             var canBeFormed = true;
 
-            foreach (var c in word)
-            {
-                while (i < s.Length && s[i] != c)
-                    i++;
-                
-                if (i == s.Length)
-                {
-                    canBeFormed = false;
-                    break;
+            while(i<s.Length && j<word.Length && word.Length <= s.Length){
+                if(s[i] == word[j]){
+                    matchCount++;
+                    j++;
                 }
-                else
-                    i++;
+                i++;
             }
-
-            if (canBeFormed)
+            //Console.WriteLine(word);
+            if(matchCount == word.Length)
                 return word;
         }
 
