@@ -22,11 +22,11 @@ public class Solution
             result.Add([timestamp, value]);
         }
 
-        while (i1 < series1.Length)
-            result.Add(series1[i1++]);
+        for (; i1 < series1.Length; i1++)
+            result.Add(series1[i1]);
 
-        while (i2 < series2.Length)
-            result.Add(series2[i2++]);
+        for (; i2 < series2.Length; i2++)
+            result.Add(series2[i2]);
 
         return result;
     }
