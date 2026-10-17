@@ -12,8 +12,7 @@ public class Solution
             var valL = Transform(nums[left]);
             var valR = Transform(nums[right]);
 
-            if (a >  0 && valL > valR ||
-                a <= 0 && valL < valR)
+            if (a > 0 == valL > valR)
             {
                 result[index] = valL;
                 index += step;
