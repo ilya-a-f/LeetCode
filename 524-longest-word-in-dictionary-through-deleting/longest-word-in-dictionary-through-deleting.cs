@@ -1,3 +1,5 @@
+using static System.StringComparer;
+
 public class Solution
 {
     public string FindLongestWord(string s, IList<string> dictionary)
@@ -13,7 +15,7 @@ public class Solution
                 continue;
 
             if (word.Length > result.Length ||
-                StringComparer.Ordinal.Compare(word, result) < 0)
+                Ordinal.Compare(word, result) < 0)
                 result = word;
         }
 
