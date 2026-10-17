@@ -1,0 +1,31 @@
+public class Solution
+{
+    public IList<IList<int>> AggregateTimeSeries(
+        int[][] series1, int[][] series2)
+    {
+        var i1 = 0;
+        var i2 = 0;
+        var result = new List<IList<int>>();
+
+        while (i1 < series1.Length && i2 < series2.Length)
+        {
+            var timestamp = Math.Min(series1[i1][0], series2[i2][0]);
+            var value = series1[i1][1] + series2[i2][1];
+            result.Add([timestamp, value]);
+
+            if (series1[i1][0] == timestamp)
+                i1 += 1;
+
+            if (series2[i2][0] == timestamp)
+                i2 += 1;
+        }
+
+        while (i1 < series1.Length)
+            result.Add(series1[i1++]);
+
+        while (i2 < series2.Length)
+            result.Add(series2[i2++]);
+
+        return result;                
+    }
+}
