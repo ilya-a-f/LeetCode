@@ -22,12 +22,8 @@ public class Solution
             result.Add([minTime, value]);
         }
 
-        for (; i1 < series1.Length; i1++)
-            result.Add(series1[i1]);
-
-        for (; i2 < series2.Length; i2++)
-            result.Add(series2[i2]);
-
+        result.AddRange(series1.AsSpan(i1));
+        result.AddRange(series2.AsSpan(i2));
         return result;
     }
 }
