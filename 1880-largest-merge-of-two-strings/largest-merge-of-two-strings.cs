@@ -2,26 +2,26 @@ public class Solution
 {
     public string LargestMerge(string word1, string word2)
     {
-        var span1 = word1.AsSpan();
-        var span2 = word2.AsSpan();
-        var merge = new StringBuilder();
+        var n = word1.Length + word2.Length;
 
-        while (!span1.IsEmpty && !span2.IsEmpty)
+        return String.Create(n, (word1, word2), (buffer, words) =>
         {
-            if (span1.SequenceCompareTo(span2) > 0)
-            {
-                merge.Append(span1[0]);
-                span1 = span1.Slice(1);
-            }
-            else
-            {
-                merge.Append(span2[0]);
-                span2 = span2.Slice(1);
-            }
-        }
+            var span1 = words.Item1.AsSpan();
+            var span2 = words.Item2.AsSpan();
 
-        merge.Append(span1);
-        merge.Append(span2);
-        return merge.ToString();
+            for (var i = 0; i < buffer.Length; i++)
+            {
+                if (span1.SequenceCompareTo(span2) > 0)
+                {
+                    buffer[i] = span1[0];
+                    span1 = span1.Slice(1);
+                }
+                else
+                {
+                    buffer[i] = span2[0];
+                    span2 = span2.Slice(1);
+                }
+            }
+        });
     }
 }
