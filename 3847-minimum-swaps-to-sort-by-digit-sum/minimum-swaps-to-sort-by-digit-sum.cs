@@ -13,8 +13,8 @@ public class Solution
             indices[i] = i;
         }
 
-        Array.Sort(indices, (a, b) => 
-            (sums[a], nums[a]).CompareTo((sums[b], nums[b])));
+        Array.Sort(indices, (a, b) => sums[a] - sums[b] == 0
+                ? nums[a] - nums[b] : sums[a] - sums[b]);
 
         for (var i = 0; i < indices.Length; i++)
         {
