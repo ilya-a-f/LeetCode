@@ -23,18 +23,13 @@ public class Solution
         {
             var i = 0;
 
-            for (var j = 0; j < word.Length; j++)
+            foreach (var c in s)
             {
-                while (i < s.Length && s[i] != word[j])
-                    i++;
-                
-                if (i == s.Length)
-                    return false;
-                else
-                    i++;
+                if (c == word[i] && ++i == word.Length)
+                    break;
             }
 
-            return true;
+            return i == word.Length;
         }
     }
 }
