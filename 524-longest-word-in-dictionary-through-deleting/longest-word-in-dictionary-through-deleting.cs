@@ -11,7 +11,7 @@ public class Solution
             if (word.Length < result.Length)
                 continue;
 
-            if (!CanBeFormed(word))
+            if (!CanBeFormed(s, word))
                 continue;
 
             if (word.Length > result.Length ||
@@ -21,7 +21,7 @@ public class Solution
 
         return result;
 
-        bool CanBeFormed(string word)
+        static bool CanBeFormed(string s, string word)
         {
             int i=0;
             int j=0;
