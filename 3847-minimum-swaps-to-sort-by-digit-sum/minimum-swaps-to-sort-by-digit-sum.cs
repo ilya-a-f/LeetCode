@@ -1,17 +1,12 @@
 public class Solution
 {
     public int MinSwaps(int[] nums)
-    {       
-        var comparer = Comparer<int>.Create((a, b) =>
-            SumOfDigits(a) == SumOfDigits(b) ? a - b :
-            SumOfDigits(a) - SumOfDigits(b));
-
+    {
+        var result = 0;
         var indices = Enumerable
             .Range(0, nums.Length)
             .OrderBy(i => (SumOfDigits(nums[i]), nums[i]))
             .ToArray();
-
-        var result = 0;
 
         for (var i = 0; i < indices.Length;)
         {
@@ -22,14 +17,16 @@ public class Solution
                 i++;
                 continue;
             }
-            
-            (indices[i], indices[j]) = (indices[j], indices[i]);
+
             result += 1;
+            var tmp = indices[i];
+            indices[i] = indices[j];
+            indices[j] = tmp;
         }
 
         return result;
 
-        int SumOfDigits(int num)
+        static int SumOfDigits(int num)
         {
             var sum = 0;
 
