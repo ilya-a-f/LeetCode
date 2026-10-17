@@ -5,8 +5,7 @@ public class Solution
     public string FindLongestWord(string s, IList<string> dictionary)
     {
         var order = dictionary
-            .OrderByDescending(w => w.Length)
-            .ThenBy(w => w, Ordinal);
+            .OrderBy(w => (-w.Length, w));
 
         foreach (var word in order)
         {
