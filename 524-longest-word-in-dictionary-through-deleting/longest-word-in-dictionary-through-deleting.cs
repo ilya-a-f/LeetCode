@@ -9,6 +9,7 @@ public class Solution
         foreach (var word in dictionary)
         {
             if (word.Length < result.Length ||
+                word.Length > s.Length ||
                 !CanBeFormed(word))
                 continue;
 
