@@ -6,13 +6,15 @@ public class Solution
 
         foreach (var word in dictionary)
         {
-            if (CanBeFormed(word))
-            {            
-                if (word.Length > result.Length ||
-                    word.Length == result.Length &&
-                    StringComparer.Ordinal.Compare(word, result) < 0)
-                    result = word;
-            }
+            if (word.Length < result.Length)
+                continue;
+
+            if (!CanBeFormed(word))
+                continue;
+
+            if (word.Length > result.Length ||
+                StringComparer.Ordinal.Compare(word, result) < 0)
+                result = word;
         }
 
         return result;
