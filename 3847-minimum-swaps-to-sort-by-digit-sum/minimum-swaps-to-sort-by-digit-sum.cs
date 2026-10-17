@@ -11,10 +11,10 @@ public class Solution
     public int MinSwaps(int[] nums)
     {
         var result = 0;
-        var indices = Enumerable
-            .Range(0, nums.Length)
-            .OrderBy(i => nums[i], comparer)
-            .ToArray();
+        var indices = Enumerable.Range(0, nums.Length).ToArray();
+        var keys = Array.ConvertAll(nums, num => (SumOfDigits(num), num));
+
+        Array.Sort(keys, indices);
 
         for (var i = 0; i < indices.Length;)
         {
