@@ -3,11 +3,17 @@ public class Solution
     public int MinSwaps(int[] nums)
     {
         var result = 0;
-        int[] indices = [..Enumerable.Range(0, nums.Length)];
-        int[] sums = Array.ConvertAll(nums, SumOfDigits);
+        var sums = new int[nums.Length];
+        var indices = new int[nums.Length];
 
-        Array.Sort(indices, (a, b) => sums[a] == sums[b]
-            ? nums[a] - nums[b] : sums[a] - sums[b]);
+        for (var i = 0; i < nums.Length; i++)
+        {
+            sums[i] = SumOfDigits(nums[i]);
+            indices[i] = i;
+        }
+
+        Array.Sort(indices, (a, b) => sums[a] == sums[b] ?
+            nums[a] - nums[b] : sums[a] - sums[b]);
 
         for (var i = 0; i < indices.Length;)
         {
