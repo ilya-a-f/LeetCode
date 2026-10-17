@@ -9,18 +9,18 @@ public class Solution
 
         for (int left = 0, right = n - 1; left <= right;)
         {
-            var valL = Transform(nums[left]);
-            var valR = Transform(nums[right]);
+            var transformedLeft = Transform(nums[left]);
+            var transformedRight = Transform(nums[right]);
 
-            if (a > 0 == valL > valR)
+            if (transformedLeft > transformedRight == a > 0)
             {
-                result[index] = valL;
+                result[index] = transformedLeft;
                 index += step;
                 left += 1;
             }
             else
             {
-                result[index] = valR;
+                result[index] = transformedRight;
                 index += step;
                 right -= 1;
             }
