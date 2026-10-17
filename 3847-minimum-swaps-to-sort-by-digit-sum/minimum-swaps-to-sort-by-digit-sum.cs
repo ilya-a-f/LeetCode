@@ -13,10 +13,10 @@ public class Solution
             indices[i] = i;
         }
 
-        Array.Sort(indices, (a, b) =>
-            sums[a] != sums[b] ?
-            sums[a] -  sums[b] :
-            nums[a] -  nums[b]);
+        Array.Sort(indices, (i, j) =>
+            sums[i] != sums[j] ?
+            sums[i] -  sums[j] :
+            nums[i] -  nums[j]);
 
         // cycle sort
         for (var i = 0; i < indices.Length; i++)
