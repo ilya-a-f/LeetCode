@@ -35,8 +35,11 @@ public class Solution
     {
         var sum = 0;
 
-        for (; num > 0; num /= 10)
-            sum += num % 10;
+        while (num > 0)
+        {
+            (num, var digit) = int.DivRem(num, 10);
+            sum += digit;
+        }
 
         return sum;
     }
