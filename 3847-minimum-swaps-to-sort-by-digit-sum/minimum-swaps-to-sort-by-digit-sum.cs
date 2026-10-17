@@ -21,13 +21,12 @@ public class Solution
         // cycle sort
         for (var i = 0; i < indices.Length; i++)
         {
-            if (indices[i] != i)
+            while (indices[i] != i)
             {
                 var j = indices[i];
                 indices[i] = indices[j];
                 indices[j] = j;
                 result += 1;
-                i -= 1;
             }
         }
 
