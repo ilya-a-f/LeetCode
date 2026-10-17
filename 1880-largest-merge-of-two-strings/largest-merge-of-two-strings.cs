@@ -8,9 +8,7 @@ public class Solution
 
         while (!span1.IsEmpty && !span2.IsEmpty)
         {
-            int res = span1.SequenceCompareTo(span2);
-
-            if (res > 0)
+            if (span1.SequenceCompareTo(span2) > 0)
             {
                 merge.Append(span1[0]);
                 span1 = span1.Slice(1);
