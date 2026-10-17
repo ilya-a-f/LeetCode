@@ -25,7 +25,10 @@ public class Solution
 
             foreach (var c in s)
             {
-                if (c == word[i] && ++i == word.Length)
+                if (c != word[i])
+                    continue;
+
+                if (++i == word.Length)
                     break;
             }
 
