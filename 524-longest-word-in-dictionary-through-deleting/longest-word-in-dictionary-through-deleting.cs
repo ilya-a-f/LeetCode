@@ -8,10 +8,8 @@ public class Solution
 
         foreach (var word in dictionary)
         {
-            if (word.Length < result.Length)
-                continue;
-
-            if (!CanBeFormed(s, word))
+            if (word.Length < result.Length ||
+                !CanBeFormed(word))
                 continue;
 
             if (word.Length > result.Length ||
@@ -21,21 +19,22 @@ public class Solution
 
         return result;
 
-        static bool CanBeFormed(string s, string word)
+        bool CanBeFormed(string word)
         {
-            int i=0;
-            int j=0;
-            int matchCount=0;
+            var i = 0;
 
-            while(i<s.Length && j<word.Length && word.Length <= s.Length){
-                if(s[i] == word[j]){
-                    matchCount++;
-                    j++;
-                }
-                i++;
+            foreach (var c in word)
+            {
+                while (i < s.Length && s[i] != c)
+                    i++;
+                
+                if (i == s.Length)
+                    return false;
+                else
+                    i++;
             }
 
-            return matchCount == word.Length;
+            return true;
         }
     }
 }
