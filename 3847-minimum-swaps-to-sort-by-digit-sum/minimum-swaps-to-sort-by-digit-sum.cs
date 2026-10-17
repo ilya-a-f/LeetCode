@@ -18,6 +18,7 @@ public class Solution
             sums[a] -  sums[b] :
             nums[a] -  nums[b]);
 
+        // cycle sort
         for (var i = 0; i < indices.Length; i++)
         {
             if (indices[i] != i)
