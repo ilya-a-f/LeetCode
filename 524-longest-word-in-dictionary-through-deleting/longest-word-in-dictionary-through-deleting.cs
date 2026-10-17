@@ -14,7 +14,7 @@ public class Solution
                 continue;
 
             if (word.Length > result.Length ||
-                string.CompareOrdinal(word, result) < 0)
+                Ordinal.Compare(word, result) < 0)
                 result = word;
         }
 
