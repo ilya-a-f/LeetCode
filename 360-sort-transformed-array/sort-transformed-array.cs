@@ -9,8 +9,8 @@ public class Solution
 
         for (int left = 0, right = n - 1; left <= right;)
         {
-            var transLeft  = Transform(nums[left ], a, b, c);
-            var transRight = Transform(nums[right], a, b, c);
+            var transLeft = Transform(nums[left]);
+            var transRight = Transform(nums[right]);
 
             if (transLeft > transRight == a > 0)
             {
@@ -28,7 +28,6 @@ public class Solution
 
         return result;
 
-        static int Transform(int num, int a, int b, int c) =>
-            a * num * num + b * num + c;
+        int Transform(int num) => a * num * num + b * num + c;
     }
 }
