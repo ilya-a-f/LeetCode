@@ -4,22 +4,17 @@ public class Solution
 {
     public string FindLongestWord(string s, IList<string> dictionary)
     {
-        var result = string.Empty;
+        var order = dictionary
+            .OrderByDescending(w => w.Length)
+            .ThenBy(w => w, Ordinal);
 
-        foreach (var word in dictionary)
+        foreach (var word in order)
         {
-            if (word.Length < result.Length)
-                continue;
-
-            if (!CanBeFormed(word))
-                continue;
-
-            if (word.Length > result.Length ||
-                Ordinal.Compare(word, result) < 0)
-                result = word;
+            if (CanBeFormed(word))
+                return word;
         }
 
-        return result;
+        return string.Empty;
 
         bool CanBeFormed(string word)
         {
