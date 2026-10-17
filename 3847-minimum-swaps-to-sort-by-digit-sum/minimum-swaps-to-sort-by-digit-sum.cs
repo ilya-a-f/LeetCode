@@ -3,32 +3,29 @@ public class Solution
     public int MinSwaps(int[] nums)
     {
         var result = 0;
-        var sums = new int[nums.Length];
-        var indices = new int[nums.Length];
+        var n = nums.Length;
+        var sums = new int[n];
+        var indices = new int[n];
 
-        for (var i = 0; i < nums.Length; i++)
+        for (var i = 0; i < n; i++)
         {
             sums[i] = SumOfDigits(nums[i]);
             indices[i] = i;
         }
 
-        Array.Sort(indices, (a, b) => sums[a] == sums[b] ?
-            nums[a] - nums[b] : sums[a] - sums[b]);
+        Array.Sort(indices, (a, b) => sums[a] == sums[b]
+            ? nums[a] - nums[b] : sums[a] - sums[b]);
 
-        for (var i = 0; i < indices.Length;)
+        for (var i = 0; i < indices.Length; i++)
         {
-            var j = indices[i];
-
-            if (indices[i] == indices[j])
+            if (indices[i] != i)
             {
-                i++;
-                continue;
+                var j = indices[i];
+                indices[i] = indices[j];
+                indices[j] = j;
+                result += 1;
+                i -= 1;
             }
-
-            result += 1;
-            var tmp = indices[i];
-            indices[i] = indices[j];
-            indices[j] = tmp;
         }
 
         return result;
