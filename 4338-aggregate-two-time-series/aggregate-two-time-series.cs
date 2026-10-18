@@ -25,7 +25,7 @@ public class Solution
     }
 }
 
-public static class Extesions
+public static class Extensions
 {
     extension (Span<int[]> span)
     {
