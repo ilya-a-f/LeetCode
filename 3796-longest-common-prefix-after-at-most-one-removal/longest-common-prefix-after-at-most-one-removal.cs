@@ -2,8 +2,7 @@ public class Solution
 {
     public int LongestCommonPrefix(string s, string t)
     {
-        var sIdx = 0;
-        var tIdx = 0;
+        int sIdx = 0, tIdx = 0;
 
         while (sIdx < s.Length && tIdx < t.Length)
         {
@@ -11,13 +10,11 @@ public class Solution
             {
                 sIdx++;
                 tIdx++;
-                continue;
             }
-
-            if (tIdx - sIdx != 0)
+            else if (tIdx == sIdx)
+                sIdx += 1;
+            else
                 break;
-            
-            sIdx += 1;
         }
 
         return tIdx;
