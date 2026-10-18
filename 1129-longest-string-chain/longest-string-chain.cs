@@ -4,13 +4,17 @@ public class Solution
     {
         var cache = new Dictionary<string, int>();
         var successors = new Dictionary<string, List<string>>();
+        var lengths = words.ToLookup(w => w.Length);
 
         foreach (var word1 in words)
-        foreach (var word2 in words)
         {
             successors.TryAdd(word1, new());
-            if (IsPredcessor(word1, word2))
-                successors[word1].Add(word2);
+
+            foreach (var word2 in lengths[word1.Length + 1])
+            {
+                if (IsPredcessor(word1, word2))
+                    successors[word1].Add(word2);
+            }
         }
 
         return words.Max(w => Dfs(w, 1));
