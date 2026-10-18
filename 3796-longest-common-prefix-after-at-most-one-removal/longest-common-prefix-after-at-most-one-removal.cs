@@ -7,9 +7,9 @@ public class Solution
         var prefix = 0;
         var removed = 0;
 
-        while (prefix + removed < s.Length && prefix < t.Length)
+        foreach (var c in s)
         {
-            if (s[prefix + removed] == t[prefix])
+            if (prefix < t.Length && c == t[prefix])
                 prefix += 1;
             else if (removed < MaxRemoval)
                 removed += 1;
