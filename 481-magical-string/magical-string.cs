@@ -1,5 +1,6 @@
 public class Solution
 {
+    [System.Runtime.CompilerServices.SkipLocalsInit]
     public int MagicalString(int n)
     {
         if (n <= 3)
