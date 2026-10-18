@@ -9,13 +9,13 @@ public class Solution
 
         while (!span1.IsEmpty && !span2.IsEmpty)
         {
-            var time = Math.Min(span1.Time(), span2.Time());
-            result.Add([time, span1.Value() + span2.Value()]);
+            var time = Math.Min(span1.Time, span2.Time);
+            result.Add([time, span1.Value + span2.Value]);
 
-            if (span1.Time() == time)
+            if (span1.Time == time)
                 span1 = span1[1..];
 
-            if (span2.Time() == time)
+            if (span2.Time == time)
                 span2 = span2[1..];
         }
 
@@ -27,7 +27,9 @@ public class Solution
 
 public static class Extesions
 {
-    public static int Time(this Span<int[]> span) => span[0][0];
-
-    public static int Value(this Span<int[]> span) => span[0][1];
+    extension (Span<int[]> span)
+    {
+        public int Time  => span[0][0];
+        public int Value => span[0][1];
+    }
 }
