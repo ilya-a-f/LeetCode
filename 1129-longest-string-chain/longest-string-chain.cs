@@ -2,9 +2,17 @@ public class Solution
 {
     public int LongestStrChain(string[] words)
     {
-        var lengths = words.ToLookup(w => w.Length);
-        var minLength = words.Min(w => w.Length);
         var cache = new Dictionary<string, int>();
+        var successors = new Dictionary<string, List<string>>();
+
+        foreach (var word1 in words)
+        foreach (var word2 in words)
+        {
+            successors.TryAdd(word1, new());
+            if (IsPredcessor(word1, word2))
+                successors[word1].Add(word2);
+        }
+
         return words.Max(w => Dfs(w, 1));
 
         int Dfs(string curr, int length)
@@ -12,7 +20,7 @@ public class Solution
             if (cache.TryGetValue(curr, out var maxChain))
                 return maxChain;
 
-            foreach (var next in lengths[curr.Length + 1])
+            foreach (var next in successors[curr])
             {
                 if (!IsPredcessor(curr, next))
                     continue;
