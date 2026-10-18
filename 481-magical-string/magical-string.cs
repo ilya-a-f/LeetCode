@@ -14,12 +14,12 @@ public class Solution
 
         for (int read = 2, write = 3; write < n; read++)
         {
-            var digit = read % 2 + 1;
+            var digit = (byte)(read % 2 + 1);
             var count = buffer[read];
 
             while (write < n && count --> 0)
             {
-                buffer[write++] = (byte)digit;
+                buffer[write++] = digit;
                 result += 2 - digit;
             }
         }
