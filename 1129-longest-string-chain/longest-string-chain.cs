@@ -9,8 +9,8 @@ public class Solution
 
         foreach (var word1 in words)
         {
-            var list = successors[word1] = new();
             var nextLength = word1.Length + 1;
+            var list = successors[word1] = new();
             var candidates = lengths.GetValueOrDefault(nextLength);
 
             foreach (var word2 in candidates ?? [])
