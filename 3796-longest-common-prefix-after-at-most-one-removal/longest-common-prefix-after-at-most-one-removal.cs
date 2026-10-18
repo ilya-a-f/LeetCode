@@ -6,11 +6,13 @@ public class Solution
         var removed = 0;
         const int MaxRemoval = 1;
 
-        foreach (var c in s)
+        while (prefix + removed < s.Length && prefix < t.Length)
         {
-            if (prefix < t.Length && c == t[prefix])
+            if (s[prefix + removed] == t[prefix])
                 prefix++;
-            else if (++removed > MaxRemoval)
+            else if (removed < MaxRemoval)
+                removed++;
+            else
                 break;
         }
 
