@@ -9,10 +9,8 @@ public class Solution
         foreach (var c in s)
         {
             if (prefix < t.Length && c == t[prefix])
-                prefix += 1;
-            else if (removed < MaxRemoval)
-                removed += 1;
-            else
+                prefix++;
+            else if (++removed > MaxRemoval)
                 break;
         }
 
