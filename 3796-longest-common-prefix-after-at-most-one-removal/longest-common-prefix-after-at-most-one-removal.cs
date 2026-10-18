@@ -2,21 +2,19 @@ public class Solution
 {
     public int LongestCommonPrefix(string s, string t)
     {
-        int sIdx = 0, tIdx = 0;
+        var prefix = 0;
+        var skipped = 0;
 
-        while (sIdx < s.Length && tIdx < t.Length)
+        while (prefix + skipped < s.Length && prefix < t.Length)
         {
-            if (s[sIdx] == t[tIdx])
-            {
-                sIdx++;
-                tIdx++;
-            }
-            else if (tIdx == sIdx)
-                sIdx += 1;
+            if (s[prefix + skipped] == t[prefix])
+                prefix += 1;
+            else if (skipped == 0)
+                skipped += 1;
             else
                 break;
         }
 
-        return tIdx;
+        return prefix;
     }
 }
