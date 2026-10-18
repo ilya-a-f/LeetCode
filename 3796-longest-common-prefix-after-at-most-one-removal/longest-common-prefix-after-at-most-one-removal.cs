@@ -1,11 +1,10 @@
 public class Solution
 {
-    const int MaxRemoval = 1;
-
     public int LongestCommonPrefix(string s, string t)
     {
         var prefix = 0;
         var removed = 0;
+        const int MaxRemoval = 1;
 
         foreach (var c in s)
         {
