@@ -6,19 +6,17 @@ public class Solution
         var lengths = words.GroupBy(w => w.Length)
             .ToDictionary(g => g.Key, g => g.ToList());
         var successors = new Dictionary<string, List<string>>();
+
         foreach (var word in words)
             successors.TryAdd(word, new());
-
-        foreach (var word1 in words)
+        
+        foreach (var word in words)
         {
-            var nextLength = word1.Length + 1;
-            var list = successors[word1];
-            var candidates = lengths.GetValueOrDefault(nextLength);
-
-            foreach (var word2 in candidates ?? [])
+            for (var i = 0; i < word.Length; i++)
             {
-                if (IsPredcessor(word1, word2))
-                    list.Add(word2);
+                var candidate = word.Remove(i, 1);
+                if (successors.TryGetValue(candidate, out var list))
+                    list.Add(word);
             }
         }
 
@@ -31,11 +29,11 @@ public class Solution
 
             foreach (var next in successors[curr])
             {
-                if (!IsPredcessor(curr, next))
-                    continue;
-
-                var chain = Dfs(next, length + 1);
-                maxChain = Math.Max(chain, maxChain);
+                if (IsPredcessor(curr, next))
+                {
+                    var chain = Dfs(next, length + 1);
+                    maxChain = Math.Max(chain, maxChain);
+                }
             }
 
             return cache[curr] = maxChain + 1;
