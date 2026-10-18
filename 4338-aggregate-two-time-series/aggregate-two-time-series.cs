@@ -13,10 +13,10 @@ public class Solution
             result.Add([time, span1.Value() + span2.Value()]);
 
             if (span1.Time() == time)
-                span1 = span1.Slice(1);
+                span1 = span1[1..];
 
             if (span2.Time() == time)
-                span2 = span2.Slice(1);
+                span2 = span2[1..];
         }
 
         result.AddRange(span1);
