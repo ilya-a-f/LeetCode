@@ -8,7 +8,7 @@ public class Solution
 
         var result = 1;
         Span<byte> buffer = stackalloc byte[n];
-        new byte[] { 1, 2, 2 }.CopyTo(buffer);
+        stackalloc byte[] { 1, 2, 2 }.CopyTo(buffer);
 
         for (int read = 2, write = 3; write < n; read++)
         {
