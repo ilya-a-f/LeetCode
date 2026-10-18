@@ -6,7 +6,7 @@ public class Solution
             return 1;
 
         var result = 1;
-        var buffer = new byte[n];
+        Span<byte> buffer = stackalloc byte[n];
         new byte[] { 1, 2, 2 }.CopyTo(buffer);
 
         for (int read = 2, write = 3; write < n; read++)
