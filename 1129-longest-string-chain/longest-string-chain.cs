@@ -6,11 +6,13 @@ public class Solution
         var lengths = words.GroupBy(w => w.Length)
             .ToDictionary(g => g.Key, g => g.ToList());
         var successors = new Dictionary<string, List<string>>();
+        foreach (var word in words)
+            successors.TryAdd(word, new());
 
         foreach (var word1 in words)
         {
             var nextLength = word1.Length + 1;
-            var list = successors[word1] = new();
+            var list = successors[word1];
             var candidates = lengths.GetValueOrDefault(nextLength);
 
             foreach (var word2 in candidates ?? [])
