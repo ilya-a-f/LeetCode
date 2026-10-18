@@ -5,7 +5,8 @@ public class Solution
     {
         var span1 = series1.AsSpan();
         var span2 = series2.AsSpan();
-        var result = new List<IList<int>>();
+        var n = span1.Length + span2.Length;
+        var result = new List<IList<int>>(n);
 
         while (!span1.IsEmpty && !span2.IsEmpty)
         {
