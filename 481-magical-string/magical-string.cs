@@ -1,6 +1,8 @@
+using System.Runtime.CompilerServices;
+
 public class Solution
 {
-    [System.Runtime.CompilerServices.SkipLocalsInit]
+    [SkipLocalsInit]
     public int MagicalString(int n)
     {
         if (n <= 3)
