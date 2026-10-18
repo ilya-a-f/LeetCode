@@ -6,12 +6,12 @@ public class Solution
             return 1;
 
         var result = 1;
-        var buffer = new int[n];
-        new[] { 1, 2, 2 }.CopyTo(buffer);
+        var buffer = new byte[n];
+        new byte[] { 1, 2, 2 }.CopyTo(buffer);
 
         for (int read = 2, write = 3; write < n; read++)
         {
-            var digit = read % 2 + 1;
+            var digit = (byte)(read % 2 + 1);
             var count = buffer[read];
 
             while (write < n && count --> 0)
