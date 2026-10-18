@@ -14,8 +14,8 @@ public class Solution
 
         for (int read = 2, write = 3; write < n; read++)
         {
-            var digit = (byte)(read % 2 + 1);
-            var count = buffer[read];
+            byte digit = (byte)(read % 2 + 1);
+            byte count = buffer[read];
 
             while (write < n && count --> 0)
             {
