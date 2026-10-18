@@ -10,8 +10,7 @@ public class Solution
 
         var result = 1;
         Span<byte> buffer = stackalloc byte[n];
-        buffer[0] = 1;
-        buffer[1] = buffer[2] = 2;
+        stackalloc byte[] { 1, 2, 2 }.CopyTo(buffer);
 
         for (int read = 2, write = 3; write < n; read++)
         {
