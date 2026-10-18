@@ -3,14 +3,17 @@ public class Solution
     public int LongestStrChain(string[] words)
     {
         var cache = new Dictionary<string, int>();
-        var lengths = words.ToLookup(w => w.Length);
+        var lengths = words.GroupBy(w => w.Length)
+            .ToDictionary(g => g.Key, g => g.ToList());
         var successors = new Dictionary<string, List<string>>();
 
         foreach (var word1 in words)
         {
             var list = successors[word1] = new();
+            var nextLength = word1.Length + 1;
+            var candidates = lengths.GetValueOrDefault(nextLength);
 
-            foreach (var word2 in lengths[word1.Length + 1])
+            foreach (var word2 in candidates ?? [])
             {
                 if (IsPredcessor(word1, word2))
                     list.Add(word2);
