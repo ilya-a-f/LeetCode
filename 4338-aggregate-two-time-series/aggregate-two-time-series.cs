@@ -11,8 +11,8 @@ public class Solution
         while (!span1.IsEmpty && !span2.IsEmpty)
         {
             var time = Math.Min(span1.Time, span2.Time);
-            int[] aggregate = [time, span1.Value + span2.Value];
-            result.Add(aggregate);
+            var value = span1.Value + span2.Value;
+            result.Add(new[] { time, value });
 
             if (span1.Time == time)
                 span1 = span1[1..];
