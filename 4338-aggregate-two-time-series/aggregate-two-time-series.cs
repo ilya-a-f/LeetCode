@@ -3,27 +3,26 @@ public class Solution
     public IList<IList<int>> AggregateTimeSeries(
         int[][] series1, int[][] series2)
     {
-        int i1 = 0, i2 = 0;
+        var span1 = series1.AsSpan();
+        var span2 = series2.AsSpan();
         var result = new List<IList<int>>();
 
-        while (i1 < series1.Length && i2 < series2.Length)
+        while (!span1.IsEmpty && !span2.IsEmpty)
         {
-            var time1 = series1[i1][0];
-            var time2 = series2[i2][0];
-            var minTime = Math.Min(time1, time2);
-            var value = series1[i1][1] + series2[i2][1];
+            var time = Math.Min(span1[0][0], span2[0][0]);
+            var value = span1[0][1] + span2[0][1];
 
-            if (series1[i1][0] == minTime)
-                i1 += 1;
+            if (span1[0][0] == time)
+                span1 = span1.Slice(1);
 
-            if (series2[i2][0] == minTime)
-                i2 += 1;
+            if (span2[0][0] == time)
+                span2 = span2.Slice(1);
 
-            result.Add([minTime, value]);
+            result.Add([time, value]);
         }
 
-        result.AddRange(series1.AsSpan(i1));
-        result.AddRange(series2.AsSpan(i2));
+        result.AddRange(span1);
+        result.AddRange(span2);
         return result;
     }
 }
