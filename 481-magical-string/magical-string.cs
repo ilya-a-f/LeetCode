@@ -3,20 +3,18 @@ public class Solution
     public int MagicalString(int n)
     {
         var result = 1;
-        var sequence = new BitArray(Math.Max(n, 3));
-        sequence[0] = true;
-        sequence[1] = false;
-        sequence[2] = false;
+        var s = new BitArray(n); // true -> 1, false -> 2
+        s[0] = true;
 
         for (int read = 2, write = 3; write < n; read++)
         {
-            var digit = int.IsEvenInteger(read);
-            var count = sequence[read] ? 1 : 2;
+            var isOne = int.IsEvenInteger(read);
+            var count = s[read] ? 1 : 2;
 
             while (write < n && count --> 0)
             {
-                sequence[write++] = digit;
-                result += digit ? 1 : 0;
+                result += isOne ? 1 : 0;
+                s[write++] = isOne;
             }
         }
 
