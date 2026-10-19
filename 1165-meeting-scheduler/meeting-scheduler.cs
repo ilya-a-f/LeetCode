@@ -6,17 +6,16 @@ public class Solution
         var s1 = slots1.AsSpan();
         var s2 = slots2.AsSpan();
 
-        s1.Sort(static (a, b) => a[0] - b[0]);
-        s2.Sort(static (a, b) => a[0] - b[0]);
+        s1.Sort((a, b) => a[0] - b[0]);
+        s2.Sort((a, b) => a[0] - b[0]);
 
         while (!s1.IsEmpty && !s2.IsEmpty)
         {
             var maxStart = Math.Max(s1.Start, s2.Start);
             var minEnd = Math.Min(s1.End, s2.End);
-            var end = maxStart + duration;
 
-            if (end <= minEnd)
-                return [maxStart, end];
+            if (minEnd >= maxStart + duration)
+                return [maxStart, maxStart + duration];
 
             if (s1.End < s2.End)
                 s1 = s1.Slice(1);
