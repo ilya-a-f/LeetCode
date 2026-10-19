@@ -5,7 +5,7 @@ public class Solution
     [SkipLocalsInit]
     public int MagicalString(int n)
     {
-        Span<int> s = stackalloc int[Math.Max(n, 3)];
+        Span<byte> s = stackalloc byte[Math.Max(n, 3)];
         var result = 1;
         s[0] = 1;
         s[1] = 2;
@@ -18,8 +18,8 @@ public class Solution
 
             for (; count > 0 && writer < n; count--, writer++)
             {
+                s[writer] = (byte)digit;
                 result += 2 - digit;
-                s[writer] = digit;
             }
         }
 
