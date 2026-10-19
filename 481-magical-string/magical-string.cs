@@ -1,8 +1,5 @@
-using System.Runtime.CompilerServices;
-
 public class Solution
 {
-    [SkipLocalsInit]
     public int MagicalString(int n)
     {
         Span<byte> s = stackalloc byte[Math.Max(n, 3)];
