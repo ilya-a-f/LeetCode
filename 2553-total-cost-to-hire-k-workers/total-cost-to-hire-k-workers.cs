@@ -29,7 +29,7 @@ public class Solution
             if (left <= right && index < left)
                 queue.Enqueue(left, left++);
 
-            if (left <= right && index >= left)
+            if (left <= right && index > right)
                 queue.Enqueue(right, right--);
         }
 
