@@ -18,8 +18,8 @@ public class Solution
 
             for (; count > 0 && writer < n; count--, writer++)
             {
-                s[writer] = (byte)digit;
                 result += 2 - digit;
+                s[writer] = digit;
             }
         }
 
