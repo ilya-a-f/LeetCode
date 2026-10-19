@@ -15,22 +15,23 @@ public class Solution
         while (candidates --> 0)
         {
             if (left <= right)
-                queue.Enqueue(left, left++);
+                queue.Enqueue(right, right--);
 
             if (left <= right)
-                queue.Enqueue(right, right--);
+                queue.Enqueue(left, left++);
         }
 
         while (k --> 0)
         {
             var index = queue.Dequeue();
-            result += costs[index];
+
+            if (left <= right && index > right)
+                queue.Enqueue(right, right--);
 
             if (left <= right && index < left)
                 queue.Enqueue(left, left++);
 
-            if (left <= right && index > right)
-                queue.Enqueue(right, right--);
+            result += costs[index];
         }
 
         return result;
