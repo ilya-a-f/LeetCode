@@ -10,26 +10,26 @@ public class Solution
             costs[a] != costs[b] ?
             costs[a] -  costs[b] : a - b);
 
-        var queue = new PriorityQueue<int, int>(comparer);
+        var pool = new PriorityQueue<int, int>(comparer);
 
         while (candidates --> 0)
         {
             if (left <= right)
-                queue.Enqueue(right, right--);
+                pool.Enqueue(right, right--);
 
             if (left <= right)
-                queue.Enqueue(left, left++);
+                pool.Enqueue(left, left++);
         }
 
         while (k --> 0)
         {
-            var index = queue.Dequeue();
+            var index = pool.Dequeue();
 
             if (left <= right && index > right)
-                queue.Enqueue(right, right--);
+                pool.Enqueue(right, right--);
 
             if (left <= right && index < left)
-                queue.Enqueue(left, left++);
+                pool.Enqueue(left, left++);
 
             result += costs[index];
         }
