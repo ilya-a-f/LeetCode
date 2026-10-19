@@ -17,9 +17,10 @@ public class Solution
             if (minEnd >= maxStart + duration)
                 return [maxStart, maxStart + duration];
 
-            if (s1.End < s2.End)
+            if (s1.End == minEnd)
                 s1 = s1.Slice(1);
-            else
+
+            if (s2.End == minEnd)
                 s2 = s2.Slice(1);
         }
 
