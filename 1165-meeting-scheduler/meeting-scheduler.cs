@@ -6,29 +6,33 @@ public class Solution
         var s1 = slots1.AsSpan();
         var s2 = slots2.AsSpan();
 
-        s1.Sort((a, b) => a[0] - b[0]);
-        s2.Sort((a, b) => a[0] - b[0]);
+        s1.Sort(static (a, b) => a[0] - b[0]);
+        s2.Sort(static (a, b) => a[0] - b[0]);
 
-        int i = 0, j = 0; // use index pointers instead of repeated Span.Slice() to avoid re-creating Span structs each loop
-
-        while (i < s1.Length && j < s2.Length)
+        while (!s1.IsEmpty && !s2.IsEmpty)
         {
-            var slot1 = s1[i]; // cache current interval once per iteration
-            var slot2 = s2[j];
+            var maxStart = Math.Max(s1.Start, s2.Start);
+            var minEnd = Math.Min(s1.End, s2.End);
+            var end = maxStart + duration;
 
-            var beg = Math.Max(slot1[0], slot2[0]);
-            var end = Math.Min(slot1[1], slot2[1]);
+            if (end <= minEnd)
+                return [maxStart, end];
 
-            if (beg + duration <= end)
-                return [beg, beg + duration];
-
-            // advance pointer of the interval ending first (direct comparison, no extension-property indirection)
-            if (slot1[1] < slot2[1])
-                i++;
+            if (s1.End < s2.End)
+                s1 = s1.Slice(1);
             else
-                j++;
+                s2 = s2.Slice(1);
         }
 
         return [];
+    }
+}
+
+public static class Extensions
+{
+    extension (Span<int[]> span)
+    {
+        public int Start => span[0][0];
+        public int End   => span[0][1];
     }
 }
