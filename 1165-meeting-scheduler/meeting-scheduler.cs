@@ -17,9 +17,9 @@ public class Solution
                 return [start, start + duration];
 
             if (span1.End < span2.End)
-                span1 = span1[1..];
+                span1 = span1.Slice(1);
             else
-                span2 = span2[1..];
+                span2 = span2.Slice(1);
         }
 
         return [];
