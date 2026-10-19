@@ -7,11 +7,12 @@ public class Solution
         var result = 0L;
 
         var comparer = Comparer<int>.Create((a, b) =>
-            costs[a] == costs[b] ? a - b : costs[a] - costs[b]);
+            costs[a] != costs[b] ?
+            costs[a] -  costs[b] : a - b);
 
         var queue = new PriorityQueue<int, int>(comparer);
 
-        while (left <= right && candidates --> 0)
+        while (candidates --> 0)
         {
             if (left <= right)
                 queue.Enqueue(left, left++);
@@ -25,13 +26,13 @@ public class Solution
             var index = queue.Dequeue();
             result += costs[index];
 
-            if (left > right)
-                continue;
-            
-            if (index < left)
-                queue.Enqueue(left, left++);
-            else
-                queue.Enqueue(right, right--);
+            if (left <= right)
+            {
+                if (index < left)
+                    queue.Enqueue(left, left++);
+                else
+                    queue.Enqueue(right, right--);
+            }
         }
 
         return result;
