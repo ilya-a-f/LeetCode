@@ -3,24 +3,21 @@ public class Solution
     public IList<int> MinAvailableDuration(
         int[][] slots1, int[][] slots2, int duration)
     {
-        var s1 = slots1.AsSpan();
-        var s2 = slots2.AsSpan();
-        s1.Sort(static (a, b) => a[0] - b[0]);
-        s2.Sort(static (a, b) => a[0] - b[0]);
+        Array.Sort(slots1, (a, b) => a[0] - b[0]);
+        Array.Sort(slots2, (a, b) => a[0] - b[0]);
 
-        while (!s1.IsEmpty && !s2.IsEmpty)
+        for (int i = 0, j = 0; i < slots1.Length && j < slots2.Length;)
         {
-            var maxStart = Math.Max(s1.Start, s2.Start);
-            var minEnd = Math.Min(s1.End, s2.End);
-            var end = maxStart + duration;
+            var beg = Math.Max(slots1[i][0], slots2[j][0]);
+            var end = Math.Min(slots1[i][1], slots2[j][1]);
 
-            if (end <= minEnd)
-                return [maxStart, end];
+            if (beg + duration <= end)
+                return [beg, beg + duration];
 
-            if (s1.End < s2.End)
-                s1 = s1.Slice(1);
+            if (slots1[i][1] < slots2[j][1])
+                i++;
             else
-                s2 = s2.Slice(1);
+                j++;
         }
 
         return [];
