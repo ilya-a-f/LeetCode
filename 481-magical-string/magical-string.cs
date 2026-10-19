@@ -14,14 +14,13 @@ public class Solution
         for (int reader = 2, writer = 3; writer < n; reader++)
         {
             var digit = int.IsEvenInteger(reader) ? 1 : 2;
-            var count = s[reader];
+            var count = Math.Min(s[reader], n - writer);
 
-            while (count > 0 && writer < n)
-            {
-                if (digit == 1) result += 1;
+            for (var i = 0; i < count; i++)
                 s[writer++] = (byte)digit;
-                count -= 1;
-            }
+
+            if (digit == 1)
+                result += count;
         }
 
         return result;
