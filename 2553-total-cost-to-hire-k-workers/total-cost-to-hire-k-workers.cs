@@ -26,12 +26,11 @@ public class Solution
             var index = queue.Dequeue();
             result += costs[index];
 
-            {
-                if (left <= right && index < left)
-                    queue.Enqueue(left, left++);
-                else if (left <= right && index >= left)
-                    queue.Enqueue(right, right--);
-            }
+            if (left <= right && index < left)
+                queue.Enqueue(left, left++);
+
+            if (left <= right && index >= left)
+                queue.Enqueue(right, right--);
         }
 
         return result;
