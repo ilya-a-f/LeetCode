@@ -22,7 +22,7 @@ public class Solution
                 span2 = span2.Slice(1);
         }
 
-        return new int[] { };
+        return Array.Empty<int>();
     }
 }
 
