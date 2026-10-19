@@ -30,7 +30,7 @@ public class Solution
             {
                 if (index < left)
                     queue.Enqueue(left, left++);
-                else
+                else if (index >= left)
                     queue.Enqueue(right, right--);
             }
         }
