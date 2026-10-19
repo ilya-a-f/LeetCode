@@ -3,32 +3,32 @@ public class Solution
     public IList<int> MinAvailableDuration(
         int[][] slots1, int[][] slots2, int duration)
     {
-        Array.Sort(slots1, (a, b) => a[0] - b[0]);
-        Array.Sort(slots2, (a, b) => a[0] - b[0]);
+        var s1 = slots1.AsSpan();
+        var s2 = slots2.AsSpan();
 
-        for (int i = 0, j = 0; i < slots1.Length && j < slots2.Length;)
+        s1.Sort((a, b) => a[0] - b[0]);
+        s2.Sort((a, b) => a[0] - b[0]);
+
+        int i = 0, j = 0; // use index pointers instead of repeated Span.Slice() to avoid re-creating Span structs each loop
+
+        while (i < s1.Length && j < s2.Length)
         {
-            var beg = Math.Max(slots1[i][0], slots2[j][0]);
-            var end = Math.Min(slots1[i][1], slots2[j][1]);
+            var slot1 = s1[i]; // cache current interval once per iteration
+            var slot2 = s2[j];
+
+            var beg = Math.Max(slot1[0], slot2[0]);
+            var end = Math.Min(slot1[1], slot2[1]);
 
             if (beg + duration <= end)
                 return [beg, beg + duration];
 
-            if (slots1[i][1] < slots2[j][1])
+            // advance pointer of the interval ending first (direct comparison, no extension-property indirection)
+            if (slot1[1] < slot2[1])
                 i++;
             else
                 j++;
         }
 
         return [];
-    }
-}
-
-public static class Extensions
-{
-    extension (Span<int[]> span)
-    {
-        public int Start => span[0][0];
-        public int End   => span[0][1];
     }
 }
