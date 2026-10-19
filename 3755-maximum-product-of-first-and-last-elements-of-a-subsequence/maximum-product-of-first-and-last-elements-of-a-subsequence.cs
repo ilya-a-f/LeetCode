@@ -2,9 +2,9 @@ public class Solution
 {
     public long MaximumProduct(int[] nums, int m)
     {
+        var res = long.MinValue;
         var min = long.MaxValue;
         var max = long.MinValue;
-        var res = long.MinValue;
 
         for (var i = m - 1; i < nums.Length; i++)
         {
