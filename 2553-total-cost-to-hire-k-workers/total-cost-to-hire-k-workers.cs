@@ -6,32 +6,32 @@ public class Solution
         var right = costs.Length - 1;
         var result = 0L;
 
-        var comparer = Comparer<int>.Create((a, b) =>
-            costs[a] - costs[b] == 0 ? a - b :
-            costs[a] - costs[b]);
+        var comparer = Comparer<int>.Create((i, j) =>
+            costs[i] - costs[j] == 0 ? i - j :
+            costs[i] - costs[j]);
 
-        var pool = new PriorityQueue<int, int>(comparer);
+        var heap = new PriorityQueue<int, int>(comparer);
 
         while (candidates --> 0)
         {
             if (left <= right)
-                pool.Enqueue(right, right--);
+                heap.Enqueue(right, right--);
 
             if (left <= right)
-                pool.Enqueue(left, left++);
+                heap.Enqueue(left, left++);
         }
 
         while (k --> 0)
         {
-            var index = pool.Dequeue();
+            var worker = heap.Dequeue();
 
-            if (left <= right && index > right)
-                pool.Enqueue(right, right--);
+            if (left <= right && worker > right)
+                heap.Enqueue(right, right--);
 
-            if (left <= right && index < left)
-                pool.Enqueue(left, left++);
+            if (left <= right && worker < left)
+                heap.Enqueue(left, left++);
 
-            result += costs[index];
+            result += costs[worker];
         }
 
         return result;
