@@ -1,24 +1,26 @@
+using System.Runtime.CompilerServices;
+
 public class Solution
 {
+    [SkipLocalsInit]
     public int MagicalString(int n)
     {
+        Span<byte> s = stackalloc byte[Math.Max(n, 3)];
         var result = 1;
-        var s = new BitArray(n); // true -> 1, false -> 2
-        s[0] = true;
+        s[0] = 1;
+        s[1] = 2;
+        s[2] = 2;
 
-        for (int read = 2, write = 3; write < n; read++)
+        for (int reader = 2, writer = 3; writer < n; reader++)
         {
-            var count = s[read] ? 1 : 2;
-            var take = Math.Min(n - write, count);
+            byte digit = (byte)(reader % 2 + 1);
+            byte count = s[reader];
 
-            if (int.IsEvenInteger(read))
+            while (writer < n && count --> 0)
             {
-                result += take;
-                if (take --> 0) s[write++] = true;
-                if (take --> 0) s[write++] = true;
+                s[writer++] = digit;
+                result += 2 - digit;
             }
-            else
-                write += take;
         }
 
         return result;
