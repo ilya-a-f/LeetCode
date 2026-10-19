@@ -3,8 +3,11 @@ public class Solution
     public IList<int> MinAvailableDuration(
         int[][] slots1, int[][] slots2, int duration)
     {
-        var s1 = slots1.AsSpan();
-        var s2 = slots2.AsSpan();
+        bool isValid(int[] slot) =>
+            slot[1] - slot[0] >= duration;
+
+        var s1 = slots1.Where(isValid).ToArray().AsSpan();
+        var s2 = slots2.Where(isValid).ToArray().AsSpan();
 
         s1.Sort((a, b) => a[0] - b[0]);
         s2.Sort((a, b) => a[0] - b[0]);
