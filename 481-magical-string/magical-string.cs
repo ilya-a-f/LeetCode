@@ -13,11 +13,11 @@ public class Solution
 
         for (int reader = 2, writer = 3; writer < n; reader++)
         {
+            byte digit = (byte)(reader % 2 + 1);
             byte count = s[reader];
 
             for (; count > 0 && writer < n; count--, writer++)
             {
-                byte digit = (byte)(reader % 2 + 1);
                 result += 2 - digit;
                 s[writer] = digit;
             }
