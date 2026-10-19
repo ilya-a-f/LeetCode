@@ -13,14 +13,11 @@ public class Solution
 
         for (int reader = 2, writer = 3; writer < n; reader++)
         {
-            byte digit = (byte)(reader % 2 + 1);
-            byte count = s[reader];
-
-            for (; count > 0 && writer < n; count--, writer++)
-            {
-                result += 2 - digit;
-                s[writer] = digit;
-            }
+            var count = Math.Min(s[reader], n - writer);
+            var digit = (byte)(reader % 2 + 1);
+            s.Slice(writer, count).Fill(digit);
+            result += count * (2 - digit);
+            writer += count;
         }
 
         return result;
