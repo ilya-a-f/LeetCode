@@ -10,11 +10,11 @@ public class Solution
 
         while (!span1.IsEmpty && !span2.IsEmpty)
         {
-            var start = Math.Max(span1.Start, span2.Start);
-            var end = Math.Min(span1.End, span2.End);
+            var maxStart = Math.Max(span1.Start, span2.Start);
+            var minEnd = Math.Min(span1.End, span2.End);
 
-            if (start + duration <= end)
-                return new int[] { start, start + duration };
+            if (maxStart + duration <= minEnd)
+                return [maxStart, maxStart + duration];
 
             if (span1.End < span2.End)
                 span1 = span1.Slice(1);
@@ -22,7 +22,7 @@ public class Solution
                 span2 = span2.Slice(1);
         }
 
-        return Array.Empty<int>();
+        return [];
     }
 }
 
