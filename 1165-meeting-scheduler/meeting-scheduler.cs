@@ -14,7 +14,7 @@ public class Solution
             var end = Math.Min(span1.End, span2.End);
 
             if (start + duration <= end)
-                return [start, start + duration];
+                return new int[] { start, start + duration };
 
             if (span1.End < span2.End)
                 span1 = span1.Slice(1);
@@ -22,7 +22,7 @@ public class Solution
                 span2 = span2.Slice(1);
         }
 
-        return [];
+        return new int[] { };
     }
 }
 
