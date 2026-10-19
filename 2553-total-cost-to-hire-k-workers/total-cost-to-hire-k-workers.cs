@@ -25,10 +25,10 @@ public class Solution
         {
             var index = pool.Dequeue();
 
-            if (left <= right && index >= right)
+            if (left <= right && index > right)
                 pool.Enqueue(right, right--);
 
-            if (left <= right && index <= left)
+            if (left <= right && index < left)
                 pool.Enqueue(left, left++);
 
             result += costs[index];
