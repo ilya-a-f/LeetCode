@@ -7,8 +7,8 @@ public class Solution
         var result = 0L;
 
         var comparer = Comparer<int>.Create((a, b) =>
-            costs[a] != costs[b] ?
-            costs[a] -  costs[b] : a - b);
+            costs[a] - costs[b] == 0 ? a - b :
+            costs[a] - costs[b]);
 
         var pool = new PriorityQueue<int, int>(comparer);
 
