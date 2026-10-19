@@ -8,14 +8,17 @@ public class Solution
 
         for (int read = 2, write = 3; write < n; read++)
         {
-            var isOne = int.IsEvenInteger(read);
             var count = s[read] ? 1 : 2;
+            var take = Math.Min(n - write, count);
 
-            while (write < n && count --> 0)
+            if (int.IsEvenInteger(read))
             {
-                result += isOne ? 1 : 0;
-                s[write++] = isOne;
+                result += take;
+                if (take --> 0) s[write++] = true;
+                if (take --> 0) s[write++] = true;
             }
+            else
+                write += take;
         }
 
         return result;
