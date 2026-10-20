@@ -49,7 +49,7 @@ public class Solution
         {
             var prev = nums[end - 1];
             var step = nums[start] < prev ? 1 : 0;
-            step += prefixDec[end] - prefixDec[start];
+            step += prefixDec[end] - prefixDec[start + 1];
 
             if (step > 1)
                 return false;
