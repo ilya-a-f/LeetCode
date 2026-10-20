@@ -53,6 +53,8 @@ public class Solution
             var prev = nums[end - 1];
             var step = nums[start] < prev ? 1 : 0;
             step += prefixDec[end] - prefixDec[start];
+            if (step > 1)
+                return false;
 
             for (var i = start; i < end && step <= 1; i++)
             {
@@ -60,7 +62,7 @@ public class Solution
                     return false;
             }
 
-            return step <= 1;
+            return true;
         }
     }
 }
