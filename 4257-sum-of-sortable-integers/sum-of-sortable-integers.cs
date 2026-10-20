@@ -23,10 +23,16 @@ public class Solution
             prefixMin[j] = Math.Min(prefixMin[j + 1], nums[j]);
         }
 
-        for (var len = 1; len <= nums.Length; len++)
+        for (var len = 1; len * len <= n; len++)
         {
-            if (n % len == 0 && CheckLen(len))
+            if (n % len != 0)
+                continue;
+
+            if (CheckLen(len))
                 result += len;
+
+            if (n / len != len && CheckLen(n / len))
+                result += n / len;
         }
 
         return result;
