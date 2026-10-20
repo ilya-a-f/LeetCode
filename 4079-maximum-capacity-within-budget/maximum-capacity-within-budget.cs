@@ -4,27 +4,24 @@ public class Solution
     {
         Array.Sort(costs, capacity);
 
+        var n = costs.Length;
+        var right = n - 1;
         var left = 0;
-        var right = costs.Length - 1;
 
         var result = 0;
-        var maxCapacities = new int[costs.Length, 2];
-        var m0 = 0;
+        var maxCap1 = new int[n];
+        var maxCap2 = new int[n];
         var m1 = 0;
+        var m2 = 0;
 
         for (var i = 0; i < costs.Length; i++)
         {
             if (costs[i] < budget)
                 result = Math.Max(capacity[i], result);
         
-            m0 = maxCapacities[i, 0] = Math.Max(m0, Math.Min(m1, capacity[i]));
-            m1 = maxCapacities[i, 1] = Math.Max(m1, capacity[i]);
+            m2 = maxCap2[i] = Math.Max(m2, Math.Min(m1, capacity[i]));
+            m1 = maxCap1[i] = Math.Max(m1, capacity[i]);
         }
-
-        // for (var i = 0; i < costs.Length; i++)
-        // {
-        //     Console.WriteLine($"i={i} cost={costs[i]} cap={capacity[i]} 0={maxCapacities[i, 0]} 1={maxCapacities[i, 1]}");
-        // }
 
         while (left < right)
         {
@@ -34,16 +31,9 @@ public class Solution
             }
             else
             {
-                if (costs[left] + costs[right] < budget)
-                {
-                    var mR = maxCapacities[right, 1];
-                    var mL = maxCapacities[left, 1];
-                    if (mL == mR)
-                        mL = Math.Min(mL, maxCapacities[right, 0]);
-
-                    result = Math.Max(mL + mR, result);
-                }
-
+                var maxCapR = maxCap1[right];
+                var maxCapL = Math.Min(maxCap1[left], maxCap2[right]);
+                result = Math.Max(maxCapL + maxCapR, result);
                 left += 1;
             }
         }
