@@ -21,18 +21,7 @@ public class Solution
             prefixDec[i + 1] = prefixDec[i] + (nums[i] < prev ? 1 : 0);
             prefixMax[i + 1] = Math.Max(prefixMax[i], nums[i]);
             prefixMin[j] = Math.Min(prefixMin[j + 1], nums[j]);
-
-
-
-            // var j = (i - 1 + span.Length) % span.Length;
-            // if (span[i] < span[j])
-            //     step += 1;
-
         }
-
-        Console.WriteLine(string.Join(",", prefixDec));
-        Console.WriteLine(string.Join(",", prefixMax));
-        Console.WriteLine(string.Join(",", prefixMin));
 
         for (var len = 1; len <= nums.Length; len++)
         {
@@ -64,15 +53,9 @@ public class Solution
 
             if (step > 1)
                 return false;
-            
+
             if (prefixMin[start] < prefixMax[start])
                 return false;
-
-            // for (var i = start; i < end && step <= 1; i++)
-            // {
-            //     if (nums[i] < prefixMax[start])
-            //         return false;
-            // }
 
             return true;
         }
