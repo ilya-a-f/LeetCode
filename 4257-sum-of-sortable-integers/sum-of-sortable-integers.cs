@@ -14,21 +14,22 @@ public class Solution
 
         for (int i = 0, j = n - 1; i < n; i++, j--)
         {
-            prefixMax[i + 1] = Math.Max(prefixMax[i], nums[i]);
             suffixMin[j] = Math.Min(suffixMin[j + 1], nums[j]);
+            prefixMax[i + 1] = Math.Max(prefixMax[i], nums[i]);
 
-            var dec = i > 0 && nums[i - 1] > nums[i] ? 1 : 0;
+            var dec = (i > 0 && nums[i - 1] > nums[i]) ? 1 : 0;
             prefixDec[i + 1] = prefixDec[i] + dec;
         }
 
         for (var k = 1; k * k <= n; k++)
         {
-            if (n % k == 0)
-            {
-                var kk = n / k;
-                result += IsSortable(k) ? k : 0;
-                result += kk != k && IsSortable(kk) ? kk : 0;
-            }
+            var (div, rem) = int.DivRem(n, k);
+
+            if (rem == 0 && IsSortable(k))
+                result += k;
+
+            if (rem == 0 && k != div && IsSortable(div))
+                result += div;
         }
 
         return result;
@@ -38,9 +39,11 @@ public class Solution
             for (var i = 0; i < nums.Length; i += k)
             {
                 var decs = prefixDec[i + k] - prefixDec[i + 1];
-                decs += nums[i] < nums[i + k - 1] ? 1 : 0;
 
-                if (prefixMax[i] > suffixMin[i] || decs > 1)
+                if (nums[i] < nums[i + k - 1])
+                    decs += 1;
+
+                if (decs > 1 || prefixMax[i] > suffixMin[i])
                     return false;
             }
 
