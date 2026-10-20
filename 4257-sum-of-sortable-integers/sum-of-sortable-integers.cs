@@ -47,10 +47,9 @@ public class Solution
 
         bool CheckSpan(int start, int end)
         {
-            var prev = nums[end - 1];
-            var step = nums[start] < prev ? 1 : 0;
-            step += prefixDec[end] - prefixDec[start + 1];
-            return step <= 1 && prefixMin[start] >= prefixMax[start];
+            var steps = prefixDec[end] - prefixDec[start + 1];
+            steps += nums[start] < nums[end - 1] ? 1 : 0;
+            return steps <= 1 && prefixMin[start] >= prefixMax[start];
         }
     }
 }
