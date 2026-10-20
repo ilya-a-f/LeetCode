@@ -16,8 +16,8 @@ public class Solution
             suffixMin[j] = Math.Min(suffixMin[j + 1], nums[j]);
             prefixMax[i] = Math.Max(prefixMax[i - 1], nums[i]);
 
-            var dec = nums[i - 1] > nums[i] ? 1 : 0;
-            prefixDec[i] = prefixDec[i - 1] + dec;
+            var decrease = nums[i] < nums[i - 1] ? 1 : 0;
+            prefixDec[i] = prefixDec[i - 1] + decrease;
         }
 
         for (var k = 1; k * k <= n; k++)
