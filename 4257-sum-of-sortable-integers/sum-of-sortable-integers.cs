@@ -6,50 +6,41 @@ public class Solution
         var n = nums.Length;
         var prefixDec = new int[n + 1];
         var prefixMax = new int[n + 1];
-        var prefixMin = new int[n + 1];
+        var suffixMin = new int[n + 1];
 
-        prefixDec[0] = 0;
+        suffixMin[^1] = int.MaxValue;
         prefixMax[0] = int.MinValue;
-        prefixMin[^1] = int.MaxValue;
+        prefixDec[0] = 0;
 
-        for (var i = 0; i < n; i++)
+        for (int i = 0, j = n - 1; i < n; i++, j--)
         {
-
-            var prev = i != 0 ? nums[i - 1] : 0;
-            var j = n - i - 1;
-
-            prefixDec[i + 1] = prefixDec[i] + (nums[i] < prev ? 1 : 0);
             prefixMax[i + 1] = Math.Max(prefixMax[i], nums[i]);
-            prefixMin[j] = Math.Min(prefixMin[j + 1], nums[j]);
+            suffixMin[j] = Math.Min(suffixMin[j + 1], nums[j]);
+
+            var dec = i > 0 && nums[i - 1] > nums[i] ? 1 : 0;
+            prefixDec[i + 1] = prefixDec[i] + dec;
         }
 
         for (var k = 1; k * k <= n; k++)
         {
-            var kk = n / k;
-            result += IsSortable(k) ? k : 0;
-            result += kk != k && IsSortable(kk) ? kk : 0;
+            if (n % k == 0)
+            {
+                var kk = n / k;
+                result += IsSortable(k) ? k : 0;
+                result += kk != k && IsSortable(kk) ? kk : 0;
+            }
         }
 
         return result;
 
         bool IsSortable(int k)
         {
-            var (div, rem) = int.DivRem(n, k);
-            if (rem != 0)
-                return false;
-
-            for (var i = 0; i < div; i++)
+            for (var i = 0; i < nums.Length; i += k)
             {
-                var start = i * k;
-                var end = (i + 1) * k;
+                var decs = prefixDec[i + k] - prefixDec[i + 1];
+                decs += nums[i] < nums[i + k - 1] ? 1 : 0;
 
-                if (prefixMin[start] < prefixMax[start])
-                    return false;
-
-                var steps = prefixDec[end] - prefixDec[start + 1];
-                steps += nums[start] < nums[end - 1] ? 1 : 0;
-
-                if (steps > 1)
+                if (prefixMax[i] > suffixMin[i] || decs > 1)
                     return false;
             }
 
