@@ -10,6 +10,7 @@ public class Solution
         var maxCapS = new int[n]; // second best in prefix
         maxCapF[0] = capacity[0];
 
+        // select one machine
         for (var i = 0; i < costs.Length; i++)
         {
             if (costs[i] < budget)
@@ -23,6 +24,7 @@ public class Solution
             }
         }
 
+        // select two machines
         for (int left = 0, right = n - 1; left < right;)
         {
             if (costs[left] + costs[right] < budget)
