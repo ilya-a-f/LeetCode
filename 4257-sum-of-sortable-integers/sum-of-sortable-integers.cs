@@ -50,14 +50,7 @@ public class Solution
             var prev = nums[end - 1];
             var step = nums[start] < prev ? 1 : 0;
             step += prefixDec[end] - prefixDec[start + 1];
-
-            if (step > 1)
-                return false;
-
-            if (prefixMin[start] < prefixMax[start])
-                return false;
-
-            return true;
+            return step <= 1 && prefixMin[start] >= prefixMax[start];
         }
     }
 }
