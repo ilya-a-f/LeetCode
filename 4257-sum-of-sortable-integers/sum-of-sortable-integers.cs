@@ -38,18 +38,17 @@ public class Solution
                 var start = i * len;
                 var end = (i + 1) * len;
 
-                if (!CheckSpan(start, end))
+                if (prefixMin[start] < prefixMax[start])
+                    return false;
+
+                var steps = prefixDec[end] - prefixDec[start + 1];
+                steps += nums[start] < nums[end - 1] ? 1 : 0;
+
+                if (steps > 1)
                     return false;
             }
 
             return true;
-        }
-
-        bool CheckSpan(int start, int end)
-        {
-            var steps = prefixDec[end] - prefixDec[start + 1];
-            steps += nums[start] < nums[end - 1] ? 1 : 0;
-            return steps <= 1 && prefixMin[start] >= prefixMax[start];
         }
     }
 }
