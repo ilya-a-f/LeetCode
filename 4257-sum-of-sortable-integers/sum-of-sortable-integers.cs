@@ -4,20 +4,20 @@ public class Solution
     {
         var result = 0;
         var n = nums.Length;
-        var prefixDec = new int[n + 1];
-        var prefixMax = new int[n + 1];
-        var suffixMin = new int[n + 1];
+        var prefixDec = new int[n];
+        var prefixMax = new int[n];
+        var suffixMin = new int[n];
 
-        suffixMin[n] = int.MaxValue;
-        prefixMax[0] = int.MinValue;
+        suffixMin[^1] = nums[^1];
+        prefixMax[0]  = nums[0];
 
-        for (int i = 0, j = n - 1; i < n; i++, j--)
+        for (int i = 1, j = n - 2; i < n; i++, j--)
         {
             suffixMin[j] = Math.Min(suffixMin[j + 1], nums[j]);
-            prefixMax[i + 1] = Math.Max(prefixMax[i], nums[i]);
+            prefixMax[i] = Math.Max(prefixMax[i - 1], nums[i]);
 
-            var dec = i > 0 && nums[i - 1] > nums[i] ? 1 : 0;
-            prefixDec[i + 1] = prefixDec[i] + dec;
+            var dec = nums[i - 1] > nums[i] ? 1 : 0;
+            prefixDec[i] = prefixDec[i - 1] + dec;
         }
 
         for (var k = 1; k * k <= n; k++)
@@ -37,12 +37,12 @@ public class Solution
         {
             for (var i = 0; i < nums.Length; i += k)
             {
-                var decs = prefixDec[i + k] - prefixDec[i + 1];
+                var decs = prefixDec[i + k - 1] - prefixDec[i];
 
                 if (nums[i] < nums[i + k - 1])
                     decs += 1;
 
-                if (decs > 1 || prefixMax[i] > suffixMin[i])
+                if (decs > 1 || i > 0 && prefixMax[i - 1] > suffixMin[i])
                     return false;
             }
 
