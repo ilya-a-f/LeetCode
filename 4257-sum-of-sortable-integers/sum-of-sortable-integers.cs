@@ -41,21 +41,21 @@ public class Solution
                 var start = i * len;
                 var end = (i + 1) * len;
 
-                if (!CheckSpan(start, end, prefixMax[start]))
+                if (!CheckSpan(start, end))
                     return false;
             }
 
             return true;
         }
 
-        bool CheckSpan(int start, int end, int max)
+        bool CheckSpan(int start, int end)
         {
             var step = 0;
             var prev = nums[end - 1];
 
             for (var i = start; i < end && step <= 1; i++)
             {
-                if (nums[i] < max)
+                if (nums[i] < prefixMax[start])
                     return false;
 
                 if (nums[i] < prev)
