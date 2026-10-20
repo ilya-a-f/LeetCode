@@ -8,9 +8,8 @@ public class Solution
         var prefixMax = new int[n + 1];
         var suffixMin = new int[n + 1];
 
-        suffixMin[^1] = int.MaxValue;
-        prefixMax[0]  = int.MinValue;
-        prefixDec[0]  = 0;
+        suffixMin[n] = int.MaxValue;
+        prefixMax[0] = int.MinValue;
 
         for (int i = 0, j = n - 1; i < n; i++, j--)
         {
@@ -38,7 +37,7 @@ public class Solution
         {
             for (var i = 0; i < nums.Length; i += k)
             {
-                var decs = prefixDec[i + k] - prefixDec[i + 1];
+                var decs = prefixDec[i + k] - prefixDec[i];
 
                 if (nums[i] < nums[i + k - 1])
                     decs += 1;
