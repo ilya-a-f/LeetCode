@@ -6,8 +6,8 @@ public class Solution
         var n = costs.Length;
         Array.Sort(costs, capacity);
 
-        var maxCapF = new int[n];
-        var maxCapS = new int[n];
+        var maxCapF = new int[n]; // first best
+        var maxCapS = new int[n]; // second best
         maxCapF[0] = capacity[0];
 
         for (var i = 0; i < costs.Length; i++)
@@ -28,15 +28,15 @@ public class Solution
 
         while (left < right)
         {
-            if (costs[left] + costs[right] >= budget)
-            {
-                right -= 1;
-            }
-            else
+            if (costs[left] + costs[right] < budget)
             {
                 var maxCapLeft = Math.Min(maxCapF[left], maxCapS[right]);
                 result = Math.Max(result, maxCapLeft + maxCapF[right]);
                 left += 1;
+            }
+            else
+            {
+                right -= 1;
             }
         }
 
