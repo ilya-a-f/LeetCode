@@ -4,7 +4,7 @@ public class Solution
     {
         var n = word1.Length + word2.Length;
 
-        return String.Create(n, (word1, word2), (result, words) =>
+        return String.Create(n, (word1, word2), static (result, words) =>
         {
             var span1 = words.Item1.AsSpan();
             var span2 = words.Item2.AsSpan();
