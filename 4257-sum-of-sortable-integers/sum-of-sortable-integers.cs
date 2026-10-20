@@ -23,26 +23,25 @@ public class Solution
             prefixMin[j] = Math.Min(prefixMin[j + 1], nums[j]);
         }
 
-        for (var len = 1; len * len <= n; len++)
+        for (var k = 1; k * k <= n; k++)
         {
-            if (n % len != 0)
-                continue;
-
-            if (CheckLen(len))
-                result += len;
-
-            if (n / len != len && CheckLen(n / len))
-                result += n / len;
+            var kk = n / k;
+            result += IsSortable(k) ? k : 0;
+            result += kk != k && IsSortable(kk) ? kk : 0;
         }
 
         return result;
 
-        bool CheckLen(int len)
+        bool IsSortable(int k)
         {
-            for (var i = 0; i < n / len; i++)
+            var (div, rem) = int.DivRem(n, k);
+            if (rem != 0)
+                return false;
+
+            for (var i = 0; i < div; i++)
             {
-                var start = i * len;
-                var end = (i + 1) * len;
+                var start = i * k;
+                var end = (i + 1) * k;
 
                 if (prefixMin[start] < prefixMax[start])
                     return false;
