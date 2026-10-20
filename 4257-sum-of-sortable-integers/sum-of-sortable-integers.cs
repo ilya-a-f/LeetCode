@@ -50,18 +50,14 @@ public class Solution
 
         bool CheckSpan(int start, int end)
         {
-            var step = 0;
             var prev = nums[end - 1];
+            var step = nums[start] < prev ? 1 : 0;
+            step += prefixDec[end] - prefixDec[start];
 
             for (var i = start; i < end && step <= 1; i++)
             {
                 if (nums[i] < prefixMax[start])
                     return false;
-
-                if (nums[i] < prev)
-                    step += 1;
-
-                prev = nums[i];
             }
 
             return step <= 1;
