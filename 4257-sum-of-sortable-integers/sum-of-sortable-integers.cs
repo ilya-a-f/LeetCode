@@ -40,28 +40,28 @@ public class Solution
             {
                 var start = i * len;
                 var end = (i + 1) * len;
-                var span = nums.AsSpan(start..end);
 
-                if (!CheckSpan(span, prefixMax[start]))
+                if (!CheckSpan(start, end, prefixMax[start]))
                     return false;
             }
 
             return true;
         }
 
-        bool CheckSpan(Span<int> span, int max)
+        bool CheckSpan(int start, int end, int max)
         {
             var step = 0;
+            var prev = nums[end - 1];
 
-            for (var i = 0; i < span.Length && step <= 1; i++)
+            for (var i = start; i < end && step <= 1; i++)
             {
-                if (span[i] < max)
+                if (nums[i] < max)
                     return false;
-                
-                var j = (i - 1 + span.Length) % span.Length;
 
-                if (span[i] < span[j])
+                if (nums[i] < prev)
                     step += 1;
+
+                prev = nums[i];
             }
 
             return step <= 1;
