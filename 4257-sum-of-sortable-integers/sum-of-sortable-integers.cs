@@ -9,8 +9,8 @@ public class Solution
         var suffixMin = new int[n + 1];
 
         suffixMin[^1] = int.MaxValue;
-        prefixMax[0] = int.MinValue;
-        prefixDec[0] = 0;
+        prefixMax[0]  = int.MinValue;
+        prefixDec[0]  = 0;
 
         for (int i = 0, j = n - 1; i < n; i++, j--)
         {
