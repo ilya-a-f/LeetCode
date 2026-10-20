@@ -12,7 +12,7 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            var prev = i != 0 ? nums[i - 1] : int.MinValue;
+            var prev = i != 0 ? nums[i - 1] : 0;
 
             prefixDec[i + 1] = prefixDec[i] + (nums[i] < prev ? 1 : 0);
             prefixMax[i + 1] = Math.Max(prefixMax[i], nums[i]);
@@ -53,6 +53,7 @@ public class Solution
             var prev = nums[end - 1];
             var step = nums[start] < prev ? 1 : 0;
             step += prefixDec[end] - prefixDec[start];
+
             if (step > 1)
                 return false;
 
