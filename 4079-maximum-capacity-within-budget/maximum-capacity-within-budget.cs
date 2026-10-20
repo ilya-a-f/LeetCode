@@ -18,14 +18,14 @@ public class Solution
                 result = Math.Max(result, capacity[i]);
         }
 
-        for (int left = 0, right = n - 1; left < n; left++)
+        for (int i = 0, j = n - 1; i < n; i++)
         {
-            while (right >= 0 && costs[left] + costs[right] >= budget)
-                right -= 1;
+            while (j >= 0 && costs[i] + costs[j] >= budget)
+                j -= 1;
 
-            var j = Math.Min(right, left - 1);
-            var maxCapacity = j >= 0 ? prefix[j] : int.MinValue;
-            result = Math.Max(result, capacity[left] + maxCapacity);
+            var k = Math.Min(j, i - 1);
+            var maxCapacity = k >= 0 ? prefix[k] : int.MinValue;
+            result = Math.Max(result, capacity[i] + maxCapacity);
         }
 
         return result;
