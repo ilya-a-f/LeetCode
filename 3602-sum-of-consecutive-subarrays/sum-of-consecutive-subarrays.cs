@@ -11,27 +11,21 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             if (i == 0 || nums[i] - nums[i - 1] != +1)
-            {
-                lenInc = 0;
-                sumInc = 0;
-            }
+                (sumInc, lenInc) = (0, 0);
 
             if (i == 0 || nums[i] - nums[i - 1] != -1)
-            {
-                lenDec = 0;
-                sumDec = 0;
-            }
+                (sumDec, lenDec) = (0, 0);
 
-            sumInc += ++lenInc * nums[i];
+            sumInc += nums[i] * (lenInc += 1);
             sumInc %= Modulo;
 
-            sumDec += ++lenDec * nums[i];
+            result += (int)sumInc;
+            result %= Modulo;
+
+            sumDec += nums[i] * (lenDec += 1);
             sumDec %= Modulo;
 
             result += (int)sumDec;
-            result %= Modulo;
-
-            result += (int)sumInc;
             result %= Modulo;
 
             result -= nums[i];
