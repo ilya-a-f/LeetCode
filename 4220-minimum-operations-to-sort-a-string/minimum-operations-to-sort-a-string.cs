@@ -17,8 +17,6 @@ public class Solution
             strIsSorted &= s[i - 1] <= s[i];
             minCount += min == s[i] ? 1 : 0;
             maxCount += max == s[i] ? 1 : 0;
-            max = (char)Math.Max(s[i], max);
-            min = (char)Math.Min(s[i], min);
         }
 
         if (strIsSorted)
