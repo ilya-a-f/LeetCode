@@ -1,40 +1,43 @@
 public class Solution
 {
+    const int Modulo = 1_000_000_007;
+
     public int GetSum(int[] nums)
     {
-        var result = 0L;
+        var result = 0;
         var (sumInc, lenInc) = (0L, 0L);
         var (sumDec, lenDec) = (0L, 0L);
 
         for (var i = 0; i < nums.Length; i++)
         {
-            if (i == 0 || nums[i] - nums[i - 1] == +1)
-                lenInc += 1;
-            else
+            if (i == 0 || nums[i] - nums[i - 1] != +1)
             {
-                lenInc = 1;
+                lenInc = 0;
                 sumInc = 0;
             }
 
-            if (i == 0 || nums[i] - nums[i - 1] == -1)
-                lenDec += 1;
-            else
+            if (i == 0 || nums[i] - nums[i - 1] != -1)
             {
-                lenDec = 1;
+                lenDec = 0;
                 sumDec = 0;
-            }                
+            }
 
-            var addInc = (lenInc * nums[i]) % 1_000_000_007;
-            sumInc = (sumInc + addInc) % 1_000_000_007;
-            result = (result + sumInc) % 1_000_000_007;
+            sumInc += ++lenInc * nums[i];
+            sumInc %= Modulo;
 
-            var addDec = (lenDec * nums[i]) % 1_000_000_007;
-            sumDec = (sumDec + addDec) % 1_000_000_007;
-            result = (result + sumDec) % 1_000_000_007;
+            sumDec += ++lenDec * nums[i];
+            sumDec %= Modulo;
 
-            result = (result - nums[i]) % 1_000_000_007;
+            result += (int)sumDec;
+            result %= Modulo;
+
+            result += (int)sumInc;
+            result %= Modulo;
+
+            result -= nums[i];
+            result %= Modulo;
         }
 
-        return (int)result;
+        return result;
     }
 }
