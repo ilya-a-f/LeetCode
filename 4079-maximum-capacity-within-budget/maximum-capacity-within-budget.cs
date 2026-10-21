@@ -10,8 +10,8 @@ public class Solution
         // adding two virtual machines for
         // pairing them with current machine
         // to take into account edge cases:
-        // "unaffordable machine" - int.MinValue
-        // "select single machine" - 0
+        // MinValue - "unaffordable machine"
+        // 0 - "select single machine"
 
         costs    = [int.MinValue, 0, ..costs];
         maximum  = [int.MinValue, 0, ..maximum];
