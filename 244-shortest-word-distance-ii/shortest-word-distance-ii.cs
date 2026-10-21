@@ -1,5 +1,3 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class WordDistance
 {
     Dictionary<string, List<int>> dict = [];
@@ -10,20 +8,19 @@ public class WordDistance
         {
             if (!dict.TryGetValue(wordsDict[i], out var indices))
                 dict[wordsDict[i]] = indices = new();
-            
+
             indices.Add(i);
         }
     }
 
     public int Shortest(string word1, string word2)
     {
-        var minDistance = int.MaxValue;
+        int i1 = 0, i2 = 0; 
         var indices1 = dict[word1];
         var indices2 = dict[word2];
-        var n1 = indices1.Count;
-        var n2 = indices2.Count;
+        var minDistance = int.MaxValue;
 
-        for (int i1 = 0, i2 = 0; i1 < n1 && i2 < n2;)
+        while (i1 < indices1.Count && i2 < indices2.Count)
         {
             var distance = Math.Abs(indices1[i1] - indices2[i2]);
             minDistance = Math.Min(distance, minDistance);
