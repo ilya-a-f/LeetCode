@@ -19,14 +19,14 @@ public class Solution
 
         for (int i = 2; i < costs.Length; i++)
         {
-            var j = LowerBound(costs, i, budget - costs[i]) - 1;
+            var j = BinarySearch(costs, i, budget - costs[i]) - 1;
             result = Math.Max(result, capacity[i] + maximum[j]);
             maximum[i] = Math.Max(capacity[i], maximum[i - 1]);
         }
 
         return result;
 
-        static int LowerBound(int[] arr, int right, int target)
+        static int BinarySearch(int[] arr, int right, int target)
         {
             var left = 0;
 
