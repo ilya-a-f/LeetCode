@@ -2,19 +2,19 @@ public class Solution
 {
     public IList<int> TargetIndices(int[] nums, int target)
     {
-        var lt = 0;
-        var eq = 0;
+        var countLT = 0;
+        var countEQ = 0;
 
         foreach (var num in nums)
         {
-            lt += num <  target ? 1 : 0;
-            eq += num == target ? 1 : 0;
+            countLT += num <  target ? 1 : 0;
+            countEQ += num == target ? 1 : 0;
         }
 
-        var result = new int[eq];
+        var result = new int[countEQ];
 
         for (var i = 0; i < result.Length; i++)
-            result[i] = lt + i;
+            result[i] = countLT + i;
 
         return result;
     }
