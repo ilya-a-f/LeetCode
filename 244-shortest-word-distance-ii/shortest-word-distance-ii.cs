@@ -15,7 +15,7 @@ public class WordDistance
 
     public int Shortest(string word1, string word2)
     {
-        int i1 = 0, i2 = 0; 
+        int i1 = 0, i2 = 0;
         var indices1 = dict[word1];
         var indices2 = dict[word2];
         var minDistance = int.MaxValue;
