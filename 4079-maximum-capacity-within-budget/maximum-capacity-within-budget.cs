@@ -7,8 +7,11 @@ public class Solution
         var prefix = new int[n];
         Array.Sort(costs, capacity);
 
-        // sentinel values for "single machine" (0) and
-        // "unaffordable machine" (int.MinValue) cases
+        // adding two virtual machines for
+        // pairing them with current machine
+        // to take into account edge cases:
+        // "unaffordable machine" - int.MinValue
+        // "select single machine" - 0
 
         costs    = [int.MinValue, 0, ..costs];
         prefix   = [int.MinValue, 0, ..prefix];
