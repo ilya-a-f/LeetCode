@@ -7,13 +7,13 @@ public class Solution
         costs = [0, ..costs];
         capacity = [0, ..capacity];
         Array.Sort(costs, capacity);
-        var prefix = new List<int>();
+        var prefix = new List<int>() { 0 };
 
         for (int i = 0; i <= n; i++)
         {
             var j = LowerBound(costs, i, budget - costs[i]);
             if (j > 0)
-                result = Math.Max(result, capacity[i] + prefix[j - 1]);
+                result = Math.Max(result, capacity[i] + prefix[j]);
 
             var prev = prefix.ElementAtOrDefault(^1);
             prefix.Add(Math.Max(capacity[i], prev));
