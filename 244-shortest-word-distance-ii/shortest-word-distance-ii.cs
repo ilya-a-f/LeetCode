@@ -18,26 +18,20 @@ public class WordDistance
     public int Shortest(string word1, string word2)
     {
         var minDistance = int.MaxValue;
-        var indices1 = AsSpan(dict[word1]);
-        var indices2 = AsSpan(dict[word2]);
+        var span1 = AsSpan(dict[word1]);
+        var span2 = AsSpan(dict[word2]);
 
-        while (!indices1.IsEmpty && !indices2.IsEmpty)
+        while (!span1.IsEmpty && !span2.IsEmpty)
         {
-            var distance = Math.Abs(indices1[0] - indices2[0]);
+            var distance = Math.Abs(span1[0] - span2[0]);
             minDistance = Math.Min(distance, minDistance);
 
-            if (indices1[0] < indices2[0])
-                indices1 = indices1[1..];
+            if (span1[0] < span2[0])
+                span1 = span1[1..];
             else
-                indices2 = indices2[1..];
+                span2 = span2[1..];
         }
 
         return minDistance;
     }
 }
-
-/**
- * Your WordDistance object will be instantiated and called as such:
- * WordDistance obj = new WordDistance(wordsDict);
- * int param_1 = obj.Shortest(word1,word2);
- */
