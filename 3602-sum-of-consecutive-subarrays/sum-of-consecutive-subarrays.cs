@@ -4,7 +4,7 @@ public class Solution
 
     public int GetSum(int[] nums)
     {
-        var result = 0;
+        var result = 0L;
         var (sumInc, lenInc) = (0L, 0L);
         var (sumDec, lenDec) = (0L, 0L);
 
@@ -16,26 +16,19 @@ public class Solution
             if (i == 0 || nums[i] - nums[i - 1] != -1)
                 (sumDec, lenDec) = (0, 0);
 
-            // add cumulative sum of increasing subarrays
-            sumInc += nums[i] * ++lenInc;
-            sumInc %= Modulo;
+            // cumulative sum of increasing subarrays
+            sumInc = (sumInc + nums[i] * ++lenInc) % Modulo;
 
-            result += (int)sumInc;
-            result %= Modulo;
+            // cumulative sum of decreasing subarrays
+            sumDec = (sumDec + nums[i] * ++lenDec) % Modulo;
 
-            // add cumulative sum of decreasing subarrays
-            sumDec += nums[i] * ++lenDec;
-            sumDec %= Modulo;
+            // summation without double counting of 1-length arrs
+            result = (result + sumInc + sumDec - nums[i]) % Modulo;
 
-            result += (int)sumDec;
-            result %= Modulo;
-
-            // fix doulbe counting of 1-length arrays
-            result -= nums[i];
-            result += Modulo;
-            result %= Modulo;
+            // fix possible negative result
+            result += result < 0 ? Modulo : 0;
         }
 
-        return result;
+        return (int)result;
     }
 }
