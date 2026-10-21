@@ -8,13 +8,14 @@ public class Solution
 
         for (var i = 1; i < s.Length; i++)
         {
+            strIsSorted &= s[i - 1] <= s[i];
+
             if (s[i] < min)
                 (min, minCount) = (s[i], 0);
 
             if (s[i] > max)
                 (max, maxCount) = (s[i], 0);
 
-            strIsSorted &= s[i - 1] <= s[i];
             minCount += min == s[i] ? 1 : 0;
             maxCount += max == s[i] ? 1 : 0;
         }
