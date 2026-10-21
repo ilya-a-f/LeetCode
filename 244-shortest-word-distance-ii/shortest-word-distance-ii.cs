@@ -1,6 +1,6 @@
 public class WordDistance
 {
-    Dictionary<string, List<int>> dict = [];
+    Dictionary<string, List<int>> dict = new();
 
     public WordDistance(string[] wordsDict)
     {
