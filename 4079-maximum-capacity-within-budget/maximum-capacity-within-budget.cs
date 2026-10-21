@@ -26,7 +26,7 @@ public class Solution
 
         return result;
 
-        int LowerBound(int[] arr, int right, int target)
+        static int LowerBound(int[] arr, int right, int target)
         {
             var left = 0;
 
