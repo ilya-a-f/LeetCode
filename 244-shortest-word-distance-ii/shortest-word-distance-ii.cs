@@ -18,18 +18,20 @@ public class WordDistance
     public int Shortest(string word1, string word2)
     {
         var minDistance = int.MaxValue;
-        var span1 = AsSpan(dict[word1]);
-        var span2 = AsSpan(dict[word2]);
+        var indices1 = dict[word1];
+        var indices2 = dict[word2];
+        var n1 = indices1.Count;
+        var n2 = indices2.Count;
 
-        while (!span1.IsEmpty && !span2.IsEmpty)
+        for (int i1 = 0, i2 = 0; i1 < n1 && i2 < n2;)
         {
-            var distance = Math.Abs(span1[0] - span2[0]);
+            var distance = Math.Abs(indices1[i1] - indices2[i2]);
             minDistance = Math.Min(distance, minDistance);
 
-            if (span1[0] < span2[0])
-                span1 = span1[1..];
+            if (indices1[i1] < indices2[i2])
+                i1++;
             else
-                span2 = span2[1..];
+                i2++;
         }
 
         return minDistance;
