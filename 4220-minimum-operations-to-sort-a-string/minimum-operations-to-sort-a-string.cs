@@ -2,9 +2,9 @@ public class Solution
 {
     public int MinOperations(string s)
     {
+        var strIsSorted = true;
         var (min, minCount) = (s[0], 1);
         var (max, maxCount) = (s[0], 1);
-        var strIsSorted = true;
 
         for (var i = 1; i < s.Length; i++)
         {
@@ -14,9 +14,9 @@ public class Solution
             if (s[i] > max)
                 (max, maxCount) = (s[i], 0);
 
+            strIsSorted &= s[i - 1] <= s[i];
             minCount += min == s[i] ? 1 : 0;
             maxCount += max == s[i] ? 1 : 0;
-            strIsSorted &= s[i - 1] <= s[i];
             max = (char)Math.Max(s[i], max);
             min = (char)Math.Min(s[i], min);
         }
