@@ -4,11 +4,12 @@ public class Solution
     {
         var result = 0;
         var n = costs.Length;
-        costs = [int.MinValue, 0, ..costs];
-        capacity = [int.MinValue, 0, ..capacity];
-        var prefix = new int[n + 2];
-        prefix[0] = int.MinValue;
+        var prefix = new int[n];
         Array.Sort(costs, capacity);
+
+        costs    = [int.MinValue, 0, ..costs];
+        prefix   = [int.MinValue, 0, ..prefix];
+        capacity = [int.MinValue, 0, ..capacity];
 
         for (int i = 2; i < costs.Length; i++)
         {
