@@ -1,10 +1,10 @@
 public class Solution
 {
-    public int MinOperations(ReadOnlySpan<char> s)
+    public int MinOperations(string s)
     {
         var (min, minCount) = (s[0], 1);
         var (max, maxCount) = (s[0], 1);
-        var arrIsSorted = true;
+        var strIsSorted = true;
 
         for (var i = 1; i < s.Length; i++)
         {
@@ -16,12 +16,12 @@ public class Solution
 
             minCount += min == s[i] ? 1 : 0;
             maxCount += max == s[i] ? 1 : 0;
-            arrIsSorted &= s[i - 1] <= s[i];
+            strIsSorted &= s[i - 1] <= s[i];
             max = (char)Math.Max(s[i], max);
             min = (char)Math.Min(s[i], min);
         }
 
-        if (arrIsSorted)
+        if (strIsSorted)
             return 0;
 
         if (s.Length == 2)
@@ -30,7 +30,7 @@ public class Solution
         if (s[0] == min || max == s[^1])
             return 1;
 
-        if (s[0]  != max || maxCount > 1)
+        if (s[0] != max || maxCount > 1)
             return 2;
 
         if (s[^1] != min || minCount > 1)
