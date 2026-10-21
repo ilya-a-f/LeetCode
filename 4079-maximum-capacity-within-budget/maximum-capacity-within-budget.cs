@@ -4,30 +4,39 @@ public class Solution
     {
         var result = 0;
         var n = costs.Length;
-        var prefix = new int[n];
         Array.Sort(costs, capacity);
+        var prefix = new List<int>();
 
-        for (var i = 0; i < n; i++)
+        for (int i = 0; i < n; i++)
         {
-            prefix[i] = capacity[i];
-
-            if (i > 0 && prefix[i] < prefix[i - 1])
-                prefix[i] = prefix[i - 1];
-
             if (costs[i] < budget)
                 result = Math.Max(result, capacity[i]);
-        }
 
-        for (int i = 0, j = n - 1; i < n; i++)
-        {
-            while (j >= 0 && costs[i] + costs[j] >= budget)
-                j -= 1;
+            var j = LowerBound(costs, i, budget - costs[i]);
+            if (j > 0)
+                result = Math.Max(result, capacity[i] + prefix[j - 1]);
 
-            var k = Math.Min(j, i - 1);
-            var maxCapacity = k >= 0 ? prefix[k] : int.MinValue;
-            result = Math.Max(result, capacity[i] + maxCapacity);
+            var prev = prefix.ElementAtOrDefault(^1);
+            prefix.Add(Math.Max(capacity[i], prev));
         }
 
         return result;
+
+        int LowerBound(int[] arr, int right, int target)
+        {
+            var left = 0;
+
+            while (left < right)
+            {
+                var mid = left + (right - left) / 2;
+
+                if (arr[mid] >= target)
+                    right = mid;
+                else
+                    left = mid + 1;
+            }
+
+            return left;
+        }
     }
 }
