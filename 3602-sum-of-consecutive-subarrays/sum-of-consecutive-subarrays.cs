@@ -17,14 +17,14 @@ public class Solution
                 (sumDec, lenDec) = (0, 0);
 
             // increasing subarray
-            sumInc += nums[i] * (lenInc += 1);
+            sumInc += nums[i] * ++lenInc;
             sumInc %= Modulo;
 
             result += (int)sumInc;
             result %= Modulo;
 
             // decreasing subarray
-            sumDec += nums[i] * (lenDec += 1);
+            sumDec += nums[i] * ++lenDec;
             sumDec %= Modulo;
 
             result += (int)sumDec;
@@ -32,8 +32,6 @@ public class Solution
 
             // fix doulbe counting
             result -= nums[i];
-            result %= Modulo;
-
             result += Modulo;
             result %= Modulo;
         }
