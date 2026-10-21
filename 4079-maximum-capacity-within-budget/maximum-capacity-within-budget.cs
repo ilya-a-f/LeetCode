@@ -26,7 +26,7 @@ public class Solution
 
             while (left < right)
             {
-                var mid = left + (right - left) / 2;
+                var mid = (left + right) / 2;
 
                 if (arr[mid] < target)
                     left = mid + 1;
