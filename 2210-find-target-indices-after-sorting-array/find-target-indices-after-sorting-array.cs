@@ -11,6 +11,11 @@ public class Solution
             eq += num == target ? 1 : 0;
         }
 
-        return Enumerable.Range(lt, eq).ToList();
+        var result = new int[eq];
+
+        for (var i = 0; i < result.Length; i++)
+            result[i] = lt + i;
+
+        return result;
     }
 }
