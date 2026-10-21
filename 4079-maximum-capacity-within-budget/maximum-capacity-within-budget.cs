@@ -6,8 +6,9 @@ public class Solution
         var n = costs.Length;
         costs = [0, ..costs];
         capacity = [0, ..capacity];
+        var prefix = new int[n + 1];
         Array.Sort(costs, capacity);
-        var prefix = new List<int>() { 0 };
+        
 
         for (int i = 1; i <= n; i++)
         {
@@ -15,8 +16,7 @@ public class Solution
             if (j > 0)
                 result = Math.Max(result, capacity[i] + prefix[j - 1]);
 
-            var prev = prefix.ElementAtOrDefault(^1);
-            prefix.Add(Math.Max(capacity[i], prev));
+            prefix[i] = Math.Max(capacity[i], prefix[i - 1]);
         }
 
         return result;
