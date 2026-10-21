@@ -7,14 +7,17 @@ public class Solution
         var prefix = new int[n];
         Array.Sort(costs, capacity);
 
+        // sentinel values for "single machine" (0) and
+        // "unaffordable machine" (int.MinValue) cases
+
         costs    = [int.MinValue, 0, ..costs];
         prefix   = [int.MinValue, 0, ..prefix];
         capacity = [int.MinValue, 0, ..capacity];
 
         for (int i = 2; i < costs.Length; i++)
         {
-            var j = LowerBound(costs, i, budget - costs[i]);
-            result = Math.Max(result, capacity[i] + prefix[j - 1]);
+            var j = LowerBound(costs, i, budget - costs[i]) - 1;
+            result = Math.Max(result, capacity[i] + prefix[j]);
             prefix[i] = Math.Max(capacity[i], prefix[i - 1]);
         }
 
