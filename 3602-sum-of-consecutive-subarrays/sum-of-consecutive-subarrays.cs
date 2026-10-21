@@ -16,21 +16,21 @@ public class Solution
             if (i == 0 || nums[i] - nums[i - 1] != -1)
                 (sumDec, lenDec) = (0, 0);
 
-            // increasing subarray
+            // add cumulative sum of increasing subarrays
             sumInc += nums[i] * ++lenInc;
             sumInc %= Modulo;
 
             result += (int)sumInc;
             result %= Modulo;
 
-            // decreasing subarray
+            // add cumulative sum of decreasing subarrays
             sumDec += nums[i] * ++lenDec;
             sumDec %= Modulo;
 
             result += (int)sumDec;
             result %= Modulo;
 
-            // fix doulbe counting
+            // fix doulbe counting of 1-length arrays
             result -= nums[i];
             result += Modulo;
             result %= Modulo;
