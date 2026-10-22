@@ -11,9 +11,11 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            var curr = nums[i];
-            if (curr == 0) zero = i;
-            if (prev > (prev = curr)) desc += 1;
+            if (nums[i] == 0)
+                zero = i;
+
+            if (prev > (prev = nums[i]))
+                desc += 1;
         }
 
         if (desc == 1)
