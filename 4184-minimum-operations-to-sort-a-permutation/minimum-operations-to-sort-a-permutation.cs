@@ -5,19 +5,22 @@ public class Solution
         var n = nums.Length;
         if (n == 1) return 0;
 
-        var dec = 0;
+        var desc = 0;
+        var zero = -1;
         var prev = nums[^1];
-        var index = nums.IndexOf(0);
 
-        foreach (var curr in nums)
-            if (prev > (prev = curr))
-                dec += 1;
+        for (var i = 0; i < n; i++)
+        {
+            var curr = nums[i];
+            if (curr == 0) zero = i;
+            if (prev > (prev = curr)) desc += 1;
+        }
 
-        if (dec == 1)
-            return Math.Min(index, 2 + n - index);
+        if (desc == 1)
+            return Math.Min(zero, 2 + n - zero);
 
-        if (dec == n - 1)
-            return Math.Min(index + 2, n - index);
+        if (desc == n - 1)
+            return Math.Min(zero + 2, n - zero);
 
         return -1;
     }
