@@ -2,44 +2,40 @@ public class Solution
 {
     public int MinOperations(int[] nums)
     {
-        // FIX: a single-element array is trivially sorted and needs 0 operations
-        if (nums.Length <= 1)
+        var n = nums.Length;
+
+        if (n == 1)
             return 0;
 
-        var op1 = MinOperationsInc(nums);
-        Array.Reverse(nums);
-        var op2 = MinOperationsInc(nums);
-        var n = nums.Length;
-        // pure-rotation target r^op1 can also be reached via "reverse, (n - op1) rotations, reverse"
-        // (two reflections sandwiching n - op1 rotations), costing (n - op1) + 2, which can beat op1 alone
-        var op1Adj = op1 >= 1_000_000_000 ? op1 : Math.Min(op1, n - op1 + 2);
-        // the reverse-branch can be completed either by `op2` rotations after
-        // the reverse, or by `n - op2` rotations before an equivalent reverse;
-        // take whichever is cheaper (guard against the invalid-sentinel case)
-        var op2Adj = op2 >= 1_000_000_000 ? op2 : Math.Min(op2, n - op2) + 1;
-        var res = Math.Min(op1Adj, op2Adj);
-        return res < 1_000_000_000 ? res : -1;
+        var dec = CountDec(nums);
 
-        int MinOperationsInc(int[] nums)
+        if (dec == 1)
         {
-            var dec = 0;
-            var index = -1;
-            var n = nums.Length;
+            var index = nums.IndexOf(0);
+            return Math.Min(index, n - index + 2);
+        }
 
-            for (var i = 0; i < nums.Length; i++)
+        if (dec == n - 1)
+        {
+            Array.Reverse(nums);
+            var index = nums.IndexOf(0);
+            return Math.Min(index + 1, n - index + 1);
+        }
+
+        return -1;
+
+        int CountDec(int[] nums)
+        {
+            var count = 0;
+            var prev = nums[^1];
+
+            foreach (var curr in nums)
             {
-                var j = (i + n - 1) % n;
-                if (nums[j] > nums[i])
-                {
-                    dec += 1;
-                    index = i;
-                }
+                count += curr < prev ? 1 : 0;
+                prev = curr;
             }
 
-            if (dec == 1)
-                return index;
-            else
-                return +1_000_000_000;
+            return count;
         }
     }
 }
