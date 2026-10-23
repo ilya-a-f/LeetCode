@@ -8,7 +8,7 @@ public class Solution
         if (i >= 0)
         {
             var j = nums.Length - 1;
-            for (; j > i && nums[i] >= nums[j]; j--);
+            for (; nums[i] >= nums[j]; j--);
             (nums[i], nums[j]) = (nums[j], nums[i]);
         }
 
