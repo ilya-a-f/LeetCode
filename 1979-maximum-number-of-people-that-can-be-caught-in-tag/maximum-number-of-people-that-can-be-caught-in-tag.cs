@@ -13,19 +13,15 @@ public class Solution
             var peek0 = indices0.Current;
             var peek1 = indices1.Current;
 
-            if (peek0 < peek1 - dist)
+            if (peek0 <= peek1 + dist)
                 hasNext0 = indices0.MoveNext();
 
-            if (peek0 > peek1 + dist)
+            if (peek0 >= peek1 - dist)
                 hasNext1 = indices1.MoveNext();
 
             if (peek0 >= peek1 - dist &&
                 peek0 <= peek1 + dist)
-            {
-                hasNext0 = indices0.MoveNext();
-                hasNext1 = indices1.MoveNext();
                 result += 1;
-            }
         }
 
         return result;
