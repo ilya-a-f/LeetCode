@@ -1,6 +1,8 @@
 public class Solution
 {
-    public int CountDaysTogether(string arriveAlice, string leaveAlice, string arriveBob, string leaveBob)
+    public int CountDaysTogether(
+        string arriveAlice, string leaveAlice,
+        string arriveBob, string leaveBob)
     {
         var begin = Math.Max(Parse(arriveAlice), Parse(arriveBob));
         var end = Math.Min(Parse(leaveAlice), Parse(leaveBob));
