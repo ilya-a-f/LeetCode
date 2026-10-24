@@ -4,32 +4,28 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var (row, col) = (0, 0);
+        var (row, dr) = (0, 0);
+        var (col, dc) = (0, 0);
         var visited = new bool[m, n];
 
-        while (true)
+        do
         {
+            row += dr; col += dc;
             visited[row, col] = true;
-            var (dr, dc) = NextMove(row, col);
 
-            if (!IsValid(row + dr, col + dc))
-                break;
-            
-            row += dr;
-            col += dc;
+            (dr, dc) = grid[row][col] switch
+            {
+                'L' => (0, -1),
+                'R' => (0, +1),
+                'U' => (-1, 0),
+                'D' => (+1, 0),
+            };
         }
+        while (CanMove(row + dr, col + dc));
 
         return [row, col];
 
-        (int, int) NextMove(int row, int col) => grid[row][col] switch
-        {
-            'L' => (0, -1),
-            'R' => (0, +1),
-            'U' => (-1, 0),
-            'D' => (+1, 0),
-        };
-
-        bool IsValid(int row, int col) =>
+        bool CanMove(int row, int col) =>
             row >= 0 && row < m &&
             col >= 0 && col < n &&
             !visited[row, col];
