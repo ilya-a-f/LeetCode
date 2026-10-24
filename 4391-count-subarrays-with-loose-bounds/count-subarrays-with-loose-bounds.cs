@@ -2,17 +2,14 @@ public class Solution
 {
     public long CountSubarrays(int[] nums, int minK, int maxK)
     {
-        var length = 0;
         var result = 0L;
 
-        foreach (var num in nums)
+        for (int i = 0, j = 0; i < nums.Length; i++)
         {
-            if (minK <= num && num <= maxK)
-                length += 1;
-            else
-                length = 0;
+            if (nums[i] < minK || nums[i] > maxK)
+                j = i + 1;
 
-            result += length;
+            result += i - j + 1;
         }
 
         return result;
