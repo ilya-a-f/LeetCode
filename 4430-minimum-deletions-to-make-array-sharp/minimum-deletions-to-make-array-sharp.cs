@@ -1,18 +1,5 @@
 public class Solution
 {
-    public int MinDeletions(int[] nums)
-    {
-        var prev = 0;
-        var result = 0;
-
-        foreach (var num in nums)
-        {
-            if (prev != num)
-                prev = num;
-            else
-                result++;
-        }
-
-        return result;
-    }
+    public int MinDeletions(int[] nums) =>
+        nums.Skip(1).Zip(nums).Count(p => p.Item1 == p.Item2);
 }
