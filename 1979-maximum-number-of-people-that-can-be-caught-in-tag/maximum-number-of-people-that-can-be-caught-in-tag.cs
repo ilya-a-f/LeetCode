@@ -10,17 +10,17 @@ public class Solution
 
         while (hasNext0 && hasNext1)
         {
-            var peek0 = indices0.Current;
-            var peek1 = indices1.Current;
+            var idx0 = indices0.Current;
+            var idx1 = indices1.Current;
 
-            if (peek0 <= peek1 + dist)
+            if (idx0 <= idx1 + dist)
                 hasNext0 = indices0.MoveNext();
 
-            if (peek0 >= peek1 - dist)
+            if (idx0 >= idx1 - dist)
                 hasNext1 = indices1.MoveNext();
 
-            if (peek0 >= peek1 - dist &&
-                peek0 <= peek1 + dist)
+            if (idx0 >= idx1 - dist &&
+                idx0 <= idx1 + dist)
                 result += 1;
         }
 
