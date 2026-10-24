@@ -1,5 +1,5 @@
 public class Solution
 {
     public int MinDeletions(int[] nums) =>
-        nums.Skip(1).Zip(nums).Count(p => p.Item1 == p.Item2);
+        nums.Skip(1).Zip(nums).Count(p => p.First == p.Second);
 }
