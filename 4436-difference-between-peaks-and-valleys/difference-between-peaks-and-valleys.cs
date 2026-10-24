@@ -7,8 +7,11 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            result += IsPeak(i) ? nums[i] : 0;
-            result -= IsValley(i) ? nums[i] : 0;
+            if (IsPeak(i))
+                result += nums[i];
+
+            if (IsValley(i))
+                result -= nums[i];
         }
 
         return result;
