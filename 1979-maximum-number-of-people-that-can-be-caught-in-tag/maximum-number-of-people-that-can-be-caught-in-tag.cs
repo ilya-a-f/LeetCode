@@ -3,33 +3,40 @@ public class Solution
     public int CatchMaximumAmountofPeople(int[] team, int dist)
     {
         var result = 0;
-        var queue = new[] { new Queue<int>(), new Queue<int>() };
+        var indices0 = Indices(0).GetEnumerator();
+        var indices1 = Indices(1).GetEnumerator();
+        var hasNext0 = indices0.MoveNext();
+        var hasNext1 = indices1.MoveNext();
 
-        for (int i = 0; i < team.Length; i++)
+        while (hasNext0 && hasNext1)
         {
-            queue[team[i]].Enqueue(i);
-        }
-
-        while (queue[0].Count > 0 && queue[1].Count > 0)
-        {
-            var peek0 = queue[0].Peek();
-            var peek1 = queue[1].Peek();
+            var peek0 = indices0.Current;
+            var peek1 = indices1.Current;
 
             if (peek0 < peek1 - dist)
-                queue[0].Dequeue();
+                hasNext0 = indices0.MoveNext();
 
             if (peek0 > peek1 + dist)
-                queue[1].Dequeue();
+                hasNext1 = indices1.MoveNext();
 
             if (peek0 >= peek1 - dist &&
                 peek0 <= peek1 + dist)
             {
+                hasNext0 = indices0.MoveNext();
+                hasNext1 = indices1.MoveNext();
                 result += 1;
-                queue[0].Dequeue();
-                queue[1].Dequeue();
             }
         }
 
         return result;
+
+        IEnumerable<int> Indices(int it)
+        {
+            for (var i = 0; i < team.Length; i++)
+            {
+                if (team[i] == it)
+                    yield return i;
+            }
+        }
     }
 }
