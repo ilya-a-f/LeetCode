@@ -8,9 +8,10 @@ public class Solution
         var (col, dc) = (0, 0);
         var visited = new bool[m, n];
 
-        do
+        while (CanMove(row + dr, col + dc))
         {
-            row += dr; col += dc;
+            row += dr;
+            col += dc;
             visited[row, col] = true;
 
             (dr, dc) = grid[row][col] switch
@@ -21,7 +22,6 @@ public class Solution
                 'D' => (+1, 0),
             };
         }
-        while (CanMove(row + dr, col + dc));
 
         return [row, col];
 
