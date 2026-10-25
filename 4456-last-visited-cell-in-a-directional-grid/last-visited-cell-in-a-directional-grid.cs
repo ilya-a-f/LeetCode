@@ -10,8 +10,7 @@ public class Solution
 
         while (CanMove(row + dr, col + dc))
         {
-            row += dr;
-            col += dc;
+            row += dr; col += dc;
             visited[row, col] = true;
 
             (dr, dc) = grid[row][col] switch
