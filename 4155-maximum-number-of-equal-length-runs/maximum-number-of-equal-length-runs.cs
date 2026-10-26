@@ -8,9 +8,9 @@ public class Solution
         var result = 0;
         var freq = new Dictionary<int, int>();
 
-        for (var i = 0; i < s.Length; i++)
+        for (var i = 1; i <= s.Length; i++)
         {
-            if (i + 1 < s.Length && s[i + 1] == s[i])
+            if (i < s.Length && s[i - 1] == s[i])
             {
                 run += 1;
                 continue;
