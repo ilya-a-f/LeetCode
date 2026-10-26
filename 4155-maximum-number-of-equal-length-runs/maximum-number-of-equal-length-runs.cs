@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int MaxSameLengthRuns(string s)
@@ -6,20 +8,18 @@ public class Solution
         var result = 0;
         var freq = new Dictionary<int, int>();
 
-        for (var i = 1; i < s.Length; i++)
+        for (var i = 1; i <= s.Length; i++)
         {
-            if (s[i] != s[i - 1])
+            if (i == s.Length || s[i] != s[i - 1])
             {
-                freq[len] = freq.GetValueOrDefault(len) + 1;
-                result = Math.Max(freq[len], result);
+                ref var f = ref GetValueRefOrAddDefault(freq, len, out _);
+                result = Math.Max(++f, result);
                 len = 1;
             }
             else
                 len += 1;
         }
 
-        freq[len] = freq.GetValueOrDefault(len) + 1;
-        result = Math.Max(freq[len], result);
         return result;
     }
 }
