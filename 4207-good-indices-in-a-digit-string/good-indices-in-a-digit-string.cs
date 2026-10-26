@@ -12,7 +12,6 @@ public class Solution
             {
                 i.TryFormat(buffer, out var digits);
                 var span = s.AsSpan(i - digits + 1, digits);
-
                 if (span.SequenceEqual(buffer[..digits]))
                     result.Add(i);
             }
