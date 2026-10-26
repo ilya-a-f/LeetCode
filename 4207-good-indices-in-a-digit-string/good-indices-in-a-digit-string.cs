@@ -8,10 +8,11 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            if (s[i] == i % 10 + '0')
+            if (s[i] - '0' == i % 10)
             {
                 i.TryFormat(buffer, out var digits);
                 var span = s.AsSpan(i - digits + 1, digits);
+
                 if (span.SequenceEqual(buffer[..digits]))
                     result.Add(i);
             }
