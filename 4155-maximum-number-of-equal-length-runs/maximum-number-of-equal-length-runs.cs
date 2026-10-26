@@ -4,11 +4,10 @@ public class Solution
 {
     public int MaxSameLengthRuns(string s)
     {
-        var run = 1;
         var result = 0;
         var freq = new Dictionary<int, int>();
 
-        for (var i = 1; i <= s.Length; i++)
+        for (int i = 1, run = 1; i <= s.Length; i++)
         {
             if (i < s.Length && s[i - 1] == s[i])
             {
