@@ -1,19 +1,20 @@
-public class Solution
-{
-    public IList<int> GoodIndices(string s)
-    {
+public class Solution {
+    public IList<int> GoodIndices(string s) {
         var result = new List<int>();
-        var length = (int)Math.Log10(s.Length) + 1;
-        Span<char> buffer = stackalloc char[length];
 
-        for (var i = 0; i < s.Length; i++)
-        {
-            i.TryFormat(buffer, out var digits);
-            var span = s.AsSpan(i - digits + 1, digits);
+        for (var index = s.Length - 1; index >= 0; --index) 
+            for (int i = index, value = index; i >= 0; --i) {
+                if (value % 10 != s[i] - '0') 
+                    break;
 
-            if (buffer[..digits].SequenceEqual(span))
-                result.Add(i);
-        }
+                if ((value /= 10) == 0) {
+                    result.Add(index);
+
+                    break;
+                }
+            } 
+
+        result.Reverse();
 
         return result;
     }
