@@ -8,6 +8,9 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
+            if (s[i] != i % 10 + '0')
+                continue;
+
             i.TryFormat(buffer, out var digits);
             var span = s.AsSpan(i - digits + 1, digits);
 
