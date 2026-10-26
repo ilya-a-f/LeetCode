@@ -4,21 +4,21 @@ public class Solution
 {
     public int MaxSameLengthRuns(string s)
     {
-        var len = 1;
+        var run = 1;
         var result = 0;
         var freq = new Dictionary<int, int>();
 
-        for (var i = 1; i <= s.Length; i++)
+        for (var i = 0; i < s.Length; i++)
         {
-            if (i < s.Length && s[i] == s[i - 1])
+            if (i + 1 < s.Length && s[i + 1] == s[i])
             {
-                len += 1;
+                run += 1;
                 continue;
             }
 
-            ref var count = ref GetValueRefOrAddDefault(freq, len, out _);
+            ref var count = ref GetValueRefOrAddDefault(freq, run, out _);
             result = Math.Max(++count, result);
-            len = 1;
+            run = 1;
         }
 
         return result;
