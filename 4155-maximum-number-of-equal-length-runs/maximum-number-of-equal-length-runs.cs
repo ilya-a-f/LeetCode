@@ -10,14 +10,15 @@ public class Solution
 
         for (var i = 1; i <= s.Length; i++)
         {
-            if (i == s.Length || s[i] != s[i - 1])
+            if (i < s.Length && s[i] == s[i - 1])
             {
-                ref var f = ref GetValueRefOrAddDefault(freq, len, out _);
-                result = Math.Max(++f, result);
-                len = 1;
-            }
-            else
                 len += 1;
+                continue;
+            }
+
+            ref var count = ref GetValueRefOrAddDefault(freq, len, out _);
+            result = Math.Max(++count, result);
+            len = 1;
         }
 
         return result;
