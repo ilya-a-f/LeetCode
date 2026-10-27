@@ -2,9 +2,12 @@ public class Solution
 {
     public IList<int> LongestCommonSubsequence(int[][] arrays)
     {
-        const int MaxNum = 100;
+        var max = int.MinValue;
+        foreach (var array in arrays)
+            max = Math.Max(max, array[^1]);
+
         var result = new List<int>();
-        Span<int> freq = stackalloc int[MaxNum + 1];
+        Span<int> freq = stackalloc int[max + 1];
 
         foreach (var array in arrays)
         foreach (var number in array)
