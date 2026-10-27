@@ -7,9 +7,13 @@ public class Solution
     {
         var grid = new string[m];
         grid[0] = new string(Free, n);
+        if (m > 1)
+        {
+            var str = new string(Obstacle, n - 1) + Free;
 
-        for (var row = 1; row < m; row++)
-            grid[row] = new string(Obstacle, n - 1) + Free;
+            for (var row = 1; row < m; row++)
+                grid[row] = str;
+        }
 
         return grid;
     }
