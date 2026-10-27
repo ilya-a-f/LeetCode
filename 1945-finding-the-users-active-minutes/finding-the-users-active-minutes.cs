@@ -18,10 +18,10 @@ public class Solution
                 continue;
 
             var uam = minutes.Count;
+            answer[uam - 1] += 1;
+
             if (uam - 2 >= 0)
                 answer[uam - 2] -= 1;
-
-            answer[uam - 1] += 1;
         }
 
         return answer;
