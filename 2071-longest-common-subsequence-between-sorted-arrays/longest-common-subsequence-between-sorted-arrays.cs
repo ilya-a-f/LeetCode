@@ -2,8 +2,8 @@ public class Solution
 {
     public IList<int> LongestCommonSubsequence(int[][] arrays)
     {
-        var elementCounter = 0;
-        var elementPrev = int.MinValue;
+        var elemCounter = 0;
+        var elemPrev = int.MinValue;
         var subsequence = new List<int>();
         var queue = new PriorityQueue<IEnumerator<int>, int>();
 
@@ -16,18 +16,18 @@ public class Solution
                 queue.Enqueue(enumerator, enumerator.Current);
         }
 
-        while (queue.TryDequeue(out var enumerator, out var element))
+        while (queue.TryDequeue(out var enumerator, out var elemCurr))
         {
-            if (elementPrev != element)
-                elementCounter = 0;
+            if (elemCurr != elemPrev)
+                elemCounter = 0;
 
-            if (++elementCounter == arrays.Length)
-                subsequence.Add(element);
+            if (++elemCounter == arrays.Length)
+                subsequence.Add(elemCurr);
 
             if (enumerator.MoveNext())
                 queue.Enqueue(enumerator, enumerator.Current);
 
-            elementPrev = element;
+            elemPrev = elemCurr;
         }
 
         return subsequence;
