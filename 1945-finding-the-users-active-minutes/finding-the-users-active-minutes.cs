@@ -13,15 +13,11 @@ public class Solution
 
             if (!dict.TryGetValue(user, out var minutes))
                 dict[user] = minutes = new();
+            else
+                answer[minutes.Count - 1]--;
 
-            if (!minutes.Add(time))
-                continue;
-
-            var uam = minutes.Count;
-            answer[uam - 1] += 1;
-
-            if (uam - 2 >= 0)
-                answer[uam - 2] -= 1;
+            minutes.Add(time);
+            answer[minutes.Count - 1]++;
         }
 
         return answer;
