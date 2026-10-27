@@ -17,7 +17,7 @@ public class Solution
             if (minutes.Add(time))
             {
                 var uam = minutes.Count;
-                if (uam - 1 >= 0 && uam - 1 < k)
+                if (uam - 1 >= 0)
                 answer[uam - 1] += 1;
 
                 if (uam - 2 >= 0)
