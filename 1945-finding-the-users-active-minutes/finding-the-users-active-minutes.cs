@@ -3,6 +3,7 @@ public class Solution
     public int[] FindingUsersActiveMinutes(int[][] logs, int k)
     {
         var answer = new int[k];
+        // user id -> unique minutes
         var dict = new Dictionary<int, HashSet<int>>();
 
         foreach (var log in logs)
@@ -17,10 +18,10 @@ public class Solution
                 continue;
 
             var uam = minutes.Count;
-            answer[uam - 1] += 1;
-
             if (uam - 2 >= 0)
                 answer[uam - 2] -= 1;
+
+            answer[uam - 1] += 1;
         }
 
         return answer;
