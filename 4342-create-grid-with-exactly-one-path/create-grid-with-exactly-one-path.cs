@@ -7,9 +7,14 @@ public class Solution
     {
         var grid = new string[m];
         grid[0] = new string(Free, n);
+
         if (m > 1)
         {
-            var str = new string(Obstacle, n - 1) + Free;
+            var str = string.Create(n, n, (span, n) =>
+            {
+                span[..^1].Fill(Obstacle);
+                span[^1] = Free;
+            });
 
             for (var row = 1; row < m; row++)
                 grid[row] = str;
