@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int[] FindingUsersActiveMinutes(int[][] logs, int k)
@@ -9,8 +11,8 @@ public class Solution
         {
             var id = log[0];
             var time = log[1];
-            dict.TryAdd(id, new());
-            var minutes = dict[id];
+            ref var minutes = ref GetValueRefOrAddDefault(dict, id, out _);
+            minutes ??= new();
 
             if (minutes.Add(time))
             {
