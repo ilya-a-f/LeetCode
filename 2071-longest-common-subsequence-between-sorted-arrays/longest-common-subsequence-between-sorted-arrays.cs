@@ -10,7 +10,9 @@ public class Solution
         foreach (var array in arrays)
         foreach (var number in array)
         {
-            ref var count = ref GetValueRefOrAddDefault(freq, number, out _);
+            ref var count = ref GetValueRefOrAddDefault(
+                freq, number, out var exists);
+
             if (++count == arrays.Length)
                 result.Add(number);
         }
