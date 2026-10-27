@@ -5,21 +5,18 @@ public class Solution
 
     public string[] CreateGrid(int m, int n)
     {
-        var grid = new string[m];
-        Span<char> buffer = stackalloc char[n];
-        buffer.Fill(Free);
-        grid[0] = new string(buffer);
+        var grid = new char[m][];
 
-        if (m > 1)
+        for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
         {
+            grid[row] ??= new char[n];
+            grid[row][col] = Obstacle;
 
-            buffer[..^1].Fill(Obstacle);
-            var str = new string(buffer);
-
-            for (var row = 1; row < m; row++)
-                grid[row] = str;
+            if (row == 0 || col + 1 == n)
+                grid[row][col] = Free;
         }
 
-        return grid;
+        return Array.ConvertAll(grid, row => new string(row));
     }
 }
