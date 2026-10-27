@@ -10,9 +10,9 @@ public class Solution
             var row = startPos[0];
             var col = startPos[1];
 
-            for (var j = i; j < s.Length; j++)
+            foreach (var move in s.AsSpan(i))
             {
-                (row, col) = s[j] switch
+                (row, col) = move switch
                 {
                     'U' => (row - 1, col),
                     'D' => (row + 1, col),
