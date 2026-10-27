@@ -4,7 +4,7 @@ public class Solution
     {
         var elementCounter = 0;
         var elementPrev = int.MinValue;
-        var susequence = new List<int>();
+        var subsequence = new List<int>();
         var queue = new PriorityQueue<IEnumerator<int>, int>();
 
         foreach (var array in arrays)
@@ -22,7 +22,7 @@ public class Solution
                 elementCounter = 0;
 
             if (++elementCounter == arrays.Length)
-                susequence.Add(element);
+                subsequence.Add(element);
 
             if (enumerator.MoveNext())
                 queue.Enqueue(enumerator, enumerator.Current);
@@ -30,6 +30,6 @@ public class Solution
             elementPrev = element;
         }
 
-        return susequence;
+        return subsequence;
     }
 }
