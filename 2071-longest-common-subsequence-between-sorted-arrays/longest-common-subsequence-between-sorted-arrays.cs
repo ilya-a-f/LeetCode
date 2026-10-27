@@ -2,38 +2,32 @@ public class Solution
 {
     public IList<int> LongestCommonSubsequence(int[][] arrays)
     {
-        var indices = new int[arrays.Length];
-        var minimum = new SortedSet<int>();
-        var result = new List<int>();
+        var queue = new PriorityQueue<IEnumerator<int>, int>();
 
         foreach (var array in arrays)
-            minimum.Add(array[0]);
+        {
+            var enumerator = array.AsEnumerable().GetEnumerator();
+            if (enumerator.MoveNext())
+                queue.Enqueue(enumerator, enumerator.Current);
+        }
 
         var counter = 0;
-        do
+        var prev = int.MinValue;
+        var result = new List<int>();
+
+        while (queue.TryDequeue(out var enumerator, out var priority))
         {
-            counter = 0;
-            var min = minimum.Min;
-            minimum.Remove(min);
+            if (priority != prev)
+                counter = 0;
 
-            for (var i = 0; i < arrays.Length; i++)
-            {
-                if (indices[i] == arrays[i].Length)
-                    continue;
+            if (++counter == arrays.Length)
+                result.Add(prev);
 
-                if (arrays[i][indices[i]] == min)
-                {
-                    counter += 1;
-                    var j = indices[i] += 1;
-                    if (j < arrays[i].Length)
-                        minimum.Add(arrays[i][j]);
-                }
-            }
+            if (enumerator.MoveNext())
+                queue.Enqueue(enumerator, enumerator.Current);
 
-            if (counter == arrays.Length)
-                result.Add(min);
+            prev = priority;
         }
-        while (counter > 0);
 
         return result;
     }
