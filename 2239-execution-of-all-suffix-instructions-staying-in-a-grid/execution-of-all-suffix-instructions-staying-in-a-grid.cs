@@ -7,27 +7,21 @@ public class Solution
 
         for (var i = 0; i < m; i++)
         {
-            var x = startPos[0];
-            var y = startPos[1];
+            var row = startPos[0];
+            var col = startPos[1];
 
             for (var j = i; j < s.Length; j++)
             {
-                x += s[j] switch
+                (row, col) = s[j] switch
                 {
-                    'U' => -1,
-                    'D' => +1,
-                      _ => 0,
+                    'U' => (row - 1, col),
+                    'D' => (row + 1, col),
+                    'L' => (row, col - 1),
+                    'R' => (row, col + 1),
                 };
 
-                y += s[j] switch
-                {
-                    'L' => -1,
-                    'R' => +1,
-                      _ => 0,
-                };
-
-                if (x < 0 || x >= n ||
-                    y < 0 || y >= n)
+                if (row < 0 || row >= n ||
+                    col < 0 || col >= n)
                     break;
 
                 result[i] += 1;
