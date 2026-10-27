@@ -10,11 +10,10 @@ public class Solution
 
         if (m > 1)
         {
-            var str = string.Create(n, n, (span, n) =>
-            {
-                span[..^1].Fill(Obstacle);
-                span[^1] = Free;
-            });
+            Span<char> buffer = stackalloc char[n];
+            buffer[..^1].Fill(Obstacle);
+            buffer[^1] = Free;
+            var str = new string(buffer);
 
             for (var row = 1; row < m; row++)
                 grid[row] = str;
