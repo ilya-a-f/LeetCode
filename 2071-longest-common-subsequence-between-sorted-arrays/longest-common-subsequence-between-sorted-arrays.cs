@@ -2,11 +2,17 @@ public class Solution
 {
     public IList<int> LongestCommonSubsequence(int[][] arrays)
     {
-        var result = new HashSet<int>(arrays[0]);
-        Array.ForEach(arrays, result.IntersectWith);
-        return Enumerable
-            .Range(arrays[0][0], arrays[0][^1])
-            .Intersect(result)
-            .ToList();
+        const int MaxNum = 100;
+        var result = new List<int>();
+        Span<int> freq = stackalloc int[MaxNum + 1];
+
+        foreach (var array in arrays)
+        foreach (var number in array)
+        {
+            if (++freq[number] == arrays.Length)
+                result.Add(number);
+        }
+
+        return result;
     }
 }
