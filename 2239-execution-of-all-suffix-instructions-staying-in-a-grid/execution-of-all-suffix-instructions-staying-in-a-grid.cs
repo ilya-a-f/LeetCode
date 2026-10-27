@@ -6,25 +6,20 @@ public class Solution
         var result = new int[m];
 
         for (var i = 0; i < m; i++)
-            result[i] = CountMoves(i);
-
-        return result;
-
-        int CountMoves(int start)
         {
             var x = startPos[0];
             var y = startPos[1];
 
-            for (var i = start; i < s.Length; i++)
+            for (var j = i; j < s.Length; j++)
             {
-                x += s[i] switch
+                x += s[j] switch
                 {
                     'U' => -1,
                     'D' => +1,
                       _ => 0,
                 };
 
-                y += s[i] switch
+                y += s[j] switch
                 {
                     'L' => -1,
                     'R' => +1,
@@ -33,10 +28,12 @@ public class Solution
 
                 if (x < 0 || x >= n ||
                     y < 0 || y >= n)
-                    return i - start;
-            }
+                    break;
 
-            return s.Length - start;
+                result[i] += 1;
+            }
         }
+
+        return result;
     }
 }
