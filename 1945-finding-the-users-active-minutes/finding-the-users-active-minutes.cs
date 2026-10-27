@@ -1,5 +1,3 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class Solution
 {
     public int[] FindingUsersActiveMinutes(int[][] logs, int k)
@@ -19,10 +17,10 @@ public class Solution
                 continue;
 
             var uam = minutes.Count;
-            answer[uam - 1]++;
+            answer[uam - 1] += 1;
 
             if (uam - 2 >= 0)
-                answer[uam - 2]--;
+                answer[uam - 2] -= 1;
         }
 
         return answer;
