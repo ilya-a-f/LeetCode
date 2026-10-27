@@ -11,8 +11,9 @@ public class Solution
         {
             var user = log[0];
             var time = log[1];
-            ref var minutes = ref GetValueRefOrAddDefault(dict, user, out _);
-            minutes ??= new();
+
+            if (!dict.TryGetValue(user, out var minutes))
+                dict[user] = minutes = new();
 
             if (!minutes.Add(time))
                 continue;
