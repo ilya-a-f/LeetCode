@@ -13,8 +13,7 @@ public class Solution
         if (m > 1)
         {
 
-            buffer.Fill(Obstacle);
-            buffer[n - 1] = Free;
+            buffer[..^1].Fill(Obstacle);
             var str = new string(buffer);
 
             for (var row = 1; row < m; row++)
