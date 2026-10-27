@@ -9,19 +9,19 @@ public class Solution
 
         foreach (var log in logs)
         {
-            var id = log[0];
+            var user = log[0];
             var time = log[1];
-            ref var minutes = ref GetValueRefOrAddDefault(dict, id, out _);
+            ref var minutes = ref GetValueRefOrAddDefault(dict, user, out _);
             minutes ??= new();
 
-            if (minutes.Add(time))
-            {
-                var uam = minutes.Count;
-                answer[uam - 1] += 1;
+            if (!minutes.Add(time))
+                continue;
 
-                if (uam - 2 >= 0)
-                    answer[uam - 2] -= 1;
-            }
+            var uam = minutes.Count;
+            answer[uam - 1]++;
+
+            if (uam - 2 >= 0)
+                answer[uam - 2]--;
         }
 
         return answer;
