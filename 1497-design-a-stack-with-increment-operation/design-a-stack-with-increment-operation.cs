@@ -1,20 +1,15 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class CustomStack
 {
-    public record struct Item(int Val, int Diff)
+    public record struct Item(int Init, int Diff)
     {
         public int Inc(int inc) => Diff += inc;
-        public int Value => Val + Diff;
+        public int Value => Init + Diff;
     }
 
     Item[] stack;
-    int count;
+    int count = 0;
 
-    public CustomStack(int maxSize)
-    {
-        stack = new Item[maxSize];
-    }
+    public CustomStack(int maxSize) => stack = new Item[maxSize];
 
     public void Push(int x)
     {
@@ -27,7 +22,7 @@ public class CustomStack
         if (count == 0)
             return -1;
 
-        if (count > 1)
+        if (count >= 2)
         {
             var diff = stack[count - 1].Diff;
             stack[count - 2].Inc(diff);
