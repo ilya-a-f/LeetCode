@@ -9,8 +9,8 @@ public class Solution
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
+            var top  = r > 0 ? costs[c - 0] : [];
             var left = c > 0 ? costs[c - 1] : [];
-            var top  = r > 0 ? costs[c    ] : [];
             var curr = grid[r][c];
             costs[c] = new();
 
