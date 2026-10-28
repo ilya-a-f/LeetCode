@@ -5,41 +5,38 @@ public class CustomStack
         public int Value => Init + Inc;
     }
 
-    Item[] stack;
-    int count = 0;
+    int count;
+    Item[] store;
 
     public CustomStack(int maxSize)
     {
-        stack = new Item[maxSize];
+        store = new Item[maxSize];
     }
 
     public void Push(int x)
     {
-        if (count < stack.Length)
-            stack[count++] = new(x, 0);
+        if (count < store.Length)
+            store[count++] = new(x, 0);
     }
 
     public int Pop()
     {
-        switch (count)
+        if (count == 0)
+            return -1;
+
+        if (count >= 2)
         {
-            case 0:
-                return -1;
-
-            case 1:
-                return stack[--count].Value;
-
-            default:
-                var inc = stack[count - 1].Inc;
-                stack[count - 2].Inc += inc;
-                return stack[--count].Value;
+            var inc = store[count - 1].Inc;
+            store[count - 2].Inc += inc;
         }
+
+        return store[--count].Value;
     }
 
     public void Increment(int k, int val)
     {
         var i = Math.Min(k, count) - 1;
         if (i >= 0)
-            stack[i].Inc += val;
+            store[i].Inc += val;
     }
 }
