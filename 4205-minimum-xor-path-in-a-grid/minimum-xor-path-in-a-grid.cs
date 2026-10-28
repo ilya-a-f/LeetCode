@@ -17,10 +17,10 @@ public class Solution
             if (r == 0 && c == 0)
                 costs[c].Add(curr);
 
-            foreach (var prev in left)
+            foreach (var prev in top)
                 costs[c].Add(prev ^ curr);
 
-            foreach (var prev in top)
+            foreach (var prev in left)
                 costs[c].Add(prev ^ curr);
         }
 
