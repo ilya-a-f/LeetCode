@@ -2,18 +2,19 @@ public class Solution
 {
     public int WateringPlants(int[] plants, int capacity)
     {
-        var result = plants.Length;
-        var water = capacity;
+        var water = 0;
+        var result = 0;
 
         for (var i = 0; i < plants.Length; i++)
         {
-            if (water >= plants[i])
-                water -= plants[i];
-            else
+            if (water < plants[i])
             {
                 result += i * 2;
-                water = capacity - plants[i];
+                water = capacity;
             }
+
+            water -= plants[i];
+            result += 1;
         }
 
         return result;
