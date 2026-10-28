@@ -1,15 +1,17 @@
 public class CustomStack
 {
-    public record struct Item(int Init, int Diff)
+    public record struct Item(int Init, int Inc)
     {
-        public int Inc(int inc) => Diff += inc;
-        public int Value => Init + Diff;
+        public int Value => Init + Inc;
     }
 
     Item[] stack;
     int count = 0;
 
-    public CustomStack(int maxSize) => stack = new Item[maxSize];
+    public CustomStack(int maxSize)
+    {
+        stack = new Item[maxSize];
+    }
 
     public void Push(int x)
     {
@@ -24,8 +26,8 @@ public class CustomStack
 
         if (count >= 2)
         {
-            var diff = stack[count - 1].Diff;
-            stack[count - 2].Inc(diff);
+            var inc = stack[count - 1].Inc;
+            stack[count - 2].Inc += inc;
         }
 
         return stack[--count].Value;
@@ -33,8 +35,8 @@ public class CustomStack
 
     public void Increment(int k, int val)
     {
-        var i = Math.Min(k, count);
-        if (i > 0)
-            stack[i - 1].Inc(val);
+        var i = Math.Min(k, count) - 1;
+        if (i >= 0)
+            stack[i].Inc += val;
     }
 }
