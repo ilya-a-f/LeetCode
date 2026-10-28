@@ -1,6 +1,6 @@
 public class CustomStack
 {
-    public record struct Item(int Init, int Inc)
+    record struct Item(int Init, int Inc)
     {
         public int Value => Init + Inc;
     }
@@ -21,16 +21,19 @@ public class CustomStack
 
     public int Pop()
     {
-        if (count == 0)
-            return -1;
-
-        if (count >= 2)
+        switch (count)
         {
-            var inc = stack[count - 1].Inc;
-            stack[count - 2].Inc += inc;
-        }
+            case 0:
+                return -1;
 
-        return stack[--count].Value;
+            case 1:
+                return stack[--count].Value;
+
+            default:
+                var inc = stack[count - 1].Inc;
+                stack[count - 2].Inc += inc;
+                return stack[--count].Value;
+        }
     }
 
     public void Increment(int k, int val)
