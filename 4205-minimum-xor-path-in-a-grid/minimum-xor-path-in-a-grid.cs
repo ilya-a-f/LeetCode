@@ -9,9 +9,9 @@ public class Solution
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
+            var curr = grid[r][c];
             var top  = r > 0 ? costs[c - 0] : [];
             var left = c > 0 ? costs[c - 1] : [];
-            var curr = grid[r][c];
             costs[c] = new(top.Count + left.Count);
 
             if (r == 0 && c == 0)
