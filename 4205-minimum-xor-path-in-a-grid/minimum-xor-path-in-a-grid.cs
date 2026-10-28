@@ -11,11 +11,11 @@ public class Solution
         {
             var left = c > 0 ? costs[c - 1] : [];
             var top  = r > 0 ? costs[c    ] : [];
-
-            costs[c] = new();
             var curr = grid[r][c];
+            costs[c] = new();
+
             if (r == 0 && c == 0)
-                costs[c].Add(curr);                
+                costs[c].Add(curr);
 
             foreach (var prev in left)
                 costs[c].Add(prev ^ curr);
