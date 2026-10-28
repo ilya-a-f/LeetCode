@@ -12,10 +12,7 @@ public class Solution
         {
             var left = c > 0 ? costs[c - 1] : [];
             var top  = r > 0 ? costs[c    ] : [];
-
-            costs[c] = new();
-            if (r == 0 && c == 0)
-                costs[c].Add(grid[0][0]);
+            costs[c] = r == 0 && c == 0 ? [grid[0][0]] : [];
 
             foreach (var prev in left)
                 costs[c].Add(prev ^ grid[r][c]);
