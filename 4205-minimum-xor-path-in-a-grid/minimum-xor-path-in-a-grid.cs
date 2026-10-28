@@ -10,7 +10,7 @@ public class Solution
         for (var c = 0; c < n; c++)
         {
             var curr = grid[r][c];
-            var top  = r > 0 ? costs[c - 0] : [];
+            var top  = r > 0 ? costs[c    ] : [];
             var left = c > 0 ? costs[c - 1] : [];
             costs[c] = new(top.Count + left.Count);
 
