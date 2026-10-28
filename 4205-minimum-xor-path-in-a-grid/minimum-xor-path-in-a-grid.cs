@@ -13,14 +13,17 @@ public class Solution
         {
             paths[r, c] ??= new();
 
-            var left = c > 0 ? paths[r, c - 1] : new();
-            var top = r > 0 ? paths[r - 1, c] : new();
+            if (c > 0)
+            {
+                foreach (var prev in paths[r, c - 1])
+                    paths[r, c].Add(prev ^ grid[r][c]);
+            }
 
-            foreach (var prev in left)
-                paths[r, c].Add(prev ^ grid[r][c]);
-
-            foreach (var prev in top)
-                paths[r, c].Add(prev ^ grid[r][c]);
+            if (r > 0)
+            {
+                foreach (var prev in paths[r - 1, c])
+                    paths[r, c].Add(prev ^ grid[r][c]);
+            }
         }
 
         return paths[m - 1, n - 1].Min();
