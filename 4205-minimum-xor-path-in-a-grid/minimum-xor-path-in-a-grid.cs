@@ -12,7 +12,7 @@ public class Solution
             var curr = grid[r][c];
             var top  = r > 0 ? costs[c    ] : [];
             var left = c > 0 ? costs[c - 1] : [];
-            costs[c] = new(top.Count + left.Count);
+            costs[c] = new(1024);
 
             if (r == 0 && c == 0)
                 costs[c].Add(curr);
