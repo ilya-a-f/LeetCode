@@ -13,8 +13,8 @@ public class Solution
         {
             paths[r, c] ??= new();
 
-            var left = c > 0 ? paths[r, c - 1] : new();
-            var top = r > 0 ? paths[r - 1, c] : new();
+            var left = c > 0 ? paths[r, c - 1] : [];
+            var top  = r > 0 ? paths[r - 1, c] : [];
 
             foreach (var prev in left)
                 paths[r, c].Add(prev ^ grid[r][c]);
