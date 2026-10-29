@@ -3,7 +3,7 @@ public class Solution
     public string MergeCharacters(string s, int k)
     {
         var chars = new HashSet<char>();
-        var result = new StringBuilder();
+        var result = new StringBuilder(s.Length);
 
         for (var i = 0; i < s.Length; i++)
         {
