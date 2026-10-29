@@ -23,15 +23,11 @@ public class Solution
 
             for (var r = row; r < row + k; r++)
             for (var c = col; c < col + k; c++)
-            {
-                if (index == 0 ||
-                    values[index - 1] != grid[r][c])
-                    values[index++] = grid[r][c];
-            }
+                values[index++] = grid[r][c];
 
-            values.AsSpan(..index).Sort();
+            Array.Sort(values);
 
-            for (var i = 1; i < index; i++)
+            for (var i = 1; i < values.Length; i++)
             {
                 var diff = values[i] - values[i - 1];
                 if (diff != 0)
