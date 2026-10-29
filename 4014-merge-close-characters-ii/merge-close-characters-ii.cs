@@ -4,6 +4,7 @@ public class Solution
 {
     public string MergeCharacters(string s, int k)
     {
+        k = Math.Min(k, 'z' - 'a' + 1);
         var result = new List<char>();
         var chars = 0;
 
