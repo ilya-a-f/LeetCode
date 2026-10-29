@@ -1,9 +1,8 @@
 public class OrderManagementSystem
 {
     record Order(int Id, string Type, int Price);
-    readonly Dictionary<int, Order> orders = [];
-    readonly Dictionary<int, HashSet<int>> buyPrices  = [];
-    readonly Dictionary<int, HashSet<int>> sellPrices = [];
+    Dictionary<int, Order> orders = [];
+    Dictionary<string, Dictionary<int, HashSet<int>>> prices = [];
 
     public void AddOrder(int orderId, string orderType, int price)
     {
@@ -49,10 +48,9 @@ public class OrderManagementSystem
 
     private Dictionary<int, HashSet<int>> GetDict(string type)
     {
-        return type switch
-        {
-            "buy"  => buyPrices,
-            "sell" => sellPrices,
-        };
+        if (!prices.TryGetValue(type, out var dict))
+            prices[type] = dict = new();
+
+        return dict;
     }
 }
