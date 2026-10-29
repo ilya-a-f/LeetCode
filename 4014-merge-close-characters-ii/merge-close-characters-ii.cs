@@ -4,7 +4,7 @@ public class Solution
 {
     public string MergeCharacters(string s, int k)
     {
-        var result = new List<char>();
+        var result = new List<char>(s.Length);
         var chars = 0;
 
         for (var i = 0; i < s.Length; i++)
