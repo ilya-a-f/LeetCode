@@ -2,56 +2,26 @@ public class OrderManagementSystem
 {
     record Order(int Id, string Type, int Price);
     readonly Dictionary<int, Order> ordersDict = [];
-    readonly Dictionary<int, HashSet<Order>> buyPricesDict = [];
-    readonly Dictionary<int, HashSet<Order>> sellPricesDict = [];
-
-    private void AddOrderToPrices(Order order)
-    {
-        var dict = order.Type switch
-        {
-            "buy" => buyPricesDict,
-            "sell" => sellPricesDict,
-        };
-
-        if (!dict.TryGetValue(order.Price, out var orders))
-            dict[order.Price] = orders = new();
-
-        orders.Add(order);
-    }
-
-    private void RemoveOrderFromPrices(Order order)
-    {
-        var dict = order.Type switch
-        {
-            "buy" => buyPricesDict,
-            "sell" => sellPricesDict,
-        };
-
-        dict[order.Price].Remove(order);
-    }
+    readonly Dictionary<int, HashSet<int>> buyPricesDict = [];
+    readonly Dictionary<int, HashSet<int>> sellPricesDict = [];
     
     public void AddOrder(int orderId, string orderType, int price)
     {
-        var order = new Order(orderId, orderType, price);
-        ordersDict.Add(orderId, order);
-        AddOrderToPrices(order);
+        AddOrder(new Order(orderId, orderType, price));
     }
 
     public void ModifyOrder(int orderId, int newPrice)
     {
         var oldOrder = ordersDict[orderId];
-        RemoveOrderFromPrices(oldOrder);
+        RemoveOrder(oldOrder);
 
         var newOrder = oldOrder with { Price = newPrice };
-        ordersDict[orderId] = newOrder;
-        AddOrderToPrices(newOrder);
+        AddOrder(newOrder);
     }
     
     public void CancelOrder(int orderId)
     {
-        var order = ordersDict[orderId];
-        RemoveOrderFromPrices(order);
-        ordersDict.Remove(orderId);
+        RemoveOrder(ordersDict[orderId]);
     }
 
     public int[] GetOrdersAtPrice(string orderType, int price)
@@ -65,6 +35,33 @@ public class OrderManagementSystem
         if (!dict.TryGetValue(price, out var orders))
             return [];
 
-        return orders.Select(o => o.Id).ToArray();
+        return orders.ToArray();
+    }
+
+    private void AddOrder(Order order)
+    {
+        var dict = order.Type switch
+        {
+            "buy" => buyPricesDict,
+            "sell" => sellPricesDict,
+        };
+
+        if (!dict.TryGetValue(order.Price, out var orders))
+            dict[order.Price] = orders = new();
+
+        ordersDict.Add(order.Id, order);
+        orders.Add(order.Id);
+    }
+
+    private void RemoveOrder(Order order)
+    {
+        var dict = order.Type switch
+        {
+            "buy" => buyPricesDict,
+            "sell" => sellPricesDict,
+        };
+
+        dict[order.Price].Remove(order.Id);
+        ordersDict.Remove(order.Id);
     }
 }
