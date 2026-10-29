@@ -2,25 +2,18 @@ public class Solution
 {
     public string MergeCharacters(string s, int k)
     {
-        var dict = new HashSet<char>();
-        var list = new List<char>();
+        var result = new List<char>();
+        var chars = new HashSet<char>();
 
-        for (int right = 0; right < s.Length; right++)
+        for (int i = 0; i < s.Length; i++)
         {
-            var c = s[right];
+            if (chars.Add(s[i]))
+                result.Add(s[i]);
 
-            if (dict.Add(c))
-            {
-                list.Add(c);
-            }
-
-            if (dict.Count > k)
-            {
-                var p = list[^(k + 1)];
-                dict.Remove(p);
-            }
+            if (chars.Count > k)
+                chars.Remove(result[^(k + 1)]);
         }
 
-        return string.Concat(list);
+        return string.Concat(result);
     }
 }
