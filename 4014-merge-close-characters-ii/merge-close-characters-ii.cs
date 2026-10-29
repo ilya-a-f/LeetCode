@@ -2,8 +2,8 @@ public class Solution
 {
     public string MergeCharacters(string s, int k)
     {
+        var result = new List<char>();
         var chars = new HashSet<char>();
-        var result = new List<char>(s.Length);
 
         for (var i = 0; i < s.Length; i++)
         {
