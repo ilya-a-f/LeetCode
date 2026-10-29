@@ -22,9 +22,9 @@ public class OrderManagementSystem
     public void ModifyOrder(int orderId, int newPrice)
     {
         var oldOrder = ordersDict[orderId];
-        var oldPrice = oldOrder.Price;
+        pricesDict[oldOrder.Price].Remove(oldOrder);
+
         var newOrder = oldOrder with { Price = newPrice };
-        pricesDict[oldPrice].Remove(oldOrder);
         ordersDict[orderId] = newOrder;
         AddOrderToPrices(newOrder);
     }
