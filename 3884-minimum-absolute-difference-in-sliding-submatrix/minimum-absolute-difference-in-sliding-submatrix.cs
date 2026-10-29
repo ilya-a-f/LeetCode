@@ -17,17 +17,21 @@ public class Solution
 
         int MinAbsDiff(int row, int col)
         {
+            var index = 0;
+            var values = new int[k * k];
             var minAbsDiff = int.MaxValue;
 
             for (var r1 = row; r1 < row + k; r1++)
             for (var c1 = col; c1 < col + k; c1++)
-            for (var r2 = row; r2 < row + k; r2++)
-            for (var c2 = col; c2 < col + k; c2++)
+                values[index++] = grid[r1][c1];
+            
+            Array.Sort(values);
+
+            for (var i = 1; i < values.Length; i++)
             {
-                var diff = grid[r1][c1] - grid[r2][c2];
-                var absDiff = Math.Abs(diff);
-                if (absDiff != 0)
-                    minAbsDiff = Math.Min(absDiff, minAbsDiff);
+                var diff = Math.Abs(values[i] - values[i - 1]);
+                if (diff != 0)
+                    minAbsDiff = Math.Min(diff, minAbsDiff);
             }
 
             return minAbsDiff == int.MaxValue ? 0 : minAbsDiff;
