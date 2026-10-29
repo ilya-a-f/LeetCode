@@ -11,11 +11,11 @@ public class Solution
 
         for (var r = 0; r < result.Length; r++)
         for (var c = 0; c < result[0].Length; c++)
-            result[r][c] = MinAbsDiff(r, c);
+            result[r][c] = GetMinAbsDiff(r, c);
 
         return result;
 
-        int MinAbsDiff(int row, int col)
+        int GetMinAbsDiff(int row, int col)
         {
             var index = 0;
             var values = new int[k * k];
