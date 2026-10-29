@@ -10,7 +10,7 @@ public class Solution
             if (chars.Add(s[i]))
                 result.Append(s[i]);
 
-            if (chars.Count > k)
+            if (chars.Count == k + 1)
                 chars.Remove(result[^(k + 1)]);
         }
 
