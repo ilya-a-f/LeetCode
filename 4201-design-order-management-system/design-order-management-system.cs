@@ -26,13 +26,13 @@ public class OrderManagementSystem
 
     public int[] GetOrdersAtPrice(string orderType, int price)
     {
-        var dict = GetPriceDict(orderType);
+        var dict = GetPricesDict(orderType);
         return dict.GetValueOrDefault(price)?.ToArray() ?? [];
     }
 
     private void AddOrder(Order order)
     {
-        var dict = GetPriceDict(order.Type);
+        var dict = GetPricesDict(order.Type);
         if (!dict.TryGetValue(order.Price, out var ids))
             dict[order.Price] = ids = new();
 
@@ -42,12 +42,12 @@ public class OrderManagementSystem
 
     private void RemoveOrder(Order order)
     {
-        var dict = GetPriceDict(order.Type);
+        var dict = GetPricesDict(order.Type);
         dict[order.Price].Remove(order.Id);
         orders.Remove(order.Id);
     }
 
-    private Dictionary<int, HashSet<int>> GetPriceDict(string type)
+    private Dictionary<int, HashSet<int>> GetPricesDict(string type)
     {
         return type switch
         {
