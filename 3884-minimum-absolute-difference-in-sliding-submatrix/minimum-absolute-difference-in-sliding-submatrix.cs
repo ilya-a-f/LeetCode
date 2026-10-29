@@ -19,22 +19,22 @@ public class Solution
         {
             var index = 0;
             var values = new int[k * k];
-            var minAbsDiff = int.MaxValue;
+            var minDiff = int.MaxValue;
 
-            for (var r1 = row; r1 < row + k; r1++)
-            for (var c1 = col; c1 < col + k; c1++)
-                values[index++] = grid[r1][c1];
-            
+            for (var r = row; r < row + k; r++)
+            for (var c = col; c < col + k; c++)
+                values[index++] = grid[r][c];
+
             Array.Sort(values);
 
             for (var i = 1; i < values.Length; i++)
             {
-                var diff = Math.Abs(values[i] - values[i - 1]);
+                var diff = values[i] - values[i - 1];
                 if (diff != 0)
-                    minAbsDiff = Math.Min(diff, minAbsDiff);
+                    minDiff = Math.Min(diff, minDiff);
             }
 
-            return minAbsDiff == int.MaxValue ? 0 : minAbsDiff;
+            return minDiff == int.MaxValue ? 0 : minDiff;
         }
     }
 }
