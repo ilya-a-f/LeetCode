@@ -4,12 +4,14 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var result = new int[m - k + 1][];
+        var resultRows = m - k + 1;
+        var resultCols = n - k + 1;
+        var result = new int[resultRows][];
 
-        for (var r = 0; r < m - k + 1; r++)
-        for (var c = 0; c < n - k + 1; c++)
+        for (var r = 0; r < resultRows; r++)
+        for (var c = 0; c < resultCols; c++)
         {
-            result[r] ??= new int[n - k + 1];
+            result[r] ??= new int[resultCols];
             result[r][c] = GetMinAbsDiff(r, c);
         }
 
