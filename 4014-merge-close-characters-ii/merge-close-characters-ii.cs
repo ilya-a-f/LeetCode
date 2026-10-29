@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public string MergeCharacters(string s, int k)
@@ -14,6 +16,6 @@ public class Solution
                 chars.Remove(result[^(k + 1)]);
         }
 
-        return string.Concat(result);
+        return new string(AsSpan(result));
     }
 }
