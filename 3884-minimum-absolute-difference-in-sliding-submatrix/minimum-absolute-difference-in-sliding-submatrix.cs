@@ -6,12 +6,12 @@ public class Solution
         var n = grid[0].Length;
         var result = new int[m - k + 1][];
 
-        for (var i = 0; i < result.Length; i++)
-            result[i] = new int[n - k + 1];
-
-        for (var r = 0; r < result.Length; r++)
-        for (var c = 0; c < result[0].Length; c++)
+        for (var r = 0; r < m - k + 1; r++)
+        for (var c = 0; c < n - k + 1; c++)
+        {
+            result[r] ??= new int[n - k + 1];
             result[r][c] = GetMinAbsDiff(r, c);
+        }
 
         return result;
 
