@@ -1,8 +1,9 @@
 public class OrderManagementSystem
 {
     record Order(int Id, string Type, int Price);
-    Dictionary<int, Order> orders = [];
-    Dictionary<string, Dictionary<int, HashSet<int>>> prices = [];
+    readonly Dictionary<int, Order> orders = [];
+    readonly Dictionary<int, HashSet<int>> buyPrices = [];
+    readonly Dictionary<int, HashSet<int>> sellPrices = [];
 
     public void AddOrder(int orderId, string orderType, int price)
     {
@@ -25,13 +26,13 @@ public class OrderManagementSystem
 
     public int[] GetOrdersAtPrice(string orderType, int price)
     {
-        var dict = GetDict(orderType);
+        var dict = GetPriceDict(orderType);
         return dict.GetValueOrDefault(price)?.ToArray() ?? [];
     }
 
     private void AddOrder(Order order)
     {
-        var dict = GetDict(order.Type);
+        var dict = GetPriceDict(order.Type);
         if (!dict.TryGetValue(order.Price, out var ids))
             dict[order.Price] = ids = new();
 
@@ -41,16 +42,17 @@ public class OrderManagementSystem
 
     private void RemoveOrder(Order order)
     {
-        var dict = GetDict(order.Type);
+        var dict = GetPriceDict(order.Type);
         dict[order.Price].Remove(order.Id);
         orders.Remove(order.Id);
     }
 
-    private Dictionary<int, HashSet<int>> GetDict(string type)
+    private Dictionary<int, HashSet<int>> GetPriceDict(string type)
     {
-        if (!prices.TryGetValue(type, out var dict))
-            prices[type] = dict = new();
-
-        return dict;
+        return type switch
+        {
+            "buy"  => buyPrices,
+            "sell" => sellPrices,
+        };
     }
 }
