@@ -20,12 +20,12 @@ public class Solution
             var index = 0;
             var values = new int[k * k];
             var minDiff = int.MaxValue;
-            Array.Fill(values, int.MinValue);
 
             for (var r = row; r < row + k; r++)
             for (var c = col; c < col + k; c++)
             {
-                if (values[index] != grid[r][c])
+                if (index == 0 ||
+                    values[index - 1] != grid[r][c])
                     values[index++] = grid[r][c];
             }
 
