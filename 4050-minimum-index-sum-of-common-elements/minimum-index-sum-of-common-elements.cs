@@ -1,21 +1,23 @@
-public class Solution {
-    public int MinimumSum(int[] nums1, int[] nums2) {
-        var leastIndexForNums1 = new Dictionary<int, int>();
-        for (int i = 0; i < nums1.Length; i++)
+public class Solution
+{
+    public int MinimumSum(int[] nums1, int[] nums2)
+    {
+        var n = nums1.Length;
+        var result = int.MaxValue;
+        var dict1 = new Dictionary<int, int>();
+        var dict2 = new Dictionary<int, int>();
+
+        for (var i = 0; i < n; i++)
         {
-            if (!leastIndexForNums1.ContainsKey(nums1[i]))
-                leastIndexForNums1.Add(nums1[i], i);
+            if (dict2.TryAdd(nums2[i], i) &&
+                dict1.TryGetValue(nums2[i], out var j1))
+                result = Math.Min(result, i + j1);
+
+            if (dict1.TryAdd(nums1[i], i) &&
+                dict2.TryGetValue(nums1[i], out var j2))
+                result = Math.Min(result, i + j2);
         }
 
-        var MinSum = int.MaxValue;
-        for (int i = 0; i < nums2.Length; i++)
-        {
-            if (leastIndexForNums1.ContainsKey(nums2[i]))
-            {
-                MinSum = Math.Min(leastIndexForNums1[nums2[i]] + i, MinSum);
-            }
-        }
-
-        return MinSum == int.MaxValue ? -1 : MinSum;
+        return result == int.MaxValue ? -1 : result;
     }
 }
