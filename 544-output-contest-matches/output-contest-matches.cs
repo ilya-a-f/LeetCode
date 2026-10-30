@@ -2,20 +2,16 @@ public class Solution
 {
     public string FindContestMatch(int n)
     {
-        var matches = new string[n];
+        var matches = new List<string>(n);
 
         for (var i = 1; i <= n; i++)
-            matches[i - 1] = i.ToString();
-        
-        for (var round = 1; round <= int.Log2(n); round++)
-        {
-            var pairs = n >> round;
+            matches.Add(i.ToString());
 
-            for (var i = 0; i < pairs; i++)
-            {
-                var j = pairs * 2 - i - 1;
-                matches[i] = $"({matches[i]},{matches[j]})";
-            }
+        for (var r = 0; r < int.Log2(n); r++)
+        for (var i = 0; i < matches.Count; i++)
+        {
+            matches[i] = $"({matches[i]},{matches[^1]})";
+            matches.RemoveAt(matches.Count - 1);
         }
 
         return matches[0];
