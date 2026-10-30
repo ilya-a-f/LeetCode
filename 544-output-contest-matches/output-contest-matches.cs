@@ -4,8 +4,8 @@ public class Solution
     {
         var matches = new List<string>(n);
 
-        for (var i = 1; i <= n; i++)
-            matches.Add(i.ToString());
+        for (var t = 1; t <= n; t++)
+            matches.Add(t.ToString());
 
         for (var r = 0; r < int.Log2(n); r++)
         for (var i = 0; i < matches.Count; i++)
