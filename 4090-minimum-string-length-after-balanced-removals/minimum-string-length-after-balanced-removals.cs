@@ -1,5 +1,5 @@
 public class Solution
 {
     public int MinLengthAfterRemovals(string s) =>
-        Math.Abs(s.Sum(c => (c == 'a') ? +1 : -1));
+        s.Length - 2 * Math.Min(s.Count('a'), s.Count('b'));
 }
