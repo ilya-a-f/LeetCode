@@ -4,14 +4,14 @@ public class Solution
     {
         var queue = new PriorityQueue<(int, int), int>();
         var adj = BuildAdjacencyArr();
-        var costs = new int[n, k + 1];
+        var costs = new int[n, k];
 
         for (var i = 0; i < n; i++)
-        for (var j = 0; j <= k; j++)
+        for (var j = 0; j < k; j++)
             costs[i, j] = int.MaxValue;
 
-        queue.Enqueue((0, 1), 0);
-        costs[0, 1] = 0;
+        queue.Enqueue((0, 0), 0);
+        costs[0, 0] = 0;
 
         while (queue.TryDequeue(out var curr, out var currCost))
         {
@@ -25,11 +25,13 @@ public class Solution
 
             foreach (var (nextNode, weight) in adj[currNode])
             {
+                var nextCount = currCount + 1;
                 var nextCost = currCost + weight;
-                var nextCount = labels[currNode] == labels[nextNode]
-                    ? currCount + 1 : 1;
 
-                if (nextCount <= k &&
+                if (labels[currNode] != labels[nextNode])
+                    nextCount = 0;
+
+                if (nextCount < k &&
                     nextCost < costs[nextNode, nextCount])
                 {
                     costs[nextNode, nextCount] = nextCost;
