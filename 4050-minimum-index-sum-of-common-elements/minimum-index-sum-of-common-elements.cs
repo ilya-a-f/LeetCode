@@ -9,13 +9,12 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            dict1.TryAdd(nums1[i], i);
-            dict2.TryAdd(nums2[i], i);
-
-            if (dict1.TryGetValue(nums2[i], out var j1))
+            if (dict2.TryAdd(nums2[i], i) &&
+                dict1.TryGetValue(nums2[i], out var j1))
                 result = Math.Min(result, i + j1);
 
-            if (dict2.TryGetValue(nums1[i], out var j2))
+            if (dict1.TryAdd(nums1[i], i) &&
+                dict2.TryGetValue(nums1[i], out var j2))
                 result = Math.Min(result, i + j2);
         }
 
