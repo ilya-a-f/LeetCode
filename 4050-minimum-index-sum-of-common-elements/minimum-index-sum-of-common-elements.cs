@@ -11,12 +11,12 @@ public class Solution
         {
             dict1.TryAdd(nums1[i], i);
             dict2.TryAdd(nums2[i], i);
-        }
 
-        foreach (var (num, i) in dict1)
-        {
-            if (dict2.TryGetValue(num, out var j))
-                result = Math.Min(result, i + j);
+            if (dict1.TryGetValue(nums2[i], out var j1))
+                result = Math.Min(result, i + j1);
+
+            if (dict2.TryGetValue(nums1[i], out var j2))
+                result = Math.Min(result, i + j2);
         }
 
         return result == int.MaxValue ? -1 : result;
