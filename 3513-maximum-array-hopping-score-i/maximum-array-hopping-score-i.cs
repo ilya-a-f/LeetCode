@@ -9,7 +9,9 @@ public class Solution
         for (var j = i + 1; j < n; j++)
         {
             var score = (j - i) * nums[j];
-            dp[j] = Math.Max(dp[j], dp[i] + score);
+
+            if (dp[j] < dp[i] + score)
+                dp[j] = dp[i] + score;
         }
 
         return dp[^1];
