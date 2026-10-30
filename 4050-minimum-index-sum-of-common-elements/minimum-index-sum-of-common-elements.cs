@@ -16,6 +16,9 @@ public class Solution
             if (dict1.TryAdd(nums1[i], i) &&
                 dict2.TryGetValue(nums1[i], out var j2))
                 result = Math.Min(result, i + j2);
+
+            if (result <= i)
+                break;
         }
 
         return result == int.MaxValue ? -1 : result;
