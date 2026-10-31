@@ -8,16 +8,16 @@ public class Solution
 
         foreach (var num in nums)
         {
-            if (target.EndsWith(num))
+            if (target.StartsWith(num))
             {
-                var pair = target.AsSpan(..^num.Length);
+                var pair = target.AsSpan(num.Length..);
                 lookup.TryGetValue(pair, out var count);
                 result += count;
             }
 
-            if (target.StartsWith(num))
+            if (target.EndsWith(num))
             {
-                var pair = target.AsSpan(num.Length..);
+                var pair = target.AsSpan(..^num.Length);
                 lookup.TryGetValue(pair, out var count);
                 result += count;
             }
