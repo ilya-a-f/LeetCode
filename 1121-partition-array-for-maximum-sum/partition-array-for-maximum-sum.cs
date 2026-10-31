@@ -3,7 +3,8 @@ public class Solution
     public int MaxSumAfterPartitioning(int[] arr, int k)
     {
         var n = arr.Length;
-        var cache = new Dictionary<int, int>();
+        var cache = new int[n];
+        Array.Fill(cache, int.MinValue);
         return MaxSum(0);
 
         int MaxSum(int index)
@@ -11,8 +12,8 @@ public class Solution
             if (index == n)
                 return 0;
 
-            if (cache.TryGetValue(index, out var result))
-                return result;
+            if (cache[index] != int.MinValue)
+                return cache[index];
 
             var max = 0;
 
@@ -21,10 +22,10 @@ public class Solution
                 max = Math.Max(max, arr[i]);
                 var sum = MaxSum(i + 1);
                 sum += (i - index + 1) * max;
-                result = Math.Max(result, sum);
+                cache[index] = Math.Max(cache[index], sum);
             }
 
-            return cache[index] = result;
+            return cache[index];
         }
     }
 }
