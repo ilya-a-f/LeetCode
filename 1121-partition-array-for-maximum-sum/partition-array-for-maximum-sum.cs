@@ -5,29 +5,21 @@ public class Solution
         var n = arr.Length;
         var dp = new int[n];
         Array.Fill(dp, int.MinValue);
-        MaxSum(n - 1);
-        return dp[n - 1];
 
-        int MaxSum(int index)
+        for (var index = 0; index < n; index++)
         {
-            if (index < 0)
-                return 0;
-
-            if (dp[index] != int.MinValue)
-                return dp[index];
-
             var max = 0;
             var min = Math.Max(0, index - k + 1);
 
             for (var i = index; i >= min; i--)
             {
-                var sum = MaxSum(i - 1);
                 max = Math.Max(max, arr[i]);
+                var sum = i > 0 ? dp[i - 1] : 0;
                 sum += (index - i + 1) * max;
                 dp[index] = Math.Max(dp[index], sum);
             }
-
-            return dp[index];
         }
+
+        return dp[^1];
     }
 }
