@@ -1,29 +1,38 @@
-using System.Text.RegularExpressions;
-
 public class Solution
 {
     public string BetterCompression(string compressed)
     {
-        var matches = Regex.Matches(compressed, "([a-z])([0-9]+)");
-        var dict = new Dictionary<char, int>();
+        const int Size = 'z' - 'a' + 1;
+        Span<int> freq = stackalloc int[Size];
+        var result = new StringBuilder();
+        var (alpha, count) = (0, 0);
 
-        foreach (Match match in matches)
+        foreach (var c in compressed)
         {
-            var alpha = match.Groups[1].Value[0];
-            var count = int.Parse(match.Groups[2].Value);
+            if (char.IsLetter(c))
+            {
+                if (count != 0)
+                    freq[alpha] += count;
 
-            if (!dict.TryAdd(alpha, count))
-                dict[alpha] += count;
+                alpha = c - 'a';
+                count = 0;
+            }
+
+            if (char.IsDigit(c))
+            {
+                count *= 10;
+                count += c - '0';
+            }
         }
 
-        var result = new StringBuilder();
+        freq[alpha] += count;
 
-        for (var alpha = 'a'; alpha <= 'z'; alpha++)
+        for (var i = 0; i < Size; i++)
         {
-            if (dict.TryGetValue(alpha, out var count))
+            if (freq[i] != 0)
             {
-                result.Append(alpha);
-                result.Append(count);
+                result.Append((char)(i + 'a'));
+                result.Append(freq[i]);
             }
         }
 
