@@ -4,21 +4,18 @@ public class Solution
 
     public string BetterCompression(string compressed)
     {
+        var n = compressed.Length;
         var result = new StringBuilder();
         Span<int> freq = stackalloc int[Size];
 
-        for (var i = 0; i < compressed.Length; i++)
+        for (var i = 0; i < n;)
         {
-            var alpha = compressed[i] - 'a';
+            var alpha = compressed[i++] - 'a';
             var count = 0;
 
-            while (i + 1 < compressed.Length &&
-                char.IsDigit(compressed[i + 1]))
-            {
-                var d = compressed[++i] - '0';
-                count = count * 10 + d;
-            }
-            
+            while (i < n && char.IsDigit(compressed[i]))
+                count = count * 10 + compressed[i++] - '0';
+
             freq[alpha] += count;
         }
 
