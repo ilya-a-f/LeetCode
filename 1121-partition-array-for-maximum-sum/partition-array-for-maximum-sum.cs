@@ -4,7 +4,6 @@ public class Solution
     {
         var n = arr.Length;
         var dp = new int[n];
-        Array.Fill(dp, int.MinValue);
 
         for (var i = 0; i < n; i++)
         {
