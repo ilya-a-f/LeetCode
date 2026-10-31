@@ -2,12 +2,15 @@ public class Solution
 {
     public string KthLuckyNumber(int k)
     {
-        var result = new StringBuilder();
-        var bin = Convert.ToString(k + 1, 2);
+        var result = new Stack<char>();
 
-        for (var i = 1; i < bin.Length; i++)
-            result.Append(bin[i] == '0' ? '4' : '7');
+        while (k > 0)
+        {
+            k -= 1;
+            (k, var rem) = int.DivRem(k, 2);
+            result.Push(rem == 0 ? '4' : '7');
+        }
 
-        return result.ToString();
+        return string.Concat(result);
     }
 }
