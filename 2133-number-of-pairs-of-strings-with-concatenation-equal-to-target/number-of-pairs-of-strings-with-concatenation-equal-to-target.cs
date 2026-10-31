@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int NumOfPairs(string[] nums, string target)
@@ -22,7 +24,7 @@ public class Solution
                 result += count;
             }
 
-            dict[num] = dict.GetValueOrDefault(num) + 1;
+            GetValueRefOrAddDefault(dict, num, out _)++;
         }
 
         return result;
