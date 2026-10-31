@@ -1,4 +1,5 @@
 using static System.Runtime.InteropServices.CollectionsMarshal;
+using static System.StringComparison;
 
 public class Solution
 {
@@ -10,14 +11,14 @@ public class Solution
 
         foreach (var num in nums)
         {
-            if (target.StartsWith(num))
+            if (target.StartsWith(num, Ordinal))
             {
                 var pair = target.AsSpan(num.Length..);
                 lookup.TryGetValue(pair, out var count);
                 result += count;
             }
 
-            if (target.EndsWith(num))
+            if (target.EndsWith(num, Ordinal))
             {
                 var pair = target.AsSpan(..^num.Length);
                 lookup.TryGetValue(pair, out var count);
