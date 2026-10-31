@@ -1,12 +1,11 @@
 public class Solution
 {
-    const int Size = 'z' - 'a' + 1;
-
     public string BetterCompression(string compressed)
     {
         var n = compressed.Length;
         var result = new StringBuilder();
-        Span<int> freq = stackalloc int[Size];
+        const int Alphabet = 'z' - 'a' + 1;
+        Span<int> freq = stackalloc int[Alphabet];
 
         for (var i = 0; i < n;)
         {
@@ -23,7 +22,7 @@ public class Solution
         {
             if (freq[i] != 0)
             {
-                result.Append((char)(i + 'a'));
+                result.Append((char)('a' + i));
                 result.Append(freq[i]);
             }
         }
