@@ -6,17 +6,17 @@ public class Solution
         var dp = new int[n];
         Array.Fill(dp, int.MinValue);
 
-        for (var index = 0; index < n; index++)
+        for (var i = 0; i < n; i++)
         {
             var max = 0;
-            var min = Math.Max(0, index - k + 1);
+            var min = Math.Max(0, i - k + 1);
 
-            for (var i = index; i >= min; i--)
+            for (var j = i; j >= min; j--)
             {
-                max = Math.Max(max, arr[i]);
-                var sum = i > 0 ? dp[i - 1] : 0;
-                sum += (index - i + 1) * max;
-                dp[index] = Math.Max(dp[index], sum);
+                max = Math.Max(max, arr[j]);
+                var sum = j > 0 ? dp[j - 1] : 0;
+                sum += (i - j + 1) * max;
+                dp[i] = Math.Max(dp[i], sum);
             }
         }
 
