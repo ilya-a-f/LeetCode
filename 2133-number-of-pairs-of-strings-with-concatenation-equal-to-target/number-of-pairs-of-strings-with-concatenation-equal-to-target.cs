@@ -6,8 +6,8 @@ public class Solution
     public int NumOfPairs(string[] nums, string target)
     {
         var result = 0;
-        var dict = new Dictionary<string, int>(nums.Length);
-        var lookup = dict.GetAlternateLookup<ReadOnlySpan<char>>();
+        var freq = new Dictionary<string, int>(nums.Length);
+        var lookup = freq.GetAlternateLookup<ReadOnlySpan<char>>();
 
         foreach (var num in nums)
         {
@@ -25,7 +25,7 @@ public class Solution
                 result += count;
             }
 
-            GetValueRefOrAddDefault(dict, num, out _)++;
+            GetValueRefOrAddDefault(freq, num, out _)++;
         }
 
         return result;
