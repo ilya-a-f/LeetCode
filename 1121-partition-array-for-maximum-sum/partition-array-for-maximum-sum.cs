@@ -9,14 +9,14 @@ public class Solution
         for (var i = 0; i < n; i++)
         {
             var max = 0;
-            var min = Math.Max(0, i - k + 1);
+            var start = Math.Max(0, i - k + 1);
 
-            for (var j = i; j >= min; j--)
+            for (var j = i; j >= start; j--)
             {
-                max = Math.Max(max, arr[j]);
-                var sum = j > 0 ? dp[j - 1] : 0;
-                sum += (i - j + 1) * max;
-                dp[i] = Math.Max(dp[i], sum);
+                max = Math.Max(arr[j], max);
+                var sum = (i - j + 1) * max;
+                var pre = j > 0 ? dp[j - 1] : 0;
+                dp[i] = Math.Max(dp[i], sum + pre);
             }
         }
 
