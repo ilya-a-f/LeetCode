@@ -5,11 +5,12 @@ public class Solution
         var length = int.Log2(k + 1);
         Span<char> buffer = stackalloc char[length];
 
-        while (k > 0)
+        for (var i = 0; i < length; i++)
         {
-            k -= 1;
-            (k, var rem) = int.DivRem(k, 2);
-            buffer[--length] = rem == 0 ? '4' : '7';
+            if (((k + 1) & 1 << i) == 0)
+                buffer[^(i + 1)] = '4';
+            else
+                buffer[^(i + 1)] = '7';
         }
 
         return new string(buffer);
