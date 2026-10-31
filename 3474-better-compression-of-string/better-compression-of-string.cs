@@ -1,33 +1,28 @@
 public class Solution
 {
+    const int Size = 'z' - 'a' + 1;
+
     public string BetterCompression(string compressed)
     {
-        const int Size = 'z' - 'a' + 1;
-        Span<int> freq = stackalloc int[Size];
         var result = new StringBuilder();
-        var (alpha, count) = (0, 0);
+        Span<int> freq = stackalloc int[Size];
 
-        foreach (var c in compressed)
+        for (var i = 0; i < compressed.Length; i++)
         {
-            if (char.IsLetter(c))
-            {
-                if (count != 0)
-                    freq[alpha] += count;
+            var alpha = compressed[i] - 'a';
+            var count = 0;
 
-                alpha = c - 'a';
-                count = 0;
-            }
-
-            if (char.IsDigit(c))
+            while (i + 1 < compressed.Length &&
+                char.IsDigit(compressed[i + 1]))
             {
-                count *= 10;
-                count += c - '0';
+                var d = compressed[++i] - '0';
+                count = count * 10 + d;
             }
+            
+            freq[alpha] += count;
         }
 
-        freq[alpha] += count;
-
-        for (var i = 0; i < Size; i++)
+        for (var i = 0; i < freq.Length; i++)
         {
             if (freq[i] != 0)
             {
