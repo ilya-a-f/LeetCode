@@ -11,16 +11,16 @@ public class Solution
 
         foreach (var num in nums)
         {
-            if (target.StartsWith(num, Ordinal))
+            if (target.EndsWith(num, Ordinal))
             {
-                var pair = target.AsSpan(num.Length..);
+                var pair = target.AsSpan(..^num.Length);
                 lookup.TryGetValue(pair, out var count);
                 result += count;
             }
 
-            if (target.EndsWith(num, Ordinal))
+            if (target.StartsWith(num, Ordinal))
             {
-                var pair = target.AsSpan(..^num.Length);
+                var pair = target.AsSpan(num.Length..);
                 lookup.TryGetValue(pair, out var count);
                 result += count;
             }
