@@ -4,7 +4,7 @@ public class Solution
     {
         var n = nums.Length;
         var result = new int[n];
-        var stack = new Stack<(int Num, int Index)>(n);
+        var stack = new Stack<(int Num, int Index)>();
         stack.Push((int.MaxValue, -1));
 
         for (var i = 0; i < n; i++)
