@@ -1,14 +1,17 @@
 public class Solution
 {
-    static readonly int mask = "aeiou".Aggregate(0,
-        (a, v) => a | 1 << v);
-
     public int FindTheLongestSubstring(string s)
     {
-        var dict = new Dictionary<int, int>();
-        dict[0] = -1;
+        var mask = 0;
         var chars = 0;
         var result = 0;
+        var dict = new Dictionary<int, int>()
+        {
+            [0] = -1,
+        };
+
+        foreach (var c in "aeiou")
+            mask |= 1 << c;
 
         for (var i = 0; i < s.Length; i++)
         {
