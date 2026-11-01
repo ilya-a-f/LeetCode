@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int FindTheLongestSubstring(string s)
@@ -18,10 +20,12 @@ public class Solution
             chars ^= 1 << s[i];
             chars &= mask;
 
-            if (dict.TryGetValue(chars, out var j))
+            ref var j = ref GetValueRefOrAddDefault(dict, chars, out var exists);
+
+            if (exists)
                 result = Math.Max(result, i - j);
             else
-                dict[chars] = i;
+                j = i;
         }
 
         return result;
