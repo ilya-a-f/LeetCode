@@ -5,8 +5,8 @@ public class Solution
         var result = 0;
         var m = picture.Length;
         var n = picture[0].Length;
-        var v = new int[m];
-        var h = new int[n];
+        Span<int> v = stackalloc int[m];
+        Span<int> h = stackalloc int[n];
 
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
@@ -18,9 +18,8 @@ public class Solution
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
-            if (picture[r][c] == 'B' &&
-                h[c] == 1 && v[r] == 1)
-                result += 1;
+            result += h[c] == 1 && v[r] == 1 &&
+                picture[r][c] == 'B' ? 1 : 0;
         }
 
         return result;
