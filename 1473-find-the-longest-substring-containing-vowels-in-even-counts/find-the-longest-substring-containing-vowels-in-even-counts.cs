@@ -19,7 +19,7 @@ public class Solution
             chars &= mask;
 
             if (!dict.TryAdd(chars, i))
-                result = Math.Max(result, i - dict[chars]);                
+                result = Math.Max(result, i - dict[chars]);
         }
 
         return result;
