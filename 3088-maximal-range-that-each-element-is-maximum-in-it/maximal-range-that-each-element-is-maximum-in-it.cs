@@ -4,27 +4,27 @@ public class Solution
     {
         var n = nums.Length;
         var result = new int[n];
-        var left = new Stack<(int Num, int Index)>();
-        var right = new Stack<(int Num, int Index)>();
+        var prev = new Stack<(int Num, int Index)>();
+        var next = new Stack<(int Num, int Index)>();
 
-        left.Push((int.MaxValue, -1));
-        right.Push((int.MaxValue, n));
+        prev.Push((int.MaxValue, -1));
+        next.Push((int.MaxValue, n));
 
         for (var i = 0; i < n; i++)
         {
             var j = n - i - 1;
 
-            while (left.Peek().Num < nums[i])
-                left.Pop();
+            while (prev.Peek().Num < nums[i])
+                prev.Pop();
 
-            while (right.Peek().Num < nums[j])
-                right.Pop();
+            while (next.Peek().Num < nums[j])
+                next.Pop();
 
-            result[i] -= left.Peek().Index + 1;
-            result[j] += right.Peek().Index;
+            result[i] -= prev.Peek().Index + 1;
+            result[j] += next.Peek().Index;
 
-            left.Push((nums[i], i));
-            right.Push((nums[j], j));
+            prev.Push((nums[i], i));
+            next.Push((nums[j], j));
         }
 
         return result;
