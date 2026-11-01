@@ -20,7 +20,8 @@ public class Solution
             chars ^= 1 << s[i];
             chars &= mask;
 
-            ref var j = ref GetValueRefOrAddDefault(dict, chars, out var exists);
+            ref var j = ref GetValueRefOrAddDefault(
+                dict, chars, out var exists);
 
             if (exists)
                 result = Math.Max(result, i - j);
