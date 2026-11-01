@@ -4,28 +4,21 @@ public class Solution
     {
         var n = nums.Length;
         var result = new int[n];
-        var prev = new Stack<(int Num, int Index)>();
-        var next = new Stack<(int Num, int Index)>();
+        var stack = new Stack<(int Num, int Index)>();
 
-        prev.Push((int.MaxValue, -1));
-        next.Push((int.MaxValue, n));
+        stack.Push((int.MaxValue, -1));
 
         for (var i = 0; i < n; i++)
         {
-            var j = n - i - 1;
+            while (stack.Peek().Num < nums[i])
+                result[stack.Pop().Index] += i;
 
-            while (prev.Peek().Num < nums[i])
-                prev.Pop();
-
-            while (next.Peek().Num < nums[j])
-                next.Pop();
-
-            result[i] -= prev.Peek().Index + 1;
-            result[j] += next.Peek().Index;
-
-            prev.Push((nums[i], i));
-            next.Push((nums[j], j));
+            result[i] -= stack.Peek().Index + 1;
+            stack.Push((nums[i], i));
         }
+
+        while (stack.Count > 1)
+            result[stack.Pop().Index] += n;
 
         return result;
     }
