@@ -18,8 +18,10 @@ public class Solution
             chars ^= 1 << s[i];
             chars &= mask;
 
-            if (!dict.TryAdd(chars, i))
-                result = Math.Max(result, i - dict[chars]);
+            if (dict.TryGetValue(chars, out var j))
+                result = Math.Max(result, i - j);
+            else
+                dict[chars] = i;
         }
 
         return result;
