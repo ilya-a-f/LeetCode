@@ -2,20 +2,14 @@ public class Solution
 {
     public int MinimumLength(string s)
     {
+        var result = 0;
         Span<int> freq = new int['z' - 'a' + 1];
 
         foreach (var c in s)
             freq[c - 'a'] += 1;
 
-        var result = s.Length;
-
         foreach (var f in freq)
-        {
-            if (f > 2)
-            {
-                result -= (f - 1) / 2 * 2;
-            }
-        }
+            result += Math.Sign(f) * (2 - f % 2);
 
         return result;
     }
