@@ -17,9 +17,9 @@ public class Solution
             specs |= Set.Contains(c) ? 1 << c : 0;
         }
 
-        return int.PopCount(lower) * 1
-             + int.PopCount(upper) * 2
-             + int.PopCount(digit) * 3
-             + int.PopCount(specs) * 5;
+        return 1 * int.PopCount(lower)
+             + 2 * int.PopCount(upper)
+             + 3 * int.PopCount(digit)
+             + 5 * int.PopCount(specs);
     }
 }
