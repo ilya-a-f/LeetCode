@@ -6,14 +6,13 @@ public class Solution
         var result = new int[n];
         var stack = new Stack<(int Num, int Index)>();
         stack.Push((int.MaxValue, -1));
-        Array.Fill(result, -1);
 
         for (var i = 0; i < n; i++)
         {
             while (stack.Peek().Num < nums[i])
                 result[stack.Pop().Index] += i;
 
-            result[i] -= stack.Peek().Index;
+            result[i] -= stack.Peek().Index + 1;
             stack.Push((nums[i], i));
         }
 
