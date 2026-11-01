@@ -1,16 +1,16 @@
 public class Solution
 {
+    const string vowels = "aeiou";
+
     public int FindTheLongestSubstring(string s)
     {
         var mask = 0;
         var chars = 0;
         var result = 0;
-        var dict = new Dictionary<int, int>(1 << "aeiou".Length + 1)
-        {
-            [0] = -1,
-        };
+        var dict = new Dictionary<int, int>();
+        dict[0] = -1;
 
-        foreach (var c in "aeiou")
+        foreach (var c in vowels)
             mask |= 1 << c;
 
         for (var i = 0; i < s.Length; i++)
