@@ -5,7 +5,7 @@ public class Solution
         var mask = 0;
         var chars = 0;
         var result = 0;
-        var dict = new Dictionary<int, int>(1 << "aeiou".Length)
+        var dict = new Dictionary<int, int>(1 << "aeiou".Length + 1)
         {
             [0] = -1,
         };
