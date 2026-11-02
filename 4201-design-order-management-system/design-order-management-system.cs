@@ -40,11 +40,11 @@ public class OrderManagementSystem
     private void AddOrder(Order order)
     {
         var book = GetOrderBook(order.Type);
-        if (!book.TryGetValue(order.Price, out var ids))
-            book[order.Price] = ids = new();
+        if (!book.TryGetValue(order.Price, out var orderIds))
+            book[order.Price] = orderIds = new();
 
         orders.Add(order.Id, order);
-        ids.Add(order.Id);
+        orderIds.Add(order.Id);
     }
 
     private void RemoveOrder(Order order)
