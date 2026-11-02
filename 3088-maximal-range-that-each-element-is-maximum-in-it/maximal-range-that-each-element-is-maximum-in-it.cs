@@ -1,10 +1,12 @@
+using Item = (int Num, int Index);
+
 public class Solution
 {
     public int[] MaximumLengthOfRanges(int[] nums)
     {
         var n = nums.Length;
         var result = new int[n];
-        var stack = new Stack<(int Num, int Index)>();
+        var stack = new Stack<Item>();
         stack.Push((int.MaxValue, -1));
 
         for (var i = 0; i < n; i++)
