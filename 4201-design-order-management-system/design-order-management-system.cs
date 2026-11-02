@@ -1,18 +1,21 @@
 public class OrderManagementSystem
 {
-    record Order(int Id, string Type, int Price);
-    readonly Dictionary<int, Order> orders = [];
-    readonly Dictionary<int, HashSet<int>> buyPrices = [];
-    readonly Dictionary<int, HashSet<int>> sellPrices = [];
+    record struct OrderId(int Id);
+    record Order(OrderId Id, string Type, int Price);
+    readonly Dictionary<OrderId, Order> allOrders = [];
+    readonly Dictionary<int, HashSet<OrderId>> buyPrices = [];
+    readonly Dictionary<int, HashSet<OrderId>> sellPrices = [];
 
     public void AddOrder(int orderId, string orderType, int price)
     {
-        AddOrder(new Order(orderId, orderType, price));
+        var id = new OrderId(orderId);
+        AddOrder(new Order(id, orderType, price));
     }
 
     public void ModifyOrder(int orderId, int newPrice)
     {
-        var oldOrder = orders[orderId];
+        var id = new OrderId(orderId);
+        var oldOrder = allOrders[id];
         RemoveOrder(oldOrder);
 
         var newOrder = oldOrder with { Price = newPrice };
@@ -21,13 +24,15 @@ public class OrderManagementSystem
 
     public void CancelOrder(int orderId)
     {
-        RemoveOrder(orders[orderId]);
+        var id = new OrderId(orderId);
+        RemoveOrder(allOrders[id]);
     }
 
     public int[] GetOrdersAtPrice(string orderType, int price)
     {
         var dict = GetPricesDict(orderType);
-        return dict.GetValueOrDefault(price)?.ToArray() ?? [];
+        var orders = dict.GetValueOrDefault(price) ?? [];
+        return orders.Select(o => o.Id).ToArray();
     }
 
     private void AddOrder(Order order)
@@ -36,7 +41,7 @@ public class OrderManagementSystem
         if (!dict.TryGetValue(order.Price, out var ids))
             dict[order.Price] = ids = new();
 
-        orders.Add(order.Id, order);
+        allOrders.Add(order.Id, order);
         ids.Add(order.Id);
     }
 
@@ -44,10 +49,10 @@ public class OrderManagementSystem
     {
         var dict = GetPricesDict(order.Type);
         dict[order.Price].Remove(order.Id);
-        orders.Remove(order.Id);
+        allOrders.Remove(order.Id);
     }
 
-    private Dictionary<int, HashSet<int>> GetPricesDict(string type)
+    private Dictionary<int, HashSet<OrderId>> GetPricesDict(string type)
     {
         return type switch
         {
