@@ -2,8 +2,13 @@ public record Order(int Id, string Type, int Price);
 
 public class OrderManagementSystem
 {
+    // order id -> order
     readonly Dictionary<int, Order> orders = [];
+
+    // price -> [buy order ids]
     readonly Dictionary<int, HashSet<int>> bidOrderBook = [];
+
+    // price -> [sell order ids]
     readonly Dictionary<int, HashSet<int>> askOrderBook = [];
 
     public void AddOrder(int orderId, string orderType, int price)
@@ -28,7 +33,8 @@ public class OrderManagementSystem
     public int[] GetOrdersAtPrice(string orderType, int price)
     {
         var book = GetOrderBook(orderType);
-        return book.GetValueOrDefault(price)?.ToArray() ?? [];
+        var orderIds = book.GetValueOrDefault(price);
+        return orderIds?.ToArray() ?? [];
     }
 
     private void AddOrder(Order order)
