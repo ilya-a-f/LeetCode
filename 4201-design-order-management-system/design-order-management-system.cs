@@ -1,6 +1,7 @@
+public record Order(int Id, string Type, int Price);
+
 public class OrderManagementSystem
 {
-    record Order(int Id, string Type, int Price);
     readonly Dictionary<int, Order> orders = [];
     readonly Dictionary<int, HashSet<int>> bidOrderBook = [];
     readonly Dictionary<int, HashSet<int>> askOrderBook = [];
