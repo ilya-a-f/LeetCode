@@ -11,15 +11,15 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if (FindSatisfyingRow(to: i, out var j))
-                result += SwapRowUp(to: i, from: j);
+            if (TryFindValidRow(i, out var j))
+                result += SwapRowUp(i, j);
             else
                 return -1;
         }
 
         return result;
 
-        bool FindSatisfyingRow(int to, out int from)
+        bool TryFindValidRow(int to, out int from)
         {
             for (from = to; from < n; from++)
             {
