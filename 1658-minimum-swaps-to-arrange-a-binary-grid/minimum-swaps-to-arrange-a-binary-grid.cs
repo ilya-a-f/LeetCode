@@ -4,10 +4,8 @@ public class Solution
     {
         var result = 0;
         var n = grid.Length;
-        var lastOneIndex = new int[n];
-
-        for (var r = 0; r < n; r++)
-            lastOneIndex[r] = grid[r].LastIndexOf(1);
+        var lastIndexOf1 = Array.ConvertAll(
+            grid, row => row.LastIndexOf(1));
 
         for (var target = 0; target < n; target++)
         {
@@ -23,7 +21,7 @@ public class Solution
         {
             for (source = target; source < n; source++)
             {
-                if (lastOneIndex[source] <= target)
+                if (lastIndexOf1[source] <= target)
                     return true;
             }
 
@@ -34,8 +32,8 @@ public class Solution
         {
             for (var i = source; i > target; i--)
             {
-                ref var a = ref lastOneIndex[i - 1];
-                ref var b = ref lastOneIndex[i];
+                ref var a = ref lastIndexOf1[i - 1];
+                ref var b = ref lastIndexOf1[i];
                 (a, b) = (b, a);
             }
 
