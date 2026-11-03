@@ -34,13 +34,11 @@ public class Solution
         {
             for (var r = from; r != to; r--)
             {
-                Swap(ref grid[r], ref grid[r - 1]);
-                Swap(ref last[r], ref last[r - 1]);
+                (grid[r], grid[r - 1]) = (grid[r - 1], grid[r]);
+                (last[r], last[r - 1]) = (last[r - 1], last[r]);
             }
 
             return from - to;
         }
-
-        void Swap<T>(ref T a, ref T b) => (a, b) = (b, a);
     }
 }
