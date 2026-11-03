@@ -9,10 +9,10 @@ public class Solution
         for (var r = 0; r < n; r++)
             last[r] = grid[r].LastIndexOf(1);
 
-        for (var i = 0; i < n; i++)
+        for (var to = 0; to < n; to++)
         {
-            if (TryFindValidRow(i, out var j))
-                result += SwapRowUp(i, j);
+            if (TryFindValidRow(to, out var from))
+                result += SwapRowUp(to, from);
             else
                 return -1;
         }
