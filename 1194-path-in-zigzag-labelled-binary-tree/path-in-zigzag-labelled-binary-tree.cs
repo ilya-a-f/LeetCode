@@ -5,7 +5,8 @@ public class Solution
         var node = 1;
         var mask = 0;
         var row = int.Log2(label);
-        var result = new List<int>([1]);
+        var result = new int[row + 1];
+        result[0] = 1;
 
         if (int.IsOddInteger(row))
             label ^= (1 << row) - 1;
@@ -17,9 +18,9 @@ public class Solution
             mask = mask << 1 | 1;
 
             if (int.IsOddInteger(i))
-                result.Add(node ^ mask);
+                result[i] = node ^ mask;
             else
-                result.Add(node);
+                result[i] = node;
         }
 
         return result;
