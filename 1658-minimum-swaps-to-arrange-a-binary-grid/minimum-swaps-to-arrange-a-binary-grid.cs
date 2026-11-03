@@ -4,42 +4,42 @@ public class Solution
     {
         var result = 0;
         var n = grid.Length;
-        var last = new int[n];
+        var lastOneIndex = new int[n];
 
         for (var r = 0; r < n; r++)
-            last[r] = grid[r].LastIndexOf(1);
+            lastOneIndex[r] = grid[r].LastIndexOf(1);
 
-        for (var to = 0; to < n; to++)
+        for (var target = 0; target < n; target++)
         {
-            if (TryFindValidRow(to, out var from))
-                result += SwapRowUp(to, from);
+            if (TryFindNearestValidRow(target, out var source))
+                result += BubbleRowUp(target, source);
             else
                 return -1;
         }
 
         return result;
 
-        bool TryFindValidRow(int to, out int from)
+        bool TryFindNearestValidRow(int target, out int source)
         {
-            for (from = to; from < n; from++)
+            for (source = target; source < n; source++)
             {
-                if (last[from] <= to)
+                if (lastOneIndex[source] <= target)
                     return true;
             }
 
             return false;
         }
 
-        int SwapRowUp(int to, int from)
+        int BubbleRowUp(int target, int source)
         {
-            for (var r = from; r > to; r--)
+            for (var i = source; i > target; i--)
             {
-                var tmp = last[r - 1];
-                last[r - 1] = last[r];
-                last[r] = tmp;
+                ref var a = ref lastOneIndex[i - 1];
+                ref var b = ref lastOneIndex[i];
+                (a, b) = (b, a);
             }
 
-            return from - to;
+            return source - target;
         }
     }
 }
