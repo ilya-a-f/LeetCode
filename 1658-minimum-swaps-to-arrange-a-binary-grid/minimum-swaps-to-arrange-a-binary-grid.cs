@@ -32,7 +32,7 @@ public class Solution
 
         int SwapRowUp(int to, int from)
         {
-            for (var r = from; r != to; r--)
+            for (var r = from; r > to; r--)
             {
                 (grid[r], grid[r - 1]) = (grid[r - 1], grid[r]);
                 (last[r], last[r - 1]) = (last[r - 1], last[r]);
