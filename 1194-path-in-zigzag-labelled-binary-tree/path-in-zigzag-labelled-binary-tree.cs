@@ -2,11 +2,9 @@ public class Solution
 {
     public IList<int> PathInZigZagTree(int label)
     {
-        var node = 1;
-        var mask = 0;
         var row = int.Log2(label);
         var result = new int[row + 1];
-        result[0] = 1;
+        var node = result[0] = 1;
 
         if (int.IsOddInteger(row))
             label ^= (1 << row) - 1;
@@ -15,11 +13,10 @@ public class Solution
         {
             var bit = label >> (row - i) & 1;
             node = node << 1 | bit;
-            mask = mask << 1 | 1;
             result[i] = node;
 
             if (int.IsOddInteger(i))
-                result[i] ^= mask;
+                result[i] ^= (1 << i) - 1;
         }
 
         return result;
