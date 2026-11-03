@@ -34,8 +34,9 @@ public class Solution
         {
             for (var r = from; r > to; r--)
             {
-                (grid[r], grid[r - 1]) = (grid[r - 1], grid[r]);
-                (last[r], last[r - 1]) = (last[r - 1], last[r]);
+                var tmp = last[r - 1];
+                last[r - 1] = last[r];
+                last[r] = tmp;
             }
 
             return from - to;
