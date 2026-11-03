@@ -4,6 +4,8 @@ public class Solution
     {
         var result = 0;
         var n = grid.Length;
+        var last = Array.ConvertAll(grid,
+            row => row.LastIndexOf(1));
 
         for (var i = 0; i < n; i++)
         {
@@ -19,7 +21,7 @@ public class Solution
         {
             for (from = to; from < n; from++)
             {
-                if (grid[from].LastIndexOf(1) <= to)
+                if (last[from] <= to)
                     return true;
             }
 
@@ -28,14 +30,15 @@ public class Solution
 
         int SwapRowUp(int to, int from)
         {
-            for (var i = from; i != to; i--)
+            for (var r = from; r != to; r--)
             {
-                var tmp = grid[i - 1];
-                grid[i - 1] = grid[i];
-                grid[i] = tmp;
+                Swap(ref grid[r], ref grid[r - 1]);
+                Swap(ref last[r], ref last[r - 1]);
             }
 
             return from - to;
         }
+
+        void Swap<T>(ref T a, ref T b) => (a, b) = (b, a);
     }
 }
