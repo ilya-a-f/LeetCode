@@ -13,8 +13,7 @@ public class Solution
         for (int i = 1; i <= row; i++)
         {
             var bit = label >> (row - i) & 1;
-            node = node << 1 | bit;
-            result[i] = node;
+            node = result[i] = node << 1 | bit;
 
             // current row is reversed
             if (int.IsOddInteger(i))
