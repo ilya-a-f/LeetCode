@@ -2,19 +2,17 @@ public class Solution
 {
     public IList<int> PathInZigZagTree(int label)
     {
-        var log2 = int.Log2(label);
-
-        if (int.IsOddInteger(log2))
-            label ^= (1 << log2) - 1;
-
-        var path = Convert.ToString(label, 2);
-        var result = new List<int>([1]);
         var node = 1;
         var mask = 0;
+        var row = int.Log2(label);
+        var result = new List<int>([1]);
 
-        for (var i = 1; i < path.Length; i++)
+        if (int.IsOddInteger(row))
+            label ^= (1 << row) - 1;
+
+        for (int i = 1; i <= row; i++)
         {
-            var bit = path[i] - '0';
+            var bit = label >> (row - i) & 1;
             node = node << 1 | bit;
             mask = mask << 1 | 1;
             result.Add(node);
