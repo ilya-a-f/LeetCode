@@ -4,7 +4,7 @@ public class Solution
     {
         var result = 0;
         var n = grid.Length;
-        Span<int> last = stackalloc int[n];
+        var last = new int[n];
         
         for (var r = 0; r < n; r++)
             last[r] = grid[r].LastIndexOf(1);
