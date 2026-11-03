@@ -12,8 +12,8 @@ public class Solution
 
         for (int i = 1; i <= row; i++)
         {
-            var bit = label >> row - i;
-            node = node << 1 | bit & 1;
+            var bit = label >> (row - i) & 1;
+            node = node << 1 | bit;
             result[i] = node;
 
             // current row is reversed
