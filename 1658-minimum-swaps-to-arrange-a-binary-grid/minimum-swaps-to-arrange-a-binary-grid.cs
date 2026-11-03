@@ -4,20 +4,22 @@ public class Solution
     {
         var result = 0;
         var n = grid.Length;
-        var last = Array.ConvertAll(grid,
-            row => row.LastIndexOf(1));
+        Span<int> last = stackalloc int[n];
+        
+        for (var r = 0; r < n; r++)
+            last[r] = grid[r].LastIndexOf(1);
 
         for (var i = 0; i < n; i++)
         {
-            if (FindSatisfyingRow(to: i, out var j))
-                result += SwapRowUp(to: i, from: j);
+            if (FindSatisfyingRow(last, to: i, out var j))
+                result += SwapRowUp(last, to: i, from: j);
             else
                 return -1;
         }
 
         return result;
 
-        bool FindSatisfyingRow(int to, out int from)
+        bool FindSatisfyingRow(Span<int> last, int to, out int from)
         {
             for (from = to; from < n; from++)
             {
@@ -28,7 +30,7 @@ public class Solution
             return false;
         }
 
-        int SwapRowUp(int to, int from)
+        int SwapRowUp(Span<int> last, int to, int from)
         {
             for (var r = from; r != to; r--)
             {
