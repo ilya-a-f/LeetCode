@@ -6,15 +6,17 @@ public class Solution
         var result = new int[row + 1];
         var node = result[0] = 1;
 
+        // label in reversed row
         if (int.IsOddInteger(row))
             label ^= (1 << row) - 1;
 
         for (int i = 1; i <= row; i++)
         {
-            var bit = label >> (row - i) & 1;
-            node = node << 1 | bit;
+            var bit = label >> row - i;
+            node = node << 1 | bit & 1;
             result[i] = node;
 
+            // current row is reversed
             if (int.IsOddInteger(i))
                 result[i] ^= (1 << i) - 1;
         }
