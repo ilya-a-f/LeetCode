@@ -15,10 +15,11 @@ public class Solution
             var bit = label >> (row - i) & 1;
             node = node << 1 | bit;
             mask = mask << 1 | 1;
-            result.Add(node);
 
             if (int.IsOddInteger(i))
-                result[^1] ^= mask;
+                result.Add(node ^ mask);
+            else
+                result.Add(node);
         }
 
         return result;
