@@ -16,11 +16,10 @@ public class Solution
             var bit = label >> (row - i) & 1;
             node = node << 1 | bit;
             mask = mask << 1 | 1;
+            result[i] = node;
 
             if (int.IsOddInteger(i))
-                result[i] = node ^ mask;
-            else
-                result[i] = node;
+                result[i] ^= mask;
         }
 
         return result;
