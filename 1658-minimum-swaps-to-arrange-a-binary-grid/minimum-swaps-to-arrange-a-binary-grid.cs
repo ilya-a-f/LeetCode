@@ -7,31 +7,33 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if (TryFindRow(i, out var j))
-                result += MoveRowUp(i, j);
+            if (FindSatisfyingRow(to: i, out var j))
+                result += SwapRowUp(to: i, from: j);
             else
                 return -1;
         }
 
         return result;
 
-        bool TryFindRow(int i, out int j)
+        bool FindSatisfyingRow(int to, out int from)
         {
-            for (j = i; j < n; j++)
+            for (from = to; from < n; from++)
             {
-                if (grid[j].LastIndexOf(1) <= i)
+                if (grid[from].LastIndexOf(1) <= to)
                     return true;
             }
 
             return false;
         }
 
-        int MoveRowUp(int to, int from)
+        int SwapRowUp(int to, int from)
         {
-            var moves = 0;
-
             for (var i = from; i != to; i--)
-                (grid[i], grid[i - 1]) = (grid[i - 1], grid[i]);
+            {
+                var tmp = grid[i - 1];
+                grid[i - 1] = grid[i];
+                grid[i] = tmp;
+            }
 
             return from - to;
         }
