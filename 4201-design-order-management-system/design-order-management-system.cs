@@ -50,7 +50,12 @@ public class OrderManagementSystem
     private void RemoveOrder(Order order)
     {
         var book = GetOrderBook(order.Type);
-        book[order.Price].Remove(order.Id);
+        var orderIds = book[order.Price];
+        orderIds.Remove(order.Id);
+
+        if (orderIds.Count == 0)
+            book.Remove(order.Price);
+
         activeOrders.Remove(order.Id);
     }
 
