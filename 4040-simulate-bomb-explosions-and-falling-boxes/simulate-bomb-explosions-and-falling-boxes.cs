@@ -14,7 +14,7 @@ public class Solution
         return grid;
     }
 
-    List<(int Row, int Col)> FindBombs(char[][] grid)
+    List<(int, int)> FindBombs(char[][] grid)
     {
         var m = grid.Length;
         var n = grid[0].Length;
