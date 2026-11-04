@@ -1,6 +1,6 @@
 public class Solution
 {
     public bool RemoveOnes(int[][] grid) =>
-        grid.All(row => grid[0].Zip(row).Sum(p =>
+        grid.All(row => row.Zip(grid[0]).Sum(p =>
             p.First ^ p.Second) % grid[0].Length == 0);
 }
