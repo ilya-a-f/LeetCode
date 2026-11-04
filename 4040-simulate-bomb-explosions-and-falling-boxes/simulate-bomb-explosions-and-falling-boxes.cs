@@ -3,7 +3,6 @@ public class Solution
     const char Box = '#';
     const char Bomb = '*';
     const char Empty = '-';
-    const char Explosion = 'E';
 
     public char[][] FinalGrid(char[][] grid)
     {
@@ -71,9 +70,9 @@ public class Solution
                 if (grid[r][c] == Box &&
                     grid[r + 1][c] == Empty)
                 {
-                    grid[r][c] = Empty;
-                    grid[r + 1][c] = Box;
                     somethingHappens = true;
+                    grid[r + 1][c] = Box;
+                    grid[r][c] = Empty;
                 }
             }
 
