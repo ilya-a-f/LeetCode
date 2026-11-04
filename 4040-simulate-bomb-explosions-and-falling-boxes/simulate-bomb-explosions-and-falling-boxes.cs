@@ -34,7 +34,7 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var explosions = new Queue<(int, int)>();
+        var triggeredBombs = new Queue<(int, int)>();
 
         foreach (var (r, c) in bombs)
         {
@@ -42,32 +42,32 @@ public class Solution
                 CellAt(r + 1, c) == Box ||
                 CellAt(r, c - 1) == Box ||
                 CellAt(r, c + 1) == Box)
-                explosions.Enqueue((r, c));
+                triggeredBombs.Enqueue((r, c));
         }
 
-        while (explosions.Count > 0)
+        while (triggeredBombs.Count > 0)
         {
-            var (row, col) = explosions.Dequeue();
+            var (r, c) = triggeredBombs.Dequeue();
 
-            for (var r = row - 1; r <= row + 1; r++)
-            for (var c = col - 1; c <= col + 1; c++)
+            for (var dr = -1; dr <= +1; dr++)
+            for (var dc = -1; dc <= +1; dc++)
             {
-                if (CellAt(r, c) == Box)
-                    grid[r][c] = Empty;
+                if (CellAt(r + dr, c + dc) == Box)
+                    grid[r + dr][c + dc] = Empty;
             }
         }
 
-        char CellAt(int row, int col) =>
-            row >= 0 && row < m &&
-            col >= 0 && col < n ?
-            grid[row][col] : '\0';
+        char CellAt(int r, int c) =>
+            r >= 0 && r < m &&
+            c >= 0 && c < n ?
+            grid[r][c] : '\0';
     }
 
     bool DoGravity(char[][] grid)
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var somethingHappens = false;
+        var anyBoxMoved = false;
 
         for (var r = m - 2; r >= 0; r--)
         for (var c = n - 1; c >= 0; c--)
@@ -75,12 +75,12 @@ public class Solution
             if (grid[r][c] == Box &&
                 grid[r + 1][c] == Empty)
             {
-                somethingHappens = true;
                 grid[r + 1][c] = Box;
                 grid[r][c] = Empty;
+                anyBoxMoved = true;
             }
         }
 
-        return somethingHappens;
+        return anyBoxMoved;
     }
 }
