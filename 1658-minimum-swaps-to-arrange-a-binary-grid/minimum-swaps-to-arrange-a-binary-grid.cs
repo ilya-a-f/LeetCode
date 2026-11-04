@@ -10,7 +10,7 @@ public class Solution
         for (var target = 0; target < n; target++)
         {
             if (TryFindNearestValidRow(target, out var source))
-                result += BubbleRowUp(target, source);
+                result += BubbleUpRow(target, source);
             else
                 return -1;
         }
@@ -28,7 +28,7 @@ public class Solution
             return false;
         }
 
-        int BubbleRowUp(int target, int source)
+        int BubbleUpRow(int target, int source)
         {
             for (var i = source; i > target; i--)
             {
