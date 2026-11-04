@@ -10,7 +10,6 @@ public class Solution
         var m = grid.Length;
         var n = grid[0].Length;
         var bombs = FindBombs();
-        var explosions = new Queue<(int, int)>();
 
         do { DoExplosions(); }
         while (DoGravity());
@@ -38,6 +37,8 @@ public class Solution
 
         void DoExplosions()
         {
+            var explosions = new Queue<(int, int)>();
+
             foreach (var (r, c) in bombs)
             {
                 if (CellAt(r - 1, c) == Box ||
