@@ -4,7 +4,7 @@ public class Solution
     {
         var result = 0;
         var n = grid.Length;
-        var lastIndexOf1 = Array.ConvertAll(
+        var last1 = Array.ConvertAll(
             grid, row => row.LastIndexOf(1));
 
         for (var target = 0; target < n; target++)
@@ -21,7 +21,7 @@ public class Solution
         {
             for (source = target; source < n; source++)
             {
-                if (lastIndexOf1[source] <= target)
+                if (last1[source] <= target)
                     return true;
             }
 
@@ -32,8 +32,8 @@ public class Solution
         {
             for (var i = source; i > target; i--)
             {
-                ref var a = ref lastIndexOf1[i - 1];
-                ref var b = ref lastIndexOf1[i];
+                ref var a = ref last1[i - 1];
+                ref var b = ref last1[i];
                 (a, b) = (b, a);
             }
 
