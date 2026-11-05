@@ -9,13 +9,13 @@ public class Solution
     }
 }
 
-public record struct Complex(int Real, int Imaginary)
+public readonly record struct Complex(int Real, int Imaginary)
 {
-    public static Complex Parse(string s)
+    public static Complex Parse(ReadOnlySpan<char> s)
     {
         var plus = s.IndexOf('+');
-        var real = int.Parse(s.AsSpan(..plus));
-        var imag = int.Parse(s.AsSpan(++plus..^1));
+        var real = int.Parse(s[..plus++]);
+        var imag = int.Parse(s[plus..^1]);
         return new Complex(real, imag);
     }
 
@@ -26,8 +26,5 @@ public record struct Complex(int Real, int Imaginary)
         return new Complex(real, imag);
     }
 
-    public override string ToString()
-    {
-        return $"{Real}+{Imaginary}i";
-    }
+    public override string ToString() => $"{Real}+{Imaginary}i";
 }
