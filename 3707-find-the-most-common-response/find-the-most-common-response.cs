@@ -7,7 +7,7 @@ public class Solution
         var freq = new Dictionary<string, int>(comparer);
 
         foreach (var response in responses)
-        foreach (var unique in new HashSet<string>(response, comparer))
+        foreach (var unique in response.Distinct(comparer))
         {
             var f = freq[unique] = freq.GetValueOrDefault(unique) + 1;
 
