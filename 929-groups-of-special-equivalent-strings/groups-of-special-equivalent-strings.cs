@@ -10,11 +10,8 @@ public class Solution
         var half = (n + 1) / 2;
         Span<char> buff = stackalloc char[n];
 
-        for (var i = 0; i < n; i += 2)
-            buff[index++] = word[i];
-
-        for (var i = 1; i < n; i += 2)
-            buff[index++] = word[i];
+        for (var i = 0; i < n; i++)
+            buff[(i % 2) * half + i / 2] = word[i];
 
         buff[..half].Sort();
         buff[half..].Sort();
