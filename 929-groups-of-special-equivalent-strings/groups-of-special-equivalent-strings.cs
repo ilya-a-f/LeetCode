@@ -1,7 +1,7 @@
 public class Solution
 {
     public int NumSpecialEquivGroups(string[] words) =>
-        words.GroupBy(Normalize).Count();
+        words.GroupBy(Normalize, StringComparer.Ordinal).Count();
 
     public string Normalize(string word)
     {
@@ -11,10 +11,8 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if (int.IsEvenInteger(i))
-                buff[i / 2] = word[i];
-            else if (int.IsOddInteger(i))
-                buff[i / 2 + half] = word[i];
+            var j = (i & 1) * half;
+            buff[j + i / 2] = word[i];
         }
 
         buff[..half].Sort();
