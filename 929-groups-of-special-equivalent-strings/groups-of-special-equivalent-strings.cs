@@ -1,7 +1,7 @@
 public class Solution
 {
     public int NumSpecialEquivGroups(string[] words) =>
-        words.GroupBy(Normalize, StringComparer.Ordinal).Count();
+        words.GroupBy(Normalize).Count();
 
     public string Normalize(string word)
     {
