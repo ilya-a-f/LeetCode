@@ -12,8 +12,7 @@ public class Solution
         {
             var f = freq[unique] = freq.GetValueOrDefault(unique) + 1;
 
-            if (f > resultCount ||
-                f == resultCount &&
+            if (f > resultCount || f == resultCount &&
                 comparer.Compare(unique, result) < 0)
                 (result, resultCount) = (unique, f);
         }
