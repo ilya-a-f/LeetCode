@@ -3,9 +3,9 @@ public class Solution
     public int ReinitializePermutation(int n)
     {
         var result = 0;
-        Span<int> arr  = stackalloc int[n];
         Span<int> init = stackalloc int[n];
         Span<int> perm = stackalloc int[n];
+        Span<int> arr  = stackalloc int[n];
 
         for (var i = 0; i < n; i++)
             init[i] = perm[i] = i;
