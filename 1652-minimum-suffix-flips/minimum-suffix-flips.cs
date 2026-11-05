@@ -2,13 +2,11 @@ public class Solution
 {
     public int MinFlips(string target)
     {
-        var result = 0;
+        var flips = 0;
 
         foreach (var c in target)
-        {
-            result += (c - '0') ^ result & 1;
-        }
+            flips += (c ^ flips) & 1;
 
-        return result;
+        return flips;
     }
 }
