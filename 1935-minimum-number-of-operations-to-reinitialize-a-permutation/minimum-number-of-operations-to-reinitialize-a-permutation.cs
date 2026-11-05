@@ -3,18 +3,16 @@ public class Solution
     public int ReinitializePermutation(int n)
     {
         var result = 0;
-        var isInitial = false;
-        Span<int> arr = stackalloc int[n];
+        Span<int> arr  = stackalloc int[n];
         Span<int> perm = stackalloc int[n];
 
         for (var i = 0; i < n; i++)
             arr[i] = i;
 
-        while (!isInitial)
+        for (var isInitial = false; !isInitial; result += 1)
         {
-            result += 1;
-            arr.CopyTo(perm);
             isInitial = true;
+            arr.CopyTo(perm);
 
             for (var i = 0; i < n; i++)
             {
