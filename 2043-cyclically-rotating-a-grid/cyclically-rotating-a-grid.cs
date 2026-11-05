@@ -47,11 +47,11 @@ public class Solution
 
                 if ((pos -= height - 1) < width)
                     return ref grid[bottom][right - pos];
-                
+
                 if ((pos -= width - 1) < height)
                     return ref grid[bottom - pos][left];
 
-                throw new Exception("Error");
+                throw new Exception("Unreachable code");
             }
         }
     }
