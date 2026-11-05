@@ -7,6 +7,7 @@ public class Solution
     {
         var index = 0;
         var n = word.Length;
+        var half = (n + 1) / 2;
         Span<char> buff = stackalloc char[n];
 
         for (var i = 0; i < n; i += 2)
@@ -15,8 +16,8 @@ public class Solution
         for (var i = 1; i < n; i += 2)
             buff[index++] = word[i];
 
-        buff[..(n / 2)].Sort();
-        buff[(n / 2)..].Sort();
+        buff[..half].Sort();
+        buff[half..].Sort();
         return new string(buff);
     }
 }
