@@ -5,23 +5,15 @@ public class Solution
         var (result, resultCount) = ("", 0);
         var comparer = StringComparer.Ordinal;
         var freq = new Dictionary<string, int>(comparer);
-        var unique = new HashSet<string>(comparer);
 
-        foreach (var day in responses)
+        foreach (var response in responses)
+        foreach (var unique in new HashSet<string>(response, comparer))
         {
-            unique.Clear();
+            var f = freq[unique] = freq.GetValueOrDefault(unique) + 1;
 
-            foreach (var response in day)
-            {
-                if (!unique.Add(response))
-                    continue;
-
-                var f = freq[response] = freq.GetValueOrDefault(response) + 1;
-
-                if (f > resultCount || f == resultCount &&
-                    comparer.Compare(response, result) < 0)
-                    (result, resultCount) = (response, f);
-            }
+            if (f > resultCount || f == resultCount &&
+                comparer.Compare(unique, result) < 0)
+                (result, resultCount) = (unique, f);
         }
 
         return result;
