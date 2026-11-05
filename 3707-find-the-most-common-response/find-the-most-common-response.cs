@@ -2,10 +2,9 @@ public class Solution
 {
     public string FindCommonResponse(IList<IList<string>> responses)
     {
+        var (result, resultCount) = ("", 0);
         var comparer = StringComparer.Ordinal;
         var freq = new Dictionary<string, int>(comparer);
-        var result = "";
-        var resultCount = 0;
 
         foreach (var response in responses)
         foreach (var unique in response.Distinct(comparer))
