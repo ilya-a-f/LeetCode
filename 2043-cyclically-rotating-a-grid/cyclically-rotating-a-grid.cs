@@ -23,6 +23,9 @@ public class Solution
             var length = 2 * (width + height - 2);
             var shift = k % length;
 
+            if (shift == 0)
+                return;
+
             Reverse(0, shift - 1);
             Reverse(shift, length - 1);
             Reverse(0, length - 1);
