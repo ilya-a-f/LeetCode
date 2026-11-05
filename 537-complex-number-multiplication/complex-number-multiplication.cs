@@ -1,6 +1,6 @@
 public class Solution
 {
-    public record Complex(int Real, int Imaginary)
+    public record struct Complex(int Real, int Imaginary)
     {
         public static Complex Parse(string s)
         {
