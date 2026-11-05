@@ -4,8 +4,8 @@ public class Solution
     {
         var result = 0;
         var isInitial = true;
+        Span<int> arr = stackalloc int[n];
         Span<int> perm = stackalloc int[n];
-        Span<int> arr  = stackalloc int[n];
 
         for (var i = 0; i < n; i++)
             perm[i] = i;
