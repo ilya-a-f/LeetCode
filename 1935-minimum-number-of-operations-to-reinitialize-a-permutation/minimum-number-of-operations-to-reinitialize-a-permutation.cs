@@ -7,12 +7,11 @@ public class Solution
         Span<int> perm = stackalloc int[n];
 
         for (var i = 0; i < n; i++)
-            arr[i] = i;
+            perm[i] = i;
 
-        for (var isInitial = false; !isInitial; result += 1)
+        for (var isInitial = false; !isInitial; result++)
         {
             isInitial = true;
-            arr.CopyTo(perm);
 
             for (var i = 0; i < n; i++)
             {
@@ -24,6 +23,8 @@ public class Solution
 
                 isInitial &= arr[i] == i;
             }
+
+            arr.CopyTo(perm);
         }
 
         return result;
