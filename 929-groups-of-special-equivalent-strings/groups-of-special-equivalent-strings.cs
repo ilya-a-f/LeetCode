@@ -5,10 +5,9 @@ public class Solution
 
     public string Normalize(string word)
     {
-        var n = word.Length;
-        var half = word.Length / 2;
-        Span<char> buff = stackalloc char[n];
         var index = 0;
+        var n = word.Length;
+        Span<char> buff = stackalloc char[n];
 
         for (var i = 0; i < n; i += 2)
             buff[index++] = word[i];
@@ -16,8 +15,8 @@ public class Solution
         for (var i = 1; i < n; i += 2)
             buff[index++] = word[i];
 
-        buff[..half].Sort();
-        buff[half..].Sort();
+        buff[..(n / 2)].Sort();
+        buff[(n / 2)..].Sort();
         return new string(buff);
     }
 }
