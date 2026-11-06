@@ -27,7 +27,7 @@ public class UndergroundSystem
     public double GetAverageTime(string startStation, string endStation)
     {
         var route = new Route(startStation, endStation);
-        var stats = routeStats[route];
+        var stats = routeStats.GetValueOrDefault(route);
         return 1d * stats.TotalTime / stats.Count;
     }
 }
