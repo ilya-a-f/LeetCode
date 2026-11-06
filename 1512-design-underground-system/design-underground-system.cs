@@ -1,32 +1,31 @@
 using static System.Runtime.InteropServices.CollectionsMarshal;
 
-record struct TravelCheckIn(string Station, int Time);
-record struct TravelRoute(string Start, string End);
-record struct TravelStats(int TotalTime, int Count);
+record struct CheckIn(string Station, int Time);
+record struct Route(string Start, string End);
+record struct Stats(int TotalTime, int Count);
 
 public class UndergroundSystem
 {
-    Dictionary<int, TravelCheckIn> activeCheckIns = [];
-    Dictionary<TravelRoute, TravelStats> routeStats = [];
+    Dictionary<int, CheckIn> activeCheckIns = [];
+    Dictionary<Route, Stats> routeStats = [];
 
-    public void CheckIn(int id, string stationName, int time)
+    public void CheckIn(int id, string stationName, int inTime)
     {
-        var checkIn = new TravelCheckIn(stationName, time);
-        activeCheckIns.Add(id, checkIn);
+        activeCheckIns.Add(id, new CheckIn(stationName, inTime));
     }
 
-    public void CheckOut(int id, string stationName, int time)
+    public void CheckOut(int id, string stationName, int outTime)
     {
         activeCheckIns.Remove(id, out var checkIn);
-        var route = new TravelRoute(checkIn.Station, stationName);
+        var route = new Route(checkIn.Station, stationName);
         ref var stats = ref GetValueRefOrAddDefault(routeStats, route, out _);
-        stats.TotalTime += time - checkIn.Time;
+        stats.TotalTime += outTime - checkIn.Time;
         stats.Count += 1;
     }
 
     public double GetAverageTime(string startStation, string endStation)
     {
-        var route = new TravelRoute(startStation, endStation);
+        var route = new Route(startStation, endStation);
         var (totalTime, count) = routeStats[route];
         return 1d * totalTime / count;
     }
