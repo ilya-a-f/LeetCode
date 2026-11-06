@@ -1,18 +1,17 @@
 using static System.Runtime.InteropServices.CollectionsMarshal;
 
-record struct CheckIn(string Station, int Time);
+record struct Check(string Station, int Time);
 record struct Route(string Start, string End);
 record struct Stats(int TotalTime, int Count);
 
 public class UndergroundSystem
 {
     Dictionary<Route, Stats> routeStats = [];
-
-    Dictionary<int, CheckIn> activeCheckIns = [];
+    Dictionary<int, Check> activeCheckIns = [];
 
     public void CheckIn(int id, string stationName, int inTime)
     {
-        activeCheckIns.Add(id, new CheckIn(stationName, inTime));
+        activeCheckIns.Add(id, new Check(stationName, inTime));
     }
 
     public void CheckOut(int id, string stationName, int outTime)
