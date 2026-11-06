@@ -9,15 +9,15 @@ public class Bitset
     public void Fix(int idx)
     {
         count -= bits[idx] ? 1 : 0;
+        count += flip ? 0 : 1;
         bits[idx] = !flip;
-        count += bits[idx] ? 1 : 0;
     }
 
     public void Unfix(int idx)
     {
         count -= bits[idx] ? 1 : 0;
+        count += flip ? 1 : 0;
         bits[idx] = flip;
-        count += bits[idx] ? 1 : 0;
     }
 
     public void Flip() => flip ^= true;
