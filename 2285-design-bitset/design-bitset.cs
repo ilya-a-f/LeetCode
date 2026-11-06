@@ -49,7 +49,7 @@ public class Bitset
 
     public int Count() => flip == 0 ? count : size - count;
 
-    public string ToString() => string.Create(size, this, (span, bs) =>
+    public string ToString() => string.Create(size, 0, (span, _) =>
     {
         for (var i = 0; i < size; i++)
             span[i] = (char)('0' + this[i] ^ flip);
