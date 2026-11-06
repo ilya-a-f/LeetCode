@@ -8,16 +8,16 @@ public class Bitset
 
     public void Fix(int idx)
     {
-        count -= bits[idx] ? 1 : 0;
+        count -= Convert.ToInt32(bits[idx]);
+        count += Convert.ToInt32(!flip);
         bits[idx] = !flip;
-        count += bits[idx] ? 1 : 0;
     }
 
     public void Unfix(int idx)
     {
-        count -= bits[idx] ? 1 : 0;
+        count -= Convert.ToInt32(bits[idx]);
+        count += Convert.ToInt32(flip);
         bits[idx] = flip;
-        count += bits[idx] ? 1 : 0;
     }
 
     public void Flip() => flip ^= true;
