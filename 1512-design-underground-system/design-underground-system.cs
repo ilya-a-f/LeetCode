@@ -1,8 +1,8 @@
 using static System.Runtime.InteropServices.CollectionsMarshal;
 
-record struct Check(string Station, int Time);
 record struct Route(string Start, string End);
 record struct Stats(int TotalTime, int Count);
+record struct Check(string Station, int Time);
 
 public class UndergroundSystem
 {
