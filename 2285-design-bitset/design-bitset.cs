@@ -33,16 +33,13 @@ public class Bitset
 
     public int Count() => isFlipped ? size - setBits : setBits;
 
-    public string ToString()
+    public string ToString() => string.Create(
+        size, this, (span, _) =>
     {
-        Span<char> buffer = stackalloc char[size];
-
         for (var i = 0; i < store.Length; i++)
         {
             var bit = isFlipped ? 1 - store[i] : store[i];
-            buffer[i] = (char)('0' + bit);
+            span[i] = (char)('0' + bit);
         }
-
-        return new string(buffer);
-    }
+    });
 }
