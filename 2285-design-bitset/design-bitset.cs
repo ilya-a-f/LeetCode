@@ -10,8 +10,7 @@ public class Bitset
     {
         count += flip ? 0 : 1;
         count -= bits[idx] ? 1 : 0;
-        bits[idx] = flip;
-        bits[idx] ^= true;
+        bits[idx] = !flip;
     }
 
     public void Unfix(int idx)
@@ -33,8 +32,8 @@ public class Bitset
     {
         for (var i = 0; i < bits.Length; i++)
         {
-            var bit = bits[i] ? 1 : 0;
-            span[i] = (char)(flip ? '1' - bit : '0' + bit);
+            var bit = bits[i] ^ flip ? 1 : 0;
+            span[i] = (char)('0' + bit);
         }
     });
 }
