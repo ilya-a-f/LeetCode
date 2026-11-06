@@ -52,6 +52,6 @@ public class Bitset
     public string ToString() => string.Create(size, 0, (span, _) =>
     {
         for (var i = 0; i < size; i++)
-            span[i] = (char)('0' + this[i] ^ flip);
+            span[i] = (char)('0' + (this[i] ^ flip));
     });
 }
