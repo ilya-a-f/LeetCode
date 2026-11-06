@@ -14,7 +14,8 @@ public class Bitset
     public void Fix(int idx)
     {
         setBits += (flip ^ 1) - store[idx];
-        store[idx] = (byte)(flip ^ 1);
+        store[idx] = flip;
+        store[idx] ^= 1;
     }
 
     public void Unfix(int idx)
