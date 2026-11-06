@@ -6,15 +6,15 @@ public class Bitset
 
     public void Fix(int idx)
     {
-        popCount -= Convert.ToInt32(bits[idx]);
-        popCount += Convert.ToInt32(!lazyFlip);
+        popCount -= bits[idx] ? 1 : 0;
+        popCount += !lazyFlip ? 1 : 0;
         bits[idx] = !lazyFlip;
     }
 
     public void Unfix(int idx)
     {
-        popCount -= Convert.ToInt32(bits[idx]);
-        popCount += Convert.ToInt32(lazyFlip);
+        popCount -= bits[idx] ? 1 : 0;
+        popCount += lazyFlip  ? 1 : 0;
         bits[idx] = lazyFlip;
     }
 
