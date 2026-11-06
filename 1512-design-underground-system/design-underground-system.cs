@@ -6,8 +6,9 @@ record struct Stats(int TotalTime, int Count);
 
 public class UndergroundSystem
 {
-    Dictionary<int, CheckIn> activeCheckIns = [];
     Dictionary<Route, Stats> routeStats = [];
+
+    Dictionary<int, CheckIn> activeCheckIns = [];
 
     public void CheckIn(int id, string stationName, int inTime)
     {
@@ -26,7 +27,7 @@ public class UndergroundSystem
     public double GetAverageTime(string startStation, string endStation)
     {
         var route = new Route(startStation, endStation);
-        var (totalTime, count) = routeStats[route];
-        return 1d * totalTime / count;
+        var stats = routeStats[route];
+        return 1d * stats.TotalTime / stats.Count;
     }
 }
