@@ -1,8 +1,6 @@
 public class Bitset
 {
-    bool flip;
-    int count;
-    BitArray bits;
+    BitArray bits; int count; bool flip;
 
     public Bitset(int size) => bits = new(size);
 
