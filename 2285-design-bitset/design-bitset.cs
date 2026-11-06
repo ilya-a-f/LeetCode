@@ -1,40 +1,37 @@
 public class Bitset
 {
-    int size = 0;
-    int setBits = 0;
-    byte[] store = [];
-    byte flip = 0;
+    byte flip;
+    int count;
+    byte[] bits;
 
-    public Bitset(int size)
-    {
-        this.size = size;
-        this.store = new byte[size];
-    }
+    public Bitset(int size) => bits = new byte[size];
 
     public void Fix(int idx)
     {
-        setBits += (flip ^ 1) - store[idx];
-        store[idx] = flip;
-        store[idx] ^= 1;
+        count += flip ^ 1;
+        count -= bits[idx];
+        bits[idx] = flip;
+        bits[idx] ^= 1;
     }
 
     public void Unfix(int idx)
     {
-        setBits += flip - store[idx];
-        store[idx] = flip;
+        count += flip;
+        count -= bits[idx];
+        bits[idx] = flip;
     }
 
     public void Flip() => flip ^= 1;
 
-    public bool All() => flip == 0 ? setBits == size : setBits == 0;
+    public bool All() => count == (flip == 0 ? bits.Length : 0);
 
-    public bool One() => flip == 0 ? setBits != 0 : setBits != size;
+    public bool One() => count != (flip != 0 ? bits.Length : 0);
 
-    public int Count() => flip == 0 ? setBits : size - setBits;
+    public int Count() => flip == 0 ? count : bits.Length - count;
 
-    public string ToString() => string.Create(size, 0, (span, _) =>
+    public string ToString() => string.Create(bits.Length, 0, (span, _) =>
     {
-        for (var i = 0; i < size; i++)
-            span[i] = (char)('0' + store[i] ^ flip);
+        for (var i = 0; i < bits.Length; i++)
+            span[i] = (char)('0' + bits[i] ^ flip);
     });
 }
