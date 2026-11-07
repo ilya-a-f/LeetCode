@@ -2,12 +2,20 @@ public class Solution
 {
     public int CountPalindromicSubsequence(string s)
     {
-        var indices = new List<int>['z' - 'a' + 1];
+        var freq = new int['z' - 'a' + 1];
+        for (var i = 0; i < s.Length; i++)
+            freq[s[i] - 'a'] += 1;
+
+        var indices = new int['z' - 'a' + 1][];
+        for (var j = 0; j < indices.Length; j++)
+            indices[j] = new int[freq[j]];
+
+        Array.Clear(freq);
 
         for (var i = 0; i < s.Length; i++)
         {
-            indices[s[i] - 'a'] ??= new();
-            indices[s[i] - 'a'].Add(i);
+            var idx = freq[s[i] - 'a']++;
+            indices[s[i] - 'a'][idx] = i;
         }
 
         var result = 0;
@@ -15,8 +23,8 @@ public class Solution
         for (var mid = 0; mid < indices.Length; mid++)
         for (var end = 0; end < indices.Length; end++)
         {
-            if (indices[mid] == null ||
-                indices[end] == null)
+            if (indices[mid].Length == 0 ||
+                indices[end].Length < 2)
                 continue;
 
             var first = indices[end][0];
