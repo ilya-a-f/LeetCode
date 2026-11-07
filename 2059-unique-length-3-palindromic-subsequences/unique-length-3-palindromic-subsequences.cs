@@ -12,8 +12,8 @@ public class Solution
 
         var result = 0;
 
-        for (var mid = 0; mid < 'z' - 'a' + 1; mid++)
-        for (var end = 0; end < 'z' - 'a' + 1; end++)
+        for (var mid = 0; mid < indices.Length; mid++)
+        for (var end = 0; end < indices.Length; end++)
         {
             if (indices[mid] == null ||
                 indices[end] == null)
