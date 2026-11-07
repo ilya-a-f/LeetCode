@@ -26,6 +26,7 @@ public class Solution
         return result;
     }
 
+    // 'a'..'z' -> [0..s.Length - 1]
     int[][] BuildIndicesArr(string s)
     {
         var freq = new int['z' - 'a' + 1];
