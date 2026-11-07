@@ -2,51 +2,30 @@ public class Solution
 {
     public int CountPalindromicSubsequence(string s)
     {
-        var result = 0;
-        var indices = BuildIndicesArr(s);
+        var fst = new Dictionary<char, int>();
+        var lst = new Dictionary<char, int>();
 
-        for (var inner = 0; inner < indices.Length; inner++)
-        for (var outer = 0; outer < indices.Length; outer++)
+        for (var i = 0; i < s.Length; i++)
         {
-            if (indices[inner].Length == 0 ||
-                indices[outer].Length < 2)
-                continue;
+            fst.TryAdd(s[i], i);
+            lst[s[i]] = i;
+        }
 
-            var first = indices[outer][0];
-            var last = indices[outer][^1];
+        var result = 0;
+        var unique = new HashSet<char>();
 
-            var idx = indices[inner].BinarySearch(first);
-            var upperBound = Math.Abs(idx + 1);
+        foreach (var (chr, first) in fst)
+        {
+            var last = lst[chr];
+            unique.Clear();
 
-            if (indices[inner].Length > upperBound &&
-                indices[inner][upperBound] < last)
-                result += 1;
+            for (var i = first + 1; i < last; i++)
+            {
+                if (unique.Add(s[i]))
+                    result += 1;
+            }
         }
 
         return result;
-    }
-
-    // 'a'..'z' -> [0..s.Length - 1]
-    int[][] BuildIndicesArr(string s)
-    {
-        var freq = new int['z' - 'a' + 1];
-
-        for (var i = 0; i < s.Length; i++)
-            freq[s[i] - 'a'] += 1;
-
-        var indices = new int['z' - 'a' + 1][];
-
-        for (var j = 0; j < indices.Length; j++)
-            indices[j] = new int[freq[j]];
-
-        Array.Clear(freq);
-
-        for (var i = 0; i < s.Length; i++)
-        {
-            var idx = freq[s[i] - 'a']++;
-            indices[s[i] - 'a'][idx] = i;
-        }
-
-        return indices;
     }
 }
