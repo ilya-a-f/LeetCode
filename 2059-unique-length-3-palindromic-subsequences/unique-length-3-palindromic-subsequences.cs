@@ -25,8 +25,7 @@ public class Solution
     // 'a'..'z' -> [0..s.Length - 1]
     Dictionary<char, List<int>> BuildIndicesDict(string s)
     {
-        var hint = 'z' - 'a' + 1;
-        var indices = new Dictionary<char, List<int>>(hint);
+        var indices = new Dictionary<char, List<int>>();
 
         for (var i = 0; i < s.Length; i++)
         {
