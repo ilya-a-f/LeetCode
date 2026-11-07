@@ -15,11 +15,10 @@ public class Solution
             var first = indices[outer][0];
             var last = indices[outer][^1];
 
-
-            var idx = Array.BinarySearch(indices[inner], first);
+            var idx = indices[inner].BinarySearch(first);
             var pos = Math.Abs(idx + 1);
 
-            if (pos < indices[inner].Length &&
+            if (pos  < indices[inner].Length &&
                 last > indices[inner][pos])
                 result += 1;
         }
