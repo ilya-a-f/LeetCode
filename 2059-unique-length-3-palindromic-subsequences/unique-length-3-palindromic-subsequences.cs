@@ -19,7 +19,7 @@ public class Solution
             var upperBound = Math.Abs(idx + 1);
 
             if (upperBound < indices[inner].Length &&
-                last > indices[inner][upperBound])
+                indices[inner][upperBound] < last)
                 result += 1;
         }
 
