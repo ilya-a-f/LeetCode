@@ -8,9 +8,6 @@ public class Solution
         foreach (var (inner, innerList) in indices)
         foreach (var (outer, outerList) in indices)
         {
-            if (outerList.Count < 2)
-                continue;
-
             var first = outerList[0];
             var last = outerList[^1];
 
