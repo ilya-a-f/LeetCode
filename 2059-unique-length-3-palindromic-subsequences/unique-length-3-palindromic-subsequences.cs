@@ -3,7 +3,7 @@ public class Solution
     public int CountPalindromicSubsequence(string s)
     {
         var result = 0;
-        var indices = InitIndicesArr(s);
+        var indices = BuildIndicesArr(s);
 
         for (var inner = 0; inner < indices.Length; inner++)
         for (var outer = 0; outer < indices.Length; outer++)
@@ -28,13 +28,14 @@ public class Solution
         return result;
     }
 
-    int[][] InitIndicesArr(string s)
+    int[][] BuildIndicesArr(string s)
     {
         var freq = new int['z' - 'a' + 1];
-        var indices = new int['z' - 'a' + 1][];
 
         for (var i = 0; i < s.Length; i++)
             freq[s[i] - 'a'] += 1;
+
+        var indices = new int['z' - 'a' + 1][];
 
         for (var j = 0; j < indices.Length; j++)
             indices[j] = new int[freq[j]];
