@@ -2,37 +2,28 @@ public class Solution
 {
     public int CountPalindromicSubsequence(string s)
     {
-        var n = s.Length;
-        var prefix = new int[n];
-        var suffix = new int[n];
+        var result = 0;
 
-        for (var i = 0; i < s.Length; i++)
+        for (var c = 'a'; c <= 'z'; c++)
         {
-            var j = s.Length - i - 1;
+            var beg = s.IndexOf(c);
+            var end = s.LastIndexOf(c);
 
-            prefix[i] = 1 << s[i];
-            suffix[j] = 1 << s[j];
+            if (beg == end)
+                continue;
 
-            if (i - 1 >= 0)
-                prefix[i] |= prefix[i - 1];
-            
-            if (j + 1 < n)
-                suffix[j] |= suffix[j + 1];
-        }
+            var mid = 0;
 
-        var palindromes = new HashSet<string>();
-
-        for (var i = 1; i < n - 1; i++)
-        {
-            var ends = prefix[i - 1] & suffix[i + 1];
-
-            for (var j = 'a'; j <= 'z'; j++)
+            for (var j = beg + 1; j < end; j++)
             {
-                if (((ends >> j) & 1) != 0)
-                    palindromes.Add($"{j}{s[i]}{j}");
+                if ((mid & 1 << s[j]) == 0)
+                {
+                    mid |= 1 << s[j];
+                    result += 1;
+                }
             }
         }
 
-        return palindromes.Count;        
+        return result;
     }
 }
