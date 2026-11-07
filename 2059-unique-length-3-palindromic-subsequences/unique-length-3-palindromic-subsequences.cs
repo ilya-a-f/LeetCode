@@ -16,10 +16,10 @@ public class Solution
             var last = indices[outer][^1];
 
             var idx = indices[inner].BinarySearch(first);
-            var pos = Math.Abs(idx + 1);
+            var upperBound = Math.Abs(idx + 1);
 
-            if (pos  < indices[inner].Length &&
-                last > indices[inner][pos])
+            if (upperBound < indices[inner].Length &&
+                last > indices[inner][upperBound])
                 result += 1;
         }
 
