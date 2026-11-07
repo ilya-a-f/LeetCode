@@ -20,10 +20,7 @@ public class Solution
             unique.Clear();
 
             for (var i = first + 1; i < last; i++)
-            {
-                if (unique.Add(s[i]))
-                    result += 1;
-            }
+                result += unique.Add(s[i]) ? 1 : 0;
         }
 
         return result;
