@@ -5,17 +5,17 @@ public class Solution
         var result = 0;
         var indices = BuildIndicesDict(s);
 
-        foreach (var (inner, innerList) in indices)
-        foreach (var (outer, outerList) in indices)
+        foreach (var innerIndices in indices.Values)
+        foreach (var outerIndices in indices.Values)
         {
-            var first = outerList[0];
-            var last = outerList[^1];
+            var first = outerIndices[0];
+            var last = outerIndices[^1];
 
-            var idx = innerList.BinarySearch(first);
+            var idx = innerIndices.BinarySearch(first);
             var upperBound = Math.Abs(idx + 1);
 
-            if (innerList.Count > upperBound &&
-                innerList[upperBound] < last)
+            if (innerIndices.Count > upperBound &&
+                innerIndices[upperBound] < last)
                 result += 1;
         }
 
