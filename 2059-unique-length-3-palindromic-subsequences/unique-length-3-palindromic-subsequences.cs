@@ -5,17 +5,17 @@ public class Solution
         var result = 0;
         var indices = InitIndicesArr(s);
 
-        for (var mid = 0; mid < indices.Length; mid++)
-        for (var end = 0; end < indices.Length; end++)
+        for (var inner = 0; inner < indices.Length; inner++)
+        for (var outer = 0; outer < indices.Length; outer++)
         {
-            if (indices[mid].Length == 0 ||
-                indices[end].Length < 2)
+            if (indices[inner].Length == 0 ||
+                indices[outer].Length < 2)
                 continue;
 
-            var first = indices[end][0];
-            var last = indices[end][^1];
+            var first = indices[outer][0];
+            var last = indices[outer][^1];
 
-            foreach (var idx in indices[mid])
+            foreach (var idx in indices[inner])
             {
                 if (first < idx && idx < last)
                 {
