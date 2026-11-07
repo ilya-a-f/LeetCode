@@ -15,14 +15,13 @@ public class Solution
             var first = indices[outer][0];
             var last = indices[outer][^1];
 
-            foreach (var idx in indices[inner])
-            {
-                if (first < idx && idx < last)
-                {
-                    result += 1;
-                    break;
-                }
-            }
+
+            var idx = Array.BinarySearch(indices[inner], first);
+            var pos = Math.Abs(idx + 1);
+
+            if (pos < indices[inner].Length &&
+                last > indices[inner][pos])
+                result += 1;
         }
 
         return result;
