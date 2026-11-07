@@ -18,7 +18,7 @@ public class Solution
             var idx = indices[inner].BinarySearch(first);
             var upperBound = Math.Abs(idx + 1);
 
-            if (upperBound < indices[inner].Length &&
+            if (indices[inner].Length > upperBound &&
                 indices[inner][upperBound] < last)
                 result += 1;
         }
