@@ -2,24 +2,32 @@ public class Solution
 {
     public int CountPalindromicSubsequence(string s)
     {
+        var indices = new List<int>['z' - 'a' + 1];
+
+        for (var i = 0; i < s.Length; i++)
+        {
+            indices[s[i] - 'a'] ??= new();
+            indices[s[i] - 'a'].Add(i);
+        }
+
         var result = 0;
 
-        for (var c = 'a'; c <= 'z'; c++)
+        for (var mid = 0; mid < 'z' - 'a' + 1; mid++)
+        for (var end = 0; end < 'z' - 'a' + 1; end++)
         {
-            var beg = s.IndexOf(c);
-            var end = s.LastIndexOf(c);
-
-            if (beg == end)
+            if (indices[mid] == null ||
+                indices[end] == null)
                 continue;
 
-            var mid = 0;
+            var first = indices[end][0];
+            var last = indices[end][^1];
 
-            for (var j = beg + 1; j < end; j++)
+            foreach (var idx in indices[mid])
             {
-                if ((mid & 1 << s[j]) == 0)
+                if (first < idx && idx < last)
                 {
-                    mid |= 1 << s[j];
                     result += 1;
+                    break;
                 }
             }
         }
