@@ -5,13 +5,13 @@ public class Solution
         var m = tasks.Length;
         var n = servers.Length;
         var result = new int[m];
-        var taskQueue = new Queue<int>();
+        var taskQueue = new Queue<int>(m);
 
         var serverComparer = Comparer<int>.Create((a, b) =>
             servers[a] != servers[b] ? servers[a] - servers[b] : a - b);
 
-        var freeServers = new PriorityQueue<int, int>(serverComparer);
-        var busyServers = new PriorityQueue<int, int>();
+        var freeServers = new PriorityQueue<int, int>(n, serverComparer);
+        var busyServers = new PriorityQueue<int, long>(n);
 
         for (var i = 0; i < n; i++)
             freeServers.Enqueue(i, i);
@@ -30,7 +30,7 @@ public class Solution
 
         return result;
 
-        void ScheduleTasks(int time)
+        void ScheduleTasks(long time)
         {
             while (busyServers.TryPeek(out _, out var end) && end <= time)
             {
