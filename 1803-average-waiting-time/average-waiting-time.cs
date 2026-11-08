@@ -5,11 +5,6 @@ public class Solution
         var finish = 0;
         var result = 0d;
 
-//         trip time --> current trip time
-// avg--> prev calculated avg
-// cnt --> prev cnt of trips
-// avg += (tripTime - avg) / (cnt + 1)
-
         for (var i = 0; i < customers.Length; i++)
         {
             var arrival = customers[i][0];
