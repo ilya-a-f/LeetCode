@@ -2,21 +2,16 @@ public class Solution
 {
     public double AverageWaitingTime(int[][] customers)
     {
-        var curTime = 0;
-        var totalTime = 0d;
-        var n = customers.Length;
+        var finish = 0;
+        var totalWaiting = 0d;
 
         foreach (var customer in customers)
         {
-            var arrival = customer[0];
-            var time = customer[1];
-
-            var startTime = Math.Max(curTime, arrival);
-            var endTime = startTime + time;
-            totalTime += endTime - arrival;            
-            curTime = endTime;
+            var (arrival, time) = (customer[0], customer[1]);
+            finish = Math.Max(finish, arrival) + time;
+            totalWaiting += finish - arrival;
         }
 
-        return totalTime / n;
+        return totalWaiting / customers.Length;
     }
 }
