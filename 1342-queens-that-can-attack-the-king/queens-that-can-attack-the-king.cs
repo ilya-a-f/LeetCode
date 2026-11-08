@@ -2,8 +2,9 @@ public class Solution
 {
     public IList<IList<int>> QueensAttacktheKing(int[][] queens, int[] king)
     {
+        var tuples = queens.Select(q => (q[0], q[1]));
+        var set = new HashSet<(int, int)>(tuples);
         var result = new List<IList<int>>();
-        var set = queens.Select(q => (q[0], q[1])).ToHashSet();
 
         for (var dx = -1; dx <= +1; dx++)
         for (var dy = -1; dy <= +1; dy++)
