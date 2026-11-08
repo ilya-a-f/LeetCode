@@ -8,7 +8,7 @@ public class Solution
 
         for (var i = 1; i < nums.Length; i++)
         {
-            if (nums[i] != nums[i - 1])
+            if (nums[i - 1] != nums[i])
                 steps += 1;
 
             result += steps;
