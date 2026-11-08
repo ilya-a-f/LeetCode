@@ -7,14 +7,14 @@ public class Solution
         const int Size = sizeof(int) * 8;
         Span<int> count = stackalloc int[Size];
 
-        foreach (var num in nums)
-        for (var i = 0; i < Size; i++)
-            count[i] += (num >> i) & 1;
-
         for (var i = 0; i < Size; i++)
         {
-            var c = count[i];
-            var f = 2L * c * c * (n - c) + c * c * c;
+            var c = 0L;
+
+            foreach (var num in nums)
+                c += (num >> i) & 1;
+
+            var f = 2 * c * c * (n - c) + c * c * c;
             var bit = long.IsOddInteger(f) ? 1 : 0;
             result |= bit << i;
         }
