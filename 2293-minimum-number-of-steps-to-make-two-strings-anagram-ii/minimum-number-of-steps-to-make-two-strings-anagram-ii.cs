@@ -8,10 +8,10 @@ public class Solution
         var freq = new Dictionary<char, int>(hint);
 
         foreach (var c in s)
-            GetValueRefOrAddDefault(freq, c, out _) += 1;
+            ++GetValueRefOrAddDefault(freq, c, out _);
 
         foreach (var c in t)
-            GetValueRefOrAddDefault(freq, c, out _) -= 1;
+            --GetValueRefOrAddDefault(freq, c, out _);
 
         return freq.Values.Sum(Math.Abs);
     }
