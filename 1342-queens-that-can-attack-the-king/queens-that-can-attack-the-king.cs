@@ -1,13 +1,19 @@
 public class Solution
 {
+    const int xSize = 8;
+    const int ySize = 8;
+
     public IList<IList<int>> QueensAttacktheKing(int[][] queens, int[] king)
     {
-        Span<bool> board = stackalloc bool[8 * 8];
         var result = new List<IList<int>>();
+        var (xKing, yKing) = (king[0], king[1]);
+        Span<bool> board = stackalloc bool[ySize * xSize];
 
         foreach (var queen in queens)
         {
-            var pos = Pos(queen[0], queen[1]);
+            var xQueen = queen[0];
+            var yQueen = queen[1];
+            var pos = Pos(xQueen, yQueen);
             board[pos] = true;
         }
 
@@ -17,7 +23,7 @@ public class Solution
             if (dx == 0 && dy == 0)
                 continue;
 
-            var (x, y) = (king[0], king[1]);
+            var (x, y) = (xKing, yKing);
 
             for (; IsValid(x, y); x += dx, y += dy)
             {
@@ -31,10 +37,10 @@ public class Solution
 
         return result;
 
-        static int Pos(int x, int y) => x * 8 + y;
+        static int Pos(int x, int y) => y * xSize + x;
 
         static bool IsValid(int x, int y) =>
-            x >= 0 && x < 8 &&
-            y >= 0 && y < 8;
+            x >= 0 && x < xSize &&
+            y >= 0 && y < ySize;
     }
 }
