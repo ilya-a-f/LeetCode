@@ -15,7 +15,6 @@ public class Solution
 
             for (; IsValid(x, y); x += dx, y += dy)
             {
-
                 if (set.Contains((x, y)))
                 {
                     result.Add([x, y]);
