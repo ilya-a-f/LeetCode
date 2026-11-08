@@ -4,8 +4,8 @@ public class Solution
 {
     public int MinSteps(string s, string t)
     {
-        var hint = 'z' - 'a' + 1;
-        var freq = new Dictionary<char, int>(hint);
+        //var hint = 'z' - 'a' + 1;
+        var freq = new Dictionary<char, int>();
 
         foreach (var c in s)
             ++GetValueRefOrAddDefault(freq, c, out _);
