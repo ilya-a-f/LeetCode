@@ -4,10 +4,8 @@ public class Solution
     {
         var result = 0;
         var n = nums.Length;
-        const int Size = sizeof(int) * 8;
-        Span<int> count = stackalloc int[Size];
 
-        for (var i = 0; i < Size; i++)
+        for (var i = 0; i < sizeof(int) * 8; i++)
         {
             var c = 0L;
 
