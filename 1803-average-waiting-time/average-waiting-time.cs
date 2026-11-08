@@ -2,7 +2,7 @@ public class Solution
 {
     public double AverageWaitingTime(int[][] customers)
     {
-        var finish = 0;
+        double finish = 0;
         double totalWaiting = 0;
 
         foreach (var customer in customers)
