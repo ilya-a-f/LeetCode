@@ -3,11 +3,18 @@ public class Solution
     const int xSize = 8;
     const int ySize = 8;
 
+    static readonly (int, int)[] directions =
+    {
+        (-1, -1), (-1, -0), (-1, +1),
+        (-0, -1),           (+0, +1),
+        (+1, -1), (+1, +0), (+1, +1),
+    };
+
     public IList<IList<int>> QueensAttacktheKing(int[][] queens, int[] king)
     {
-        var result = new List<IList<int>>();
         var (xKing, yKing) = (king[0], king[1]);
         Span<bool> board = stackalloc bool[ySize * xSize];
+        var result = new List<IList<int>>(directions.Length);
 
         foreach (var queen in queens)
         {
@@ -17,12 +24,8 @@ public class Solution
             board[pos] = true;
         }
 
-        for (var dx = -1; dx <= +1; dx++)
-        for (var dy = -1; dy <= +1; dy++)
+        foreach (var (dx, dy) in directions)
         {
-            if (dx == 0 && dy == 0)
-                continue;
-
             var (x, y) = (xKing + dx, yKing + dy);
 
             for (; IsValid(x, y); x += dx, y += dy)
