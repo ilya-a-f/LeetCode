@@ -23,7 +23,7 @@ public class Solution
             if (dx == 0 && dy == 0)
                 continue;
 
-            var (x, y) = (xKing, yKing);
+            var (x, y) = (xKing + dx, yKing + dy);
 
             for (; IsValid(x, y); x += dx, y += dy)
             {
