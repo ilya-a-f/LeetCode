@@ -29,7 +29,7 @@ public class Solution
             {
                 if (board[Pos(x, y)])
                 {
-                    result.Add(new[] { x, y });
+                    result.Add([x, y]);
                     break;
                 }
             }
