@@ -3,7 +3,7 @@ public class Solution
     public double AverageWaitingTime(int[][] customers)
     {
         var finish = 0;
-        double totalWaiting = 0;
+        var totalWaiting = 0L;
 
         foreach (var customer in customers)
         {
@@ -12,6 +12,6 @@ public class Solution
             totalWaiting += finish - arrival;
         }
 
-        return totalWaiting / customers.Length;
+        return 1d * totalWaiting / customers.Length;
     }
 }
