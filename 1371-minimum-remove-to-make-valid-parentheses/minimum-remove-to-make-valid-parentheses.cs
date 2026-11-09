@@ -2,9 +2,9 @@ public class Solution
 {
     public string MinRemoveToMakeValid(string s)
     {
+        var result = new StringBuilder();
         var skipF = MarkSkipped(0, s.Length - 1, +1, -1);
         var skipB = MarkSkipped(s.Length - 1, 0, -1, +1);
-        var result = new StringBuilder();
 
         // result
         for (var i = 0; i < s.Length; i++)
