@@ -2,15 +2,15 @@ public class Solution
 {
     const int MaxN = 1_000;
     static List<int> primes = [];
-    static List<int> prefixSum = [0];
+    static List<int> prefixSum = [];
 
     static Solution()
     {
-        var isPrime = new BitArray(MaxN + 1, true);
-        //isPrime.SetAll(true);
-        //prefixSum.Add(0);
-
         // sieve of eratosthenes
+        var isPrime = new BitArray(MaxN + 1);
+        isPrime.SetAll(true);
+        prefixSum.Add(0);
+
         for (var i = 2; i <= MaxN; i++)
         {
             if (!isPrime[i])
