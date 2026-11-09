@@ -3,33 +3,30 @@ public class Solution
     public string MinRemoveToMakeValid(string s)
     {
         var result = new StringBuilder();
-        var skipF = MarkSkipped(0, s.Length - 1, +1, -1);
-        var skipB = MarkSkipped(s.Length - 1, 0, -1, +1);
+        var skip = new BitArray(s.Length);
+        MarkSkipped(0, s.Length - 1, +1, -1);
+        MarkSkipped(s.Length - 1, 0, -1, +1);
 
-        // result
         for (var i = 0; i < s.Length; i++)
         {
-            if (!skipF[i] && !skipB[i])
-            {
+            if (!skip[i])
                 result.Append(s[i]);
-            }
         }
 
         return result.ToString();
 
-        BitArray MarkSkipped(int from, int to, int open, int close)
+        BitArray MarkSkipped(int from, int to, int deltaO, int deltaC)
         {
-            var skip = new BitArray(s.Length);
-            var step = to > from ? +1 : -1;
             var balance = 0;
+            var step = to > from ? +1 : -1;
 
             for (var i = from; i != to + step; i += step)
             {
                 balance += s[i] switch
                 {
-                    '(' => open,
-                    ')' => close,
-                    _  =>  0,
+                    '(' => deltaO,
+                    ')' => deltaC,
+                     _  => 0,
                 };
 
                 if (balance < 0)
