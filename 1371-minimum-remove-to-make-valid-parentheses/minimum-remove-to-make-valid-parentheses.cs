@@ -2,26 +2,26 @@ public class Solution
 {
     public string MinRemoveToMakeValid(string s)
     {
-        var result = new StringBuilder();
-        var buffer = new List<char>();
+        var buffer = s.ToCharArray();
         var balance = 0;
 
-        foreach (var c in s)
+        for (var i = 0; i < s.Length; i++)
         {
-            balance += c switch
+            balance += s[i] switch
             {
                 '(' => +1,
                 ')' => -1,
                  _  =>  0,
             };
 
-            if (balance >= 0)
-                buffer.Add(c);
-            else
+            if (balance < 0)
+            {
+                buffer[i] = '\0';
                 balance = 0;
+            }
         }
 
-        for (var i = 1; i <= buffer.Count && balance > 0; i++)
+        for (var i = 1; i <= buffer.Length && balance > 0; i++)
         {
             if (buffer[^i] == '(')
             {
@@ -29,6 +29,8 @@ public class Solution
                 balance -= 1;
             }
         }
+
+        var result = new StringBuilder();
 
         foreach (var c in buffer)
         {
