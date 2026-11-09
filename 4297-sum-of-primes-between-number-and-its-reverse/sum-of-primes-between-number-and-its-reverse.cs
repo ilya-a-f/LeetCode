@@ -1,16 +1,16 @@
 public class Solution
 {
     const int MaxN = 1_000;
-    static List<int> primes;
-    static List<int> prefixSum;
+    static List<int> primes = [];
+    static List<int> prefixSum = [];
 
     static Solution()
     {
         var isPrime = new BitArray(MaxN + 1);
-        prefixSum = new List<int>([0]);
-        primes = new List<int>();
         isPrime.SetAll(true);
+        prefixSum.Add(0);
 
+        // sieve of eratosthenes
         for (var i = 2; i <= MaxN; i++)
         {
             if (!isPrime[i])
@@ -33,11 +33,11 @@ public class Solution
 
         var min = Math.Min(n, reverse);
         var i = primes.BinarySearch(min);
-        var beg = Math.Max(i, ~i);
+        var beg = Math.Max(i, ~i); // lower bound
 
         var max = Math.Max(n, reverse);
         var j = primes.BinarySearch(max);
-        var end = Math.Abs(j + 1);
+        var end = Math.Abs(j + 1); // upper bound
 
         return prefixSum[end] - prefixSum[beg];
     }
