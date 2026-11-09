@@ -6,8 +6,8 @@ public class Solution
 
     static Solution()
     {
-        var isPrime = new BitArray(MaxN + 1);
-        isPrime.SetAll(true);
+        var isPrime = new BitArray(MaxN + 1, true);
+        //isPrime.SetAll(true);
         prefixSum.Add(0);
 
         // sieve of eratosthenes
