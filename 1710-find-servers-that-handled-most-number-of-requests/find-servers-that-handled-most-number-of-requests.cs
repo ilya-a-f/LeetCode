@@ -2,7 +2,9 @@ public class Solution
 {
     public IList<int> BusiestServers(int k, int[] arrival, int[] load)
     {
+        var maxRequests = 0;
         var requests = new int[k];
+        var result = new List<int>();
         var servers = Enumerable.Range(0, k);
         var freeServers = new SortedSet<int>(servers);
         var busyServers = new PriorityQueue<int, int>();
@@ -25,14 +27,14 @@ public class Solution
             requests[server] += 1;
             freeServers.Remove(server);
             busyServers.Enqueue(server, time + load[i]);
-        }
 
-        var maxRequests = requests.Max();
-        var result = new List<int>();
+            if (maxRequests < requests[server])
+            {
+                maxRequests = requests[server];
+                result.Clear();
+            }
 
-        for (var server = 0; server < k; server++)
-        {
-            if (requests[server] == maxRequests)
+            if (maxRequests == requests[server])
                 result.Add(server);
         }
 
