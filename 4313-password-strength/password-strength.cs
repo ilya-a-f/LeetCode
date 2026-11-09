@@ -2,13 +2,13 @@ public class Solution
 {
     static HashSet<char> set = "!@#$".ToHashSet();
 
-    static Dictionary<Predicate<char>, int> rules = new()
-    {
-        [char.IsLower] = 1,
-        [char.IsUpper] = 2,
-        [char.IsDigit] = 3,
-        [set.Contains] = 5,
-    };
+    static List<(Predicate<char>, int)> rules =
+    [
+        (char.IsLower, 1),
+        (char.IsUpper, 2),
+        (char.IsDigit, 3),
+        (set.Contains, 5),
+    ];
 
     public int PasswordStrength(string password)
     {
