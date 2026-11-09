@@ -2,8 +2,9 @@ public class Solution
 {
     public string MinRemoveToMakeValid(string s)
     {
-        var skip = new BitArray(s.Length);
         var balance = 0;
+        var result = new StringBuilder();
+        var skip = new BitArray(s.Length);
 
         // forward
         for (var i = 0; i < s.Length; i++)
@@ -17,27 +18,28 @@ public class Solution
 
             if (balance < 0)
             {
-                skip[i] = true;
                 balance = 0;
+                skip[i] = true;
             }
         }
 
         // backward
-        for (var i = 1; i <= s.Length && balance > 0; i++)
+        for (var i = s.Length - 1; i >= 0 && balance > 0; i--)
         {
-            if (s[^i] == '(')
+            if (s[i] == '(')
             {
-                skip[^i] = true;
                 balance -= 1;
+                skip[i] = true;
             }
         }
 
-        var result = new StringBuilder();
-
+        // result
         for (var i = 0; i < s.Length; i++)
         {
             if (!skip[i])
+            {
                 result.Append(s[i]);
+            }
         }
 
         return result.ToString();
