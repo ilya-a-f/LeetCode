@@ -1,43 +1,60 @@
-public class Solution
-{
+public class Solution {
     public IList<int> BusiestServers(int k, int[] arrival, int[] load)
-    {
-        var maxRequests = 0;
-        var requests = new int[k];
-        var result = new List<int>();
-
-        var servers = Enumerable.Range(0, k);
-        var freeServers = new SortedSet<int>(servers);
-        var busyServers = new PriorityQueue<int, int>();
-
-        for (var i = 0; i < arrival.Length; i++)
         {
-            var now = arrival[i];
+			int[] servers = new int[k];
+			int[] count = new int[k];
 
-            while (busyServers.TryPeek(out _, out var end) && end <= now)
-                freeServers.Add(busyServers.Dequeue());
+			if(arrival.Length <= k)
+			{
+				return Enumerable.Range(0, arrival.Length).ToList();
+			}
 
-            if (freeServers.Count == 0)
-                continue;
+			for(int i =0; i < arrival.Length; i++)
+			{
+				int serverIndex = i % k;
+				if (servers[serverIndex] <= arrival[i])
+				{
+					servers[serverIndex] = arrival[i] + load[i];
+					count[serverIndex]++;
+					continue;
+                }
 
-            var server = freeServers.GetViewBetween(i % k, k).Min;
-            if (server < i % k) // need to wrap around
-                server = freeServers.Min;
+				int _count = 1;
+				serverIndex++;
+                serverIndex = serverIndex == k ? 0 : serverIndex;
 
-            requests[server] += 1;
-            freeServers.Remove(server);
-            busyServers.Enqueue(server, now + load[i]);
+                while (_count < k)
+				{
+                    if (servers[serverIndex] <= arrival[i])
+                    {
+                        servers[serverIndex] = arrival[i] + load[i];
+                        count[serverIndex]++;
+						break;
+                    }
+					_count++;
+					serverIndex++;
+                    serverIndex = serverIndex == k ? 0 : serverIndex;
+                }
+			}
 
-            if (maxRequests < requests[server])
-            {
-                maxRequests = requests[server];
-                result.Clear();
-            }
+			int maxNumberOfReq = Int32.MinValue;
+			IList<int> result = new List<int>();
+			for(int i = 0; i < count.Length; i++)
+			{
+				if (count[i] > maxNumberOfReq)
+				{
+					maxNumberOfReq = count[i];
+					result.Clear();
+					result.Add(i);
+					continue;
+                }
 
-            if (maxRequests == requests[server])
-                result.Add(server);
+				if (count[i] == maxNumberOfReq)
+				{
+                    result.Add(i);
+                    continue;
+                }
+			}
+			return result;
         }
-
-        return result;
-    }
 }
