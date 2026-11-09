@@ -12,9 +12,9 @@ public class Solution
 
         for (var i = 0; i < arrival.Length; i++)
         {
-            var time = arrival[i];
+            var now = arrival[i];
 
-            while (busyServers.TryPeek(out _, out var end) && end <= time)
+            while (busyServers.TryPeek(out _, out var end) && end <= now)
                 freeServers.Add(busyServers.Dequeue());
 
             if (freeServers.Count == 0)
@@ -26,7 +26,7 @@ public class Solution
 
             requests[server] += 1;
             freeServers.Remove(server);
-            busyServers.Enqueue(server, time + load[i]);
+            busyServers.Enqueue(server, now + load[i]);
 
             if (maxRequests < requests[server])
             {
