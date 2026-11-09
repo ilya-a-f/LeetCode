@@ -21,7 +21,7 @@ public class Solution
                 continue;
 
             var server = freeServers.GetViewBetween(i % k, k).Min;
-            if (!freeServers.Contains(server))
+            if (server == 0 && i % k > 0)
                 server = freeServers.Min;
 
             requests[server] += 1;
