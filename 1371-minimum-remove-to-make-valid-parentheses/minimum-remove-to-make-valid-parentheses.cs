@@ -21,11 +21,11 @@ public class Solution
                 balance = 0;
         }
 
-        for (var i = buffer.Count - 1; i >= 0 && balance > 0; i--)
+        for (var i = 1; i <= buffer.Count && balance > 0; i++)
         {
-            if (buffer[i] == '(')
+            if (buffer[^i] == '(')
             {
-                buffer[i] = '\0';
+                buffer[^i] = '\0';
                 balance -= 1;
             }
         }
