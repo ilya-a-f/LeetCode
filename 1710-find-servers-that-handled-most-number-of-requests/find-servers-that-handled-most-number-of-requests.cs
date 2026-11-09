@@ -5,6 +5,7 @@ public class Solution
         var maxRequests = 0;
         var requests = new int[k];
         var result = new List<int>();
+
         var servers = Enumerable.Range(0, k);
         var freeServers = new SortedSet<int>(servers);
         var busyServers = new PriorityQueue<int, int>();
@@ -19,8 +20,7 @@ public class Solution
             if (freeServers.Count == 0)
                 continue;
 
-            var target = i % k;
-            var server = freeServers.GetViewBetween(target, int.MaxValue).Min;
+            var server = freeServers.GetViewBetween(i % k, int.MaxValue).Min;
             if (!freeServers.Contains(server))
                 server = freeServers.Min;
 
