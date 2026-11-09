@@ -2,13 +2,13 @@ public class Solution
 {
     const int MaxN = 1_000;
     static List<int> primes = [];
-    static List<int> prefixSum = [];
+    static List<int> prefixSum = [0];
 
     static Solution()
     {
         var isPrime = new BitArray(MaxN + 1, true);
         //isPrime.SetAll(true);
-        prefixSum.Add(0);
+        //prefixSum.Add(0);
 
         // sieve of eratosthenes
         for (var i = 2; i <= MaxN; i++)
