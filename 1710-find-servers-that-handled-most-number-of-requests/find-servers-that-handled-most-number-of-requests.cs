@@ -20,7 +20,7 @@ public class Solution
             if (freeServers.Count == 0)
                 continue;
 
-            var server = freeServers.GetViewBetween(i % k, int.MaxValue).Min;
+            var server = freeServers.GetViewBetween(i % k, k).Min;
             if (!freeServers.Contains(server))
                 server = freeServers.Min;
 
