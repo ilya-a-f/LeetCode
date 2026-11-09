@@ -5,6 +5,7 @@ public class Solution
         var buffer = s.ToCharArray();
         var balance = 0;
 
+        // forward
         for (var i = 0; i < s.Length; i++)
         {
             balance += s[i] switch
@@ -21,6 +22,7 @@ public class Solution
             }
         }
 
+        // backward
         for (var i = 1; i <= buffer.Length && balance > 0; i++)
         {
             if (buffer[^i] == '(')
