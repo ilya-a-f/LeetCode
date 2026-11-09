@@ -1,60 +1,108 @@
 public class Solution {
-    public IList<int> BusiestServers(int k, int[] arrival, int[] load)
+
+    class DuplicateKeyComparer : IComparer<int>
+    {
+        public int Compare(int x, int y)
         {
-			int[] servers = new int[k];
-			int[] count = new int[k];
+            int result = x.CompareTo(y);
 
-			if(arrival.Length <= k)
-			{
-				return Enumerable.Range(0, arrival.Length).ToList();
-			}
+            result = result == 0 ? 1 : result;
 
-			for(int i =0; i < arrival.Length; i++)
-			{
-				int serverIndex = i % k;
-				if (servers[serverIndex] <= arrival[i])
-				{
-					servers[serverIndex] = arrival[i] + load[i];
-					count[serverIndex]++;
-					continue;
-                }
+            return result;
+        }            
+    }
 
-				int _count = 1;
-				serverIndex++;
-                serverIndex = serverIndex == k ? 0 : serverIndex;
+    class ServerEqualityComparer : IComparer<Server>
+    {
+        public int Compare(Server x, Server y)
+        {
+            if (x == null || y == null) return -1;
 
-                while (_count < k)
-				{
-                    if (servers[serverIndex] <= arrival[i])
-                    {
-                        servers[serverIndex] = arrival[i] + load[i];
-                        count[serverIndex]++;
-						break;
-                    }
-					_count++;
-					serverIndex++;
-                    serverIndex = serverIndex == k ? 0 : serverIndex;
-                }
-			}
-
-			int maxNumberOfReq = Int32.MinValue;
-			IList<int> result = new List<int>();
-			for(int i = 0; i < count.Length; i++)
-			{
-				if (count[i] > maxNumberOfReq)
-				{
-					maxNumberOfReq = count[i];
-					result.Clear();
-					result.Add(i);
-					continue;
-                }
-
-				if (count[i] == maxNumberOfReq)
-				{
-                    result.Add(i);
-                    continue;
-                }
-			}
-			return result;
+            return x.Id.CompareTo(y.Id);
         }
+
+        public bool Equals(Server x, Server y)
+        {
+            if(x == null || y == null) return false;
+
+            return x.Id.Equals(y.Id);
+        }
+
+        public int GetHashCode(Server obj)
+        {
+            return obj.Id.GetHashCode();
+        }
+    }
+
+    class Server
+    {
+        public int Id { get; set; }
+
+        public int ReqCount { get; set; }
+
+        public int FreeTime { get; set;}
+    }
+
+    public IList<int> BusiestServers(int k, int[] arrival, int[] load) {
+        var busyServers = new SortedList<int, Server>(new DuplicateKeyComparer()); // free time, server
+        var serverRange = Enumerable.Range(0, k);
+        var serverReqCount = new Dictionary<int, int>(serverRange.Select(i => new KeyValuePair<int, int>(i, 0))); // server, req count
+        var freeServers = new SortedSet<Server>(serverRange.Select(i => new Server
+        {
+            FreeTime = 0,
+            Id = i,
+            ReqCount = 0
+        }), new ServerEqualityComparer());
+
+        for (var i = 0; i < arrival.Length; i++)
+        {
+            while (busyServers.Count > 0 && busyServers.ElementAt(0).Value.FreeTime <= arrival[i])
+            {
+                var firstServer = busyServers.First().Value;
+                freeServers.Add(firstServer);
+                busyServers.RemoveAt(0);
+            }
+
+            if (freeServers.Count == 0)
+            {
+                //req dropped
+                continue;
+            }
+
+            Server freeServer = null;
+
+            if (freeServers.Contains(new Server { Id = i % k }))
+            {
+                freeServers.TryGetValue(new Server { Id = i % k }, out freeServer);
+            }
+            else
+            {
+                //first or default will do binary search if the collection is sorted
+                freeServer = freeServers.FirstOrDefault(j => j.Id > (i % k)) ?? freeServers.Min;                    
+            }
+
+            serverReqCount[freeServer.Id]++;
+            freeServer.FreeTime = arrival[i] + load[i];
+            busyServers.Add(freeServer.FreeTime, freeServer);
+            freeServers.Remove(freeServer);
+        }
+
+        var maxReqCount = 0;
+        var maxReqServers = new List<int>(serverReqCount.Count);
+
+        foreach (var item in serverReqCount)
+        {
+            if (item.Value > maxReqCount)
+            {
+                maxReqCount = item.Value;
+                maxReqServers = new List<int> { item.Key };
+            }
+            else if (item.Value == maxReqCount)
+            {
+                maxReqServers.Add(item.Key);
+            }
+        }
+
+        return maxReqServers;
+    }
 }
