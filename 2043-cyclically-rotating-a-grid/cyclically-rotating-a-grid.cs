@@ -23,12 +23,12 @@ public class Solution
             var length = 2 * (width + height - 2);
             var shift = k % length;
 
-            if (shift == 0)
-                return;
-
-            Reverse(0, shift - 1);
-            Reverse(shift, length - 1);
-            Reverse(0, length - 1);
+            if (shift != 0)
+            {
+                Reverse(0, shift - 1);
+                Reverse(shift, length - 1);
+                Reverse(0, length - 1);
+            }
 
             void Reverse(int from, int to)
             {
@@ -42,7 +42,7 @@ public class Solution
 
             ref int GetElement(int pos)
             {
-                if (pos < width)
+                if (pos <= width - 1)
                     return ref grid[top][left + pos];
 
                 if ((pos -= width - 1) < height)
