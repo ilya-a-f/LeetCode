@@ -1,9 +1,10 @@
 public class Spreadsheet
 {
+    int rows;
     Dictionary<string, int> cells = [];
 
     public Spreadsheet(int rows) =>
-        cells.EnsureCapacity(rows * 26);
+        this.rows = rows;
 
     public void SetCell(string cell, int value) =>
         cells[cell] = value;
