@@ -20,7 +20,7 @@ public class Solution
 
             var width = right - left + 1;
             var height = bottom - top + 1;
-            var length = 2 * (width + height - 2);
+            var length = 2 * (width + height) - 4;
             var shift = k % length;
 
             if (shift != 0)
@@ -34,13 +34,13 @@ public class Solution
             {
                 for (; from < to; from++, to--)
                 {
-                    ref var a = ref GetElement(from);
-                    ref var b = ref GetElement(to);
+                    ref var a = ref GetPosRef(from);
+                    ref var b = ref GetPosRef(to);
                     (a, b) = (b, a);
                 }
             }
 
-            ref int GetElement(int pos)
+            ref int GetPosRef(int pos)
             {
                 if (pos <= width - 1)
                     return ref grid[top][left + pos];
