@@ -23,11 +23,10 @@ public class Spreadsheet
 
     private int ParseIntOrGetValue(ReadOnlySpan<char> span)
     {
-        var lookup = cells.GetAlternateLookup<ReadOnlySpan<char>>();
-
         if (int.TryParse(span, out var num))
             return num;
 
+        var lookup = cells.GetAlternateLookup<ReadOnlySpan<char>>();
         if (lookup.TryGetValue(span, out num))
             return num;
 
