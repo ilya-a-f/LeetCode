@@ -15,11 +15,13 @@ public class Solution
         {
             var top = layer;
             var left = layer;
+
             var right = n - layer - 1;
             var bottom = m - layer - 1;
 
             var width = right - left + 1;
             var height = bottom - top + 1;
+
             var length = 2 * (width + height) - 4;
             var shift = k % length;
 
