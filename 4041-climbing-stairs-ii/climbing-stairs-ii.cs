@@ -17,6 +17,6 @@ public class Solution
             }
         }
 
-        return dp[^1];
+        return dp[n];
     }
 }
