@@ -6,18 +6,18 @@ public class Solution
         var n = grid[0].Length;
         var layers = Math.Min(m, n) / 2;
 
-        for (var layer = 0; layer < layers; layer++)
+        for (var layer = 1; layer <= layers; layer++)
             RotateLayer(layer);
 
         return grid;
 
         void RotateLayer(int layer)
         {
-            var top = layer;
-            var left = layer;
+            var top = layer - 1;
+            var left = layer - 1;
 
-            var right = n - layer - 1;
-            var bottom = m - layer - 1;
+            var right = n - layer;
+            var bottom = m - layer;
 
             var width = right - left;
             var height = bottom - top;
