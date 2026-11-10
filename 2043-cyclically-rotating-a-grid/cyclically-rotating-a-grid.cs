@@ -19,10 +19,10 @@ public class Solution
             var right = n - layer - 1;
             var bottom = m - layer - 1;
 
-            var width = right - left + 1;
-            var height = bottom - top + 1;
+            var width = right - left;
+            var height = bottom - top;
 
-            var perimeter = 2 * (width + height) - 4;
+            var perimeter = 2 * (width + height);
             var shift = k % perimeter;
 
             if (shift != 0)
@@ -44,16 +44,16 @@ public class Solution
 
             ref int GetPosRef(int pos)
             {
-                if (pos <= width - 1)
+                if (pos < width)
                     return ref grid[top][left + pos];
 
-                if ((pos -= width - 1) < height)
+                if ((pos -= width) < height)
                     return ref grid[top + pos][right];
 
-                if ((pos -= height - 1) < width)
+                if ((pos -= height) < width)
                     return ref grid[bottom][right - pos];
 
-                if ((pos -= width - 1) < height)
+                if ((pos -= width) < height)
                     return ref grid[bottom - pos][left];
 
                 throw new Exception("Unreachable code");
