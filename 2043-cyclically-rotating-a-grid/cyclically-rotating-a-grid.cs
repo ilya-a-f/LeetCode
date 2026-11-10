@@ -22,14 +22,14 @@ public class Solution
             var width = right - left + 1;
             var height = bottom - top + 1;
 
-            var length = 2 * (width + height) - 4;
-            var shift = k % length;
+            var perimeter = 2 * (width + height) - 4;
+            var shift = k % perimeter;
 
             if (shift != 0)
             {
                 Reverse(0, shift - 1);
-                Reverse(shift, length - 1);
-                Reverse(0, length - 1);
+                Reverse(shift, perimeter - 1);
+                Reverse(0, perimeter - 1);
             }
 
             void Reverse(int from, int to)
