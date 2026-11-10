@@ -1,10 +1,10 @@
 public class Spreadsheet
 {
-    int rows;
     Dictionary<string, int> cells = [];
+    Dictionary<string, int>.AlternateLookup<ReadOnlySpan<char>> lookup;
 
     public Spreadsheet(int rows) =>
-        this.rows = rows;
+        this.lookup = cells.GetAlternateLookup<ReadOnlySpan<char>>();
 
     public void SetCell(string cell, int value) =>
         cells[cell] = value;
@@ -26,7 +26,6 @@ public class Spreadsheet
         if (int.TryParse(span, out var num))
             return num;
 
-        var lookup = cells.GetAlternateLookup<ReadOnlySpan<char>>();
         if (lookup.TryGetValue(span, out num))
             return num;
 
