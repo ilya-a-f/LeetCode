@@ -10,9 +10,10 @@ public class Solution
             (cost1, cost2) = (cost2, cost1);
         }
 
-        var op1 = 1L * cost1 * need1 + 1L * cost2 * need2;
-        var op2 = 1L * need2 * costBoth;
+        var op1 = 1L * need2 * costBoth;
+        var op2 = 1L * cost1 * need1 + 1L * cost2 * need2;
         var op3 = 1L * need1 * costBoth + 1L * (need2 - need1) * cost2;
+
         return Math.Min(op1, Math.Min(op2, op3));
     }
 }
