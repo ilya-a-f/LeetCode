@@ -7,6 +7,7 @@ public class Solution
         var op1 = Cost(both: 0);
         var op2 = Cost(both: need1);
         var op3 = Cost(both: need2);
+
         return Math.Min(op1, Math.Min(op2, op3));
 
         long Cost(long both) => both * costBoth +
