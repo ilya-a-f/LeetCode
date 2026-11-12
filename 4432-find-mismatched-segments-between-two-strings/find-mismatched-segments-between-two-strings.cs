@@ -10,7 +10,7 @@ public class Solution
                 continue;
 
             if (i != start)
-                result.Add([s1[start..i], s2[start..i]]);
+                result.Add(new[] { s1[start..i], s2[start..i] });
 
             start = i + 1;
         }
