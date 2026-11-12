@@ -4,17 +4,13 @@ public class Solution
     {
         var time = 1;
 
-        while (true)
+        while (Math.Max(memory1, memory2) >= time)
         {
-            ref var memory = ref memory1;
+            if (memory1 >= memory2)
+                memory1 -= time;
+            else
+                memory2 -= time;
 
-            if (memory1 < memory2)
-                memory = ref memory2;
-
-            if (memory < time)
-                break;
-
-            memory -= time;
             time += 1;
         }
 
