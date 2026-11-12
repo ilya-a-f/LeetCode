@@ -14,13 +14,11 @@ public class Solution
         {
             if (result[col] >= 0)
             {
-                ref var curr = ref result[col];
-                var currCell = grid[row][curr];
-                curr += grid[row][curr];
-
-                if (curr < 0 || curr >= n ||
-                    grid[row][curr] != currCell)
-                    result[col] = -1;
+                var cur = result[col];
+                var pos = grid[row][cur] + cur;
+                var stuck = pos < 0 || pos >= n ||
+                    grid[row][pos] != grid[row][cur];
+                result[col] = stuck ? -1 : pos;
             }
         }
 
