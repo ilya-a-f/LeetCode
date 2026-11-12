@@ -4,15 +4,15 @@ public class Solution
     {
         var result = new List<IList<string>>();
 
-        for (int i = 0, j = 0; i <= s1.Length; i++)
+        for (int l = 0, r = 0; r <= s1.Length; r++)
         {
-            if (i < s1.Length && s1[i] != s2[i])
+            if (r < s1.Length && s1[r] != s2[r])
                 continue;
 
-            if (i != j)
-                result.Add([s1[j..i], s2[j..i]]);
+            if (l != r)
+                result.Add([s1[l..r], s2[l..r]]);
 
-            j = i + 1;
+            l = r + 1;
         }
 
         return result;
