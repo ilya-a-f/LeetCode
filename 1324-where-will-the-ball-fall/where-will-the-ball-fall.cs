@@ -7,21 +7,26 @@ public class Solution
         var result = new int[n];
 
         for (var i = 0; i < n; i++)
-            result[i] = i;
-
-        for (var row = 0; row < m; row++)
-        for (var col = 0; col < n; col++)
-        {
-            if (result[col] >= 0)
-            {
-                var cur = result[col];
-                var pos = grid[row][cur] + cur;
-                var stuck = pos < 0 || pos >= n ||
-                    grid[row][pos] != grid[row][cur];
-                result[col] = stuck ? -1 : pos;
-            }
-        }
+            result[i] = Track(grid, i);
 
         return result;
+    }
+
+    int Track(int[][] grid, int col)
+    {
+        var m = grid.Length;
+        var n = grid[0].Length;
+
+        for (var row = 0; row < m; row++)
+        {
+            var b = grid[row][col];
+            col  += grid[row][col];
+
+            if (col < 0 || col >= n ||
+                grid[row][col] != b)
+                return -1;
+        }
+
+        return col;
     }
 }
