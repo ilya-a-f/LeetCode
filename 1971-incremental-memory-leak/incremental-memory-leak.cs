@@ -1,10 +1,8 @@
-using static System.Runtime.CompilerServices.Unsafe;
-
 public class Solution
 {
     public int[] MemLeak(int memory1, int memory2)
     {
-        for (var i = 0; i < int.MaxValue; i++)
+        for (var i = 1; i < int.MaxValue; i++)
         {
             ref var memory = ref memory1;
 
