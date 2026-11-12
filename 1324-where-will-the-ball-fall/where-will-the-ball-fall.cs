@@ -7,23 +7,23 @@ public class Solution
         var result = new int[n];
 
         for (var i = 0; i < n; i++)
-            result[i] = Track(i);
+            result[i] = i;
+
+        for (var row = 0; row < m; row++)
+        for (var col = 0; col < n; col++)
+        {
+            if (result[col] >= 0)
+            {
+                ref var curr = ref result[col];
+                var currCell = grid[row][curr];
+                curr += grid[row][curr];
+
+                if (curr < 0 || curr >= n ||
+                    grid[row][curr] != currCell)
+                    result[col] = -1;
+            }
+        }
 
         return result;
-
-        int Track(int ball)
-        {
-            for (var j = 0; j < m; j++)
-            {
-                var b = grid[j][ball];
-                ball += grid[j][ball];
-
-                if (ball < 0 || ball >= n ||
-                    grid[j][ball] != b)
-                    return -1;
-            }
-
-            return ball;
-        }
     }
 }
