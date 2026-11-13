@@ -2,14 +2,24 @@ public class Solution
 {
     public int MinimumSwaps(int[] nums)
     {
-        var min = nums.IndexOf(nums.Min());
-        var max = nums.LastIndexOf(nums.Max());
-        var swaps = nums.Length - max - 1;
+        var idxMin = 0;
+        var idxMax = 0;
 
-        if (min < max)
-            return min + swaps;
-        else if (min > max)
-            return min + swaps - 1;
+        for (var i = 0; i < nums.Length; i++)
+        {
+            if (nums[i] < nums[idxMin])
+                idxMin = i;
+
+            if (nums[i] >= nums[idxMax])
+                idxMax = i;
+        }
+
+        var swaps = nums.Length - idxMax - 1;
+
+        if (idxMin < idxMax)
+            return idxMin + swaps;
+        else if (idxMin > idxMax)
+            return idxMin + swaps - 1;
         else
             return 0;
     }
