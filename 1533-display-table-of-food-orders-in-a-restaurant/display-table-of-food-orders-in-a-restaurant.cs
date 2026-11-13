@@ -2,9 +2,10 @@ public class Solution
 {
     public IList<IList<string>> DisplayTable(IList<IList<string>> orders)
     {
-        var cols = new SortedSet<string>(StringComparer.Ordinal);
-        var rows = new SortedSet<string>(NumericalComparer);
+        // (tableNumber, foodItem) -> count
         var vals = new Dictionary<(string, string), int>();
+        var rows = new SortedSet<string>(NumericalComparer);
+        var cols = new SortedSet<string>(StringComparer.Ordinal);
 
         foreach (var order in orders)
         {
@@ -19,21 +20,12 @@ public class Solution
         }
 
         var result = new List<IList<string>>(rows.Count + 1);
-        AddTableHeader("Table");
+        result.AddRange(["Table", ..cols]);
 
         foreach (var row in rows)
             AddTableRow(row);
 
         return result;
-
-        void AddTableHeader(string tableName)
-        {
-            result.Add(new List<string>(cols.Count + 1));
-            result[^1].Add(tableName);
-
-            foreach (var col in cols)
-                result[^1].Add(col);
-        }
 
         void AddTableRow(string tableNumber)
         {
