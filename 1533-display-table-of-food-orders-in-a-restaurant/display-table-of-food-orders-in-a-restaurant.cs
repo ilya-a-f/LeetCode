@@ -21,23 +21,22 @@ public class Solution
 
         var result = new List<IList<string>>(rows.Count + 1);
         result.Add(["Table", ..cols]);
-
-        foreach (var row in rows)
-            AddTableRow(row);
-
+        result.AddRange(rows.Select(BuildTableRow));
         return result;
 
-        void AddTableRow(string tableNumber)
+        List<string> BuildTableRow(string tableNumber)
         {
-            result.Add(new List<string>(cols.Count + 1));
-            result[^1].Add(tableNumber);
+            var row = new List<string>(cols.Count + 1);
+            row.Add(tableNumber);
 
             foreach (var col in cols)
             {
                 var key = (tableNumber, col);
                 var amount = vals.GetValueOrDefault(key);
-                result[^1].Add(amount.ToString());
+                row.Add(amount.ToString());
             }
+
+            return row;
         }
     }
 
