@@ -22,6 +22,7 @@ public class Solution
         var result = new List<IList<string>>(rows.Count + 1);
         result.Add(new List<string>(cols.Count + 1));
         result[^1].Add("Table");
+
         foreach (var col in cols)
             result[^1].Add(col);
 
