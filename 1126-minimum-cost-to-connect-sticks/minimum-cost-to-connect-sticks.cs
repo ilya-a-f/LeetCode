@@ -3,8 +3,8 @@ public class Solution
     public int ConnectSticks(int[] sticks)
     {
         var result = 0;
-        var queue = new PriorityQueue<int, int>();
         var items = sticks.Select(s => (s, s));
+        var queue = new PriorityQueue<int, int>();
         queue.EnqueueRange(items);
 
         while (queue.Count > 1)
