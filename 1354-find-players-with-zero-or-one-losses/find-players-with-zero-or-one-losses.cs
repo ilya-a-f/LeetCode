@@ -6,29 +6,25 @@ public class Solution
     {
         var lost0 = new HashSet<int>();
         var lost1 = new HashSet<int>();
-        var lost = new Dictionary<int, int>();
+        var lostDict = new Dictionary<int, int>();
 
         foreach (var match in matches)
         {
             var winner = match[0];
             var loser  = match[1];
 
-            if (!lost.ContainsKey(winner))
+            if (lostDict.TryAdd(winner, 0))
                 lost0.Add(winner);
-            
-            lost.TryAdd(winner, 0);
 
-            ref var count = ref GetValueRefOrAddDefault(
-                lost, loser, out var exists);
+            ref var lostCount = ref GetValueRefOrAddDefault(
+                lostDict, loser, out var exists);
 
-            if (exists && count == 0)
+            if (exists && lostCount == 0)
                 lost0.Remove(loser);
 
-            count += 1;
-            
-            if (count == 1)
+            if (++lostCount == 1)
                 lost1.Add(loser);
-            else if (count == 2)
+            else if (lostCount == 2)
                 lost1.Remove(loser);
         }
 
