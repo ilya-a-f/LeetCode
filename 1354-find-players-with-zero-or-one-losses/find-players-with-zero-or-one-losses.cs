@@ -4,8 +4,8 @@ public class Solution
 {
     public IList<IList<int>> FindWinners(int[][] matches)
     {
-        var lost0 = new SortedSet<int>();
-        var lost1 = new SortedSet<int>();
+        var lost0 = new HashSet<int>();
+        var lost1 = new HashSet<int>();
         var lost = new Dictionary<int, int>();
 
         foreach (var match in matches)
@@ -15,21 +15,23 @@ public class Solution
 
             if (!lost.ContainsKey(winner))
                 lost0.Add(winner);
+            
+            lost.TryAdd(winner, 0);
 
             ref var count = ref GetValueRefOrAddDefault(
                 lost, loser, out var exists);
 
-            if (count == 0)
-            {
+            if (exists && count == 0)
                 lost0.Remove(loser);
-                lost1.Add(loser);
-            }
-            else if (count == 1)
-                lost1.Remove(loser);
 
             count += 1;
+            
+            if (count == 1)
+                lost1.Add(loser);
+            else if (count == 2)
+                lost1.Remove(loser);
         }
 
-        return [[..lost0], [..lost1]];
+        return [[..lost0.Order()], [..lost1.Order()]];
     }
 }
