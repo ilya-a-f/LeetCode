@@ -2,8 +2,7 @@ public class Solution
 {
     public int MinimumSwaps(int[] nums)
     {
-        var idxMin = 0;
-        var idxMax = 0;
+        var (idxMin, idxMax) = (0, 0);
 
         for (var i = 0; i < nums.Length; i++)
         {
