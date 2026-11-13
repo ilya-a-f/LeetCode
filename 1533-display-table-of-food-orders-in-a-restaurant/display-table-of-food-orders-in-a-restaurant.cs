@@ -7,12 +7,12 @@ public class Solution
     public IList<IList<string>> DisplayTable(IList<IList<string>> orders)
     {
         var cols = new SortedSet<string>(StringComparer.Ordinal);
-        var rows = new SortedSet<int>();
-        var vals = new Dictionary<(int, string), int>();
+        var rows = new SortedSet<string>(NumericalComparer);
+        var vals = new Dictionary<(string, string), int>();
 
         foreach (var order in orders)
         {
-            var tableNumber = int.Parse(order[1]);
+            var tableNumber = order[1];
             rows.Add(tableNumber);
 
             var foodItem = order[2];
@@ -39,14 +39,14 @@ public class Solution
                 result[^1].Add(col);
         }
 
-        void AddTableRow(int table)
+        void AddTableRow(string tableName)
         {
             result.Add(new List<string>(cols.Count + 1));
-            result[^1].Add(table.ToString());
+            result[^1].Add(tableName);
 
             foreach (var col in cols)
             {
-                var key = (table, col);
+                var key = (tableName, col);
                 var amount = vals.GetValueOrDefault(key);
                 result[^1].Add(amount.ToString());
             }
