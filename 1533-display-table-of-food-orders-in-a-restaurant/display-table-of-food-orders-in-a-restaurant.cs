@@ -20,7 +20,7 @@ public class Solution
         }
 
         var result = new List<IList<string>>(rows.Count + 1);
-        result.AddRange(["Table", ..cols]);
+        result.Add(["Table", ..cols]);
 
         foreach (var row in rows)
             AddTableRow(row);
