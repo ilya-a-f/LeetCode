@@ -7,8 +7,8 @@ public class Solution
 
         for (var dist = n; dist > 0; dist--)
         {
-            if (words[n - 1] != words[n - dist] ||
-                words[0]  != words[dist - 1])
+            if (words[n - dist] != words[n - 1] ||
+                words[dist - 1] != words[0])
                 return dist;
         }
 
