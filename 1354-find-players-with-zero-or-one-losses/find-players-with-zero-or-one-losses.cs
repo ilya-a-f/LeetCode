@@ -2,9 +2,10 @@ public class Solution
 {
     public IList<IList<int>> FindWinners(int[][] matches)
     {
+        // player -> count of loses
+        var players = new Dictionary<int, int>();
         var lost0 = new HashSet<int>();
         var lost1 = new HashSet<int>();
-        var players = new Dictionary<int, int>();
 
         foreach (var match in matches)
         {
@@ -14,15 +15,15 @@ public class Solution
             if (players.TryAdd(winner, 0))
                 lost0.Add(winner);
 
-            if (players.TryGetValue(loser, out var lostCount) && lostCount == 0)
+            if (players.TryGetValue(loser, out var loseCount) && loseCount == 0)
                 lost0.Remove(loser);
 
-            players[loser] = lostCount += 1;
+            players[loser] = loseCount += 1;
 
-            if (lostCount == 1)
+            if (loseCount == 1)
                 lost1.Add(loser);
 
-            if (lostCount == 2)
+            if (loseCount == 2)
                 lost1.Remove(loser);
         }
 
