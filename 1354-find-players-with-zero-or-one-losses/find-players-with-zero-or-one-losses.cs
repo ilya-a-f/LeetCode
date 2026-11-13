@@ -4,8 +4,8 @@ public class Solution
 {
     public IList<IList<int>> FindWinners(int[][] matches)
     {
-        var lost0 = new HashSet<int>();
-        var lost1 = new HashSet<int>();
+        var lost0 = new SortedSet<int>();
+        var lost1 = new SortedSet<int>();
         var lost = new Dictionary<int, int>();
 
         foreach (var match in matches)
@@ -30,6 +30,6 @@ public class Solution
             count += 1;
         }
 
-        return [[..lost0.Order()], [..lost1.Order()]];
+        return [[..lost0], [..lost1]];
     }
 }
