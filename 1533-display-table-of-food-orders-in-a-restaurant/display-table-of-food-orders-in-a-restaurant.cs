@@ -17,16 +17,14 @@ public class Solution
 
         var cells = orders
             .GroupBy(order => (order[1], order[2]))
-            .ToDictionary(gr => gr.Key, gr => gr.Count());
+            .ToDictionary(gr => gr.Key, gr => gr.Count().ToString());
+        
+        foreach (var col in cols)
+            cells.Add(("Table", col), col);        
 
         var result = new List<IList<string>>(rows.Count + 1);
-        result.Add(new List<string>(cols.Count + 1));
-        result[^1].Add("Table");
 
-        foreach (var col in cols)
-            result[^1].Add(col);
-
-        foreach (var row in rows)
+        foreach (var row in rows.Prepend("Table"))
         {
             result.Add(new List<string>(cols.Count + 1));
             result[^1].Add(row);
@@ -34,8 +32,8 @@ public class Solution
             foreach (var col in cols)
             {
                 var key = (row, col);
-                var amount = cells.GetValueOrDefault(key);
-                result[^1].Add(amount.ToString());
+                var value = cells.GetValueOrDefault(key, "0");
+                result[^1].Add(value);
             }
         }
 
