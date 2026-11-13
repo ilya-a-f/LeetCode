@@ -4,8 +4,8 @@ public class Solution
     {
         // player -> count of loses
         var players = new Dictionary<int, int>();
-        var lost0 = new SortedSet<int>();
-        var lost1 = new SortedSet<int>();
+        var lost0 = new HashSet<int>();
+        var lost1 = new HashSet<int>();
 
         foreach (var match in matches)
         {
@@ -18,7 +18,7 @@ public class Solution
             if (players.TryGetValue(loser, out var loseCount) && loseCount == 0)
                 lost0.Remove(loser);
 
-            players[loser] = loseCount += 1;
+            players[loser] = ++loseCount;
 
             if (loseCount == 1)
                 lost1.Add(loser);
@@ -27,6 +27,6 @@ public class Solution
                 lost1.Remove(loser);
         }
 
-        return [[..lost0], [..lost1]];
+        return [[..lost0.Order()], [..lost1.Order()]];
     }
 }
