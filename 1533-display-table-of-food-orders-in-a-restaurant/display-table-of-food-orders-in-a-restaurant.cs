@@ -27,7 +27,7 @@ public class Solution
 
         foreach (var row in rows)
         {
-            result.Add(new List<string>());
+            result.Add(new List<string>(cols.Count + 1));
             result[^1].Add(row);
 
             foreach (var col in cols)
