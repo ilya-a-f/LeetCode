@@ -2,7 +2,7 @@ public class Solution
 {
     public IList<IList<string>> DisplayTable(IList<IList<string>> orders)
     {
-        // (tableNumber, foodItem) -> count
+        // (tableNumber, foodItem) -> how many items
         var vals = new Dictionary<(string, string), int>();
         var rows = new SortedSet<string>(NumericalComparer);
         var cols = new SortedSet<string>(StringComparer.Ordinal);
@@ -21,23 +21,22 @@ public class Solution
 
         var result = new List<IList<string>>(rows.Count + 1);
         result.Add(["Table", ..cols]);
-        result.AddRange(rows.Select(BuildTableRow));
-        return result;
 
-        List<string> BuildTableRow(string tableNumber)
+        foreach (var tableNumber in rows)
         {
             var row = new List<string>(cols.Count + 1);
             row.Add(tableNumber);
+            result.Add(row);
 
-            foreach (var col in cols)
+            foreach (var foodItem in cols)
             {
-                var key = (tableNumber, col);
-                var amount = vals.GetValueOrDefault(key);
-                row.Add(amount.ToString());
+                var key = (tableNumber, foodItem);
+                var val = vals.GetValueOrDefault(key);
+                row.Add(val.ToString());
             }
-
-            return row;
         }
+
+        return result;
     }
 
     static IComparer<string> NumericalComparer =
