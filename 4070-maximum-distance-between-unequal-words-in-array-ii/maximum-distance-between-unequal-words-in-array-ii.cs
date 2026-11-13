@@ -4,6 +4,9 @@ public class Solution
     {
         var result = 0;
 
+        if (words[0] != words[^1])
+            return words.Length;
+
         for (var i = 0; i < words.Length; i++)
         {
             if (words[i] != words[0])
