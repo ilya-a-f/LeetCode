@@ -35,14 +35,14 @@ public class Solution
                 result[^1].Add(col);
         }
 
-        void AddTableRow(string tableName)
+        void AddTableRow(string tableNumber)
         {
             result.Add(new List<string>(cols.Count + 1));
-            result[^1].Add(tableName);
+            result[^1].Add(tableNumber);
 
             foreach (var col in cols)
             {
-                var key = (tableName, col);
+                var key = (tableNumber, col);
                 var amount = vals.GetValueOrDefault(key);
                 result[^1].Add(amount.ToString());
             }
