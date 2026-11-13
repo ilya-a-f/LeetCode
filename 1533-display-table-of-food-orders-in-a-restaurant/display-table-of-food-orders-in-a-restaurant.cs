@@ -2,7 +2,7 @@ public class Solution
 {
     public IList<IList<string>> DisplayTable(IList<IList<string>> orders)
     {
-        // (tableNumber, foodItem) -> count of items
+        // (tableNumber, foodItem) -> items count
         var vals = new Dictionary<(string, string), int>();
         var rows = new SortedSet<string>(TableNumberComparer);
         var cols = new SortedSet<string>(StringComparer.Ordinal);
@@ -19,12 +19,12 @@ public class Solution
             vals[key] = vals.GetValueOrDefault(key) + 1;
         }
 
-        var result = new List<IList<string>>(rows.Count + 1);
+        List<IList<string>> result = new(rows.Count + 1);
         result.Add(["Table", ..cols]);
 
         foreach (var tableNumber in rows)
         {
-            var row = new List<string>(cols.Count + 1);
+            List<string> row = new(cols.Count + 1);
             row.Add(tableNumber);
             result.Add(row);
 
