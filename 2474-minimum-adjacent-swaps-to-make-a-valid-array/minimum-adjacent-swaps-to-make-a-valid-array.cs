@@ -14,13 +14,7 @@ public class Solution
                 idxMax = i;
         }
 
-        var swaps = nums.Length - idxMax - 1;
-
-        if (idxMin < idxMax)
-            return idxMin + swaps;
-        else if (idxMin > idxMax)
-            return idxMin + swaps - 1;
-        else
-            return 0;
+        var minSwaps = idxMin - idxMax + nums.Length;
+        return minSwaps + (idxMin <= idxMax ? -1 : -2);
     }
 }
