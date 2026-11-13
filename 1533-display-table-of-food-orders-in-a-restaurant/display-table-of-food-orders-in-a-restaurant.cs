@@ -1,9 +1,5 @@
 public class Solution
 {
-    static IComparer<string> NumericalComparer =
-        Comparer<string>.Create((a, b) =>
-            int.Parse(a) - int.Parse(b));
-
     public IList<IList<string>> DisplayTable(IList<IList<string>> orders)
     {
         var cols = new SortedSet<string>(StringComparer.Ordinal);
@@ -52,4 +48,8 @@ public class Solution
             }
         }
     }
+
+    static IComparer<string> NumericalComparer =
+        Comparer<string>.Create((a, b) =>
+            int.Parse(a) - int.Parse(b));
 }
