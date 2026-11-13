@@ -1,12 +1,12 @@
 public class Solution
 {
-    static IComparer<string> comparer = Comparer<string>.Create(
-        (a, b) => int.Parse(a) - int.Parse(b));
+    static IComparer<string> numericalComparer =
+        Comparer<string>.Create((a, b) =>
+            int.Parse(a) - int.Parse(b));
 
     public IList<IList<string>> DisplayTable(IList<IList<string>> orders)
     {
-        var result = new List<List<string>>();
-        var rows = new SortedSet<string>(comparer);
+        var rows = new SortedSet<string>(numericalComparer);
         var cols = new SortedSet<string>(StringComparer.Ordinal);
 
         foreach (var order in orders)
@@ -16,12 +16,14 @@ public class Solution
         }
 
         var cells = orders
-            .GroupBy(o => (o[1], o[2]))
+            .GroupBy(order => (order[1], order[2]))
             .ToDictionary(gr => gr.Key, gr => gr.Count());
 
-        result.Add(new List<string>());
+        var result = new List<IList<string>>(rows.Count + 1);
+        result.Add(new List<string>(cols.Count + 1));
         result[^1].Add("Table");
-        result[^1].AddRange(cols);
+        foreach (var col in cols)
+            result[^1].Add(col);
 
         foreach (var row in rows)
         {
@@ -36,6 +38,6 @@ public class Solution
             }
         }
 
-        return result.ToList<IList<string>>();
+        return result;
     }
 }
