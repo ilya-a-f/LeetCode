@@ -28,28 +28,24 @@ public class Solution
 
         void AddTableHeader(string tableName)
         {
-            var row = new List<string>(cols.Count + 1);
-            row.Add(tableName);
+            result.Add(new List<string>(cols.Count + 1));
+            result[^1].Add(tableName);
 
             foreach (var col in cols)
-                row.Add(col);
-
-            result.Add(row);
+                result[^1].Add(col);
         }
 
         void AddTableRow(string tableName)
         {
-            var row = new List<string>(cols.Count + 1);
-            row.Add(tableName);
+            result.Add(new List<string>(cols.Count + 1));
+            result[^1].Add(tableName);
 
             foreach (var col in cols)
             {
                 var key = (tableName, col);
                 var amount = cells.GetValueOrDefault(key);
-                row.Add(amount.ToString());
+                result[^1].Add(amount.ToString());
             }
-
-            result.Add(row);
         }
     }
 }
