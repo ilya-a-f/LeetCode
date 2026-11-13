@@ -9,7 +9,6 @@ public class Solution
         var cols = new SortedSet<string>(StringComparer.Ordinal);
         var rows = new SortedSet<string>(NumericalComparer);
         var vals = new Dictionary<(string, string), int>();
-        var result = new List<IList<string>>();
 
         foreach (var order in orders)
         {
@@ -19,6 +18,7 @@ public class Solution
             vals[key] = vals.GetValueOrDefault(key) + 1;
         }
 
+        var result = new List<IList<string>>(rows.Count + 1);
         AddTableHeader("Table");
 
         foreach (var row in rows)
