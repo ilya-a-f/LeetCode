@@ -12,9 +12,13 @@ public class Solution
 
         foreach (var order in orders)
         {
-            rows.Add(order[1]);
-            cols.Add(order[2]);
-            var key = (order[1], order[2]);
+            var tableNumber = order[1];
+            rows.Add(tableNumber);
+
+            var foodItem = order[2];
+            cols.Add(foodItem);
+
+            var key = (tableNumber, foodItem);
             vals[key] = vals.GetValueOrDefault(key) + 1;
         }
 
