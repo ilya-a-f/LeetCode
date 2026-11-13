@@ -5,13 +5,11 @@ public class Solution
         var result = 0;
         var n = words.Length;
 
-        for (var i = 0; i < n; i++)
+        for (var dist = n; dist > 0; dist--)
         {
-            var j = n - i - 1;
-
-            if (words[i] != words[0] ||
-                words[j] != words[0])
-                return n - i;
+            if (words[n - 1] != words[n - dist] ||
+                words[0]  != words[dist - 1])
+                return dist;
         }
 
         return 0;
