@@ -6,22 +6,21 @@ public class Solution
 
     public IList<IList<string>> DisplayTable(IList<IList<string>> orders)
     {
-        var result = new List<IList<string>>();
-        var rows = new SortedSet<string>(NumericalComparer);
         var cols = new SortedSet<string>(StringComparer.Ordinal);
+        var rows = new SortedSet<string>(NumericalComparer);
+        var vals = new Dictionary<(string, string), int>();
+        var result = new List<IList<string>>();
 
         foreach (var order in orders)
         {
             rows.Add(order[1]);
             cols.Add(order[2]);
+            var key = (order[1], order[2]);
+            vals[key] = vals.GetValueOrDefault(key) + 1;
         }
 
-        var values = orders
-            .GroupBy(order => (order[1], order[2]))
-            .ToDictionary(gr => gr.Key, gr => gr.Count());
-
-        result.EnsureCapacity(rows.Count + 1);
         AddTableHeader("Table");
+
         foreach (var row in rows)
             AddTableRow(row);
 
@@ -44,7 +43,7 @@ public class Solution
             foreach (var col in cols)
             {
                 var key = (tableName, col);
-                var amount = values.GetValueOrDefault(key);
+                var amount = vals.GetValueOrDefault(key);
                 result[^1].Add(amount.ToString());
             }
         }
