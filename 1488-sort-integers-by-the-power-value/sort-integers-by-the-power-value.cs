@@ -20,12 +20,12 @@ public class Solution
         Span<int> nums = stackalloc int[n];
 
         for (var i = 0; i < n; i++)
-            Power(nums[i] = lo + i);
+            nums[i] = lo + i;
 
         nums.Sort((i, j) =>
         {
-            var a = power[i];
-            var b = power[j];
+            var a = Power(i);
+            var b = Power(j);
             return a != b ? a - b : i - j;
         });
 
