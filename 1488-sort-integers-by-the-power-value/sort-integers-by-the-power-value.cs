@@ -17,9 +17,21 @@ public class Solution
         };
     }
 
-    public int GetKth(int lo, int hi, int k) => Enumerable
-        .Range(lo, hi - lo + 1)
-        .OrderBy(Power)
-        .Skip(k - 1)
-        .First();
+    public int GetKth(int lo, int hi, int k)
+    {
+        var n = hi - lo + 1;
+        Span<int> nums = stackalloc int[n];
+
+        for (var i = 0; i < n; i++)
+        {
+            nums[i] = lo + i;
+            Power(nums[i]);
+        }
+
+        nums.Sort((a, b) =>
+            power[a] - power[b] != 0 ?
+            power[a] - power[b] : a - b);
+
+        return nums[k - 1];
+    }
 }
