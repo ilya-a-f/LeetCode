@@ -4,7 +4,7 @@ public class Solution
 
     static int Power(int x)
     {
-        power.EnsureCapacity(x + 1);
+        //power.EnsureCapacity(x + 1);
 
         while (x >= power.Count)
             power.Add(-1);
