@@ -23,10 +23,7 @@ public class Solution
         Span<int> nums = stackalloc int[n];
 
         for (var i = 0; i < n; i++)
-        {
-            nums[i] = lo + i;
-            Power(nums[i]);
-        }
+            Power(nums[i] = lo + i);
 
         nums.Sort((a, b) =>
             power[a] - power[b] != 0 ?
