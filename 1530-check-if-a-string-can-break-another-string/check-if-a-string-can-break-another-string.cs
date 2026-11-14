@@ -15,7 +15,7 @@ public class Solution
         var allGE = true;
         var allLE = true;
 
-        for (int i1 = 0, i2 = 0; i1 < n && i2 < n;)
+        for (int i1 = 0, i2 = 0; i1 < n;)
         {
             if (freq1[i1] == 0)
             {
