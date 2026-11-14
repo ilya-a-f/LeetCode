@@ -9,12 +9,12 @@ public class Solution
         int Dfs(TreeNode root)
         {
             if (root == null)
-                return 0;
+                return int.MinValue;
 
             var max = root.val;
             max = Math.Max(max, Dfs(root.left));
             max = Math.Max(max, Dfs(root.right));
-            result += root.val == max ? 1 : 0;
+            result += max == root.val ? 1 : 0;
             return max;
         }
     }
