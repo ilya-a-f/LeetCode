@@ -1,10 +1,10 @@
 public class Solution
 {
-    static Dictionary<int, int> power = new() { [1] = 0 }; // base case: power(1) = 0
+    static Dictionary<int, int> power = new() { [1] = 0 };
 
     static int Power(int x)
     {
-        if (power.TryGetValue(x, out var p)) // cache hit
+        if (power.TryGetValue(x, out var p))
             return p;
 
         return power[x] = (x % 2) switch
