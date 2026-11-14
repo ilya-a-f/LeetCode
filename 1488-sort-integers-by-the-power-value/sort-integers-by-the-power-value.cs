@@ -22,9 +22,12 @@ public class Solution
         for (var i = 0; i < n; i++)
             Power(nums[i] = lo + i);
 
-        nums.Sort((a, b) =>
-            power[a] - power[b] != 0 ?
-            power[a] - power[b] : a - b);
+        nums.Sort((i, j) =>
+        {
+            var a = power[i];
+            var b = power[j];
+            return a != b ? a - b : i - j;
+        });
 
         return nums[k - 1];
     }
