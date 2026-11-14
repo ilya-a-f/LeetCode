@@ -6,15 +6,15 @@ public class Solution
         Dfs(root);
         return result;
 
-        int Dfs(TreeNode root)
+        int Dfs(TreeNode node)
         {
-            if (root == null)
+            if (node == null)
                 return int.MinValue;
 
-            var max = root.val;
-            max = Math.Max(max, Dfs(root.left));
-            max = Math.Max(max, Dfs(root.right));
-            result += max == root.val ? 1 : 0;
+            var max = node.val;
+            max = Math.Max(max, Dfs(node.left));
+            max = Math.Max(max, Dfs(node.right));
+            result += max == node.val ? 1 : 0;
             return max;
         }
     }
