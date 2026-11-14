@@ -1,13 +1,13 @@
 public class Solution
 {
-    static List<int> power = [0, 0];
+    static List<int> power = [];
 
     static int Power(int x)
     {
         while (x >= power.Count)
-            power.Add(-1);
+            power.Add(0);
 
-        if (power[x] != -1)
+        if (x == 1 || power[x] != 0)
             return power[x];
 
         return power[x] = (x % 2) switch
