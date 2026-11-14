@@ -12,10 +12,10 @@ public class Solution
         foreach (var c2 in s2)
             freq2[c2 - 'a']++;
 
-        var allGE = true;
-        var allLE = true;
+        var gtOrEq = true;
+        var ltOrEq = true;
 
-        for (int i1 = 0, i2 = 0; i1 < n && (allGE || allLE);)
+        for (int i1 = 0, i2 = 0; i1 < n && (gtOrEq || ltOrEq);)
         {
             if (freq1[i1] == 0)
             {
@@ -29,15 +29,15 @@ public class Solution
                 continue;
             }
 
-            var c = Math.Min(freq1[i1], freq2[i2]);
+            var min = Math.Min(freq1[i1], freq2[i2]);
 
-            allGE &= i1 >= i2;
-            allLE &= i1 <= i2;
+            freq1[i1] -= min;
+            freq2[i2] -= min;
 
-            freq1[i1] -= c;
-            freq2[i2] -= c;
+            gtOrEq &= i1 >= i2;
+            ltOrEq &= i1 <= i2;
         }
 
-        return allGE || allLE;
+        return gtOrEq || ltOrEq;
     }
 }
