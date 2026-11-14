@@ -20,6 +20,7 @@ public class Solution
     public int GetKth(int lo, int hi, int k)
     {
         var n = hi - lo + 1;
+        power.EnsureCapacity(hi + 1);
         Span<int> nums = stackalloc int[n];
 
         for (var i = 0; i < n; i++)
