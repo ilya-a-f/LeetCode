@@ -2,7 +2,7 @@ public class Solution
 {
     public bool CheckIfCanBreak(string s1, string s2)
     {
-        var diff = 0;
+        var sum = 0;
         var gtOrEq = true;
         var ltOrEq = true;
         var n = 'z' - 'a' + 1;
@@ -16,9 +16,9 @@ public class Solution
 
         foreach (var f in freq)
         {
-            diff += f;
-            gtOrEq &= diff >= 0;
-            ltOrEq &= diff <= 0;
+            sum += f;
+            gtOrEq &= sum >= 0;
+            ltOrEq &= sum <= 0;
         }
 
         return gtOrEq || ltOrEq;
