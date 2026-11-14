@@ -12,8 +12,8 @@ public class Solution
 
         return power[x] = (x % 2) switch
         {
-            0 => 1 + Power(x / 2),
-            1 => 1 + Power(3 * x + 1),
+            1 => Power(3 * x + 1) + 1,
+            0 => Power(x / 2) + 1,
         };
     }
 
