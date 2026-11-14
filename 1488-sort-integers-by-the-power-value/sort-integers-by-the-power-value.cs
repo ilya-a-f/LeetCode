@@ -16,11 +16,10 @@ public class Solution
 
     public int GetKth(int lo, int hi, int k)
     {
-        var n = hi - lo + 1;
-        Span<int> nums = stackalloc int[n];
+        var nums = new List<int>();
 
-        for (var i = 0; i < n; i++)
-            nums[i] = lo + i;
+        for (var num = lo; num <= hi; num++)
+            nums.Add(num);
 
         nums.Sort((i, j) =>
         {
