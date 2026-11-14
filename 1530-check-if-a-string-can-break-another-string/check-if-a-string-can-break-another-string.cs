@@ -5,11 +5,11 @@ public class Solution
         Span<int> freq1 = stackalloc int['z' - 'a' + 1];
         Span<int> freq2 = stackalloc int['z' - 'a' + 1];
 
-        foreach (var c in s1)
-            freq1[c - 'a']++;
+        foreach (var c1 in s1)
+            freq1[c1 - 'a']++;
 
-        foreach (var c in s2)
-            freq2[c - 'a']++;
+        foreach (var c2 in s2)
+            freq2[c2 - 'a']++;
 
         var allGE = true;
         var allLE = true;
@@ -29,9 +29,7 @@ public class Solution
             allGE &= i1 >= i2;
             allLE &= i1 <= i2;
 
-            var c1 = freq1[i1];
-            var c2 = freq2[i2];
-            var c = Math.Min(c1, c2);
+            var c = Math.Min(freq1[i1], freq2[i2]);
             freq1[i1] -= c;
             freq2[i2] -= c;
         }
