@@ -22,7 +22,7 @@ public class Solution
                 i1 += 1;
                 continue;
             }
-            
+
             if (freq2[i2] == 0)
             {
                 i2 += 1;
@@ -30,7 +30,6 @@ public class Solution
             }
 
             var min = Math.Min(freq1[i1], freq2[i2]);
-
             freq1[i1] -= min;
             freq2[i2] -= min;
 
