@@ -9,25 +9,33 @@ public class Solution
 
         while (nodes.Count > 0)
         {
-            switch (nodes.Pop())
+            var (node, visited) = nodes.Pop();
+
+            if (!visited)
             {
-                case (null, _):
-                    maxValues.Push(0);
-                    break;
+                nodes.Push((node, true));
 
-                case (var node, false):
-                    nodes.Push((node, true));
+                if (node.left != null)
                     nodes.Push((node.left, false));
-                    nodes.Push((node.right, false));
-                    break;
 
-                case (var node, true):
-                    var max = node.val;
-                    max = Math.Max(max, maxValues.Pop());
-                    max = Math.Max(max, maxValues.Pop());
-                    maxValues.Push(max);
-                    result += node.val == max ? 1 : 0;
-                    break;
+                if (node.right != null)
+                    nodes.Push((node.right, false));
+            }
+
+            if (visited)
+            {
+                var max = node.val;
+
+                if (node.left != null)
+                    max = Math.Max(maxValues.Pop(), max);
+
+                if (node.right != null)
+                    max = Math.Max(maxValues.Pop(), max);
+
+                if (node.val == max)
+                    result += 1;
+
+                maxValues.Push(max);
             }
         }
 
