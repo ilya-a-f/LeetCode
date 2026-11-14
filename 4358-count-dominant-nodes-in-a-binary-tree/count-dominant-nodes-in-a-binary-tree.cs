@@ -1,23 +1,36 @@
 public class Solution
 {
-    public int CountDominantNodes(TreeNode root) =>
-        CountDominantNodes(root, out _);
-
-    public int CountDominantNodes(TreeNode root, out int maxValue)
+    public int CountDominantNodes(TreeNode root)
     {
-        maxValue = int.MinValue;
+        var result = 0;
+        var stack = new Stack<(TreeNode, bool)>();
+        var maxValues = new Stack<int>();
+        stack.Push((root, false));
 
-        if (root == null)
-            return 0;
-        
-        var countL = CountDominantNodes(root.left,  out var maxL);
-        var countR = CountDominantNodes(root.right, out var maxR);
+        while (stack.Count > 0)
+        {
+            switch (stack.Pop())
+            {
+                case (null, _):
+                    maxValues.Push(0);
+                    break;
 
-        maxValue = root.val;
-        maxValue = Math.Max(maxValue, maxL);
-        maxValue = Math.Max(maxValue, maxR);
-        var isDominant = root.val == maxValue;
+                case (var node, false):
+                    stack.Push((node, true));
+                    stack.Push((node.left, false));
+                    stack.Push((node.right, false));
+                    break;
 
-        return countL + countR + (isDominant ? 1 : 0);
+                case (var node, true):
+                    var max1 = maxValues.Pop();
+                    var max2 = maxValues.Pop();
+                    var max = Math.Max(max1, max2);
+                    result += node.val >= max ? 1 : 0;
+                    maxValues.Push(Math.Max(node.val, max));
+                    break;
+            }
+        }
+
+        return result;
     }
 }
