@@ -3,38 +3,23 @@ public class Solution
     public bool CheckIfCanBreak(string s1, string s2)
     {
         var n = 'z' - 'a' + 1;
-        Span<int> freq1 = stackalloc int[n];
-        Span<int> freq2 = stackalloc int[n];
+        var freq = new int[n];
 
-        foreach (var c1 in s1)
-            freq1[c1 - 'a']++;
+        foreach (var c in s1)
+            freq[c - 'a']++;
 
-        foreach (var c2 in s2)
-            freq2[c2 - 'a']++;
+        foreach (var c in s2)
+            freq[c - 'a']--;
 
-        var gtOrEq = true;
+
+        var diff1 = 0;
+        var gtOrEq = freq.All(f => int.IsPositive(diff1 += f));
+
         var ltOrEq = true;
-
-        for (int i1 = 0, i2 = 0; i1 < n && (gtOrEq || ltOrEq);)
+        for (int i = 0, diff = 0; i < n; i++)
         {
-            if (freq1[i1] == 0)
-            {
-                i1 += 1;
-                continue;
-            }
-
-            if (freq2[i2] == 0)
-            {
-                i2 += 1;
-                continue;
-            }
-
-            var min = Math.Min(freq1[i1], freq2[i2]);
-            freq1[i1] -= min;
-            freq2[i2] -= min;
-
-            gtOrEq &= i1 >= i2;
-            ltOrEq &= i1 <= i2;
+            diff += freq[i];
+            ltOrEq &= diff <= 0;
         }
 
         return gtOrEq || ltOrEq;
