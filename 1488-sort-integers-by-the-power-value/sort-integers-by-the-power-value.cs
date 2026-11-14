@@ -5,9 +5,9 @@ public class Solution
     static int Power(int x)
     {
         power.EnsureCapacity(x + 1);
-
-        while (x >= power.Count)
-            power.Add(-1);
+        var n = Math.Max(x - power.Count + 1, 0);
+        var range = Enumerable.Repeat(-1, n);
+        power.AddRange(range);
 
         if (power[x] != -1)
             return power[x];
