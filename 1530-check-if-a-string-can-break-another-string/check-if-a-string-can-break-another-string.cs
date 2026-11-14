@@ -11,7 +11,7 @@ public class Solution
         var allGT = true;
         var allLT = true;
 
-        for (var i = 0; i < s1.Length; i++)
+        for (var i = 0; i < s1.Length && (allGT || allLT); i++)
         {
             allGT &= buf1[i] >= buf2[i];
             allLT &= buf1[i] <= buf2[i];
