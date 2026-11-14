@@ -6,7 +6,7 @@ public class Solution
         var gtOrEq = true;
         var ltOrEq = true;
         var n = 'z' - 'a' + 1;
-        var freq = new int[n];
+        Span<int> freq = stackalloc int[n];
 
         foreach (var c in s1)
             freq[c - 'a']++;
