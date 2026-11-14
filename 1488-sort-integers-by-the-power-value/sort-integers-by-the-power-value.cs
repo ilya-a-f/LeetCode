@@ -10,21 +10,20 @@ public class Solution
         return power[x] = (x % 2) switch
         {
             1 => Power(3 * x + 1) + 1,
-            _ => Power(x / 2) + 1,
+            0 => Power(x / 2) + 1,
         };
     }
 
     public int GetKth(int lo, int hi, int k)
     {
-        var nums = new List<int>();
+        var nums = new List<int>(hi - lo + 1);
 
         for (var num = lo; num <= hi; num++)
             nums.Add(num);
 
-        nums.Sort((i, j) =>
+        nums.Sort(static (i, j) =>
         {
-            var a = Power(i);
-            var b = Power(j);
+            var (a, b) = (Power(i), Power(j));
             return a != b ? a - b : i - j;
         });
 
