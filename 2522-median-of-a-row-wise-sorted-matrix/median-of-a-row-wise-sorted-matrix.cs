@@ -4,7 +4,7 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var medianIndex = m * n / 2;
+        var median = m * n / 2;
 
         var lo = int.MaxValue;
         var hi = int.MinValue;
@@ -20,7 +20,7 @@ public class Solution
             var value = lo + (hi - lo) / 2;
             var count = CountLessOrEqual(grid, value);
 
-            if (count <= medianIndex)
+            if (count <= median)
                 lo = value + 1;
             else
                 hi = value;
