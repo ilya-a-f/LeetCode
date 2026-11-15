@@ -8,8 +8,7 @@ public class Solution
         foreach (var c in s)
             freq[c - 'a'] += 1;
 
-        freq.Sort();
-        freq.Reverse();
+        freq.Sort((a, b) => b - a);
         var index = 0;
         var result = 0;
 
