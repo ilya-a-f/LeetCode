@@ -13,7 +13,11 @@ public class Solution
         freq.Sort((a, b) => b - a);
 
         foreach (var f in freq)
-            result += ((++mapped + 8) / 9) * f;
+        {
+            mapped += 1;
+            var presses = (mapped + 8) / 9;
+            result += f * presses;
+        }
 
         return result;
     }
