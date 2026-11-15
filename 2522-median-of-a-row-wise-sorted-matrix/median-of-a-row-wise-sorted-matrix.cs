@@ -4,54 +4,54 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
-        var targetCount = m * n / 2;
+        var medianIndex = m * n / 2;
 
-        var left = int.MaxValue;
-        var right = int.MinValue;
+        var lo = int.MaxValue;
+        var hi = int.MinValue;
 
         foreach (var row in grid)
         {
-            left = Math.Min(left, row[0]);
-            right = Math.Max(right, row[^1]);
+            lo = Math.Min(lo, row[0]);
+            hi = Math.Max(hi, row[^1]);
         }
 
-        while (left < right)
+        while (lo < hi)
         {
-            var mid = left + (right - left) / 2;
-            var count = CountLessOrEqual(grid, mid);
+            var value = lo + (hi - lo) / 2;
+            var count = CountLessOrEqual(grid, value);
 
-            if (count <= targetCount)
-                left = mid + 1;
+            if (count <= medianIndex)
+                lo = value + 1;
             else
-                right = mid;
+                hi = value;
         }
 
-        return left;
+        return lo;
     }
 
-    public int CountLessOrEqual(int[][] grid, int candidate)
+    public int CountLessOrEqual(int[][] grid, int value)
     {
         int count = 0;
 
         foreach (var row in grid)
-            count += UpperBound(row, candidate);
+            count += UpperBound(row, value);
 
         return count;
     }
 
-    public int UpperBound(int[] row, int target)
+    public int UpperBound(int[] row, int value)
     {
         var left = 0;
         var right = row.Length;
 
         while (left < right)
         {
-            var mid = (left + right) / 2;
+            var index = (left + right) / 2;
 
-            if (row[mid] <= target)
-                left = mid + 1;
+            if (row[index] <= value)
+                left = index + 1;
             else
-                right = mid;
+                right = index;
         }
 
         return left;
