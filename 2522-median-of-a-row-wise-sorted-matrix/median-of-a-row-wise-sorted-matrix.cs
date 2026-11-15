@@ -4,13 +4,10 @@ public class Solution
     {
         var m = grid.Length;
         var n = grid[0].Length;
+        var targetCount = m * n / 2;
+
         var left = int.MaxValue;
         var right = int.MinValue;
-        var target = m * n / 2;
-        Console.WriteLine(target);
-
-        //Console.WriteLine(UpperBound([1, 2, 2, 3, 3, 3, 4], 5));
-        // [1,1,1,2, 2, 3,3,3,4]
 
         foreach (var row in grid)
         {
@@ -18,34 +15,28 @@ public class Solution
             right = Math.Max(right, row[^1]);
         }
 
-        // for (var i = left; i <= right; i++)
-        // {
-        //     var count = Count(i);
-        //     Console.WriteLine($"i={i} count={count} >={count > target}");
-        // }
-
         while (left < right)
         {
             var mid = left + (right - left) / 2;
-            var count = Count(mid);
+            var count = CountLessOrEqual(grid, mid);
 
-            if (count > target)
-                right = mid;
-            else
+            if (count <= targetCount)
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
+    }
 
-        int Count(int candidate)
-        {
-            int count = 0;
+    public int CountLessOrEqual(int[][] grid, int candidate)
+    {
+        int count = 0;
 
-            foreach (var row in grid)
-                count += UpperBound(row, candidate);
+        foreach (var row in grid)
+            count += UpperBound(row, candidate);
 
-            return count;
-        }
+        return count;
     }
 
     public int UpperBound(int[] row, int target)
