@@ -8,17 +8,17 @@ public class Solution
         foreach (var c in s)
             freq[c - 'a'] += 1;
 
-        freq.Sort((a, b) => b - a);
         var index = 0;
         var result = 0;
+        freq.Sort((a, b) => b - a);
 
         for (var presses = 1; presses <= 3; presses++)
-        for (var c = 9; 0 < c && index < size; index++)
+        for (var n = 9; 0 < n && index < size; index++)
         {
             if (freq[index] > 0)
             {
-                result += freq[index] * presses;
-                c--;
+                result += presses * freq[index];
+                n--;
             }
         }
 
