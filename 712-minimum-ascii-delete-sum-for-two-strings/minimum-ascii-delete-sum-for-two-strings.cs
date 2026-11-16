@@ -8,15 +8,12 @@ public class Solution
         for (var j = 0; j <= s2.Length; j++)
             cache[i, j] = int.MaxValue;
         
-        //cache[s1.Length, s2.Length] = 0;
+        cache[s1.Length, s2.Length] = 0;
 
         return MinimumDeleteSum(i: 0, j: 0);
 
         int MinimumDeleteSum(int i, int j)
         {
-            // if (i == s1.Length && j == s2.Length)
-            //     return 0;
-
             if (cache[i, j] != int.MaxValue)
                 return cache[i, j];
 
