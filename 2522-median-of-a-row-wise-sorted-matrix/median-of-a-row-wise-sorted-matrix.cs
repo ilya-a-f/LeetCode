@@ -46,7 +46,7 @@ public class Solution
 
         while (left < right)
         {
-            var index = (left + right) / 2;
+            var index = left + (right - left) / 2;
 
             if (row[index] <= value)
                 left = index + 1;
