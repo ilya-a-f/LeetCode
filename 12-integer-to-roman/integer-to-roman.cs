@@ -2,28 +2,35 @@ public class Solution
 {
     public string IntToRoman(int num)
     {
-        var result = new StringBuilder();
-        AppendDigits('M', '?', '?', num / 1000 % 10);
-        AppendDigits('C', 'D', 'M', num / 100 % 10);
-        AppendDigits('X', 'L', 'C', num / 10 % 10);
-        AppendDigits('I', 'V', 'X', num / 1 % 10);
-        return result.ToString();
-
-        void AppendDigits(char c1, char c5, char c10, int n)
+        var list = new (int Arabic, string Roman)[]
         {
-            _ = n switch
-            {
-                0 => result.Append($""),
-                1 => result.Append($"{c1}"),
-                2 => result.Append($"{c1}{c1}"),
-                3 => result.Append($"{c1}{c1}{c1}"),
-                4 => result.Append($"{c1}{c5}"),
-                5 => result.Append($"{c5}"),
-                6 => result.Append($"{c5}{c1}"),
-                7 => result.Append($"{c5}{c1}{c1}"),
-                8 => result.Append($"{c5}{c1}{c1}{c1}"),
-                9 => result.Append($"{c1}{c10}"),
-            };
+            (1, "I"),
+            (4, "IV"),
+            (5, "V"),
+            (9, "IX"),
+            (10, "X"),
+            (40, "XL"),
+            (50, "L"),
+            (90, "XC"),
+            (100, "C"),
+            (400, "CD"),
+            (500, "D"),
+            (900, "CM"),
+            (1000, "M"),
+        };
+
+        var result = "";
+
+        while (num > 0)
+        {
+            var i = Array.BinarySearch(list, (num, "ZZZ"));
+            if (i < 0)
+                i = ~i - 1;
+
+            result += list[i].Roman;
+            num -= list[i].Arabic;
         }
+
+        return result.ToString();
     }
 }
