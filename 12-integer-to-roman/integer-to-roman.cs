@@ -19,10 +19,10 @@ public class Solution
 
     public string IntToRoman(int num)
     {
-        var result = new StringBuilder();
         var index = list.Length;
+        var result = new StringBuilder();
 
-        while (num != 0)
+        while (num != 0 && index >= 0)
         {
             index -= 1;
 
