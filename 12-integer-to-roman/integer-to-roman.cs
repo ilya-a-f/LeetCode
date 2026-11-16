@@ -25,11 +25,13 @@ public class Solution
 
         while (reader --> 0 && num > 0)
         {
-            while (num >= list[reader].Arabic)
+            var (arabic, roman) = list[reader];
+
+            while (num >= arabic)
             {
-                list[reader].Roman.CopyTo(buffer[writer..]);
-                writer += list[reader].Roman.Length;
-                num -= list[reader].Arabic;
+                roman.CopyTo(buffer[writer..]);
+                writer += roman.Length;
+                num -= arabic;
             }
         }
 
