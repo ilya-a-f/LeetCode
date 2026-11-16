@@ -3,13 +3,13 @@ public class Solution
     public string IntToRoman(int num)
     {
         var result = new StringBuilder();
-        AddDigits('M', '?', '?', num / 1000 % 10);
-        AddDigits('C', 'D', 'M', num / 100 % 10);
-        AddDigits('X', 'L', 'C', num / 10 % 10);
-        AddDigits('I', 'V', 'X', num / 1 % 10);
+        AppendDigits('M', '?', '?', num / 1000 % 10);
+        AppendDigits('C', 'D', 'M', num / 100 % 10);
+        AppendDigits('X', 'L', 'C', num / 10 % 10);
+        AppendDigits('I', 'V', 'X', num / 1 % 10);
         return result.ToString();
 
-        void AddDigits(char c1, char c5, char c10, int num)
+        void AppendDigits(char c1, char c5, char c10, int num)
         {
             result.AppendFormat(num switch
             {
