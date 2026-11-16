@@ -1,6 +1,6 @@
 public class Solution
 {
-    static (int, string)[] Map =
+    static (int, string)[] mapping =
     [
         (1, "I"),
         (4, "IV"),
@@ -20,12 +20,12 @@ public class Solution
     public string IntToRoman(int num)
     {
         var writer = 0;
-        var reader = Map.Length;
+        var reader = mapping.Length;
         Span<char> buffer = stackalloc char[15];
 
         while (reader --> 0 && num > 0)
         {
-            var (arabic, roman) = Map[reader];
+            var (arabic, roman) = mapping[reader];
 
             while (num >= arabic)
             {
