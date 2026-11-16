@@ -7,14 +7,13 @@ public class Solution
     {
         var result = new StringBuilder();
 
-        while (num > 0)
+        for (var i = arabic.Length - 1; i >= 0; i--)
         {
-            var i = Array.BinarySearch(arabic, num);
-            if (i < 0)
-                i = ~i - 1;
-
-            result.Append(roman[i]);
-            num -= arabic[i];
+            while (num >= arabic[i])
+            {
+                result.Append(roman[i]);
+                num -= arabic[i];
+            }
         }
 
         return result.ToString();
