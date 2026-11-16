@@ -1,7 +1,7 @@
 public class Solution
 {
-    static (int Arabic, string Roman)[] list = new[]
-    {
+    static (int, string)[] Map =
+    [
         (1, "I"),
         (4, "IV"),
         (5, "V"),
@@ -15,17 +15,17 @@ public class Solution
         (500, "D"),
         (900, "CM"),
         (1000, "M"),
-    };
+    ];
 
     public string IntToRoman(int num)
     {
         var writer = 0;
-        var reader = list.Length;
+        var reader = Map.Length;
         Span<char> buffer = stackalloc char[15];
 
         while (reader --> 0 && num > 0)
         {
-            var (arabic, roman) = list[reader];
+            var (arabic, roman) = Map[reader];
 
             while (num >= arabic)
             {
