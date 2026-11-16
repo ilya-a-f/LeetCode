@@ -5,7 +5,7 @@ public class Solution
 
     public string IntToRoman(int num)
     {
-        var result = "";
+        var result = new StringBuilder();
 
         while (num > 0)
         {
@@ -13,7 +13,7 @@ public class Solution
             if (i < 0)
                 i = ~i - 1;
 
-            result += roman[i];
+            result.Append(roman[i]);
             num -= arabic[i];
         }
 
