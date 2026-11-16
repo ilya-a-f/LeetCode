@@ -11,7 +11,7 @@ public class Solution
 
         void AppendDigits(char c1, char c5, char c10, int num)
         {
-            result.AppendFormat(num switch
+            result.Append(num switch
             {
                 0 => $"",
                 1 => $"{c1}",
