@@ -4,22 +4,34 @@ public class Solution
     {
         var result = 0;
         var n = grid.Length;
+        var counter = grid.CountBy(RowHashCode).ToDictionary();
 
-        for (var r = 0; r < n; r++)
-        for (var c = 0; c < n; c++)
-            result += Equal(r, c) ? 1 : 0;
+        for (var col = 0; col < n; col++)
+        {
+            var hashCode = ColHashCode(col);
+            result += counter.GetValueOrDefault(hashCode);
+        }
 
         return result;
 
-        bool Equal(int r, int c)
+        int RowHashCode(int[] row)
         {
-            for (var i = 0; i < n; i++)
-            {
-                if (grid[r][i] != grid[i][c])
-                    return false;
-            }
+            var hashCode = new HashCode();
 
-            return true;
+            for (var i = 0; i < n; i++)
+                hashCode.Add(row[i]);
+
+            return hashCode.ToHashCode();
+        }
+
+        int ColHashCode(int col)
+        {
+            var hashCode = new HashCode();
+
+            for (var i = 0; i < n; i++)
+                hashCode.Add(grid[i][col]);
+
+            return hashCode.ToHashCode();
         }
     }
 }
