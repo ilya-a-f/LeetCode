@@ -19,20 +19,22 @@ public class Solution
 
     public string IntToRoman(int num)
     {
-        var index = list.Length;
-        var result = new StringBuilder(15);
+        var writer = 0;
+        var reader = list.Length;
+        Span<char> buffer = stackalloc char[15];
 
-        while (num != 0 && index >= 0)
+        while (num != 0 && reader >= 0)
         {
-            index -= 1;
+            reader -= 1;
 
-            while (num >= list[index].Arabic)
+            while (num >= list[reader].Arabic)
             {
-                result.Append(list[index].Roman);
-                num -= list[index].Arabic;
+                list[reader].Roman.CopyTo(buffer[writer..]);
+                writer += list[reader].Roman.Length;
+                num -= list[reader].Arabic;
             }
         }
 
-        return result.ToString();
+        return new string(buffer[..writer]);
     }
 }
