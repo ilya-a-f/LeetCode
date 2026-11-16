@@ -9,21 +9,21 @@ public class Solution
         AppendDigits('I', 'V', 'X', num / 1 % 10);
         return result.ToString();
 
-        void AppendDigits(char c1, char c5, char c10, int num)
+        void AppendDigits(char c1, char c5, char c10, int n)
         {
-            result.Append(num switch
+            _ = n switch
             {
-                0 => $"",
-                1 => $"{c1}",
-                2 => $"{c1}{c1}",
-                3 => $"{c1}{c1}{c1}",
-                4 => $"{c1}{c5}",
-                5 => $"{c5}",
-                6 => $"{c5}{c1}",
-                7 => $"{c5}{c1}{c1}",
-                8 => $"{c5}{c1}{c1}{c1}",
-                9 => $"{c1}{c10}",
-            });
+                0 => result.Append($""),
+                1 => result.Append($"{c1}"),
+                2 => result.Append($"{c1}{c1}"),
+                3 => result.Append($"{c1}{c1}{c1}"),
+                4 => result.Append($"{c1}{c5}"),
+                5 => result.Append($"{c5}"),
+                6 => result.Append($"{c5}{c1}"),
+                7 => result.Append($"{c5}{c1}{c1}"),
+                8 => result.Append($"{c5}{c1}{c1}{c1}"),
+                9 => result.Append($"{c1}{c10}"),
+            };
         }
     }
 }
