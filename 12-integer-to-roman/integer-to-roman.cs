@@ -23,10 +23,8 @@ public class Solution
         var reader = list.Length;
         Span<char> buffer = stackalloc char[15];
 
-        while (num != 0 && reader >= 0)
+        while (num != 0 && --reader >= 0)
         {
-            reader -= 1;
-
             while (num >= list[reader].Arabic)
             {
                 list[reader].Roman.CopyTo(buffer[writer..]);
