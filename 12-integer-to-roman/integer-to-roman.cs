@@ -20,7 +20,7 @@ public class Solution
     public string IntToRoman(int num)
     {
         var index = list.Length;
-        var result = new StringBuilder();
+        var result = new StringBuilder(15);
 
         while (num != 0 && index >= 0)
         {
