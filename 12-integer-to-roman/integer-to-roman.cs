@@ -13,7 +13,7 @@ public class Solution
         {
             result.AppendFormat(num switch
             {
-                0 => "",
+                0 => $"",
                 1 => $"{c1}",
                 2 => $"{c1}{c1}",
                 3 => $"{c1}{c1}{c1}",
