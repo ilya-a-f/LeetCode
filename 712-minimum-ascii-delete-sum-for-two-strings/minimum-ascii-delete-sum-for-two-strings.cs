@@ -7,8 +7,14 @@ public class Solution
         for (var i = 0; i <= s1.Length; i++)
         for (var j = 0; j <= s2.Length; j++)
             cache[i, j] = int.MaxValue;
-        
+
         cache[s1.Length, s2.Length] = 0;
+
+        for (var i = s1.Length - 1; i >= 0; i--)
+            cache[i, s2.Length] = cache[i + 1, s2.Length] + s1[i];
+
+        for (var j = s2.Length - 1; j >= 0; j--)
+            cache[s1.Length, j] = cache[s1.Length, j + 1] + s2[j];
 
         return MinimumDeleteSum(i: 0, j: 0);
 
@@ -16,19 +22,6 @@ public class Solution
         {
             if (cache[i, j] != int.MaxValue)
                 return cache[i, j];
-
-            if (i == s1.Length || j == s2.Length)
-            {
-                var rest = 0;
-
-                foreach (var c in s1.AsSpan(i..))
-                    rest += c;
-
-                foreach (var c in s2.AsSpan(j..))
-                    rest += c;
-
-                return cache[i, j] = rest;
-            }
 
             if (s1[i] == s2[j])
                 return cache[i, j] = MinimumDeleteSum(i + 1, j + 1);
