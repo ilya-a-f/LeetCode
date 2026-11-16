@@ -8,9 +8,10 @@ public class Solution
         var n = grid.Length;
         var buffer = new int[n];
 
-        var counter = grid
-            .CountBy(row => row, RowComparer)
-            .ToDictionary(RowComparer);
+        Dictionary<int[], int> counter = new(RowComparer);
+
+        foreach (var row in grid)
+            counter[row] = counter.GetValueOrDefault(row) + 1;
 
         for (var col = 0; col < n; col++)
         {
