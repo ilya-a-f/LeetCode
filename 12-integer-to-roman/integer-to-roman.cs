@@ -23,7 +23,7 @@ public class Solution
         var reader = list.Length;
         Span<char> buffer = stackalloc char[15];
 
-        while (reader --> 0)
+        while (reader --> 0 && num > 0)
         {
             while (num >= list[reader].Arabic)
             {
