@@ -2,16 +2,6 @@ using static System.Runtime.InteropServices.MemoryMarshal;
 
 public class Solution
 {
-    static readonly IEqualityComparer<int[]> comparer =
-        EqualityComparer<int[]>.Create(
-            (a, b) => a.SequenceEqual(b),
-            a =>
-            {
-                var hashCode = new HashCode();
-                hashCode.AddBytes(AsBytes(a));
-                return hashCode.ToHashCode();
-            });
-
     public int EqualPairs(int[][] grid)
     {
         var result = 0;
@@ -19,8 +9,8 @@ public class Solution
         var buffer = new int[n];
 
         var counter = grid
-            .CountBy(row => row, comparer)
-            .ToDictionary(comparer);
+            .CountBy(row => row, RowComparer)
+            .ToDictionary(RowComparer);
 
         for (var col = 0; col < n; col++)
         {
@@ -32,4 +22,14 @@ public class Solution
 
         return result;
     }
+
+    static readonly IEqualityComparer<int[]> RowComparer =
+        EqualityComparer<int[]>.Create(
+            (a, b) => a.SequenceEqual(b),
+            a =>
+            {
+                var hashCode = new HashCode();
+                hashCode.AddBytes(AsBytes(a));
+                return hashCode.ToHashCode();
+            });
 }
