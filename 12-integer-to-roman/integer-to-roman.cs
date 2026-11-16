@@ -7,9 +7,9 @@ public class Solution
     {
         var result = new StringBuilder();
 
-        for (var i = arabic.Length - 1; i >= 0; i--)
+        for (var i = arabic.Length - 1; i >= 0 && num != 0; i--)
         {
-            while (num >= arabic[i])
+            while (num >= arabic[i] && num != 0)
             {
                 result.Append(roman[i]);
                 num -= arabic[i];
