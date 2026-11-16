@@ -20,13 +20,16 @@ public class Solution
     public string IntToRoman(int num)
     {
         var result = new StringBuilder();
+        var index = list.Length;
 
-        for (var i = list.Length - 1; i >= 0 && num != 0; i--)
+        while (num != 0)
         {
-            while (num >= list[i].Arabic)
+            index -= 1;
+
+            while (num >= list[index].Arabic)
             {
-                result.Append(list[i].Roman);
-                num -= list[i].Arabic;
+                result.Append(list[index].Roman);
+                num -= list[index].Arabic;
             }
         }
 
