@@ -15,14 +15,17 @@ public class Solution
 
             for (var c = 0; c < n; c++)
             {
-                heights[c] = matrix[r][c] == 1 ? heights[c] + 1 : 0;
+                heights[c] = heights[c] * matrix[r][c] + matrix[r][c];
 
-                while (stack.Any() && heights[stack.Peek()] >= heights[c])
+                while (stack.TryPeek(out var i)
+                    && heights[i] > heights[c])
                 {
-                    var idx = stack.Pop();
-                    var h = heights[idx];
-                    var prev = stack.Any() ? stack.Peek() : -1;
-                    sum -= (h - heights[c]) * (idx - prev);
+                    var h = heights[stack.Pop()];
+
+                    if (!stack.TryPeek(out var j))
+                        j = -1;
+
+                    sum -= (h - heights[c]) * (i - j);
                 }
 
                 stack.Push(c);
