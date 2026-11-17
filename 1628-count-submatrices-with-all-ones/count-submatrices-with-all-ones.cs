@@ -7,15 +7,15 @@ public class Solution
         var n = matrix[0].Length;
         var heights = new int[n];
 
-        for (var r = 0; r < m; r++)
+        foreach (var row in matrix)
         {
             var sum = 0;
             var stack = new Stack<int>();
 
             for (var c = 0; c < n; c++)
             {
-                heights[c] += matrix[r][c];
-                heights[c] *= matrix[r][c];
+                heights[c] += row[c];
+                heights[c] *= row[c];
 
                 while (stack.TryPeek(out var i)
                     && heights[i] >= heights[c])
@@ -25,12 +25,12 @@ public class Solution
                     if (!stack.TryPeek(out var j))
                         j = -1;
 
-                    sum -= (h - heights[c]) * (i - j);
+                    sum -= (i - j) * (h - heights[c]);
                 }
 
-                stack.Push(c);
                 sum += heights[c];
                 result += sum;
+                stack.Push(c);
             }
         }
 
