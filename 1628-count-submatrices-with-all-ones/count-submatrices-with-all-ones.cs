@@ -6,19 +6,19 @@ public class Solution
         var m = matrix.Length;
         var n = matrix[0].Length;
         var heights = new int[n];
-        var stack = new Stack<int>();
 
         for (var r = 0; r < m; r++)
         {
             var sum = 0;
-            stack.Clear();
+            var stack = new Stack<int>();
 
             for (var c = 0; c < n; c++)
             {
-                heights[c] = heights[c] * matrix[r][c] + matrix[r][c];
+                heights[c] += matrix[r][c];
+                heights[c] *= matrix[r][c];
 
                 while (stack.TryPeek(out var i)
-                    && heights[i] > heights[c])
+                    && heights[i] >= heights[c])
                 {
                     var h = heights[stack.Pop()];
 
