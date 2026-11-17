@@ -4,14 +4,14 @@ public class Solution
     {
         var result = 0L;
 
-        for (int i = 1, j = 0; i <= nums.Length; i++)
+        for (int i = 0, length = 0; i < nums.Length; i++)
         {
-            if (i == nums.Length || nums[i] <= nums[i - 1])
-            {            
-                long length = i - j;
-                result += length++ * length / 2;
-                j = i;
-            }
+            if (i == 0 || nums[i] > nums[i - 1])
+                length += 1;
+            else
+                length = 1;
+
+            result += length;
         }
 
         return result;
