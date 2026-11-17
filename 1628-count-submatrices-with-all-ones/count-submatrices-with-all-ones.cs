@@ -9,15 +9,15 @@ public class Solution
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
+            var width = int.MaxValue;
+
             if (matrix[r][c] == 1 && c > 0)
                 matrix[r][c] += matrix[r][c - 1];
 
-            var min = int.MaxValue;
-
             for (var i = r; i >= 0; i--)
             {
-                min = Math.Min(matrix[i][c], min);
-                result += min;
+                width = Math.Min(width, matrix[i][c]);
+                result += width;
             }
         }
 
