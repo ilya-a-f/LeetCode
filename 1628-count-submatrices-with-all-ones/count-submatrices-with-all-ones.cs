@@ -10,7 +10,7 @@ public class Solution
         foreach (var row in matrix)
         {
             var sum = 0;
-            var stack = new Stack<int>(n);
+            var stack = new Stack<int>();
 
             for (var c = 0; c < n; c++)
             {
