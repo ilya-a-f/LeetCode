@@ -2,17 +2,16 @@ public class Solution
 {
     public long CountSubarrays(int[] nums)
     {
-        var length = 0;
         var result = 0L;
 
-        for (var i = 0; i < nums.Length; i++)
+        for (int i = 1, j = 0; i <= nums.Length; i++)
         {
-            if (i == 0 || nums[i] > nums[i - 1])
-                length += 1;
-            else
-                length = 1;
-
-            result += length;
+            if (i == nums.Length || nums[i] <= nums[i - 1])
+            {            
+                long length = i - j;
+                result += length++ * length / 2;
+                j = i;
+            }
         }
 
         return result;
