@@ -6,11 +6,12 @@ public class Solution
         var m = matrix.Length;
         var n = matrix[0].Length;
         var heights = new int[n];
+        var stack = new Stack<int>(n);
 
         foreach (var row in matrix)
         {
             var sum = 0;
-            var stack = new Stack<int>();
+            stack.Clear();
 
             for (var c = 0; c < n; c++)
             {
