@@ -17,7 +17,7 @@ public class Solution
             {
                 heights[c] = matrix[r][c] == 1 ? heights[c] + 1 : 0;
 
-                while (stack.Any() && heights[stack.Peek()] > heights[c])
+                while (stack.Any() && heights[stack.Peek()] >= heights[c])
                 {
                     var idx = stack.Pop();
                     var h = heights[idx];
