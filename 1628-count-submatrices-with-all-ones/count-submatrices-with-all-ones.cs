@@ -10,7 +10,7 @@ public class Solution
 
         foreach (var row in matrix)
         {
-            var sum = 0;
+            var area = 0;
             stack.Clear();
 
             for (var c = 0; c < n; c++)
@@ -26,11 +26,11 @@ public class Solution
                     if (!stack.TryPeek(out var j))
                         j = -1;
 
-                    sum -= (i - j) * (h - heights[c]);
+                    area -= (i - j) * (h - heights[c]);
                 }
 
-                sum += heights[c];
-                result += sum;
+                area += heights[c];
+                result += area;
                 stack.Push(c);
             }
         }
