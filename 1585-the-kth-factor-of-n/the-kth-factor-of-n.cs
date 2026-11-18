@@ -2,12 +2,22 @@ public class Solution
 {
     public int KthFactor(int n, int k)
     {
-        for (var factor = 1; factor <= n; factor++)
+        var factors = new List<int>();
+
+        for (var i = 1; i * i <= n; i++)
         {
-            if (n % factor == 0 && --k == 0)
-                return factor;
+            if (n % i == 0)
+            {
+                if (--k == 0)
+                    return i;
+                else if (i * i != n)
+                    factors.Add(n / i);
+            }
         }
 
-        return -1;
+        if (k <= factors.Count)
+            return factors[^k];
+        else
+            return -1;
     }
 }
