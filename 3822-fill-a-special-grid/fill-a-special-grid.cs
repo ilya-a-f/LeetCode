@@ -14,7 +14,7 @@ public class Solution
             grid[row] ??= new int[size];
 
             var value = ParallelBitDeposit(col, 0xAAAAAAAAu) |
-                        ParallelBitDeposit(row ^ col, 0x55555555u);
+                        ParallelBitDeposit(col ^ row, 0x55555555u);
 
             grid[row][col] = (int)(value ^ mask);
         }
