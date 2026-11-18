@@ -3,28 +3,26 @@ public class Solution
     public int[][] SpecialGrid(int n)
     {
         var grid = new int[1 << n][];
-        var value = 0;
-
-        for (var i = 0; i < grid.Length; i++)
-            grid[i] = new int[1 << n];
-
-        Fill(n, top: 0, left: 0);
-        return grid;
-
-        void Fill(int level, int top, int left)
+        
+        for (var r = 0; r < 1 << n; r++)
+        for (var c = 0; c < 1 << n; c++)
         {
-            if (level == 0)
+            grid[r] ??= new int[1 << n];
+
+            for (var i = 0; i < n; i++)
             {
-                grid[top][left] = value++;
-                return;
+                var bits = (r >> i & 1, c >> i & 1) switch
+                {
+                    (0, 0) => 0b11,
+                    (0, 1) => 0b00,
+                    (1, 0) => 0b10,
+                    (1, 1) => 0b01,
+                };
+
+                grid[r][c] |= bits << i * 2;
             }
-
-            var next = 1 << level - 1;
-
-            Fill(level - 1, top,        left + next);
-            Fill(level - 1, top + next, left + next);
-            Fill(level - 1, top + next, left);
-            Fill(level - 1, top,        left);
         }
+
+        return grid;
     }
 }
