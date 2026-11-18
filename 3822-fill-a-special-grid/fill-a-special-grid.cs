@@ -3,12 +3,13 @@ public class Solution
     public int[][] SpecialGrid(int n)
     {
         var grid = new int[1 << n][];
+        var size = 1 << n;
 
-        for (var r = 0; r < 1 << n; r++)
-        for (var c = 0; c < 1 << n; c++)
+        for (var r = 0; r < size; r++)
+        for (var c = 0; c < size; c++)
         {
-            grid[r] ??= new int[1 << n];
             var value = 0;
+            grid[r] ??= new int[size];
 
             for (var i = 0; i < n; i++)
             {
