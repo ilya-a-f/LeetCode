@@ -6,24 +6,17 @@ public class Solution
         var grid = new int[size][];
 
         for (var r = 0; r < size; r++)
-        {
-            grid[r] = new int[size];
         for (var c = 0; c < size; c++)
         {
-            //var value = 0;
             grid[r] ??= new int[size];
 
             for (var i = 0; i < n; i++)
             {
                 var rowBit = r >> i & 1;
                 var colBit = c >> i & 1;
-                grid[r][c] |= (colBit ^ 1) << i + i + 1;
-                grid[r][c] |= (rowBit ^ colBit ^ 1) << i + i;
-                //value |= bits << i + i;
+                var bits = (colBit << 1) | (rowBit ^ colBit);
+                grid[r][c] |= (bits ^ 0b11) << (i << 1);
             }
-
-            //grid[r][c] = value;
-        }
         }
 
         return grid;
