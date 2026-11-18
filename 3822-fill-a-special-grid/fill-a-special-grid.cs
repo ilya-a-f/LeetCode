@@ -8,23 +8,23 @@ public class Solution
         for (var i = 0; i < grid.Length; i++)
             grid[i] = new int[1 << n];
 
-        Fill(grid.Length, top: 0, left: 0);
+        Fill(n, top: 0, left: 0);
         return grid;
 
-        void Fill(int side, int top, int left)
+        void Fill(int level, int top, int left)
         {
-            if (side == 1)
+            if (level == 0)
             {
                 grid[top][left] = value++;
                 return;
             }
 
-            var half = side / 2;
+            var next = 1 << level - 1;
 
-            Fill(half, top,        left + half);
-            Fill(half, top + half, left + half);
-            Fill(half, top + half, left);
-            Fill(half, top,        left);
+            Fill(level - 1, top,        left + next);
+            Fill(level - 1, top + next, left + next);
+            Fill(level - 1, top + next, left);
+            Fill(level - 1, top,        left);
         }
     }
 }
