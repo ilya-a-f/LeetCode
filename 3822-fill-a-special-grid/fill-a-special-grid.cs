@@ -6,22 +6,16 @@ public class Solution
         var grid = new int[size][];
 
         for (var row = 0; row < size; row++)
-            grid[row] = new int[size];
-
-        // Grow the grid level by level: the filled s x s top-left block is copied into the other 3 quadrants
-        for (var s = 1; s < size; s <<= 1)
+        for (var col = 0; col < size; col++)
         {
-            var area = s * s;
+            grid[row] ??= new int[size];
 
-            for (var row = 0; row < s; row++)
-            for (var col = 0; col < s; col++)
+            for (var i = 0; i < n; i++)
             {
-                var value = grid[row][col];
-
-                grid[row][col + s] = value;                  // top-right: +0
-                grid[row + s][col + s] = value + area;       // bottom-right: +s^2
-                grid[row + s][col] = value + 2 * area;       // bottom-left: +2*s^2
-                grid[row][col] = value + 3 * area;           // top-left: +3*s^2 (in place, after value is read)
+                var rowBit = row >> i & 1;
+                var colBit = col >> i & 1;
+                var bits = (colBit << 1) | (rowBit ^ colBit);
+                grid[row][col] |= (bits ^ 0b11) << (i << 1);
             }
         }
 
