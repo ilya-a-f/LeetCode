@@ -11,6 +11,7 @@ public class Solution
         for (var c = 0; c < size; c++)
         {
             //var value = 0;
+            grid[r] ??= new int[size];
 
             for (var i = 0; i < n; i++)
             {
