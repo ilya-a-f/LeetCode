@@ -3,17 +3,23 @@ public class Solution
     public int KthFactor(int n, int k)
     {
         var factors = new List<int>();
+        var factor = 1;
 
-        for (var i = 1; i * i <= n; i++)
+        while (factor * factor < n)
         {
-            if (n % i == 0)
+            if (n % factor == 0)
             {
+                factors.Add(n / factor);
+
                 if (--k == 0)
-                    return i;
-                else if (i * i != n)
-                    factors.Add(n / i);
+                    return factor;
             }
+
+            factor++;
         }
+
+        if (factor * factor == n)
+            factors.Add(factor);
 
         if (k <= factors.Count)
             return factors[^k];
