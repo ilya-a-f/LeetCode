@@ -16,8 +16,9 @@ public class Solution
             {
                 var rowBit = r >> i & 1;
                 var colBit = c >> i & 1;
-                var bits = ((colBit ^ 1) << 1) | (rowBit ^ colBit ^ 1);
-                value |= bits << i + i;
+                value |= (colBit ^ 1) << i + i + 1;
+                value |= (rowBit ^ colBit ^ 1) << i + i;
+                //value |= bits << i + i;
             }
 
             grid[r][c] = value;
