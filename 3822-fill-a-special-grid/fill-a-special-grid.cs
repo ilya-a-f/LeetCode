@@ -19,12 +19,12 @@ public class Solution
             }
 
             var half = side / 2;
-            var range = half * half;
+            var quad = half * half;
 
-            Fill(half, val + 3 * range, top,        left);
-            Fill(half, val + 0 * range, top,        left + half);
-            Fill(half, val + 2 * range, top + half, left);
-            Fill(half, val + 1 * range, top + half, left + half);
+            Fill(half, val + 3 * quad, top,        left);
+            Fill(half, val + 0 * quad, top,        left + half);
+            Fill(half, val + 2 * quad, top + half, left);
+            Fill(half, val + 1 * quad, top + half, left + half);
         }
     }
 }
