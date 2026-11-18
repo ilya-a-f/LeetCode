@@ -4,19 +4,13 @@ public class Solution
     {
         for (var i = 1; i * i < n; i++)
         {
-            if (n % i != 0)
-                continue;
-
-            if (--k == 0)
+            if (n % i == 0 && --k == 0)
                 return i;
         }
 
-        for (var i = (int)Math.Sqrt(n); i >= 1; i--)
+        for (var i = (int)Math.Sqrt(n); i > 0; i--)
         {
-            if (n % i != 0)
-                continue;
-
-            if (--k == 0)
+            if (n % i == 0 && --k == 0)
                 return n / i;
         }
 
