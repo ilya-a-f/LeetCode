@@ -1,22 +1,20 @@
+using static System.Runtime.Intrinsics.X86.Bmi2;
+
 public class Solution
 {
     public int[][] SpecialGrid(int n)
     {
         var size = 1 << n;
         var grid = new int[size][];
+        var mask = (1 << (n << 1)) - 1;
 
-        for (var row = 0; row < size; row++)
-        for (var col = 0; col < size; col++)
+        for (var row = 0u; row < size; row++)
+        for (var col = 0u; col < size; col++)
         {
             grid[row] ??= new int[size];
-
-            for (var i = 0; i < n; i++)
-            {
-                var rowBit = row >> i & 1;
-                var colBit = col >> i & 1;
-                var bits = (colBit << 1) | (rowBit ^ colBit);
-                grid[row][col] |= (bits ^ 0b11) << (i << 1);
-            }
+            grid[row][col] |= (int)ParallelBitDeposit(col, 0xAAAAAAAAu);
+            grid[row][col] |= (int)ParallelBitDeposit(row ^ col, 0x55555555u);
+            grid[row][col] ^= mask;
         }
 
         return grid;
