@@ -13,9 +13,9 @@ public class Solution
         {
             grid[row] ??= new int[size];
 
-            var evnBits = ParallelBitDeposit(col, 0xAAAAAAAAu);
-            var oddBits = ParallelBitDeposit(col ^ row, 0x55555555u);
-            grid[row][col] = (int)((evnBits | oddBits) ^ mask);
+            var oddBits = ParallelBitDeposit(col, 0xAAAAAAAAu);
+            var evnBits = ParallelBitDeposit(col ^ row, 0x55555555u);
+            grid[row][col] = (int)((oddBits | evnBits) ^ mask);
         }
 
         return grid;
