@@ -6,10 +6,11 @@ public class Solution
         var grid = new int[size][];
 
         for (var r = 0; r < size; r++)
+        {
+            grid[r] = new int[size];
         for (var c = 0; c < size; c++)
         {
             var value = 0;
-            grid[r] ??= new int[size];
 
             for (var i = 0; i < n; i++)
             {
@@ -20,6 +21,7 @@ public class Solution
             }
 
             grid[r][c] = value;
+        }
         }
 
         return grid;
