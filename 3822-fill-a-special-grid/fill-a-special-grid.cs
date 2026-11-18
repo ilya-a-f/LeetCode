@@ -5,17 +5,17 @@ public class Solution
     public int[][] SpecialGrid(int n)
     {
         var size = 1u << n;
+        var mask = (1u << n) - 1;
         var grid = new int[size][];
-        var mask = (1u << (n << 1)) - 1;
 
         for (var row = 0u; row < size; row++)
         for (var col = 0u; col < size; col++)
         {
             grid[row] ??= new int[size];
 
-            var oddBits = ParallelBitDeposit(col, 0xAAAAAAAAu);
-            var evnBits = ParallelBitDeposit(col ^ row, 0x55555555u);
-            grid[row][col] = (int)((oddBits | evnBits) ^ mask);
+            var evnBits = ParallelBitDeposit(mask ^ col ^ row, 0x55555555u);
+            var oddBits = ParallelBitDeposit(mask ^ col, 0xAAAAAAAAu);
+            grid[row][col] = (int)(evnBits | oddBits);
         }
 
         return grid;
