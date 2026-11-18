@@ -12,9 +12,9 @@ public class Solution
         for (var col = 0u; col < size; col++)
         {
             grid[row] ??= new int[size];
-            grid[row][col] |= (int)ParallelBitDeposit(col, 0xAAAAAAAAu);
-            grid[row][col] |= (int)ParallelBitDeposit(row ^ col, 0x55555555u);
-            grid[row][col] ^= mask;
+            var value = ParallelBitDeposit(col, 0xAAAAAAAAu) |
+                        ParallelBitDeposit(row ^ col, 0x55555555u);
+            grid[row][col] = (int)value ^ mask;
         }
 
         return grid;
