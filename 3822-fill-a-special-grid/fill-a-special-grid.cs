@@ -17,12 +17,13 @@ public class Solution
                 return;
             }
 
-            side /= 2;
+            var half = side / 2;
+            var range = half * half;
 
-            Fill(side, lo + 0 * side * side, top, left + side);
-            Fill(side, lo + 1 * side * side, top + side, left + side);
-            Fill(side, lo + 2 * side * side, top + side, left);
-            Fill(side, lo + 3 * side * side, top, left);
+            Fill(half, lo + 0 * range, top,        left + half);
+            Fill(half, lo + 1 * range, top + half, left + half);
+            Fill(half, lo + 2 * range, top + half, left);
+            Fill(half, lo + 3 * range, top,        left);
         }
     }
 }
