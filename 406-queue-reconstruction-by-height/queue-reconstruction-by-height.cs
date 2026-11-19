@@ -4,7 +4,8 @@ public class Solution
     {
         var n = people.Length;
         var result = new int[n][];
-        Array.Sort(people, (a, b) => a[0] - b[0]);
+        Array.Sort(people, (a, b) =>
+            a[0] - b[0] != 0 ? a[0] - b[0] : b[1] - a[1]);
 
         for (var i = 0; i < n; i++)
         {
