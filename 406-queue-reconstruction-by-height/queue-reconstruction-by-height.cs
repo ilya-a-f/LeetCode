@@ -10,18 +10,17 @@ public class Solution
             a[0] -  b[0] :
             b[1] -  a[1]);
 
-        for (var i = 0; i < n; i++)
+        foreach (var person in people)
         {
-            var h = people[i][0];
-            var k = people[i][1];
+            var k = person[1];
 
-            for (var j = 0; j < n && k >= 0; j++)
+            for (var j = 0; j < n; j++)
             {
-                if (result[j]?[0] < h)
-                    continue;
-
-                if (k-- == 0)
-                    result[j] = people[i];
+                if (result[j] == null && k-- == 0)
+                {
+                    result[j] = person;
+                    break;
+                }
             }
         }
 
