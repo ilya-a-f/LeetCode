@@ -3,8 +3,6 @@ public class SmallestInfiniteSet
     int limit = 1;
     SortedSet<int> set = new();
 
-    public SmallestInfiniteSet() { }
-
     public int PopSmallest()
     {
         if (set.Count == 0)
@@ -21,9 +19,6 @@ public class SmallestInfiniteSet
             return;
 
         while (set.Contains(limit - 1))
-        {
-            set.Remove(limit - 1);
-            limit = limit - 1;
-        }
+            set.Remove(--limit);
     }
 }
