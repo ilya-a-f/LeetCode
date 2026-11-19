@@ -23,8 +23,14 @@ public class SmallestInfiniteSet
     {
         if (num >= limit)
             return;
-        
+
         set.Add(num);
+
+        while (set.Contains(limit - 1))
+        {
+            set.Remove(limit - 1);
+            limit = limit - 1;
+        }
     }
 }
 
