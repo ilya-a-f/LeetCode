@@ -1,30 +1,24 @@
 public class SmallestInfiniteSet
 {
-    SortedSet<int> set = new();
     int limit = 1;
+    SortedSet<int> set = new();
 
-    public SmallestInfiniteSet()
-    {
-    }
-    
+    public SmallestInfiniteSet() { }
+
     public int PopSmallest()
     {
-        if (set.Count > 0)
-        {
-            var min = set.Min;
-            set.Remove(min);
-            return min;
-        }
+        if (set.Count == 0)
+            return limit++;
 
-        return limit++;
+        var min = set.Min;
+        set.Remove(min);
+        return min;
     }
-    
+
     public void AddBack(int num)
     {
-        if (num >= limit)
+        if (num >= limit || !set.Add(num))
             return;
-
-        set.Add(num);
 
         while (set.Contains(limit - 1))
         {
@@ -33,10 +27,3 @@ public class SmallestInfiniteSet
         }
     }
 }
-
-/**
- * Your SmallestInfiniteSet object will be instantiated and called as such:
- * SmallestInfiniteSet obj = new SmallestInfiniteSet();
- * int param_1 = obj.PopSmallest();
- * obj.AddBack(num);
- */
