@@ -18,9 +18,6 @@ public class Solution
             min1 = Math.Min(min1, num);
         }
 
-        var op1 = max1 - min3;
-        var op2 = max2 - min2;
-        var op3 = max3 - min1;
-        return Math.Min(op1, Math.Min(op2, op3));
+        return new[] { max1 - min3, max2 - min2, max3 - min1 }.Min();
     }
 }
