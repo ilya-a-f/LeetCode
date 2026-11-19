@@ -14,11 +14,11 @@ public class Solution
         {
             var k = person[1];
 
-            for (var j = 0; j < n; j++)
+            for (var i = 0; i < n; i++)
             {
-                if (result[j] == null && k-- == 0)
+                if (result[i] == null && k-- == 0)
                 {
-                    result[j] = person;
+                    result[i] = person;
                     break;
                 }
             }
