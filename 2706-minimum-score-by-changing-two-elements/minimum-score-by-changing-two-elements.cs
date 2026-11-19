@@ -1,3 +1,5 @@
+using static System.MemoryExtensions;
+
 public class Solution
 {
     public int MinimizeSum(int[] nums)
@@ -18,6 +20,6 @@ public class Solution
             min1 = Math.Min(min1, num);
         }
 
-        return new[] { max1 - min3, max2 - min2, max3 - min1 }.Min();
+        return Math.Min(max1 - min3, Math.Min(max2 - min2, max3 - min1));
     }
 }
