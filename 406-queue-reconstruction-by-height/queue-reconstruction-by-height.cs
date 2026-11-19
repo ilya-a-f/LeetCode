@@ -8,7 +8,7 @@ public class Solution
         Array.Sort(people, (a, b) =>
             a[0] != b[0] ?
             a[0] -  b[0] :
-            a[1] -  b[1]);
+            b[1] -  a[1]);
 
         for (var i = 0; i < n; i++)
         {
