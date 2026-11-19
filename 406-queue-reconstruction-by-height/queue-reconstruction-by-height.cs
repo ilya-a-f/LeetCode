@@ -17,12 +17,11 @@ public class Solution
 
             for (var j = 0; j < n && k >= 0; j++)
             {
-                if (result[j] == null ||
-                    result[j][0] >= h)
-                {
-                    if (k-- == 0)
-                        result[j] = people[i];
-                }
+                if (result[j]?[0] < h)
+                    continue;
+
+                if (k-- == 0)
+                    result[j] = people[i];
             }
         }
 
