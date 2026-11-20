@@ -5,43 +5,45 @@ public class Solution
         var result = 0;
         var root = new TrieNode();
 
-        for (var i = 0; i < t.Length; i++)
-            Insert(t.AsSpan(i..), root);
+        for (var start = 0; start < t.Length; start++)
+            InsertSuffix(t.AsSpan(start..), root);
 
-        for (var j = 0; j < s.Length; j++)
-            Count(s.AsSpan(j..), root);
+        for (var start = 0; start < s.Length; start++)
+            CountMatches(s.AsSpan(start..), root);
 
         return result;
 
-        void Insert(ReadOnlySpan<char> span, TrieNode node)
+        void InsertSuffix(ReadOnlySpan<char> suffix, TrieNode node)
         {
-            foreach (var c in span)
+            foreach (var c in suffix)
             {
                 node = node[c] ??= new();
-                node.Count += 1;
+                node.Occurrences += 1;
             }
         }
 
-        void Count(ReadOnlySpan<char> span,
-            TrieNode node, bool hasDiff = false)
+        void CountMatches(ReadOnlySpan<char> remaining,
+            TrieNode node, bool hasMismatch = false)
         {
-            result += hasDiff ? node.Count : 0;
+            if (hasMismatch)
+                result += node.Occurrences;
 
-            if (span.IsEmpty)
+            if (remaining.IsEmpty)
                 return;
 
-            var curr = node[span[0]];
+            var matchChild = node[remaining[0]];
 
-            if (curr != null)
-                Count(span[1..], curr, hasDiff);
+            if (matchChild != null)
+                CountMatches(remaining[1..], matchChild, hasMismatch);
 
-            if (hasDiff)
+            if (hasMismatch)
                 return;
 
-            foreach (var next in node.Children)
+            foreach (var mismatchChild in node.Children)
             {
-                if (next != null && next != curr)
-                    Count(span[1..], next, true);
+                if (mismatchChild != null &&
+                    mismatchChild != matchChild)
+                    CountMatches(remaining[1..], mismatchChild, true);
             }
         }
     }
@@ -49,12 +51,12 @@ public class Solution
 
 public class TrieNode
 {
-    public int Count;
+    public int Occurrences;
 
-    public LowercaseEnglishLetters Children;
+    public ArrayOfLowerEnglishLetters Children;
 
     public ref TrieNode this[char c] => ref Children[c - 'a'];
 
     [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
-    public struct LowercaseEnglishLetters { TrieNode _element; }
+    public struct ArrayOfLowerEnglishLetters { TrieNode _element; }
 }
