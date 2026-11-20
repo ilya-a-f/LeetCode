@@ -2,7 +2,7 @@ public class Solution
 {
     public int CountSubstrings(string s, string t)
     {
-        if (s.Length > t.Length)
+        if (t.Length < s.Length)
             return CountSubstrings(t, s);
 
         var result = 0;
