@@ -6,15 +6,24 @@ public class Solution
         var root = new TrieNode();
 
         for (var i = 0; i < t.Length; i++)
-            root.Insert(t.AsSpan(i..));
+            Insert(t.AsSpan(i..), root);
 
-        for (var i = 0; i < s.Length; i++)
-            Count(s.AsSpan(i..), root, false);
+        for (var j = 0; j < s.Length; j++)
+            Count(s.AsSpan(j..), root);
 
         return result;
 
+        void Insert(ReadOnlySpan<char> span, TrieNode node)
+        {
+            foreach (var c in span)
+            {
+                node = node[c] ??= new();
+                node.Count += 1;
+            }
+        }
+
         void Count(ReadOnlySpan<char> span,
-            TrieNode node, bool hasDiff)
+            TrieNode node, bool hasDiff = false)
         {
             result += hasDiff ? node.Count : 0;
 
@@ -46,17 +55,6 @@ public class TrieNode
 
     public ref TrieNode this[char c] => ref Children[c - 'a'];
 
-    public void Insert(ReadOnlySpan<char> span)
-    {
-        var node = this;
-
-        foreach (var c in span)
-        {
-            node = node[c] ??= new();
-            node.Count += 1;
-        }
-    }
+    [System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
+    public struct LowercaseEnglishLetters { TrieNode _element; }
 }
-
-[System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
-public struct LowercaseEnglishLetters { TrieNode _element; }
