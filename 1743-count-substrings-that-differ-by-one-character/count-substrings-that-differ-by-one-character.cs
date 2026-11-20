@@ -52,13 +52,11 @@ public class TrieNode
 
         foreach (var c in span)
         {
-            node[c] ??= new();
-            node[c].Count += 1;
-            node = node[c];
+            node = node[c] ??= new();
+            node.Count += 1;
         }
     }
-
-    const int Size = 'z' - 'a' + 1;
-    [System.Runtime.CompilerServices.InlineArray(Size)]
-    public struct LowercaseEnglishLetters { TrieNode _element; }
 }
+
+[System.Runtime.CompilerServices.InlineArray('z' - 'a' + 1)]
+public struct LowercaseEnglishLetters { TrieNode _element; }
