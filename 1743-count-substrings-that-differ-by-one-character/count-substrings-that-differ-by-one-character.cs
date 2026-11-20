@@ -8,9 +8,8 @@ public class Solution
         var result = 0;
         var root = new TrieNode();
 
-        for (var i = 0; i <= t.Length - 1; i++)
-        for (var j = i + 1; j <= t.Length; j++)
-            root.Insert(t.AsSpan(i..j));
+        for (var i = 0; i < t.Length; i++)
+            root.Insert(t.AsSpan(i..));
 
         for (var i = 0; i <= s.Length - 1; i++)
         for (var j = i + 1; j <= s.Length; j++)
@@ -57,9 +56,10 @@ public class TrieNode
         var node = this;
 
         foreach (var c in span)
+        {
             node = node[c] ??= new();
-
-        node.Count += 1;
+            node.Count += 1;
+        }
     }
 
     const int Size = 'z' - 'a' + 1;
