@@ -2,9 +2,6 @@ public class Solution
 {
     public int CountSubstrings(string s, string t)
     {
-        if (t.Length < s.Length)
-            return CountSubstrings(t, s);
-
         var result = 0;
         var root = new TrieNode();
 
@@ -55,8 +52,9 @@ public class TrieNode
 
         foreach (var c in span)
         {
-            node = node[c] ??= new();
-            node.Count += 1;
+            node[c] ??= new();
+            node[c].Count += 1;
+            node = node[c];
         }
     }
 
