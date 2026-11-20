@@ -11,20 +11,18 @@ public class Solution
         for (var i = 0; i < t.Length; i++)
             root.Insert(t.AsSpan(i..));
 
-        for (var i = 0; i <= s.Length - 1; i++)
-        for (var j = i + 1; j <= s.Length; j++)
-            Count(s.AsSpan(i..j), root, false);
+        for (var i = 0; i < s.Length; i++)
+            Count(s.AsSpan(i..), root, false);
 
         return result;
 
         void Count(ReadOnlySpan<char> span,
             TrieNode node, bool hasDiff)
         {
+            result += hasDiff ? node.Count : 0;
+
             if (span.IsEmpty)
-            {
-                result += hasDiff ? node.Count : 0;
                 return;
-            }
 
             var curr = node[span[0]];
 
