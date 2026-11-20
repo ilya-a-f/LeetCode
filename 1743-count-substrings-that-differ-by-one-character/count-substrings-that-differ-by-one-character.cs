@@ -2,7 +2,7 @@ public class Solution
 {
     public int CountSubstrings(string s, string t)
     {
-        var result = 0;
+        var pairCount = 0;
 
         for (var i = 0; i < s.Length; i++)
         for (var j = 0; j < t.Length; j++)
@@ -15,18 +15,18 @@ public class Solution
                 if (s[i + k] == t[j + k])
                 {
                     if (hasMismatch)
-                        result += 1;
+                        pairCount += 1;
                 }
                 else if (!hasMismatch)
                 {
                     hasMismatch = true;
-                    result += 1;
+                    pairCount += 1;
                 }
                 else
                     break;
             }
         }
 
-        return result;
+        return pairCount;
     }
 }
