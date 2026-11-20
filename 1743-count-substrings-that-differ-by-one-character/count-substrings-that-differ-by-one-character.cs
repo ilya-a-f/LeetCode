@@ -2,6 +2,9 @@ public class Solution
 {
     public int CountSubstrings(string s, string t)
     {
+        if (t.Length < s.Length)
+            return CountSubstrings(t, s);
+
         var result = 0;
         var root = new TrieNode();
 
