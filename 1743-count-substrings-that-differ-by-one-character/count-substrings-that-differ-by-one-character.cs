@@ -15,33 +15,28 @@ public class Solution
 
         return result;
 
-        bool CountSingleDiff(
-            ReadOnlySpan<char> span,
+        void CountSingleDiff(ReadOnlySpan<char> span,
             TrieNode node, bool hasDiff = false)
         {
             if (span.IsEmpty)
             {
-                if (hasDiff && node != null)
-                    result += node.Count;
-
-                return hasDiff;
+                result += hasDiff ? node.Count : 0;
+                return;
             }
-            
-            var next = node[span[0]];
 
-            if (next != null && CountSingleDiff(span[1..], next, hasDiff))
-                return true;
+            var curr = node[span[0]];
+
+            if (curr != null)
+                CountSingleDiff(span[1..], curr, hasDiff);
 
             if (hasDiff)
-                return false;
-            
-            foreach (var c in node.Children)
-            {
-                if (c != null && c != next)
-                    CountSingleDiff(span[1..], c, true);
-            }
+                return;
 
-            return false;
+            foreach (var next in node.Children)
+            {
+                if (next != null && next != curr)
+                    CountSingleDiff(span[1..], next, true);
+            }
         }
     }
 }
@@ -49,7 +44,10 @@ public class Solution
 public class TrieNode
 {
     public int Count;
+
     public LowercaseEnglishLetters Children;
+
+    public ref TrieNode this[char c] => ref Children[c - 'a'];
 
     public void Add(ReadOnlySpan<char> span)
     {
@@ -57,14 +55,8 @@ public class TrieNode
 
         foreach (var c in span)
             node = node[c] ??= new();
-        
-        node.Count += 1;
-    }
 
-    public TrieNode this[char c]
-    {
-        get => Children[c - 'a'];
-        set => Children[c - 'a'] = value;
+        node.Count += 1;
     }
 
     const int Size = 'z' - 'a' + 1;
