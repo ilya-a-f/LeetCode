@@ -7,16 +7,16 @@ public class Solution
 
         for (var i = 0; i <= t.Length - 1; i++)
         for (var j = i + 1; j <= t.Length; j++)
-            root.Add(t.AsSpan(i..j));
+            root.Insert(t.AsSpan(i..j));
 
         for (var i = 0; i <= s.Length - 1; i++)
         for (var j = i + 1; j <= s.Length; j++)
-            Count(s.AsSpan(i..j), root);
+            Count(s.AsSpan(i..j), root, false);
 
         return result;
 
         void Count(ReadOnlySpan<char> span,
-            TrieNode node, bool hasDiff = false)
+            TrieNode node, bool hasDiff)
         {
             if (span.IsEmpty)
             {
@@ -49,7 +49,7 @@ public class TrieNode
 
     public ref TrieNode this[char c] => ref Children[c - 'a'];
 
-    public void Add(ReadOnlySpan<char> span)
+    public void Insert(ReadOnlySpan<char> span)
     {
         var node = this;
 
