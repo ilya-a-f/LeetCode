@@ -11,11 +11,11 @@ public class Solution
 
         for (var i = 0; i <= s.Length - 1; i++)
         for (var j = i + 1; j <= s.Length; j++)
-            CountSingleDiff(s.AsSpan(i..j), root);
+            Count(s.AsSpan(i..j), root);
 
         return result;
 
-        void CountSingleDiff(ReadOnlySpan<char> span,
+        void Count(ReadOnlySpan<char> span,
             TrieNode node, bool hasDiff = false)
         {
             if (span.IsEmpty)
@@ -27,7 +27,7 @@ public class Solution
             var curr = node[span[0]];
 
             if (curr != null)
-                CountSingleDiff(span[1..], curr, hasDiff);
+                Count(span[1..], curr, hasDiff);
 
             if (hasDiff)
                 return;
@@ -35,7 +35,7 @@ public class Solution
             foreach (var next in node.Children)
             {
                 if (next != null && next != curr)
-                    CountSingleDiff(span[1..], next, true);
+                    Count(span[1..], next, true);
             }
         }
     }
