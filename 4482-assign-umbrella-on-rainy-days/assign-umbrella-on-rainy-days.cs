@@ -12,7 +12,7 @@ public class Solution
             {
                 answer[i] = "None";
             }
-            else if (i + 1 < n && rain[i + 1] == 1 && balance <= 0)
+            else if (rain.ElementAtOrDefault(i + 1) == 1 && balance <= 0)
             {
                 answer[i] = "Alice";
                 balance += 1;
