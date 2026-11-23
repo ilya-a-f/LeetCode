@@ -11,12 +11,8 @@ public class Solution
             if (rain[i] == 0)
             {
                 answer[i] = "None";
-                continue;
             }
-
-            if (i + 1 < n &&
-                rain[i + 1] == 1 &&
-                countA <= countB)
+            else if (i + 1 < n && rain[i + 1] == 1 && countA <= countB)
             {
                 answer[i] = "Alice";
                 countA += 1;
