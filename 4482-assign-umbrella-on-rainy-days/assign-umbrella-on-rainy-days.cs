@@ -11,8 +11,10 @@ public class Solution
             if (rain[i] == 0)
             {
                 answer[i] = "None";
+                continue;
             }
-            else if (rain.ElementAtOrDefault(i + 1) == 1 && balance <= 0)
+
+            if (rain.ElementAtOrDefault(i + 1) == 1 && balance <= 0)
             {
                 answer[i] = "Alice";
                 balance += 1;
