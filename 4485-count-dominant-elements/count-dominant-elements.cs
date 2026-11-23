@@ -7,16 +7,9 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            var sum =
-                (i - 1 >= 0 ? nums[i - 1] : 0) +
-                (i + 1 <  n ? nums[i + 1] : 0);
-
-            var count =
-                (i - 1 >= 0 ? 1 : 0) +
-                (i + 1 <  n ? 1 : 0);
-
-            if (nums[i] * count >= sum)
-                result += 1;
+            var diffL = i - 1 >= 0 ? nums[i] - nums[i - 1] : 0;
+            var diffR = i + 1 <  n ? nums[i] - nums[i + 1] : 0;
+            result += diffL + diffR >= 0 ? 1 : 0;
         }
 
         return result;
