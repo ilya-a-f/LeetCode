@@ -5,7 +5,10 @@ public class ProductOfNumbers
     public void Add(int num)
     {
         if (num == 0)
-            products = [1];
+        {
+            products.Clear();
+            products.Add(1);
+        }
         else
             products.Add(num * products[^1]);
     }
