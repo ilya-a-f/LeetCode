@@ -7,16 +7,16 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            var sum = 0;
-            var count = 0;
+            var sum =
+                (i - 1 >= 0 ? nums[i - 1] : 0) +
+                (i + 1 <  n ? nums[i + 1] : 0);
 
-            count += i - 1 >= 0 ? 1 : 0;
-            count += i + 1 <  n ? 1 : 0;
+            var count =
+                (i - 1 >= 0 ? 1 : 0) +
+                (i + 1 <  n ? 1 : 0);
 
-            sum += i - 1 >= 0 ? nums[i - 1] : 0;
-            sum += i + 1 <  n ? nums[i + 1] : 0;
-
-            result += nums[i] * count >= sum ? 1 : 0;
+            if (nums[i] * count >= sum)
+                result += 1;
         }
 
         return result;
