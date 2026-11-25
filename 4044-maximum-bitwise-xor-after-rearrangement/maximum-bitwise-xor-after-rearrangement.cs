@@ -3,7 +3,7 @@ public class Solution
     public string MaximumXor(string s, string t)
     {
         var n = s.Length;
-        var buffer = new char[n];
+        var result = new char[n];
         var count0 = t.Count('0');
         var count1 = t.Count('1');
 
@@ -11,11 +11,11 @@ public class Solution
         {
             if (s[i] == '0' && count1 --> 0 ||
                 s[i] == '1' && count0 --> 0)
-                buffer[i] = '1';
+                result[i] = '1';
             else
-                buffer[i] = '0';
+                result[i] = '0';
         }
 
-        return new string(buffer);
+        return new string(result);
     }
 }
