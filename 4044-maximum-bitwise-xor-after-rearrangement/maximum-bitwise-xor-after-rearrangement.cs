@@ -1,16 +1,12 @@
 public class Solution
 {
-    public string MaximumXor(string s, string t)
-    {
-        var n = s.Length;
-        var count0 = t.Count('0');
-        var count1 = n - count0;
-
-        return string.Create(n, (count0, count1), (span, pair) =>
+    public string MaximumXor(string s, string t) =>
+        string.Create(s.Length, s, (span, _) =>
         {
-            var (count0, count1) = pair;
+            var count0 = t.Count('0');
+            var count1 = t.Length - count0;
 
-            for (var i = 0; i < n; i++)
+            for (var i = 0; i < span.Length; i++)
             {
                 if (s[i] == '0' && count1 --> 0 ||
                     s[i] == '1' && count0 --> 0)
@@ -19,5 +15,4 @@ public class Solution
                     span[i] = '0';
             }
         });
-    }
 }
