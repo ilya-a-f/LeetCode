@@ -6,7 +6,7 @@ public class Solution
         var max = Math.Max(a, Math.Max(b, c));
         var mid = a + b + c - min - max;
 
-        while (max > min + mid)
+        if (max > min + mid)
             max = min + mid;
 
         return max - min;
