@@ -2,25 +2,13 @@ public class Solution
 {
     public int MinRange(int a, int b, int c)
     {
-        Span<int> span = [a, b, c];
-        span.Sort();
+        var min = Math.Min(a, Math.Min(b, c));
+        var max = Math.Max(a, Math.Max(b, c));
+        var mid = a + b + c - min - max;
 
-        while (span[0] + span[1] < span[2])
-        {
-            span[2] = span[0] + span[1];
-            //span.Sort();
-        }
+        while (max > min + mid)
+            max = min + mid;
 
-        return span[2] - span[0];
-
-        // void Print(ReadOnlySpan<int> span)
-        // {
-        //     var buf = "";
-
-        //     foreach (var num in span)
-        //         buf += num + ", ";
-            
-        //     Console.WriteLine(buf);
-        // }
+        return max - min;
     }
 }
