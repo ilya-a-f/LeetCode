@@ -4,18 +4,26 @@ public class Solution
     {
         var n = s.Length;
         var count1 = t.Count('1');
-        var buffer = s.ToCharArray();
+        var count0 = t.Count('0');
+        var buffer = new char[n];
 
         for (var i = 0; i < n; i++)
         {
-            if (s[i] == '0' && count1 --> 0)
+            if (s[i] == '0' && count1 > 0)
+            {
                 buffer[i] = '1';
-        }
+                count1 -= 1;
+                continue;
+            }
 
-        for (var j = 1; j <= n; j++)
-        {
-            if (s[^j] == '1' && count1 --> 0)
-                buffer[^j] = '0';
+            if (s[i] == '1' && count0 > 0)
+            {
+                buffer[i] = '1';
+                count0 -= 1;
+                continue;
+            }
+
+            buffer[i] = '0';
         }
 
         return new string(buffer);
