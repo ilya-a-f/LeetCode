@@ -1,10 +1,8 @@
 <h2><a href="https://leetcode.com/problems/count-consistent-subarrays-i">Count Consistent Subarrays I</a></h2> <img src='https://img.shields.io/badge/Difficulty-Easy-brightgreen' alt='Difficulty: Easy' /><hr><p>You are given an integer array <code>nums</code>.</p>
 
-<p>A subarray is called <strong>consistent</strong> if the <strong>bitwise AND</strong> of all its elements is equal to the <strong>minimum</strong> value of the subarray.</p>
+<p>A <span data-keyword="subarray-nonempty">subarray</span> is called <strong>consistent</strong> if the <strong>bitwise AND</strong> of all its elements is equal to the <strong>minimum</strong> value of the subarray.</p>
 
-<p>Return the number of <strong>consistent subarrays</strong> in <code>nums</code>​​​​​​​.</p>
-
-<p>A <strong>subarray</strong> is a contiguous, non-empty sequence of elements within an array.</p>
+<p>Return the number of <strong>consistent subarrays</strong> in <code>nums</code>.</p>
 
 <p>&nbsp;</p>
 <p><strong class="example">Example 1:</strong></p>
