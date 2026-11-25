@@ -8,8 +8,8 @@ public class Solution
 
         for (var i = 0; i < n; i++)
         {
-            if (buffer[i] == '0' && count1 --> 0)
-                buffer[i] =  '1';
+            if (s[i] == '0' && count1 --> 0)
+                buffer[i] = '1';
         }
 
         for (var j = 1; j <= n; j++)
