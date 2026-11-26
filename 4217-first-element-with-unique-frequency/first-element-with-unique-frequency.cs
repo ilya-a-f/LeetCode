@@ -8,16 +8,16 @@ public class Solution
         var frqToCnt = new Dictionary<int, int>();
 
         foreach (var num in nums)
-            GetValueRefOrAddDefault(numToFrq, num, out _) += 1;
+            GetValueRefOrAddDefault(numToFrq, num, out _)++;
 
-        foreach (var val in numToFrq.Values)
-            GetValueRefOrAddDefault(frqToCnt, val, out _) += 1;
+        foreach (var frq in numToFrq.Values)
+            GetValueRefOrAddDefault(frqToCnt, frq, out _)++;
 
         foreach (var num in nums)
         {
             var frq = numToFrq[num];
-            if (frqToCnt[frq] == 1)
-                return num;
+            var cnt = frqToCnt[frq];
+            if (cnt == 1) return num;
         }
 
         return -1;
