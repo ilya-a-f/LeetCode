@@ -1,15 +1,22 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public int FirstUniqueFreq(int[] nums)
     {
-        var freq1 = nums.CountBy(num => num).ToDictionary();
-        var freq2 = freq1.CountBy(kv => kv.Value).ToDictionary();
+        var freqs = new Dictionary<int, int>();
+        var count = new Dictionary<int, int>();
 
         foreach (var num in nums)
         {
-            var f = freq1[num];
+            ref var f = ref GetValueRefOrAddDefault(freqs, num, out _);
+            GetValueRefOrAddDefault(count, f, out _) -= 1;
+            GetValueRefOrAddDefault(count, ++f, out _)++;
+        }
 
-            if (freq2[f] == 1)
+        foreach (var num in nums)
+        {
+            if (count[freqs[num]] == 1)
                 return num;
         }
 
