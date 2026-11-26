@@ -15,8 +15,8 @@ public class Solution
 
         foreach (var num in nums)
         {
-            var frq = numToFrq[num];
-            var cnt = frqToCnt[frq];
+            var frq  = numToFrq[num];
+            var cnt  = frqToCnt[frq];
             if (cnt == 1) return num;
         }
 
