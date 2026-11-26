@@ -4,6 +4,6 @@ public class Solution
         .CountBy(num => num)
         .Select(kv => kv.Value)
         .OrderDescending()
-        .TakeWhile(val => (size += val) < arr.Length / 2)
+        .TakeWhile(val => 2 * (size += val) < arr.Length)
         .Count() + 1;
 }
