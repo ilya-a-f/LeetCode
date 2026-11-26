@@ -3,11 +3,11 @@ public class Solution
     public int MinSetSize(int[] arr)
     {
         var size = 0;
-        return arr
-            .CountBy(el => el)
-            .Select(kv => kv.Value)
-            .OrderDescending()
-            .TakeWhile(f => (size += f) < arr.Length / 2 + f)
+        var half = arr.Length / 2;
+        return arr.CountBy(el => el)
+            .OrderByDescending(kv => kv.Value)
+            .TakeWhile(kv => size < half)
+            .Select(kv => size += kv.Value)
             .Count();
     }
 }
