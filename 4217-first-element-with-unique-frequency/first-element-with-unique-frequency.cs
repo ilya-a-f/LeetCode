@@ -8,11 +8,10 @@ public class Solution
         var count = new Dictionary<int, int>();
 
         foreach (var num in nums)
-        {
-            ref var f = ref GetValueRefOrAddDefault(freqs, num, out _);
-            GetValueRefOrAddDefault(count, f, out _) -= 1;
-            GetValueRefOrAddDefault(count, ++f, out _)++;
-        }
+            freqs[num] = freqs.GetValueOrDefault(num) + 1;
+        
+        foreach (var val in freqs.Values)
+            count[val] = count.GetValueOrDefault(val) + 1;
 
         foreach (var num in nums)
         {
