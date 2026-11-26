@@ -1,28 +1,20 @@
 public class StockSpanner
 {
-    int currentDay = 0;
+    int currDay = 0;
     Stack<(int Price, int Day)> prices = [];
 
     public StockSpanner()
     {
-        prices.Push((int.MaxValue, 0));
+        prices.Push((int.MaxValue, -1));
     }
-    
+
     public int Next(int price)
     {
-        while (prices.TryPeek(out var peek) &&
-            peek.Price <= price)
+        while (prices.Peek().Price <= price)
             prices.Pop();
 
-        currentDay += 1;
-        var span = currentDay - prices.Peek().Day;
-        prices.Push((price, currentDay));
-        return span;
+        var peekDay = prices.Peek().Day;
+        prices.Push((price, currDay));
+        return currDay++ - peekDay;
     }
 }
-
-/**
- * Your StockSpanner object will be instantiated and called as such:
- * StockSpanner obj = new StockSpanner();
- * int param_1 = obj.Next(price);
- */
