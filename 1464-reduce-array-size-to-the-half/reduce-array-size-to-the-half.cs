@@ -2,13 +2,12 @@ public class Solution
 {
     public int MinSetSize(int[] arr)
     {
-        var count = 0;
+        var size = 0;
+        var half = arr.Length / 2;
         var freq = arr.CountBy(a => a).ToDictionary();
 
-        return freq.Values
-            .OrderDescending()
-            .TakeWhile(val => (count += val) < arr.Length / 2)
+        return freq.Values.OrderDescending()
+            .TakeWhile(val => (size += val) < half)
             .Count() + 1;
-        
     }
 }
