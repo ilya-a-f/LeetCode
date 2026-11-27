@@ -4,7 +4,7 @@ public class Solution
 {
     public IList<string> SimplifiedFractions(int n)
     {
-        var result = new List<string>();
+        var result = new List<string>(n * n);
 
         for (var num = 1; num < n; num++)
         {
