@@ -1,24 +1,20 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class HitCounter
 {
     int totalHits = 0;
-    Queue<int> queue = [];
+    Queue<int> timestamps = [];
     Dictionary<int, int> counter = [];
 
     public HitCounter() { }
 
     public void Hit(int timestamp)
     {
-        ref var hits = ref GetValueRefOrAddDefault(
-            counter, timestamp, out var exists);
+        if (counter.TryAdd(timestamp, 1))
+            timestamps.Enqueue(timestamp);
+        else
+            counter[timestamp] += 1;
 
-        if (!exists)
-            queue.Enqueue(timestamp);
-
-        hits += 1;
-        totalHits += 1;
         RemoveStaleHits(timestamp);
+        totalHits += 1;
     }
 
     public int GetHits(int timestamp)
@@ -29,12 +25,12 @@ public class HitCounter
 
     private void RemoveStaleHits(int timestamp)
     {
-        while (queue.TryPeek(out var peek) &&
+        while (timestamps.TryPeek(out var peek) &&
             peek <= timestamp - 300)
         {
             counter.Remove(peek, out var hits);
+            timestamps.Dequeue();
             totalHits -= hits;
-            queue.Dequeue();
         }
     }
 }
