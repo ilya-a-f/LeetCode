@@ -4,16 +4,16 @@ public class Solution
     {
         var result = new List<string>();
 
-        for (var nom = 1; nom < n; nom++)
-        for (var den = nom + 1; den <= n; den++)
+        for (var num = 1; num <= n; num++)
+        for (var den = num + 1; den <= n; den++)
         {
-            if (GCD(nom, den) == 1)
-                result.Add($"{nom}/{den}");
+            if (GCD(num, den) == 1)
+                result.Add($"{num}/{den}");
         }
 
         return result;
 
-        int GCD(int a, int b)
+        static int GCD(int a, int b)
         {
             while (b != 0)
                 (a, b) = (b, a % b);
