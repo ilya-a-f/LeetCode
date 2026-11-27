@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class HitCounter
 {
     int totalHits = 0;
@@ -8,13 +10,15 @@ public class HitCounter
 
     public void Hit(int timestamp)
     {
-        if (counter.TryAdd(timestamp, 1))
-            queue.Enqueue(timestamp);
-        else
-            counter[timestamp] += 1;
+        ref var hits = ref GetValueRefOrAddDefault(
+            counter, timestamp, out var exists);
 
-        RemoveStaleHits(timestamp);
+        if (!exists)
+            queue.Enqueue(timestamp);
+
+        hits += 1;
         totalHits += 1;
+        RemoveStaleHits(timestamp);
     }
 
     public int GetHits(int timestamp)
