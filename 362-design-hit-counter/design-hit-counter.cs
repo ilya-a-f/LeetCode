@@ -1,25 +1,36 @@
 public class HitCounter
 {
+    int totalHits = 0;
     Queue<int> queue = [];
+    Dictionary<int, int> counter = [];
 
     public HitCounter() { }
 
     public void Hit(int timestamp)
     {
-        queue.Enqueue(timestamp);
-        RemoveStale(timestamp);
+        if (counter.TryAdd(timestamp, 1))
+            queue.Enqueue(timestamp);
+        else
+            counter[timestamp] += 1;
+
+        RemoveStaleHits(timestamp);
+        totalHits += 1;
     }
 
     public int GetHits(int timestamp)
     {
-        RemoveStale(timestamp);
-        return queue.Count;
+        RemoveStaleHits(timestamp);
+        return totalHits;
     }
 
-    private void RemoveStale(int timestamp)
+    private void RemoveStaleHits(int timestamp)
     {
         while (queue.TryPeek(out var peek) &&
-            timestamp - peek >= 300)
+            peek <= timestamp - 300)
+        {
+            counter.Remove(peek, out var hits);
+            totalHits -= hits;
             queue.Dequeue();
+        }
     }
 }
