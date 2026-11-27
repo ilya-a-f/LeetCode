@@ -3,6 +3,6 @@ public class Solution
     public int MinProcessingTime(IList<int> processorTime, IList<int> tasks)
     {
         var t = tasks.OrderDescending().ToList();
-        return processorTime.Order().Select((p, i) => t[i * 4] + p).Max();
+        return processorTime.Order().Select((p, i) => p + t[i * 4]).Max();
     }
 }
