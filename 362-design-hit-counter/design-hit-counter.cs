@@ -7,16 +7,16 @@ public class HitCounter
     public void Hit(int timestamp)
     {
         queue.Enqueue(timestamp);
-        DequeueOldTimestamps(timestamp);
+        RemoveStale(timestamp);
     }
 
     public int GetHits(int timestamp)
     {
-        DequeueOldTimestamps(timestamp);
+        RemoveStale(timestamp);
         return queue.Count;
     }
 
-    void DequeueOldTimestamps(int timestamp)
+    private void RemoveStale(int timestamp)
     {
         while (queue.TryPeek(out var peek) &&
             timestamp - peek >= 300)
