@@ -1,3 +1,5 @@
+using static System.Globalization.CultureInfo;
+
 public class Solution
 {
     public IList<string> SimplifiedFractions(int n)
@@ -9,7 +11,7 @@ public class Solution
             for (var den = num + 1; den <= n; den++)
             {
                 if (GCD(num, den) == 1)
-                    result.Add($"{num}/{den}");
+                    result.Add(string.Create(InvariantCulture, $"{num}/{den}"));
             }
         }
 
