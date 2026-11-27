@@ -13,12 +13,13 @@ public class HitCounter
     public int GetHits(int timestamp)
     {
         DequeueOldTimestamps(timestamp);
-        return queue.Count;        
+        return queue.Count;
     }
+
     void DequeueOldTimestamps(int timestamp)
     {
         while (queue.TryPeek(out var peek) &&
-            timestamp >= peek + 300)
+            timestamp - peek >= 300)
             queue.Dequeue();
     }
 }
