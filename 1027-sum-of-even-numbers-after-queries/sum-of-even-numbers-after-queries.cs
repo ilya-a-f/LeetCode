@@ -3,6 +3,8 @@ public class Solution
     public int[] SumEvenAfterQueries(int[] nums, int[][] queries)
     {
         var sumEven = 0;
+        var n = queries.Length;
+        var answer = new int[n];
 
         foreach (var num in nums)
         {
@@ -10,19 +12,22 @@ public class Solution
                 sumEven += num;
         }
 
-        return Array.ConvertAll(queries, q =>
+        for (var i = 0; i < n; i++)
         {
-            var (val, index) = (q[0], q[1]);
+            var value = queries[i][0];
+            var index = queries[i][1];
 
             if (int.IsEvenInteger(nums[index]))
                 sumEven -= nums[index];
 
-            nums[index] += val;
+            nums[index] += value;
 
             if (int.IsEvenInteger(nums[index]))
                 sumEven += nums[index];
 
-            return sumEven;
-        });
+            answer[i] = sumEven;
+        }
+
+        return answer;
     }
 }
