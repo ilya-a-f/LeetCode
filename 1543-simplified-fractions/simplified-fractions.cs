@@ -4,11 +4,13 @@ public class Solution
     {
         var result = new List<string>();
 
-        for (var num = 1; num <= n; num++)
-        for (var den = num + 1; den <= n; den++)
+        for (var num = 1; num < n; num++)
         {
-            if (GCD(num, den) == 1)
-                result.Add($"{num}/{den}");
+            for (var den = num + 1; den <= n; den++)
+            {
+                if (GCD(num, den) == 1)
+                    result.Add($"{num}/{den}");
+            }
         }
 
         return result;
