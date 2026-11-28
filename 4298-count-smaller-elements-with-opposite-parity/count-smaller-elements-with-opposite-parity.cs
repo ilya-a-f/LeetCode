@@ -13,8 +13,8 @@ public class Solution
             var isOddParity = int.IsOddInteger(nums[i]);
             var sameParityTree = isOddParity ? oddTree : evnTree;
             var diffParityTree = isOddParity ? evnTree : oddTree;
-            var index = ordered.BinarySearch(nums[i]);
-            answer[i] = diffParityTree.Query(index);
+            var index = Array.BinarySearch(ordered, nums[i]);
+            answer[i] = diffParityTree.PrefixSum(index);
             sameParityTree.Increment(index);
         }
 
@@ -34,7 +34,7 @@ public class BinaryIndexedTree
             tree[i] += 1;
     }
 
-    public int Query(int index)
+    public int PrefixSum(int index)
     {
         var sum = 0;
 
