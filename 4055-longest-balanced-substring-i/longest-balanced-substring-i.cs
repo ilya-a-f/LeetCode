@@ -2,27 +2,28 @@ public class Solution
 {
     public int LongestBalanced(string s)
     {
-        var result = 0;
-        var n = s.Length;
-        var freqs = new Dictionary<char, int>();
+        var maxLength = 0;
+        Span<int> freq = stackalloc int['z' + 1];
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < s.Length; i++)
         {
-            freqs.Clear();
+            freq.Clear();
             var maxFreq = 0;
+            var distinct = 0;
 
-            for (var j = i; j < n; j++)
+            for (var j = i; j < s.Length; j++)
             {
-                freqs.TryAdd(s[j], 0);
-                var f = freqs[s[j]] += 1;
-                maxFreq = Math.Max(f, maxFreq);
-                var length = j - i + 1;
+                var f = ++freq[s[j]];
+                if (f == 1) distinct++;
 
-                if (length == freqs.Count * maxFreq)
-                    result = Math.Max(result, length);
+                var length = j - i + 1;
+                maxFreq = Math.Max(f, maxFreq);
+
+                if (distinct * maxFreq == length)
+                    maxLength = Math.Max(length, maxLength);
             }
         }
 
-        return result;
+        return maxLength;
     }
 }
