@@ -14,7 +14,7 @@ public class Solution
             var dirTree = int.IsOddInteger(nums[i]) ? oddTree : evnTree;
             var rank = sorted.BinarySearch(nums[i]);
             answer[i] = altTree.Query(rank - 1);
-            dirTree.Insert(rank);
+            dirTree.Update(rank, +1);
         }
 
         return answer;
@@ -23,28 +23,22 @@ public class Solution
 
 public class FenwickTree
 {
-    int size;
+    int[] treeArr;
 
-    int[] tree;
+    public FenwickTree(int size) => treeArr = new int[size + 1];
 
-    public FenwickTree(int size)
+    public void Update(int index, int delta)
     {
-        this.size = size;
-        tree = new int[size + 1];
+        for (var i = ++index; i < treeArr.Length; i += i & -i)
+            treeArr[i] += delta;
     }
 
-    public void Insert(int value)
-    {
-        for (value++; value <= size; value += value & -value)
-            tree[value]++;
-    }
-
-    public int Query(int value)
+    public int Query(int index)
     {
         var sum = 0;
 
-        for (value++; value > 0; value -= value & -value)
-            sum += tree[value];
+        for (var i = ++index; i > 0; i -= i & -i)
+            sum += treeArr[i];
 
         return sum;
     }
