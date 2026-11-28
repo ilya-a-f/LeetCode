@@ -3,8 +3,9 @@ public class Solution
     public int NumSplits(string s)
     {
         var result = 0;
-        var freqR = s.CountBy(c => c).ToDictionary();
-        var freqL = new Dictionary<char, int>(freqR.Count);
+        var counter = s.CountBy(c => c);
+        var freqL = new Dictionary<char, int>();
+        var freqR = new Dictionary<char, int>(counter);
 
         foreach (var c in s)
         {
