@@ -1,4 +1,5 @@
 using static System.Runtime.CompilerServices.Unsafe;
+using System.Runtime.CompilerServices;
 
 public class Bank
 {
@@ -6,6 +7,7 @@ public class Bank
 
     public Bank(long[] balance) => this.balance = balance.ToArray();
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public bool Transfer(int account1, int account2, long money)
     {
         var acc1 = Account.Create(balance, account1);
@@ -20,6 +22,7 @@ public class Bank
         return true;
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public bool Deposit(int account, long money)
     {
         var acc = Account.Create(balance, account);
@@ -31,6 +34,7 @@ public class Bank
         return true;
     }
 
+    [MethodImpl(MethodImplOptions.Synchronized)]
     public bool Withdraw(int account, long money)
     {
         var acc = Account.Create(balance, account);
