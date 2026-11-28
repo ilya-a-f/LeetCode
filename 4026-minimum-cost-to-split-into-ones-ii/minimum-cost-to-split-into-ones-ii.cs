@@ -1,6 +1,6 @@
 public class Solution
 {
-    static Dictionary<int, long> cache = new() {{ 1, 0L }};
+    Dictionary<int, long> cache = new() {{ 1, 0L }};
 
     public long MinCost(int n)
     {
