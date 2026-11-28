@@ -1,11 +1,19 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
 using static System.Runtime.CompilerServices.Unsafe;
 using System.Runtime.CompilerServices;
 
 public class Bank
 {
-    private long[] _balances;
+    int n;
+    Dictionary<int, long> _balances = [];
 
-    public Bank(long[] balances) => _balances = balances.ToArray();
+    public Bank(long[] balances)
+    {
+        n = balances.Length;
+
+        for (var i = 0; i < balances.Length; i++)
+             _balances[i] = balances[i];
+    }
 
     [MethodImpl(MethodImplOptions.Synchronized)]
     public bool Transfer(int accountId1, int accountId2, long amount)
@@ -61,13 +69,13 @@ ref struct Account
 
     public bool IsValid => !IsNullRef(ref _balance) && _balance >= 0;
 
-    public static Account Create(int accountId, long[] balances)
+    public static Account Create(int accountId, Dictionary<int, long> balances)
     {
         var index = accountId - 1;
         var account = new Account();
 
-        if (index >= 0 && index < balances.Length)
-            account._balance = ref balances[index];
+        if (index >= 0 && index < balances.Count)
+            account._balance = ref GetValueRefOrAddDefault(balances, index, out _);
 
         return account;
     }
