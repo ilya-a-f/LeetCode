@@ -59,8 +59,8 @@ ref struct Account
 
     public static Account Create(long[] balance, int number)
     {
-        var account = new Account();
         number -= 1;
+        var account = new Account();
 
         if (number >= 0 && number < balance.Length)
             account.MoneyRef = ref balance[number];
