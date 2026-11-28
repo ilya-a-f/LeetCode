@@ -59,7 +59,7 @@ ref struct Account
 
     public void Debit(long amount) => _balance = checked(_balance - amount);
 
-    private bool IsValid => !IsNullRef(ref _balance) && _balance >= 0;
+    public bool IsValid => !IsNullRef(ref _balance) && _balance >= 0;
 
     public static Account Create(int accountId, long[] balances)
     {
