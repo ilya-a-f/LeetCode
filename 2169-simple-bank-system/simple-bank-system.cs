@@ -4,7 +4,7 @@ public class Bank
 {
     private long[] balance;
 
-    public Bank(long[] balance) => this.balance = balance;
+    public Bank(long[] balance) => this.balance = balance.ToArray();
 
     public bool Transfer(int account1, int account2, long money)
     {
