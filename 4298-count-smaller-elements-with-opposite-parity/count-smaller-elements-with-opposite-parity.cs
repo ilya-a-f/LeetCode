@@ -4,16 +4,15 @@ public class Solution
     {
         var n = nums.Length;
         var answer = new int[n];
-        var sortedValues = nums.ToArray();
         var oddTree = new BinaryIndexedTree(n);
         var evnTree = new BinaryIndexedTree(n);
-
-        Array.Sort(sortedValues);
+        var sortedValues = nums.Order().ToArray();
 
         for (var i = n - 1; i >= 0; i--)
         {
-            var sameParityTree = int.IsOddInteger(nums[i]) ? oddTree : evnTree;
-            var diffParityTree = int.IsOddInteger(nums[i]) ? evnTree : oddTree;
+            var isOddInteger = int.IsOddInteger(nums[i]);
+            var sameParityTree = isOddInteger ? oddTree : evnTree;
+            var diffParityTree = isOddInteger ? evnTree : oddTree;
             var index = sortedValues.BinarySearch(nums[i]);
             answer[i] = diffParityTree.Query(index - 1);
             sameParityTree.Update(index, +1);
