@@ -5,7 +5,7 @@ public class Bank
 {
     private long[] _balances;
 
-    public Bank(long[] balance) => _balances = balance.ToArray();
+    public Bank(long[] balances) => _balances = balances.ToArray();
 
     [MethodImpl(MethodImplOptions.Synchronized)]
     public bool Transfer(int accountId1, int accountId2, long amount)
