@@ -4,9 +4,11 @@ public class Solution
     {
         var n = nums.Length;
         var answer = new int[n];
-        var sortedValues = nums.Order().ToList();
-        var oddTree = new BinaryIndexedTree(sortedValues.Count);
-        var evnTree = new BinaryIndexedTree(sortedValues.Count);
+        var sortedValues = nums.ToArray();
+        var oddTree = new BinaryIndexedTree(n);
+        var evnTree = new BinaryIndexedTree(n);
+
+        Array.Sort(sortedValues);
 
         for (var i = n - 1; i >= 0; i--)
         {
