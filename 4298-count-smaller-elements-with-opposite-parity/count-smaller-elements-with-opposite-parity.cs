@@ -5,8 +5,8 @@ public class Solution
         var n = nums.Length;
         var answer = new int[n];
         var sortedValues = nums.Distinct().Order().ToList();
-        var oddTree = new FenwickTree(sortedValues.Count);
-        var evnTree = new FenwickTree(sortedValues.Count);
+        var oddTree = new BinaryIndexedTree(sortedValues.Count);
+        var evnTree = new BinaryIndexedTree(sortedValues.Count);
 
         for (var i = n - 1; i >= 0; i--)
         {
@@ -21,11 +21,11 @@ public class Solution
     }
 }
 
-public class FenwickTree
+public class BinaryIndexedTree
 {
     int[] tree;
 
-    public FenwickTree(int size) => tree = new int[size + 1];
+    public BinaryIndexedTree(int size) => tree = new int[size + 1];
 
     public void Update(int index, int delta)
     {
