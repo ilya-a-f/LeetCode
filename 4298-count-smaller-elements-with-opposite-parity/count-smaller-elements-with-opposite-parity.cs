@@ -4,7 +4,7 @@ public class Solution
     {
         var n = nums.Length;
         var answer = new int[n];
-        var sortedValues = nums.Distinct().Order().ToList();
+        var sortedValues = nums.Order().ToList();
         var oddTree = new BinaryIndexedTree(sortedValues.Count);
         var evnTree = new BinaryIndexedTree(sortedValues.Count);
 
