@@ -4,17 +4,17 @@ public class Solution
     {
         var n = nums.Length;
         var answer = new int[n];
-        var sorted = nums.Distinct().Order().ToList();
-        var oddTree = new FenwickTree(sorted.Count);
-        var evnTree = new FenwickTree(sorted.Count);
+        var sortedValues = nums.Distinct().Order().ToList();
+        var oddTree = new FenwickTree(sortedValues.Count);
+        var evnTree = new FenwickTree(sortedValues.Count);
 
         for (var i = n - 1; i >= 0; i--)
         {
-            var altTree = int.IsOddInteger(nums[i]) ? evnTree : oddTree;
-            var dirTree = int.IsOddInteger(nums[i]) ? oddTree : evnTree;
-            var rank = sorted.BinarySearch(nums[i]);
-            answer[i] = altTree.Query(rank - 1);
-            dirTree.Update(rank, +1);
+            var sameParityTree = int.IsOddInteger(nums[i]) ? oddTree : evnTree;
+            var diffParityTree = int.IsOddInteger(nums[i]) ? evnTree : oddTree;
+            var index = sortedValues.BinarySearch(nums[i]);
+            answer[i] = diffParityTree.Query(index - 1);
+            sameParityTree.Update(index, +1);
         }
 
         return answer;
@@ -23,14 +23,14 @@ public class Solution
 
 public class FenwickTree
 {
-    int[] treeArr;
+    int[] tree;
 
-    public FenwickTree(int size) => treeArr = new int[size + 1];
+    public FenwickTree(int size) => tree = new int[size + 1];
 
     public void Update(int index, int delta)
     {
-        for (var i = ++index; i < treeArr.Length; i += i & -i)
-            treeArr[i] += delta;
+        for (var i = ++index; i < tree.Length; i += i & -i)
+            tree[i] += delta;
     }
 
     public int Query(int index)
@@ -38,7 +38,7 @@ public class FenwickTree
         var sum = 0;
 
         for (var i = ++index; i > 0; i -= i & -i)
-            sum += treeArr[i];
+            sum += tree[i];
 
         return sum;
     }
