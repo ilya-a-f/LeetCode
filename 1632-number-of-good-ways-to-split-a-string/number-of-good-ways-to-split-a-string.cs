@@ -9,6 +9,8 @@ public class Solution
         foreach (var c in s)
             freqR[c] = freqR.GetValueOrDefault(c) + 1;
 
+        freqL.EnsureCapacity(freqR.Count);
+
         foreach (var c in s)
         {
             if (!freqL.TryAdd(c, 1))
