@@ -2,7 +2,7 @@ using static System.Runtime.CompilerServices.Unsafe;
 
 public class Bank
 {
-    long[] balance;
+    private long[] balance;
 
     public Bank(long[] balance) => this.balance = balance;
 
@@ -47,22 +47,23 @@ ref struct Account
 {
     private ref long MoneyRef;
 
-    public bool IsValid => !IsNullRef(ref MoneyRef) && MoneyRef >= 0;
+    public bool CanCredit(long money) => IsValid && checked(MoneyRef - money) >= 0;
 
-    public bool CanCredit(long money) => IsValid && MoneyRef >= money;
+    public bool CanDebit(long money) => IsValid && checked(MoneyRef + money) >= 0;
 
-    public bool CanDebit(long money) => IsValid;
+    public void Credit(long money) => MoneyRef = checked(MoneyRef - money);
 
-    public void Credit(long money) => MoneyRef -= money;
+    public void Debit(long money) => MoneyRef = checked(MoneyRef + money);
 
-    public void Debit(long money) => MoneyRef += money;
+    private bool IsValid => !IsNullRef(ref MoneyRef) && MoneyRef >= 0;
 
     public static Account Create(long[] balance, int number)
     {
         var account = new Account();
+        number -= 1;
 
-        if (number >= 1 && number <= balance.Length)
-            account.MoneyRef = ref balance[number - 1];
+        if (number >= 0 && number < balance.Length)
+            account.MoneyRef = ref balance[number];
 
         return account;
     }
