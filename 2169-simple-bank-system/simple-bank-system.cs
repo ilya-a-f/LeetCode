@@ -3,71 +3,71 @@ using System.Runtime.CompilerServices;
 
 public class Bank
 {
-    private long[] balance;
+    private long[] _balances;
 
-    public Bank(long[] balance) => this.balance = balance.ToArray();
+    public Bank(long[] balance) => _balances = balance.ToArray();
 
     [MethodImpl(MethodImplOptions.Synchronized)]
-    public bool Transfer(int account1, int account2, long money)
+    public bool Transfer(int accountId1, int accountId2, long amount)
     {
-        var acc1 = Account.Create(balance, account1);
-        var acc2 = Account.Create(balance, account2);
+        var srcAccount = Account.Create(accountId1, _balances);
+        var dstAccount = Account.Create(accountId2, _balances);
 
-        if (!acc2.CanCredit(money) ||
-            !acc1.CanDebit(money))
+        if (!dstAccount.CanCredit(amount) ||
+            !srcAccount.CanDebit(amount))
             return false;
 
-        acc2.Credit(money);
-        acc1.Debit(money);
+        dstAccount.Credit(amount);
+        srcAccount.Debit(amount);
         return true;
     }
 
     [MethodImpl(MethodImplOptions.Synchronized)]
-    public bool Deposit(int account, long money)
+    public bool Deposit(int accountId, long amount)
     {
-        var acc = Account.Create(balance, account);
+        var account = Account.Create(accountId, _balances);
 
-        if (!acc.CanCredit(money))
+        if (!account.CanCredit(amount))
             return false;
 
-        acc.Credit(money);
+        account.Credit(amount);
         return true;
     }
 
     [MethodImpl(MethodImplOptions.Synchronized)]
-    public bool Withdraw(int account, long money)
+    public bool Withdraw(int accountId, long amount)
     {
-        var acc = Account.Create(balance, account);
+        var account = Account.Create(accountId, _balances);
 
-        if (!acc.CanDebit(money))
+        if (!account.CanDebit(amount))
             return false;
 
-        acc.Debit(money);
+        account.Debit(amount);
         return true;
     }
 }
 
 ref struct Account
 {
-    private ref long MoneyRef;
+    private ref long _balance;
 
-    public bool CanCredit(long money) => IsValid && checked(MoneyRef + money) >= 0;
+    public bool CanCredit(long amount) => IsValid && checked(_balance + amount) >= 0;
 
-    public bool CanDebit(long money) => IsValid && checked(MoneyRef - money) >= 0;
+    public bool CanDebit(long amount) => IsValid && checked(_balance - amount) >= 0;
 
-    public void Credit(long money) => MoneyRef = checked(MoneyRef + money);
+    public void Credit(long amount) => _balance = checked(_balance + amount);
 
-    public void Debit(long money) => MoneyRef = checked(MoneyRef - money);
+    public void Debit(long amount) => _balance = checked(_balance - amount);
 
-    private bool IsValid => !IsNullRef(ref MoneyRef) && MoneyRef >= 0;
+    private bool IsValid => !IsNullRef(ref _balance) && _balance >= 0;
 
-    public static Account Create(long[] balance, int number)
+    public static Account Create(int accountId, long[] balances)
     {
-        number -= 1;
+        var index = accountId - 1;
         var account = new Account();
 
-        if (number >= 0 && number < balance.Length)
-            account.MoneyRef = ref balance[number];
+        if (index >= 0 && index < balances.Length)
+            account._balance = ref balances[index];
 
         return account;
     }
