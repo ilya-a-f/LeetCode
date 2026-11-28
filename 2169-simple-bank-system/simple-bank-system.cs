@@ -1,3 +1,5 @@
+using static System.Runtime.CompilerServices.Unsafe;
+
 public class Bank
 {
     long[] balance;
@@ -6,53 +8,64 @@ public class Bank
 
     public bool Transfer(int account1, int account2, long money)
     {
-        if (!AccountIsValid(account1 - 1))
+        var acc1 = Account.Create(balance, account1);
+        var acc2 = Account.Create(balance, account2);
+
+        Console.WriteLine(acc1.IsValid);
+
+        if (!acc1.CanCredit(money) ||
+            !acc2.CanDebit(money))
             return false;
 
-        if (!AccountIsValid(account2 - 1))
-            return false;
-
-        if (balance[account1 - 1] < money)
-            return false;
-
-        checked
-        {
-            balance[account1 - 1] -= money;
-            balance[account2 - 1] += money;
-        }
-
+        acc1.Credit(money);
+        acc2.Debit(money);
         return true;
     }
 
     public bool Deposit(int account, long money)
     {
-        if (!AccountIsValid(account - 1))
+        var acc = Account.Create(balance, account);
+
+        if (!acc.CanDebit(money))
             return false;
 
-        checked
-        {
-            balance[account - 1] += money;
-        }
-
+        acc.Debit(money);
         return true;
     }
 
     public bool Withdraw(int account, long money)
     {
-        if (!AccountIsValid(account - 1))
+        var acc = Account.Create(balance, account);
+
+        if (!acc.CanCredit(money))
             return false;
 
-        if (balance[account - 1] < money)
-            return false;
-
-        checked
-        {
-            balance[account - 1] -= money;
-        }
-
+        acc.Credit(money);
         return true;
     }
+}
 
-    public bool AccountIsValid(int account) =>
-        account >= 0 && account < balance.Length;
+ref struct Account
+{
+    public ref long MoneyRef;
+
+    public bool IsValid => !IsNullRef(ref MoneyRef) && MoneyRef >= 0;
+
+    public bool CanCredit(long money) => IsValid && MoneyRef >= money;
+
+    public bool CanDebit(long money) => IsValid;
+
+    public void Credit(long money) => MoneyRef -= money;
+
+    public void Debit(long money) => MoneyRef += money;
+
+    public static Account Create(long[] balance, int number)
+    {
+        var account = new Account();
+
+        if (number >= 1 && number <= balance.Length)
+            account.MoneyRef = ref balance[number - 1];
+
+        return account;
+    }
 }
