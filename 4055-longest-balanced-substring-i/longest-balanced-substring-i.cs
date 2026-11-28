@@ -3,7 +3,8 @@ public class Solution
     public int LongestBalanced(string s)
     {
         var maxLength = 0;
-        Span<int> freq = stackalloc int['z' + 1];
+        const int Size = 'z' - 'a' + 1;
+        Span<int> freq = stackalloc int[Size];
 
         for (var i = 0; i < s.Length; i++)
         {
@@ -13,13 +14,14 @@ public class Solution
 
             for (var j = i; j < s.Length; j++)
             {
-                var f = ++freq[s[j]];
-                if (f == 1) distinct++;
-
+                var c = s[j] - 'a';
                 var length = j - i + 1;
-                maxFreq = Math.Max(f, maxFreq);
+                ref var f = ref freq[c];
 
-                if (distinct * maxFreq == length)
+                distinct += f == 0 ? 1 : 0;
+                maxFreq = Math.Max(++f, maxFreq);
+
+                if (maxFreq * distinct == length)
                     maxLength = Math.Max(length, maxLength);
             }
         }
