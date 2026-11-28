@@ -13,10 +13,9 @@ public class Solution
             var isOddParity = int.IsOddInteger(nums[i]);
             var sameParityTree = isOddParity ? oddTree : evnTree;
             var diffParityTree = isOddParity ? evnTree : oddTree;
-
             var index = ordered.BinarySearch(nums[i]);
             answer[i] = diffParityTree.Query(index);
-            sameParityTree.Update(index, +1);
+            sameParityTree.Increment(index);
         }
 
         return answer;
@@ -29,10 +28,10 @@ public class BinaryIndexedTree
 
     public BinaryIndexedTree(int size) => tree = new int[size + 1];
 
-    public void Update(int index, int delta)
+    public void Increment(int index)
     {
         for (var i = ++index; i < tree.Length; i += i & -i)
-            tree[i] += delta;
+            tree[i] += 1;
     }
 
     public int Query(int index)
