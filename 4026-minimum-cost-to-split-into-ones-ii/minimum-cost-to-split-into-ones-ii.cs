@@ -8,7 +8,7 @@ public class Solution
             return cost;
 
         var n1 = n / 2;
-        var n2 = (n + 1) / 2;
+        var n2 = n - n1;
         cost = 1L * n1 * n2;
         cost += MinCost(n1);
         cost += MinCost(n2);
