@@ -15,7 +15,7 @@ public class Solution
             var diffParityTree = isOddParity ? evnTree : oddTree;
 
             var index = Array.BinarySearch(ordered, nums[i]);
-            answer[i] = diffParityTree.Query(index - 1);
+            answer[i] = diffParityTree.Query(index);
             sameParityTree.Update(index, +1);
         }
 
