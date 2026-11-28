@@ -13,6 +13,7 @@ public class Solution
             var isOddParity = int.IsOddInteger(nums[i]);
             var sameParityTree = isOddParity ? oddTree : evnTree;
             var diffParityTree = isOddParity ? evnTree : oddTree;
+
             var index = Array.BinarySearch(ordered, nums[i]);
             answer[i] = diffParityTree.Query(index - 1);
             sameParityTree.Update(index, +1);
