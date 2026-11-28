@@ -11,8 +11,6 @@ public class Bank
         var acc1 = Account.Create(balance, account1);
         var acc2 = Account.Create(balance, account2);
 
-        Console.WriteLine(acc1.IsValid);
-
         if (!acc1.CanCredit(money) ||
             !acc2.CanDebit(money))
             return false;
@@ -47,7 +45,7 @@ public class Bank
 
 ref struct Account
 {
-    public ref long MoneyRef;
+    private ref long MoneyRef;
 
     public bool IsValid => !IsNullRef(ref MoneyRef) && MoneyRef >= 0;
 
