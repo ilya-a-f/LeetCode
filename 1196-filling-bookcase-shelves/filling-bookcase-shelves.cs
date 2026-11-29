@@ -2,16 +2,15 @@ public class Solution
 {
     public int MinHeightShelves(int[][] books, int shelfWidth)
     {
-        var n = books.Length;
-        Span<int> dp = stackalloc int[n + 1];
+        Span<int> dp = stackalloc int[books.Length + 1];
 
-        for (var i = n - 1; i >= 0; i--)
+        for (var i = books.Length - 1; i >= 0; i--)
         {
             var width = 0;
             var maxHeight = 0;
             dp[i] = int.MaxValue;
 
-            for (var j = i; j < n; j++)
+            for (var j = i; j < books.Length; j++)
             {
                 if ((width += books[j][0]) > shelfWidth)
                     break;
