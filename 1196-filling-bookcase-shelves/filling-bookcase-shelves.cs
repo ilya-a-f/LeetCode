@@ -2,7 +2,9 @@ public class Solution
 {
     public int MinHeightShelves(int[][] books, int shelfWidth)
     {
-        var cache = new Dictionary<int, int>();
+        var n = books.Length;
+        var dp = new int[n];
+        Array.Fill(dp, int.MaxValue);
         return MinHeightShelves(0);
 
         int MinHeightShelves(int index)
@@ -10,9 +12,8 @@ public class Solution
             if (index == books.Length)
                 return 0;
 
-            if (!cache.TryGetValue(index, out var result))
-                result = int.MaxValue;
-            else
+            var result = dp[index];
+            if (result != int.MaxValue)
                 return result;
 
             var (curHeight, curWidth) = (0, 0);
@@ -27,7 +28,7 @@ public class Solution
                 result = Math.Min(result, curHeight + nextHeight);
             }
 
-            return cache[index] = result;
+            return dp[index] = result;
         }
     }
 }
