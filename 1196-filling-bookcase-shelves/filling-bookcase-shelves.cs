@@ -4,13 +4,13 @@ public class Solution
     {
         var n = books.Length;
         var dp = new int[n + 1];
-        dp.AsSpan(..^1).Fill(int.MaxValue);
 
         for (var i = n - 1; i >= 0; i--)
         {
+            dp[i] = int.MaxValue;
             var (width, maxHeight) = (0, 0);
 
-            for (var j = i; j < books.Length; j++)
+            for (var j = i; j < n; j++)
             {
                 if ((width += books[j][0]) > shelfWidth)
                     break;
