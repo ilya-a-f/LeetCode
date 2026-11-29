@@ -16,7 +16,7 @@ public class Solution
                     break;
 
                 maxHeight = Math.Max(maxHeight, books[j][1]);
-                dp[i] = Math.Min(dp[i], dp[j + 1] + maxHeight);
+                dp[i] = Math.Min(dp[i], maxHeight + dp[j + 1]);
             }
         }
 
