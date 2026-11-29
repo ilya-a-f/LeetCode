@@ -6,17 +6,17 @@ public class Solution
         var dp = new int[n + 1];
         dp.AsSpan(..^1).Fill(int.MaxValue);
 
-        for (var index = n - 1; index >= 0; index--)
+        for (var i = n - 1; i >= 0; i--)
         {
             var (width, maxHeight) = (0, 0);
 
-            for (var i = index; i < books.Length; i++)
+            for (var j = i; j < books.Length; j++)
             {
-                if ((width += books[i][0]) > shelfWidth)
+                if ((width += books[j][0]) > shelfWidth)
                     break;
 
-                maxHeight = Math.Max(maxHeight, books[i][1]);
-                dp[index] = Math.Min(dp[index], maxHeight + dp[i + 1]);
+                maxHeight = Math.Max(maxHeight, books[j][1]);
+                dp[i] = Math.Min(dp[i], dp[j + 1] + maxHeight);
             }
         }
 
