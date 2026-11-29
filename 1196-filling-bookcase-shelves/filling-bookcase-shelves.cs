@@ -8,16 +8,15 @@ public class Solution
 
         for (var index = n - 1; index >= 0; index--)
         {
-            var curWidth = 0;
-            var curHeight = 0;
+            var (width, height) = (0, 0);
 
             for (var i = index; i < books.Length; i++)
             {
-                if ((curWidth += books[i][0]) > shelfWidth)
+                if ((width += books[i][0]) > shelfWidth)
                     break;
 
-                curHeight = Math.Max(books[i][1], curHeight);
-                dp[index] = Math.Min(dp[index], curHeight + dp[i + 1]);
+                height = Math.Max(height, books[i][1]);
+                dp[index] = Math.Min(dp[index], height + dp[i + 1]);
             }
         }
 
