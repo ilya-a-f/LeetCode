@@ -3,7 +3,7 @@ public class Solution
     public int MinHeightShelves(int[][] books, int shelfWidth)
     {
         var n = books.Length;
-        var dp = new int[n + 1];
+        Span<int> dp = stackalloc int[n + 1];
 
         for (var i = n - 1; i >= 0; i--)
         {
