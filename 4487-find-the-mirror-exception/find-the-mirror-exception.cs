@@ -2,7 +2,7 @@ public class Solution
 {
     public int FindMirrorException(int[] nums)
     {
-        var set = nums.ToHashSet();
+        var hashSet = nums.ToHashSet();
 
         foreach (var num in nums)
         {
@@ -11,7 +11,7 @@ public class Solution
             for (var tmp = num; tmp > 0; tmp /= 10)
                 reverse = reverse * 10 + tmp % 10;
 
-            if (!set.Contains(reverse))
+            if (!hashSet.Contains(reverse))
                 return num;
         }
 
