@@ -13,11 +13,11 @@ public class Solution
 
             for (var j = i; j < n; j++)
             {
-                if ((width += books[j][0]) <= shelfWidth)
-                {
-                    maxHeight = Math.Max(maxHeight, books[j][1]);
-                    dp[i] = Math.Min(dp[i], maxHeight + dp[j + 1]);
-                }
+                if ((width += books[j][0]) > shelfWidth)
+                    break;
+
+                maxHeight = Math.Max(maxHeight, books[j][1]);
+                dp[i] = Math.Min(dp[i], maxHeight + dp[j + 1]);
             }
         }
 
