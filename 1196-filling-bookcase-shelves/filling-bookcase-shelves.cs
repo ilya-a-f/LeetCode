@@ -7,8 +7,9 @@ public class Solution
 
         for (var i = n - 1; i >= 0; i--)
         {
+            var width = 0;
+            var maxHeight = 0;
             dp[i] = int.MaxValue;
-            var (width, maxHeight) = (0, 0);
 
             for (var j = i; j < n; j++)
             {
