@@ -2,26 +2,40 @@ public class Solution
 {
     public IList<string> PrintVertically(string s)
     {
-        var words = s.Split();
-        var result = new List<string>();
-        var maxRow = words.Max(word => word.Length);
-        Span<char> buffer = stackalloc char[words.Length];
+        var maxWordLength = 0;
+        var wordsCount = s.AsSpan().Count(' ') + 1;
+        Span<char> buffer = stackalloc char[wordsCount];
+        Span<Range> words = stackalloc Range[wordsCount];
+        s.AsSpan().Split(words, ' ');
 
-        for (var row = 0; row < maxRow; row++)
+        foreach (var word in words)
+        {
+            var length = word.End.Value - word.Start.Value;
+            maxWordLength = Math.Max(length, maxWordLength);
+        }
+
+        var result = new List<string>(maxWordLength);
+
+        for (var row = 0; row < maxWordLength; row++)
         {
             var maxCol = 0;
 
-            for (var col = 0; col < words.Length; col++)
+            for (var col = 0; col < wordsCount; col++)
             {
-                buffer[col] = ' ';
+                var word = s.AsSpan(words[col]);
 
-                if (row < words[col].Length)
+                if (row < word.Length)
                 {
-                    buffer[col] = words[col][row];
+                    buffer[col] = word[row];
                     maxCol = Math.Max(col, maxCol);
+                }
+                else
+                {
+                    buffer[col] = ' ';
                 }
             }
 
+            wordsCount = maxCol + 1;
             var slice = buffer.Slice(0, maxCol + 1);
             result.Add(new string(slice));
         }
