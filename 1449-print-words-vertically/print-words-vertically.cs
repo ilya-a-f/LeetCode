@@ -15,6 +15,7 @@ public class Solution
         }
 
         var result = new string[maxWordLength];
+        var curRowLength = wordsCount;
 
         for (var row = 0; row < maxWordLength; row++)
         {
