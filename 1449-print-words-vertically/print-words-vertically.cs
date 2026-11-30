@@ -5,6 +5,7 @@ public class Solution
         var str = s.AsSpan();
         var maxWordLength = 0;
         var wordsCount = str.Count(' ') + 1;
+
         Span<Range> words = stackalloc Range[wordsCount];
         str.Split(words, ' ');
 
