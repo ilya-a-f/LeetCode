@@ -1,6 +1,7 @@
 public class Cashier
 {
-    int n, discount, counter;
+    long counter;
+    int n, discount;
     Dictionary<int, int> price;
 
     public Cashier(int n, int discount, int[] products, int[] prices)
