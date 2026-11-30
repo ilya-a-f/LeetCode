@@ -2,22 +2,32 @@ public class Solution
 {
     public IList<string> PrintVertically(string s)
     {
-        var words = s.Split();
         var result = new List<string>();
-        var maxRow = words.Max(word => word.Length);
-        Span<char> buffer = stackalloc char[words.Length];
+        var wordCount = s.AsSpan().Count(' ') + 1;
+        Span<Range> wordRanges = stackalloc Range[wordCount];
+        Span<char> buffer = stackalloc char[wordRanges.Length];
+        s.AsSpan().Split(wordRanges, ' ');
+
+        var maxRow = 0;
+
+        foreach (var wordRange in wordRanges)
+        {
+            var (_, length) = wordRange.GetOffsetAndLength(s.Length);
+            maxRow = Math.Max(length, maxRow);
+        }
 
         for (var row = 0; row < maxRow; row++)
         {
             var maxCol = 0;
 
-            for (var col = 0; col < words.Length; col++)
+            for (var col = 0; col < wordRanges.Length; col++)
             {
                 buffer[col] = ' ';
+                var word = s.AsSpan(wordRanges[col]);
 
-                if (row < words[col].Length)
+                if (row < word.Length)
                 {
-                    buffer[col] = words[col][row];
+                    buffer[col] = word[row];
                     maxCol = Math.Max(col, maxCol);
                 }
             }
