@@ -18,7 +18,7 @@ public class Cashier
         System.Threading.Interlocked.Increment(ref counter);
 
         for (var i = 0; i < product.Length; i++)
-            bill += amount[i] * price[product[i]];
+            bill += 1d * amount[i] * price[product[i]];
 
         if (counter % n == 0)
             bill *= (100d - discount) / 100d;
