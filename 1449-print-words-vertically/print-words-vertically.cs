@@ -2,7 +2,6 @@ public class Solution
 {
     public IList<string> PrintVertically(string s)
     {
-        var result = new List<string>();
         var wordCount = s.AsSpan().Count(' ') + 1;
         Span<Range> wordRanges = stackalloc Range[wordCount];
         Span<char> buffer = stackalloc char[wordRanges.Length];
@@ -15,6 +14,8 @@ public class Solution
             var (_, length) = wordRange.GetOffsetAndLength(s.Length);
             maxRow = Math.Max(length, maxRow);
         }
+
+        var result = new List<string>(maxRow);
 
         for (var row = 0; row < maxRow; row++)
         {
