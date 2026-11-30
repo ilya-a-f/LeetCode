@@ -15,7 +15,6 @@ public class Solution
 
         for (var row = 0; row < maxWordLength; row++)
         {
-            // Trailing words are trimmed once and never revisited (amortized O(words) in total)
             while (words.Length > 0 && LengthOf(words[^1]) <= row)
                 words = words.Slice(0, words.Length - 1);
 
@@ -32,11 +31,12 @@ public class Solution
         {
             for (var col = 0; col < buffer.Length; col++)
             {
-                var range = state.Words[col];
-                // Index directly instead of slicing the word span on every cell
-                var index = range.Start.Value + state.Row;
+                var word = state.Str[state.Words[col]];
 
-                buffer[col] = index < range.End.Value ? state.Str[index] : ' ';
+                if (state.Row < word.Length)
+                    buffer[col] = word[state.Row];
+                else
+                    buffer[col] = ' ';
             }
         }
     }
