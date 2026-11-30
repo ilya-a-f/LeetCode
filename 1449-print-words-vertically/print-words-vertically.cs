@@ -20,20 +20,37 @@ public class Solution
             while (words.Length > 0 && LengthOf(words[^1]) <= row)
                 words = words[..^1];
 
-            result[row] = string.Create(words.Length, words, (buffer, words) =>
-            {
-                for (var col = 0; col < buffer.Length; col++)
-                {
-                    var word = s.AsSpan(words[col]);
-
-                    if (row < word.Length)
-                        buffer[col] = word[row];
-                    else
-                        buffer[col] = ' ';
-                }
-            });
+            var state = new State(words, s, row);
+            result[row] = string.Create(words.Length, state, Create);
         }
 
         return result;
+
+        static void Create(Span<char> buffer, State state)
+        {
+            for (var col = 0; col < buffer.Length; col++)
+            {
+                var word = state.Str[state.Words[col]];
+
+                if (state.Row < word.Length)
+                    buffer[col] = word[state.Row];
+                else
+                    buffer[col] = ' ';
+            }
+        }
     }
+}
+
+ref struct State
+{
+    public State(ReadOnlySpan<Range> words, string str, int row)
+    {
+        Words = words;
+        Str = str;
+        Row = row;
+    }
+
+    public ReadOnlySpan<Range> Words;
+    public ReadOnlySpan<char> Str;
+    public int Row;
 }
