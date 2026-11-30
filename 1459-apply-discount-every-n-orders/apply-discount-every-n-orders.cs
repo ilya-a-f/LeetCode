@@ -16,8 +16,8 @@ public class Cashier
     {
         var bill = 0d;
 
-        foreach (var (id, quantity) in product.Zip(amount))
-            bill += quantity * price[id];
+        for (var i = 0; i < product.Length; i++)
+            bill += amount[i] * price[product[i]];
 
         if (++counter % n == 0)
             bill *= (100d - discount) / 100d;
