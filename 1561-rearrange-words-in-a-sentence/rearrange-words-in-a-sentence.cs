@@ -2,9 +2,23 @@ public class Solution
 {
     public string ArrangeWords(string text)
     {
-        var words = text.ToLower().Split();
-        var ordered = words.OrderBy(w => w.Length);
-        var result = string.Join(' ', ordered);
-        return char.ToUpper(result[0]) + result[1..];
+        var result = new StringBuilder(text.Length);
+
+        foreach (var word in text.Split().OrderBy(w => w.Length))
+        {
+            if (char.IsUpper(word[0]))
+            {
+                result.Append(char.ToLower(word[0]));
+                result.Append(word.AsSpan(1..));
+            }
+            else
+                result.Append(word);
+            
+            if (result.Length < text.Length)
+                result.Append(' ');
+        }
+
+        result[0] = char.ToUpper(result[0]);
+        return result.ToString();
     }
 }
