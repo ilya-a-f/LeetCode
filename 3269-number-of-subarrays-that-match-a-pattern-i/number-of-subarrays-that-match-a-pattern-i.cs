@@ -12,12 +12,8 @@ public class Solution
 
             for (var k = 0; k < m && match; k++)
             {
-                match &= pattern[k] switch
-                {
-                    +1 => nums[i + k + 1] >  nums[i + k],
-                     0 => nums[i + k + 1] == nums[i + k],
-                    -1 => nums[i + k + 1] <  nums[i + k],
-                };
+                var diff = nums[i + k + 1] - nums[i + k];
+                match &= pattern[k] == Math.Sign(diff);
             }
 
             result += match ? 1 : 0;
