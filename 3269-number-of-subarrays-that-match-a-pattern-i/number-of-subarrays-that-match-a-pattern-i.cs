@@ -12,7 +12,7 @@ public class Solution
         {
             var diff = nums[i + k + 1] - nums[i + k];
 
-            if (pattern[k] != Math.Sign(diff))
+            if (Math.Sign(diff) != pattern[k])
                 break;
 
             if (k + 1 == m)
