@@ -8,14 +8,18 @@ public class Solution
 
         Array.Fill(buffer, ' ');
 
-        foreach (var word in words)
+        foreach (var (index, word) in words.Index())
         {
-            buffer[writer++] = char.ToLower(word[0]);
-            word.AsSpan(1..).CopyTo(buffer.AsSpan(writer..));
-            writer += word.Length;
+            word.CopyTo(buffer.AsSpan(writer..));
+
+            if (index == 0)
+                buffer[writer] = char.ToUpper(word[0]);
+            else
+                buffer[writer] = char.ToLower(word[0]);
+
+            writer += word.Length + 1;
         }
 
-        buffer[0] = char.ToUpper(buffer[0]);
         return new string(buffer);
     }
 }
