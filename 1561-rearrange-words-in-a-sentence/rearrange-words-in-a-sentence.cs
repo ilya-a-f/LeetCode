@@ -9,35 +9,27 @@ public class Solution
     {
         var span = text.AsSpan();
         var wordCount = span.Count(' ') + 1;
-        var rented = ArrayPool<Range>.Shared.Rent(wordCount);
 
-        try
+        Span<Range> words = stackalloc Range[wordCount];
+        span.Split(words, ' ');
+        words.Sort(Comparer);
+        var index = 0;
+
+        foreach (var range in words)
         {
-            Span<Range> words = rented.AsSpan(0, wordCount);
-            span.Split(words, ' ');
-            words.Sort(Comparer);
-            var index = 0;
+            var word = span[range];
+            word.CopyTo(result[index..]);
 
-            foreach (var range in words)
-            {
-                var word = span[range];
-                word.CopyTo(result[index..]);
+            if (char.IsUpper(result[index]))
+                result[index] = char.ToLower(result[index]);
 
-                if (char.IsUpper(result[index]))
-                    result[index] = char.ToLower(result[index]);
+            index += word.Length;
 
-                index += word.Length;
-
-                if (index < result.Length)
-                    result[index++] = ' ';
-            }
-
-            result[0] = char.ToUpper(result[0]);
+            if (index < result.Length)
+                result[index++] = ' ';
         }
-        finally
-        {
-            ArrayPool<Range>.Shared.Return(rented);
-        }
+
+        result[0] = char.ToUpper(result[0]);
     }
 
     static readonly IComparer<Range> Comparer =
