@@ -14,7 +14,9 @@ public class Solution
         text.AsSpan().Split(words, ' ');
         words.Sort(Comparer);
 
-        return string.Create(text.Length, words, (result, words) =>
+        return string.Create(text.Length, words, CreateResult);
+
+        void CreateResult(Span<char> result, Span<Range> words)
         {
             var index = 0;
 
@@ -33,6 +35,6 @@ public class Solution
             }
 
             result[0] = char.ToUpper(result[0]);
-        });
+        }
     }
 }
