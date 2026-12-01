@@ -2,12 +2,13 @@ public class Solution
 {
     public IList<string> FindAndReplacePattern(string[] words, string pattern)
     {
-        const int Size = 'z' - 'a' + 1;
-        int counterP = 0, counterW = 0;
         var result = new List<string>();
+        var counterP = 0;
+        var counterW = 0;
 
         foreach (var curWord in words)
         {
+            const int Size = 'z' - 'a' + 1;
             Span<int> freqP = stackalloc int[Size];
             Span<int> freqW = stackalloc int[Size];
 
