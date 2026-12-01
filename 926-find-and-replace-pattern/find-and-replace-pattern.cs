@@ -10,24 +10,27 @@ public class Solution
         var freqP = new Dictionary<char, int>(Size);
         var freqW = new Dictionary<char, int>(Size);
 
-        foreach (var word in words)
+        foreach (var curWord in words)
         {
             freqP.Clear();
             freqW.Clear();
 
-            for (var i = 0; i < word.Length; i++)
+            for (var i = 0; i < curWord.Length; i++)
             {
                 ref var p = ref GetValueRefOrAddDefault(freqP, pattern[i], out _);
-                ref var w = ref GetValueRefOrAddDefault(freqW, word[i], out _);
+                ref var w = ref GetValueRefOrAddDefault(freqW, curWord[i], out _);
 
-                p = p == 0 ? freqP.Count : p;
-                w = w == 0 ? freqW.Count : w;
+                if (p == 0)
+                    p = freqP.Count;
+
+                if (w == 0)
+                    w = freqW.Count;
 
                 if (p != w)
                     break;
 
-                if (i + 1 == word.Length)
-                    result.Add(word);
+                if (i + 1 == curWord.Length)
+                    result.Add(curWord);
             }
         }
 
