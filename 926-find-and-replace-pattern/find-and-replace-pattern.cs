@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public IList<string> FindAndReplacePattern(
@@ -15,11 +17,11 @@ public class Solution
 
             for (var i = 0; i < word.Length; i++)
             {
-                if (!freqP.TryGetValue(pattern[i], out var p))
-                    freqP[pattern[i]] = p = freqP.Count;
+                ref var p = ref GetValueRefOrAddDefault(freqP, pattern[i], out _);
+                ref var w = ref GetValueRefOrAddDefault(freqW, word[i], out _);
 
-                if (!freqW.TryGetValue(word[i], out var w))
-                    freqW[word[i]] = w = freqW.Count;
+                p = p == 0 ? freqP.Count : p;
+                w = w == 0 ? freqW.Count : w;
 
                 if (p != w)
                     break;
