@@ -2,21 +2,21 @@ public class Solution
 {
     public string ArrangeWords(string text)
     {
-        var result = new StringBuilder(text.Length);
+        var index = 0;
+        var buffer = new char[text.Length];
         var words = text.Split().OrderBy(w => w.Length);
 
         foreach (var word in words)
         {
-            if (char.IsUpper(word[0]))
-                result.Append(word.ToLower());
-            else
-                result.Append(word);
+            buffer[index++] = char.ToLower(word[0]);
+            word.AsSpan(1..).CopyTo(buffer.AsSpan(index..));
+            index += word.Length - 1;
 
-            if (result.Length < text.Length)
-                result.Append(' ');
+            if (index < text.Length)
+                buffer[index++] = ' ';
         }
 
-        result[0] = char.ToUpper(result[0]);
-        return result.ToString();
+        buffer[0] = char.ToUpper(buffer[0]);
+        return new string(buffer);
     }
 }
