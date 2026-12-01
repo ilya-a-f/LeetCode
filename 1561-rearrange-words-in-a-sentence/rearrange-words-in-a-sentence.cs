@@ -4,11 +4,11 @@ public class Solution
     {
         var writer = 0;
         var buffer = new char[text.Length];
-        var words = text.Split().OrderBy(w => w.Length);
+        var sorted = text.Split().OrderBy(w => w.Length);
 
         Array.Fill(buffer, ' ');
 
-        foreach (var (index, word) in words.Index())
+        foreach (var (index, word) in sorted.Index())
         {
             word.CopyTo(buffer.AsSpan(writer..));
 
