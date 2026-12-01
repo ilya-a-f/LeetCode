@@ -6,14 +6,8 @@ public class Solution
 
         foreach (var word in text.Split().OrderBy(w => w.Length))
         {
-            if (char.IsUpper(word[0]))
-            {
-                result.Append(char.ToLower(word[0]));
-                result.Append(word.AsSpan(1..));
-            }
-            else
-                result.Append(word);
-            
+            result.Append(word.ToLower());
+
             if (result.Length < text.Length)
                 result.Append(' ');
         }
