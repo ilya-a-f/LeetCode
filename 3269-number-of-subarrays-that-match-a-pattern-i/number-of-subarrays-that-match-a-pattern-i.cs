@@ -5,18 +5,18 @@ public class Solution
         var result = 0;
         var n = nums.Length;
         var m = pattern.Length;
+        var j = n - m;
 
-        for (var i = 0; i < n - m; i++)
+        for (var i = 0; i < j; i++)
+        for (var k = 0; k < m; k++)
         {
-            var match = true;
+            var diff = nums[i + k + 1] - nums[i + k];
 
-            for (var k = 0; k < m && match; k++)
-            {
-                var diff = nums[i + k + 1] - nums[i + k];
-                match &= pattern[k] == Math.Sign(diff);
-            }
+            if (pattern[k] != Math.Sign(diff))
+                break;
 
-            result += match ? 1 : 0;
+            if (k == m - 1)
+                result += 1;
         }
 
         return result;
