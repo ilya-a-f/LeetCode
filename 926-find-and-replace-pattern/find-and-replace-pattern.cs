@@ -4,31 +4,30 @@ public class Solution
         string[] words, string pattern)
     {
         var result = new List<string>();
-        pattern = Normalize(pattern);
+        var freqP = new Dictionary<char, int>();
+        var freqW = new Dictionary<char, int>();
 
         foreach (var word in words)
         {
-            if (Normalize(word) == pattern)
-                result.Add(word);
+            freqP.Clear();
+            freqW.Clear();
+
+            for (var i = 0; i < word.Length; i++)
+            {
+                if (!freqP.TryGetValue(pattern[i], out var p))
+                    freqP[pattern[i]] = p = freqP.Count;
+
+                if (!freqW.TryGetValue(word[i], out var w))
+                    freqW[word[i]] = w = freqW.Count;
+
+                if (p != w)
+                    break;
+
+                if (i + 1 == word.Length)
+                    result.Add(word);
+            }
         }
 
         return result;
-
-        string Normalize(string s)
-        {
-            var map = new Dictionary<char, char>();
-            var buffer = new char[s.Length];
-            var index = 0;
-
-            foreach (var c in s)
-            {
-                if (!map.TryGetValue(c, out var t))
-                    map[c] = (char)('a' + map.Count);
-                
-                buffer[index++] = map[c];
-            }
-
-            return new string(buffer);
-        }
     }
 }
