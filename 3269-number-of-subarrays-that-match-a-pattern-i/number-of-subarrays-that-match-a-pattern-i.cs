@@ -16,7 +16,7 @@ public class Solution
                 break;
 
             if (k + 1 == m)
-                result += 1;
+                result++;
         }
 
         return result;
