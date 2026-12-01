@@ -2,9 +2,9 @@ public class Solution
 {
     public int CountMatchingSubarrays(int[] nums, int[] pattern)
     {
-        var result = 0;
-        var n = nums.Length;
         var m = pattern.Length;
+        var n = nums.Length;
+        var result = 0;
         var j = n - m;
 
         for (var i = 0; i < j; i++)
@@ -15,7 +15,7 @@ public class Solution
             if (pattern[k] != Math.Sign(diff))
                 break;
 
-            if (k == m - 1)
+            if (k + 1 == m)
                 result += 1;
         }
 
