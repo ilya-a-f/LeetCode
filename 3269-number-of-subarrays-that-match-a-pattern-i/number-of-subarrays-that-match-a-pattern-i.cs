@@ -2,21 +2,22 @@ public class Solution
 {
     public int CountMatchingSubarrays(int[] nums, int[] pattern)
     {
-        var m = pattern.Length;
-        var n = nums.Length;
         var result = 0;
-        var j = n - m;
+        var n = nums.Length;
+        var m = pattern.Length;
 
-        for (var i = 0; i < j; i++)
-        for (var k = 0; k < m; k++)
+        for (var i = 0; i + m < n; i++)
         {
-            var diff = nums[i + k + 1] - nums[i + k];
+            for (var k = 0; k < m; k++)
+            {
+                var diff = nums[i + k + 1] - nums[i + k];
 
-            if (Math.Sign(diff) != pattern[k])
-                break;
+                if (Math.Sign(diff) != pattern[k])
+                    break;
 
-            if (k + 1 == m)
-                result++;
+                if (k + 1 == m)
+                    result++;
+            }
         }
 
         return result;
