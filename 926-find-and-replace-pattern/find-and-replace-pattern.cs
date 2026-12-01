@@ -20,14 +20,14 @@ public class Solution
                 ref var p = ref GetValueRefOrAddDefault(freqP, pattern[i], out _);
                 ref var w = ref GetValueRefOrAddDefault(freqW, curWord[i], out _);
 
+                if (p != w)
+                    break;
+
                 if (p == 0)
                     p = freqP.Count;
 
                 if (w == 0)
                     w = freqW.Count;
-
-                if (p != w)
-                    break;
 
                 if (i + 1 == curWord.Length)
                     result.Add(curWord);
