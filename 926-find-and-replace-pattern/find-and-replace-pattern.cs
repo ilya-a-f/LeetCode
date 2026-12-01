@@ -5,13 +5,11 @@ public class Solution
         const int Size = 'z' - 'a' + 1;
         int counterP = 0, counterW = 0;
         var result = new List<string>();
-        Span<int> freqP = stackalloc int[Size];
-        Span<int> freqW = stackalloc int[Size];
 
         foreach (var curWord in words)
         {
-            freqP.Clear();
-            freqW.Clear();
+            Span<int> freqP = stackalloc int[Size];
+            Span<int> freqW = stackalloc int[Size];
 
             for (var i = 0; i < curWord.Length; i++)
             {
