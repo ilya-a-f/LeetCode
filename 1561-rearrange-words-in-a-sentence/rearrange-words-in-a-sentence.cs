@@ -1,28 +1,26 @@
+using System.Buffers;
+
 public class Solution
 {
-    static readonly IComparer<Range> Comparer =
-        Comparer<Range>.Create((a, b) =>
-            (a.End.Value - a.Start.Value) - (b.End.Value - b.Start.Value) != 0 ?
-            (a.End.Value - a.Start.Value) - (b.End.Value - b.Start.Value) :
-            a.Start.Value - b.Start.Value);
+    public string ArrangeWords(string text) =>
+        string.Create(text.Length, text, CreateResult);
 
-    public string ArrangeWords(string text)
+    static void CreateResult(Span<char> result, string text)
     {
-        var wordCount = text.AsSpan().Count(' ') + 1;
+        var span = text.AsSpan();
+        var wordCount = span.Count(' ') + 1;
+        var rented = ArrayPool<Range>.Shared.Rent(wordCount);
 
-        Span<Range> words = stackalloc Range[wordCount];
-        text.AsSpan().Split(words, ' ');
-        words.Sort(Comparer);
-
-        return string.Create(text.Length, words, CreateResult);
-
-        void CreateResult(Span<char> result, Span<Range> words)
+        try
         {
+            Span<Range> words = rented.AsSpan(0, wordCount);
+            span.Split(words, ' ');
+            words.Sort(Comparer);
             var index = 0;
 
             foreach (var range in words)
             {
-                var word = text[range];
+                var word = span[range];
                 word.CopyTo(result[index..]);
 
                 if (char.IsUpper(result[index]))
@@ -36,5 +34,15 @@ public class Solution
 
             result[0] = char.ToUpper(result[0]);
         }
+        finally
+        {
+            ArrayPool<Range>.Shared.Return(rented);
+        }
     }
+
+    static readonly IComparer<Range> Comparer =
+        Comparer<Range>.Create((a, b) =>
+            (a.End.Value - a.Start.Value) - (b.End.Value - b.Start.Value) != 0 ?
+            (a.End.Value - a.Start.Value) - (b.End.Value - b.Start.Value) :
+            a.Start.Value - b.Start.Value);
 }
