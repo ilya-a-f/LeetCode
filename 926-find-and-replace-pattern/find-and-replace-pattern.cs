@@ -3,9 +3,10 @@ public class Solution
     public IList<string> FindAndReplacePattern(
         string[] words, string pattern)
     {
+        const int Size = 'z' - 'a' + 1;
         var result = new List<string>();
-        var freqP = new Dictionary<char, int>();
-        var freqW = new Dictionary<char, int>();
+        var freqP = new Dictionary<char, int>(Size);
+        var freqW = new Dictionary<char, int>(Size);
 
         foreach (var word in words)
         {
