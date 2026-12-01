@@ -2,8 +2,8 @@ public class Solution
 {
     static readonly IComparer<Range> Comparer =
         Comparer<Range>.Create((a, b) =>
-            a.End.Value - a.Start.Value - (b.End.Value - b.Start.Value) != 0 ?
-            a.End.Value - a.Start.Value - (b.End.Value - b.Start.Value) :
+            (a.End.Value - a.Start.Value) - (b.End.Value - b.Start.Value) != 0 ?
+            (a.End.Value - a.Start.Value) - (b.End.Value - b.Start.Value) :
             a.Start.Value - b.Start.Value);
 
     public string ArrangeWords(string text)
