@@ -1,9 +1,6 @@
-using static System.Runtime.InteropServices.CollectionsMarshal;
-
 public class Solution
 {
-    public IList<string> FindAndReplacePattern(
-        string[] words, string pattern)
+    public IList<string> FindAndReplacePattern(string[] words, string pattern)
     {
         const int Size = 'z' - 'a' + 1;
         int counterP = 0, counterW = 0;
