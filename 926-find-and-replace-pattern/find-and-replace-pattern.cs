@@ -6,9 +6,10 @@ public class Solution
         string[] words, string pattern)
     {
         const int Size = 'z' - 'a' + 1;
+        int counterP = 0, counterW = 0;
         var result = new List<string>();
-        var freqP = new Dictionary<char, int>(Size);
-        var freqW = new Dictionary<char, int>(Size);
+        Span<int> freqP = stackalloc int[Size];
+        Span<int> freqW = stackalloc int[Size];
 
         foreach (var curWord in words)
         {
@@ -17,17 +18,17 @@ public class Solution
 
             for (var i = 0; i < curWord.Length; i++)
             {
-                ref var p = ref GetValueRefOrAddDefault(freqP, pattern[i], out _);
-                ref var w = ref GetValueRefOrAddDefault(freqW, curWord[i], out _);
+                ref var p = ref freqP[pattern[i] - 'a'];
+                ref var w = ref freqW[curWord[i] - 'a'];
 
                 if (p != w)
                     break;
 
                 if (p == 0)
-                    p = freqP.Count;
+                    p = ++counterP;
 
                 if (w == 0)
-                    w = freqW.Count;
+                    w = ++counterW;
 
                 if (i + 1 == curWord.Length)
                     result.Add(curWord);
