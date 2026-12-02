@@ -8,14 +8,15 @@ public class Solution
 
         while (customfunction.f(row, col) < z)
             row += 1;
-        
+
         while (row > 0)
         {
             var r = customfunction.f(row, col) - z;
+
             if (r == 0)
                 result.Add([row, col]);
-            
-            if (r < 0)
+
+            if (r <= 0)
                 col += 1;
             else
                 row -= 1;
