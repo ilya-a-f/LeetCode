@@ -2,8 +2,7 @@ public class Solution
 {
     public IList<IList<int>> FindSolution(CustomFunction customfunction, int z)
     {
-        var lo = 1;
-        var hi = z;
+        var (lo, hi) = (1, 1000);
 
         while (lo < hi)
         {
