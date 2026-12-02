@@ -18,9 +18,6 @@ public class Solution
         var (row, col) = (lo, 1);
         var result = new List<IList<int>>();
 
-        while (customfunction.f(row, col) < z)
-            row += 1;
-
         while (row > 0)
         {
             var v = customfunction.f(row, col);
