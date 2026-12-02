@@ -2,20 +2,11 @@ public class Solution
 {
     public IList<IList<int>> FindSolution(CustomFunction customfunction, int z)
     {
-        var (lo, hi) = (1, 1000);
-
-        while (lo < hi)
-        {
-            var mid = lo + (hi - lo) / 2;
-
-            if (customfunction.f(mid, 1) < z)
-                lo = mid + 1;
-            else
-                hi = mid;
-        }
-
-        var (row, col) = (lo, 1);
         var result = new List<IList<int>>();
+        var (row, col) = (1, 1);
+
+        while (customfunction.f(row, col) < z)
+            row += 1;
 
         while (row > 0)
         {
