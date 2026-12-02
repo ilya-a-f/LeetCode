@@ -15,10 +15,17 @@ public class Solution
             if (r == z)
                 result.Add(new[] { row, col });
 
-            if (r >= z)
+            if (r > z)
                 row--;
-            else
+
+            if (r < z)
                 col++;
+            
+            if (r == z)
+            {
+                row -= 1;
+                col += 1;
+            }
         }
 
         return result;
