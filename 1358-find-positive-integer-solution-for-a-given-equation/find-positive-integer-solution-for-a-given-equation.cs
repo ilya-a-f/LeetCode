@@ -2,8 +2,8 @@ public class Solution
 {
     public IList<IList<int>> FindSolution(CustomFunction customfunction, int z)
     {
-        var (row, col) = (1, 1);
         var result = new List<IList<int>>();
+        var (row, col) = (1, 1);
 
         while (customfunction.f(row, col) < z)
             row += 1;
@@ -16,9 +16,9 @@ public class Solution
                 result.Add(new[] { row, col });
 
             if (r < z)
-                col += 1;
+                col++;
             else
-                row -= 1;
+                row--;
         }
 
         return result;
