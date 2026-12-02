@@ -8,6 +8,12 @@ public class Solution
 
         while (piles[1] > 0)
         {
+            if (piles[0] == piles[2])
+            {
+                result += (piles[0] + piles[1] + piles[2]) / 2;
+                break;
+            }
+
             var take = piles[1] != piles[0] ? piles[1] - piles[0] : 1;
             result += take;
             piles[1] -= take;
