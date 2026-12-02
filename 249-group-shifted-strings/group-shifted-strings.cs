@@ -7,11 +7,10 @@ public class Solution
     public static string Normalize(string s)
     {
         var buffer = s.ToCharArray();
-        var shift = 'a' - buffer[0];
 
         for (var i = 0; i < s.Length; i++)
         {
-            var shifted = buffer[i] - 'a' + shift + 26;
+            var shifted = buffer[i] - s[0] + 26;
             buffer[i] = (char)(shifted % 26 + 'a');
         }
 
