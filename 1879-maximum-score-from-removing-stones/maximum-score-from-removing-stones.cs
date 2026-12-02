@@ -6,22 +6,23 @@ public class Solution
         Span<int> piles = stackalloc int[] { a, b, c };
         Sort(piles);
 
-        while (piles[1] > 0)
-        {
-            if (piles[2] > piles[0] + piles[1])
-                return piles[0] + piles[1];
-            else
-                return (piles[0] + piles[1] + piles[2]) / 2;
+        if (piles[2] > piles[0] + piles[1])
+            return piles[0] + piles[1];
+        else
+            return (piles[0] + piles[1] + piles[2]) / 2;
 
-            if (piles[0] == piles[2])
-                return result + (piles[0] + piles[1] + piles[2]) / 2;
+        // while (piles[1] > 0)
+        // {
 
-            var take = piles[1] != piles[0] ? piles[1] - piles[0] : 1;
-            result += take;
-            piles[1] -= take;
-            piles[2] -= take;
-            Sort(piles);
-        }
+        //     if (piles[0] == piles[2])
+        //         return result + (piles[0] + piles[1] + piles[2]) / 2;
+
+        //     var take = piles[1] != piles[0] ? piles[1] - piles[0] : 1;
+        //     result += take;
+        //     piles[1] -= take;
+        //     piles[2] -= take;
+        //     Sort(piles);
+        // }
 
         return result;
 
