@@ -6,9 +6,8 @@ public class Solution
 
     public static string Normalize(string s)
     {
-        Span<char> buffer = stackalloc char[s.Length];
-        s.AsSpan().CopyTo(buffer);
-        var shift = 'a' - s[0];
+        var buffer = s.ToCharArray();
+        var shift = 'a' - buffer[0];
 
         for (var i = 0; i < s.Length; i++)
         {
