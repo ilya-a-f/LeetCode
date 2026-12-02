@@ -6,9 +6,9 @@ public class Solution
         var min = Math.Min(a, Math.Min(b, c));
         var mid = a + b + c - max - min;
 
-        if (max > min + mid)
-            return min + mid;
-        else
+        if (max <= min + mid)
             return (min + mid + max) / 2;
+        else
+            return min + mid;
     }
 }
