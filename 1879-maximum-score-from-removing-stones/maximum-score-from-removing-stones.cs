@@ -4,7 +4,7 @@ public class Solution
     {
         var result = 0;
         Span<int> piles = stackalloc int[] { a, b, c };
-        piles.Sort();
+        Sort(piles);
 
         while (piles[1] > 0)
         {
@@ -12,9 +12,19 @@ public class Solution
             result += take;
             piles[1] -= take;
             piles[2] -= take;
-            piles.Sort();
+            Sort(piles);
         }
 
         return result;
+
+        static void Sort(Span<int> span)
+        {
+            var max = Math.Max(span[0], Math.Max(span[1], span[2]));
+            var min = Math.Min(span[0], Math.Min(span[1], span[2]));
+            var mid = span[0] + span[1] + span[2] - max - min;
+            span[0] = min;
+            span[1] = mid;
+            span[2] = max;
+        }
     }
 }
