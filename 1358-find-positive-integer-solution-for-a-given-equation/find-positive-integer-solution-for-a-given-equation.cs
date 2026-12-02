@@ -10,13 +10,13 @@ public class Solution
 
         while (row > 0)
         {
-            var r = customfunction.f(row, col);
+            var v = customfunction.f(row, col);
 
-            if (r == z)
+            if (v == z)
                 result.Add(new[] { row, col });
 
-            row -= r >= z ? 1 : 0;
-            col += r <= z ? 1 : 0;
+            row -= v >= z ? 1 : 0;
+            col += v <= z ? 1 : 0;
         }
 
         return result;
