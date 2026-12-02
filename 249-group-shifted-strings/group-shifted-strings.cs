@@ -1,8 +1,7 @@
 public class Solution
 {
-    public IList<IList<string>> GroupStrings(string[] strings) => strings
-        .GroupBy(Normalize, (_, gr) => gr.ToList())
-        .ToList<IList<string>>();
+    public IList<IList<string>> GroupStrings(string[] strings) =>
+        [..strings.GroupBy(Normalize, (_, gr) => gr.ToList())];
 
     public static string Normalize(string s)
     {
