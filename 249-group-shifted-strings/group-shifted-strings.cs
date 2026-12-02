@@ -1,38 +1,21 @@
 public class Solution
 {
-    public IList<IList<string>> GroupStrings(string[] strings)
+    public IList<IList<string>> GroupStrings(string[] strings) => strings
+        .GroupBy(Normalize, (_, gr) => gr.ToList())
+        .ToList<IList<string>>();
+
+    public static string Normalize(string s)
     {
-        var result = new List<IList<string>>();
-        var dict = new Dictionary<string, int>();
+        Span<char> buffer = stackalloc char[s.Length];
+        s.AsSpan().CopyTo(buffer);
+        var shift = 'a' - s[0];
 
-        foreach (var str in strings)
+        for (var i = 0; i < s.Length; i++)
         {
-            var norm = Normalize(str);
-
-            if (!dict.TryGetValue(norm, out var index))
-                dict[norm] = index = result.Count;
-
-            if (index == result.Count)
-                result.Insert(index, []);
-
-            result[index].Add(str);
+            var shifted = buffer[i] - 'a' + shift + 26;
+            buffer[i] = (char)(shifted % 26 + 'a');
         }
 
-        return result;
-
-        string Normalize(string s)
-        {
-            Span<char> buffer = stackalloc char[s.Length];
-            s.AsSpan().CopyTo(buffer);
-            var shift = 'a' - s[0];
-
-            for (var i = 0; i < s.Length; i++)
-            {
-                var shifted = buffer[i] - 'a' + shift + 26;
-                buffer[i] = (char)(shifted % 26 + 'a');
-            }
-
-            return new string(buffer);
-        }
+        return new string(buffer);
     }
 }
