@@ -13,7 +13,7 @@ public class Solution
                 dict[norm] = index = result.Count;
 
             if (index == result.Count)
-                result.Add([]);
+                result.Insert(index, []);
 
             result[index].Add(str);
         }
