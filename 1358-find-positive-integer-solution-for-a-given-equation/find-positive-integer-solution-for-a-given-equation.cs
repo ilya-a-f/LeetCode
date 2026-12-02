@@ -10,12 +10,12 @@ public class Solution
 
         while (row > 0)
         {
-            var r = customfunction.f(row, col) - z;
+            var r = customfunction.f(row, col);
 
-            if (r == 0)
+            if (r == z)
                 result.Add(new[] { row, col });
 
-            if (r < 0)
+            if (r < z)
                 col += 1;
             else
                 row -= 1;
