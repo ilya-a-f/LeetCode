@@ -7,11 +7,8 @@ public class Solution
 
         foreach (var c in s)
         {
-            if (c == 'a')
-                a--;
-            else
-                b++;
-
+            a -= c == 'a' ? 1 : 0;
+            b += c == 'b' ? 1 : 0;
             result = Math.Min(result, a + b);
         }
 
