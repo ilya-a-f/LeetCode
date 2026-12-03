@@ -2,9 +2,8 @@ public class Solution
 {
     public int MinimumDeletions(string s)
     {
-        var a = s.Count('a');
-        var b = 0;
-        var result = a;
+        var (a, b) = (0, 0);
+        var result = a = s.Count('a');
 
         foreach (var c in s)
         {
