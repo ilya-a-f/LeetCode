@@ -1,12 +1,10 @@
 public class Leaderboard
 {
-    static readonly IComparer<int> Comparer =
+    static readonly IComparer<int> DescComparer =
         Comparer<int>.Create((a, b) => b - a);
 
-    SortedDictionary<int, int> scores = new(Comparer);
-    Dictionary<int, int> player2score = [];
-
-    public Leaderboard() { }
+    Dictionary<int, int> player2score = new();
+    SortedDictionary<int, int> scores = new(DescComparer);
 
     public void AddScore(int playerId, int score)
     {
@@ -22,18 +20,17 @@ public class Leaderboard
 
     public int Top(int k)
     {
-        var topScore = 0;
-        
+        var topKSum = 0;
+
         foreach (var (score, count) in scores)
         {
             var take = Math.Min(count, k);
-            k -= take;
-            topScore += take * score;
-            if (k == 0)
+            topKSum += take * score;
+            if ((k -= take) == 0)
                 break;
         }
 
-        return topScore;
+        return topKSum;
     }
 
     public void Reset(int playerId)
