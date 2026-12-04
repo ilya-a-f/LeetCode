@@ -2,12 +2,13 @@ public class Solution
 {
     public int FirstMatchingIndex(string s)
     {
-        var left = 0;
-        var right = s.Length - 1;
+        var n = s.Length;
 
-        for (; left <= right; left++, right--)
-            if (s[left] == s[right])
-                return left;
+        for (var i = 0; i <= n / 2; i++)
+        {
+            if (s[i] == s[n - i - 1])
+                return i;
+        }
 
         return -1;
     }
