@@ -7,8 +7,8 @@ public class Solution
 
         foreach (var c in s)
         {
-            var prev = (c - 'a' + Size - 1) % Size + 'a';
-            var next = (c - 'a' + Size + 1) % Size + 'a';
+            var prev = (c - 'a' - 1 + Size) % Size + 'a';
+            var next = (c - 'a' + 1 + Size) % Size + 'a';
 
             if (result.Length > 0 && result[^1] == prev ||
                 result.Length > 0 && result[^1] == next)
