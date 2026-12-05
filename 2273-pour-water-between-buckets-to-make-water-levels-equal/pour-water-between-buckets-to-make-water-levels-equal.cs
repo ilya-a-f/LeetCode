@@ -8,7 +8,7 @@ public class Solution
         var right = 1d * buckets.Max();
         var factor = 1d - loss / 100.0d;
 
-        while (right - left > Tolerance)
+        while (Math.Abs(right - left) > Tolerance)
         {
             var level = left + (right - left) / 2;
 
