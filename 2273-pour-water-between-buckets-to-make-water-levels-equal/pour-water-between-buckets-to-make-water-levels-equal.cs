@@ -22,18 +22,18 @@ public class Solution
 
         bool IsUnreachable(double level)
         {
-            var totalExcess = 0d;
+            var totalSurplus = 0d;
             var totalDeficit = 0d;
 
             foreach (var bucket in buckets)
             {
                 if (bucket > level)
-                    totalExcess += bucket - level;
+                    totalSurplus += bucket - level;
                 else
                     totalDeficit += level - bucket;
             }
 
-            return totalExcess * factor < totalDeficit;
+            return totalSurplus * factor < totalDeficit;
         }
     }
 }
