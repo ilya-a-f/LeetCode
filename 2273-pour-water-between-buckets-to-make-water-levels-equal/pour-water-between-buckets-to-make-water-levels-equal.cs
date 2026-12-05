@@ -12,7 +12,7 @@ public class Solution
         {
             var level = left + (right - left) / 2;
 
-            if (IsLevelUnreachable(level))
+            if (IsUnreachable(level))
                 right = level;
             else
                 left = level;
@@ -20,7 +20,7 @@ public class Solution
 
         return left;
 
-        bool IsLevelUnreachable(double level)
+        bool IsUnreachable(double level)
         {
             var totalExcess = 0d;
             var totalDeficit = 0d;
