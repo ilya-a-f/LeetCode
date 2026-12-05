@@ -4,6 +4,7 @@ public class Solution
     {
         var left = 1d * buckets.Min();
         var right = 1d * buckets.Max();
+        var factor = 1d - loss / 100.0d;
 
         while (Math.Abs(right - left) > 0.00001d)
         {
@@ -24,13 +25,13 @@ public class Solution
 
             foreach (var bucket in buckets)
             {
-                if (bucket < target)
-                    deficit += target - 1d * bucket;
+                if (bucket > target)
+                    excess += bucket - target;
                 else
-                    excess += bucket - 1d * target;
+                    deficit += target - bucket;
             }
 
-            return excess * (1 - loss / 100.0d) >= deficit;
+            return excess * factor >= deficit;
         }
     }
 }
