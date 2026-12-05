@@ -12,15 +12,15 @@ public class Solution
         {
             var level = left + (right - left) / 2;
 
-            if (CanReachLevel(level))
-                left = level;
-            else
+            if (IsLevelUnreachable(level))
                 right = level;
+            else
+                left = level;
         }
 
         return left;
 
-        bool CanReachLevel(double level)
+        bool IsLevelUnreachable(double level)
         {
             var totalExcess = 0d;
             var totalDeficit = 0d;
@@ -33,7 +33,7 @@ public class Solution
                     totalDeficit += level - bucket;
             }
 
-            return totalExcess * factor >= totalDeficit;
+            return totalExcess * factor < totalDeficit;
         }
     }
 }
