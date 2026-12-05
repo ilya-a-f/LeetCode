@@ -2,20 +2,20 @@ public class Solution
 {
     public string ResultingString(string s)
     {
-        var stack = new Stack<char>();
+        var result = new StringBuilder();
 
         foreach (var c in s)
         {
             var prev = (c - 'a' + 25) % 26 + 'a';
             var next = (c - 'a' + 27) % 26 + 'a';
+            var peek = result.Length > 0 ? result[^1] : '\0';
 
-            if (stack.TryPeek(out var peek) &&
-                (peek == prev || peek == next))
-                stack.Pop();
+            if (peek == prev || peek == next)
+                result.Length -= 1;
             else
-                stack.Push(c);
+                result.Append(c);
         }
 
-        return string.Concat(stack.Reverse());
+        return result.ToString();
     }
 }
