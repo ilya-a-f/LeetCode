@@ -1,37 +1,39 @@
 public class Solution
 {
+    const double Tolerance = 1e-5;
+
     public double EqualizeWater(int[] buckets, int loss)
     {
         var left = 1d * buckets.Min();
         var right = 1d * buckets.Max();
         var factor = 1d - loss / 100.0d;
 
-        while (Math.Abs(right - left) > 0.00001d)
+        while (Math.Abs(right - left) > Tolerance)
         {
-            var mid = left + (right - left) / 2;
+            var level = left + (right - left) / 2;
 
-            if (Possible(mid))
-                left = mid;
+            if (CanReachLevel(level))
+                left = level;
             else
-                right = mid;
+                right = level;
         }
 
         return left;
 
-        bool Possible(double target)
+        bool CanReachLevel(double level)
         {
-            var excess = 0d;
-            var deficit = 0d;
+            var totalExcess = 0d;
+            var totalDeficit = 0d;
 
             foreach (var bucket in buckets)
             {
-                if (bucket > target)
-                    excess += bucket - target;
+                if (bucket > level)
+                    totalExcess += bucket - level;
                 else
-                    deficit += target - bucket;
+                    totalDeficit += level - bucket;
             }
 
-            return excess * factor >= deficit;
+            return totalExcess * factor >= totalDeficit;
         }
     }
 }
