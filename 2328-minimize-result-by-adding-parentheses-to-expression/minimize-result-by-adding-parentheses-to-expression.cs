@@ -7,16 +7,14 @@ public class Solution
         var minValue = int.MaxValue;
         var span = expression.AsSpan();
         var plus = expression.IndexOf('+');
-        var sL = expression.AsSpan(..plus);
-        var sR = expression.AsSpan((plus + 1)..);
 
         for (var i = 0; i <  plus; i++)
-        for (var j = 1; j <= sR.Length; j++)
+        for (var j = plus + 2; j <= expression.Length; j++)
         {
             var a = Parse(expression[..i]);
             var b = Parse(expression[i..plus]);
-            var c = Parse(sR[..j]);
-            var d = Parse(sR[j..]);
+            var c = Parse(expression[(plus + 1)..j]);
+            var d = Parse(expression[j..]);
 
             var value = a * (b + c) * d;
 
@@ -33,9 +31,9 @@ public class Solution
         result += "(";
         result += $"{expression[resultI..plus]}";
         result += "+";
-        result += $"{sR[..resultJ]}";
+        result += $"{expression[(plus + 1)..resultJ]}";
         result += ")";
-        result += $"{sR[resultJ..]}";
+        result += $"{expression[resultJ..]}";
         return result;
 
         static int Parse(ReadOnlySpan<char> s) =>
