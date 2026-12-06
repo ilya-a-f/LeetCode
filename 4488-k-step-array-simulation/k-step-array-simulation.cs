@@ -3,7 +3,7 @@ public class Solution
     public int[] SimulateArray(int[] nums, int k)
     {
         var n = nums.Length;
-        var updated = new int[n];
+        Span<int> updated = stackalloc int[n];
         nums.CopyTo(updated);
 
         while (k --> 0)
