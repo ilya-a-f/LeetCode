@@ -5,9 +5,10 @@ public class Solution
         var resultI = 0;
         var resultJ = 0;
         var minValue = int.MaxValue;
+        var span = expression.AsSpan();
         var plus = expression.IndexOf('+');
         var sL = expression.AsSpan(..plus);
-        var sR = expression.AsSpan(++plus..);
+        var sR = expression.AsSpan((plus + 1)..);
 
         for (var i = 0; i <  sL.Length; i++)
         for (var j = 1; j <= sR.Length; j++)
@@ -28,9 +29,9 @@ public class Solution
         }
 
         var result = "";
-        result += $"{sL[..resultI]}";
+        result += $"{expression[..resultI]}";
         result += "(";
-        result += $"{sL[resultI..]}";
+        result += $"{expression[resultI..plus]}";
         result += "+";
         result += $"{sR[..resultJ]}";
         result += ")";
