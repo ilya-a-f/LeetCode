@@ -7,15 +7,28 @@ public class Solution
         var minValue = int.MaxValue;
         var p = expression.IndexOf('+');
 
+        var a = new int[p];
+        var b = new int[p];
+
+        for (var i = 0; i < p; i++)
+        {
+            a[i] = Parse(0, i);
+            b[i] = Parse(i, p);
+        }
+
+        var c = new int[n + 1];
+        var d = new int[n + 1];
+
+        for (var j = p + 2; j <= n; j++)
+        {
+            c[j] = Parse(p + 1, j);
+            d[j] = Parse(j, n);
+        }
+
         for (var i = 0; i < p; i++)
         for (var j = p + 2; j <= n; j++)
         {
-            var a = Parse(0, i);
-            var b = Parse(i, p);
-            var c = Parse(p + 1, j);
-            var d = Parse(j, n);
-
-            var value = a * (b + c) * d;
+            var value = a[i] * (b[i] + c[j]) * d[j];
 
             if (minValue > value)
             {
