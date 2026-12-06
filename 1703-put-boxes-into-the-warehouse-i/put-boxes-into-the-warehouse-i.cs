@@ -10,11 +10,11 @@ public class Solution
         Array.Sort(boxes);
 
         for (var i = 0; i < n; i++)
-            prev = prefixMin[i] = Math.Min(warehouse[i], prev);
+            prev = prefixMin[i] = Math.Min(prev, warehouse[i]);
 
         for (int i = n - 1, j = 0; i >= 0 && j < boxes.Length; i--)
         {
-            if (boxes[j] <= prefixMin[i])
+            if (prefixMin[i] >= boxes[j])
             {
                 result += 1;
                 j += 1;
