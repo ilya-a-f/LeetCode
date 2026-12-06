@@ -5,29 +5,29 @@ public class Solution
         var result = string.Empty;
         var minValue = int.MaxValue;
         var plus = expression.IndexOf('+');
-        var sL = expression[..plus];
-        var sR = expression[++plus..];
+        var sL = expression.AsSpan(..plus);
+        var sR = expression.AsSpan(++plus..);
 
         for (var i = 0; i <  sL.Length; i++)
         for (var j = 1; j <= sR.Length; j++)
         {
-            var a = Parse(sL.AsSpan(..i));
-            var b = Parse(sL.AsSpan(i..));
-            var c = Parse(sR.AsSpan(..j));
-            var d = Parse(sR.AsSpan(j..));
+            var a = Parse(sL[..i]);
+            var b = Parse(sL[i..]);
+            var c = Parse(sR[..j]);
+            var d = Parse(sR[j..]);
 
             var value = a * (b + c) * d;
 
             if (minValue > value)
             {
                 minValue = value;
-                result  = $"{sL.AsSpan(..i)}";
+                result  = $"{sL[..i]}";
                 result += "(";
-                result += $"{sL.AsSpan(i..)}";
+                result += $"{sL[i..]}";
                 result += "+";
-                result += $"{sR.AsSpan(..j)}";
+                result += $"{sR[..j]}";
                 result += ")";
-                result += $"{sR.AsSpan(j..)}";
+                result += $"{sR[j..]}";
             }
         }
 
