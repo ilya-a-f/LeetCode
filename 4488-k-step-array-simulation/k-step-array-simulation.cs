@@ -4,6 +4,7 @@ public class Solution
     {
         var n = nums.Length;
         Span<int> updated = stackalloc int[n];
+
         nums.CopyTo(updated);
 
         while (k --> 0)
