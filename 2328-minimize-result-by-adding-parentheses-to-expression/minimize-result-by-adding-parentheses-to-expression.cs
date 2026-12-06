@@ -26,15 +26,15 @@ public class Solution
             }
         }
 
-        var result = "";
-        result += $"{expression[..resultI]}";
-        result += "(";
-        result += $"{expression[resultI..plus]}";
-        result += "+";
-        result += $"{expression[(plus + 1)..resultJ]}";
-        result += ")";
-        result += $"{expression[resultJ..]}";
-        return result;
+        var result = new StringBuilder(expression.Length + 2);
+        result.Append(expression[..resultI]);
+        result.Append("(");
+        result.Append(expression[resultI..plus]);
+        result.Append("+");
+        result.Append(expression[(plus + 1)..resultJ]);
+        result.Append(")");
+        result.Append(expression[resultJ..]);
+        return result.ToString();
 
         static int Parse(ReadOnlySpan<char> s) =>
             s.IsEmpty ? 1 : int.Parse(s);
