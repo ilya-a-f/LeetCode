@@ -3,7 +3,8 @@ public class Solution
     public int[] SimulateArray(int[] nums, int k)
     {
         var n = nums.Length;
-        var updated = nums.ToArray();
+        var updated = new int[n];
+        nums.CopyTo(updated);
 
         while (k --> 0)
         {
