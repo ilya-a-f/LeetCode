@@ -10,11 +10,11 @@ public class Solution
         var sL = expression.AsSpan(..plus);
         var sR = expression.AsSpan((plus + 1)..);
 
-        for (var i = 0; i <  sL.Length; i++)
+        for (var i = 0; i <  plus; i++)
         for (var j = 1; j <= sR.Length; j++)
         {
-            var a = Parse(sL[..i]);
-            var b = Parse(sL[i..]);
+            var a = Parse(expression[..i]);
+            var b = Parse(expression[i..plus]);
             var c = Parse(sR[..j]);
             var d = Parse(sR[j..]);
 
