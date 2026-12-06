@@ -2,7 +2,8 @@ public class Solution
 {
     public string MinimizeResult(string expression)
     {
-        var result = string.Empty;
+        var resultI = 0;
+        var resultJ = 0;
         var minValue = int.MaxValue;
         var plus = expression.IndexOf('+');
         var sL = expression.AsSpan(..plus);
@@ -21,16 +22,19 @@ public class Solution
             if (minValue > value)
             {
                 minValue = value;
-                result  = $"{sL[..i]}";
-                result += "(";
-                result += $"{sL[i..]}";
-                result += "+";
-                result += $"{sR[..j]}";
-                result += ")";
-                result += $"{sR[j..]}";
+                resultI = i;
+                resultJ = j;
             }
         }
 
+        var result = "";
+        result += $"{sL[..resultI]}";
+        result += "(";
+        result += $"{sL[resultI..]}";
+        result += "+";
+        result += $"{sR[..resultJ]}";
+        result += ")";
+        result += $"{sR[resultJ..]}";
         return result;
 
         static int Parse(ReadOnlySpan<char> s) =>
