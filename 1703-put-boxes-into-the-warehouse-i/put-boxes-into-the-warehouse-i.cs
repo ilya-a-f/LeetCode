@@ -3,22 +3,29 @@ public class Solution
     public int MaxBoxesInWarehouse(int[] boxes, int[] warehouse)
     {
         var result = 0;
-        var prev = int.MaxValue;
+        var boxIndex = 0;
+        var min = int.MaxValue;
         var n = warehouse.Length;
         var prefixMin = new int[n];
 
-        Array.Sort(boxes);
-
         for (var i = 0; i < n; i++)
-            prev = prefixMin[i] = Math.Min(prev, warehouse[i]);
-
-        for (int i = n - 1, j = 0; i >= 0 && j < boxes.Length; i--)
         {
-            if (prefixMin[i] >= boxes[j])
-            {
-                result += 1;
-                j += 1;
-            }
+            min = Math.Min(min, warehouse[i]);
+            prefixMin[i] = min;
+        }
+
+        Array.Sort(boxes);
+        Array.Reverse(prefixMin);
+
+        foreach (var room in prefixMin)
+        {
+            if (room < boxes[boxIndex])
+                continue;
+
+            result += 1;
+
+            if (++boxIndex == boxes.Length)
+                break;
         }
 
         return result;
