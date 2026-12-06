@@ -32,8 +32,8 @@ public class Solution
         }
 
         return result;
-        
-        int Parse(ReadOnlySpan<char> s) =>
+
+        static int Parse(ReadOnlySpan<char> s) =>
             s.IsEmpty ? 1 : int.Parse(s);
     }
 }
