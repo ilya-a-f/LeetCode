@@ -19,14 +19,14 @@ public class Solution
 
         foreach (var height in prefixMin)
         {
+            if (boxIndex == boxes.Length)
+                break;
+
             if (boxes[boxIndex] > height)
                 continue;
 
             result += 1;
             boxIndex += 1;
-
-            if (boxIndex == boxes.Length)
-                break;
         }
 
         return result;
