@@ -17,14 +17,15 @@ public class Solution
         Array.Sort(boxes);
         Array.Reverse(prefixMin);
 
-        foreach (var room in prefixMin)
+        foreach (var height in prefixMin)
         {
-            if (room < boxes[boxIndex])
+            if (height < boxes[boxIndex])
                 continue;
 
             result += 1;
+            boxIndex += 1;
 
-            if (++boxIndex == boxes.Length)
+            if (boxIndex == boxes.Length)
                 break;
         }
 
