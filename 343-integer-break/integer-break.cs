@@ -2,28 +2,20 @@ public class Solution
 {
     public int IntegerBreak(int n)
     {
-        var result = 0;
-        var cache = new Dictionary<int, int>();
+        var dp = new int[n + 1];
 
-        for (var i = 1; i < n; i++)
-            result = Math.Max(result, i * MaxProduct(n - i));
+        for (var i = 0; i < n; i++)
+            dp[i] = i;
 
-        return result;
-
-        int MaxProduct(int n)
+        for (var i = 0; i <= n; i++)
         {
-            if (cache.TryGetValue(n, out var maxProduct))
-                return maxProduct;
-            else
-                maxProduct = n;
-
-            for (var i = 1; i < n; i++)
+            for (var j = 0; j < i; j++)
             {
-                var product = i * MaxProduct(n - i);
-                maxProduct = Math.Max(product, maxProduct);
+                var product = j * dp[i - j];
+                dp[i] = Math.Max(dp[i], product);
             }
-
-            return cache[n] = maxProduct;
         }
+
+        return dp[n];
     }
 }
