@@ -25,8 +25,8 @@ public class Solution
             if (boxes[boxIndex] > height)
                 continue;
 
-            result += 1;
             boxIndex += 1;
+            result += 1;
         }
 
         return result;
