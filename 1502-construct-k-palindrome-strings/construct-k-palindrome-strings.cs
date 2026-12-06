@@ -11,9 +11,6 @@ public class Solution
             odd += int.IsOddInteger(f) ? +1 : -1;
         }
 
-        if (k == s.Length || k < s.Length && odd <= k)
-            return true;
-        else
-            return false;
+        return odd <= k && k <= s.Length;
     }
 }
