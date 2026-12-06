@@ -5,15 +5,15 @@ public class Solution
         var result = (-1, -1);
         var n = expression.Length;
         var minValue = int.MaxValue;
-        var plus = expression.IndexOf('+');
+        var p = expression.IndexOf('+');
 
-        for (var i = 0; i < plus; i++)
-        for (var j = plus + 2; j <= n; j++)
+        for (var i = 0; i < p; i++)
+        for (var j = p + 2; j <= n; j++)
         {
-            var a = Parse(0..i);
-            var b = Parse(i..plus);
-            var c = Parse((plus + 1)..j);
-            var d = Parse(j..n);
+            var a = Parse(0, i);
+            var b = Parse(i, p);
+            var c = Parse(p + 1, j);
+            var d = Parse(j, n);
 
             var value = a * (b + c) * d;
 
@@ -24,26 +24,23 @@ public class Solution
             }
         }
 
-        return BuildResult(result);
+        return BuildResult(result.Item1, result.Item2);
 
-        int Parse(Range r) =>
-            r.Start.Value != r.End.Value ?
-            int.Parse(expression.AsSpan(r)) : 1;
+        int Parse(int from, int to) => from == to ? 1 :
+            int.Parse(expression.AsSpan(from..to));
 
-        string BuildResult((int, int) result)
+        string BuildResult(int i, int j)
         {
-            var (i, j) = result;
-            var span = expression.AsSpan();
             var length = expression.Length + 2;
             var buffer = new StringBuilder(length);
 
-            buffer.Append(span[..i]);
+            buffer.Append(expression.AsSpan(..i));
             buffer.Append('(');
-            buffer.Append(span[i..plus]);
+            buffer.Append(expression.AsSpan(i..p));
             buffer.Append('+');
-            buffer.Append(span[(plus + 1)..j]);
+            buffer.Append(expression.AsSpan((p + 1)..j));
             buffer.Append(')');
-            buffer.Append(span[j..]);
+            buffer.Append(expression.AsSpan(j..));
 
             return buffer.ToString();
         }
