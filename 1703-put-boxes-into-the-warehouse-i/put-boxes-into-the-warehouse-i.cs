@@ -6,23 +6,23 @@ public class Solution
         var boxIndex = 0;
         var min = int.MaxValue;
         var n = warehouse.Length;
-        var prefixMin = new int[n];
+        var minHeights = new int[n];
 
         for (var i = 0; i < n; i++)
         {
             min = Math.Min(min, warehouse[i]);
-            prefixMin[i] = min;
+            minHeights[i] = min;
         }
 
         Array.Sort(boxes);
-        Array.Reverse(prefixMin);
+        Array.Reverse(minHeights);
 
-        foreach (var height in prefixMin)
+        foreach (var minHeight in minHeights)
         {
             if (boxIndex == boxes.Length)
                 break;
 
-            if (boxes[boxIndex] > height)
+            if (boxes[boxIndex] > minHeight)
                 continue;
 
             boxIndex += 1;
