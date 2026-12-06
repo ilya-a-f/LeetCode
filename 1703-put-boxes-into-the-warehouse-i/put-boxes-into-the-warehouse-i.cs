@@ -19,7 +19,7 @@ public class Solution
 
         foreach (var height in prefixMin)
         {
-            if (height < boxes[boxIndex])
+            if (boxes[boxIndex] > height)
                 continue;
 
             result += 1;
