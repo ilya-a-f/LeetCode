@@ -34,13 +34,13 @@ public class Solution
             var length = expression.Length + 2;
             var buffer = new StringBuilder(length);
 
-            buffer.Append(expression.AsSpan(..i));
+            buffer.Append(expression.AsSpan(0..i));
             buffer.Append('(');
             buffer.Append(expression.AsSpan(i..p));
             buffer.Append('+');
             buffer.Append(expression.AsSpan((p + 1)..j));
             buffer.Append(')');
-            buffer.Append(expression.AsSpan(j..));
+            buffer.Append(expression.AsSpan(j..n));
 
             return buffer.ToString();
         }
