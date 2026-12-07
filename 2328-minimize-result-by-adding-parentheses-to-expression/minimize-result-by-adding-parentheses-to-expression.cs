@@ -9,8 +9,8 @@ public class Solution
         var (minL, maxL) = (0, p - 1);
         var (minR, maxR) = (p + 2, n);
 
-        Span<int> a = stackalloc int[p];
-        Span<int> b = stackalloc int[p];
+        Span<int> a = stackalloc int[n + 1];
+        Span<int> b = stackalloc int[n + 1];
         Span<int> c = stackalloc int[n + 1];
         Span<int> d = stackalloc int[n + 1];
 
