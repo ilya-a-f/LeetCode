@@ -2,8 +2,8 @@ public class Solution
 {
     public string MinimizeResult(string expression)
     {
-        var result = (-1, -1);
         var n = expression.Length;
+        var result = (L: -1, R: -1);
         var minValue = int.MaxValue;
         var p = expression.IndexOf('+');
         var (minL, maxL) = (0, p - 1);
@@ -38,7 +38,7 @@ public class Solution
             }
         }
 
-        return BuildResult(result.Item1, result.Item2);
+        return BuildResult(result.L, result.R);
 
         string BuildResult(int l, int r)
         {
