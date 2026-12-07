@@ -38,22 +38,33 @@ public class Solution
             }
         }
 
-        return BuildResult(result.L, result.R);
+        var length = expression.Length + 2;
+        return string.Create(length, result, BuildString);
 
-        string BuildResult(int l, int r)
+        void BuildString(Span<char> buffer, (int, int) result)
         {
-            var length = expression.Length + 2;
-            var buffer = new StringBuilder(length);
+            var (l, r) = result;
 
-            buffer.Append(expression.AsSpan(0..l));
-            buffer.Append('(');
-            buffer.Append(expression.AsSpan(l..p));
-            buffer.Append('+');
-            buffer.Append(expression.AsSpan((p + 1)..r));
-            buffer.Append(')');
-            buffer.Append(expression.AsSpan(r..n));
+            expression.AsSpan(0..l).CopyTo(buffer);
+            buffer = buffer[l..];
 
-            return buffer.ToString();
+            buffer[0] = '(';
+            buffer = buffer[1..];
+
+            expression.AsSpan(l..p).CopyTo(buffer);
+            buffer = buffer[(p - l)..];
+
+            buffer[0] = '+';
+            buffer = buffer[1..];
+
+            expression.AsSpan((p + 1)..r).CopyTo(buffer);
+            buffer = buffer[(r - p - 1)..];
+
+            buffer[0] = ')';
+            buffer = buffer[1..];
+
+            expression.AsSpan(r..n).CopyTo(buffer);
+            buffer = buffer[(n - r)..];
         }
 
         int Parse(int from, int to) => from == to ? 1 :
