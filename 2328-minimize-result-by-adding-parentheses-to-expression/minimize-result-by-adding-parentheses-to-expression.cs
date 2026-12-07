@@ -1,5 +1,6 @@
 public class Solution
 {
+    [System.Runtime.CompilerServices.SkipLocalsInit]
     public string MinimizeResult(string expression)
     {
         var result = (-1, -1);
