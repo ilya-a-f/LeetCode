@@ -1,6 +1,5 @@
 public class Solution
 {
-    const char Food = 'F';
     const char Empty = '.';
     const char Hamster = 'H';
 
@@ -8,26 +7,24 @@ public class Solution
     {
         var result = 0;
         var n = hamsters.Length;
-        var buffer = hamsters.ToCharArray();
+        var lastFood = int.MinValue;
 
-        for (var i = 0; i < buffer.Length; i++)
+        for (var i = 0; i < n; i++)
         {
-            if (buffer[i] != Hamster)
+            if (hamsters[i] != Hamster ||
+                lastFood == i - 1)
                 continue;
 
-            if (i > 0 && buffer[i - 1] == Food)
-                continue;
-            
-            if (i + 1 < n && buffer[i + 1] == Empty)
+            if (i + 1 < n && hamsters[i + 1] == Empty)
             {
-                buffer[i + 1] = Food;
+                lastFood = i + 1;
                 result += 1;
                 continue;
             }
 
-            if (i > 0 && buffer[i - 1] == Empty)
+            if (i > 0 && hamsters[i - 1] == Empty)
             {
-                buffer[i - 1] = Food;
+                lastFood = i - 1;
                 result += 1;
                 continue;
             }
