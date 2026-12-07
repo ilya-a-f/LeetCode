@@ -6,34 +6,35 @@ public class Solution
         var n = expression.Length;
         var minValue = int.MaxValue;
         var p = expression.IndexOf('+');
+        var (minL, maxL) = (0, p - 1);
+        var (minR, maxR) = (p + 2, n);
 
-        var a = new int[p];
-        var b = new int[p];
+        Span<int> a = stackalloc int[p];
+        Span<int> b = stackalloc int[p];
+        Span<int> c = stackalloc int[n + 1];
+        Span<int> d = stackalloc int[n + 1];
 
-        for (var i = 0; i < p; i++)
+        for (var l = minL; l <= maxL; l++)
         {
-            a[i] = Parse(0, i);
-            b[i] = Parse(i, p);
+            a[l] = Parse(0, l);
+            b[l] = Parse(l, p);
         }
 
-        var c = new int[n + 1];
-        var d = new int[n + 1];
-
-        for (var j = p + 2; j <= n; j++)
+        for (var r = minR; r <= maxR; r++)
         {
-            c[j] = Parse(p + 1, j);
-            d[j] = Parse(j, n);
+            c[r] = Parse(p + 1, r);
+            d[r] = Parse(r, n);
         }
 
-        for (var i = 0; i < p; i++)
-        for (var j = p + 2; j <= n; j++)
+        for (var l = minL; l <= maxL; l++)
+        for (var r = minR; r <= maxR; r++)
         {
-            var value = a[i] * (b[i] + c[j]) * d[j];
+            var value = a[l] * (b[l] + c[r]) * d[r];
 
             if (minValue > value)
             {
                 minValue = value;
-                result = (i, j);
+                result = (l, r);
             }
         }
 
@@ -42,18 +43,18 @@ public class Solution
         int Parse(int from, int to) => from == to ? 1 :
             int.Parse(expression.AsSpan(from..to));
 
-        string BuildResult(int i, int j)
+        string BuildResult(int l, int r)
         {
             var length = expression.Length + 2;
             var buffer = new StringBuilder(length);
 
-            buffer.Append(expression.AsSpan(0..i));
+            buffer.Append(expression.AsSpan(0..l));
             buffer.Append('(');
-            buffer.Append(expression.AsSpan(i..p));
+            buffer.Append(expression.AsSpan(l..p));
             buffer.Append('+');
-            buffer.Append(expression.AsSpan((p + 1)..j));
+            buffer.Append(expression.AsSpan((p + 1)..r));
             buffer.Append(')');
-            buffer.Append(expression.AsSpan(j..n));
+            buffer.Append(expression.AsSpan(r..n));
 
             return buffer.ToString();
         }
