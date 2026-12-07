@@ -2,8 +2,8 @@ public class Solution
 {
     public string MinimizeResult(string expression)
     {
+        var result = (L: 0, R: 0);
         var n = expression.Length;
-        var result = (L: -1, R: -1);
         var minValue = int.MaxValue;
         var p = expression.IndexOf('+');
         var (minL, maxL) = (0, p - 1);
@@ -38,33 +38,22 @@ public class Solution
             }
         }
 
-        var length = expression.Length + 2;
-        return string.Create(length, result, BuildString);
+        return BuildResult(result.L, result.R);
 
-        void BuildString(Span<char> buffer, (int, int) result)
+        string BuildResult(int l, int r)
         {
-            var (l, r) = result;
+            var length = expression.Length + 2;
+            var buffer = new StringBuilder(length);
 
-            expression.AsSpan(0..l).CopyTo(buffer);
-            buffer = buffer[l..];
+            buffer.Append(expression.AsSpan(0..l));
+            buffer.Append('(');
+            buffer.Append(expression.AsSpan(l..p));
+            buffer.Append('+');
+            buffer.Append(expression.AsSpan((p + 1)..r));
+            buffer.Append(')');
+            buffer.Append(expression.AsSpan(r..n));
 
-            buffer[0] = '(';
-            buffer = buffer[1..];
-
-            expression.AsSpan(l..p).CopyTo(buffer);
-            buffer = buffer[(p - l)..];
-
-            buffer[0] = '+';
-            buffer = buffer[1..];
-
-            expression.AsSpan((p + 1)..r).CopyTo(buffer);
-            buffer = buffer[(r - p - 1)..];
-
-            buffer[0] = ')';
-            buffer = buffer[1..];
-
-            expression.AsSpan(r..n).CopyTo(buffer);
-            buffer = buffer[(n - r)..];
+            return buffer.ToString();
         }
 
         int Parse(int from, int to) => from == to ? 1 :
