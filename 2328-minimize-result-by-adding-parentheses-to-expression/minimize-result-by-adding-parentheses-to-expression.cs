@@ -1,6 +1,5 @@
 public class Solution
 {
-    [System.Runtime.CompilerServices.SkipLocalsInit]
     public string MinimizeResult(string expression)
     {
         var result = (-1, -1);
@@ -41,9 +40,6 @@ public class Solution
 
         return BuildResult(result.Item1, result.Item2);
 
-        int Parse(int from, int to) => from == to ? 1 :
-            int.Parse(expression.AsSpan(from..to));
-
         string BuildResult(int l, int r)
         {
             var length = expression.Length + 2;
@@ -59,5 +55,8 @@ public class Solution
 
             return buffer.ToString();
         }
+
+        int Parse(int from, int to) => from == to ? 1 :
+            int.Parse(expression.AsSpan(from..to));
     }
 }
