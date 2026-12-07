@@ -7,29 +7,28 @@ public class Solution
     {
         var result = 0;
         var n = hamsters.Length;
-        var lastFood = int.MinValue;
+        var foodIndex = int.MinValue;
 
         for (var i = 0; i < n; i++)
         {
-            if (hamsters[i] != Hamster ||
-                lastFood == i - 1)
-                continue;
-
-            if (i + 1 < n && hamsters[i + 1] == Empty)
+            if (hamsters[i] == Hamster && foodIndex != i - 1)
             {
-                lastFood = i + 1;
-                result += 1;
-                continue;
-            }
+                if (i + 1 < n && hamsters[i + 1] == Empty)
+                {
+                    foodIndex = i + 1;
+                    result += 1;
+                    continue;
+                }
 
-            if (i > 0 && hamsters[i - 1] == Empty)
-            {
-                lastFood = i - 1;
-                result += 1;
-                continue;
-            }
+                if (i > 0 && hamsters[i - 1] == Empty)
+                {
+                    foodIndex = i - 1;
+                    result += 1;
+                    continue;
+                }
 
-            return -1;
+                return -1;
+            }
         }
 
         return result;
