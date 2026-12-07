@@ -20,7 +20,7 @@ public class Solution
                     continue;
                 }
 
-                if (i > 0 && hamsters[i - 1] == Empty)
+                if (i - 1 >= 0 && hamsters[i - 1] == Empty)
                 {
                     foodIndex = i - 1;
                     result += 1;
