@@ -9,27 +9,15 @@ public class Solution
         var (minL, maxL) = (0, p - 1);
         var (minR, maxR) = (p + 2, n);
 
-        Span<int> a = stackalloc int[n + 1];
-        Span<int> b = stackalloc int[n + 1];
-        Span<int> c = stackalloc int[n + 1];
-        Span<int> d = stackalloc int[n + 1];
-
-        for (var l = minL; l <= maxL; l++)
-        {
-            a[l] = Parse(0, l);
-            b[l] = Parse(l, p);
-        }
-
-        for (var r = minR; r <= maxR; r++)
-        {
-            c[r] = Parse(p + 1, r);
-            d[r] = Parse(r, n);
-        }
-
         for (var l = minL; l <= maxL; l++)
         for (var r = minR; r <= maxR; r++)
         {
-            var value = a[l] * (b[l] + c[r]) * d[r];
+            var a = Parse(0, l);
+            var b = Parse(l, p);
+            var c = Parse(p + 1, r);
+            var d = Parse(r, n);
+
+            var value = a * (b + c) * d;
 
             if (minValue > value)
             {
