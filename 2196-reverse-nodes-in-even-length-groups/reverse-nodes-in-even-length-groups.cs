@@ -6,48 +6,45 @@ public class Solution
 
         for (var length = 1; node != null; length++)
         {
-            var rest = Slice(node, length, out var actual);
+            ref var rest = ref Slice(node, length, out var actual);
 
             if (int.IsEvenInteger(actual))
-                node = Reverse(node);
-
-            node = ref GetTail(node);
-            node = rest;
+            {
+                var tail = rest;
+                rest = null;
+                var first = node;
+                node = Reverse(node, tail);
+                node = ref first.next;
+            }
+            else
+            {
+                node = ref rest;
+            }
         }
 
         return head;
 
-        ref ListNode GetTail(ListNode head)
+        ref ListNode Slice(ListNode head, int length, out int actual)
         {
+            actual = 1;
+            length -= 1;
             ref var node = ref head;
 
-            while (node.next != null)
-                node = ref node.next;
-
-            return ref node.next;
-        }
-
-        ListNode Slice(ListNode head, int length, out int actual)
-        {
-            actual = 0;
-            ref var node = ref head;
-
-            while (node != null && length --> 0)
+            while (node.next != null && length --> 0)
             {
                 node = ref node.next;
                 actual += 1;
             }
 
-            var tail = node;
-            node = null;
-            return tail;
+            return ref node.next;
         }
 
-        ListNode Reverse(ListNode head)
+        ListNode Reverse(ListNode head, ListNode tail)
         {
-            var prev = null as ListNode;
+            var prev = tail;
+            var node = head;
 
-            for (var node = head; node != null;)
+            while (node != null)
             {
                 var next = node.next;
                 node.next = prev;
