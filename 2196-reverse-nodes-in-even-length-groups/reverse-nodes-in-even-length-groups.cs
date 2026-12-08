@@ -4,9 +4,9 @@ public class Solution
     {
         ref var node = ref head;
 
-        for (var group = 1; node != null; group++)
+        for (var length = 1; node != null; length++)
         {
-            var rest = Slice(node, group, out var actual);
+            var rest = Slice(node, length, out var actual);
 
             if (int.IsEvenInteger(actual))
                 node = Reverse(node);
@@ -27,12 +27,12 @@ public class Solution
             return ref node.next;
         }
 
-        ListNode Slice(ListNode head, int count, out int actual)
+        ListNode Slice(ListNode head, int length, out int actual)
         {
             actual = 0;
             ref var node = ref head;
 
-            while (node != null && count --> 0)
+            while (node != null && length --> 0)
             {
                 node = ref node.next;
                 actual += 1;
@@ -46,9 +46,8 @@ public class Solution
         ListNode Reverse(ListNode head)
         {
             var prev = null as ListNode;
-            var node = head;
 
-            while (node != null)
+            for (var node = head; node != null;)
             {
                 var next = node.next;
                 node.next = prev;
