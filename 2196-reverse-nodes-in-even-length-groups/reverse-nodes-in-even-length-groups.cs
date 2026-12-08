@@ -6,13 +6,13 @@ public class Solution
 
         for (var group = 1; node != null; group++)
         {
-            var tail = Slice(node, group, out var actual);
+            var rest = Slice(node, group, out var actual);
 
             if (int.IsEvenInteger(actual))
                 node = Reverse(node);
 
             node = ref GetTail(node);
-            node = tail;
+            node = rest;
         }
 
         return head;
