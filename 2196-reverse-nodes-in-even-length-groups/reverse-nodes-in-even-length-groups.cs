@@ -6,10 +6,9 @@ public class Solution
 
         for (var group = 1; node != null; group++)
         {
-            var tail = Slice(node, group);
-            var count = Count(node);
+            var tail = Slice(node, group, out var actual);
 
-            if (int.IsEvenInteger(count))
+            if (int.IsEvenInteger(actual))
                 node = Reverse(node);
 
             node = ref GetTail(node);
@@ -17,16 +16,6 @@ public class Solution
         }
 
         return head;
-
-        int Count(ListNode head)
-        {
-            var count = 0;
-
-            for (var node = head; node != null; node = node.next)
-                count += 1;
-
-            return count;
-        }
 
         ref ListNode GetTail(ListNode head)
         {
@@ -38,12 +27,16 @@ public class Solution
             return ref node.next;
         }
 
-        ListNode Slice(ListNode head, int count)
+        ListNode Slice(ListNode head, int count, out int actual)
         {
+            actual = 0;
             ref var node = ref head;
 
             while (node != null && count --> 0)
+            {
                 node = ref node.next;
+                actual += 1;
+            }
 
             var tail = node;
             node = null;
