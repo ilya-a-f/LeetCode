@@ -2,30 +2,34 @@ public class Solution
 {
     public int MinimumAverageDifference(int[] nums)
     {
+        var sumL = 0L;
+        var sumR = 0L;
         var n = nums.Length;
-        var (sumL, sumR) = (0L, 0L);
-        
+        var resultIndex = 0;
+        var resultValue = long.MaxValue;
+
         foreach (var num in nums)
             sumR += num;
-        
-        var resultIndex = 0;
-        var minAvgDiff = long.MaxValue;
-        
+
         for (var i = 0; i < n; i++)
         {
             sumL += nums[i];
             sumR -= nums[i];
-            var avgL = sumL / (i + 1);
-            var avgR = (n - i - 1) != 0 ? sumR / (n - i - 1) : 0;
+
+            var avgL = Average(sumL, i + 1);
+            var avgR = Average(sumR, n - i - 1);
             var avgDiff = Math.Abs(avgL - avgR);
 
-            if (minAvgDiff > avgDiff)
+            if (resultValue > avgDiff)
             {
-                minAvgDiff = avgDiff;
+                resultValue = avgDiff;
                 resultIndex = i;
             }
         }
 
         return resultIndex;
+
+        static long Average(long sum, int c) =>
+            c == 0 ? 0 : sum / c;
     }
 }
