@@ -4,16 +4,13 @@ public class Solution
     {
         ref var node = ref head;
 
-        for (var group = 1;; group++)
+        for (var group = 1; node != null; group++)
         {
             var tail = Slice(node, group);
             var count = Count(node);
 
             if (int.IsEvenInteger(count))
                 node = Reverse(node);
-
-            if (tail == null)
-                break;
 
             node = ref GetTail(node);
             node = tail;
