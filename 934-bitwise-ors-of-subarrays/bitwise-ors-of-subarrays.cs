@@ -2,7 +2,7 @@ public class Solution
 {
     public int SubarrayBitwiseORs(int[] arr)
     {
-        var uniq = arr.ToHashSet();
+        var uniq = new HashSet<int>();
         var prev = new HashSet<int>();
         var next = new HashSet<int>();
 
@@ -10,6 +10,7 @@ public class Solution
         {
             next.Clear();
             next.Add(arr[i]);
+            uniq.Add(arr[i]);
 
             foreach (var num in prev)
             {
