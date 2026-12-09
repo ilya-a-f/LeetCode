@@ -18,7 +18,7 @@ public class Solution
             set.UnionWith(next);
         }
 
-        Console.WriteLine(string.Join(",", set));
+        // Console.WriteLine(string.Join(",", set));
 
         return set.Count;
     }
