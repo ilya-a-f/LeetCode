@@ -17,7 +17,6 @@ public class Solution
                 next.Add(num | arr[i]);
             }
 
-            set.UnionWith(next);
             (prev, next) = (next, prev);
         }
 
