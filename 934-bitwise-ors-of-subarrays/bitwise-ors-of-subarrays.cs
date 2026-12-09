@@ -12,11 +12,9 @@ public class Solution
             next.Add(arr[i]);
 
             foreach (var num in prev)
-            {
-                distinct.Add(num | arr[i]);
                 next.Add(num | arr[i]);
-            }
-
+            
+            distinct.UnionWith(next);
             (prev, next) = (next, prev);
         }
 
