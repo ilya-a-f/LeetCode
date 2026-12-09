@@ -2,7 +2,7 @@ public class Solution
 {
     public int SubarrayBitwiseORs(int[] arr)
     {
-        var set = new HashSet<int>(arr);
+        var distinct = arr.ToHashSet();
         var prev = new HashSet<int>();
         var next = new HashSet<int>();
 
@@ -13,13 +13,13 @@ public class Solution
 
             foreach (var num in prev)
             {
-                set.Add(num | arr[i]);
+                distinct.Add(num | arr[i]);
                 next.Add(num | arr[i]);
             }
 
             (prev, next) = (next, prev);
         }
 
-        return set.Count;
+        return distinct.Count;
     }
 }
