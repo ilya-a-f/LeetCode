@@ -8,15 +8,14 @@ public class Solution
 
         for (var i = 0; i < m; i++)
         {
-            var time  = queries[i][0];
+            var time = queries[i][0];
             var index = queries[i][1];
+            var (div, rem) = int.DivRem(time, n);
+            var beg = int.IsEvenInteger(div) ? rem : 0;
+            var end = int.IsEvenInteger(div) ? n : rem;
 
-            time %= n * 2;
-            var beg = time < n ? time : 0;
-            var end = time < n ? n : time - n;
-
-            if (index + beg < end)
-                result[i] = nums[index + beg];
+            if (beg + index < end)
+                result[i] = nums[beg + index];
             else
                 result[i] = -1;
         }
