@@ -14,11 +14,7 @@ public class Solution
             var beg = int.IsEvenInteger(div) ? rem : 0;
             var end = int.IsEvenInteger(div) ? n : rem;
             var span = nums.AsSpan(beg..end);
-
-            if (index < span.Length)
-                result[i] = span[index];
-            else
-                result[i] = -1;
+            result[i] = index < span.Length ? span[index] : -1;
         }
 
         return result;
