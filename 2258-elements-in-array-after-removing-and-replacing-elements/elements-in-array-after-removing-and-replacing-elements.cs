@@ -13,9 +13,10 @@ public class Solution
             var (div, rem) = int.DivRem(time, n);
             var beg = int.IsEvenInteger(div) ? rem : 0;
             var end = int.IsEvenInteger(div) ? n : rem;
+            var span = nums.AsSpan(beg..end);
 
-            if (beg + index < end)
-                result[i] = nums[beg + index];
+            if (index < span.Length)
+                result[i] = span[index];
             else
                 result[i] = -1;
         }
