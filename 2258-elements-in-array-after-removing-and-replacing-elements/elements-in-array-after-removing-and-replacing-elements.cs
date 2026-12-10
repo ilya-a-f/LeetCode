@@ -3,9 +3,10 @@ public class Solution
     public int[] ElementInNums(int[] nums, int[][] queries)
     {
         var n = nums.Length;
-        var ans = new int[queries.Length];
+        var m = queries.Length;
+        var result = new int[m];
 
-        for (var i = 0; i < queries.Length; i++)
+        for (var i = 0; i < m; i++)
         {
             var time  = queries[i][0];
             var index = queries[i][1];
@@ -14,10 +15,12 @@ public class Solution
             var beg = time < n ? time : 0;
             var end = time < n ? n : time - n;
 
-            index += beg;
-            ans[i] = index < end ? nums[index] : -1;
+            if (index + beg < end)
+                result[i] = nums[index + beg];
+            else
+                result[i] = -1;
         }
 
-        return ans;
+        return result;
     }
 }
