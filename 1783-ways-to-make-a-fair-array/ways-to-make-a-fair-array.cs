@@ -18,6 +18,6 @@ public class Solution
 
         return result;
 
-        int Delta(int i) => i % 2 == 0 ? +nums[i] : -nums[i];
+        int Delta(int i) => int.CopySign(nums[i], -i % 2);
     }
 }
