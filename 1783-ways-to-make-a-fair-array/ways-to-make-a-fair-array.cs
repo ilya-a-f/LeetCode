@@ -7,17 +7,21 @@ public class Solution
         var balanceL = 0;
 
         for (var i = 0; i < nums.Length; i++)
-            balanceR += Delta(i);
+            balanceR += Delta(nums, i);
 
         for (var i = 0; i < nums.Length; i++)
         {
-            balanceR -= Delta(i);
-            result += balanceR == balanceL ? 1 : 0;
-            balanceL += Delta(i);
+            balanceR -= Delta(nums, i);
+
+            if (balanceR == balanceL)
+                result += 1;
+
+            balanceL += Delta(nums, i);
         }
 
         return result;
-
-        int Delta(int i) => i % 2 == 0 ? +nums[i] : -nums[i];
     }
+
+    public static int Delta(int[] nums, int i) =>
+        int.IsEvenInteger(i) ? +nums[i] : -nums[i];
 }
