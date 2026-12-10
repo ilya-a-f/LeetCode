@@ -3,20 +3,20 @@ public class Solution
     public int WaysToMakeFair(int[] nums)
     {
         var result = 0;
-        var balanceR = 0;
-        var balanceL = 0;
+        var prefix = 0;
+        var suffix = 0;
 
         for (var i = 0; i < nums.Length; i++)
-            balanceR += Delta(nums, i);
+            suffix += Delta(nums, i);
 
         for (var i = 0; i < nums.Length; i++)
         {
-            balanceR -= Delta(nums, i);
+            suffix -= Delta(nums, i);
 
-            if (balanceR == balanceL)
+            if (suffix == prefix)
                 result += 1;
 
-            balanceL += Delta(nums, i);
+            prefix += Delta(nums, i);
         }
 
         return result;
