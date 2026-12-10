@@ -7,17 +7,17 @@ public class Solution
         var balanceL = 0;
 
         for (var i = 0; i < nums.Length; i++)
-            balanceR += Sign(i) * nums[i];
+            balanceR += Delta(i);
 
         for (var i = 0; i < nums.Length; i++)
         {
-            balanceR -= Sign(i) * nums[i];
+            balanceR -= Delta(i);
             result += balanceR == balanceL ? 1 : 0;
-            balanceL += Sign(i) * nums[i];
+            balanceL += Delta(i);
         }
 
         return result;
 
-        static int Sign(int i) => i % 2 == 0 ? +1 : -1;
+        int Delta(int i) => i % 2 == 0 ? +nums[i] : -nums[i];
     }
 }
