@@ -7,21 +7,21 @@ public class Solution
         var suffix = 0;
 
         for (var i = 0; i < nums.Length; i++)
-            suffix += Delta(nums, i);
+            suffix += SignedValue(nums, i);
 
         for (var i = 0; i < nums.Length; i++)
         {
-            suffix -= Delta(nums, i);
+            suffix -= SignedValue(nums, i);
 
             if (suffix == prefix)
                 result += 1;
 
-            prefix += Delta(nums, i);
+            prefix += SignedValue(nums, i);
         }
 
         return result;
     }
 
-    public static int Delta(int[] nums, int i) =>
+    public int SignedValue(int[] nums, int i) =>
         int.IsEvenInteger(i) ? +nums[i] : -nums[i];
 }
