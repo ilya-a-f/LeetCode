@@ -5,7 +5,7 @@ public class Solution
         var n = parent.Length;
         var minScores = new int[n];
         var children = BuildChildrenArr();
-        var stack = new Stack<(int, bool)>();
+        var stack = new Stack<(int, bool)>(n);
 
         Array.Fill(minScores, int.MaxValue);
         stack.Push((0, false));
@@ -54,7 +54,9 @@ public class Solution
             }
 
             for (var i = 0; i < n; i++)
+            {
                 arr[i] = new int[index[i]];
+            }
 
             Array.Clear(index);
 
