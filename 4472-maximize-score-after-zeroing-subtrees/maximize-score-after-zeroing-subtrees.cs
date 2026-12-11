@@ -5,7 +5,7 @@ public class Solution
         var n = parent.Length;
         var minChildScore = new int[n];
         var childrenCount = new int[n];
-        var pending = new Queue<int>(n);
+        var pending = new Queue<int>();
 
         Array.Fill(minChildScore, int.MaxValue);
 
