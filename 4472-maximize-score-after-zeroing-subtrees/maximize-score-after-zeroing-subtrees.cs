@@ -42,17 +42,26 @@ public class Solution
             score[p] += score[i];
         }
 
-        List<int>[] BuildChildrenArr()
+        int[][] BuildChildrenArr()
         {
-            var arr = new List<int>[n];
-
-            for (var i = 0; i < n; i++)
-                arr[i] = new();
+            var arr = new int[n][];
+            var index = new int[n];
 
             for (var i = 1; i < n; i++)
             {
                 var p = parent[i];
-                arr[p].Add(i);
+                index[p] += 1;
+            }
+
+            for (var i = 0; i < n; i++)
+                arr[i] = new int[index[i]];
+
+            Array.Clear(index);
+
+            for (var i = 1; i < n; i++)
+            {
+                var p = parent[i];
+                arr[p][index[p]++] = i;
             }
 
             return arr;
