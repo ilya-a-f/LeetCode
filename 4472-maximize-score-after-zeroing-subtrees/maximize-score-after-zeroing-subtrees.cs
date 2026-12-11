@@ -3,7 +3,7 @@ public class Solution
     public int MaxScore(int[] parent, int[] op, int[] score)
     {
         var n = parent.Length;
-        var pending = new Queue<int>();
+        var pending = new Queue<int>(n);
         var minChildScore = new int[n];
         var childrenCount = new int[n];
 
