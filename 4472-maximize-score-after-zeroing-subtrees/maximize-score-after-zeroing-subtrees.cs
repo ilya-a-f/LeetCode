@@ -3,11 +3,11 @@ public class Solution
     public int MaxScore(int[] parent, int[] op, int[] score)
     {
         var n = parent.Length;
-        var minScores = new int[n];
+        var minChildScore = new int[n];
         var children = BuildChildrenArr();
         var stack = new Stack<(int, bool)>(n);
 
-        Array.Fill(minScores, int.MaxValue);
+        Array.Fill(minChildScore, int.MaxValue);
         stack.Push((0, false));
 
         while (stack.Count > 0)
@@ -30,15 +30,17 @@ public class Solution
 
         void ProcessNode(int i)
         {
-            var minScore = minScores[i];
+            var min = minChildScore[i];
 
-            if (op[i] == 1 && minScore != int.MaxValue || minScore < 0)
-                score[i] -= minScore;
+            if (op[i] == 1 && min != int.MaxValue || min < 0)
+                score[i] -= minChildScore[i];
 
             if (parent[i] is int p && p == -1)
                 return;
 
-            minScores[p] = Math.Min(minScores[p], score[i]);
+            if (minChildScore[p] > score[i])
+                minChildScore[p] = score[i];
+
             score[p] += score[i];
         }
 
