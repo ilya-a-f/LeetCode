@@ -4,47 +4,45 @@ public class Solution
     {
         var n = parent.Length;
         var minScores = new int[n];
-        var children = BuildAdjacencyArr();
-        Array.Fill(minScores, int.MaxValue);
-
+        var children = BuildChildrenArr();
         var stack = new Stack<(int, bool)>();
+
+        Array.Fill(minScores, int.MaxValue);
         stack.Push((0, false));
 
         while (stack.Count > 0)
         {
             var (node, visited) = stack.Pop();
-            if (!visited)
-            {
-                stack.Push((node, true));
 
-                foreach (var child in children[node])
-                    stack.Push((child, false));
-            
-            }
-            else
+            if (visited)
             {
                 ProcessNode(node);
+                continue;
             }
+
+            stack.Push((node, true));
+
+            foreach (var child in children[node])
+                stack.Push((child, false));
         }
 
         return score[0];
-        
+
         void ProcessNode(int i)
         {
-            if (minScores[i] != int.MaxValue)
-            {
-                if (op[i] == 1 || minScores[i] < 0)
-                    score[i] -= minScores[i];
-            }
+            var minScore = minScores[i];
+
+            if (op[i] == 1 && minScore != int.MaxValue || minScore < 0)
+                score[i] -= minScore;
 
             if (parent[i] is int p && p == -1)
                 return;
 
-            score[p] += score[i];
             minScores[p] = Math.Min(minScores[p], score[i]);
+            score[p] += score[i];
         }
 
-        List<int>[] BuildAdjacencyArr()
+        List<int>[] BuildChildrenArr()
         {
             var arr = new List<int>[n];
 
