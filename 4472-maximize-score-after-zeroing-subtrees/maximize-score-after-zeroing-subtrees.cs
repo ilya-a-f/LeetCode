@@ -18,21 +18,21 @@ public class Solution
 
         while (pending.TryDequeue(out var node))
         {
-            var p = parent[node];
             var min = minChildScore[node];
 
             if (op[node] == 1 && min != int.MaxValue || min < 0)
                 score[node] -= minChildScore[node];
 
-            if (p == -1)
+            if (parent[node] is int p && p == -1)
                 continue;
 
+            childrenCount[p] -= 1;
             score[p] += score[node];
 
             if (minChildScore[p] > score[node])
                 minChildScore[p] = score[node];
 
-            if (p != -1 && --childrenCount[p] == 0)
+            if (childrenCount[p] == 0)
                 pending.Enqueue(p);
         }
 
