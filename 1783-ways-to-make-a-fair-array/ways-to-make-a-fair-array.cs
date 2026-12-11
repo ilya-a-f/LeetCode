@@ -7,21 +7,20 @@ public class Solution
         var suffix = 0;
 
         for (var i = 0; i < nums.Length; i++)
-            suffix += SignedValue(nums, i);
+        {
+            suffix += SignedValue(i);
+        }
 
         for (var i = 0; i < nums.Length; i++)
         {
-            suffix -= SignedValue(nums, i);
-
-            if (suffix == prefix)
-                result += 1;
-
-            prefix += SignedValue(nums, i);
+            suffix -= SignedValue(i);
+            result += suffix == prefix ? 1 : 0;
+            prefix += SignedValue(i);
         }
 
         return result;
-    }
 
-    public int SignedValue(int[] nums, int i) =>
-        int.IsEvenInteger(i) ? +nums[i] : -nums[i];
+        int SignedValue(int i) =>
+            int.IsEvenInteger(i) ? +nums[i] : -nums[i];
+    }
 }
