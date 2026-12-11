@@ -3,72 +3,39 @@ public class Solution
     public int MaxScore(int[] parent, int[] op, int[] score)
     {
         var n = parent.Length;
+        var pending = new Queue<int>();
         var minChildScore = new int[n];
-        var children = BuildChildrenArr();
-        var stack = new Stack<(int, bool)>(n);
+        var childrenCount = new int[n];
 
         Array.Fill(minChildScore, int.MaxValue);
-        stack.Push((0, false));
 
-        while (stack.Count > 0)
+        for (var i = 1; i < n; i++)
+            childrenCount[parent[i]]++;
+
+        for (var i = 0; i < n; i++)
+            if (childrenCount[i] == 0)
+                pending.Enqueue(i);
+
+        while (pending.TryDequeue(out var node))
         {
-            var (node, visited) = stack.Pop();
+            var p = parent[node];
+            var min = minChildScore[node];
 
-            if (visited)
-            {
-                ProcessNode(node);
+            if (op[node] == 1 && min != int.MaxValue || min < 0)
+                score[node] -= minChildScore[node];
+
+            if (p == -1)
                 continue;
-            }
 
-            stack.Push((node, true));
+            score[p] += score[node];
 
-            foreach (var child in children[node])
-                stack.Push((child, false));
+            if (minChildScore[p] > score[node])
+                minChildScore[p] = score[node];
+
+            if (p != -1 && --childrenCount[p] == 0)
+                pending.Enqueue(p);
         }
 
         return score[0];
-
-        void ProcessNode(int i)
-        {
-            var min = minChildScore[i];
-
-            if (op[i] == 1 && min != int.MaxValue || min < 0)
-                score[i] -= minChildScore[i];
-
-            if (parent[i] is int p && p == -1)
-                return;
-
-            if (minChildScore[p] > score[i])
-                minChildScore[p] = score[i];
-
-            score[p] += score[i];
-        }
-
-        int[][] BuildChildrenArr()
-        {
-            var arr = new int[n][];
-            var index = new int[n];
-
-            for (var i = 1; i < n; i++)
-            {
-                var p = parent[i];
-                index[p] += 1;
-            }
-
-            for (var i = 0; i < n; i++)
-            {
-                arr[i] = new int[index[i]];
-            }
-
-            Array.Clear(index);
-
-            for (var i = 1; i < n; i++)
-            {
-                var p = parent[i];
-                arr[p][index[p]++] = i;
-            }
-
-            return arr;
-        }
     }
 }
