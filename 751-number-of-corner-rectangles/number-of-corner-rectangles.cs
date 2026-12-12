@@ -12,17 +12,18 @@ public class Solution
         {
             var and = rows[i] & rows[j];
             var popCount = and.PopCount();
-            result += popCount * (popCount - 1) / 2;
+            result += popCount-- * popCount / 2;
         }
 
         return result;
     }
 }
 
-record struct Row(UInt128 Hi, UInt128 Lo)
+public record struct Row(UInt128 Hi, UInt128 Lo)
 {
     public int PopCount() =>
-        (int)(UInt128.PopCount(Hi) + UInt128.PopCount(Lo));
+        (int)UInt128.PopCount(Hi) +
+        (int)UInt128.PopCount(Lo);
         
     public static Row operator& (Row row1, Row row2) =>
         new Row(row1.Hi & row2.Hi, row1.Lo & row2.Lo);
