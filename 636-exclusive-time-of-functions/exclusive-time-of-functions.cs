@@ -6,8 +6,8 @@ public class Solution
 
     public int[] ExclusiveTime(int n, IList<string> logs)
     {
+        var time = 0;
         var result = new int[n];
-        var prevTimestamp = 0;
         var callStack = new Stack<int>();
 
         foreach (var log in logs)
@@ -19,21 +19,23 @@ public class Solution
 
             switch (startOrEnd)
             {
-                case "start":
-                    if (callStack.TryPeek(out var peek))
-                        result[peek] += timestamp - prevTimestamp;
-
+                case "start" when callStack.TryPeek(out var id):
+                    result[id] += timestamp - time;
                     callStack.Push(functionId);
+                    time = timestamp;
+                    break;
+
+                case "start" when callStack.Count == 0:
+                    callStack.Push(functionId);
+                    time = timestamp;
                     break;
 
                 case "end":
                     callStack.Pop();
-                    timestamp += 1;
-                    result[functionId] += timestamp - prevTimestamp;
+                    result[functionId] += timestamp - time + 1;
+                    time = timestamp + 1;
                     break;
             }
-
-            prevTimestamp = timestamp;
         }
 
         return result;
