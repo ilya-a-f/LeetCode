@@ -27,7 +27,7 @@ public class Solution
                     break;
                 }
 
-                case "start" when callStack.Count > 0:
+                case "start" when callStack.Count != 0:
                 {
                     var currentId = callStack.Peek();
                     result[currentId] += timestamp - now;
