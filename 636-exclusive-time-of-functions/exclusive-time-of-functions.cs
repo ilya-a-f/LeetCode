@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Diagnostics;
 
 public class Solution
 {
@@ -20,22 +21,29 @@ public class Solution
             switch (startOrEnd)
             {
                 case "start" when callStack.Count == 0:
+                {
                     callStack.Push(functionId);
                     time = timestamp;
                     break;
+                }
 
                 case "start" when callStack.Count > 0:
+                {
                     var currentId = callStack.Peek();
                     result[currentId] += timestamp - time;
                     callStack.Push(functionId);
                     time = timestamp;
                     break;
+                }
 
                 case "end":
-                    callStack.Pop();
+                {
+                    var currentId = callStack.Pop();
+                    Debug.Assert(currentId == functionId);
                     result[functionId] += timestamp - time + 1;
                     time = timestamp + 1;
                     break;
+                }
             }
         }
 
