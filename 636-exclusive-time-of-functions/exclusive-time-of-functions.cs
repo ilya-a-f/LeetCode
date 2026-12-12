@@ -15,17 +15,18 @@ public class Solution
             var match = regex.Match(log);
             var functionId = int.Parse(match.Groups[1].Value);
             var startOrEnd = match.Groups[2].Value;
-            var timestamp = int.Parse(match.Groups[3].Value);
+            var timestamp  = int.Parse(match.Groups[3].Value);
 
             switch (startOrEnd)
             {
-                case "start" when callStack.TryPeek(out var id):
-                    result[id] += timestamp - time;
+                case "start" when callStack.Count == 0:
                     callStack.Push(functionId);
                     time = timestamp;
                     break;
 
-                case "start" when callStack.Count == 0:
+                case "start" when callStack.Count > 0:
+                    var currentId = callStack.Peek();
+                    result[currentId] += timestamp - time;
                     callStack.Push(functionId);
                     time = timestamp;
                     break;
