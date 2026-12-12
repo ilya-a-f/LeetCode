@@ -3,47 +3,41 @@ using System.Diagnostics;
 
 public class Solution
 {
-    static Regex regex = new(@"(\d+):(start|end):(\d+)");
+    static Regex format = new(@"(\d+):(start|end):(\d+)");
 
     public int[] ExclusiveTime(int n, IList<string> logs)
     {
-        var now = 0;
+        var prev = 0;
         var result = new int[n];
         var callStack = new Stack<int>();
 
         foreach (var log in logs)
         {
-            var match = regex.Match(log);
+            var match = format.Match(log);
+            var eventType = match.Groups[2].Value;
+            var timestamp = int.Parse(match.Groups[3].Value);
             var functionId = int.Parse(match.Groups[1].Value);
-            var startOrEnd = match.Groups[2].Value;
-            var timestamp  = int.Parse(match.Groups[3].Value);
 
-            switch (startOrEnd)
+            switch (eventType)
             {
                 case "start" when callStack.Count == 0:
-                {
                     callStack.Push(functionId);
-                    now = timestamp;
+                    prev = timestamp;
                     break;
-                }
 
                 case "start" when callStack.Count != 0:
-                {
-                    var currentId = callStack.Peek();
-                    result[currentId] += timestamp - now;
+                    var runningId = callStack.Peek();
+                    result[runningId] += timestamp - prev;
                     callStack.Push(functionId);
-                    now = timestamp;
+                    prev = timestamp;
                     break;
-                }
 
                 case "end":
-                {
-                    var currentId = callStack.Pop();
-                    Debug.Assert(currentId == functionId);
-                    result[currentId] += timestamp - now + 1;
-                    now = timestamp + 1;
+                    var endedId = callStack.Pop();
+                    Debug.Assert(endedId == functionId);
+                    result[endedId] += timestamp - prev + 1;
+                    prev = timestamp + 1;
                     break;
-                }
             }
         }
 
