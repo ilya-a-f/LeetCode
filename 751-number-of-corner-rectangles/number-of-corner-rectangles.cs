@@ -1,3 +1,5 @@
+using static System.ArgumentOutOfRangeException;
+
 public class Solution
 {
     public int CountCornerRectangles(int[][] grid)
@@ -33,6 +35,8 @@ public record struct Row(UInt128 Hi, UInt128 Lo)
         const int size = 128;
         var hi = UInt128.Zero;
         var lo = UInt128.Zero;
+
+        ThrowIfGreaterThan(row.Length, size * 2);
 
         for (var i = 0; i < row.Length; i++)
         {
