@@ -7,7 +7,7 @@ public class Solution
 
     public int[] ExclusiveTime(int n, IList<string> logs)
     {
-        var time = 0;
+        var now = 0;
         var result = new int[n];
         var callStack = new Stack<int>();
 
@@ -23,16 +23,16 @@ public class Solution
                 case "start" when callStack.Count == 0:
                 {
                     callStack.Push(functionId);
-                    time = timestamp;
+                    now = timestamp;
                     break;
                 }
 
                 case "start" when callStack.Count > 0:
                 {
                     var currentId = callStack.Peek();
-                    result[currentId] += timestamp - time;
+                    result[currentId] += timestamp - now;
                     callStack.Push(functionId);
-                    time = timestamp;
+                    now = timestamp;
                     break;
                 }
 
@@ -40,8 +40,8 @@ public class Solution
                 {
                     var currentId = callStack.Pop();
                     Debug.Assert(currentId == functionId);
-                    result[functionId] += timestamp - time + 1;
-                    time = timestamp + 1;
+                    result[functionId] += timestamp - now + 1;
+                    now = timestamp + 1;
                     break;
                 }
             }
