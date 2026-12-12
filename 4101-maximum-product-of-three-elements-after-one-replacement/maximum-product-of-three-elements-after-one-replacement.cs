@@ -1,6 +1,6 @@
 public class Solution
 {
-    const long Value = 100_000;
+    const long MaxValue = 100_000;
 
     public long MaxProduct(int[] nums)
     {
@@ -9,10 +9,12 @@ public class Solution
 
         foreach (var num in nums)
         {
-            max2 = Math.Max(max2, Math.Min(max1, Math.Abs(num)));
-            max1 = Math.Max(max1, Math.Abs(num));
+            var abs = Math.Abs(num);
+            var min = Math.Min(max1, abs);
+            max2 = Math.Max(max2, min);
+            max1 = Math.Max(max1, abs);
         }
 
-        return Value * max1 * max2;
+        return MaxValue * max1 * max2;
     }
 }
