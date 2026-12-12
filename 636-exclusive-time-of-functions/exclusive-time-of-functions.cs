@@ -40,7 +40,7 @@ public class Solution
                 {
                     var currentId = callStack.Pop();
                     Debug.Assert(currentId == functionId);
-                    result[functionId] += timestamp - now + 1;
+                    result[currentId] += timestamp - now + 1;
                     now = timestamp + 1;
                     break;
                 }
