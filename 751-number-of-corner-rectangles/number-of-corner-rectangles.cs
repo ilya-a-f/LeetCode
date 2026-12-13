@@ -7,10 +7,13 @@ public class Solution
         var result = 0;
         var m = grid.Length;
         var n = grid[0].Length;
-        var rows = Array.ConvertAll(grid, BitRow.Create);
+        var rows = grid
+            .Select(BitRow.Create)
+            .Where(row => row.PopCount() > 1)
+            .ToList();
 
-        for (var i = 0; i < m - 1; i++)
-        for (var j = i + 1; j < m; j++)
+        for (var i = 0; i < rows.Count - 1; i++)
+        for (var j = i + 1; j < rows.Count; j++)
         {
             var and = rows[i] & rows[j];
             var popCount = and.PopCount();
