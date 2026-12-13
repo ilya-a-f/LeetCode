@@ -2,23 +2,21 @@ class Solution
 {
     public int GetIndex(ArrayReader reader)
     {
-        var left = 0;
-        var right = reader.Length() - 1;
+        var l = 0;
+        var y = reader.Length() - 1;
 
-        while (left < right)
+        while (l < y)
         {
-            // length is (right - left + 1)
-            var (mid, rem) = int.DivRem(left + right, 2);
-            // even length (rem = 1): [left..mid] vs [mid + 1..right]
-            // odd  length (rem = 0): [left..mid] vs [mid    ..right]
-            var compareRes = reader.CompareSub(left, mid, mid + rem, right);
+            var r = (l + y) / 2;
+            var x = (l + y + 1) / 2;
+            var compareRes = reader.CompareSub(l, r, x, y);
 
             if (compareRes < 0)
-                left = mid + 1;
+                l = r + 1;
             else
-                right = mid;
+                y = r;
         }
 
-        return left;
+        return l;
     }
 }
