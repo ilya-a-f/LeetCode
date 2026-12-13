@@ -23,20 +23,21 @@ public class Solution
 
 public record struct Row(UInt128 Hi, UInt128 Lo)
 {
+    const int size = 128;
+
     public int PopCount() =>
         (int)UInt128.PopCount(Hi) +
         (int)UInt128.PopCount(Lo);
-        
+
     public static Row operator& (Row row1, Row row2) =>
         new Row(row1.Hi & row2.Hi, row1.Lo & row2.Lo);
 
     public static Row Create(int[] row)
     {
-        const int size = 128;
+        ThrowIfGreaterThan(row.Length, size * 2);
+
         var hi = UInt128.Zero;
         var lo = UInt128.Zero;
-
-        ThrowIfGreaterThan(row.Length, size * 2);
 
         for (var i = 0; i < row.Length; i++)
         {
