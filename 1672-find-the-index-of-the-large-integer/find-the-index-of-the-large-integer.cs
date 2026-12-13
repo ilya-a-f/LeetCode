@@ -11,7 +11,7 @@ class Solution
             var x = (l + y + 1) / 2;
 
             if (reader.CompareSub(l, r, x, y) < 0)
-                l = r + 1;
+                l = x;
             else
                 y = r;
         }
