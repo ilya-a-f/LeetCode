@@ -10,10 +10,10 @@ public class Solution
         var rows = grid
             .Select(BitRow.Create)
             .Where(row => row.PopCount() > 1)
-            .ToList();
+            .ToArray();
 
-        for (var i = 0; i < rows.Count - 1; i++)
-        for (var j = i + 1; j < rows.Count; j++)
+        for (var i = 0; i < rows.Length - 1; i++)
+        for (var j = i + 1; j < rows.Length; j++)
         {
             var and = rows[i] & rows[j];
             var popCount = and.PopCount();
