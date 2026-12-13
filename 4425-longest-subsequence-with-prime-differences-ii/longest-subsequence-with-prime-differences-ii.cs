@@ -22,7 +22,6 @@ public class Solution
 
     public int LongestGoodSubsequence(int[] nums)
     {
-        var result = 0;
         var n = nums.Length;
         var dp = new int[n];
         Array.Fill(dp, 1);
@@ -33,10 +32,8 @@ public class Solution
             var diff = Math.Abs(nums[i] - nums[j]);
             if (dp[i] < dp[j] + 1 && IsPrime[diff])
                 dp[i] = dp[j] + 1;
-            
-            result = Math.Max(dp[i], result);
         }
 
-        return result;
+        return dp.Max();
     }
 }
