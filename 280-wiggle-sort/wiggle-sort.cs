@@ -4,12 +4,11 @@ public class Solution
     {
         for (var i = 1; i < nums.Length; i++)
         {
-            if (nums[i] == nums[i - 1])
-                continue;
+            var needSwap =
+                int.IsEvenInteger(i) && nums[i - 1] < nums[i] ||
+                int.IsOddInteger (i) && nums[i - 1] > nums[i];
 
-            var cmp = int.IsOddInteger(i) ? -1 : +1;
-
-            if (Math.Sign(nums[i - 1] - nums[i]) != cmp)
+            if (needSwap)
                 (nums[i], nums[i - 1]) = (nums[i - 1], nums[i]);
         }
     }
