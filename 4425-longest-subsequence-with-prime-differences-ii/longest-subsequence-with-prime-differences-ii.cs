@@ -15,7 +15,7 @@ public class Solution
             if (!IsPrime[i])
                 continue;
 
-            for (var j = i * i; j < MaxN; j += i)
+            for (var j = i * i; j <= MaxN; j += i)
                 IsPrime[j] = false;
         }
     }
