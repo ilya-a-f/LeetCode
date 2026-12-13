@@ -7,7 +7,7 @@ public class Solution
         var result = 0;
         var m = grid.Length;
         var n = grid[0].Length;
-        var rows = Array.ConvertAll(grid, Row.Create);
+        var rows = Array.ConvertAll(grid, BitRow.Create);
 
         for (var i = 0; i < m - 1; i++)
         for (var j = i + 1; j < m; j++)
@@ -21,7 +21,7 @@ public class Solution
     }
 }
 
-public record struct Row(UInt128 Hi, UInt128 Lo)
+public record struct BitRow(UInt128 Hi, UInt128 Lo)
 {
     const int Size = 128;
 
@@ -29,10 +29,10 @@ public record struct Row(UInt128 Hi, UInt128 Lo)
         (int)UInt128.PopCount(Hi) +
         (int)UInt128.PopCount(Lo);
 
-    public static Row operator& (Row row1, Row row2) =>
-        new Row(row1.Hi & row2.Hi, row1.Lo & row2.Lo);
+    public static BitRow operator& (BitRow row1, BitRow row2) =>
+        new BitRow(row1.Hi & row2.Hi, row1.Lo & row2.Lo);
 
-    public static Row Create(int[] row)
+    public static BitRow Create(int[] row)
     {
         ThrowIfGreaterThan(row.Length, Size * 2);
 
@@ -48,6 +48,6 @@ public record struct Row(UInt128 Hi, UInt128 Lo)
                 hi |= UInt128.One << i - Size;
         }
 
-        return new Row(hi, lo);
+        return new BitRow(hi, lo);
     }
 }
