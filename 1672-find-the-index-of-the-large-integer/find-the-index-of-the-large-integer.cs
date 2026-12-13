@@ -8,14 +8,9 @@ class Solution
         while (left < right)
         {
             var (mid, rem) = int.DivRem(left + right, 2);
+            var compareRes = reader.CompareSub(left, mid, mid + rem, right);
 
-            var compareResult = (rem & 1) switch
-            {
-                0 => reader.CompareSub(left, mid, mid, right), // odd length
-                1 => reader.CompareSub(left, mid, mid + 1, right), // even length
-            };
-
-            if (compareResult < 0)
+            if (compareRes < 0)
                 left = mid + 1;
             else
                 right = mid;
