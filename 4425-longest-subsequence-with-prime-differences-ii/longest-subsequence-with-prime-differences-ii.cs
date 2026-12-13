@@ -30,9 +30,8 @@ public class Solution
         for (var j = 0; j < i; j++)
         {
             var diff = Math.Abs(nums[i] - nums[j]);
-
-            if (IsPrime[diff])
-                dp[i] = Math.Max(dp[i], dp[j] + 1);
+            if (dp[i] < dp[j] + 1 && IsPrime[diff])
+                dp[i] = dp[j] + 1;
         }
 
         return dp.Max();
