@@ -9,10 +9,10 @@ class Solution
         {
             var (mid, rem) = int.DivRem(left + right, 2);
 
-            var res = int.IsOddInteger(rem) switch
+            var res = (rem & 1) switch
             {
-                true  => reader.CompareSub(left, mid, mid + 1, right),
-                false => reader.CompareSub(left, mid, mid, right),
+                0 => reader.CompareSub(left, mid, mid, right),
+                1 => reader.CompareSub(left, mid, mid + 1, right),
             };
 
             if (res < 0)
