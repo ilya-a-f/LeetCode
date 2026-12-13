@@ -11,7 +11,7 @@ class Solution
             var compareRes = reader.CompareSub(left, mid, mid + rem, right);
 
             if (compareRes < 0)
-                left = mid + rem;
+                left = mid + 1;
             else
                 right = mid;
         }
