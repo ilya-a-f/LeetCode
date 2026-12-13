@@ -1,22 +1,22 @@
 public class Solution
 {
     const int MaxN = 10_000_000;
-    static BitArray primes = new BitArray(MaxN + 1);
+    static BitArray IsPrime = new BitArray(MaxN + 1);
 
     static Solution()
     {
         var sqrt = Math.Sqrt(MaxN);
-        primes.SetAll(true);
-        primes[0] = false;
-        primes[1] = false;
+        IsPrime.SetAll(true);
+        IsPrime[0] = false;
+        IsPrime[1] = false;
 
         for (var i = 2; i <= sqrt; i++)
         {
-            if (!primes[i])
+            if (!IsPrime[i])
                 continue;
 
             for (var j = i * i; j < MaxN; j += i)
-                primes[j] = false;
+                IsPrime[j] = false;
         }
     }
 
@@ -31,7 +31,7 @@ public class Solution
         {
             var diff = Math.Abs(nums[i] - nums[j]);
 
-            if (primes[diff])
+            if (IsPrime[diff])
                 dp[i] = Math.Max(dp[i], dp[j] + 1);
         }
 
