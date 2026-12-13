@@ -5,10 +5,10 @@ public class Solution
         var a = s.ToCharArray();
 
         for (var i = 1; i < a.Length; i += 2)
-            a[i] = shift(a[i - 1], a[i] - '0');
+            a[i] = Shift(a[i - 1], a[i] - '0');
 
         return new string(a);
 
-        char shift(char c, int x) => (char)(c + x);
+        char Shift(char c, int x) => (char)(c + x);
     }
 }
