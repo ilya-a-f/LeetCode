@@ -10,7 +10,7 @@ public class Solution
         primes[0] = false;
         primes[1] = false;
 
-        for (var i = 2; i < sqrt; i++)
+        for (var i = 2; i <= sqrt; i++)
         {
             if (!primes[i])
                 continue;
