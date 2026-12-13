@@ -23,7 +23,7 @@ public class Solution
 
 public record struct Row(UInt128 Hi, UInt128 Lo)
 {
-    const int size = 128;
+    const int Size = 128;
 
     public int PopCount() =>
         (int)UInt128.PopCount(Hi) +
@@ -34,18 +34,18 @@ public record struct Row(UInt128 Hi, UInt128 Lo)
 
     public static Row Create(int[] row)
     {
-        ThrowIfGreaterThan(row.Length, size * 2);
+        ThrowIfGreaterThan(row.Length, Size * 2);
 
         var hi = UInt128.Zero;
         var lo = UInt128.Zero;
 
         for (var i = 0; i < row.Length; i++)
         {
-            if (row[i] == 1 && i < size)
+            if (row[i] == 1 && i < Size)
                 lo |= UInt128.One << i;
 
-            if (row[i] == 1 && i >= size)
-                hi |= UInt128.One << i - size;
+            if (row[i] == 1 && i >= Size)
+                hi |= UInt128.One << i - Size;
         }
 
         return new Row(hi, lo);
