@@ -1,13 +1,19 @@
 public class Solution
 {
-    public string ReplaceDigits(string s) =>
-        string.Create(s.Length, s, (span, s) =>
+    public string ReplaceDigits(string s)
+    {
+        return string.Create(s.Length, s, (span, s) =>
         {
-            s.CopyTo(span);
+            for (var i = 0; i < span.Length; i++)
+            {
+                if (int.IsEvenInteger(i))
+                    span[i] = s[i];
 
-            for (var i = 1; i < span.Length; i += 2)
-                span[i] = Shift(s[i - 1], s[i] - '0');
+                if (int.IsOddInteger(i))
+                    span[i] = Shift(s[i - 1], s[i]);
+            }
         });
 
-    static char Shift(char c, int x) => (char)(c + x);
+        static char Shift(char c, char x) => (char)(c + x - '0');
+    }
 }
