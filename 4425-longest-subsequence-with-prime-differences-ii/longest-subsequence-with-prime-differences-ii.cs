@@ -10,9 +10,9 @@ public class Solution
         primes[0] = false;
         primes[1] = false;
 
-        for (var i = 2; i <= MaxN; i++)
+        for (var i = 2; i < sqrt; i++)
         {
-            if (!primes[i] || i > sqrt)
+            if (!primes[i])
                 continue;
 
             for (var j = i * i; j < MaxN; j += i)
