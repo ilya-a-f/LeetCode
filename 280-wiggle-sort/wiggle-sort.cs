@@ -2,21 +2,17 @@ public class Solution
 {
     public void WiggleSort(int[] nums)
     {
-        Array.Sort(nums);
-
         var n = nums.Length;
-        var result = new int[n];
-        int left = 0, right = n - 1;
 
-        for (var i = 0; i < n; i++)
+        for (var i = 1; i < n; i++)
         {
-            if (int.IsEvenInteger(i))
-                result[i] = nums[left++];
-            
-            if (int.IsOddInteger(i))
-                result[i] = nums[right--];
-        }
+            if (nums[i - 1] == nums[i])
+                continue;
 
-        result.CopyTo(nums);
+            var cmp = int.IsOddInteger(i) ? -1 : +1;
+
+            if (Math.Sign(nums[i - 1] - nums[i]) != cmp)
+                (nums[i - 1], nums[i]) = (nums[i], nums[i - 1]);
+        }
     }
 }
