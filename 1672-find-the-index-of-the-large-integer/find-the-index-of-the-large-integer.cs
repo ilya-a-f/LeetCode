@@ -15,10 +15,10 @@ class Solution
                 1 => reader.CompareSub(left, mid, mid, right),
             };
 
-            if (res >= 0)
-                right = mid;
-            else
+            if (res < 0)
                 left = mid + 1;
+            else
+                right = mid;
         }
 
         return left;
