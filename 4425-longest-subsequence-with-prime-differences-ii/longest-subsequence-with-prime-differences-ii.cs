@@ -2,7 +2,7 @@ public class Solution
 {
     const int MaxN = 10_000_000;
     static BitArray primes = new BitArray(MaxN + 1);
-  
+
     static Solution()
     {
         var sqrt = Math.Sqrt(MaxN);
@@ -11,10 +11,10 @@ public class Solution
         primes[1] = false;
 
         for (var i = 2; i <= MaxN; i++)
-        { 
+        {
             if (!primes[i] || i > sqrt)
                 continue;
-  
+
             for (var j = i * i; j < MaxN; j += i)
                 primes[j] = false;
         }
