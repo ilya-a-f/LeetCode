@@ -7,18 +7,18 @@ class Solution
 
         while (left < right)
         {
-            var mid = left + (right - left) / 2;
+            var (mid, rem) = int.DivRem(left + right, 2);
 
-            var res = ((right - left + 1) % 2) switch
+            var res = int.IsOddInteger(rem) switch
             {
-                0 => reader.CompareSub(left, mid, mid + 1, right),
-                1 => reader.CompareSub(left, mid, mid, right),
+                true  => reader.CompareSub(left, mid, mid + 1, right),
+                false => reader.CompareSub(left, mid, mid, right),
             };
 
-            if (res < 0)
-                left = mid + 1;
-            else
+            if (res >= 0)
                 right = mid;
+            else
+                left = mid + 1;
         }
 
         return left;
