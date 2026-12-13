@@ -8,8 +8,7 @@ public class Solution
             {
                 if (int.IsEvenInteger(i))
                     span[i] = s[i];
-
-                if (int.IsOddInteger(i))
+                else if (int.IsOddInteger(i))
                     span[i] = Shift(s[i - 1], s[i]);
             }
         });
