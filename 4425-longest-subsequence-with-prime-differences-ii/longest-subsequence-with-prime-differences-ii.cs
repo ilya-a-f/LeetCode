@@ -20,8 +20,6 @@ public class Solution
         }
     }
 
-    public bool IsPrime(int num) => primes[num];
-
     public int LongestGoodSubsequence(int[] nums)
     {
         var n = nums.Length;
@@ -31,7 +29,9 @@ public class Solution
         for (var i = 0; i < n; i++)
         for (var j = 0; j < i; j++)
         {
-            if (IsPrime(Math.Abs(nums[i] - nums[j])))
+            var diff = Math.Abs(nums[i] - nums[j]);
+
+            if (primes[diff])
                 dp[i] = Math.Max(dp[i], dp[j] + 1);
         }
 
