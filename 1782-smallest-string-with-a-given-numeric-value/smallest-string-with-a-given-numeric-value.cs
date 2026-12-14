@@ -9,11 +9,11 @@ public class Solution
 
             span[..index].Fill('a');
 
-            if (rem > 0)
-                span[index - 1] = (char)(rem + 'a');
+            if (index - 1 >= 0)
+                span[index - 1] = (char)('a' + rem);
 
-            if (div > 0)
-                span[^div..].Fill('z');
+            if (index >= 0)
+                span[index..].Fill('z');
         });
     }
 }
