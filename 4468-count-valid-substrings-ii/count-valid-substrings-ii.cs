@@ -2,17 +2,17 @@ public class Solution
 {
     public long CountValidSubstrings(string s)
     {
-        var start   = -1;
-        var indexA  = -1;
+        var result = 0L;
+        var indexA = -1;
         var indexAB = -1;
-        var result  = 0L;
+        var indexABC = -1;
 
-        for (var end = 0; end < s.Length; end++)
+        for (var i = 0; i < s.Length; i++)
         {
-            switch (s[end])
+            switch (s[i])
             {
                 case 'a':
-                    indexA = end;
+                    indexA = i;
                     break;
 
                 case 'b':
@@ -20,11 +20,11 @@ public class Solution
                     break;
 
                 case 'c':
-                    start = indexAB;
+                    indexABC = indexAB;
                     break;
             }
 
-            result += end - start;
+            result += i - indexABC;
         }
 
         return result;
