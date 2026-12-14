@@ -9,20 +9,14 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            switch (s[i])
-            {
-                case 'a':
-                    indexA = i;
-                    break;
+            if (s[i] == 'a')
+                indexA = i;
 
-                case 'b':
-                    indexAB = indexA;
-                    break;
+            if (s[i] == 'b')
+                indexAB = indexA;
 
-                case 'c':
-                    indexABC = indexAB;
-                    break;
-            }
+            if (s[i] == 'c')
+                indexABC = indexAB;
 
             result += i - indexABC;
         }
