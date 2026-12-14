@@ -43,14 +43,14 @@ public class Solution
     {
         var top = 0;
         var bot = grid.Length - 1;
-        var overturned = new int[grid.Length][];
+        var res = new int[grid.Length][];
 
         for (; top <= bot; top++, bot--)
         {
-            overturned[top] = grid[bot];
-            overturned[bot] = grid[top];
+            res[top] = grid[bot];
+            res[bot] = grid[top];
         }
 
-        return overturned;
+        return res;
     }
 }
