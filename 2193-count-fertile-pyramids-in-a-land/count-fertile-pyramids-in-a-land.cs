@@ -5,9 +5,9 @@ public class Solution
 
     public int CountPyramids(int[][] grid)
     {
-        var result1 = CountInversePyramids(grid);
-        var result2 = CountInversePyramids(OverturnGrid(grid));
-        return result1 + result2;
+        var inverseCount = CountInversePyramids(grid);
+        var uprightCount = CountInversePyramids(ReverseRows(grid));
+        return inverseCount + uprightCount;
     }
 
     public int CountInversePyramids(int[][] grid)
@@ -17,40 +17,40 @@ public class Solution
         var n = grid[0].Length;
         var dp = new int[m, n];
 
-        for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
+        for (var r = 0; r < m; r++)
+        for (var c = 0; c < n; c++)
         {
-            if (grid[i][j] == Barren)
+            if (grid[r][c] == Barren)
                 continue;
 
-            dp[i, j] = int.MaxValue;
-            dp[i, j] = Math.Min(dp[i, j], Get(i - 1, j - 1));
-            dp[i, j] = Math.Min(dp[i, j], Get(i - 1, j + 0));
-            dp[i, j] = Math.Min(dp[i, j], Get(i - 1, j + 1));
-            dp[i, j] = dp[i, j] + 1;
-            counter += dp[i, j] - 1;
+            dp[r, c] = int.MaxValue;
+            dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c - 1));
+            dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c + 0));
+            dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c + 1));
+            dp[r, c] = dp[r, c] + 1;
+            counter += dp[r, c] - 1;
         }
 
         return counter;
 
-        int Get(int row, int col) =>
+        int GetAt(int row, int col) =>
             row >= 0 && row < m &&
             col >= 0 && col < n ?
             dp[row, col] : 0;
     }
 
-    public int[][] OverturnGrid(int[][] grid)
+    public int[][] ReverseRows(int[][] grid)
     {
-        var top = 0;
-        var bot = grid.Length - 1;
-        var res = new int[grid.Length][];
+        var i = 0;
+        var j = grid.Length - 1;
+        var rows = new int[grid.Length][];
 
-        for (; top <= bot; top++, bot--)
+        for (; i <= j; i++, j--)
         {
-            res[top] = grid[bot];
-            res[bot] = grid[top];
+            rows[i] = grid[j];
+            rows[j] = grid[i];
         }
 
-        return res;
+        return rows;
     }
 }
