@@ -9,14 +9,20 @@ public class Solution
 
         for (var end = 0; end < s.Length; end++)
         {
-            if (s[end] == 'a')
-                indexA = end;
+            switch (s[end])
+            {
+                case 'a':
+                    indexA = end;
+                    break;
 
-            if (s[end] == 'b' && indexA != -1)
-                indexAB = indexA;
+                case 'b':
+                    indexAB = indexA;
+                    break;
 
-            if (s[end] == 'c')
-                start = indexAB;
+                case 'c':
+                    start = indexAB;
+                    break;
+            }
 
             result += end - start;
         }
