@@ -24,16 +24,16 @@ public class Solution
                 continue;
 
             dp[i, j] = int.MaxValue;
-            dp[i, j] = Math.Min(dp[i, j], Get(dp, i - 1, j - 1));
-            dp[i, j] = Math.Min(dp[i, j], Get(dp, i - 1, j + 0));
-            dp[i, j] = Math.Min(dp[i, j], Get(dp, i - 1, j + 1));
+            dp[i, j] = Math.Min(dp[i, j], Get(i - 1, j - 1));
+            dp[i, j] = Math.Min(dp[i, j], Get(i - 1, j + 0));
+            dp[i, j] = Math.Min(dp[i, j], Get(i - 1, j + 1));
             dp[i, j] = dp[i, j] + 1;
             counter += dp[i, j] - 1;
         }
 
         return counter;
 
-        int Get(int[,] dp, int row, int col) =>
+        int Get(int row, int col) =>
             row >= 0 && row < m &&
             col >= 0 && col < n ?
             dp[row, col] : 0;
