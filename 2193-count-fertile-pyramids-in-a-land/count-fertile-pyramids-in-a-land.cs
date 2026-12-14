@@ -5,8 +5,9 @@ public class Solution
 
     public int CountPyramids(int[][] grid)
     {
+        var reverse = grid.Reverse().ToArray();
         var inverseCount = CountInversePyramids(grid);
-        var uprightCount = CountInversePyramids(ReverseRows(grid));
+        var uprightCount = CountInversePyramids(reverse);
         return inverseCount + uprightCount;
     }
 
@@ -37,20 +38,5 @@ public class Solution
             row >= 0 && row < m &&
             col >= 0 && col < n ?
             dp[row, col] : 0;
-    }
-
-    public int[][] ReverseRows(int[][] grid)
-    {
-        var i = 0;
-        var j = grid.Length - 1;
-        var rows = new int[grid.Length][];
-
-        for (; i <= j; i++, j--)
-        {
-            rows[i] = grid[j];
-            rows[j] = grid[i];
-        }
-
-        return rows;
     }
 }
