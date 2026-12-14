@@ -9,7 +9,7 @@ public class Solution
 
             span[..index].Fill('a');
 
-            if (index - 1 >= 0)
+            if (index >= 1)
                 span[index - 1] = (char)('a' + rem);
 
             if (index >= 0)
