@@ -8,11 +8,10 @@ public class Solution
             var index = n - div;
 
             span[..index].Fill('a');
-
-            if (index >= 1)
-                span[index - 1] = (char)('a' + rem);
-
             span[index..].Fill('z');
+
+            if (index - 1 >= 0)
+                span[index - 1] = (char)('a' + rem);
         });
     }
 }
