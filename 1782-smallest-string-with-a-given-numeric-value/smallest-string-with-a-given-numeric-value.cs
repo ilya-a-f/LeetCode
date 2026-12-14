@@ -10,7 +10,7 @@ public class Solution
             span[..index].Fill('a');
             span[index..].Fill('z');
 
-            if (index - 1 >= 0)
+            if (rem != 0)
                 span[index - 1] = (char)('a' + rem);
         });
     }
