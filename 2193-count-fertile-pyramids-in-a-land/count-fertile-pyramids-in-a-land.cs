@@ -5,9 +5,9 @@ public class Solution
 
     public int CountPyramids(int[][] grid)
     {
-        var reverse = grid.Reverse().ToArray();
+        var gridReversed = grid.Reverse().ToArray();
         var inverseCount = CountInversePyramids(grid);
-        var uprightCount = CountInversePyramids(reverse);
+        var uprightCount = CountInversePyramids(gridReversed);
         return inverseCount + uprightCount;
     }
 
