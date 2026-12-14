@@ -12,8 +12,7 @@ public class Solution
             if (index >= 1)
                 span[index - 1] = (char)('a' + rem);
 
-            if (index >= 0)
-                span[index..].Fill('z');
+            span[index..].Fill('z');
         });
     }
 }
