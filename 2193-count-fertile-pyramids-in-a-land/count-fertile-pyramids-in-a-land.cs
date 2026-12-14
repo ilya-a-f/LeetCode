@@ -20,15 +20,15 @@ public class Solution
         for (var r = 0; r < m; r++)
         for (var c = 0; c < n; c++)
         {
-            if (grid[r][c] == Barren)
-                continue;
-
-            dp[r, c] = int.MaxValue;
-            dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c - 1));
-            dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c + 0));
-            dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c + 1));
-            dp[r, c] = dp[r, c] + 1;
-            counter += dp[r, c] - 1;
+            if (grid[r][c] == Fertile)
+            {
+                dp[r, c] = int.MaxValue;
+                dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c - 1));
+                dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c + 0));
+                dp[r, c] = Math.Min(dp[r, c], GetAt(r - 1, c + 1));
+                dp[r, c] = dp[r, c] + 1;
+                counter += dp[r, c] - 1;
+            }
         }
 
         return counter;
