@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+using static System.Security.Cryptography.SHA256;
 using System.Text.RegularExpressions;
 
 public class Solution
@@ -20,9 +20,8 @@ public class Solution
             {
                 var file = match.Groups["file"].Captures[i].Value;
                 var content = match.Groups["content"].Captures[i].Value;
-                var bytes = Encoding.UTF8.GetBytes(content);
-                var hashBytes = SHA256.HashData(bytes);
-                var hash = Convert.ToHexStringLower(hashBytes);
+                var data = Encoding.UTF8.GetBytes(content);
+                var hash = Convert.ToHexStringLower(HashData(data));
 
                 if (!dict.TryGetValue(hash, out var files))
                     dict[hash] = files = new List<string>();
