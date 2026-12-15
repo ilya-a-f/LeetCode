@@ -4,23 +4,23 @@ public class Solution
 
     public int SumOfBlocks(int n)
     {
-        var result = 0L;
+        var result = 0;
 
         for (var i = 0; i < n; i++)
         {
-            var factor = i * (i + 1) / 2 + 1;
-            var product = 1L * factor;
+            var product = 1L;
+            var factor = i * (i + 1) / 2;
 
-            for (var j = 0; j < i; j++)
+            for (var j = 0; j <= i; j++)
             {
-                product *= ++factor;
+                product *= factor += 1;
                 product %= Modulo;
             }
 
-            result += product;
+            result += (int)product;
             result %= Modulo;
         }
 
-        return (int)result;
+        return result;
     }
 }
