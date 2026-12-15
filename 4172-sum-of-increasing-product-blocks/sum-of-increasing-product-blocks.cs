@@ -4,7 +4,7 @@ public class Solution
 
     public int SumOfBlocks(int n)
     {
-        var result = 0L;
+        var sum = 0L;
 
         for (var i = 0; i < n; i++)
         {
@@ -17,10 +17,10 @@ public class Solution
                 product %= Modulo;
             }
 
-            result += product;
-            result %= Modulo;
+            sum += product;
+            sum %= Modulo;
         }
 
-        return (int)result;
+        return (int)sum;
     }
 }
