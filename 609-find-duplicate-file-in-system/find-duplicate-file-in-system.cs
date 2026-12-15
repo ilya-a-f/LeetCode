@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 public class Solution
 {
-    private static readonly Regex DirectoryInfoRegex = new(
+    static readonly Regex DirectoryInfoRegex = new(
         @"^(\S+)(?:\s([^(\s]+)\(([^)]*)\))+$",
         RegexOptions.Compiled);
 
