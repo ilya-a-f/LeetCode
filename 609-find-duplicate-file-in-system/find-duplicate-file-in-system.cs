@@ -1,3 +1,4 @@
+using static System.Convert;
 using static System.Runtime.InteropServices.MemoryMarshal;
 using static System.Security.Cryptography.SHA256;
 using System.Text.RegularExpressions;
@@ -5,7 +6,8 @@ using System.Text.RegularExpressions;
 public class Solution
 {
     private static readonly Regex DirectoryInfoRegex = new(
-        @"^(\S+)(?:\s([^(\s]+)\(([^)]*)\))+$", RegexOptions.Compiled);
+        @"^(\S+)(?:\s([^(\s]+)\(([^)]*)\))+$",
+        RegexOptions.Compiled);
 
     public IList<IList<string>> FindDuplicate(string[] paths)
     {
@@ -30,13 +32,10 @@ public class Solution
             for (var i = 0; i < files.Count; i++)
             {
                 HashData(AsBytes(texts[i].ValueSpan), bufferBytes);
-                Convert.TryToHexStringLower(bufferBytes, bufferChars, out _);
+                TryToHexStringLower(bufferBytes, bufferChars, out _);
 
                 if (!lookup.TryGetValue(bufferChars, out var names))
-                {
-                    var hash = new string(bufferChars);
-                    dict[hash] = names = new List<string>();
-                }
+                    lookup[bufferChars] = names = new List<string>();
 
                 names.Add($"{dir.ValueSpan}/{files[i].ValueSpan}");
             }
