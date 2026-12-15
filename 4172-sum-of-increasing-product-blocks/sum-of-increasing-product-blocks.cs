@@ -13,7 +13,9 @@ public class Solution
 
             for (var j = 0; j <= i; j++)
             {
-                product *= factor += 1;
+                factor += 1;
+                factor %= Modulo;
+                product *= factor;
                 product %= Modulo;
             }
 
