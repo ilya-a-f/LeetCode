@@ -15,23 +15,23 @@ public class Solution
         foreach (var path in paths)
         {
             var match = DirectoryInfoRegex.Match(path);
-            if (match.Success == false) throw new Exception(
+            if (!match.Success) throw new Exception(
                 $"Invalid directory info: '{path}'");
 
             var dir   = match.Groups["dir"];
-            var count = match.Groups["file"].Captures.Count;
+            var files = match.Groups["file"].Captures;
+            var texts = match.Groups["text"].Captures;
 
-            for (var i = 0; i < count; i++)
+            for (var i = 0; i < files.Count; i++)
             {
-                var file = match.Groups["file"].Captures[i];
-                var text = match.Groups["text"].Captures[i];
-                var data = HashData(AsBytes(text.ValueSpan));
-                var hash = Convert.ToHexStringLower(data);
+                Span<byte> buff = stackalloc byte[32];
+                HashData(AsBytes(texts[i].ValueSpan), buff);
+                var hash = Convert.ToHexStringLower(buff);
 
-                if (!dict.TryGetValue(hash, out var files))
-                    dict[hash] = files = new List<string>();
+                if (!dict.TryGetValue(hash, out var names))
+                    dict[hash] = names = new List<string>();
 
-                files.Add($"{dir.ValueSpan}/{file.ValueSpan}");
+                names.Add($"{dir.ValueSpan}/{files[i].ValueSpan}");
             }
         }
 
