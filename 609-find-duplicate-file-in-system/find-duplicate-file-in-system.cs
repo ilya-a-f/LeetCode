@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 public class Solution
 {
-    string pattern = @"(?<dir>\S+)\s(?:(?<file>\S+)\((?<text>\S+)\)\s?)+";
+    string pattern = @"(?<dir>\S+)\s(?:(?<file>\S+)\((?<text>\w+)\)\s?)+";
 
     public IList<IList<string>> FindDuplicate(string[] paths)
     {
