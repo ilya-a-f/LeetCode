@@ -5,11 +5,11 @@ public class Solution
     public int SumOfBlocks(int n)
     {
         var sum = 0L;
+        var factor = 0;
 
         for (var i = 0; i < n; i++)
         {
             var product = 1L;
-            var factor = i * (i + 1) / 2;
 
             for (var j = 0; j <= i; j++)
             {
