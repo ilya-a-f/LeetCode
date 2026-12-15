@@ -15,8 +15,8 @@ public class Solution
         foreach (var path in paths)
         {
             var match = Regex.Match(path, directoryInfoPattern);
-            if (!match.Success)
-                throw new Exception($"Invalid directory info: '{path}'");
+            if (match.Success == false) throw new Exception(
+                $"Invalid directory info: '{path}'");
 
             var dir   = match.Groups["dir"];
             var count = match.Groups["file"].Captures.Count;
