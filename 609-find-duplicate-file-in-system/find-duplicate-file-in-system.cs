@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 public class Solution
 {
-    string pattern = @"(?<dir>\S+)\s(?:(?<file>\S+)\((?<content>\S+)\)\s?)+";
+    string pattern = @"(?<dir>\S+)\s(?:(?<file>\S+)\((?<text>\S+)\)\s?)+";
 
     public IList<IList<string>> FindDuplicate(string[] paths)
     {
@@ -20,9 +20,8 @@ public class Solution
             for (var i = 0; i < count; i++)
             {
                 var file = match.Groups["file"].Captures[i];
-                var content = match.Groups["content"].Captures[i];
-
-                var data = HashData(AsBytes(content.ValueSpan));
+                var text = match.Groups["text"].Captures[i];
+                var data = HashData(AsBytes(text.ValueSpan));
                 var hash = Convert.ToHexStringLower(data);
 
                 if (!dict.TryGetValue(hash, out var files))
