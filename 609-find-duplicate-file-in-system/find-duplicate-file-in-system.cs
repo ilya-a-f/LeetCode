@@ -16,8 +16,8 @@ public class Solution
         var lookup = dict.GetAlternateLookup<ReadOnlySpan<char>>();
 
         // buffers for hashing
-        Span<byte> bufferBytes = stackalloc byte[32];
-        Span<char> bufferChars = stackalloc char[64];
+        Span<byte> bytesBuffer = stackalloc byte[32];
+        Span<char> charsBuffer = stackalloc char[64];
 
         foreach (var path in paths)
         {
@@ -31,11 +31,11 @@ public class Solution
 
             for (var i = 0; i < files.Count; i++)
             {
-                HashData(AsBytes(texts[i].ValueSpan), bufferBytes);
-                TryToHexStringLower(bufferBytes, bufferChars, out _);
+                HashData(AsBytes(texts[i].ValueSpan), bytesBuffer);
+                TryToHexStringLower(bytesBuffer, charsBuffer, out _);
 
-                if (!lookup.TryGetValue(bufferChars, out var names))
-                    lookup[bufferChars] = names = new List<string>();
+                if (!lookup.TryGetValue(charsBuffer, out var names))
+                    lookup[charsBuffer] = names = new List<string>();
 
                 names.Add($"{dir.ValueSpan}/{files[i].ValueSpan}");
             }
