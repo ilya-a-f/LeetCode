@@ -15,6 +15,7 @@ public class Solution
             {
                 factor += 1;
                 factor %= Modulo;
+
                 product *= factor;
                 product %= Modulo;
             }
