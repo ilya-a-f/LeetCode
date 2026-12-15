@@ -11,9 +11,11 @@ public class Solution
     {
         // hash of content -> list of full file names
         var dict = new Dictionary<string, IList<string>>();
+        var lookup = dict.GetAlternateLookup<ReadOnlySpan<char>>();
 
-        // buffer for hashing
-        Span<byte> buffer = stackalloc byte[32];
+        // buffers for hashing
+        Span<byte> bufferBytes = stackalloc byte[32];
+        Span<char> bufferChars = stackalloc char[64];
 
         foreach (var path in paths)
         {
@@ -27,11 +29,14 @@ public class Solution
 
             for (var i = 0; i < files.Count; i++)
             {
-                HashData(AsBytes(texts[i].ValueSpan), buffer);
-                var hash = Convert.ToHexStringLower(buffer);
+                HashData(AsBytes(texts[i].ValueSpan), bufferBytes);
+                Convert.TryToHexStringLower(bufferBytes, bufferChars, out _);
 
-                if (!dict.TryGetValue(hash, out var names))
+                if (!lookup.TryGetValue(bufferChars, out var names))
+                {
+                    var hash = new string(bufferChars);
                     dict[hash] = names = new List<string>();
+                }
 
                 names.Add($"{dir.ValueSpan}/{files[i].ValueSpan}");
             }
