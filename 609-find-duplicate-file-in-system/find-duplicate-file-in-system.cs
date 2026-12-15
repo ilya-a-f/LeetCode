@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 public class Solution
 {
-    string pattern =
+    static readonly string directoryInfoPattern =
         @"^(?<dir>\S+)(?:\s(?<file>[^(\s]+)\((?<text>[^)]*)\))+$";
 
     public IList<IList<string>> FindDuplicate(string[] paths)
@@ -14,7 +14,10 @@ public class Solution
 
         foreach (var path in paths)
         {
-            var match = Regex.Match(path, pattern);
+            var match = Regex.Match(path, directoryInfoPattern);
+            if (!match.Success)
+                throw new Exception($"Invalid directory info: '{path}'");
+
             var dir   = match.Groups["dir"];
             var count = match.Groups["file"].Captures.Count;
 
