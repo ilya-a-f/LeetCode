@@ -4,11 +4,11 @@ public class Solution
     {
         var result = 0;
 
-        foreach (var l in left)
-            result = Math.Max(result, l);
+        foreach (var i in left)
+            result = Math.Max(result, i);
 
-        foreach (var r in right)
-            result = Math.Max(result, n - r);
+        foreach (var j in right)
+            result = Math.Max(result, n - j);
 
         return result;
     }
