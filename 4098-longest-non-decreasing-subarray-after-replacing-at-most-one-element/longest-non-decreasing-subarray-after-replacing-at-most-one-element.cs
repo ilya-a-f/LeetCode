@@ -23,14 +23,14 @@ public class Solution
                 suffix[i] = 1;
         }
 
-        result = prefix.Max();
-
         for (var i = 0; i < n; i++)
         {
+            result = Math.Max(result, prefix[i]);
+
             if (i - 1 >= 0)
                 result = Math.Max(result, prefix[i - 1] + 1);
 
-            if (i + 1 < n)            
+            if (i + 1 < n)
                 result = Math.Max(result, suffix[i + 1] + 1);
 
             var prev = i - 1 >= 0 ? nums[i - 1] : int.MinValue;
