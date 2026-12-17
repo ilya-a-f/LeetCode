@@ -6,19 +6,15 @@ public class Solution
         var dp = new int[n, n];
 
         for (var i = n - 1; i >= 0; i--)
-        for (var j = 0; j <= n - 1; j++)
+        for (var j = i; j <= n - 1; j++)
         {
-            if (i > j)
-            {
-                dp[i, j] = 0;
-            }
-            else if (i == j)
+            if (i == j)
             {
                 dp[i, j] = 1;
             }
             else if (s[i] == s[j])
             {
-                var prev = i + 1 < n && j - 1 >= 0 ? dp[i + 1, j - 1] : 0;
+                var prev = dp[i + 1, j - 1];
                 dp[i, j] = prev + 2;
             }
             else
