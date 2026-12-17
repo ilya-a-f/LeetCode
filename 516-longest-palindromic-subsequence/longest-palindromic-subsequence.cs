@@ -18,9 +18,7 @@ public class Solution
             }
             else
             {
-                var op1 = dp[i + 1, j];
-                var op2 = dp[i, j - 1];
-                dp[i, j] = Math.Max(op1, op2);
+                dp[i, j] = Math.Max(dp[i + 1, j], dp[i, j - 1]);
             }
         }
 
