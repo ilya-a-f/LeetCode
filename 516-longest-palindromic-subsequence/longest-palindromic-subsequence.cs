@@ -2,9 +2,9 @@ public class Solution
 {
     public int LongestPalindromeSubseq(string s)
     {
+        var prev = 0;
         var n = s.Length;
         var dp = new int[n];
-        var prev = 0;
 
         for (var i = n - 1; i >= 0; i--, prev = 0)
         for (var j = i; j <= n - 1; j++)
