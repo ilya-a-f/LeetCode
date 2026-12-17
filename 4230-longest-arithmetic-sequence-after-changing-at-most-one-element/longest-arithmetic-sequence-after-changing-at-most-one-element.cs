@@ -28,9 +28,6 @@ public class Solution
                 suffix[i] = 2;
         }
 
-        //Console.WriteLine(string.Join(",", prefix));
-        //Console.WriteLine(string.Join(",", suffix));
-
         for (var i = 0; i < n; i++)
         {
             result = Math.Max(result, prefix[i]);
