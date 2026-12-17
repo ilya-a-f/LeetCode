@@ -14,13 +14,12 @@ public class Solution
             }
             else if (s[i] == s[j])
             {
-                var prev = dp[i + 1, j - 1];
-                dp[i, j] = prev + 2;
+                dp[i, j] = dp[i + 1, j - 1] + 2;
             }
             else
             {
-                var op1 = i + 1 <  n ? dp[i + 1, j] : 0;
-                var op2 = j - 1 >= 0 ? dp[i, j - 1] : 0;
+                var op1 = dp[i + 1, j];
+                var op2 = dp[i, j - 1];
                 dp[i, j] = Math.Max(op1, op2);
             }
         }
