@@ -5,17 +5,24 @@ public class Solution
         // feature name -> number of responses
         var freq = new Dictionary<string, int>();
         var featureSet = features.ToHashSet();
-        var distinct = new HashSet<string>();
+        var distinctSet = new HashSet<string>();
+        var freqLookup = freq.GetAlternateLookup<ReadOnlySpan<char>>();
+        var featureLookup = featureSet.GetAlternateLookup<ReadOnlySpan<char>>();
+        var distinctLookup = distinctSet.GetAlternateLookup<ReadOnlySpan<char>>();
 
         foreach (var response in responses)
         {
-            distinct.Clear();
+            distinctSet.Clear();
 
-            foreach (var word in response.Split())
+            foreach (var range in response.AsSpan().Split(' '))
             {
-                if (featureSet.Contains(word) &&
-                    distinct.Add(word))
-                    freq[word] = freq.GetValueOrDefault(word) + 1;
+                var wordSpan = response.AsSpan(range);
+                if (featureLookup.Contains(wordSpan) &&
+                    distinctLookup.Add(wordSpan))
+                {
+                    freqLookup.TryGetValue(wordSpan, out var count);
+                    freqLookup[wordSpan] = count + 1;
+                }
             }
         }
 
