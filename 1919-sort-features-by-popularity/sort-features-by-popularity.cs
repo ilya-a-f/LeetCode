@@ -3,8 +3,7 @@ public class Solution
     public string[] SortFeatures(string[] features, string[] responses)
     {
         // feature name -> number of responses
-        var freq = new Dictionary<string, int>();
-        var featureSet = features.ToHashSet();
+        var freq = features.ToDictionary(f => f, f => 0);
         var distinct = new HashSet<string>();
 
         foreach (var response in responses)
@@ -13,8 +12,9 @@ public class Solution
 
             foreach (var word in response.Split())
             {
-                if (featureSet.Contains(word) && distinct.Add(word))
-                    freq[word] = freq.GetValueOrDefault(word) + 1;
+                if (freq.TryGetValue(word, out var f) &&
+                    distinct.Add(word))
+                    freq[word] = ++f;
             }
         }
 
