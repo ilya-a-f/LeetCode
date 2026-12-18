@@ -1,20 +1,24 @@
 public class SeatManager
 {
-    PriorityQueue<int, int> seats = new();
     int nextSeat = 1;
+    SortedSet<int> seats = new();
 
     public SeatManager(int n) { }
 
     public int Reserve()
     {
         if (seats.Count > 0)
-            return seats.Dequeue();
-        else
-            return nextSeat++;
+        {
+            var min = seats.Min;
+            seats.Remove(min);
+            return min;
+        }
+
+        return nextSeat++;
     }
 
     public void Unreserve(int seatNumber)
     {
-        seats.Enqueue(seatNumber, seatNumber);
+        seats.Add(seatNumber);
     }
 }
