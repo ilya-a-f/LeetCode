@@ -1,20 +1,18 @@
 public class SeatManager
 {
     int lastSeat;
-    SortedSet<int> freeSeats = new();
+    SortedSet<int> freeSeats;
 
-    public SeatManager(int n) { }
+    public SeatManager(int n) => freeSeats = new();
 
     public int Reserve()
     {
-        if (freeSeats.Count > 0)
-        {
-            var min = freeSeats.Min;
-            freeSeats.Remove(min);
-            return min;
-        }
+        if (freeSeats.Count == 0)
+            return lastSeat += 1;
 
-        return lastSeat += 1;
+        var min = freeSeats.Min;
+        freeSeats.Remove(min);
+        return min;
     }
 
     public void Unreserve(int seatNumber)
