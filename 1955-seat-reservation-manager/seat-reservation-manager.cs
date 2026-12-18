@@ -1,21 +1,15 @@
 public class SeatManager
 {
     int lastSeat;
-    BitArray isFreeSeat;
-    SortedSet<int> freeSeats;
+    SortedSet<int> freeSeats = new();
 
-    public SeatManager(int n)
-    {
-        isFreeSeat = new(n + 1);
-        freeSeats = new();
-    }
+    public SeatManager(int n) { }
 
     public int Reserve()
     {
         if (freeSeats.Count > 0)
         {
             var min = freeSeats.Min;
-            isFreeSeat[min] = false;
             freeSeats.Remove(min);
             return min;
         }
@@ -25,14 +19,9 @@ public class SeatManager
 
     public void Unreserve(int seatNumber)
     {
-        isFreeSeat[seatNumber] = true;
         freeSeats.Add(seatNumber);
 
-        while (lastSeat > 0 && isFreeSeat[lastSeat])
-        {
-            isFreeSeat[lastSeat] = false;
-            freeSeats.Remove(lastSeat);
+        while (freeSeats.Remove(lastSeat))
             lastSeat -= 1;
-        }
     }
 }
