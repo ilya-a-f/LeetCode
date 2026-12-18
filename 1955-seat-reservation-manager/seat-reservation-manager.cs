@@ -1,16 +1,16 @@
 public class SeatManager
 {
     PriorityQueue<int, int> seats = new();
+    int nextSeat = 1;
 
-    public SeatManager(int n)
-    {
-        var range = Enumerable.Range(1, n);
-        seats.EnqueueRange(range.Select(r => (r, r)));
-    }
+    public SeatManager(int n) { }
 
     public int Reserve()
     {
-        return seats.Dequeue();
+        if (seats.Count > 0)
+            return seats.Dequeue();
+        else
+            return nextSeat++;
     }
 
     public void Unreserve(int seatNumber)
