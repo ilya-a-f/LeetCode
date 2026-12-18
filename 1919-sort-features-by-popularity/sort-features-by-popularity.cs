@@ -1,3 +1,5 @@
+using static System.Runtime.InteropServices.CollectionsMarshal;
+
 public class Solution
 {
     public string[] SortFeatures(string[] features, string[] responses)
@@ -12,8 +14,11 @@ public class Solution
 
             foreach (var word in response.Split())
             {
-                if (freq.TryGetValue(word, out var f) && distinct.Add(word))
-                    freq[word] = f + 1;
+                ref var f = ref GetValueRefOrAddDefault(
+                    freq, word, out var exists);
+
+                if (exists && distinct.Add(word))
+                    f += 1;
             }
         }
 
