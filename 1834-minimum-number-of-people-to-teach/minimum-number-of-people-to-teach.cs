@@ -2,11 +2,10 @@ public class Solution
 {
     public int MinimumTeachings(int n, int[][] languages, int[][] friendships)
     {
-        var m = languages.Length;
         var result = int.MaxValue;
-        var langsAll = Enumerable.Range(1, n);
+        var peopleToTeach = new HashSet<int>();
         var langsKnown = Array.ConvertAll(languages, Enumerable.ToHashSet);
-        var langsNeed  = Array.ConvertAll(new int[n], _ => new HashSet<int>());
+        var langsNeed = Array.ConvertAll(new int[n], _ => new HashSet<int>());
 
         foreach (var friendship in friendships)
         {
@@ -16,15 +15,18 @@ public class Solution
             if (langsKnown[u].Intersect(langsKnown[v]).Any())
                 continue;
 
-            foreach (var lang in langsAll.Except(langsKnown[u]))
+            peopleToTeach.Add(u);
+            peopleToTeach.Add(v);
+
+            foreach (var lang in langsKnown[u])
                 langsNeed[lang - 1].Add(u);
 
-            foreach (var lang in langsAll.Except(langsKnown[v]))
+            foreach (var lang in langsKnown[v])
                 langsNeed[lang - 1].Add(v);
         }
 
         for (var i = 0; i < n; i++)
-            result = Math.Min(result, langsNeed[i].Count);
+            result = Math.Min(result, peopleToTeach.Count - langsNeed[i].Count);
 
         return result;
     }
