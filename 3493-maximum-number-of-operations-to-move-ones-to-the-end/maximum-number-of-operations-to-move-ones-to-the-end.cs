@@ -2,19 +2,23 @@ public class Solution
 {
     public int MaxOperations(string s)
     {
-        var result = 0;
-        var sum = 0;
+        var ones = 0;
         var zero = false;
+        var result = 0;
 
         for (var i = 0; i < s.Length; i++)
         {
             if (s[i] == '1')
-                sum += 1;
-            
-            if (s[i] == '0' && !zero)
-                result += sum;
+            {
+                ones += 1;
+                zero = false;
+            }
 
-            zero = s[i] == '0';
+            if (s[i] == '0' && !zero)
+            {
+                result += ones;
+                zero = true;
+            }
         }
 
         return result;
