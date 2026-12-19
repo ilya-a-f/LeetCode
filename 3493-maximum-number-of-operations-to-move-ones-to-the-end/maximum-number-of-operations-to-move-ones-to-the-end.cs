@@ -8,16 +8,17 @@ public class Solution
 
         for (var i = 0; i < s.Length; i++)
         {
-            if (s[i] == '1')
+            switch (s[i])
             {
-                ones += 1;
-                zero = false;
-            }
+                case '1':
+                    ones += 1;
+                    zero = false;
+                    break;
 
-            if (s[i] == '0' && !zero)
-            {
-                result += ones;
-                zero = true;
+                case '0' when !zero:
+                    result += ones;
+                    zero = true;
+                    break;
             }
         }
 
