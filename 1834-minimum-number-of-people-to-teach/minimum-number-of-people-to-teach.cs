@@ -2,42 +2,36 @@ public class Solution
 {
     public int MinimumTeachings(int n, int[][] languages, int[][] friendships)
     {
-        var result = int.MaxValue;
         var peopleToTeach = new HashSet<int>();
 
         foreach (var language in languages)
             Array.Sort(language);
 
-        var langsNeed = Array.ConvertAll(new int[n], _ => new HashSet<int>());
-
         foreach (var friendship in friendships)
         {
-            var u = friendship[0] - 1;
-            var v = friendship[1] - 1;
+            var u = friendship[0];
+            var v = friendship[1];
 
-            if (BothKnowCommonLanguage(u, v))
-                continue;
-
-            peopleToTeach.Add(u);
-            peopleToTeach.Add(v);
-
-            foreach (var lang in languages[u])
-                langsNeed[lang - 1].Add(u);
-
-            foreach (var lang in languages[v])
-                langsNeed[lang - 1].Add(v);
+            if (!BothKnowCommonLanguage(u, v))
+            {
+                peopleToTeach.Add(u);
+                peopleToTeach.Add(v);
+            }
         }
 
-        for (var i = 0; i < n; i++)
-            result = Math.Min(result, peopleToTeach.Count - langsNeed[i].Count);
+        var knownLanguages = new int[n];
 
-        return result;
+        foreach (var person in peopleToTeach)
+        foreach (var lang in languages[person - 1])
+            knownLanguages[lang - 1] += 1;
+
+        return peopleToTeach.Count - knownLanguages.Max();
 
         bool BothKnowCommonLanguage(int u, int v)
         {
-            var arr1 = languages[u];
-            var arr2 = languages[v];
             var (i1, i2) = (0, 0);
+            var arr1 = languages[u - 1];
+            var arr2 = languages[v - 1];
 
             while (i1 < arr1.Length && i2 < arr2.Length)
             {
