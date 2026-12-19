@@ -39,13 +39,15 @@ public readonly record struct Bitmask512(Int128 W0, Int128 W1, Int128 W2, Int128
 
         foreach (var value in values)
         {
-            var bit = Int128.One << (value & 127);
-            switch (value >> 7)
+            var (div, rem) = int.DivRem(value, 128);
+
+            switch (div)
             {
-                case 0: w0 |= bit; break;
-                case 1: w1 |= bit; break;
-                case 2: w2 |= bit; break;
-                default: w3 |= bit; break;
+                case 0: w0 |= Int128.One << rem; break;
+                case 1: w1 |= Int128.One << rem; break;
+                case 2: w2 |= Int128.One << rem; break;
+                case 3: w3 |= Int128.One << rem; break;
+                default: throw new ArgumentOutOfRangeException($"{value}");
             }
         }
 
@@ -53,7 +55,9 @@ public readonly record struct Bitmask512(Int128 W0, Int128 W1, Int128 W2, Int128
     }
 
     public static Bitmask512 operator & (Bitmask512 left, Bitmask512 right) =>
-        new Bitmask512(left.W0 & right.W0, left.W1 & right.W1, left.W2 & right.W2, left.W3 & right.W3);
+        new Bitmask512(
+            left.W0 & right.W0, left.W1 & right.W1,
+            left.W2 & right.W2, left.W3 & right.W3);
 
     public int PopCount() =>
         (int)Int128.PopCount(W0) + (int)Int128.PopCount(W1) +
