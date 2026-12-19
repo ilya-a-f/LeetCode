@@ -4,16 +4,16 @@ public class Solution
     {
         var knownLanguages = new int[n];
         var peopleToTeach = new HashSet<int>();
-
-        foreach (var language in languages)
-            Array.Sort(language);
+        var bitmasks = Array.ConvertAll(languages, Bitmask512.Create);
 
         foreach (var friendship in friendships)
         {
             var u = friendship[0];
             var v = friendship[1];
+            var maskU = bitmasks[u - 1];
+            var maskV = bitmasks[v - 1];
 
-            if (!BothKnowCommonLanguage(u, v))
+            if ((maskU & maskV).PopCount() == 0)
             {
                 peopleToTeach.Add(u);
                 peopleToTeach.Add(v);
@@ -25,25 +25,37 @@ public class Solution
             knownLanguages[lang - 1] += 1;
 
         return peopleToTeach.Count - knownLanguages.Max();
-
-        bool BothKnowCommonLanguage(int u, int v)
-        {
-            var (i1, i2) = (0, 0);
-            var arr1 = languages[u - 1];
-            var arr2 = languages[v - 1];
-
-            while (i1 < arr1.Length && i2 < arr2.Length)
-            {
-                if (arr1[i1] == arr2[i2])
-                    return true;
-
-                if (arr1[i1] < arr2[i2])
-                    i1 += 1;
-                else
-                    i2 += 1;
-            }
-
-            return false;
-        }
     }
+}
+
+public readonly record struct Bitmask512(Int128 W0, Int128 W1, Int128 W2, Int128 W3)
+{
+    public static Bitmask512 Create(int[] values)
+    {
+        var w0 = Int128.Zero;
+        var w1 = Int128.Zero;
+        var w2 = Int128.Zero;
+        var w3 = Int128.Zero;
+
+        foreach (var value in values)
+        {
+            var bit = Int128.One << (value & 127);
+            switch (value >> 7)
+            {
+                case 0: w0 |= bit; break;
+                case 1: w1 |= bit; break;
+                case 2: w2 |= bit; break;
+                default: w3 |= bit; break;
+            }
+        }
+
+        return new Bitmask512(w0, w1, w2, w3);
+    }
+
+    public static Bitmask512 operator & (Bitmask512 left, Bitmask512 right) =>
+        new Bitmask512(left.W0 & right.W0, left.W1 & right.W1, left.W2 & right.W2, left.W3 & right.W3);
+
+    public int PopCount() =>
+        (int)Int128.PopCount(W0) + (int)Int128.PopCount(W1) +
+        (int)Int128.PopCount(W2) + (int)Int128.PopCount(W3);
 }
