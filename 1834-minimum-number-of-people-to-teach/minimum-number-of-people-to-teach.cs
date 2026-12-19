@@ -2,6 +2,7 @@ public class Solution
 {
     public int MinimumTeachings(int n, int[][] languages, int[][] friendships)
     {
+        var knownLanguages = new int[n];
         var peopleToTeach = new HashSet<int>();
 
         foreach (var language in languages)
@@ -18,8 +19,6 @@ public class Solution
                 peopleToTeach.Add(v);
             }
         }
-
-        var knownLanguages = new int[n];
 
         foreach (var person in peopleToTeach)
         foreach (var lang in languages[person - 1])
