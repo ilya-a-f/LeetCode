@@ -1,9 +1,10 @@
 public class SeatManager
 {
+    int n;
     int lastSeat;
-    SortedSet<int> freeSeats;
+    SortedSet<int> freeSeats = new();
 
-    public SeatManager(int n) => freeSeats = new();
+    public SeatManager(int n) => this.n = n;
 
     public int Reserve()
     {
