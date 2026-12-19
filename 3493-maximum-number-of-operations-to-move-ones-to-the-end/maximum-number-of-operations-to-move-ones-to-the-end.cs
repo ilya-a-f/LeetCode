@@ -3,7 +3,7 @@ public class Solution
     public int MaxOperations(string s)
     {
         var ones = 0;
-        var zero = false;
+        var added = false;
         var result = 0;
 
         for (var i = 0; i < s.Length; i++)
@@ -12,12 +12,12 @@ public class Solution
             {
                 case '1':
                     ones += 1;
-                    zero = false;
+                    added = false;
                     break;
 
-                case '0' when !zero:
+                case '0' when !added:
                     result += ones;
-                    zero = true;
+                    added = true;
                     break;
             }
         }
