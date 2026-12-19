@@ -4,11 +4,12 @@ public class Solution
     {
         var result = 0;
 
-        for (; n > 0; n /= 2)
+        for (; n > 0; n >>= 1)
         {
-            var (div, rem) = int.DivRem(n, 2);
-            result += rem;
+            var div = n >> 1;
+            var rem = n & 1;
             n += rem & div;
+            result += rem;
         }
 
         return result;
