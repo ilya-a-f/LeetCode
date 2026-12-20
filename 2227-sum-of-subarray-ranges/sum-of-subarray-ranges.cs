@@ -11,8 +11,8 @@ public class Solution
 
             for (var j = i; j < nums.Length; j++)
             {
-                min = Math.Min(min, nums[j]);
-                max = Math.Max(max, nums[j]);
+                min = Math.Min(nums[j], min);
+                max = Math.Max(nums[j], max);
                 result += max - min;
             }
         }
