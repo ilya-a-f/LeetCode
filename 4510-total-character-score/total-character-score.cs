@@ -6,12 +6,8 @@ public class Solution
         var dict = chars.Zip(limits).ToDictionary();
         var freq = word.CountBy(c => c).ToDictionary();
 
-        for (var c = 'a'; c <= 'z'; c++)
-        {
-            var f1 = dict.GetValueOrDefault(c);
-            var f2 = freq.GetValueOrDefault(c);
-            score += Math.Min(f1, f2);
-        }
+        foreach (var (c, count) in freq)
+            score += Math.Min(count, dict.GetValueOrDefault(c));
 
         return score;
     }
