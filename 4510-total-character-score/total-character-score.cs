@@ -5,10 +5,6 @@ public class Solution
         var score = 0;
         var dict = chars.Zip(limits).ToDictionary();
         var freq = word.CountBy(c => c).ToDictionary();
-
-        foreach (var (c, count) in freq)
-            score += Math.Min(count, dict.GetValueOrDefault(c));
-
-        return score;
+        return dict.Sum(kv => Math.Min(kv.Value, freq.GetValueOrDefault(kv.Key)));
     }
 }
