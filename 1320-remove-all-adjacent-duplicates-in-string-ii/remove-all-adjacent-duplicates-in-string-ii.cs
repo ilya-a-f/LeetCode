@@ -11,12 +11,12 @@ public class Solution
                 stack.Push(0);
 
             result.Append(s[i]);
-            var count = stack.Pop() + 1;
+            var runLength = stack.Pop() + 1;
 
-            if (count == k)
+            if (runLength == k)
                 result.Length -= k;
             else
-                stack.Push(count);
+                stack.Push(runLength);
         }
 
         return result.ToString();
