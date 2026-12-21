@@ -2,7 +2,8 @@ public class Solution
 {
     public IList<IList<int>> RemoveInterval(int[][] intervals, int[] toBeRemoved)
     {
-        var result = new List<IList<int>>();
+        var n = intervals.Length;
+        var result = new List<IList<int>>(n + 1);
 
         foreach (var interval in intervals)
         {
