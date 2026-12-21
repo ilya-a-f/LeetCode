@@ -2,21 +2,23 @@ public class Solution
 {
     public string RemoveDuplicates(string s, int k)
     {
-        var stack = new Stack<int>();
+        var length = new List<int>();
         var result = new StringBuilder();
 
         for (var i = 0; i < s.Length; i++)
         {
             if (result.Length == 0 || result[^1] != s[i])
-                stack.Push(0);
+                length.Add(1);
+            else
+                length[^1] += 1;
 
             result.Append(s[i]);
-            var count = stack.Pop() + 1;
 
-            if (count == k)
+            if (length[^1] == k)
+            {
+                length.RemoveAt(length.Count - 1);
                 result.Length -= k;
-            else
-                stack.Push(count);
+            }
         }
 
         return result.ToString();
