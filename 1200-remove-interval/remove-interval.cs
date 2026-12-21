@@ -19,7 +19,7 @@ public class Solution
         void TryAdd(int beg, int end)
         {
             if (beg < end)
-                result.Add([beg, end]);
+                result.Add(new[] { beg, end });
         }
     }
 }
