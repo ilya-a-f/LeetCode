@@ -2,8 +2,7 @@ public class Solution
 {
     public int MinCost(string colors, int[] neededTime)
     {
-        int result = 0;
-        int maxTime = 0, sumTime = 0;
+        int result = 0, maxTime = 0, sumTime = 0;
 
         for (int i = 0; i <= colors.Length; i++)
         {
@@ -22,6 +21,7 @@ public class Solution
 
         return result;
 
-        char Color(int i) => i >= 0 && i < colors.Length ? colors[i] : '\0';
+        char Color(int i) =>
+            i >= 0 && i < colors.Length ? colors[i] : '\0';
     }
 }
