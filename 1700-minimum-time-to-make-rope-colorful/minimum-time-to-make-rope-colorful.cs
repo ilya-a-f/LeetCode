@@ -6,7 +6,7 @@ public class Solution
 
         for (var i = 0; i <= colors.Length; i++)
         {
-            if (Color(i) != Color(i - 1))
+            if (ColorOf(i) != ColorOf(i - 1))
             {
                 result += sumTime - maxTime;
                 maxTime = sumTime = 0;
@@ -21,7 +21,7 @@ public class Solution
 
         return result;
 
-        char Color(int i) =>
+        char ColorOf(int i) =>
             i >= 0 && i < colors.Length ? colors[i] : '\0';
     }
 }
