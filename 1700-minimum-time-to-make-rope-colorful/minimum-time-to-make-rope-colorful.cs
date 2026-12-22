@@ -9,8 +9,8 @@ public class Solution
         {
             if (Color(i) != Color(i - 1))
             {
-                result += count > 1 ? (sumTime - maxTime) : 0;
-                maxTime = sumTime= count = 0;
+                result += sumTime - maxTime;
+                maxTime = sumTime = count = 0;
             }
 
             if (i < colors.Length)
