@@ -7,9 +7,11 @@ public class Solution
         var sumTime = 0;
         var maxTime = 0;
 
-        for (int i = 0; i < colors.Length; i++)
+        for (int i = 0; i <= colors.Length; i++)
         {
-            if (i == 0 || colors[i - 1] != colors[i])
+            if (i == 0 ||
+                i == colors.Length ||
+                colors[i - 1] != colors[i])
             {
                 if (count > 1)
                     result += sumTime - maxTime;
@@ -18,13 +20,13 @@ public class Solution
                 count = 0;
             }
 
-            count += 1;
-            sumTime += neededTime[i];
-            maxTime = Math.Max(maxTime, neededTime[i]);
+            if (i < colors.Length)
+            {
+                count += 1;
+                sumTime += neededTime[i];
+                maxTime = Math.Max(maxTime, neededTime[i]);
+            }
         }
-
-        if (count > 1)
-            result += sumTime - maxTime;
 
         return result;
     }
