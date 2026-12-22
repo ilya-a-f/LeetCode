@@ -2,19 +2,15 @@ public class Solution
 {
     public int MinCost(string colors, int[] neededTime)
     {
-        var count = 0;
-        var result = 0;
-        var sumTime = 0;
-        var maxTime = 0;
+        int result = 0;
+        int maxTime = 0, sumTime = 0, count = 0;
 
         for (int i = 0; i <= colors.Length; i++)
         {
-            if (i == 0 || i == colors.Length ||
-                colors[i - 1] != colors[i])
+            if (Color(i) != Color(i - 1))
             {
-                result += count > 1 ? sumTime - maxTime : 0;
-                sumTime = maxTime = 0;
-                count = 0;
+                result += count > 1 ? (sumTime - maxTime) : 0;
+                maxTime = sumTime= count = 0;
             }
 
             if (i < colors.Length)
@@ -26,5 +22,7 @@ public class Solution
         }
 
         return result;
+
+        char Color(int i) => i >= 0 && i < colors.Length ? colors[i] : '\0';
     }
 }
