@@ -3,21 +3,20 @@ public class Solution
     public int MinCost(string colors, int[] neededTime)
     {
         int result = 0;
-        int maxTime = 0, sumTime = 0, count = 0;
+        int maxTime = 0, sumTime = 0;
 
         for (int i = 0; i <= colors.Length; i++)
         {
             if (Color(i) != Color(i - 1))
             {
                 result += sumTime - maxTime;
-                maxTime = sumTime = count = 0;
+                maxTime = sumTime = 0;
             }
 
             if (i < colors.Length)
             {
                 maxTime = Math.Max(maxTime, neededTime[i]);
                 sumTime += neededTime[i];
-                count += 1;
             }
         }
 
