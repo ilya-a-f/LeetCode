@@ -4,7 +4,7 @@ public class Solution
     {
         int result = 0, maxTime = 0, sumTime = 0;
 
-        for (int i = 0; i <= colors.Length; i++)
+        for (var i = 0; i <= colors.Length; i++)
         {
             if (Color(i) != Color(i - 1))
             {
