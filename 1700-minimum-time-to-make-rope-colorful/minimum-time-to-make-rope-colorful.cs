@@ -9,22 +9,19 @@ public class Solution
 
         for (int i = 0; i <= colors.Length; i++)
         {
-            if (i == 0 ||
-                i == colors.Length ||
+            if (i == 0 || i == colors.Length ||
                 colors[i - 1] != colors[i])
             {
-                if (count > 1)
-                    result += sumTime - maxTime;
-
+                result += count > 1 ? sumTime - maxTime : 0;
                 sumTime = maxTime = 0;
                 count = 0;
             }
 
             if (i < colors.Length)
             {
-                count += 1;
-                sumTime += neededTime[i];
                 maxTime = Math.Max(maxTime, neededTime[i]);
+                sumTime += neededTime[i];
+                count += 1;
             }
         }
 
