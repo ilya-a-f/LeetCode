@@ -4,8 +4,7 @@ public class Solution
     {
         var n = nums.Length;
         var dp = new int[n + 1];
-        Array.Fill(dp, int.MaxValue);
-        dp[0] = 0;
+        dp.AsSpan(1..).Fill(int.MaxValue);
 
         for (var i = 1; i <= n; i++)
         for (var j = 1; j <= i; j++)
@@ -18,7 +17,7 @@ public class Solution
         return dp[n] == int.MaxValue ? -1 : dp[n];
     }
 
-    int GCD(int a, int b)
+    static int GCD(int a, int b)
     {
         while (b != 0)
             (a, b) = (b, a % b);
