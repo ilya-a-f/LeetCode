@@ -2,24 +2,22 @@ public class Solution
 {
     public int ValidSubarraySplit(int[] nums)
     {
-        var dp = new int[nums.Length];
+        var n = nums.Length;
+        var dp = new int[n];
         Array.Fill(dp, int.MaxValue);
 
-        for (var index = 0; index < nums.Length; index++)
+        for (var i = 0; i < n; i++)
+        for (var j = 0; j <= i; j++)
         {
-            for (var i = 0; i <= index; i++)
+            if (GCD(nums[j], nums[i]) > 1)
             {
-                if (GCD(nums[i], nums[index]) > 1)
-                {
-                    var split = i - 1 >= 0 ? dp[i - 1] : 0;
-                    if (split != int.MaxValue)
-                        dp[index] = Math.Min(dp[index], split + 1);
-                }
+                var split = j - 1 >= 0 ? dp[j - 1] : 0;
+                if (split != int.MaxValue)
+                    dp[i] = Math.Min(dp[i], split + 1);
             }
         }
 
-        var ans = dp[^1];
-        return ans == int.MaxValue ? -1 : ans;
+        return dp[^1] == int.MaxValue ? -1 : dp[^1];
     }
 
     int GCD(int a, int b)
