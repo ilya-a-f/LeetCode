@@ -7,9 +7,11 @@ public class Solution
 
         foreach (var (num, count) in freq)
         {
-            if (count == 1
-                && !freq.ContainsKey(num + 1)
-                && !freq.ContainsKey(num - 1))
+            if (count != 1)
+                continue;
+
+            if (!freq.ContainsKey(num + 1) &&
+                !freq.ContainsKey(num - 1))
                 result.Add(num);
         }
 
