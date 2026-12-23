@@ -4,29 +4,22 @@ public class Solution
     {
         var dp = new int[nums.Length];
         Array.Fill(dp, int.MaxValue);
-        var ans = Split(nums.Length - 1);
-        return ans == int.MaxValue ? -1 : ans;
 
-        int Split(int index)
+        for (var index = 0; index < nums.Length; index++)
         {
-            if (index < 0)
-                return 0;
-            
-            if (dp[index] != int.MaxValue)
-                return dp[index];
-
             for (var i = 0; i <= index; i++)
             {
                 if (GCD(nums[i], nums[index]) > 1)
                 {
-                    var split = Split(i - 1);
+                    var split = i - 1 >= 0 ? dp[i - 1] : 0;
                     if (split != int.MaxValue)
                         dp[index] = Math.Min(dp[index], split + 1);
                 }
             }
-
-            return dp[index];
         }
+
+        var ans = dp[^1];
+        return ans == int.MaxValue ? -1 : ans;
     }
 
     int GCD(int a, int b)
