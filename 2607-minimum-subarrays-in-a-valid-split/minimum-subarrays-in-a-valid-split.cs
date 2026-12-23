@@ -3,23 +3,19 @@ public class Solution
     public int ValidSubarraySplit(int[] nums)
     {
         var n = nums.Length;
-        var dp = new int[n];
+        var dp = new int[n + 1];
         Array.Fill(dp, int.MaxValue);
+        dp[0] = 0;
 
-        for (var i = 0; i < n; i++)
-        for (var j = 0; j <= i; j++)
+        for (var i = 1; i <= n; i++)
+        for (var j = 1; j <= i; j++)
         {
-            if (GCD(nums[j], nums[i]) > 1)
-            {
-                var split = dp.ElementAtOrDefault(j - 1);
-                if (split == int.MaxValue)
-                    continue;
-
-                dp[i] = Math.Min(dp[i], split + 1);
-            }
+            if (dp[j - 1] != int.MaxValue &&
+                GCD(nums[j - 1], nums[i - 1]) > 1)
+                dp[i] = Math.Min(dp[i], dp[j - 1] + 1);
         }
 
-        return dp[^1] == int.MaxValue ? -1 : dp[^1];
+        return dp[n] == int.MaxValue ? -1 : dp[n];
     }
 
     int GCD(int a, int b)
