@@ -12,8 +12,10 @@ public class Solution
             if (GCD(nums[j], nums[i]) > 1)
             {
                 var split = dp.ElementAtOrDefault(j - 1);
-                if (split != int.MaxValue)
-                    dp[i] = Math.Min(dp[i], split + 1);
+                if (split == int.MaxValue)
+                    continue;
+
+                dp[i] = Math.Min(dp[i], split + 1);
             }
         }
 
