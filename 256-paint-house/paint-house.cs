@@ -4,20 +4,27 @@ public class Solution
     {
         var n = costs.Length;
         var c = costs[0].Length;
-        var dp = new int[n + 1][];
-        dp[0] = [0, 0, 0];
-
-        for (var i = 1; i <= n; i++)
-            dp[i] = [int.MaxValue, int.MaxValue, int.MaxValue];
+        var result = int.MaxValue;
+        Span<int> prev = stackalloc int[c];
+        Span<int> next = stackalloc int[c];
 
         for (var i = 0; i < n; i++)
-        for (var j = 0; j < c; j++)
-        for (var k = 0; k < c; k++)
         {
-            if (j != k)
-                dp[i + 1][j] = Math.Min(dp[i + 1][j], dp[i][k] + costs[i][j]);
+            next.CopyTo(prev);
+            result = int.MaxValue;
+            next.Fill(int.MaxValue);
+
+            for (var j = 0; j < c; j++)
+            for (var k = 0; k < c; k++)
+            {
+                if (j != k)
+                {
+                    next[j] = Math.Min(next[j], prev[k] + costs[i][j]);
+                    result = Math.Min(result, next[j]);
+                }
+            }
         }
 
-        return dp[n].Min();
+        return result;
     }
 }
