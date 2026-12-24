@@ -3,10 +3,10 @@ public class Solution
     public int MinCost(int[][] costs)
     {
         var n = costs.Length;
-        var c = costs[0].Length;
+        var nc = costs[0].Length;
         var result = int.MaxValue;
-        Span<int> prev = stackalloc int[c];
-        Span<int> curr = stackalloc int[c];
+        Span<int> prev = stackalloc int[nc];
+        Span<int> curr = stackalloc int[nc];
 
         for (var i = 0; i < n; i++)
         {
@@ -14,14 +14,14 @@ public class Solution
             result = int.MaxValue;
             curr.Fill(int.MaxValue);
 
-            for (var j = 0; j < c; j++)
-            for (var k = 0; k < c; k++)
+            for (var c = 0; c < nc; c++)
+            for (var p = 0; p < nc; p++)
             {
-                if (j != k)
+                if (c != p)
                 {
-                    var cost = prev[k] + costs[i][j];
-                    curr[j] = Math.Min(curr[j], cost);
-                    result = Math.Min(result, curr[j]);
+                    var cost = prev[p] + costs[i][c];
+                    curr[c] = Math.Min(curr[c], cost);
+                    result = Math.Min(result, curr[c]);
                 }
             }
         }
