@@ -3,36 +3,36 @@ public class Solution
     public long ValidSubarrays(int[] nums, int k)
     {
         var result = 0L;
-        var n = nums.Length;
 
-        foreach (var (prev, curr, next) in Peaks(nums))
+        foreach (var (prev, curr, next) in PeakIndices(nums))
         {
-            var l = Math.Max(prev + 1, curr - k);
-            var r = Math.Min(next - 1, curr + k);
-            result += 1L * (curr - l + 1) * (r - curr + 1);
+            long l = Math.Max(prev, curr - k - 1);
+            long r = Math.Min(next, curr + k + 1);
+            result += (curr - l) * (r - curr);
         }
 
         return result;
+    }
 
-        IEnumerable<(int Prev, int Curr, int Next)> Peaks(int[] nums)
+    IEnumerable<(int Prev, int Curr, int Next)> PeakIndices(int[] nums)
+    {
+        var prev = -1;
+        var curr = -1;
+        var n = nums.Length;
+
+        for (var i = 1; i + 1 < n; i++)
         {
-            var prev = -1;
-            var curr = -1;
-
-            for (var i = 1; i + 1 < n; i++)
-            {
-                if (nums[i] <= nums[i - 1] ||
-                    nums[i] <= nums[i + 1])
-                    continue;
-
-                if (curr != -1)
-                    yield return (prev, curr, i);
-
-                (prev, curr) = (curr, i);
-            }
+            if (nums[i] <= nums[i - 1] ||
+                nums[i] <= nums[i + 1])
+                continue;
 
             if (curr != -1)
-                yield return (prev, curr, nums.Length);
+                yield return (prev, curr, i);
+
+            (prev, curr) = (curr, i);
         }
+
+        if (curr != -1)
+            yield return (prev, curr, n);
     }
 }
