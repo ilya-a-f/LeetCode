@@ -3,29 +3,25 @@ public class Solution
     public int MinCost(int[][] costs)
     {
         var n = costs.Length;
-        var dp = new int[n][];
+        var c = costs[0].Length;
+        var dp = new int[n + 1][];
+        dp[0] = [0, 0, 0];
 
-        for (var i = 0; i < n; i++)
+        for (var i = 1; i <= n; i++)
             dp[i] = [int.MaxValue, int.MaxValue, int.MaxValue];
 
-        var op0 = Search(0, 0);
-        var op1 = Search(0, 1);
-        var op2 = Search(0, 2);
-        return Math.Min(op0, Math.Min(op1, op2));
-
-        int Search(int index, int color)
+        for (var i = 0; i < n; i++)
         {
-            if (index == n)
-                return 0;
-
-            if (dp[index][color] != int.MaxValue)
-                return dp[index][color];
-
-            var cost = costs[index][color];
-            var op0 = color != 0 ? Search(index + 1, 0) : int.MaxValue;
-            var op1 = color != 1 ? Search(index + 1, 1) : int.MaxValue;
-            var op2 = color != 2 ? Search(index + 1, 2) : int.MaxValue;
-            return dp[index][color] = Math.Min(op0, Math.Min(op1, op2)) + cost;
+            for (var j = 0; j < c; j++)
+            {
+                var cost = costs[i][j];
+                var op0 = j != 0 ? dp[i][0] : int.MaxValue;
+                var op1 = j != 1 ? dp[i][1] : int.MaxValue;
+                var op2 = j != 2 ? dp[i][2] : int.MaxValue;
+                dp[i + 1][j] = Math.Min(op0, Math.Min(op1, op2)) + cost;
+            }
         }
+
+        return dp[n].Min();
     }
 }
