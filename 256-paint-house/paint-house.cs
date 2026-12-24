@@ -11,15 +11,11 @@ public class Solution
             dp[i] = [int.MaxValue, int.MaxValue, int.MaxValue];
 
         for (var i = 0; i < n; i++)
+        for (var j = 0; j < c; j++)
+        for (var k = 0; k < c; k++)
         {
-            for (var j = 0; j < c; j++)
-            {
-                var cost = costs[i][j];
-                var op0 = j != 0 ? dp[i][0] : int.MaxValue;
-                var op1 = j != 1 ? dp[i][1] : int.MaxValue;
-                var op2 = j != 2 ? dp[i][2] : int.MaxValue;
-                dp[i + 1][j] = Math.Min(op0, Math.Min(op1, op2)) + cost;
-            }
+            if (j != k)
+                dp[i + 1][j] = Math.Min(dp[i + 1][j], dp[i][k] + costs[i][j]);
         }
 
         return dp[n].Min();
