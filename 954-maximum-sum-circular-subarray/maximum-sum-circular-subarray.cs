@@ -5,16 +5,11 @@ public class Solution
         if (nums.All(int.IsNegative))
             return nums.Max();
 
-        var totalSum = 0;
-        var curMinSum = 0;
-        var curMaxSum = 0;
-        var minMinSum = int.MaxValue;
-        var maxMaxSum = int.MinValue;
+        var (curMinSum, minMinSum) = (0, int.MaxValue);
+        var (curMaxSum, maxMaxSum) = (0, int.MinValue);
 
         for (var i = 0; i < nums.Length; i++)
         {
-            totalSum += nums[i];
-
             curMinSum = Math.Min(curMinSum, 0) + nums[i];
             curMaxSum = Math.Max(curMaxSum, 0) + nums[i];
 
