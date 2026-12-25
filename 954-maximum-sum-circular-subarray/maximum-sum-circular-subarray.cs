@@ -11,8 +11,10 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             totalSum += nums[i];
+
             curMinSum = Math.Min(curMinSum, 0) + nums[i];
             curMaxSum = Math.Max(curMaxSum, 0) + nums[i];
+
             maxMaxSum = Math.Max(curMaxSum, maxMaxSum);
             minMinSum = Math.Min(curMinSum, minMinSum);
         }
