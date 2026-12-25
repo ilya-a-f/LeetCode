@@ -31,8 +31,7 @@ public class Solution
                     return false;
                 
                 var width = int.Log2(pattern[i] | 1) + 1;
-                var shift = 8 - width;
-                var bits = data[index + i] >> shift;
+                var bits = data[index + i] >> 8 - width;
                 if (bits != pattern[i])
                     return false;
             }
