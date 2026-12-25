@@ -12,6 +12,7 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             totalSum += nums[i];
+            max = Math.Max(nums[i], max);
 
             curMinSum = Math.Min(curMinSum, 0) + nums[i];
             curMaxSum = Math.Max(curMaxSum, 0) + nums[i];
@@ -21,7 +22,7 @@ public class Solution
         }
 
         if (nums.All(int.IsNegative))
-            return maxMaxSum;
+            return nums.Max();
 
         return Math.Max(maxMaxSum, totalSum - minMinSum);
     }
