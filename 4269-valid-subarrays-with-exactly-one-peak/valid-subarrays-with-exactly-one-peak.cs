@@ -6,9 +6,9 @@ public class Solution
 
         foreach (var (prev, curr, next) in PeakIndices(nums))
         {
-            long l = Math.Max(prev, curr - k - 1);
-            long r = Math.Min(next, curr + k + 1);
-            result += (curr - l) * (r - curr);
+            var l = 1L * Math.Max(prev + 1, curr - k);
+            var r = 1L * Math.Min(next - 1, curr + k);
+            result += (curr - l + 1) * (r - curr + 1);
         }
 
         return result;
