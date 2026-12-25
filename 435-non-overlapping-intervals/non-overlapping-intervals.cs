@@ -10,7 +10,7 @@ public class Solution
         for (var i = 0; i < intervals.Length; i++)
         {
             var start = intervals[i][0];
-            var end   = intervals[i][1];
+            var end = intervals[i][1];
 
             if (start < prev)
                 result += 1;
