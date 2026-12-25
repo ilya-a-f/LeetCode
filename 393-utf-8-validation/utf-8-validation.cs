@@ -1,60 +1,51 @@
 public class Solution
 {
+    static readonly List<int[]> patterns =
+    [
+        [0b_0],
+        [0b_110, 0b_10],
+        [0b_1110, 0b_10, 0b_10],
+        [0b_11110, 0b_10, 0b_10, 0b_10],
+    ];
+
     public bool ValidUtf8(int[] data)
     {
-        for (var i = 0; i < data.Length; i++)
+        var index = 0;
+
+        while (index < data.Length)        
         {
-            switch (data[i])
-            {
-                case var _ when StartsWith(i, 0b_0):
-                    break;
-
-                case var _ when StartsWith(i, 0b_110):
-                    if (!StartsWithN(ref i, 0b_10, 1))
-                        return false;
-
-                    break;
-
-                case var _ when StartsWith(i, 0b_1110):
-                    if (!StartsWithN(ref i, 0b_10, 2))
-                        return false;
-
-                    break;
-
-                case var _ when StartsWith(i, 0b_11110):
-                    if (!StartsWithN(ref i, 0b_10, 3))
-                        return false;
-
-                    break;
-
-                default:
-                    return false;
-            }
+            var matched = patterns.Find(p => Match(p, index));
+            if (matched != null)
+                index += matched.Length;
+            else
+                return false;
         }
 
         return true;
 
-        bool StartsWithN(ref int index, int pattern, int n)
+        bool Match(int[] p, int index)
         {
-            if (index + 1 >= data.Length)
+            if (!StartsWith(index, p[0]))
                 return false;
-
-            for (var j = 1; j <= n; j++)
+            
+            for (var i = 1; i < p.Length; i++)
             {
-                if (!StartsWith(index + j, pattern))
+                if (index + i >= data.Length)
+                    return false;
+
+                if (!StartsWith(index + i, p[i]))
                     return false;
             }
 
-            index += n;
             return true;
         }
 
         bool StartsWith(int index, int pattern)
         {
             var width = int.Log2(pattern | 1) + 1;
-            var mask = (1 << width) - 1;
             var shift = 8 - width;
-            return ((data[index] >> shift) & mask) == pattern;
+            var bits = data[index] >> shift;
+            return bits == pattern;
         }
     }
 }
