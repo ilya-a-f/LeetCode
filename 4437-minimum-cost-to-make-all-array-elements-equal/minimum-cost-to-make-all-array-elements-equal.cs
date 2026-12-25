@@ -5,18 +5,18 @@ public class Solution
         var n = nums.Length;
         var result = long.MaxValue;
 
-        for (int j = 0, i = 0; i < n; i++)
+        for (long beg = 0, end = 0; end < n; end++)
         {
-            if (i + 1 == n || nums[i] != nums[i + 1])
+            if (end + 1 == n || nums[end] != nums[end + 1])
             {
-                if (i > 0 && j < n - 1)
+                if (end > 0 && beg < n - 1)
                 {
-                    var prefix = 1L * nums[i] * j;
-                    var suffix = 1L * nums[i] * (n - i - 1);
+                    var prefix = nums[beg] * beg;
+                    var suffix = nums[end] * (n - end - 1);
                     result = Math.Min(result, prefix + suffix);
                 }
 
-                j = i + 1;
+                beg = end + 1;
             }
         }
 
