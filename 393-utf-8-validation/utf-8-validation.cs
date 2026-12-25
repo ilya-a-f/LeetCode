@@ -11,10 +11,11 @@ public class Solution
     public bool ValidUtf8(int[] data)
     {
         var index = 0;
+        Predicate<int[]> match = Match;
 
         while (index < data.Length)
         {
-            var pattern = patterns.Find(Match);
+            var pattern = patterns.Find(match);
             if (pattern == null)
                 return false;
 
