@@ -5,18 +5,18 @@ public class Solution
         if (nums.All(int.IsNegative))
             return nums.Max();
 
-        var (curMinSum, minMinSum) = (0, int.MaxValue);
-        var (curMaxSum, maxMaxSum) = (0, int.MinValue);
+        var (curMinSum, allMinSum) = (0, int.MaxValue);
+        var (curMaxSum, allMaxSum) = (0, int.MinValue);
 
         foreach (var num in nums)
         {
             curMinSum = Math.Min(curMinSum, 0) + num;
             curMaxSum = Math.Max(curMaxSum, 0) + num;
 
-            maxMaxSum = Math.Max(curMaxSum, maxMaxSum);
-            minMinSum = Math.Min(curMinSum, minMinSum);
+            allMaxSum = Math.Max(curMaxSum, allMaxSum);
+            allMinSum = Math.Min(curMinSum, allMinSum);
         }
 
-        return Math.Max(maxMaxSum, nums.Sum() - minMinSum);
+        return Math.Max(allMaxSum, nums.Sum() - allMinSum);
     }
 }
