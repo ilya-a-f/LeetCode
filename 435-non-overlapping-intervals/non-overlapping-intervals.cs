@@ -3,22 +3,19 @@ public class Solution
     public int EraseOverlapIntervals(int[][] intervals)
     {
         var result = 0;
-        var prevEnd = int.MinValue;
+        var prev = int.MinValue;
 
-        Array.Sort(intervals, (a, b) =>
-            a[1] - b[1] != 0 ?
-            a[1] - b[1] :
-            a[0] - b[0]);
+        Array.Sort(intervals, (a, b) => a[1] - b[1]);
 
         for (var i = 0; i < intervals.Length; i++)
         {
             var start = intervals[i][0];
             var end   = intervals[i][1];
 
-            if (start < prevEnd)
+            if (start < prev)
                 result += 1;
             else
-                prevEnd = end;
+                prev = end;
         }
 
         return result;
