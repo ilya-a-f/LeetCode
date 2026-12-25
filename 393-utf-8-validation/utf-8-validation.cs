@@ -6,22 +6,22 @@ public class Solution
         {
             switch (data[i])
             {
-                case var _ when StartsWith(data[i], 0b_0):
+                case var _ when StartsWith(i, 0b_0):
                     break;
 
-                case var _ when StartsWith(data[i], 0b_110):
+                case var _ when StartsWith(i, 0b_110):
                     if (!StartsWithN(ref i, 0b_10, 1))
                         return false;
 
                     break;
 
-                case var _ when StartsWith(data[i], 0b_1110):
+                case var _ when StartsWith(i, 0b_1110):
                     if (!StartsWithN(ref i, 0b_10, 2))
                         return false;
 
                     break;
 
-                case var _ when StartsWith(data[i], 0b_11110):
+                case var _ when StartsWith(i, 0b_11110):
                     if (!StartsWithN(ref i, 0b_10, 3))
                         return false;
 
@@ -41,7 +41,7 @@ public class Solution
 
             for (var j = 1; j <= n; j++)
             {
-                if (!StartsWith(data[index + j], pattern))
+                if (!StartsWith(index + j, pattern))
                     return false;
             }
 
@@ -49,12 +49,12 @@ public class Solution
             return true;
         }
 
-        bool StartsWith(int d, int pattern)
+        bool StartsWith(int index, int pattern)
         {
             var width = int.Log2(pattern | 1) + 1;
             var mask = (1 << width) - 1;
             var shift = 8 - width;
-            return ((d >> shift) & mask) == pattern;
+            return ((data[index] >> shift) & mask) == pattern;
         }
     }
 }
