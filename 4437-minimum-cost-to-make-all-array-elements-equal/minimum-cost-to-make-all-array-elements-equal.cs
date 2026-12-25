@@ -3,33 +3,23 @@ public class Solution
     public long MinCost(int[] nums)
     {
         var n = nums.Length;
-        var prefix = new long[n];
-        var suffix = new long[n];
         var result = long.MaxValue;
 
-        for (var i = 1; i < n; i++)
+        for (int j = 0, i = 0; i < n; i++)
         {
-            var j = n - i - 1;
+            if (i + 1 == n || nums[i] != nums[i + 1])
+            {
+                if (i > 0 && j < n - 1)
+                {
+                    var prefix = 1L * nums[i] * j;
+                    var suffix = 1L * nums[i] * (n - i - 1);
+                    result = Math.Min(result, prefix + suffix);
+                }
 
-            if (nums[i] == nums[i - 1])
-                prefix[i] = prefix[i - 1];
-            else
-                prefix[i] = 1L * i * nums[i];
-
-            if (nums[j] == nums[j + 1])
-                suffix[j] = suffix[j + 1];
-            else
-                suffix[j] = 1L * i * nums[j];
+                j = i + 1;
+            }
         }
 
-        for (var i = 1; i < n - 1; i++)
-        {
-            var cost = prefix[i] + suffix[i];
-            result = Math.Min(result, cost);
-        }
-
-        // Console.WriteLine(string.Join(",", prefix));
-        // Console.WriteLine(string.Join(",", suffix));
         return result;
     }
 }
