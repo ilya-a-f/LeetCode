@@ -34,15 +34,15 @@ public class Solution
         return true;
     }
 
-    static bool Match(int[] data, int index, int[] pattern)
+    static bool Match(int[] data, int index, int[] p)
     {
-        if (index + pattern.Length > data.Length)
+        if (index + p.Length > data.Length)
             return false;
 
-        for (var i = 0; i < pattern.Length; i++)
+        for (var i = 0; i < p.Length; i++)
         {
-            var shift = 7 - int.Log2(pattern[i] | 1);
-            if (data[index + i] >> shift != pattern[i])
+            var shift = 7 - int.Log2(p[i] | 1);
+            if (data[index + i] >> shift != p[i])
                 return false;
         }
 
