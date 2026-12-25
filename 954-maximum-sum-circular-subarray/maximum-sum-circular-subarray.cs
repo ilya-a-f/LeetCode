@@ -8,10 +8,10 @@ public class Solution
         var (curMinSum, minMinSum) = (0, int.MaxValue);
         var (curMaxSum, maxMaxSum) = (0, int.MinValue);
 
-        for (var i = 0; i < nums.Length; i++)
+        foreach (var num in nums)
         {
-            curMinSum = Math.Min(curMinSum, 0) + nums[i];
-            curMaxSum = Math.Max(curMaxSum, 0) + nums[i];
+            curMinSum = Math.Min(curMinSum, 0) + num;
+            curMaxSum = Math.Max(curMaxSum, 0) + num;
 
             maxMaxSum = Math.Max(curMaxSum, maxMaxSum);
             minMinSum = Math.Min(curMinSum, minMinSum);
