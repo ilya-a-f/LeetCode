@@ -2,7 +2,9 @@ public class Solution
 {
     public int MaxSubarraySumCircular(int[] nums)
     {
-        var max = int.MinValue;
+        if (nums.All(int.IsNegative))
+            return nums.Max();
+
         var totalSum = 0;
         var curMinSum = 0;
         var curMaxSum = 0;
@@ -12,7 +14,6 @@ public class Solution
         for (var i = 0; i < nums.Length; i++)
         {
             totalSum += nums[i];
-            max = Math.Max(nums[i], max);
 
             curMinSum = Math.Min(curMinSum, 0) + nums[i];
             curMaxSum = Math.Max(curMaxSum, 0) + nums[i];
@@ -21,9 +22,6 @@ public class Solution
             minMinSum = Math.Min(curMinSum, minMinSum);
         }
 
-        if (nums.All(int.IsNegative))
-            return nums.Max();
-
-        return Math.Max(maxMaxSum, totalSum - minMinSum);
+        return Math.Max(maxMaxSum, nums.Sum() - minMinSum);
     }
 }
