@@ -2,12 +2,14 @@ public class Solution
 {
     public string MergeCharacters(string s, int k)
     {
+        var n = s.Length;
         var result = new StringBuilder();
         var dict = new Dictionary<char, int>();
 
         foreach (var c in s)
         {
-            if (!dict.TryGetValue(c, out var i) || result.Length - i > k)
+            var i = dict.GetValueOrDefault(c, -n-1);
+            if (result.Length - i > k)
             {
                 dict[c] = result.Length;
                 result.Append(c);
