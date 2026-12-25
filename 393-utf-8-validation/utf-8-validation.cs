@@ -14,11 +14,11 @@ public class Solution
 
         while (index < data.Length)
         {
-            var matched = patterns.Find(p => Match(index, p));
-            if (matched == null)
+            var pattern = patterns.Find(p => Match(index, p));
+            if (pattern == null)
                 return false;
 
-            index += matched.Length;
+            index += pattern.Length;
         }
 
         return true;
