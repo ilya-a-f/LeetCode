@@ -14,7 +14,7 @@ public class Solution
 
         while (index < data.Length)
         {
-            var matched = patterns.Find(p => Match(data[index..], p));
+            var matched = patterns.Find(p => Match(index, p));
             if (matched == null)
                 return false;
 
@@ -22,20 +22,20 @@ public class Solution
         }
 
         return true;
-    }
 
-    public bool Match(ReadOnlySpan<int> data, ReadOnlySpan<int> pattern)
-    {
-        if (data.Length < pattern.Length)
-            return false;
-
-        for (var i = 0; i < pattern.Length; i++)
+        bool Match(int index, int[] pattern)
         {
-            var shift = 7 - int.Log2(pattern[i] | 1);
-            if ((data[i] >> shift) != pattern[i])
+            if (index + pattern.Length > data.Length)
                 return false;
-        }
 
-        return true;
+            for (var i = 0; i < pattern.Length; i++)
+            {
+                var shift = 7 - int.Log2(pattern[i] | 1);
+                if (data[index + i] >> shift != pattern[i])
+                    return false;
+            }
+
+            return true;
+        }
     }
 }
