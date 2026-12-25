@@ -2,25 +2,24 @@ public class Solution
 {
     public int MaxSubarraySumCircular(int[] nums)
     {
-        var sum = 0;
-        var curMax = 0;
         var totalSum = 0;
-        var n = nums.Length;
-        var max = int.MinValue;
-        var min = int.MaxValue;
+        var curMinSum = 0;
+        var curMaxSum = 0;
+        var minMinSum = int.MaxValue;
+        var maxMaxSum = int.MinValue;
 
-        for (var i = 0; i < n; i++)
+        for (var i = 0; i < nums.Length; i++)
         {
             totalSum += nums[i];
-            sum = Math.Min(sum + nums[i], nums[i]);
-            curMax = Math.Max(curMax + nums[i], nums[i]);
-            max = Math.Max(max, curMax);
-            min = Math.Min(min, sum);
+            curMinSum = Math.Min(curMinSum, 0) + nums[i];
+            curMaxSum = Math.Max(curMaxSum, 0) + nums[i];
+            maxMaxSum = Math.Max(curMaxSum, maxMaxSum);
+            minMinSum = Math.Min(curMinSum, minMinSum);
         }
 
-        if (totalSum == min)
-            return max;
+        if (maxMaxSum < 0)
+            return maxMaxSum;
 
-        return Math.Max(max, totalSum - min);
+        return Math.Max(maxMaxSum, totalSum - minMinSum);
     }
 }
