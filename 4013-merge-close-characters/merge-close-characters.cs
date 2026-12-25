@@ -5,12 +5,12 @@ public class Solution
         var result = new StringBuilder();
         var dict = new Dictionary<char, int>();
 
-        for (var i = 0; i < s.Length; i++)
+        foreach (var c in s)
         {
-            if (!dict.TryGetValue(s[i], out var j) || result.Length - j > k)
+            if (!dict.TryGetValue(c, out var i) || result.Length - i > k)
             {
-                dict[s[i]] = result.Length;
-                result.Append(s[i]);
+                dict[c] = result.Length;
+                result.Append(c);
             }
         }
 
