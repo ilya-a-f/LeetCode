@@ -1,6 +1,6 @@
 public class Solution
 {
-    static readonly List<int[]> patterns =
+    static readonly int[][] patterns =
     [
         [0b0],
         [0b110, 0b10],
@@ -11,32 +11,41 @@ public class Solution
     public bool ValidUtf8(int[] data)
     {
         var index = 0;
-        Predicate<int[]> match = Match;
 
         while (index < data.Length)
         {
-            var pattern = patterns.Find(match);
-            if (pattern == null)
-                return false;
+            int[] pattern = null;
 
-            index += pattern.Length;
+            foreach (var p in patterns)
+            {
+                if (Match(data, index, p))
+                {
+                    pattern = p;
+                    break;
+                }
+            }
+
+            if (pattern != null)
+                index += pattern.Length;
+            else
+                return false;
         }
 
         return true;
+    }
 
-        bool Match(int[] pattern)
+    static bool Match(int[] data, int index, int[] pattern)
+    {
+        if (index + pattern.Length > data.Length)
+            return false;
+
+        for (var i = 0; i < pattern.Length; i++)
         {
-            if (index + pattern.Length > data.Length)
+            var shift = 7 - int.Log2(pattern[i] | 1);
+            if (data[index + i] >> shift != pattern[i])
                 return false;
-
-            for (var i = 0; i < pattern.Length; i++)
-            {
-                var shift = 7 - int.Log2(pattern[i] | 1);
-                if (data[index + i] >> shift != pattern[i])
-                    return false;
-            }
-
-            return true;
         }
+
+        return true;
     }
 }
