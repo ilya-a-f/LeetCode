@@ -2,45 +2,27 @@ public class Solution
 {
     public int MaxSubarraySumCircular(int[] nums)
     {
-        var result = int.MinValue;
+        var sum = 0;
+        var curMax = 0;
         var n = nums.Length;
-
-        var suffixSum = 0;
-        var suffix = new int[n];
-        var suffixMax = int.MinValue;
-
-        var prefixSum = 0;
-        var prefix = new int[n];
-        var prefixMax = int.MinValue;
-
-        var currentSum = 0;
-        var currentMax = int.MinValue;
+        var max = int.MinValue;
+        var min = int.MaxValue;
 
         for (var i = 0; i < n; i++)
         {
-            prefixSum += nums[i];
-            prefixMax = Math.Max(prefixMax, prefixSum);
-            prefix[i] = prefixMax;
-
-            var j = n - i - 1;
-            suffixSum += nums[j];
-            suffixMax = Math.Max(suffixMax, suffixSum);
-            suffix[j] = suffixMax;
+            sum = Math.Min(sum + nums[i], nums[i]);
+            curMax = Math.Max(curMax + nums[i], nums[i]);
+            max = Math.Max(max, curMax);
+            min = Math.Min(min, sum);
         }
 
-        // Console.WriteLine(string.Join(", ", prefix));
-        // Console.WriteLine(string.Join(", ", suffix));
+        var totalSum = nums.Sum();
 
-        for (var i = 0; i < n; i++)
-        {
-            currentSum = Math.Max(currentSum + nums[i], nums[i]);
-            currentMax = Math.Max(currentMax, currentSum);
-            var cycleSum = prefix[i] + suffix.ElementAtOrDefault(i + 1);
-            //Console.WriteLine($"i={i} sum={currentSum} max={currentMax}");
-            result = Math.Max(result, currentMax);
-            result = Math.Max(result, cycleSum);
-        }
+        //Console.WriteLine($"total={totalSum} min={min} max={max}");
 
-        return result;
+        if (totalSum == min)
+            return max;
+
+        return Math.Max(max, totalSum - min);
     }
 }
