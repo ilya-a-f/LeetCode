@@ -5,7 +5,10 @@ public class Solution
         var result = 0;
         var prevEnd = int.MinValue;
 
-        Array.Sort(intervals, (a, b) => a[0] - b[0]);
+        Array.Sort(intervals, (a, b) =>
+            a[1] - b[1] != 0 ?
+            a[1] - b[1] :
+            a[0] - b[0]);
 
         for (var i = 0; i < intervals.Length; i++)
         {
@@ -13,15 +16,9 @@ public class Solution
             var end   = intervals[i][1];
 
             if (start < prevEnd)
-            {
                 result += 1;
-                prevEnd = Math.Min(prevEnd, end);
-            }
-
-            if (start >= prevEnd)
-            {
+            else
                 prevEnd = end;
-            }
         }
 
         return result;
