@@ -14,7 +14,7 @@ public class Solution
 
         while (index < data.Length)
         {
-            var pattern = patterns.Find(p => Match(index, p));
+            var pattern = patterns.Find(Match);
             if (pattern == null)
                 return false;
 
@@ -23,7 +23,7 @@ public class Solution
 
         return true;
 
-        bool Match(int index, int[] pattern)
+        bool Match(int[] pattern)
         {
             if (index + pattern.Length > data.Length)
                 return false;
