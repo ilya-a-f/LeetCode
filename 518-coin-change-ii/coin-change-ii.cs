@@ -9,11 +9,8 @@ public class Solution
         {
             if (rest == 0)
                 return 1;
-            
-            if (rest < 0)
-                return 0;
 
-            if (index == coins.Length)
+            if (rest < 0 || index == coins.Length)
                 return 0;
 
             var key = (rest, index);
