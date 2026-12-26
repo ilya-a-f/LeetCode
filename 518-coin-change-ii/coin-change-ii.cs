@@ -4,28 +4,20 @@ public class Solution
     {
         var m = amount + 1;
         var n = coins.Length;
-        var dp = new int[m, n];
+        var dp = new int[m];
+        dp[0] = 1;
 
-        for (var i = 0; i < m; i++)
-        for (var j = 0; j < n; j++)
-            dp[i, j] = i == 0 ? 1 : -1;
-
-        return Search(amount, 0);
-
-        int Search(int rest, int index)
+        for (var i = 0; i < n; i++)
         {
-            if (dp[rest, index] != -1)
-                return dp[rest, index];
-
-            var result = 0;
-
-            if (index + 1 < n)
-                result += Search(rest, index + 1);
-
-            if (rest - coins[index] >= 0)
-                result += Search(rest - coins[index], index);
-
-            return dp[rest, index] = result;
+            var coin = coins[i];
+            
+            for (var a = 0; a < m; a++)
+            {
+                if (a - coin >= 0)
+                    dp[a] += dp[a - coin];
+            }
         }
+
+        return dp[amount];
     }
 }
