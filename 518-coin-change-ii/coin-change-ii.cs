@@ -5,9 +5,11 @@ public class Solution
         var dp = new int[amount + 1];
         dp[0] = 1;
 
-        for (var i = 0; i < coins.Length; i++)
-        for (var a = coins[i]; a <= amount; a++)
-            dp[a] += dp[a - coins[i]];
+        foreach (var coin in coins)
+        {
+            for (var a = coin; a <= amount; a++)
+                dp[a] += dp[a - coin];
+        }
 
         return dp[amount];
     }
