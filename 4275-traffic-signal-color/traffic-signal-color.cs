@@ -5,6 +5,6 @@ public class Solution
         0 => "Green",
         30 => "Orange",
         > 30 and <= 90 => "Red",
-        _ => "Invalid"  
+        _ => "Invalid"
     };
 }
