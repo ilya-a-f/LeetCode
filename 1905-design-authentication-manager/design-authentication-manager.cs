@@ -27,8 +27,8 @@ public class AuthenticationManager
 
         var token = node.Value;
         expirationQueue.Remove(node);
-        var renewedToken = token with { ExpireTime = currentTime + timeToLive };
-        var renewedNode = expirationQueue.AddLast(renewedToken);
+        token.ExpireTime = currentTime + timeToLive;
+        var renewedNode = expirationQueue.AddLast(token);
         tokens[tokenId] = renewedNode;
     }
 
