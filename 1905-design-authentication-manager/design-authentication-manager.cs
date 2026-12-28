@@ -40,11 +40,14 @@ public class AuthenticationManager
 
     public void RemoveExpiredTokens(int currentTime)
     {
-        while (expirationQueue.Count > 0 &&
-            expirationQueue.First.Value.ExpireTime <= currentTime)
+        while (expirationQueue.Count > 0)
         {
-            tokens.Remove(expirationQueue.First.Value.TokenId);
+            var token = expirationQueue.First.Value;
+            if (token.ExpireTime > currentTime)
+                break;
+
             expirationQueue.RemoveFirst();
+            tokens.Remove(token.TokenId);
         }
     }
 }
