@@ -1,11 +1,12 @@
 using System.Threading;
 
+enum State { Foo, Bar }
+
 public class FooBar
 {
-    enum State { Foo, Bar }
-    State state;
-    private int n;
+    int n = 0;
     object lockObj = new();
+    State state = State.Foo;
 
     public FooBar(int n)
     {
@@ -16,7 +17,7 @@ public class FooBar
     {
         lock (lockObj)
         {
-            for (int i = 0; i < n; i++)
+            for (var i = 0; i < n; i++)
             {
                 while (state != State.Foo)
                     Monitor.Wait(lockObj);
@@ -32,7 +33,7 @@ public class FooBar
     {
         lock (lockObj)
         {
-            for (int i = 0; i < n; i++)
+            for (var i = 0; i < n; i++)
             {
                 while (state != State.Bar)
                     Monitor.Wait(lockObj);
