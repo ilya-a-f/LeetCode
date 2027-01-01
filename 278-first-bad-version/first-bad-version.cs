@@ -2,23 +2,19 @@ public class Solution : VersionControl
 {
     public int FirstBadVersion(int n)
     {
-        var min = 1;
-        var max = n;
+        var minVer = 1;
+        var maxVer = n;
 
-        while (min < max)
+        while (minVer < maxVer)
         {
-            var mid = min + (max - min) / 2;
+            var curVer = minVer + (maxVer - minVer) / 2;
 
-            if (IsBadVersion(mid))
-            {
-                max = mid;
-            }
+            if (!IsBadVersion(curVer))
+                minVer = curVer + 1;
             else
-            {
-                min = mid + 1;
-            }
+                maxVer = curVer;
         }
 
-        return min;
+        return minVer;
     }
 }
